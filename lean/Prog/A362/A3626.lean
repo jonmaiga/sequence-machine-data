@@ -6255,7 +6255,7 @@ end A362682.P5564829161048166370
 /-!
 # A362683: Expansion of Sum_{k>0} (1/(1 - k*x^k)^2 - 1).
 
-The programs for A362683, the canonical program `A362683.P14326268890355957891` is in `Seq.B002.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A362683 has offset 1).
+The programs for A362683, the canonical program `A362683.P14326268890355957891` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A362683 has offset 1).
 
 The definition of A362683 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A055225, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -6290,7 +6290,7 @@ end A362683
 
 `A055225(n+1)+A359103(n+1)`
 
-The canonical program, it is in `Seq.B002.C007`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A362683
@@ -6351,10 +6351,6 @@ namespace A362683
 /-- `A359103(n+1)+A326121(n+1)+1+n` -/
 def P2095467067484776761.Spec : Prop :=
   ∀ n, P2095467067484776761.a n = A362683 (n + 1)
-
-/-- Found by the tactic `unfold_references`. -/
-theorem P2095467067484776761.correct : P2095467067484776761.Spec := by
-  sequence_tactic Tactics.unfold_references [A362683] [A362683.P2095467067484776761.a, A362683.P14326268890355957891.a] [A055225, A055225.P5906361628157316120.f1, A055225.P5906361628157316120.a, A326121, A326121.P12241620532846043604.a, A359103, A359103.P9432903221071312981.a, A087909, A087909.P16712763867366152426.f1, A087909.P16712763867366152426.a] {features := ["zpow"]}
 
 end A362683
 

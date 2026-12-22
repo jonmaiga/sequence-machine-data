@@ -31,7 +31,6 @@ import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
-import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C038
@@ -7828,7 +7827,7 @@ end A155494
 /-!
 # A155495: Triangle read by rows: t(n,m) = binomial(2*n,2*m) * binomial(n,m).
 
-The programs for A155495, the canonical program `A155495.P18062586001763959282` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A155495 has offset 0).
+The programs for A155495, the canonical program `A155495.P18062586001763959282` is in `Seq.B000.C027`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A155495 has offset 0).
 
 The definition of A155495 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `C(2*row(n), 2*col(n))*C(row(n), col(n))` (program `A155495.P18062586001763959282`, by `A155495.P18062586001763959282.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -7837,7 +7836,7 @@ The definition of A155495 is `verified`: the Lean definition is proven equivalen
 
 `C(2*row(n), 2*col(n))*C(row(n), col(n))`
 
-The canonical program, it is in `Seq.B000.C026`.
+The canonical program, it is in `Seq.B000.C027`.
 -/
 
 namespace A155495
@@ -9049,7 +9048,7 @@ end A155498
 /-!
 # A155499: a(n) = n + (n+1)^(n+2).
 
-The programs for A155499, the canonical program `A155499.P9547186083274687914` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A155499 has offset 0).
+The programs for A155499, the canonical program `A155499.P9547186083274687914` is in `Seq.B000.C027`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A155499 has offset 0).
 
 The definition of A155499 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `n+(n+1)^(n+2)` (program `A155499.P9547186083274687914`, by `A155499.P9547186083274687914.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -9058,7 +9057,7 @@ The definition of A155499 is `verified`: the Lean definition is proven equivalen
 
 `n+(n+1)^(n+2)`
 
-The canonical program, it is in `Seq.B000.C026`.
+The canonical program, it is in `Seq.B000.C027`.
 -/
 
 namespace A155499

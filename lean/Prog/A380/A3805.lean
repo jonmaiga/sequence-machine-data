@@ -187,7 +187,7 @@ end A380501.P13551522339881892838
 
 The programs for A380502, the canonical program `A380502.P12071263036603944797` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A380502 has offset 0).
 
-The definition of A380502 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A380502 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A380502.anchor (n : ℕ) : (A380502 n : ℚ) = (7 * (n : ℚ) ^ 6 - 21 * (n : ℚ) ^ 5 + 55 * (n : ℚ) ^ 4 - 75 * (n : ℚ) ^ 3 + 70 * (n : ℚ) ^ 2 - 36 * (n : ℚ) + 8) / 8` in `Proof.A380.A380502`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A380502.P12071263036603944797

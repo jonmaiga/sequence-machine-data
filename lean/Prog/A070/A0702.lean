@@ -11463,7 +11463,7 @@ end A070289.P1196222786470737582
 
 The programs for A070290, the canonical program `A070290.P4086161650100029925` is in `Seq.B000.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A070290 has offset 1).
 
-The definition of A070290 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A070290 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A070290.anchor (n : ℕ) : (A070290 (n + 1) : ℚ) = (Nat.lcm 8 (n + 1) : ℚ) / (Nat.gcd 8 (n + 1) : ℚ)` in `Proof.A070.A070290`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A070290.P4086161650100029925
@@ -11788,7 +11788,7 @@ end A070290
 
 The programs for A070291, the canonical program `A070291.P8242243017987582003` is in `Seq.B000.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A070291 has offset 1).
 
-The definition of A070291 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A070291 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A070291.anchor (n : ℕ) : (A070291 (n + 1) : ℚ) = (Nat.lcm 10 (n + 1) : ℚ) / (Nat.gcd 10 (n + 1) : ℚ)` in `Proof.A070.A070291`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A070291.P8242243017987582003
@@ -12110,7 +12110,7 @@ end A070291
 
 The programs for A070292, the canonical program `A070292.P12027537870379567925` is in `Seq.B000.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A070292 has offset 1).
 
-The definition of A070292 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A070292 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A070292.anchor (n : ℕ) : (A070292 (n + 1) : ℚ) = (Nat.lcm 12 (n + 1) : ℚ) / (Nat.gcd 12 (n + 1) : ℚ)` in `Proof.A070.A070292`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A070292.P12027537870379567925
@@ -12363,7 +12363,7 @@ end A070292
 
 The programs for A070293, the canonical program `A070293.P11789546069594536792` is in `Seq.B000.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A070293 has offset 1).
 
-The definition of A070293 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A070293 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A070293.anchor (n : ℕ) : (A070293 (n + 1) : ℚ) = (Nat.lcm 30 (n + 1) : ℚ) / (Nat.gcd 30 (n + 1) : ℚ)` in `Proof.A070.A070293`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A070293.P11789546069594536792

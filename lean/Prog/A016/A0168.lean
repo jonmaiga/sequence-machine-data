@@ -27575,7 +27575,7 @@ end A016883
 
 The programs for A016884, the canonical program `A016884.P4736742285095752556` is in `Seq.B001.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A016884 has offset 0).
 
-The definition of A016884 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A016884 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A016884.anchor (n : ℕ) : A016884 n = (5 * (n : ℤ) + 2) ^ 12` in `Proof.A016.A016884`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A016884.P4736742285095752556
@@ -32433,7 +32433,7 @@ end A016895
 
 The programs for A016896, the canonical program `A016896.P9573822067492498282` is in `Seq.B000.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A016896 has offset 0).
 
-The definition of A016896 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A016896 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A016896.anchor (n : ℕ) : A016896 n = (5 * (n : ℤ) + 3) ^ 12` in `Proof.A016.A016896`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A016896.P9573822067492498282

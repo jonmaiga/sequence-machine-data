@@ -43,7 +43,6 @@ import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
-import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
@@ -10285,7 +10284,7 @@ end A034859.P2345521396681151965
 
 The programs for A034860, the canonical program `A034860.P14776424105024841877` is in `Seq.B000.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A034860 has offset 3).
 
-The definition of A034860 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A034860 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A034860.anchor (n : ℕ) : (A034860 (n + 3) : ℚ) = ((Nat.factorial (n + 3) : ℤ) * ((2 * (n + 3) : ℤ) - 5) : ℚ) / 2` in `Proof.A034.A034860`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A034860.P14776424105024841877
@@ -10539,7 +10538,7 @@ end A034860
 
 The programs for A034861, the canonical program `A034861.P3032238159368853381` is in `Seq.B000.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A034861 has offset 4).
 
-The definition of A034861 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A034861 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A034861.anchor (n : ℕ) : (A034861 (n + 4) : ℚ) = ((Nat.factorial (n + 4) : ℤ) * ((3 * (n + 4) ^ 2 : ℤ) - (15 * (n + 4) : ℤ) + 10) : ℚ) / 6` in `Proof.A034.A034861`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A034861.P3032238159368853381
@@ -10646,7 +10645,7 @@ end A034862.P4097602433116261306
 
 The programs for A034863, the canonical program `A034863.P9258427533573306865` is in `Seq.B000.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A034863 has offset 4).
 
-The definition of A034863 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A034863 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A034863.anchor (n : ℕ) : (A034863 (n + 4) : ℚ) = ((Nat.factorial (n + 4) : ℤ) * ((4 * (n + 4) ^ 3 : ℤ) - (30 * (n + 4) ^ 2 : ℤ) + (40 * (n + 4) : ℤ) + 3) : ℚ) / 24` in `Proof.A034.A034863`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A034863.P9258427533573306865

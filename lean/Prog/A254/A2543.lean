@@ -6478,17 +6478,25 @@ end A254379
 /-!
 # A254381: a(n) = 3^n*(2*n + 1)!/n!.
 
-The programs for A254381, the canonical program `A254381.P14525169081707160950` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A254381 has offset 0).
+The programs for A254381, the canonical program `A254381.P17216723385232163406` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A254381 has offset 0).
 
-The definition of A254381 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A254381 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A254381.anchor (n : ℕ) : (A254381 n : ℚ) = (3 ^ n * Nat.factorial (2 * n + 1) : ℚ) / (Nat.factorial n : ℚ)` in `Proof.A254.A254381`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A254381.P14525169081707160950
 
 `6*(2*n+1)*a(n-1)` with `a(0)=1`
-
-The canonical program, it is in `Seq.B000.C039`.
 -/
+
+namespace A254381.P14525169081707160950
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  6 * (2 * n + 1) * a (n - 1)
+
+end
+
+end A254381.P14525169081707160950
 
 namespace A254381
 
@@ -6496,28 +6504,14 @@ namespace A254381
 def P14525169081707160950.Spec : Prop :=
   ∀ n, (P14525169081707160950.a n : ℤ) = A254381 n
 
-theorem P14525169081707160950.correct : P14525169081707160950.Spec := by
-  intro n
-  simp only [A254381]
-
 end A254381
 
 /-! ## A254381.P17216723385232163406
 
 `3^n*(2*n+1)!/n!`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C039`.
 -/
-
-namespace A254381.P17216723385232163406
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (3 ^ n * Nat.factorial (2 * n + 1) : ℚ) / (Nat.factorial n : ℚ)
-
-end
-
-end A254381.P17216723385232163406
 
 namespace A254381
 

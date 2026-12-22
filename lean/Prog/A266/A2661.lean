@@ -23,7 +23,6 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C029
@@ -89,7 +88,6 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
-import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.generating_function
 import Tactics.recursion_induction_closers
@@ -4547,10 +4545,6 @@ namespace A266176
 def P15973943140520790239.Spec : Prop :=
   ∀ n, P15973943140520790239.a n = A266176 n
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P15973943140520790239.correct : P15973943140520790239.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A266176] [A266176.P15973943140520790239.f1, A266176.P15973943140520790239.a, A266176.P9609303867132034396.a] [A016116, A016116.P661627231399665482.a, A266668, A266668.P13642406373938606405.a, A225883, A225883.P7216556814437295336.a, A266302, A266302.P16451850026423998787.a]
-
 end A266176
 
 /-! ## A266176.P16030122694968481321
@@ -5159,7 +5153,7 @@ end A266178
 /-!
 # A266179: Binary representation of the n-th iteration of the "Rule 6" elementary cellular automaton starting with a single ON (black) cell.
 
-The programs for A266179, the canonical program `A266179.P11208669540111769513` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A266179 has offset 0).
+The programs for A266179, the canonical program `A266179.P11208669540111769513` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A266179 has offset 0).
 
 The definition of A266179 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -5168,7 +5162,7 @@ The definition of A266179 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `4^(n-1)*5^(2*n-1)*(21-(-1)^n)`
 
-The canonical program, it is in `Seq.B000.C040`.
+The canonical program, it is in `Seq.B000.C041`.
 -/
 
 namespace A266179
@@ -5251,7 +5245,7 @@ end A266179
 /-!
 # A266180: Decimal representation of the n-th iteration of the "Rule 6" elementary cellular automaton starting with a single ON (black) cell.
 
-The programs for A266180, the canonical program `A266180.P2375632071515553874` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A266180 has offset 0).
+The programs for A266180, the canonical program `A266180.P2375632071515553874` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A266180 has offset 0).
 
 The definition of A266180 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -5287,7 +5281,7 @@ end A266180
 
 `16*a(n-2)` with `a(0)=1, a(1)=6`
 
-The canonical program, it is in `Seq.B000.C040`.
+The canonical program, it is in `Seq.B000.C041`.
 -/
 
 namespace A266180

@@ -72,7 +72,6 @@ import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
 import Seq.B004.C003
-import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B006.C000
@@ -2706,7 +2705,7 @@ end A103621
 
 The programs for A103623, the canonical program `A103623.P4185738790634728714` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A103623 has offset 0).
 
-The definition of A103623 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A103623 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A103623.anchor (n : ℕ) : A103623 n = (n : ℤ) ^ 9 + (n : ℤ) ^ 8 + (n : ℤ) ^ 7 + (n : ℤ) ^ 6 + (n : ℤ) ^ 5 + (n : ℤ) ^ 4 + (n : ℤ) ^ 3 + (n : ℤ) ^ 2 + (n : ℤ) + 1` in `Proof.A103.A103623`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A103623.P15956728863186109583
@@ -6601,7 +6600,7 @@ end A103645
 
 The programs for A103646, the canonical program `A103646.P12039972778156622063` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A103646 has offset 0).
 
-The definition of A103646 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A103646 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A103646.anchor (n : ℕ) : (A103646 n : ℚ) = coeff n ((9 * (3 * X + 1)) * (1 + 2 * X - 6 * X ^ 2 - 27 * X ^ 3)⁻¹)` in `Proof.A103.A103646`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A103646.P12039972778156622063

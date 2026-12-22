@@ -29,7 +29,6 @@ import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
-import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
@@ -195,7 +194,7 @@ end A198300.P8147182787931839559
 /-!
 # A198302: a(n) = Sum_{d|n} d * sigma(n/d, d).
 
-The programs for A198302, the canonical program `A198302.P11101490745551493322` is in `Seq.B002.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A198302 has offset 1).
+The programs for A198302, the canonical program `A198302.P11101490745551493322` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A198302 has offset 1).
 
 The definition of A198302 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 614 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -204,7 +203,7 @@ The definition of A198302 is `conjectured`: the Lean definition is a formula tha
 
 `∑{d}[1+n, A359103(#)]`
 
-The canonical program, it is in `Seq.B002.C005`.
+The canonical program, it is in `Seq.B001.C009`.
 -/
 
 namespace A198302

@@ -754,30 +754,17 @@ end A228509
 /-!
 # A228513: a(n) = Sum_{k=0..n} 2^k*(n!/k!)^2.
 
-The programs for A228513, the canonical program `A228513.P13689135578460022094` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A228513 has offset 0).
+The programs for A228513, the canonical program `A228513.P5483760052739725073` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A228513 has offset 0).
 
-The definition of A228513 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A228513 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A228513.anchor (n : ℕ) : (A228513 n : ℚ) = ∑ k ∈ Finset.range (n + 1), (2 ^ k : ℚ) * ((Nat.factorial n : ℚ) / (Nat.factorial k : ℚ)) ^ 2` in `Proof.A228.A228513`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A228513.P5483760052739725073
 
 `∑{#}[n, 2^#*(n!/#!)²]`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C037`.
 -/
-
-namespace A228513.P5483760052739725073
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1), (2 ^ k : ℚ) * ((Nat.factorial n : ℚ) / (Nat.factorial k : ℚ)) ^ 2
-
-end
-
-end A228513.P5483760052739725073
 
 namespace A228513
 
@@ -790,19 +777,23 @@ end A228513
 /-! ## A228513.P13689135578460022094
 
 `(n²+2)*a(n-1)-2*(n-1)²*a(n-2)` with `a(0)=1, a(1)=3`
-
-The canonical program, it is in `Seq.B000.C037`.
 -/
+
+namespace A228513.P13689135578460022094
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 3] fun n a =>
+  (n ^ 2 + 2 : ℤ) * a (n - 1) - 2 * ((n : ℤ) - 1) ^ 2 * a (n - 2)
+
+end
+
+end A228513.P13689135578460022094
 
 namespace A228513
 
 /-- `(n²+2)*a(n-1)-2*(n-1)²*a(n-2)` -/
 def P13689135578460022094.Spec : Prop :=
   ∀ n, P13689135578460022094.a n = A228513 n
-
-theorem P13689135578460022094.correct : P13689135578460022094.Spec := by
-  intro n
-  simp only [A228513]
 
 end A228513
 
@@ -4454,7 +4445,7 @@ end A228567
 
 The programs for A228568, the canonical program `A228568.P10699281856534938319` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A228568 has offset 0).
 
-The definition of A228568 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A228568 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `2^n*A056236(n)` (program `A228568.P10699281856534938319`, by `A228568.P10699281856534938319.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A228568.P2841339654761627990
@@ -4958,10 +4949,6 @@ namespace A228568
 /-- `A006012(n)*A016116(2*(n+1))` -/
 def P11606936543322812898.Spec : Prop :=
   ∀ n, P11606936543322812898.a n = A228568 n
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P11606936543322812898.correct : P11606936543322812898.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A228568] [A228568.P11606936543322812898.a, A228568.P10699281856534938319.a] [A006012, A006012.P2662888881248971976.a, A016116, A016116.P661627231399665482.a, A056236, A056236.P4307867653412060877.a]
 
 end A228568
 

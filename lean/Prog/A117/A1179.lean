@@ -3832,7 +3832,7 @@ end A117918.P3055100096812971008
 
 The programs for A117919, the canonical program `A117919.P11578556390565250434` is in `Seq.B000.C021`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A117919 has offset 1).
 
-The definition of A117919 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A117919 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A117919.anchor (n : ℕ) : (A117919 (n + 1) : ℚ) = (2 : ℚ) ^ (⌊(SequenceMachineLib.triCol n : ℚ) / 2⌋ : ℤ) * (Nat.choose (SequenceMachineLib.triRow n) (SequenceMachineLib.triCol n) : ℚ)` in `Proof.A117.A117919`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A117919.P11578556390565250434

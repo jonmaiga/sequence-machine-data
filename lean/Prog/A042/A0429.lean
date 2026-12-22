@@ -153,7 +153,7 @@ end A042905.P6777084962047412853
 
 The programs for A042906, the canonical program `A042906.P9335093061653994685` is in `Seq.B000.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A042906 has offset 0).
 
-The definition of A042906 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A042906 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042906.anchor (n : ℕ) : (A042906 n : ℝ) = (GenContFract.of (√985 : ℝ)).nums n` in `Proof.A042.A042906`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A042906.P9335093061653994685
@@ -180,7 +180,7 @@ end A042906
 
 The programs for A042907, the canonical program `A042907.P16005379860829955719` is in `Seq.B000.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A042907 has offset 0).
 
-The definition of A042907 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A042907 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042907.anchor (n : ℕ) : (A042907 n : ℝ) = (GenContFract.of (√985 : ℝ)).dens n` in `Proof.A042.A042907`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A042907.P16005379860829955719
@@ -207,7 +207,7 @@ end A042907
 
 The programs for A042908, the canonical program `A042908.P449011144675351673` is in `Seq.B000.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A042908 has offset 0).
 
-The definition of A042908 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A042908 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042908.anchor (n : ℕ) : (A042908 n : ℝ) = (GenContFract.of (√986 : ℝ)).nums n` in `Proof.A042.A042908`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A042908.P449011144675351673
@@ -234,7 +234,7 @@ end A042908
 
 The programs for A042909, the canonical program `A042909.P15447392663978901822` is in `Seq.B000.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A042909 has offset 0).
 
-The definition of A042909 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A042909 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042909.anchor (n : ℕ) : (A042909 n : ℝ) = (GenContFract.of (√986 : ℝ)).dens n` in `Proof.A042.A042909`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A042909.P15447392663978901822
@@ -261,7 +261,7 @@ end A042909
 
 The programs for A042910, the canonical program `A042910.P9844312054451786576` is in `Seq.B000.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A042910 has offset 0).
 
-The definition of A042910 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A042910 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042910.anchor (n : ℕ) : (A042910 n : ℝ) = (GenContFract.of (√987 : ℝ)).nums n` in `Proof.A042.A042910`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A042910.P9844312054451786576
@@ -288,7 +288,7 @@ end A042910
 
 The programs for A042911, the canonical program `A042911.P14974044718646576583` is in `Seq.B000.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A042911 has offset 0).
 
-The definition of A042911 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A042911 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042911.anchor (n : ℕ) : (A042911 n : ℝ) = (GenContFract.of (√987 : ℝ)).dens n` in `Proof.A042.A042911`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A042911.P14974044718646576583
@@ -315,7 +315,7 @@ end A042911
 
 The programs for A042920, the canonical program `A042920.P12167282496689429871` is in `Seq.B000.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A042920 has offset 0).
 
-The definition of A042920 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A042920 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042920.anchor (n : ℕ) : (A042920 n : ℝ) = (GenContFract.of (√992 : ℝ)).nums n` in `Proof.A042.A042920`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A042920.P12167282496689429871
@@ -342,7 +342,7 @@ end A042920
 
 The programs for A042921, the canonical program `A042921.P10480164338277351648` is in `Seq.B000.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A042921 has offset 0).
 
-The definition of A042921 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A042921 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042921.anchor (n : ℕ) : (A042921 n : ℝ) = (GenContFract.of (√992 : ℝ)).dens n` in `Proof.A042.A042921`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A042921.P5006985548003763434

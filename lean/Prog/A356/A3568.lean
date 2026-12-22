@@ -26,7 +26,7 @@ import Seq.B000.C028
 import Seq.B000.C030
 import Seq.B000.C033
 import Seq.B000.C034
-import Seq.B000.C035
+import Seq.B000.C036
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C041
@@ -1851,7 +1851,7 @@ end A356833.P5537914223013644890
 
 The programs for A356834, the canonical program `A356834.P15708584015679453671` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A356834 has offset 0).
 
-The definition of A356834 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A356834 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A356834.anchor (n : ℕ) : (A356834 n : ℚ) = (Nat.factorial n : ℚ) * (∑ k ∈ Finset.range ((⌊(n : ℚ) / 2⌋ : ℤ) + 1).toNat, (((n : ℤ) - (2 * k : ℤ)) ^ n : ℚ) / (Nat.factorial ((n : ℤ) - (2 * k : ℤ)).toNat : ℚ))` in `Proof.A356.A356834`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A356834.P15708584015679453671

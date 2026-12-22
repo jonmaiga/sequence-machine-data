@@ -31,6 +31,7 @@ import Seq.B000.C029
 import Seq.B000.C031
 import Seq.B000.C033
 import Seq.B000.C034
+import Seq.B000.C035
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
@@ -40,7 +41,6 @@ import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C045
 import Seq.B000.C046
-import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C050
 import Seq.B000.C051
@@ -126,7 +126,7 @@ set_option linter.unreachableTactic false
 
 The programs for A028200, the canonical program `A028200.P10250229952896004576` is in `Seq.B000.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A028200 has offset 0).
 
-The definition of A028200 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A028200 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A028200.anchor (n : ℕ) : (A028200 n : ℚ) = coeff n (((1 - 6 * X) * (1 - 7 * X) * (1 - 8 * X) * (1 - 9 * X))⁻¹)` in `Proof.A028.A028200`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A028200.P10250229952896004576
@@ -367,7 +367,7 @@ end A028200
 
 The programs for A028201, the canonical program `A028201.P6715037780524328564` is in `Seq.B000.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A028201 has offset 0).
 
-The definition of A028201 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A028201 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A028201.anchor (n : ℕ) : (A028201 n : ℚ) = coeff n (((1 - 6 * X) * (1 - 7 * X) * (1 - 8 * X) * (1 - 10 * X))⁻¹)` in `Proof.A028.A028201`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A028201.P6715037780524328564
@@ -592,7 +592,7 @@ end A028201
 
 The programs for A028202, the canonical program `A028202.P1853257622058926545` is in `Seq.B000.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A028202 has offset 0).
 
-The definition of A028202 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A028202 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A028202.anchor (n : ℕ) : (A028202 n : ℚ) = coeff n (((1 - 6 * X) * (1 - 7 * X) * (1 - 8 * X) * (1 - 11 * X))⁻¹)` in `Proof.A028.A028202`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A028202.P1853257622058926545
@@ -795,7 +795,7 @@ end A028202
 
 The programs for A028203, the canonical program `A028203.P15638977273021326386` is in `Seq.B000.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A028203 has offset 0).
 
-The definition of A028203 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A028203 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A028203.anchor (n : ℕ) : (A028203 n : ℚ) = coeff n (((1 - 6 * X) * (1 - 7 * X) * (1 - 8 * X) * (1 - 12 * X))⁻¹)` in `Proof.A028.A028203`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A028203.P15638977273021326386
@@ -1061,7 +1061,7 @@ end A028203
 
 The programs for A028204, the canonical program `A028204.P9962387879513996024` is in `Seq.B000.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A028204 has offset 0).
 
-The definition of A028204 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A028204 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A028204.anchor (n : ℕ) : (A028204 n : ℚ) = coeff n (((1 - 6 * X) * (1 - 7 * X) * (1 - 9 * X) * (1 - 10 * X))⁻¹)` in `Proof.A028.A028204`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A028204.P9962387879513996024
@@ -1326,7 +1326,7 @@ end A028204
 
 The programs for A028205, the canonical program `A028205.P2371027374753112585` is in `Seq.B000.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A028205 has offset 0).
 
-The definition of A028205 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A028205 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A028205.anchor (n : ℕ) : (A028205 n : ℚ) = coeff n (((1 - 6 * X) * (1 - 7 * X) * (1 - 9 * X) * (1 - 11 * X))⁻¹)` in `Proof.A028.A028205`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A028205.P2371027374753112585
@@ -1575,7 +1575,7 @@ end A028205
 
 The programs for A028206, the canonical program `A028206.P13499655734683264982` is in `Seq.B000.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A028206 has offset 0).
 
-The definition of A028206 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A028206 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A028206.anchor (n : ℕ) : (A028206 n : ℚ) = coeff n (((1 - 6 * X) * (1 - 7 * X) * (1 - 9 * X) * (1 - 12 * X))⁻¹)` in `Proof.A028.A028206`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A028206.P13499655734683264982
@@ -1821,7 +1821,7 @@ end A028206
 
 The programs for A028207, the canonical program `A028207.P5497746970747732277` is in `Seq.B000.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A028207 has offset 0).
 
-The definition of A028207 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A028207 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A028207.anchor (n : ℕ) : (A028207 n : ℚ) = coeff n (((1 - 6 * X) * (1 - 7 * X) * (1 - 10 * X) * (1 - 11 * X))⁻¹)` in `Proof.A028.A028207`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A028207.P5497746970747732277
@@ -2084,7 +2084,7 @@ end A028207
 
 The programs for A028208, the canonical program `A028208.P10745936121477121858` is in `Seq.B000.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A028208 has offset 0).
 
-The definition of A028208 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A028208 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A028208.anchor (n : ℕ) : (A028208 n : ℚ) = coeff n (((1 - 6 * X) * (1 - 7 * X) * (1 - 10 * X) * (1 - 12 * X))⁻¹)` in `Proof.A028.A028208`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A028208.P10745936121477121858
@@ -2217,7 +2217,7 @@ end A028208
 
 The programs for A028209, the canonical program `A028209.P10017964568648344345` is in `Seq.B000.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A028209 has offset 0).
 
-The definition of A028209 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A028209 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A028209.anchor (n : ℕ) : (A028209 n : ℚ) = coeff n (((1 - 6 * X) * (1 - 7 * X) * (1 - 11 * X) * (1 - 12 * X))⁻¹)` in `Proof.A028.A028209`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A028209.P10017964568648344345
@@ -2469,7 +2469,7 @@ end A028209
 
 The programs for A028210, the canonical program `A028210.P1955904657294203338` is in `Seq.B000.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A028210 has offset 0).
 
-The definition of A028210 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A028210 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A028210.anchor (n : ℕ) : (A028210 n : ℚ) = coeff n (((1 - 6 * X) * (1 - 8 * X) * (1 - 9 * X) * (1 - 10 * X))⁻¹)` in `Proof.A028.A028210`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A028210.P1955904657294203338
@@ -2726,7 +2726,7 @@ end A028210
 
 The programs for A028211, the canonical program `A028211.P10447906100485110187` is in `Seq.B000.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A028211 has offset 0).
 
-The definition of A028211 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A028211 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A028211.anchor (n : ℕ) : (A028211 n : ℚ) = coeff n (((1 - 6 * X) * (1 - 8 * X) * (1 - 9 * X) * (1 - 11 * X))⁻¹)` in `Proof.A028.A028211`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A028211.P10447906100485110187
@@ -2968,7 +2968,7 @@ end A028211
 
 The programs for A028212, the canonical program `A028212.P546716606322109463` is in `Seq.B000.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A028212 has offset 0).
 
-The definition of A028212 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A028212 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A028212.anchor (n : ℕ) : (A028212 n : ℚ) = coeff n (((1 - 6 * X) * (1 - 8 * X) * (1 - 9 * X) * (1 - 12 * X))⁻¹)` in `Proof.A028.A028212`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A028212.P546716606322109463
@@ -3210,7 +3210,7 @@ end A028213
 
 The programs for A028214, the canonical program `A028214.P12842155142514489788` is in `Seq.B000.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A028214 has offset 0).
 
-The definition of A028214 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A028214 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A028214.anchor (n : ℕ) : (A028214 n : ℚ) = coeff n (((1 - 6 * X) * (1 - 8 * X) * (1 - 10 * X) * (1 - 12 * X))⁻¹)` in `Proof.A028.A028214`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A028214.P12842155142514489788
@@ -3413,7 +3413,7 @@ end A028214
 
 The programs for A028215, the canonical program `A028215.P6533713413062877434` is in `Seq.B000.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A028215 has offset 0).
 
-The definition of A028215 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A028215 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A028215.anchor (n : ℕ) : (A028215 n : ℚ) = coeff n (((1 - 6 * X) * (1 - 8 * X) * (1 - 11 * X) * (1 - 12 * X))⁻¹)` in `Proof.A028.A028215`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A028215.P6533713413062877434
@@ -3609,7 +3609,7 @@ end A028215
 
 The programs for A028216, the canonical program `A028216.P3173743611604398153` is in `Seq.B000.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A028216 has offset 0).
 
-The definition of A028216 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A028216 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A028216.anchor (n : ℕ) : (A028216 n : ℚ) = coeff n (((1 - 6 * X) * (1 - 9 * X) * (1 - 10 * X) * (1 - 11 * X))⁻¹)` in `Proof.A028.A028216`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A028216.P3173743611604398153
@@ -4484,7 +4484,7 @@ end A028219
 
 The programs for A028220, the canonical program `A028220.P18426820321865765606` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A028220 has offset 0).
 
-The definition of A028220 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A028220 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A028220.anchor (n : ℕ) : (A028220 n : ℚ) = coeff n (((1 - 7 * X) * (1 - 8 * X) * (1 - 9 * X) * (1 - 11 * X))⁻¹)` in `Proof.A028.A028220`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A028220.P241414457246031243
@@ -4750,7 +4750,7 @@ end A028220
 
 The programs for A028221, the canonical program `A028221.P10214800674720726585` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A028221 has offset 0).
 
-The definition of A028221 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A028221 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A028221.anchor (n : ℕ) : (A028221 n : ℚ) = coeff n (((1 - 7 * X) * (1 - 8 * X) * (1 - 9 * X) * (1 - 12 * X))⁻¹)` in `Proof.A028.A028221`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A028221.P4663181287065023604
@@ -5662,7 +5662,7 @@ end A028224.P16305353602880046586
 
 The programs for A028225, the canonical program `A028225.P427918353514603618` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A028225 has offset 0).
 
-The definition of A028225 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A028225 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A028225.anchor (n : ℕ) : (A028225 n : ℚ) = coeff n (((1 - 7 * X) * (1 - 9 * X) * (1 - 10 * X) * (1 - 11 * X))⁻¹)` in `Proof.A028.A028225`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A028225.P1798751449775405290
@@ -6251,7 +6251,7 @@ end A028227.P4035695814603125574
 
 The programs for A028228, the canonical program `A028228.P125229156755728495` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A028228 has offset 0).
 
-The definition of A028228 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A028228 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A028228.anchor (n : ℕ) : (A028228 n : ℚ) = coeff n (((1 - 7 * X) * (1 - 10 * X) * (1 - 11 * X) * (1 - 12 * X))⁻¹)` in `Proof.A028.A028228`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A028228.P16527530796402707161
@@ -20882,7 +20882,7 @@ end A028293
 
 The programs for A028294, the canonical program `A028294.P9428534196317239825` is in `Seq.B000.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A028294 has offset 4).
 
-The definition of A028294 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A028294 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A028294.anchor (n : ℕ) : (A028294 (n + 4) : ℚ) = (n + 4 : ℚ) ^ 5 - 65 / 6 * (n + 4 : ℚ) ^ 4 + 173 / 6 * (n + 4 : ℚ) ^ 3 + 148 / 3 * (n + 4 : ℚ) ^ 2 - 862 / 3 * (n + 4 : ℚ) + 265` in `Proof.A028.A028294`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A028294.P9428534196317239825
@@ -20936,7 +20936,7 @@ end A028294
 
 The programs for A028295, the canonical program `A028295.P8486819664819515104` is in `Seq.B000.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A028295 has offset 6).
 
-The definition of A028295 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A028295 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A028295.anchor (n : ℕ) : (A028295 (n + 6) : ℚ) = (n + 6 : ℚ) ^ 6 - 883 / 60 * (n + 6 : ℚ) ^ 5 + 157 / 3 * (n + 6 : ℚ) ^ 4 + 2155 / 12 * (n + 6 : ℚ) ^ 3 - 4570 / 3 * (n + 6 : ℚ) ^ 2 + 42767 / 15 * (n + 6 : ℚ) - 967` in `Proof.A028.A028295`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A028295.P8486819664819515104

@@ -1423,7 +1423,7 @@ end A254010
 
 The programs for A254011, the canonical program `A254011.P3620395150187198682` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A254011 has offset 0).
 
-The definition of A254011 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A254011 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A254011.anchor (n : ℕ) : (A254011 n : ℚ) = coeff n ((1 - X ^ 18) * ((1 - X ^ 5) * (1 - X ^ 6) * (1 - X ^ 9))⁻¹)` in `Proof.A254.A254011`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A254011.P3620395150187198682

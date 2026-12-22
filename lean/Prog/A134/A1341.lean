@@ -4454,10 +4454,6 @@ namespace A134142
 def P11360236224043563372.Spec : Prop :=
   ∀ n, P11360236224043563372.a n = A134142 n
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P11360236224043563372.correct : P11360236224043563372.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A134142] [A134142.P11360236224043563372.a, A134142.P13627664818835202750.a] [A016116, A016116.P661627231399665482.a, A075553, A075553.P1697496914360159627.a, A084102, A084102.P17820667499074235676.a]
-
 end A134142
 
 /-! ## A134142.P12980417532347491265
@@ -4534,10 +4530,6 @@ namespace A134142
 /-- `A009116(n)+A016116(n+1)*A075553(n+1)` -/
 def P8710927533258886419.Spec : Prop :=
   ∀ n, P8710927533258886419.a n = A134142 n
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P8710927533258886419.correct : P8710927533258886419.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A134142] [A134142.P8710927533258886419.a, A134142.P13627664818835202750.a] [A009116, A009116.P721434042884447878.a, A016116, A016116.P661627231399665482.a, A075553, A075553.P1697496914360159627.a, A146559, A146559.P10823798363315330489.a]
 
 end A134142
 
@@ -6778,7 +6770,7 @@ end A134163
 
 The programs for A134164, the canonical program `A134164.P4949817403598902697` is in `Seq.B000.C023`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A134164 has offset 4).
 
-The definition of A134164 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A134164 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A134164.anchor (n : ℕ) : (A134164 (n + 4) : ℚ) = (8 * ((6 * (n + 4) ^ 2 : ℤ) - (37 * (n + 4) : ℤ) + 60) : ℚ) * (n + 4 : ℚ) ^ ((n : ℤ) - 3 : ℤ) * (Nat.factorial ((2 * (n + 4) : ℤ) - 7).toNat : ℚ) / (Nat.factorial n : ℚ)` in `Proof.A134.A134164`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A134164.P4949817403598902697

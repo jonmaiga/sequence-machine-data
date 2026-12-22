@@ -6072,17 +6072,25 @@ end A165455.P3068902646161936654
 /-!
 # A165457: a(n) = (2*n+1)!*(2*n+3)/3.
 
-The programs for A165457, the canonical program `A165457.P13720265036898358956` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A165457 has offset 0).
+The programs for A165457, the canonical program `A165457.P3164622195986396418` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A165457 has offset 0).
 
-The definition of A165457 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A165457 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165457.anchor (n : ℕ) : (A165457 n : ℚ) = (Nat.factorial (2 * n + 1) * (2 * n + 3) : ℚ) / 3` in `Proof.A165.A165457`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A165457.P13720265036898358956
 
 `2*n*(2*n+3)*a(n-1)` with `a(0)=1`
-
-The canonical program, it is in `Seq.B000.C028`.
 -/
+
+namespace A165457.P13720265036898358956
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  2 * n * (2 * n + 3) * a (n - 1)
+
+end
+
+end A165457.P13720265036898358956
 
 namespace A165457
 
@@ -6090,28 +6098,14 @@ namespace A165457
 def P13720265036898358956.Spec : Prop :=
   ∀ n, (P13720265036898358956.a n : ℤ) = A165457 n
 
-theorem P13720265036898358956.correct : P13720265036898358956.Spec := by
-  intro n
-  simp only [A165457]
-
 end A165457
 
 /-! ## A165457.P3164622195986396418
 
 `(2*n+1)!*(2*n+3)/3`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C028`.
 -/
-
-namespace A165457.P3164622195986396418
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Nat.factorial (2 * n + 1) * (2 * n + 3) : ℚ) / 3
-
-end
-
-end A165457.P3164622195986396418
 
 namespace A165457
 
@@ -6203,10 +6197,6 @@ namespace A165457
 /-- `(4*n+6)*a(n-1)*n` -/
 def P6151832014200190357.Spec : Prop :=
   ∀ n, (P6151832014200190357.a n : ℤ) = A165457 n
-
-/-- Found by the tactic `unfold_ring`. -/
-theorem P6151832014200190357.correct : P6151832014200190357.Spec := by
-  sequence_tactic Tactics.unfold_ring [A165457] [A165457.P6151832014200190357.a, A165457.P13720265036898358956.a] []
 
 end A165457
 

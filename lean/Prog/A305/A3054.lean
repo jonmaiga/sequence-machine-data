@@ -5946,7 +5946,7 @@ end A305464.P17878410700206614757
 
 The programs for A305465, the canonical program `A305465.P6573370653302828676` is in `Seq.B000.C045`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A305465 has offset 0).
 
-The definition of A305465 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A305465 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A305465.anchor (n : ℕ) : (A305465 n : ℚ) = ∑ k ∈ Finset.range ((⌊(n : ℚ) / 2⌋ : ℤ) + 1).toNat, (Nat.factorial ((n : ℤ) - (k : ℤ)).toNat : ℚ) / (Nat.factorial k : ℚ) * (Nat.choose ((n : ℤ) - (k : ℤ)).toNat k : ℚ) * (n : ℚ) ^ ((n : ℤ) - (2 * k : ℤ) : ℤ)` in `Proof.A305.A305465`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A305465.P6573370653302828676
@@ -6076,7 +6076,7 @@ end A305466.P8640884457862801134
 
 The programs for A305467, the canonical program `A305467.P16360463703757136734` is in `Seq.B000.C045`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A305467 has offset 0).
 
-The definition of A305467 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A305467 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A305467.anchor (n : ℕ) : (A305467 n : ℚ) = ∑ k ∈ Finset.range ((⌊(n : ℚ) / 2⌋ : ℤ) + 1).toNat, (Nat.factorial ((n : ℤ) - (k : ℤ)).toNat : ℚ) / (Nat.factorial k : ℚ) * (Nat.choose ((n : ℤ) - (k : ℤ)).toNat k : ℚ) * (n : ℚ) ^ ((n : ℤ) - (2 * k : ℤ) : ℤ) * ((-1) ^ k : ℚ)` in `Proof.A305.A305467`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A305467.P16360463703757136734

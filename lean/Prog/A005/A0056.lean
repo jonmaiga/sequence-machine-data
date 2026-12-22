@@ -6530,10 +6530,6 @@ namespace A005665
 def P10540171653317630299.Spec : Prop :=
   ∀ n, P10540171653317630299.a n = A005665 n
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P10540171653317630299.correct : P10540171653317630299.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A005665] [A005665.P10540171653317630299.a, A005665.P9211530614761677807.a] [A002530, A002530.P2191391178083288675.a, A016116, A016116.P661627231399665482.a]
-
 end A005665
 
 /-!
@@ -7078,7 +7074,7 @@ end A005666
 
 The programs for A005667, the canonical program `A005667.P11209746265413363693` is in `Seq.B000.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A005667 has offset 0).
 
-The definition of A005667 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A005667 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A005667.anchor (n : ℕ) : (A005667 n : ℝ) = if n = 0 then 1 else (GenContFract.of (√10 : ℝ)).nums (n - 1)` in `Proof.A005.A005667`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A005667.P12893539094835293863
@@ -7558,7 +7554,7 @@ end A005667
 
 The programs for A005668, the canonical program `A005668.P16454621697673047627` is in `Seq.B000.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A005668 has offset 0).
 
-The definition of A005668 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A005668 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A005668.anchor (n : ℕ) : (A005668 n : ℝ) = if n = 0 then 0 else (GenContFract.of (√10 : ℝ)).dens (n - 1)` in `Proof.A005.A005668`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A005668.P8459310559340062769
@@ -8475,7 +8471,7 @@ end A005671
 
 The programs for A005672, the canonical program `A005672.P11807324410083037504` is in `Seq.B001.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A005672 has offset 0).
 
-The definition of A005672 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A005672 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A005672.anchor (n : ℕ) : (A005672 n : ℚ) = (A000045 (n + 1) : ℚ) - (2 : ℚ) ^ (⌊(n : ℚ) / 2⌋ : ℤ)` in `Proof.A005.A005672`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A005672.P11807324410083037504
@@ -9152,10 +9148,6 @@ namespace A005673
 def P10202124001050092749.Spec : Prop :=
   ∀ n, P10202124001050092749.a n = A005673 n
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P10202124001050092749.correct : P10202124001050092749.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A005673] [A005673.P10202124001050092749.f1, A005673.P10202124001050092749.a, A005673.P16604126683258611025.a] [A016116, A016116.P661627231399665482.a, A028892, A028892.P5173531447932648388.a]
-
 end A005673
 
 /-! ## A005673.P1701007733389306359
@@ -9362,10 +9354,6 @@ namespace A005673
 def P13897336842017911600.Spec : Prop :=
   ∀ n, P13897336842017911600.a n = A005673 n
 
-/-- Found by the tactic `window7_closers_references`. -/
-theorem P13897336842017911600.correct : P13897336842017911600.Spec := by
-  sequence_tactic Tactics.window7_closers_references [A005673] [A005673.P13897336842017911600.f1, A005673.P13897336842017911600.a, A005673.P16604126683258611025.a] [A000045, A000045.P11838749114346432762.a, A016116, A016116.P661627231399665482.a]
-
 end A005673
 
 /-! ## A005673.P12536546113028184422
@@ -9388,10 +9376,6 @@ namespace A005673
 /-- `A000045(n+1)+A174959(n)-A016116(n)` -/
 def P12536546113028184422.Spec : Prop :=
   ∀ n, P12536546113028184422.a n = A005673 n
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P12536546113028184422.correct : P12536546113028184422.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A005673] [A005673.P12536546113028184422.a, A005673.P16604126683258611025.a] [A000045, A000045.P11838749114346432762.a, A016116, A016116.P661627231399665482.a, A174959, A174959.P10307397227822754556.a]
 
 end A005673
 

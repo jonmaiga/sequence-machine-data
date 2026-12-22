@@ -48,6 +48,7 @@ import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
+import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B002.C000
 import Seq.B002.C001
@@ -1285,7 +1286,7 @@ end A110913.P11030674673827631491
 /-!
 # A110914: "Self-convolution mod 3" of central Delannoy numbers (see comment).
 
-The programs for A110914, the canonical program `A110914.P2878250641217037902` is in `Seq.B002.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A110914 has offset 0).
+The programs for A110914, the canonical program `A110914.P2878250641217037902` is in `Seq.B002.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A110914 has offset 0).
 
 The definition of A110914 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 313 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1344,7 +1345,7 @@ end A110914
 
 `A120880(floor((3*n+1)/2))-a(n-1)` with `a(0)=1`
 
-The canonical program, it is in `Seq.B002.C003`.
+The canonical program, it is in `Seq.B002.C002`.
 -/
 
 namespace A110914

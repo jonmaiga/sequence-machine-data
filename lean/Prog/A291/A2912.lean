@@ -25,6 +25,7 @@ import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C025
+import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C030
 import Seq.B000.C031
@@ -51,6 +52,7 @@ import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
+import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C011
 import Seq.B001.C012
@@ -1212,7 +1214,7 @@ end A291214.P12485871280625261459
 /-!
 # A291217: p-INVERT of (0,1,0,1,0,1,...), where p(S) = 1 - S^3.
 
-The programs for A291217, the canonical program `A291217.P13446228285650434809` is in `Seq.B000.C043`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A291217 has offset 0).
+The programs for A291217, the canonical program `A291217.P13446228285650434809` is in `Seq.B000.C044`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A291217 has offset 0).
 
 The definition of A291217 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1248,7 +1250,7 @@ end A291217
 
 `3*a(n-2)+a(n-3)-3*a(n-4)+a(n-6)` with `a(0)=0, a(1)=0, a(2)=1, a(3)=0, a(4)=3, a(5)=1`
 
-The canonical program, it is in `Seq.B000.C043`.
+The canonical program, it is in `Seq.B000.C044`.
 -/
 
 namespace A291217
@@ -1266,7 +1268,7 @@ end A291217
 /-!
 # A291218: p-INVERT of (0,1,0,1,0,1,...), where p(S) = 1 - S^5.
 
-The programs for A291218, the canonical program `A291218.P11838210316734849036` is in `Seq.B000.C043`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A291218 has offset 0).
+The programs for A291218, the canonical program `A291218.P11838210316734849036` is in `Seq.B000.C044`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A291218 has offset 0).
 
 The definition of A291218 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1275,7 +1277,7 @@ The definition of A291218 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf(x^4/(1-5x^2+10x^4-x^5-10x^6+5x^8-x^10))`
 
-The canonical program, it is in `Seq.B000.C043`.
+The canonical program, it is in `Seq.B000.C044`.
 -/
 
 namespace A291218
@@ -1385,7 +1387,7 @@ end A291218
 /-!
 # A291219: p-INVERT of (0,1,0,1,0,1,...), where p(S) = 1 - S - S^3.
 
-The programs for A291219, the canonical program `A291219.P16080745392311339289` is in `Seq.B000.C043`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A291219 has offset 0).
+The programs for A291219, the canonical program `A291219.P16080745392311339289` is in `Seq.B000.C044`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A291219 has offset 0).
 
 The definition of A291219 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1394,7 +1396,7 @@ The definition of A291219 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1-x^2+x^4)/(1-x-3x^2+x^3+3x^4-x^5-x^6))`
 
-The canonical program, it is in `Seq.B000.C043`.
+The canonical program, it is in `Seq.B000.C044`.
 -/
 
 namespace A291219
@@ -1458,7 +1460,7 @@ end A291219
 /-!
 # A291220: p-INVERT of (0,1,0,1,0,1,...), where p(S) = 1 - S - S^4.
 
-The programs for A291220, the canonical program `A291220.P13056496774508540880` is in `Seq.B000.C043`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A291220 has offset 0).
+The programs for A291220, the canonical program `A291220.P13056496774508540880` is in `Seq.B000.C044`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A291220 has offset 0).
 
 The definition of A291220 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1467,7 +1469,7 @@ The definition of A291220 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1-3x^2+x^3+3x^4-x^6)/(1-x-4x^2+3x^3+5x^4-3x^5-4x^6+x^7+x^8))`
 
-The canonical program, it is in `Seq.B000.C043`.
+The canonical program, it is in `Seq.B000.C044`.
 -/
 
 namespace A291220
@@ -1531,7 +1533,7 @@ end A291220
 /-!
 # A291221: p-INVERT of (0,1,0,1,0,1,...), where p(S) = 1 - S^3 - S^6.
 
-The programs for A291221, the canonical program `A291221.P12795746862740236842` is in `Seq.B000.C043`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A291221 has offset 0).
+The programs for A291221, the canonical program `A291221.P12795746862740236842` is in `Seq.B000.C044`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A291221 has offset 0).
 
 The definition of A291221 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1540,7 +1542,7 @@ The definition of A291221 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((x^2-3x^4+x^5+3x^6-x^8)/(1-6x^2-x^3+15x^4+3x^5-21x^6-3x^7+15x^8+x^9-6x^10+x^12))`
 
-The canonical program, it is in `Seq.B000.C043`.
+The canonical program, it is in `Seq.B000.C044`.
 -/
 
 namespace A291221
@@ -1558,7 +1560,7 @@ end A291221
 /-!
 # A291222: p-INVERT of (0,1,0,1,0,1,...), where p(S) = 1 - S^2 - S^3.
 
-The programs for A291222, the canonical program `A291222.P11689937323694049453` is in `Seq.B000.C043`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A291222 has offset 0).
+The programs for A291222, the canonical program `A291222.P11689937323694049453` is in `Seq.B000.C044`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A291222 has offset 0).
 
 The definition of A291222 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1594,7 +1596,7 @@ end A291222
 
 `4*a(n-2)+a(n-3)-4*a(n-4)+a(n-6)` with `a(0)=0, a(1)=1, a(2)=1, a(3)=3, a(4)=5, a(5)=9`
 
-The canonical program, it is in `Seq.B000.C043`.
+The canonical program, it is in `Seq.B000.C044`.
 -/
 
 namespace A291222
@@ -1681,7 +1683,7 @@ end A291222
 /-!
 # A291223: p-INVERT of (0,1,0,1,0,1,...), where p(S) = 1 - S^3 - S^4.
 
-The programs for A291223, the canonical program `A291223.P15885799732568309039` is in `Seq.B000.C043`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A291223 has offset 0).
+The programs for A291223, the canonical program `A291223.P15885799732568309039` is in `Seq.B000.C044`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A291223 has offset 0).
 
 The definition of A291223 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1690,7 +1692,7 @@ The definition of A291223 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((x^2+x^3-x^4)/(1-4x^2-x^3+5x^4+x^5-4x^6+x^8))`
 
-The canonical program, it is in `Seq.B000.C043`.
+The canonical program, it is in `Seq.B000.C044`.
 -/
 
 namespace A291223
@@ -1708,7 +1710,7 @@ end A291223
 /-!
 # A291224: p-INVERT of (0,1,0,1,0,1,...), where p(S) = (1 - S)^4.
 
-The programs for A291224, the canonical program `A291224.P2409792946780941653` is in `Seq.B000.C043`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A291224 has offset 0).
+The programs for A291224, the canonical program `A291224.P2409792946780941653` is in `Seq.B000.C044`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A291224 has offset 0).
 
 The definition of A291224 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1717,7 +1719,7 @@ The definition of A291224 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((4-6x-8x^2+11x^3+8x^4-6x^5-4x^6)/(1-4x+2x^2+8x^3-5x^4-8x^5+2x^6+4x^7+x^8))`
 
-The canonical program, it is in `Seq.B000.C043`.
+The canonical program, it is in `Seq.B000.C044`.
 -/
 
 namespace A291224
@@ -1758,7 +1760,7 @@ end A291224
 /-!
 # A291225: p-INVERT of (0,1,0,1,0,1,...), where p(S) = (1 - S)^5.
 
-The programs for A291225, the canonical program `A291225.P1227729506554944953` is in `Seq.B000.C043`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A291225 has offset 0).
+The programs for A291225, the canonical program `A291225.P1227729506554944953` is in `Seq.B000.C044`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A291225 has offset 0).
 
 The definition of A291225 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1767,7 +1769,7 @@ The definition of A291225 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((5-10x-10x^2+25x^3+11x^4-25x^5-10x^6+10x^7+5x^8)/(1-5x+5x^2+10x^3-15x^4-11x^5+15x^6+10x^7-5x^8-5x^9-x^10))`
 
-The canonical program, it is in `Seq.B000.C043`.
+The canonical program, it is in `Seq.B000.C044`.
 -/
 
 namespace A291225

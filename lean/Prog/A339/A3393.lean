@@ -8681,7 +8681,7 @@ end A339383.P2263721022530015099
 /-!
 # A339384: a(n) = Sum_{k=1..n} (lcm(n,k)/gcd(n,k) mod n).
 
-The programs for A339384, the canonical program `A339384.P8112757450954495595` is in `Seq.B005.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A339384 has offset 1).
+The programs for A339384, the canonical program `A339384.P8112757450954495595` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A339384 has offset 1).
 
 The definition of A339384 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -8690,7 +8690,7 @@ The definition of A339384 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A056789(n+1)-(n+1)*∑{#}[n, floor((#+1)/gcd(n+1, #+1)²)]`
 
-The canonical program, it is in `Seq.B005.C002`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A339384

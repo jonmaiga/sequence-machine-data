@@ -8231,17 +8231,25 @@ end A161380
 /-!
 # A161381: Triangle read by rows: T(n,k) = n!*2^k/(n-k)! (n >= 0, 0 <= k <= n).
 
-The programs for A161381, the canonical program `A161381.P1115396176734112531` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A161381 has offset 0).
+The programs for A161381, the canonical program `A161381.P5107839994217550215` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A161381 has offset 0).
 
-The definition of A161381 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A161381 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A161381.anchor (n : ℕ) : (A161381 n : ℚ) = (Nat.factorial (SequenceMachineLib.triRow n) * 2 ^ SequenceMachineLib.triCol n : ℚ) / (Nat.factorial ((SequenceMachineLib.triRow n : ℤ) - (SequenceMachineLib.triCol n : ℤ)).toNat : ℚ)` in `Proof.A161.A161381`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A161381.P1115396176734112531
 
 `2*col(n)*T(n-1,k-1)+T(n-1,k)` with `a(0)=1`
-
-The canonical program, it is in `Seq.B000.C028`.
 -/
+
+namespace A161381.P1115396176734112531
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  2 * SequenceMachineLib.triCol n * SequenceMachineLib.triUpLeft a n + SequenceMachineLib.triUp a n
+
+end
+
+end A161381.P1115396176734112531
 
 namespace A161381
 
@@ -8249,28 +8257,14 @@ namespace A161381
 def P1115396176734112531.Spec : Prop :=
   ∀ n, (P1115396176734112531.a n : ℤ) = A161381 n
 
-theorem P1115396176734112531.correct : P1115396176734112531.Spec := by
-  intro n
-  simp only [A161381]
-
 end A161381
 
 /-! ## A161381.P5107839994217550215
 
 `row(n)!*2^col(n)/(row(n)-col(n))!`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C028`.
 -/
-
-namespace A161381.P5107839994217550215
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Nat.factorial (SequenceMachineLib.triRow n) * 2 ^ SequenceMachineLib.triCol n : ℚ) / (Nat.factorial ((SequenceMachineLib.triRow n : ℤ) - (SequenceMachineLib.triCol n : ℤ)).toNat : ℚ)
-
-end
-
-end A161381.P5107839994217550215
 
 namespace A161381
 

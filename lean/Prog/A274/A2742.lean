@@ -3637,10 +3637,6 @@ namespace A274230
 def P1658801625442961235.Spec : Prop :=
   ∀ n, P1658801625442961235.a n = A274230 n
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P1658801625442961235.correct : P1658801625442961235.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A274230] [A274230.P1658801625442961235.a, A274230.P17892329975754457581.a] [A016116, A016116.P661627231399665482.a, A027556, A027556.P13941062591336109548.a, A027383, A027383.P10469167402787846246.a]
-
 end A274230
 
 /-! ## A274230.P4635450052645065391
@@ -8490,7 +8486,7 @@ end A274292.P12266891303430707296
 
 The programs for A274294, the canonical program `A274294.P16307466046688447694` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A274294 has offset 0).
 
-The definition of A274294 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A274294 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A274294.anchor (n : ℕ) : (A274294 n : ℚ) = (1 + (n + 1) ^ 2 + Nat.factorial n : ℚ) + ∑ k ∈ Finset.range (((n : ℤ) - 1 - 1 : ℤ) + 1).toNat, (Nat.choose n (k + 1) * Nat.factorial n : ℚ) / (Nat.factorial ((n : ℤ) - (k + 1 : ℤ)).toNat : ℚ)` in `Proof.A274.A274294`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A274294.P16307466046688447694

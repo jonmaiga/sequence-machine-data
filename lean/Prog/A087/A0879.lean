@@ -39,6 +39,7 @@ import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
+import Seq.B000.C049
 import Seq.B000.C050
 import Seq.B000.C051
 import Seq.B001.C000
@@ -368,7 +369,7 @@ end A087905
 
 The programs for A087906, the canonical program `A087906.P17808254735741889180` is in `Seq.B000.C016`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A087906 has offset 1).
 
-The definition of A087906 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A087906 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A087906.anchor (n : ℕ) : (A087906 (n + 1) : ℚ) = ∑ d ∈ Nat.divisors (n + 1 : ℕ), (Nat.factorial n : ℚ) / (Nat.factorial ((d : ℤ) - 1).toNat : ℚ)` in `Proof.A087.A087906`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A087906.P17808254735741889180
@@ -1006,7 +1007,7 @@ end A087908
 
 The programs for A087909, the canonical program `A087909.P16712763867366152426` is in `Seq.B000.C016`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A087909 has offset 1).
 
-The definition of A087909 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A087909 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A087909.anchor (n : ℕ) : (A087909 (n + 1) : ℚ) = ∑ d ∈ Nat.divisors (n + 1 : ℕ), ((n + 1 : ℚ) / (d : ℚ)) ^ ((d : ℤ) - 1 : ℤ)` in `Proof.A087.A087909`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A087909.P16712763867366152426
@@ -5516,10 +5517,6 @@ namespace A087945
 def P872459813753844356.Spec : Prop :=
   ∀ n, P872459813753844356.a n = A087945 n
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P872459813753844356.correct : P872459813753844356.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A087945] [A087945.P872459813753844356.a, A087945.P2016420805091376533.a] [A000079, A000079.P10855139691139572931.a, A099780, A099780.P3300022809467527779.a]
-
 end A087945
 
 /-! ## A087945.P4381916746082084453
@@ -5653,10 +5650,6 @@ namespace A087945
 /-- `Δ[(A099780(n)+A001835(n))/2]` -/
 def P14054946887633687725.Spec : Prop :=
   ∀ n, P14054946887633687725.a n = (A087945 n : ℚ)
-
-/-- Found by the tactic `common_recurrence`. -/
-theorem P14054946887633687725.correct : P14054946887633687725.Spec := by
-  sequence_tactic Tactics.common_recurrence [A087945] [A087945.P14054946887633687725.f1, A087945.P14054946887633687725.a, A087945.P2016420805091376533.a] [A001835, A001835.P17952656133348368422.a, A099780, A099780.P3300022809467527779.a] {expansion := "canonical", numerator := [1, -2, -1], denominator := [1, -6, 9, -2], common := [1, -6, 9, -2], part := [1, -6, 9, -2], cofactor := [1], base := 3, partial_sum := 0, terms := [[[0, 0], [1, -4, 1], [1, -2], 0, 0, [2, 1, 2]], [[0, 0], [1, -4, 1], [1, -2], 1, 0, [2, 1, 2]], [[0, 0, 0], [1, -6, 9, -2], [1], 0, 0, [3, 1, 2, 3]], [[0, 0, 0], [1, -6, 9, -2], [1], 1, 0, [3, 1, 2, 3]]]}
 
 end A087945
 
@@ -5896,10 +5889,6 @@ namespace A087946
 /-- `∑[A099780(n)]+1-2^n` -/
 def P16006806217013748319.Spec : Prop :=
   ∀ n, P16006806217013748319.a n = A087946 n
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P16006806217013748319.correct : P16006806217013748319.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A087946] [A087946.P16006806217013748319.f1, A087946.P16006806217013748319.a, A087946.P16651520507731107330.a] [A099780, A099780.P3300022809467527779.a]
 
 end A087946
 
@@ -6205,10 +6194,6 @@ namespace A087946
 /-- `∑[A099780(n)]+1-A000079(n)` -/
 def P8309132912143474060.Spec : Prop :=
   ∀ n, P8309132912143474060.a n = A087946 n
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P8309132912143474060.correct : P8309132912143474060.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A087946] [A087946.P8309132912143474060.f1, A087946.P8309132912143474060.a, A087946.P16651520507731107330.a] [A000079, A000079.P10855139691139572931.a, A099780, A099780.P3300022809467527779.a]
 
 end A087946
 

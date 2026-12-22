@@ -2741,7 +2741,7 @@ end A103212.P4581923306921417056
 
 The programs for A103213, the canonical program `A103213.P3348496989091277048` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A103213 has offset 1).
 
-The definition of A103213 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A103213 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A103213.anchor (n : ℕ) : (A103213 (n + 1) : ℚ) = (Nat.factorial (n + 1) : ℚ) * (∑ k ∈ Finset.range (n + 1), (Nat.choose (n + 1) (k + 1) : ℚ) / (k + 1 : ℚ))` in `Proof.A103.A103213`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A103213.P3348496989091277048

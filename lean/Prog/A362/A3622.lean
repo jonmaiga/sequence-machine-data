@@ -3303,7 +3303,7 @@ end A362279
 
 The programs for A362281, the canonical program `A362281.P1162838853747654964` is in `Seq.B000.C049`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A362281 has offset 0).
 
-The definition of A362281 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A362281 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A362281.anchor (n : ℕ) : (A362281 n : ℚ) = (Nat.factorial n : ℚ) * (∑ k ∈ Finset.range ((⌊(n : ℚ) / 2⌋ : ℤ) + 1).toNat, (n ^ k * Nat.choose ((n : ℤ) - (k : ℤ)).toNat k : ℚ) / (Nat.factorial ((n : ℤ) - (k : ℤ)).toNat : ℚ))` in `Proof.A362.A362281`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A362281.P1162838853747654964
@@ -3349,7 +3349,7 @@ end A362281
 
 The programs for A362282, the canonical program `A362282.P13585919489129666032` is in `Seq.B000.C049`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A362282 has offset 0).
 
-The definition of A362282 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A362282 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A362282.anchor (n : ℕ) : (A362282 n : ℚ) = (Nat.factorial n : ℚ) * (∑ k ∈ Finset.range ((⌊(n : ℚ) / 2⌋ : ℤ) + 1).toNat, ((-(n : ℤ)) ^ k * (Nat.choose ((n : ℤ) - (k : ℤ)).toNat k : ℤ) : ℚ) / (Nat.factorial ((n : ℤ) - (k : ℤ)).toNat : ℚ))` in `Proof.A362.A362282`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A362282.P13585919489129666032

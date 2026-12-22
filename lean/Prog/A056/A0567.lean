@@ -22,7 +22,6 @@ import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
-import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C029
 import Seq.B000.C030
@@ -8251,17 +8250,25 @@ end A056788
 /-!
 # A056789: a(n) = Sum_{k=1..n} lcm(k,n)/gcd(k,n).
 
-The programs for A056789, the canonical program `A056789.P13500359394840350623` is in `Seq.B004.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A056789 has offset 1).
+The programs for A056789, the canonical program `A056789.P7867040879895707829` is in `Seq.B000.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A056789 has offset 1).
 
-The definition of A056789 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A056789 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A056789.anchor (n : ℕ) : (A056789 (n + 1) : ℚ) = ∑ k ∈ Finset.range (n + 1), (Nat.lcm (k + 1) (n + 1) : ℚ) / (Nat.gcd (k + 1) (n + 1) : ℚ)` in `Proof.A056.A056789`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A056789.P13500359394840350623
 
 `(A068963(n+1)+1)/2`
-
-The canonical program, it is in `Seq.B004.C000`.
 -/
+
+namespace A056789.P13500359394840350623
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A068963 (n + 1) + 1 : ℚ) / 2
+
+end
+
+end A056789.P13500359394840350623
 
 namespace A056789
 
@@ -8275,21 +8282,8 @@ end A056789
 
 `∑{#}[n, lcm(#+1, n+1)/gcd(#+1, n+1)]`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C011`.
 -/
-
-namespace A056789.P7867040879895707829
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1), (Nat.lcm (k + 1) (n + 1) : ℚ) / (Nat.gcd (k + 1) (n + 1) : ℚ)
-
-end
-
-end A056789.P7867040879895707829
 
 namespace A056789
 

@@ -70,6 +70,7 @@ import Seq.B002.C006
 import Seq.B002.C007
 import Seq.B002.C008
 import Seq.B003.C000
+import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C004
@@ -10354,27 +10355,17 @@ end A193281.P4507533530310733962
 /-!
 # A193282: a(n) = (n!/floor(n/2)!)^2.
 
-The programs for A193282, the canonical program `A193282.P14628151566617801030` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193282 has offset 0).
+The programs for A193282, the canonical program `A193282.P8444453513005993310` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193282 has offset 0).
 
-The definition of A193282 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A193282 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A193282.anchor (n : ℕ) : (A193282 n : ℚ) = ((Nat.factorial n : ℚ) / (Nat.factorial ⌊(n : ℚ) / 2⌋.toNat : ℚ)) ^ 2` in `Proof.A193.A193282`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A193282.P8444453513005993310
 
 `(n!/floor(n/2)!)²`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C032`.
 -/
-
-namespace A193282.P8444453513005993310
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ((Nat.factorial n : ℚ) / (Nat.factorial ⌊(n : ℚ) / 2⌋.toNat : ℚ)) ^ 2
-
-end
-
-end A193282.P8444453513005993310
 
 namespace A193282
 
@@ -10387,19 +10378,23 @@ end A193282
 /-! ## A193282.P14628151566617801030
 
 `A081125(n)²`
-
-The canonical program, it is in `Seq.B001.C009`.
 -/
+
+namespace A193282.P14628151566617801030
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A081125 n ^ 2
+
+end
+
+end A193282.P14628151566617801030
 
 namespace A193282
 
 /-- `A081125(n)²` -/
 def P14628151566617801030.Spec : Prop :=
   ∀ n, P14628151566617801030.a n = A193282 n
-
-theorem P14628151566617801030.correct : P14628151566617801030.Spec := by
-  intro n
-  simp only [A193282]
 
 end A193282
 

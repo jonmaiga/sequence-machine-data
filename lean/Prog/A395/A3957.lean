@@ -121,7 +121,7 @@ end A395700
 /-!
 # A395701: Triangle read by rows: T(n, k) = binomial(n, k) * k^k.
 
-The programs for A395701, the canonical program `A395701.P16713284021052508335` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395701 has offset 0).
+The programs for A395701, the canonical program `A395701.P16713284021052508335` is in `Seq.B000.C053`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395701 has offset 0).
 
 The definition of A395701 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `C(row(n), col(n))*col(n)^col(n)` (program `A395701.P16713284021052508335`, by `A395701.P16713284021052508335.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -130,7 +130,7 @@ The definition of A395701 is `verified`: the Lean definition is proven equivalen
 
 `C(row(n), col(n))*col(n)^col(n)`
 
-The canonical program, it is in `Seq.B000.C052`.
+The canonical program, it is in `Seq.B000.C053`.
 -/
 
 namespace A395701
@@ -1262,7 +1262,7 @@ end A395726.P10352436272724436727
 /-!
 # A395735: Expansion of (Sum_{k>=0} binomial(5*k,k) * x^k)^4.
 
-The programs for A395735, the canonical program `A395735.P5281444884193598993` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395735 has offset 0).
+The programs for A395735, the canonical program `A395735.P5281444884193598993` is in `Seq.B000.C053`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395735 has offset 0).
 
 The definition of A395735 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1271,7 +1271,7 @@ The definition of A395735 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{#}[n, 4^#*C(#+2, 2)*C(5*n+3, n-#)]`
 
-The canonical program, it is in `Seq.B000.C052`.
+The canonical program, it is in `Seq.B000.C053`.
 -/
 
 namespace A395735
@@ -1289,7 +1289,7 @@ end A395735
 /-!
 # A395736: Expansion of (Sum_{k>=0} binomial(5*k,k) * x^k)^5.
 
-The programs for A395736, the canonical program `A395736.P794965471441195686` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395736 has offset 0).
+The programs for A395736, the canonical program `A395736.P794965471441195686` is in `Seq.B000.C053`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395736 has offset 0).
 
 The definition of A395736 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1298,7 +1298,7 @@ The definition of A395736 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{#}[n, 4^#*C(#+3, 3)*C(5*n+4, n-#)]`
 
-The canonical program, it is in `Seq.B000.C052`.
+The canonical program, it is in `Seq.B000.C053`.
 -/
 
 namespace A395736
@@ -1758,7 +1758,7 @@ end A395762.P12008488208035033745
 /-!
 # A395764: First column of the triangular array with T(0, m) = m! and T(n, m) = T(n - 1, m + 3) - 2*T(n - 1, m + 2) + T(n - 1, m + 1).
 
-The programs for A395764, the canonical program `A395764.P2673545311112463722` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395764 has offset 0).
+The programs for A395764, the canonical program `A395764.P2673545311112463722` is in `Seq.B000.C053`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395764 has offset 0).
 
 The definition of A395764 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1767,7 +1767,7 @@ The definition of A395764 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{#}[2*n, (-1)^#*C(2*n, #)*(3*n-#)!]`
 
-The canonical program, it is in `Seq.B000.C052`.
+The canonical program, it is in `Seq.B000.C053`.
 -/
 
 namespace A395764
@@ -1877,7 +1877,7 @@ end A395764
 /-!
 # A395765: First column of the triangular array with T(0, m) = m! and T(n, m) = T(n - 1, m + 3) - T(n - 1, m + 2).
 
-The programs for A395765, the canonical program `A395765.P4578919165227301791` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395765 has offset 0).
+The programs for A395765, the canonical program `A395765.P4578919165227301791` is in `Seq.B000.C053`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395765 has offset 0).
 
 The definition of A395765 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1886,7 +1886,7 @@ The definition of A395765 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{#}[n, (-1)^#*C(n, #)*(3*n-#)!]`
 
-The canonical program, it is in `Seq.B000.C052`.
+The canonical program, it is in `Seq.B000.C053`.
 -/
 
 namespace A395765
@@ -2023,7 +2023,7 @@ end A395766
 /-!
 # A395767: Minimal value of p(1) + Sum_{i=2...n} p(i-1)*p(i), as p ranges over all permutations of powers of 2 {1,2,4,...,2^(n-1)}.
 
-The programs for A395767, the canonical program `A395767.P11376683604113877630` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395767 has offset 1).
+The programs for A395767, the canonical program `A395767.P11376683604113877630` is in `Seq.B000.C053`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395767 has offset 1).
 
 The definition of A395767 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2032,7 +2032,7 @@ The definition of A395767 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+x-2x^2+2x^3)/(1-2x-4x^2+8x^3))`
 
-The canonical program, it is in `Seq.B000.C052`.
+The canonical program, it is in `Seq.B000.C053`.
 -/
 
 namespace A395767
@@ -2614,7 +2614,7 @@ end A395769.P6194955749419262220
 /-!
 # A395770: Minimal value of Sum_{i=1..n-1} p(i)*p(i+1), as p ranges over all permutations of powers of 2 {1,2,4,...,2^(n-1)}.
 
-The programs for A395770, the canonical program `A395770.P6015351463328075151` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395770 has offset 1).
+The programs for A395770, the canonical program `A395770.P6015351463328075151` is in `Seq.B000.C053`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395770 has offset 1).
 
 The definition of A395770 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2623,7 +2623,7 @@ The definition of A395770 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((2x+2x^2-2x^3)/(1-2x-4x^2+8x^3))`
 
-The canonical program, it is in `Seq.B000.C052`.
+The canonical program, it is in `Seq.B000.C053`.
 -/
 
 namespace A395770

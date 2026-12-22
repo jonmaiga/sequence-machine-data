@@ -2996,7 +2996,7 @@ end A390828
 
 The programs for A390830, the canonical program `A390830.P3397939968715044357` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A390830 has offset 0).
 
-The definition of A390830 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A390830 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A390830.anchor (n : ℕ) : (A390830 n : ℚ) = ∑ k ∈ Finset.range ((⌊(n : ℚ) / 4⌋ : ℤ) + 1).toNat, (2 ^ k : ℚ) * (3 : ℚ) ^ ((n : ℤ) - (3 * k : ℤ) : ℤ) * (Nat.choose ((n : ℤ) - (2 * k : ℤ)).toNat k : ℚ) * (Nat.choose ((n : ℤ) - (3 * k : ℤ)).toNat k : ℚ)` in `Proof.A390.A390830`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A390830.P3397939968715044357

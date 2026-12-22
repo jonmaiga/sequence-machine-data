@@ -50,6 +50,7 @@ import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
+import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C013
@@ -4740,7 +4741,7 @@ end A087349
 
 The programs for A087350, the canonical program `A087350.P3628797350260084741` is in `Seq.B000.C016`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A087350 has offset 0).
 
-The definition of A087350 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A087350 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A087350.anchor (n : ℕ) : (A087350 n : ℚ) = ∑ k ∈ Finset.range (n + 1), (Nat.factorial (3 * n) : ℚ) / (Nat.factorial (3 * k) : ℚ)` in `Proof.A087.A087350`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A087350.P3628797350260084741

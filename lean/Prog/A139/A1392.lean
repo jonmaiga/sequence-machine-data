@@ -244,7 +244,7 @@ end A139208.P14381081136104494825
 /-!
 # A139209: Fibonacci bisection minus powers of 2.
 
-The programs for A139209, the canonical program `A139209.P15313262022134198685` is in `Seq.B001.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139209 has offset 0).
+The programs for A139209, the canonical program `A139209.P15313262022134198685` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139209 has offset 0).
 
 The definition of A139209 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -307,7 +307,7 @@ end A139209
 
 `A001906(n)-A000079(n)`
 
-The canonical program, it is in `Seq.B001.C007`.
+The canonical program, it is in `Seq.B001.C006`.
 -/
 
 namespace A139209
@@ -396,10 +396,6 @@ namespace A139209
 /-- `A028892(2*n)` -/
 def P8391826387040104919.Spec : Prop :=
   ∀ n, P8391826387040104919.a n = A139209 n
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P8391826387040104919.correct : P8391826387040104919.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A139209] [A139209.P8391826387040104919.a, A139209.P15313262022134198685.a] [A000079, A000079.P10855139691139572931.a, A001906, A001906.P15149022156944616941.a, A028892, A028892.P5173531447932648388.a]
 
 end A139209
 
@@ -4080,7 +4076,7 @@ end A139240
 /-!
 # A139241: Second differences of Mersenne numbers A001348.
 
-The programs for A139241, the canonical program `A139241.P6866391477972766217` is in `Seq.B001.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139241 has offset 1).
+The programs for A139241, the canonical program `A139241.P6866391477972766217` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139241 has offset 1).
 
 The definition of A139241 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4089,7 +4085,7 @@ The definition of A139241 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `2^A000040(n+3)-2^(A000040(n+2)+1)+2^A000040(n+1)`
 
-The canonical program, it is in `Seq.B001.C007`.
+The canonical program, it is in `Seq.B001.C006`.
 -/
 
 namespace A139241
@@ -7127,7 +7123,7 @@ end A139260
 /-!
 # A139261: Triangle read by rows: row n lists the first n digits of the decimal expansion of Euler's constant (or Euler-Mascheroni constant) gamma.
 
-The programs for A139261, the canonical program `A139261.P3950349203648259578` is in `Seq.B001.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139261 has offset 1).
+The programs for A139261, the canonical program `A139261.P3950349203648259578` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139261 has offset 1).
 
 The definition of A139261 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 5150 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -7218,7 +7214,7 @@ end A139261
 
 `A139260(n-C(∑[char[∑[n]]], 2))%10`
 
-The canonical program, it is in `Seq.B001.C007`.
+The canonical program, it is in `Seq.B001.C006`.
 -/
 
 namespace A139261
@@ -14380,7 +14376,7 @@ end A139285.P9692554922005324125
 /-!
 # A139286: a(n) = 2^(2*prime(n) - 1).
 
-The programs for A139286, the canonical program `A139286.P12577153074327504876` is in `Seq.B001.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139286 has offset 1).
+The programs for A139286, the canonical program `A139286.P12577153074327504876` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139286 has offset 1).
 
 The definition of A139286 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A139286.anchor (n : ℕ) : (A139286 (n + 1) : ℚ) = (2 : ℚ) ^ (2 * A000040 (n + 1) - 1 : ℤ)` in `Proof.A139.A139286`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -14389,7 +14385,7 @@ The definition of A139286 is `verified`: an anchor theorem with a hand-written p
 
 `2^(2*A000040(n+1)-1)`
 
-The canonical program, it is in `Seq.B001.C007`.
+The canonical program, it is in `Seq.B001.C006`.
 -/
 
 namespace A139286
@@ -14523,7 +14519,7 @@ end A139286
 /-!
 # A139287: 2^(2p - 1) - 1, where p is prime.
 
-The programs for A139287, the canonical program `A139287.P4910979662490283619` is in `Seq.B001.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139287 has offset 1).
+The programs for A139287, the canonical program `A139287.P4910979662490283619` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139287 has offset 1).
 
 The definition of A139287 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -14532,7 +14528,7 @@ The definition of A139287 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `2^(2*A000040(n+1)-1)-1`
 
-The canonical program, it is in `Seq.B001.C007`.
+The canonical program, it is in `Seq.B001.C006`.
 -/
 
 namespace A139287
@@ -15056,7 +15052,7 @@ end A139290
 /-!
 # A139291: a(n) = 2^(2*prime(n) - 3) - 1.
 
-The programs for A139291, the canonical program `A139291.P11107298672915545374` is in `Seq.B001.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139291 has offset 1).
+The programs for A139291, the canonical program `A139291.P11107298672915545374` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139291 has offset 1).
 
 The definition of A139291 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A139291.anchor (n : ℕ) : (A139291 (n + 1) : ℚ) = (2 : ℚ) ^ (2 * A000040 (n + 1) - 3 : ℤ) - 1` in `Proof.A139.A139291`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -15088,7 +15084,7 @@ end A139291
 
 `2^(2*A000040(n+1)-3)-1`
 
-The canonical program, it is in `Seq.B001.C007`.
+The canonical program, it is in `Seq.B001.C006`.
 -/
 
 namespace A139291

@@ -10117,10 +10117,6 @@ namespace A079285
 def P10615300114602164929.Spec : Prop :=
   ∀ n, P10615300114602164929.a n = A079285 n
 
-/-- Found by the tactic `common_recurrence`. -/
-theorem P10615300114602164929.correct : P10615300114602164929.Spec := by
-  sequence_tactic Tactics.common_recurrence [A079285] [A079285.P10615300114602164929.a, A079285.P4557947125222313800.a] [A028892, A028892.P5173531447932648388.a, A097896, A097896.P18212603294401441639.a] {expansion := "canonical", numerator := [0, 2, -1, -2], denominator := [1, -1, -3, 2, 2], common := [1, -1, -3, 2, 2], part := [1, -1, -3, 2, 2], cofactor := [1], base := 4, partial_sum := 0, terms := [[[0, 0, 0, 0], [1, -1, -3, 2, 2], [1], 0, 0, [4, 1, 2, 3, 4]], [[0, 0, 0, 0], [1, -1, -3, 2, 2], [1], 1, 1, [4, 1, 2, 3, 4]]]}
-
 end A079285
 
 /-! ## A079285.P18128138354208076799
@@ -10221,10 +10217,6 @@ namespace A079285
 def P16675125035836425191.Spec : Prop :=
   ∀ n, P16675125035836425191.a n = A079285 n
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P16675125035836425191.correct : P16675125035836425191.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A079285] [A079285.P16675125035836425191.a, A079285.P4557947125222313800.a] [A016116, A016116.P661627231399665482.a, A028892, A028892.P5173531447932648388.a]
-
 end A079285
 
 /-! ## A079285.P16358075796723502083
@@ -10250,10 +10242,6 @@ namespace A079285
 /-- `Δ[A028892(n+1)]+A000045(n+1)` -/
 def P16358075796723502083.Spec : Prop :=
   ∀ n, P16358075796723502083.a n = A079285 n
-
-/-- Found by the tactic `window7_closers_references`. -/
-theorem P16358075796723502083.correct : P16358075796723502083.Spec := by
-  sequence_tactic Tactics.window7_closers_references [A079285] [A079285.P16358075796723502083.f1, A079285.P16358075796723502083.a, A079285.P4557947125222313800.a] [A000045, A000045.P11838749114346432762.a, A028892, A028892.P5173531447932648388.a]
 
 end A079285
 
@@ -10461,10 +10449,6 @@ namespace A079285
 /-- `Δ[A020695(n)-A016116(n+1)]` -/
 def P17654627987627184430.Spec : Prop :=
   ∀ n, P17654627987627184430.a n = A079285 n
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P17654627987627184430.correct : P17654627987627184430.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A079285] [A079285.P17654627987627184430.f1, A079285.P17654627987627184430.a, A079285.P4557947125222313800.a] [A016116, A016116.P661627231399665482.a, A020695, A020695.P5292720263086745780.a]
 
 end A079285
 

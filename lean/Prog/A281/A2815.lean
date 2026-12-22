@@ -4414,7 +4414,7 @@ end A281580
 
 The programs for A281581, the canonical program `A281581.P11766302957239327223` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A281581 has offset 0).
 
-The definition of A281581 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A281581 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A281581.anchor (n : ℕ) : (A281581 n : ℚ) = (15 * 2 ^ (2 * n + 2) + 15 * 2 ^ (n + 2) + 5 * 2 ^ (n + 3) * 3 ^ (n + 1) - 24 * 5 ^ (n + 1)) / 120` in `Proof.A281.A281581`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A281581.P14836288139209009651

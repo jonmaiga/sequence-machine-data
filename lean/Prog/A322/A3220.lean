@@ -16,6 +16,7 @@ import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
+import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
@@ -2389,7 +2390,7 @@ end A322017
 /-!
 # A322018: a(n) = A006068(A129760(A003188(n))).
 
-The programs for A322018, the canonical program `A322018.P15339692018877451877` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A322018 has offset 0).
+The programs for A322018, the canonical program `A322018.P15339692018877451877` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A322018 has offset 0).
 
 The definition of A322018 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2427,7 +2428,7 @@ end A322018
 
 `A028310(n)-Δ[and(n, -n)]`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C012`.
 -/
 
 namespace A322018
@@ -6368,7 +6369,7 @@ end A322051
 /-!
 # A322052: Number of decimal strings of length n that contain a specific string xy where x and y are distinct digits.
 
-The programs for A322052, the canonical program `A322052.P4213690938309645053` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A322052 has offset 1).
+The programs for A322052, the canonical program `A322052.P4213690938309645053` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A322052 has offset 1).
 
 The definition of A322052 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -6404,7 +6405,7 @@ end A322052
 
 `10^(n+1)-A004189(n+2)`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C012`.
 -/
 
 namespace A322052
@@ -6765,7 +6766,7 @@ end A322052
 /-!
 # A322053: Number of decimal strings of length n that contain a specific string xx (where x is a single digit).
 
-The programs for A322053, the canonical program `A322053.P12674167388679704626` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A322053 has offset 1).
+The programs for A322053, the canonical program `A322053.P12674167388679704626` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A322053 has offset 1).
 
 The definition of A322053 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -6801,7 +6802,7 @@ end A322053
 
 `10^(n+1)-A322054(n+1)`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C012`.
 -/
 
 namespace A322053
@@ -7804,7 +7805,7 @@ end A322066.P7864118405980243882
 /-!
 # A322068: a(n) = (1/2)*Sum_{p prime <= n} floor(n/p) * floor(1 + n/p).
 
-The programs for A322068, the canonical program `A322068.P15384002611437404223` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A322068 has offset 0).
+The programs for A322068, the canonical program `A322068.P15384002611437404223` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A322068 has offset 0).
 
 The definition of A322068 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -7813,7 +7814,7 @@ The definition of A322068 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{#}[n-1, (#+1)*A000720(floor(n/(#+1)))]`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C012`.
 -/
 
 namespace A322068
@@ -9294,7 +9295,7 @@ end A322079.P1162931412655795120
 /-!
 # A322080: Square array A(n,k), n >= 1, k >= 0, read by antidiagonals: A(n,k) = Sum_{p|n, p prime} p^k.
 
-The programs for A322080, the canonical program `A322080.P8227606125856028005` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A322080 has offset 1).
+The programs for A322080, the canonical program `A322080.P8227606125856028005` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A322080 has offset 1).
 
 The definition of A322080 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 4678 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -9329,7 +9330,7 @@ end A322080
 
 `∑{p}[A002260(n+1), #^A025581(n)]`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C012`.
 -/
 
 namespace A322080

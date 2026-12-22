@@ -35,6 +35,7 @@ import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
@@ -2307,7 +2308,7 @@ end A317418.P13007493880971448024
 
 The programs for A317421, the canonical program `A317421.P6160939922431200088` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A317421 has offset 1).
 
-The definition of A317421 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A317421 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A317421.anchor (n : ℕ) : (A317421 (n + 1) : ℚ) = ∑ k ∈ Finset.range (n + 1), ((Nat.choose n k : ℤ) * A000040 (k + 1) * (Nat.factorial (n + 1) : ℤ) : ℚ) / (Nat.factorial (k + 1) : ℚ)` in `Proof.A317.A317421`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A317421.P6160939922431200088

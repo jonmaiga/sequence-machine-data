@@ -29,7 +29,6 @@ import Seq.B001.C002
 import Seq.B001.C004
 import Seq.B001.C010
 import Seq.B001.C014
-import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C003
@@ -3105,7 +3104,7 @@ end A395495.P413437918813846705
 /-!
 # A395496: a(n) = Sum_{d|n} gcd(d,n/d)*mu(d).
 
-The programs for A395496, the canonical program `A395496.P12958945364925833898` is in `Seq.B001.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395496 has offset 1).
+The programs for A395496, the canonical program `A395496.P12958945364925833898` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395496 has offset 1).
 
 The definition of A395496 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `∑{d}[n+1, gcd(#, (n+1)/#)*A008683(#)]` (program `A395496.P12958945364925833898`, by `A395496.P12958945364925833898.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -3114,7 +3113,7 @@ The definition of A395496 is `verified`: the Lean definition is proven equivalen
 
 `∑{d}[n+1, gcd(#, (n+1)/#)*A008683(#)]`
 
-The canonical program, it is in `Seq.B001.C015`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A395496

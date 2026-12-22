@@ -4297,7 +4297,7 @@ end A088931.P5486749422033639941
 
 The programs for A088932, the canonical program `A088932.P12918642318921764939` is in `Seq.B001.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A088932 has offset 0).
 
-The definition of A088932 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A088932 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A088932.anchor (n : ℕ) : (A088932 n : ℚ) = coeff n (((1 - X) ^ 2 * (1 - X ^ 2) * (1 - X ^ 4) * (1 - X ^ 8))⁻¹)` in `Proof.A088.A088932`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A088932.P12918642318921764939

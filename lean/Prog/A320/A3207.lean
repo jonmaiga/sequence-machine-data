@@ -47,6 +47,7 @@ import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C011
 import Seq.B001.C012
+import Seq.B001.C013
 import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
@@ -7813,7 +7814,7 @@ end A320768.P17471799240896746595
 
 The programs for A320770, the canonical program `A320770.P15024448226605239346` is in `Seq.B000.C046`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A320770 has offset 0).
 
-The definition of A320770 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A320770 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A320770.anchor (n : ℕ) : (A320770 n : ℚ) = (-1 : ℚ) ^ (⌊(n : ℚ) / 4⌋ : ℤ) * (2 : ℚ) ^ (⌊(n : ℚ) / 2⌋ : ℤ)` in `Proof.A320.A320770`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A320770.P15024448226605239346

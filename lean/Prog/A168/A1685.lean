@@ -748,27 +748,17 @@ end A168506.P8195574590764967225
 /-!
 # A168507: a(n) = n^5*(n^10 + 1)/2.
 
-The programs for A168507, the canonical program `A168507.P7360139832923134569` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A168507 has offset 0).
+The programs for A168507, the canonical program `A168507.P10842348366847253685` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A168507 has offset 0).
 
-The definition of A168507 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A168507 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A168507.anchor (n : ℕ) : (A168507 n : ℚ) = (n ^ 5 * (n ^ 10 + 1) : ℚ) / 2` in `Proof.A168.A168507`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A168507.P10842348366847253685
 
 `n^5*(n^10+1)/2`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C029`.
 -/
-
-namespace A168507.P10842348366847253685
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (n ^ 5 * (n ^ 10 + 1) : ℚ) / 2
-
-end
-
-end A168507.P10842348366847253685
 
 namespace A168507
 
@@ -781,19 +771,23 @@ end A168507
 /-! ## A168507.P7360139832923134569
 
 `A006003(n^5)`
-
-The canonical program, it is in `Seq.B001.C008`.
 -/
+
+namespace A168507.P7360139832923134569
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A006003 (n ^ 5)
+
+end
+
+end A168507.P7360139832923134569
 
 namespace A168507
 
 /-- `A006003(n^5)` -/
 def P7360139832923134569.Spec : Prop :=
   ∀ n, P7360139832923134569.a n = A168507 n
-
-theorem P7360139832923134569.correct : P7360139832923134569.Spec := by
-  intro n
-  simp only [A168507]
 
 end A168507
 

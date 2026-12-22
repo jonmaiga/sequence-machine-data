@@ -1281,7 +1281,7 @@ end A086904.P8785290314871007567
 
 The programs for A086905, the canonical program `A086905.P11871838996965489775` is in `Seq.B000.C016`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A086905 has offset 0).
 
-The definition of A086905 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A086905 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A086905.anchor (n : ℕ) : (A086905 n : ℚ) = ∑ k ∈ Finset.range (n + 1), (-1 : ℚ) ^ ((n : ℤ) - (k : ℤ) : ℤ) * (Nat.choose k ⌊(k : ℚ) / 2⌋.toNat : ℚ)` in `Proof.A086.A086905`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A086905.P11871838996965489775
@@ -2609,7 +2609,7 @@ end A086914.P17577490054866102723
 
 The programs for A086915, the canonical program `A086915.P14496369524906264154` is in `Seq.B000.C016`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A086915 has offset 1).
 
-The definition of A086915 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A086915 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A086915.anchor (n : ℕ) : (A086915 (n + 1) : ℚ) = (2 ^ (SequenceMachineLib.triCol n + 1) : ℚ) * ((Nat.factorial (SequenceMachineLib.triRow n + 1) : ℚ) / (Nat.factorial (SequenceMachineLib.triCol n + 1) : ℚ)) * (Nat.choose (SequenceMachineLib.triRow n) (SequenceMachineLib.triCol n) : ℚ)` in `Proof.A086.A086915`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A086915.P14496369524906264154
@@ -16057,10 +16057,6 @@ namespace A086984
 /-- `A000407(n)-A086985(n+1)` -/
 def P4819110893583525518.Spec : Prop :=
   ∀ n, P4819110893583525518.a n = A086984 (n + 1)
-
-/-- Found by the tactic `unfold_references`. -/
-theorem P4819110893583525518.correct : P4819110893583525518.Spec := by
-  sequence_tactic Tactics.unfold_references [A086984] [A086984.P4819110893583525518.a, A086984.P8459008072268268375.f1, A086984.P8459008072268268375.a] [A000407, A000407.P1109338673122301012.a, A086985, A086985.P3779518286310278925.a] {features := ["choose"]}
 
 end A086984
 

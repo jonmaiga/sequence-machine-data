@@ -8943,7 +8943,7 @@ end A102284.P13327315779347868038
 
 The programs for A102285, the canonical program `A102285.P2644579289363652315` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102285 has offset 0).
 
-The definition of A102285 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A102285 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A102285.anchor (n : ℕ) : (A102285 n : ℚ) = coeff n ((1 - X) * (7 * X ^ 2 - 6 * X + 1)⁻¹)` in `Proof.A102.A102285`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A102285.P2644579289363652315

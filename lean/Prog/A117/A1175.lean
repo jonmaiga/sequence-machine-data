@@ -110,7 +110,6 @@ import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers_references
 import Tactics.Generated.unfold_ring
-import Tactics.Generated.window7_closers_references
 import Tactics.common_recurrence
 import Tactics.generating_function
 import Tactics.generating_function_floor
@@ -8121,10 +8120,6 @@ namespace A117576
 /-- `A016116(n)*A133684(n+1)-A001045(n)` -/
 def P7370013024442178776.Spec : Prop :=
   ∀ n, P7370013024442178776.a n = A117576 n
-
-/-- Found by the tactic `window7_closers_references`. -/
-theorem P7370013024442178776.correct : P7370013024442178776.Spec := by
-  sequence_tactic Tactics.window7_closers_references [A117576] [A117576.P7370013024442178776.a, A117576.P15788069879778431007.a] [A001045, A001045.P7867134490160464591.a, A016116, A016116.P661627231399665482.a, A133684, A133684.P15309708026615829844.a]
 
 end A117576
 

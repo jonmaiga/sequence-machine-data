@@ -32,7 +32,6 @@ import Seq.B000.C039
 import Seq.B000.C043
 import Seq.B000.C045
 import Seq.B000.C047
-import Seq.B000.C048
 import Seq.B000.C049
 import Seq.B001.C000
 import Seq.B001.C001
@@ -6706,27 +6705,17 @@ end A359843.P662563347848589682
 /-!
 # A359844: a(n) = ((2*n+1)^8 + 1)/2.
 
-The programs for A359844, the canonical program `A359844.P3476761026987481568` is in `Seq.B002.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A359844 has offset 0).
+The programs for A359844, the canonical program `A359844.P14307242303740029935` is in `Seq.B000.C049`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A359844 has offset 0).
 
-The definition of A359844 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A359844 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A359844.anchor (n : ℕ) : (A359844 n : ℚ) = ((2 * n + 1) ^ 8 + 1 : ℚ) / 2` in `Proof.A359.A359844`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A359844.P14307242303740029935
 
 `((2*n+1)^8+1)/2`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C049`.
 -/
-
-namespace A359844.P14307242303740029935
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ((2 * n + 1) ^ 8 + 1 : ℚ) / 2
-
-end
-
-end A359844.P14307242303740029935
 
 namespace A359844
 
@@ -6739,19 +6728,23 @@ end A359844
 /-! ## A359844.P3476761026987481568
 
 `16*A359498(n)+1`
-
-The canonical program, it is in `Seq.B002.C007`.
 -/
+
+namespace A359844.P3476761026987481568
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  16 * A359498 n + 1
+
+end
+
+end A359844.P3476761026987481568
 
 namespace A359844
 
 /-- `16*A359498(n)+1` -/
 def P3476761026987481568.Spec : Prop :=
   ∀ n, P3476761026987481568.a n = A359844 n
-
-theorem P3476761026987481568.correct : P3476761026987481568.Spec := by
-  intro n
-  simp only [A359844]
 
 end A359844
 
@@ -8455,7 +8448,7 @@ end A359878.P16872444524134824636
 
 The programs for A359882, the canonical program `A359882.P5673256735034223653` is in `Seq.B000.C049`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A359882 has offset 1).
 
-The definition of A359882 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A359882 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A359882.anchor (n : ℕ) : (A359882 (n + 1) : ℚ) = ∑ d ∈ Nat.divisors (n + 1 : ℕ), (d ^ (n + 1) : ℚ) * ((n + 1 : ℚ) / (d : ℚ)) ^ d` in `Proof.A359.A359882`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A359882.P5673256735034223653
@@ -8478,7 +8471,7 @@ end A359882
 
 The programs for A359883, the canonical program `A359883.P7655562576923242447` is in `Seq.B000.C049`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A359883 has offset 1).
 
-The definition of A359883 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A359883 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A359883.anchor (n : ℕ) : (A359883 (n + 1) : ℚ) = ∑ d ∈ Nat.divisors (n + 1 : ℕ), (d : ℚ) ^ ((n + 1 : ℤ) - (d : ℤ) : ℤ) * ((n + 1 : ℚ) / (d : ℚ)) ^ d` in `Proof.A359.A359883`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A359883.P7655562576923242447

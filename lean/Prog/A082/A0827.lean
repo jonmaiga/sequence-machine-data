@@ -8724,17 +8724,25 @@ end A082786
 /-!
 # A082787: a(n) = (2/3)*(2*n-1)!*binomial(3*n,2*n).
 
-The programs for A082787, the canonical program `A082787.P16578791724663449814` is in `Seq.B000.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A082787 has offset 1).
+The programs for A082787, the canonical program `A082787.P12603886506944337022` is in `Seq.B000.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A082787 has offset 1).
 
-The definition of A082787 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A082787 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A082787.anchor (n : ℕ) : (A082787 (n + 1) : ℚ) = (2 : ℚ) / 3 * (Nat.factorial ((2 * (n + 1) : ℤ) - 1).toNat : ℚ) * (Nat.choose (3 * (n + 1)) (2 * (n + 1)) : ℚ)` in `Proof.A082.A082787`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A082787.P16578791724663449814
 
 `2*(2*(n+1)-1)!*C(3*(n+1), 2*(n+1))/3`
-
-The canonical program, it is in `Seq.B000.C015`.
 -/
+
+namespace A082787.P16578791724663449814
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (2 * Nat.factorial ((2 * (n + 1) : ℤ) - 1).toNat * Nat.choose (3 * (n + 1)) (2 * (n + 1)) : ℚ) / 3
+
+end
+
+end A082787.P16578791724663449814
 
 namespace A082787
 
@@ -8748,18 +8756,8 @@ end A082787
 
 `2/3*(2*(n+1)-1)!*C(3*(n+1), 2*(n+1))`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C015`.
 -/
-
-namespace A082787.P12603886506944337022
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (2 : ℚ) / 3 * (Nat.factorial ((2 * (n + 1) : ℤ) - 1).toNat : ℚ) * (Nat.choose (3 * (n + 1)) (2 * (n + 1)) : ℚ)
-
-end
-
-end A082787.P12603886506944337022
 
 namespace A082787
 

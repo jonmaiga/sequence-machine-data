@@ -2776,7 +2776,7 @@ end A302643
 
 The programs for A302644, the canonical program `A302644.P5377413344887889809` is in `Seq.B000.C045`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A302644 has offset 0).
 
-The definition of A302644 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A302644 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A302644.anchor (n : ℕ) : (A302644 n : ℚ) = ((n : ℚ) + 2) * ((n : ℚ) + 1) * ((n : ℚ) ^ 6 - 12 * (n : ℚ) ^ 5 + 70 * (n : ℚ) ^ 4 - 210 * (n : ℚ) ^ 3 + 409 * (n : ℚ) ^ 2 - 378 * (n : ℚ) + 360) / 720` in `Proof.A302.A302644`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A302644.P5377413344887889809

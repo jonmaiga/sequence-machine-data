@@ -21,8 +21,8 @@ import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C025
-import Seq.B000.C027
-import Seq.B000.C029
+import Seq.B000.C028
+import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C033
 import Seq.B000.C043
@@ -2744,7 +2744,7 @@ end A367552
 
 The programs for A367553, the canonical program `A367553.P2482439234057910527` is in `Seq.B000.C049`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A367553 has offset 1).
 
-The definition of A367553 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A367553 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A367553.anchor (n : ℕ) : (A367553 (n + 1) : ℚ) = ∑ d ∈ Nat.divisors (n + 1 : ℕ), ((d : ℚ) + (n + 1 : ℚ) / (d : ℚ)) ^ (n + 1)` in `Proof.A367.A367553`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A367553.P2482439234057910527

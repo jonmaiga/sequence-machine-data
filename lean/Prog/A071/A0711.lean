@@ -10400,7 +10400,7 @@ end A071183.P10810051248120569756
 /-!
 # A071186: Numbers k such that prime(2*k)-2*prime(k) is prime.
 
-The programs for A071186, the canonical program `A071186.P1213708103561543319` is in `Seq.B004.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A071186 has offset 1).
+The programs for A071186, the canonical program `A071186.P1213708103561543319` is in `Seq.B004.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A071186 has offset 1).
 
 The definition of A071186 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1560 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -10612,7 +10612,7 @@ end A071186
 
 `eq[2, A000005(A022457(n+1))]+1`
 
-The canonical program, it is in `Seq.B004.C001`.
+The canonical program, it is in `Seq.B004.C000`.
 -/
 
 namespace A071186

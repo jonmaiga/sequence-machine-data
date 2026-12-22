@@ -544,10 +544,6 @@ namespace A002605
 def P13601092163341187842.Spec : Prop :=
   ∀ n, P13601092163341187842.a n = A002605 n
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P13601092163341187842.correct : P13601092163341187842.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A002605] [A002605.P13601092163341187842.a, A002605.P4908228614026404610.a] [A002530, A002530.P2191391178083288675.a, A016116, A016116.P661627231399665482.a]
-
 end A002605
 
 /-! ## A002605.P17814509547242841021
@@ -10848,17 +10844,25 @@ end A002673.P147115529663327992
 /-!
 # A002674: a(n) = (2n)!/2.
 
-The programs for A002674, the canonical program `A002674.P4479616391924833120` is in `Seq.B000.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A002674 has offset 1).
+The programs for A002674, the canonical program `A002674.P12822308072580180249` is in `Seq.B000.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A002674 has offset 1).
 
-The definition of A002674 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A002674 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A002674.anchor (n : ℕ) : (A002674 (n + 1) : ℚ) = (Nat.factorial (2 * (n + 1)) : ℚ) / 2` in `Proof.A002.A002674`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A002674.P4479616391924833120
 
 `(n+1)*(2*(n+1)-1)!`
-
-The canonical program, it is in `Seq.B000.C000`.
 -/
+
+namespace A002674.P4479616391924833120
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  (n + 1) * Nat.factorial ((2 * (n + 1) : ℤ) - 1).toNat
+
+end
+
+end A002674.P4479616391924833120
 
 namespace A002674
 
@@ -10866,28 +10870,14 @@ namespace A002674
 def P4479616391924833120.Spec : Prop :=
   ∀ n, (P4479616391924833120.a n : ℤ) = A002674 (n + 1)
 
-theorem P4479616391924833120.correct : P4479616391924833120.Spec := by
-  intro n
-  simp only [A002674, Nat.add_sub_cancel]
-
 end A002674
 
 /-! ## A002674.P12822308072580180249
 
 `(2*(n+1))!/2`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C000`.
 -/
-
-namespace A002674.P12822308072580180249
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Nat.factorial (2 * (n + 1)) : ℚ) / 2
-
-end
-
-end A002674.P12822308072580180249
 
 namespace A002674
 
@@ -10943,10 +10933,6 @@ namespace A002674
 /-- `Δ[n²]!*(n+1)` -/
 def P10887495254715101373.Spec : Prop :=
   ∀ n, (P10887495254715101373.a n : ℤ) = A002674 (n + 1)
-
-/-- Found by the tactic `unfold_ring`. -/
-theorem P10887495254715101373.correct : P10887495254715101373.Spec := by
-  sequence_tactic Tactics.unfold_ring [A002674] [A002674.P10887495254715101373.f1, A002674.P10887495254715101373.a, A002674.P4479616391924833120.a] []
 
 end A002674
 
@@ -11609,27 +11595,31 @@ end A002689.P53362910060518119
 /-!
 # A002690: a(n) = (n+1) * (2*n)! / n!.
 
-The programs for A002690, the canonical program `A002690.P12431698616157886521` is in `Seq.B000.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A002690 has offset 0).
+The programs for A002690, the canonical program `A002690.P15573486827327093562` is in `Seq.B000.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A002690 has offset 0).
 
-The definition of A002690 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A002690 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A002690.anchor (n : ℕ) : (A002690 n : ℚ) = ((n + 1) * Nat.factorial (2 * n) : ℚ) / (Nat.factorial n : ℚ)` in `Proof.A002.A002690`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A002690.P12431698616157886521
 
 `4*n*a(n-1)+4*(2*n-3)*a(n-2)` with `a(0)=1, a(1)=4`
-
-The canonical program, it is in `Seq.B000.C000`.
 -/
+
+namespace A002690.P12431698616157886521
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 4] fun n a =>
+  (4 * n : ℤ) * a (n - 1) + 4 * ((2 * n : ℤ) - 3) * a (n - 2)
+
+end
+
+end A002690.P12431698616157886521
 
 namespace A002690
 
 /-- `4*n*a(n-1)+4*(2*n-3)*a(n-2)` -/
 def P12431698616157886521.Spec : Prop :=
   ∀ n, P12431698616157886521.a n = A002690 n
-
-theorem P12431698616157886521.correct : P12431698616157886521.Spec := by
-  intro n
-  simp only [A002690]
 
 end A002690
 
@@ -11683,18 +11673,8 @@ end A002690
 
 `(n+1)*(2*n)!/n!`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C000`.
 -/
-
-namespace A002690.P15573486827327093562
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ((n + 1) * Nat.factorial (2 * n) : ℚ) / (Nat.factorial n : ℚ)
-
-end
-
-end A002690.P15573486827327093562
 
 namespace A002690
 

@@ -29,6 +29,7 @@ import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
+import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C036
@@ -3516,7 +3517,7 @@ end A265036.P9152112896784727120
 
 The programs for A265037, the canonical program `A265037.P16345106435264009009` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265037 has offset 0).
 
-The definition of A265037 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A265037 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A265037.anchor (n : ℕ) : (A265037 n : ℚ) = coeff n ((1 + 22 * X - 34 * X ^ 2 + 14 * X ^ 3) * ((1 - X) ^ 2 * (1 - 6 * X + 8 * X ^ 2))⁻¹)` in `Proof.A265.A265037`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A265037.P16345106435264009009

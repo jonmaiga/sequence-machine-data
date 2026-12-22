@@ -1864,7 +1864,7 @@ end A044331.P8457612737924844189
 /-!
 # A044332: Numbers k such that the string 0,0 occurs in the base 10 representation of k but not of k-1.
 
-The programs for A044332, the canonical program `A044332.P15477071558649246088` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A044332 has offset 1).
+The programs for A044332, the canonical program `A044332.P15477071558649246088` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A044332 has offset 1).
 
 The definition of A044332 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 100 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1873,7 +1873,7 @@ The definition of A044332 is `conjectured`: the Lean definition is a formula tha
 
 `filter[A008607(n+1), A011765(#)]`
 
-The canonical program, it is in `Seq.B001.C002`.
+The canonical program, it is in `Seq.B001.C001`.
 -/
 
 namespace A044332

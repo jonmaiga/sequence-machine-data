@@ -2084,7 +2084,7 @@ end A163929.P4878151490896064965
 /-!
 # A163932: Triangle related to the asymptotic expansion of E(x,m=3,n).
 
-The programs for A163932, the canonical program `A163932.P9642197124129801433` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A163932 has offset 1).
+The programs for A163932, the canonical program `A163932.P9642197124129801433` is in `Seq.B001.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A163932 has offset 1).
 
 The definition of A163932 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1275 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2116,7 +2116,7 @@ end A163932
 
 `A000217(A002260(n+1))*A130534(A014132(n+1))`
 
-The canonical program, it is in `Seq.B001.C008`.
+The canonical program, it is in `Seq.B001.C007`.
 -/
 
 namespace A163932
@@ -2134,7 +2134,7 @@ end A163932
 /-!
 # A163933: Third right hand column of triangle A163932.
 
-The programs for A163933, the canonical program `A163933.P1195655893141466299` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A163933 has offset 3).
+The programs for A163933, the canonical program `A163933.P1195655893141466299` is in `Seq.B001.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A163933 has offset 3).
 
 The definition of A163933 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 9999 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2143,7 +2143,7 @@ The definition of A163933 is `conjectured`: the Lean definition is a formula tha
 
 `∑[(n+1)*(∑[A050509(n+1)]+1)]`
 
-The canonical program, it is in `Seq.B001.C008`.
+The canonical program, it is in `Seq.B001.C007`.
 -/
 
 namespace A163933
@@ -5747,10 +5747,6 @@ namespace A163978
 def P6189203886897200713.Spec : Prop :=
   ∀ n, P6189203886897200713.a n = A163978 (n + 1)
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P6189203886897200713.correct : P6189203886897200713.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A163978] [A163978.P6189203886897200713.f1, A163978.P6189203886897200713.a, A163978.P8137718997564958741.a] [A016116, A016116.P661627231399665482.a]
-
 end A163978
 
 /-! ## A163978.P2776115845082546277
@@ -5867,7 +5863,7 @@ end A163978
 /-!
 # A163979: a(n) = n*(n-1) + A144437(n+2).
 
-The programs for A163979, the canonical program `A163979.P9843439997033090403` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A163979 has offset 0).
+The programs for A163979, the canonical program `A163979.P9843439997033090403` is in `Seq.B001.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A163979 has offset 0).
 
 The definition of A163979 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `n*(n-1)+A144437(n+3)` (program `A163979.P9843439997033090403`, by `A163979.P9843439997033090403.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -5930,7 +5926,7 @@ end A163979
 
 `n*(n-1)+A144437(n+3)`
 
-The canonical program, it is in `Seq.B001.C008`.
+The canonical program, it is in `Seq.B001.C007`.
 -/
 
 namespace A163979

@@ -107,7 +107,7 @@ set_option linter.unreachableTactic false
 /-!
 # A166600: Number of reduced words of length n in Coxeter group on 19 generators S_i with relations (S_i)^2 = (S_i S_j)^12 = I.
 
-The programs for A166600, the canonical program `A166600.P1693476701156299119` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166600 has offset 0).
+The programs for A166600, the canonical program `A166600.P1693476701156299119` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166600 has offset 0).
 
 The definition of A166600 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -116,7 +116,7 @@ The definition of A166600 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+x-x^12-x^13)/(1-18x+170x^12-153x^13))`
 
-The canonical program, it is in `Seq.B000.C028`.
+The canonical program, it is in `Seq.B000.C029`.
 -/
 
 namespace A166600
@@ -134,7 +134,7 @@ end A166600
 /-!
 # A166601: Number of reduced words of length n in Coxeter group on 20 generators S_i with relations (S_i)^2 = (S_i S_j)^12 = I.
 
-The programs for A166601, the canonical program `A166601.P13441380901992654042` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166601 has offset 0).
+The programs for A166601, the canonical program `A166601.P13441380901992654042` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166601 has offset 0).
 
 The definition of A166601 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -143,7 +143,7 @@ The definition of A166601 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+x-x^12-x^13)/(1-19x+189x^12-171x^13))`
 
-The canonical program, it is in `Seq.B000.C028`.
+The canonical program, it is in `Seq.B000.C029`.
 -/
 
 namespace A166601
@@ -739,7 +739,7 @@ end A166602
 /-!
 # A166603: Number of reduced words of length n in Coxeter group on 21 generators S_i with relations (S_i)^2 = (S_i S_j)^12 = I.
 
-The programs for A166603, the canonical program `A166603.P15873802377854958222` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166603 has offset 0).
+The programs for A166603, the canonical program `A166603.P15873802377854958222` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166603 has offset 0).
 
 The definition of A166603 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -748,7 +748,7 @@ The definition of A166603 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+x-x^12-x^13)/(1-20x+209x^12-190x^13))`
 
-The canonical program, it is in `Seq.B000.C028`.
+The canonical program, it is in `Seq.B000.C029`.
 -/
 
 namespace A166603

@@ -39,7 +39,6 @@ import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C041
 import Seq.B000.C043
-import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
@@ -12192,7 +12191,7 @@ end A047862
 /-!
 # A047863: Number of labeled graphs with 2-colored nodes where black nodes are only connected to white nodes and vice versa.
 
-The programs for A047863, the canonical program `A047863.P4732986022325528891` is in `Seq.B000.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A047863 has offset 0).
+The programs for A047863, the canonical program `A047863.P4732986022325528891` is in `Seq.B000.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A047863 has offset 0).
 
 The definition of A047863 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -12201,7 +12200,7 @@ The definition of A047863 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{#}[n, C(n, #)*2^(#*(n-#))]`
 
-The canonical program, it is in `Seq.B000.C009`.
+The canonical program, it is in `Seq.B000.C010`.
 -/
 
 namespace A047863
@@ -12349,7 +12348,7 @@ end A047864.P6855621297829827770
 /-!
 # A047865: Number of derangements of n where minimal cycle size is at least 4.
 
-The programs for A047865, the canonical program `A047865.P13991554044335905026` is in `Seq.B000.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A047865 has offset 0).
+The programs for A047865, the canonical program `A047865.P13991554044335905026` is in `Seq.B000.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A047865 has offset 0).
 
 The definition of A047865 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -12358,7 +12357,7 @@ The definition of A047865 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(n-1)*a(n-1)+(n-1)*(n-2)*(n-3)*a(n-4)` with `a(0)=1, a(1)=0, a(2)=0, a(3)=0`
 
-The canonical program, it is in `Seq.B000.C009`.
+The canonical program, it is in `Seq.B000.C010`.
 -/
 
 namespace A047865
@@ -12445,7 +12444,7 @@ end A047865
 /-!
 # A047866: a(n) = ceiling(n*(n+1)*(n+2)/8).
 
-The programs for A047866, the canonical program `A047866.P17143377541670531566` is in `Seq.B000.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A047866 has offset 0).
+The programs for A047866, the canonical program `A047866.P17143377541670531566` is in `Seq.B000.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A047866 has offset 0).
 
 The definition of A047866 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ceil(n*(n+1)*(n+2)/8)` (program `A047866.P17143377541670531566`, by `A047866.P17143377541670531566.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -12454,7 +12453,7 @@ The definition of A047866 is `verified`: the Lean definition is proven equivalen
 
 `ceil(n*(n+1)*(n+2)/8)`
 
-The canonical program, it is in `Seq.B000.C009`.
+The canonical program, it is in `Seq.B000.C010`.
 -/
 
 namespace A047866
@@ -12949,7 +12948,7 @@ end A047871.P349544700248103988
 /-!
 # A047872: a(n) = floor(abs(B(2*n + 2)/B(2*n))) where B(n) is the n-th Bernoulli number.
 
-The programs for A047872, the canonical program `A047872.P15602234687956760883` is in `Seq.B000.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A047872 has offset 0).
+The programs for A047872, the canonical program `A047872.P15602234687956760883` is in `Seq.B000.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A047872 has offset 0).
 
 The definition of A047872 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -12958,7 +12957,7 @@ The definition of A047872 is `conjectured`: the Lean definition is a formula tha
 
 `floor((n+1)*(2*n+1)/(2*π²))`
 
-The canonical program, it is in `Seq.B000.C009`.
+The canonical program, it is in `Seq.B000.C010`.
 -/
 
 namespace A047872
@@ -13118,7 +13117,7 @@ end A047874.P8787811827820596377
 /-!
 # A047876: a(n) = Sum{T(i,n-i): i=0,1,...,n}, array T as in A049604.
 
-The programs for A047876, the canonical program `A047876.P1317954728616883866` is in `Seq.B000.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A047876 has offset 0).
+The programs for A047876, the canonical program `A047876.P1317954728616883866` is in `Seq.B000.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A047876 has offset 0).
 
 The definition of A047876 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 7093 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -13127,7 +13126,7 @@ The definition of A047876 is `conjectured`: the Lean definition is a formula tha
 
 `ogf((6x+8x^2+8x^3-4x^5-2x^6+2x^7+8x^8+4x^9+2x^10-2x^12-2x^14)/(1-2x^3-x^4+x^6+2x^7-x^10))`
 
-The canonical program, it is in `Seq.B000.C009`.
+The canonical program, it is in `Seq.B000.C010`.
 -/
 
 namespace A047876

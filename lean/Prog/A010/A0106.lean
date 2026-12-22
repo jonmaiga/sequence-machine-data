@@ -953,7 +953,7 @@ end A010691
 
 The programs for A010692, the canonical program `A010692.P5054497695291166357` is in `Seq.B000.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A010692 has offset 0).
 
-The definition of A010692 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A010692 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A010692.anchor (n : ℕ) : A010692 n = 10` in `Proof.A010.A010692`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A010692.P5054497695291166357

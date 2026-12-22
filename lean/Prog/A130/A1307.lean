@@ -3121,27 +3121,17 @@ end A130723
 /-!
 # A130724: a(n) = lcm(n,3) / gcd(n,3).
 
-The programs for A130724, the canonical program `A130724.P6857967124393143818` is in `Seq.B000.C023`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A130724 has offset 0).
+The programs for A130724, the canonical program `A130724.P5133532953469103000` is in `Seq.B000.C023`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A130724 has offset 0).
 
-The definition of A130724 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A130724 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A130724.anchor (n : ℕ) : (A130724 n : ℚ) = (Nat.lcm n 3 : ℚ) / (Nat.gcd n 3 : ℚ)` in `Proof.A130.A130724`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A130724.P5133532953469103000
 
 `lcm(n, 3)/gcd(n, 3)`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C023`.
 -/
-
-namespace A130724.P5133532953469103000
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Nat.lcm n 3 : ℚ) / (Nat.gcd n 3 : ℚ)
-
-end
-
-end A130724.P5133532953469103000
 
 namespace A130724
 
@@ -3172,28 +3162,28 @@ namespace A130724
 def P17469909749657146467.Spec : Prop :=
   ∀ n, P17469909749657146467.a n = A130724 n
 
-/-- Found by the tactic `generating_function`. -/
-theorem P17469909749657146467.correct : P17469909749657146467.Spec := by
-  sequence_tactic Tactics.generating_function [A130724] [A130724.P17469909749657146467.a, A130724.P6857967124393143818.a] [] {numerator := [0, 3, 6, 1, 6, 3], denominator := [1, 0, 0, -2, 0, 0, 1], expansion := "program", seeds := 6, shifts := [3, 6], features := []}
-
 end A130724
 
 /-! ## A130724.P6857967124393143818
 
 `2*a(n-3)-a(n-6)` with `a(0)=0, a(1)=3, a(2)=6, a(3)=1, a(4)=12, a(5)=15`
-
-The canonical program, it is in `Seq.B000.C023`.
 -/
+
+namespace A130724.P6857967124393143818
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [0, 3, 6, 1, 12, 15] fun n a =>
+  2 * a (n - 3) - a (n - 6)
+
+end
+
+end A130724.P6857967124393143818
 
 namespace A130724
 
 /-- `2*a(n-3)-a(n-6)` -/
 def P6857967124393143818.Spec : Prop :=
   ∀ n, P6857967124393143818.a n = A130724 n
-
-theorem P6857967124393143818.correct : P6857967124393143818.Spec := by
-  intro n
-  simp only [A130724]
 
 end A130724
 
@@ -3309,10 +3299,6 @@ namespace A130724
 /-- `n*C(3, n%3)²/3` -/
 def P3636241139277958651.Spec : Prop :=
   ∀ n, P3636241139277958651.a n = (A130724 n : ℚ)
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P3636241139277958651.correct : P3636241139277958651.Spec := by
-  sequence_tactic Tactics.keepers_merged [A130724] [A130724.P3636241139277958651.a, A130724.P6857967124393143818.a] []
 
 end A130724
 
@@ -3444,10 +3430,6 @@ namespace A130724
 def P9231113203428336425.Spec : Prop :=
   ∀ n, P9231113203428336425.a n = (A130724 n : ℚ)
 
-/-- Found by the tactic `keepers_merged`. -/
-theorem P9231113203428336425.correct : P9231113203428336425.Spec := by
-  sequence_tactic Tactics.keepers_merged [A130724] [A130724.P9231113203428336425.f1, A130724.P9231113203428336425.a, A130724.P6857967124393143818.a] []
-
 end A130724
 
 /-! ## A130724.P2228600818075589071
@@ -3493,10 +3475,6 @@ namespace A130724
 /-- `n/3*A166925(n+1)` -/
 def P4666333679382388979.Spec : Prop :=
   ∀ n, P4666333679382388979.a n = (A130724 n : ℚ)
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P4666333679382388979.correct : P4666333679382388979.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A130724] [A130724.P4666333679382388979.a, A130724.P6857967124393143818.a] [A166925, A166925.P13932157638000436941.a]
 
 end A130724
 

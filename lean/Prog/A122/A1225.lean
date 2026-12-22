@@ -35,7 +35,6 @@ import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
-import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C044
@@ -43,7 +42,6 @@ import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C050
-import Seq.B000.C052
 import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
@@ -2626,7 +2624,7 @@ end A122516
 
 The programs for A122517, the canonical program `A122517.P5449583536680177871` is in `Seq.B000.C021`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A122517 has offset 0).
 
-The definition of A122517 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 902 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A122517 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A122517.anchor (n : ℕ) : (A122517 n : ℚ) = coeff n ((1 - X ^ 3 - 2 * X ^ 4 + X ^ 5)⁻¹)` in `Proof.A122.A122517`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A122517.P5449583536680177871
@@ -2653,7 +2651,7 @@ end A122517
 
 The programs for A122518, the canonical program `A122518.P4163835182008851658` is in `Seq.B000.C021`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A122518 has offset 0).
 
-The definition of A122518 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 790 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A122518 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A122518.anchor (n : ℕ) : (A122518 n : ℚ) = coeff n ((1 - 2 * X ^ 3 - X ^ 4 + X ^ 5)⁻¹)` in `Proof.A122.A122518`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A122518.P4163835182008851658

@@ -48,10 +48,8 @@ import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
-import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B001.C014
-import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C002
 import Seq.B002.C003
@@ -1040,10 +1038,6 @@ namespace A395108
 /-- `2*a(n-1)-1+A016116(n+1)` -/
 def P2943931087347398182.Spec : Prop :=
   ∀ n, P2943931087347398182.a n = A395108 n
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P2943931087347398182.correct : P2943931087347398182.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A395108] [A395108.P2943931087347398182.a, A395108.P12396600524207027521.a] [A016116, A016116.P661627231399665482.a]
 
 end A395108
 
@@ -4850,7 +4844,7 @@ end A395194.P13706524737307573316
 /-!
 # A395196: Minimal value of Sum_{i=1..n} p(i)*p(i+1), where p(n+1)=p(1), as p ranges over all permutations of odd numbers {1,3,...,2*n-1}.
 
-The programs for A395196, the canonical program `A395196.P17729750059770065000` is in `Seq.B001.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395196 has offset 1).
+The programs for A395196, the canonical program `A395196.P17729750059770065000` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395196 has offset 1).
 
 The definition of A395196 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4940,7 +4934,7 @@ end A395196
 
 `4*A110611(n+1)-2*(n+1)*(n+2)+n+1`
 
-The canonical program, it is in `Seq.B001.C015`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A395196

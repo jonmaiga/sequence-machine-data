@@ -24,6 +24,7 @@ import Seq.B000.C036
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C051
 import Seq.B000.C052
 import Seq.B001.C000
@@ -36,7 +37,7 @@ import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C013
-import Seq.B001.C015
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C003
@@ -272,7 +273,7 @@ end A395203.P12032209248247051800
 /-!
 # A395204: a(n) = (2*n)! * [x^(2*n)] (f(x)^2 + f(-x)^2)/2 and f(x) = 1/sqrt(1 + 2*sqrt(2)*x + x^2).
 
-The programs for A395204, the canonical program `A395204.P11909722987938007791` is in `Seq.B001.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395204 has offset 0).
+The programs for A395204, the canonical program `A395204.P11909722987938007791` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395204 has offset 0).
 
 The definition of A395204 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -281,7 +282,7 @@ The definition of A395204 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(2*n)!*A002315(n)`
 
-The canonical program, it is in `Seq.B001.C015`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A395204
@@ -4243,7 +4244,7 @@ end A395278.P1189076713013327875
 /-!
 # A395282: a(n) = Sum_{d|n} mu(d)*Fibonacci(2*(n/d)+1).
 
-The programs for A395282, the canonical program `A395282.P88056068259505697` is in `Seq.B001.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395282 has offset 1).
+The programs for A395282, the canonical program `A395282.P88056068259505697` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395282 has offset 1).
 
 The definition of A395282 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `∑{d}[n+1, A008683(#)*A000045(2*(n+1)/#+1)]` (program `A395282.P88056068259505697`, by `A395282.P88056068259505697.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -4252,7 +4253,7 @@ The definition of A395282 is `verified`: the Lean definition is proven equivalen
 
 `∑{d}[n+1, A008683(#)*A000045(2*(n+1)/#+1)]`
 
-The canonical program, it is in `Seq.B001.C015`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A395282

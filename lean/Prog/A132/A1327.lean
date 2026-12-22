@@ -17363,17 +17363,25 @@ end A132787
 /-!
 # A132788: a(n) = 2*binomial(2*n,n)/(n+1) - n.
 
-The programs for A132788, the canonical program `A132788.P2699789363673482983` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A132788 has offset 1).
+The programs for A132788, the canonical program `A132788.P12485947889028999769` is in `Seq.B000.C023`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A132788 has offset 1).
 
-The definition of A132788 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A132788 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A132788.anchor (n : ℕ) : (A132788 (n + 1) : ℚ) = (2 * Nat.choose (2 * (n + 1)) (n + 1) : ℚ) / (n + 2 : ℚ) - (n + 1 : ℚ)` in `Proof.A132.A132788`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A132788.P2699789363673482983
 
 `2*A000108(n+1)-(n+1)`
-
-The canonical program, it is in `Seq.B001.C006`.
 -/
+
+namespace A132788.P2699789363673482983
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  2 * A000108 (n + 1) - (n + 1 : ℤ)
+
+end
+
+end A132788.P2699789363673482983
 
 namespace A132788
 
@@ -17381,28 +17389,14 @@ namespace A132788
 def P2699789363673482983.Spec : Prop :=
   ∀ n, P2699789363673482983.a n = A132788 (n + 1)
 
-theorem P2699789363673482983.correct : P2699789363673482983.Spec := by
-  intro n
-  simp only [A132788, Nat.add_sub_cancel]
-
 end A132788
 
 /-! ## A132788.P12485947889028999769
 
 `2*C(2*(n+1), n+1)/(n+2)-(n+1)`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C023`.
 -/
-
-namespace A132788.P12485947889028999769
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (2 * Nat.choose (2 * (n + 1)) (n + 1) : ℚ) / (n + 2 : ℚ) - (n + 1 : ℚ)
-
-end
-
-end A132788.P12485947889028999769
 
 namespace A132788
 
@@ -17606,10 +17600,6 @@ namespace A132788
 def P13377588392938930353.Spec : Prop :=
   ∀ n, P13377588392938930353.a n = A132788 (n + 1)
 
-/-- Found by the tactic `unfold_references`. -/
-theorem P13377588392938930353.correct : P13377588392938930353.Spec := by
-  sequence_tactic Tactics.unfold_references [A132788] [A132788.P13377588392938930353.a, A132788.P2699789363673482983.a] [A000108, A000108.P17551949696095299361.a, A383251, A383251.P10776672623636940607.a] {features := []}
-
 end A132788
 
 /-! ## A132788.P12159513348863659073
@@ -17687,10 +17677,6 @@ namespace A132788
 /-- `2*A246604(n+1)+n+1` -/
 def P4621792709518466855.Spec : Prop :=
   ∀ n, P4621792709518466855.a n = A132788 (n + 1)
-
-/-- Found by the tactic `unfold_references`. -/
-theorem P4621792709518466855.correct : P4621792709518466855.Spec := by
-  sequence_tactic Tactics.unfold_references [A132788] [A132788.P4621792709518466855.a, A132788.P2699789363673482983.a] [A000108, A000108.P17551949696095299361.a, A246604, A246604.P5603396420743086449.a] {features := []}
 
 end A132788
 

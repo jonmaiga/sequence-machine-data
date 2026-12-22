@@ -4436,17 +4436,25 @@ end A119573.P13469718245480751049
 /-!
 # A119574: a(n) = binomial(2*n,n)*(n+2)^2/(n+1).
 
-The programs for A119574, the canonical program `A119574.P14004957112172224916` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A119574 has offset 0).
+The programs for A119574, the canonical program `A119574.P15098742551209154190` is in `Seq.B000.C021`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A119574 has offset 0).
 
-The definition of A119574 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A119574 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A119574.anchor (n : ℕ) : (A119574 n : ℚ) = (Nat.choose (2 * n) n * (n + 2) ^ 2 : ℚ) / (n + 1 : ℚ)` in `Proof.A119.A119574`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A119574.P14004957112172224916
 
 `A000108(n)*A000290(n+2)`
-
-The canonical program, it is in `Seq.B001.C005`.
 -/
+
+namespace A119574.P14004957112172224916
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000108 n * A000290 (n + 2)
+
+end
+
+end A119574.P14004957112172224916
 
 namespace A119574
 
@@ -4454,28 +4462,14 @@ namespace A119574
 def P14004957112172224916.Spec : Prop :=
   ∀ n, P14004957112172224916.a n = A119574 n
 
-theorem P14004957112172224916.correct : P14004957112172224916.Spec := by
-  intro n
-  simp only [A119574]
-
 end A119574
 
 /-! ## A119574.P15098742551209154190
 
 `C(2*n, n)*(n+2)²/(n+1)`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C021`.
 -/
-
-namespace A119574.P15098742551209154190
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Nat.choose (2 * n) n * (n + 2) ^ 2 : ℚ) / (n + 1 : ℚ)
-
-end
-
-end A119574.P15098742551209154190
 
 namespace A119574
 
@@ -4506,10 +4500,6 @@ namespace A119574
 def P2518301848089978981.Spec : Prop :=
   ∀ n, P2518301848089978981.a n = A119574 n
 
-/-- Found by the tactic `unfold_references`. -/
-theorem P2518301848089978981.correct : P2518301848089978981.Spec := by
-  sequence_tactic Tactics.unfold_references [A119574] [A119574.P2518301848089978981.a, A119574.P14004957112172224916.a] [A000108, A000108.P17551949696095299361.a, A000290, A000290.P12206242496348924484.a] {features := []}
-
 end A119574
 
 /-! ## A119574.P7016894119457754619
@@ -4532,10 +4522,6 @@ namespace A119574
 /-- `(n+2)*(A000777(n)+1)` -/
 def P7016894119457754619.Spec : Prop :=
   ∀ n, P7016894119457754619.a n = A119574 n
-
-/-- Found by the tactic `unfold_references`. -/
-theorem P7016894119457754619.correct : P7016894119457754619.Spec := by
-  sequence_tactic Tactics.unfold_references [A119574] [A119574.P7016894119457754619.a, A119574.P14004957112172224916.a] [A000108, A000108.P17551949696095299361.a, A000290, A000290.P12206242496348924484.a, A000777, A000777.P1471641736917558101.a] {features := []}
 
 end A119574
 
@@ -4747,10 +4733,6 @@ namespace A119574
 def P10797662890206074917.Spec : Prop :=
   ∀ n, P10797662890206074917.a n = A119574 n
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P10797662890206074917.correct : P10797662890206074917.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A119574] [A119574.P10797662890206074917.a, A119574.P14004957112172224916.a] [A000108, A000108.P17551949696095299361.a, A000290, A000290.P12206242496348924484.a, A208355, A208355.P6360215552861429744.a]
-
 end A119574
 
 /-! ## A119574.P391082277059261963
@@ -4917,17 +4899,25 @@ end A119574
 /-!
 # A119575: a(n) = binomial(2*n,n)*(n+3)^2/(n+1).
 
-The programs for A119575, the canonical program `A119575.P3736862847098751237` is in `Seq.B000.C021`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A119575 has offset 0).
+The programs for A119575, the canonical program `A119575.P6799593921295213217` is in `Seq.B000.C021`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A119575 has offset 0).
 
-The definition of A119575 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A119575 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A119575.anchor (n : ℕ) : (A119575 n : ℚ) = (Nat.choose (2 * n) n * (n + 3) ^ 2 : ℚ) / (n + 1 : ℚ)` in `Proof.A119.A119575`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A119575.P3736862847098751237
 
 `C(2*n, n)/(n+1)*(n+3)²`
-
-The canonical program, it is in `Seq.B000.C021`.
 -/
+
+namespace A119575.P3736862847098751237
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (Nat.choose (2 * n) n : ℚ) / (n + 1 : ℚ) * ((n + 3) ^ 2 : ℚ)
+
+end
+
+end A119575.P3736862847098751237
 
 namespace A119575
 
@@ -4941,18 +4931,8 @@ end A119575
 
 `C(2*n, n)*(n+3)²/(n+1)`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C021`.
 -/
-
-namespace A119575.P6799593921295213217
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Nat.choose (2 * n) n * (n + 3) ^ 2 : ℚ) / (n + 1 : ℚ)
-
-end
-
-end A119575.P6799593921295213217
 
 namespace A119575
 

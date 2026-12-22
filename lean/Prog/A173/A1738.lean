@@ -275,7 +275,7 @@ end A173801.P1924481578317374959
 /-!
 # A173802: a(n) = (5*10^n - 23)/9.
 
-The programs for A173802, the canonical program `A173802.P5232284944590715920` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A173802 has offset 1).
+The programs for A173802, the canonical program `A173802.P5232284944590715920` is in `Seq.B000.C030`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A173802 has offset 1).
 
 The definition of A173802 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(5*10^(n+1)-23)/9` (program `A173802.P7472549878370642683`, by `A173802.P7472549878370642683.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -311,7 +311,7 @@ end A173802
 
 `10*a(n-1)+23` with `a(0)=3`
 
-The canonical program, it is in `Seq.B000.C029`.
+The canonical program, it is in `Seq.B000.C030`.
 -/
 
 namespace A173802
@@ -905,7 +905,7 @@ end A173803.P11750739083439066371
 /-!
 # A173804: a(n) = (5*10^n - 41)/9 for n > 0.
 
-The programs for A173804, the canonical program `A173804.P12375916628944862168` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A173804 has offset 1).
+The programs for A173804, the canonical program `A173804.P12375916628944862168` is in `Seq.B000.C030`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A173804 has offset 1).
 
 The definition of A173804 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(5*10^(n+1)-41)/9` (program `A173804.P3702227297732829151`, by `A173804.P3702227297732829151.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -941,7 +941,7 @@ end A173804
 
 `10*a(n-1)+41` with `a(0)=1`
 
-The canonical program, it is in `Seq.B000.C029`.
+The canonical program, it is in `Seq.B000.C030`.
 -/
 
 namespace A173804
@@ -1445,7 +1445,7 @@ end A173804
 /-!
 # A173805: a(n) = (6*10^n - 51)/9 for n > 0.
 
-The programs for A173805, the canonical program `A173805.P10966824229454968784` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A173805 has offset 1).
+The programs for A173805, the canonical program `A173805.P10966824229454968784` is in `Seq.B000.C030`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A173805 has offset 1).
 
 The definition of A173805 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(6*10^(n+1)-51)/9` (program `A173805.P17860087400787143560`, by `A173805.P17860087400787143560.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -1481,7 +1481,7 @@ end A173805
 
 `10*a(n-1)+51` with `a(0)=1`
 
-The canonical program, it is in `Seq.B000.C029`.
+The canonical program, it is in `Seq.B000.C030`.
 -/
 
 namespace A173805
@@ -1919,7 +1919,7 @@ end A173805
 /-!
 # A173806: a(n) = (7*10^n - 61)/9 for n > 0.
 
-The programs for A173806, the canonical program `A173806.P10434585059559630452` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A173806 has offset 1).
+The programs for A173806, the canonical program `A173806.P10434585059559630452` is in `Seq.B000.C030`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A173806 has offset 1).
 
 The definition of A173806 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(7*10^(n+1)-61)/9` (program `A173806.P10359894510440895122`, by `A173806.P10359894510440895122.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -1955,7 +1955,7 @@ end A173806
 
 `10*a(n-1)+61` with `a(0)=1`
 
-The canonical program, it is in `Seq.B000.C029`.
+The canonical program, it is in `Seq.B000.C030`.
 -/
 
 namespace A173806
@@ -2274,7 +2274,7 @@ end A173806
 /-!
 # A173807: a(n) = (7*10^n - 43)/9 for n > 0.
 
-The programs for A173807, the canonical program `A173807.P9671840279853837958` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A173807 has offset 1).
+The programs for A173807, the canonical program `A173807.P9671840279853837958` is in `Seq.B000.C030`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A173807 has offset 1).
 
 The definition of A173807 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(7*10^(n+1)-43)/9` (program `A173807.P2648289764836098963`, by `A173807.P2648289764836098963.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -2310,7 +2310,7 @@ end A173807
 
 `10*a(n-1)+43` with `a(0)=3`
 
-The canonical program, it is in `Seq.B000.C029`.
+The canonical program, it is in `Seq.B000.C030`.
 -/
 
 namespace A173807
@@ -2632,7 +2632,7 @@ end A173807
 /-!
 # A173808: a(n) = (7*10^n + 11)/9 for n > 0.
 
-The programs for A173808, the canonical program `A173808.P859974266253433326` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A173808 has offset 1).
+The programs for A173808, the canonical program `A173808.P859974266253433326` is in `Seq.B000.C030`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A173808 has offset 1).
 
 The definition of A173808 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(7*10^(n+1)+11)/9` (program `A173808.P5801752313658447840`, by `A173808.P5801752313658447840.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -2668,7 +2668,7 @@ end A173808
 
 `10*a(n-1)-11` with `a(0)=9`
 
-The canonical program, it is in `Seq.B000.C029`.
+The canonical program, it is in `Seq.B000.C030`.
 -/
 
 namespace A173808
@@ -3083,7 +3083,7 @@ end A173808
 /-!
 # A173809: a(2*n+1) = 1+A131941(2*n+1). a(2*n) = A131941(2*n).
 
-The programs for A173809, the canonical program `A173809.P8295565182412756093` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A173809 has offset 1).
+The programs for A173809, the canonical program `A173809.P8295565182412756093` is in `Seq.B000.C030`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A173809 has offset 1).
 
 The definition of A173809 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3092,7 +3092,7 @@ The definition of A173809 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((2-3x+4x^2-x^3)/(1-3x+2x^2+2x^3-3x^4+x^5))`
 
-The canonical program, it is in `Seq.B000.C029`.
+The canonical program, it is in `Seq.B000.C030`.
 -/
 
 namespace A173809

@@ -34,7 +34,6 @@ import Seq.B000.C043
 import Seq.B000.C047
 import Seq.B001.C000
 import Seq.B001.C001
-import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C006
@@ -2313,7 +2312,7 @@ end A242853
 
 The programs for A242854, the canonical program `A242854.P8183375094934119055` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A242854 has offset 0).
 
-The definition of A242854 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A242854 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A242854.anchor (n : ℕ) : A242854 n = 512 * (n : ℤ) ^ 9 - 1024 * (n : ℤ) ^ 7 + 672 * (n : ℤ) ^ 5 - 160 * (n : ℤ) ^ 3 + 10 * (n : ℤ)` in `Proof.A242.A242854`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A242854.P8183375094934119055

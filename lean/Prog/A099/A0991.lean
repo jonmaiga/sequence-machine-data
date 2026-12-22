@@ -42,6 +42,7 @@ import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C043
 import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C050
 import Seq.B001.C000
@@ -9225,7 +9226,7 @@ end A099166
 
 The programs for A099167, the canonical program `A099167.P13968901032191508213` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A099167 has offset 0).
 
-The definition of A099167 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A099167 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A099167.anchor (n : ℕ) : (A099167 n : ℚ) = coeff n ((1 + X ^ 2) * ((1 - 3 * X) * (1 - X - X ^ 2))⁻¹)` in `Proof.A099.A099167`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A099167.P13968901032191508213
@@ -10807,10 +10808,6 @@ namespace A099176
 def P11678754687234511378.Spec : Prop :=
   ∀ n, P11678754687234511378.a n = A099176 n
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P11678754687234511378.correct : P11678754687234511378.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A099176] [A099176.P11678754687234511378.f1, A099176.P11678754687234511378.a, A099176.P8495461880837422892.a] [A060546, A060546.P1654444225821562750.a, A099177, A099177.P342646706072404541.a, A016116, A016116.P661627231399665482.a]
-
 end A099176
 
 /-! ## A099176.P2827651414901962679
@@ -11046,10 +11043,6 @@ namespace A099177
 /-- `A099176(n)-Δ[A060546(n)]` -/
 def P907144708374949967.Spec : Prop :=
   ∀ n, P907144708374949967.a n = A099177 n
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P907144708374949967.correct : P907144708374949967.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A099177] [A099177.P907144708374949967.f1, A099177.P907144708374949967.a, A099177.P342646706072404541.a] [A060546, A060546.P1654444225821562750.a, A099176, A099176.P8495461880837422892.a, A016116, A016116.P661627231399665482.a]
 
 end A099177
 
@@ -14021,7 +14014,7 @@ end A099196
 
 The programs for A099197, the canonical program `A099197.P16550094403044198057` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A099197 has offset 0).
 
-The definition of A099197 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A099197 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A099197.anchor (n : ℕ) : (A099197 n : ℚ) = (n : ℚ) ^ 2 * (2 * (n : ℚ) ^ 8 + 120 * (n : ℚ) ^ 6 + 1806 * (n : ℚ) ^ 4 + 7180 * (n : ℚ) ^ 2 + 5067) / 14175` in `Proof.A099.A099197`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A099197.P16550094403044198057

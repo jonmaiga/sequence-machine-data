@@ -21,7 +21,6 @@ import Seq.B000.C017
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
-import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C025
@@ -30,6 +29,7 @@ import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
+import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C036
@@ -8362,7 +8362,7 @@ end A014590.P18055996249034403699
 /-!
 # A014591: a(n) = floor(n^2/12 + 5/4).
 
-The programs for A014591, the canonical program `A014591.P3725034975632353547` is in `Seq.B000.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A014591 has offset 0).
+The programs for A014591, the canonical program `A014591.P3725034975632353547` is in `Seq.B000.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A014591 has offset 0).
 
 The definition of A014591 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `floor(n²/12+5/4)` (program `A014591.P3725034975632353547`, by `A014591.P3725034975632353547.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -8371,7 +8371,7 @@ The definition of A014591 is `verified`: the Lean definition is proven equivalen
 
 `floor(n²/12+5/4)`
 
-The canonical program, it is in `Seq.B000.C002`.
+The canonical program, it is in `Seq.B000.C003`.
 -/
 
 namespace A014591

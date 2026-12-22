@@ -1802,27 +1802,17 @@ end A132311.P16056731051499676965
 /-!
 # A132314: a(n) = n*2^floor((n+1)/2).
 
-The programs for A132314, the canonical program `A132314.P2744517062766010455` is in `Seq.B000.C023`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A132314 has offset 0).
+The programs for A132314, the canonical program `A132314.P9221946328393654919` is in `Seq.B000.C023`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A132314 has offset 0).
 
-The definition of A132314 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A132314 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A132314.anchor (n : ℕ) : (A132314 n : ℚ) = (n : ℚ) * (2 : ℚ) ^ (⌊(n + 1 : ℚ) / 2⌋ : ℤ)` in `Proof.A132.A132314`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A132314.P9221946328393654919
 
 `n*2^floor((n+1)/2)`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C023`.
 -/
-
-namespace A132314.P9221946328393654919
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (n : ℚ) * (2 : ℚ) ^ (⌊(n + 1 : ℚ) / 2⌋ : ℤ)
-
-end
-
-end A132314.P9221946328393654919
 
 namespace A132314
 
@@ -1853,28 +1843,28 @@ namespace A132314
 def P16432717717505644077.Spec : Prop :=
   ∀ n, P16432717717505644077.a n = A132314 n
 
-/-- Found by the tactic `generating_function`. -/
-theorem P16432717717505644077.correct : P16432717717505644077.Spec := by
-  sequence_tactic Tactics.generating_function [A132314] [A132314.P16432717717505644077.a, A132314.P2744517062766010455.a] [] {numerator := [0, 2, 4, 4], denominator := [1, 0, -4, 0, 4], expansion := "program", seeds := 4, shifts := [2, 4], features := []}
-
 end A132314
 
 /-! ## A132314.P2744517062766010455
 
 `4*a(n-2)-4*a(n-4)` with `a(0)=0, a(1)=2, a(2)=4, a(3)=12`
-
-The canonical program, it is in `Seq.B000.C023`.
 -/
+
+namespace A132314.P2744517062766010455
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [0, 2, 4, 12] fun n a =>
+  4 * a (n - 2) - 4 * a (n - 4)
+
+end
+
+end A132314.P2744517062766010455
 
 namespace A132314
 
 /-- `4*a(n-2)-4*a(n-4)` -/
 def P2744517062766010455.Spec : Prop :=
   ∀ n, P2744517062766010455.a n = A132314 n
-
-theorem P2744517062766010455.correct : P2744517062766010455.Spec := by
-  intro n
-  simp only [A132314]
 
 end A132314
 
@@ -1980,10 +1970,6 @@ namespace A132314
 def P8085049017373677744.Spec : Prop :=
   ∀ n, P8085049017373677744.a n = A132314 n
 
-/-- Found by the tactic `keepers_merged`. -/
-theorem P8085049017373677744.correct : P8085049017373677744.Spec := by
-  sequence_tactic Tactics.keepers_merged [A132314] [A132314.P8085049017373677744.f1, A132314.P8085049017373677744.a, A132314.P2744517062766010455.a] []
-
 end A132314
 
 /-! ## A132314.P8344513534533701045
@@ -2009,10 +1995,6 @@ namespace A132314
 /-- `n*∑[2*a(n-2)]` -/
 def P8344513534533701045.Spec : Prop :=
   ∀ n, (P8344513534533701045.a n : ℤ) = A132314 n
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P8344513534533701045.correct : P8344513534533701045.Spec := by
-  sequence_tactic Tactics.keepers_merged [A132314] [A132314.P8344513534533701045.f1, A132314.P8344513534533701045.a, A132314.P2744517062766010455.a] []
 
 end A132314
 
@@ -4591,7 +4573,7 @@ end A132343
 
 The programs for A132344, the canonical program `A132344.P10172922267131574178` is in `Seq.B000.C023`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A132344 has offset 0).
 
-The definition of A132344 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A132344 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A132344.anchor (n : ℕ) : (A132344 n : ℚ) = (n : ℚ) * (2 : ℚ) ^ (⌊(n : ℚ) / 2⌋ : ℤ)` in `Proof.A132.A132344`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A132344.P10172922267131574178

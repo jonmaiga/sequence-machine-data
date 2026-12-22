@@ -7111,7 +7111,7 @@ end A138777.P1766573370997396121
 
 The programs for A138782, the canonical program `A138782.P2706147271877179532` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A138782 has offset 1).
 
-The definition of A138782 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A138782 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A138782.anchor (n : ℕ) : (A138782 (n + 1) : ℚ) = ((n + 1 : ℤ) * ((3 * (n + 1) : ℤ) - 1) * (Nat.factorial (n + 1) : ℤ) : ℚ) / 2` in `Proof.A138.A138782`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A138782.P2706147271877179532
@@ -7367,7 +7367,7 @@ end A138782
 
 The programs for A138783, the canonical program `A138783.P18199725575214175010` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A138783 has offset 1).
 
-The definition of A138783 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A138783 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A138783.anchor (n : ℕ) : (A138783 (n + 1) : ℚ) = (((n + 1) * n : ℤ) * ((27 * (n + 1) ^ 2 : ℤ) - (67 * (n + 1) : ℤ) + 74) * (Nat.factorial (n + 1) : ℤ) : ℚ) / 24` in `Proof.A138.A138783`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A138783.P18199725575214175010

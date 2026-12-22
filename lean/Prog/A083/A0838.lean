@@ -43,6 +43,7 @@ import Seq.B000.C044
 import Seq.B000.C046
 import Seq.B000.C048
 import Seq.B001.C000
+import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
@@ -2692,7 +2693,7 @@ end A083838.P17434326129619126283
 
 The programs for A083839, the canonical program `A083839.P4153771243167630771` is in `Seq.B000.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A083839 has offset 0).
 
-The definition of A083839 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A083839 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A083839.anchor (n : ℕ) : (A083839 n : ℚ) = coeff n ((X - 3 * X ^ 2 + 6 * X ^ 3 - 8 * X ^ 4 + 4 * X ^ 5 - X ^ 7) * (1 - 4 * X + 6 * X ^ 2 - 5 * X ^ 3 + 2 * X ^ 4 + X ^ 5 - X ^ 6 + X ^ 7)⁻¹)` in `Proof.A083.A083839`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A083839.P4153771243167630771

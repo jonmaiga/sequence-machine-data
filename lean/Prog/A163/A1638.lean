@@ -31,7 +31,6 @@ import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C031
-import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
@@ -2457,7 +2456,7 @@ end A163823.P10816131341837435913
 /-!
 # A163824: Number of permutations of length n in the 2x2 double-chevron permutation grid class.
 
-The programs for A163824, the canonical program `A163824.P14431625898049546395` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A163824 has offset 0).
+The programs for A163824, the canonical program `A163824.P14431625898049546395` is in `Seq.B001.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A163824 has offset 0).
 
 The definition of A163824 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 169 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2466,7 +2465,7 @@ The definition of A163824 is `conjectured`: the Lean definition is a formula tha
 
 `A000984(n)-Δ[Δ[A000392(n)]]`
 
-The canonical program, it is in `Seq.B001.C008`.
+The canonical program, it is in `Seq.B001.C007`.
 -/
 
 namespace A163824
@@ -5650,7 +5649,7 @@ end A163843
 /-!
 # A163844: Row sums of triangle A163841.
 
-The programs for A163844, the canonical program `A163844.P3622098309337509437` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A163844 has offset 0).
+The programs for A163844, the canonical program `A163844.P3622098309337509437` is in `Seq.B001.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A163844 has offset 0).
 
 The definition of A163844 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 144 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -5659,7 +5658,7 @@ The definition of A163844 is `conjectured`: the Lean definition is a formula tha
 
 `A026375(n+1)-A000984(n+1)`
 
-The canonical program, it is in `Seq.B001.C008`.
+The canonical program, it is in `Seq.B001.C007`.
 -/
 
 namespace A163844
@@ -7310,10 +7309,6 @@ namespace A163864
 /-- `A060546(n+2)-A152166(n)` -/
 def P2920205544493063254.Spec : Prop :=
   ∀ n, P2920205544493063254.a n = A163864 (n + 1)
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P2920205544493063254.correct : P2920205544493063254.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A163864] [A163864.P2920205544493063254.a, A163864.P11101804345250083474.a] [A060546, A060546.P1654444225821562750.a, A152166, A152166.P11103362206813854241.a, A016116, A016116.P661627231399665482.a]
 
 end A163864
 
@@ -10915,10 +10910,6 @@ namespace A163888
 def P10991531005782755910.Spec : Prop :=
   ∀ n, P10991531005782755910.a n = A163888 (n + 1)
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P10991531005782755910.correct : P10991531005782755910.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A163888] [A163888.P10991531005782755910.a, A163888.P1283835642022342625.a] [A060546, A060546.P1654444225821562750.a, A135530, A135530.P18265954216865428694.a, A016116, A016116.P661627231399665482.a]
-
 end A163888
 
 /-! ## A163888.P3334456740354261613
@@ -10992,10 +10983,6 @@ namespace A163888
 def P13082675393124646872.Spec : Prop :=
   ∀ n, P13082675393124646872.a n = A163888 (n + 1)
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P13082675393124646872.correct : P13082675393124646872.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A163888] [A163888.P13082675393124646872.a, A163888.P1283835642022342625.a] [A016116, A016116.P661627231399665482.a, A143095, A143095.P12742843081317708221.a]
-
 end A163888
 
 /-! ## A163888.P15939812337915890071
@@ -11018,10 +11005,6 @@ namespace A163888
 /-- `A135530(n+2)+A016116(n+1)` -/
 def P15939812337915890071.Spec : Prop :=
   ∀ n, P15939812337915890071.a n = A163888 (n + 1)
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P15939812337915890071.correct : P15939812337915890071.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A163888] [A163888.P15939812337915890071.a, A163888.P1283835642022342625.a] [A016116, A016116.P661627231399665482.a, A135530, A135530.P18265954216865428694.a]
 
 end A163888
 

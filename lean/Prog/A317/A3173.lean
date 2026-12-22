@@ -65,7 +65,7 @@ import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C003
-import Seq.B003.C004
+import Seq.B003.C005
 import Seq.B004.C001
 import Seq.B004.C002
 import Seq.B004.C003
@@ -11863,7 +11863,7 @@ end A317331
 /-!
 # A317332: Indices m for which A058304(m) = 8.
 
-The programs for A317332, the canonical program `A317332.P2282171892554075672` is in `Seq.B003.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A317332 has offset 1).
+The programs for A317332, the canonical program `A317332.P2282171892554075672` is in `Seq.B003.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A317332 has offset 1).
 
 The definition of A317332 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -11899,7 +11899,7 @@ end A317332
 
 `xor(1, A317331(2*(1+n)))`
 
-The canonical program, it is in `Seq.B003.C004`.
+The canonical program, it is in `Seq.B003.C005`.
 -/
 
 namespace A317332
@@ -12371,7 +12371,7 @@ end A317332
 /-!
 # A317333: Indices m for which A058304(m) = 9.
 
-The programs for A317333, the canonical program `A317333.P17629716713966033561` is in `Seq.B003.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A317333 has offset 1).
+The programs for A317333, the canonical program `A317333.P17629716713966033561` is in `Seq.B003.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A317333 has offset 1).
 
 The definition of A317333 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A317336, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -12380,7 +12380,7 @@ The definition of A317333 is `conditional`: the Lean definition is an OEIS formu
 
 `8*(n+1)+A317336(n+1)`
 
-The canonical program, it is in `Seq.B003.C004`.
+The canonical program, it is in `Seq.B003.C005`.
 -/
 
 namespace A317333

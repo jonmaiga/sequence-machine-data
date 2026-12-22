@@ -16105,7 +16105,7 @@ end A054595.P1686535281352879947
 
 The programs for A054598, the canonical program `A054598.P974106122637432557` is in `Seq.B000.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A054598 has offset 0).
 
-The definition of A054598 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A054598 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A054598.anchor (n : ℕ) : (A054598 n : ℝ) = ∑ d ∈ Nat.divisors n, (d : ℝ) * (2 : ℝ) ^ ((n : ℚ) / (d : ℚ) : ℝ)` in `Proof.A054.A054598`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A054598.P974106122637432557

@@ -2980,9 +2980,9 @@ end A001812.P10614388710110586170
 /-!
 # A001813: Quadruple factorial numbers: a(n) = (2n)!/n!.
 
-The programs for A001813, the canonical program `A001813.P1021000417690398378` is in `Seq.B000.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A001813 has offset 0).
+The programs for A001813, the canonical program `A001813.P6618003664726949096` is in `Seq.B000.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A001813 has offset 0).
 
-The definition of A001813 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A001813 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A001813.anchor (n : ℕ) : (A001813 n : ℚ) = (Nat.factorial (2 * n) : ℚ) / (Nat.factorial n : ℚ)` in `Proof.A001.A001813`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A001813.P7086661830759902798
@@ -3011,19 +3011,23 @@ end A001813
 /-! ## A001813.P1021000417690398378
 
 `(4*n-6)*a(n-2)+(4*n-3)*a(n-1)` with `a(0)=1, a(1)=2`
-
-The canonical program, it is in `Seq.B000.C000`.
 -/
+
+namespace A001813.P1021000417690398378
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2] fun n a =>
+  ((4 * n : ℤ) - 6) * a (n - 2) + ((4 * n : ℤ) - 3) * a (n - 1)
+
+end
+
+end A001813.P1021000417690398378
 
 namespace A001813
 
 /-- `(4*n-6)*a(n-2)+(4*n-3)*a(n-1)` -/
 def P1021000417690398378.Spec : Prop :=
   ∀ n, P1021000417690398378.a n = A001813 n
-
-theorem P1021000417690398378.correct : P1021000417690398378.Spec := by
-  intro n
-  simp only [A001813]
 
 end A001813
 
@@ -3070,10 +3074,6 @@ namespace A001813
 /-- `(-1)^n*A097388(n)` -/
 def P13353677208130036874.Spec : Prop :=
   ∀ n, P13353677208130036874.a n = A001813 n
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P13353677208130036874.correct : P13353677208130036874.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A001813] [A001813.P13353677208130036874.a, A001813.P1021000417690398378.a] [A097388, A097388.P12380780069865256194.a]
 
 end A001813
 
@@ -3176,18 +3176,8 @@ end A001813
 
 `(2*n)!/n!`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C000`.
 -/
-
-namespace A001813.P6618003664726949096
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Nat.factorial (2 * n) : ℚ) / (Nat.factorial n : ℚ)
-
-end
-
-end A001813.P6618003664726949096
 
 namespace A001813
 

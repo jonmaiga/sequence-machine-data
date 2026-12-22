@@ -29,6 +29,7 @@ import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
+import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C034
@@ -118,7 +119,6 @@ import Tactics.Generated.unfold_ring
 import Tactics.Generated.window7_closers_references
 import Tactics.common_recurrence
 import Tactics.generating_function
-import Tactics.recursion_induction
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -4489,9 +4489,9 @@ end A114219
 /-!
 # A114220: a(n) = Sum_{k=0..floor(n/2)} (k - (k-1)*0^(n-2*k)).
 
-The programs for A114220, the canonical program `A114220.P6090057398799714214` is in `Seq.B000.C020`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A114220 has offset 0).
+The programs for A114220, the canonical program `A114220.P6683044716357393100` is in `Seq.B000.C020`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A114220 has offset 0).
 
-The definition of A114220 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A114220 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A114220.anchor (n : ℕ) : (A114220 n : ℚ) = ∑ k ∈ Finset.range ((⌊(n : ℚ) / 2⌋ : ℤ) + 1).toNat, ((k : ℚ) - ((k : ℤ) - 1 : ℚ) * (0 : ℚ) ^ ((n : ℤ) - (2 * k : ℤ) : ℤ))` in `Proof.A114.A114220`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A114220.P17198785369376722372
@@ -4514,10 +4514,6 @@ namespace A114220
 /-- `ogf((1-x-x^2+2x^3)/(1-x-2x^2+2x^3+x^4-x^5))` -/
 def P17198785369376722372.Spec : Prop :=
   ∀ n, P17198785369376722372.a n = A114220 n
-
-/-- Found by the tactic `generating_function`. -/
-theorem P17198785369376722372.correct : P17198785369376722372.Spec := by
-  sequence_tactic Tactics.generating_function [A114220] [A114220.P17198785369376722372.a, A114220.P6090057398799714214.a] [] {numerator := [1, -1, -1, 2], denominator := [1, -1, -2, 2, 1, -1], expansion := "program", seeds := 5, shifts := [1, 2, 3, 4, 5], features := []}
 
 end A114220
 
@@ -4542,18 +4538,22 @@ namespace A114220
 def P12403791798031276520.Spec : Prop :=
   ∀ n, P12403791798031276520.a n = (A114220 n : ℚ)
 
-/-- Found by the tactic `recursion_induction`. -/
-theorem P12403791798031276520.correct : P12403791798031276520.Spec := by
-  sequence_tactic Tactics.recursion_induction [A114220] [A114220.P12403791798031276520.a, A114220.P6090057398799714214.a] [] {seeds := 5, shifts := [1, 2, 3, 4, 5], recursive := "canonical"}
-
 end A114220
 
 /-! ## A114220.P6090057398799714214
 
 `a(n-1)+2*a(n-2)-2*a(n-3)-a(n-4)+a(n-5)` with `a(0)=1, a(1)=0, a(2)=1, a(3)=1, a(4)=2`
-
-The canonical program, it is in `Seq.B000.C020`.
 -/
+
+namespace A114220.P6090057398799714214
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 0, 1, 1, 2] fun n a =>
+  a (n - 1) + 2 * a (n - 2) - 2 * a (n - 3) - a (n - 4) + a (n - 5)
+
+end
+
+end A114220.P6090057398799714214
 
 namespace A114220
 
@@ -4561,31 +4561,14 @@ namespace A114220
 def P6090057398799714214.Spec : Prop :=
   ∀ n, P6090057398799714214.a n = A114220 n
 
-theorem P6090057398799714214.correct : P6090057398799714214.Spec := by
-  intro n
-  simp only [A114220]
-
 end A114220
 
 /-! ## A114220.P6683044716357393100
 
 `∑{#}[floor(n/2), #-(#-1)*0^(n-2*#)]`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C020`.
 -/
-
-namespace A114220.P6683044716357393100
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℚ) / 2⌋
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1).toNat, ((k : ℚ) - ((k : ℤ) - 1 : ℚ) * (0 : ℚ) ^ ((n : ℤ) - (2 * k : ℤ) : ℤ))
-
-end
-
-end A114220.P6683044716357393100
 
 namespace A114220
 
@@ -4842,10 +4825,6 @@ namespace A114220
 def P14364065897569119863.Spec : Prop :=
   ∀ n, P14364065897569119863.a n = A114220 n
 
-/-- Found by the tactic `keepers_merged`. -/
-theorem P14364065897569119863.correct : P14364065897569119863.Spec := by
-  sequence_tactic Tactics.keepers_merged [A114220] [A114220.P14364065897569119863.f2, A114220.P14364065897569119863.f1, A114220.P14364065897569119863.a, A114220.P6090057398799714214.a] []
-
 end A114220
 
 /-! ## A114220.P555105249918318753
@@ -4900,10 +4879,6 @@ namespace A114220
 def P2862707803227681905.Spec : Prop :=
   ∀ n, P2862707803227681905.a n = A114220 n
 
-/-- Found by the tactic `keepers_merged`. -/
-theorem P2862707803227681905.correct : P2862707803227681905.Spec := by
-  sequence_tactic Tactics.keepers_merged [A114220] [A114220.P2862707803227681905.f1, A114220.P2862707803227681905.a, A114220.P6090057398799714214.a] []
-
 end A114220
 
 /-! ## A114220.P16842473671414734572
@@ -4929,10 +4904,6 @@ namespace A114220
 /-- `2-(∑[a(n-2)-1]+a(n-1))` -/
 def P16842473671414734572.Spec : Prop :=
   ∀ n, P16842473671414734572.a n = A114220 n
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P16842473671414734572.correct : P16842473671414734572.Spec := by
-  sequence_tactic Tactics.keepers_merged [A114220] [A114220.P16842473671414734572.f1, A114220.P16842473671414734572.a, A114220.P6090057398799714214.a] []
 
 end A114220
 
@@ -4960,10 +4931,6 @@ namespace A114220
 def P9536715363340239223.Spec : Prop :=
   ∀ n, P9536715363340239223.a n = A114220 n
 
-/-- Found by the tactic `keepers_merged`. -/
-theorem P9536715363340239223.correct : P9536715363340239223.Spec := by
-  sequence_tactic Tactics.keepers_merged [A114220] [A114220.P9536715363340239223.f1, A114220.P9536715363340239223.a, A114220.P6090057398799714214.a] []
-
 end A114220
 
 /-! ## A114220.P10305572727906793672
@@ -4989,10 +4956,6 @@ namespace A114220
 /-- `Δ[a(n-2)+n-3]+a(n-2)` -/
 def P10305572727906793672.Spec : Prop :=
   ∀ n, P10305572727906793672.a n = A114220 n
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P10305572727906793672.correct : P10305572727906793672.Spec := by
-  sequence_tactic Tactics.keepers_merged [A114220] [A114220.P10305572727906793672.f1, A114220.P10305572727906793672.a, A114220.P6090057398799714214.a] []
 
 end A114220
 

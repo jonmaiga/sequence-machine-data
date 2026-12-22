@@ -3578,7 +3578,7 @@ end A109241
 
 The programs for A109242, the canonical program `A109242.P8445243023848623384` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A109242 has offset 0).
 
-The definition of A109242 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A109242 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A109242.anchor (n : ℕ) : (A109242 n : ℚ) = coeff n (((1 - X) * (1 - 10 * X) * (1 - 100 * X))⁻¹)` in `Proof.A109.A109242`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A109242.P8445243023848623384

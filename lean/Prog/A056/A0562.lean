@@ -3083,7 +3083,7 @@ end A056235.P8577190012337273344
 
 The programs for A056236, the canonical program `A056236.P4307867653412060877` is in `Seq.B000.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A056236 has offset 0).
 
-The definition of A056236 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A056236 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A056236.anchor (n : ℕ) : (A056236 n : ℝ) = (2 + √2) ^ n + (2 - √2) ^ n` in `Proof.A056.A056236`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A056236.P9311975436577722920
@@ -3608,10 +3608,6 @@ namespace A056236
 /-- `A060546(n+2)*A079496(n)` -/
 def P6311031740648109707.Spec : Prop :=
   ∀ n, P6311031740648109707.a n = A056236 n
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P6311031740648109707.correct : P6311031740648109707.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A056236] [A056236.P6311031740648109707.a, A056236.P4307867653412060877.a] [A060546, A060546.P1654444225821562750.a, A079496, A079496.P13642259077477733113.a, A016116, A016116.P661627231399665482.a]
 
 end A056236
 

@@ -12559,10 +12559,6 @@ namespace A127968
 def P3169388107783032599.Spec : Prop :=
   ∀ n, P3169388107783032599.a n = A127968 n
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P3169388107783032599.correct : P3169388107783032599.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A127968] [A127968.P3169388107783032599.a, A127968.P16396371746639466905.a] [A060546, A060546.P1654444225821562750.a, A192727, A192727.P7756666034998923082.a, A000045, A000045.P11838749114346432762.a, A016116, A016116.P661627231399665482.a]
-
 end A127968
 
 /-! ## A127968.P4727226808144658884
@@ -15211,7 +15207,7 @@ end A127979
 
 The programs for A127980, the canonical program `A127980.P10368274962870057977` is in `Seq.B000.C022`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A127980 has offset 1).
 
-The definition of A127980 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A127980 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A127980.anchor (n : ℕ) : (A127980 (n + 1) : ℚ) = ((n + 1 : ℚ) + 2 / 3) * 2 ^ n - 1 / 2 - ((-1)) ^ n * (1 / 6)` in `Proof.A127.A127980`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A127980.P10368274962870057977
@@ -16076,7 +16072,7 @@ end A127982
 
 The programs for A127983, the canonical program `A127983.P10380776056115125662` is in `Seq.B000.C022`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A127983 has offset 1).
 
-The definition of A127983 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A127983 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A127983.anchor (n : ℕ) : (A127983 (n + 1) : ℚ) = ((n + 1 : ℚ) - 2 / 3) * 2 ^ (n + 1) - (n + 1 : ℚ) / 2 + 3 / 4 - ((-1)) ^ (n + 1) / 12` in `Proof.A127.A127983`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A127983.P10380776056115125662

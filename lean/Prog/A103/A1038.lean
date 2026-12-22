@@ -34,6 +34,7 @@ import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C036
 import Seq.B000.C038
+import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
@@ -8107,7 +8108,7 @@ end A103877.P7583665212253344330
 
 The programs for A103878, the canonical program `A103878.P11328935177657858651` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A103878 has offset 0).
 
-The definition of A103878 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A103878 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A103878.anchor (n : ℕ) : (A103878 n : ℚ) = coeff n ((X) * ((1 - 12 * X) * (1 - 15 * X) * (1 - 20 * X) * (1 - 30 * X) * (1 - 60 * X))⁻¹)` in `Proof.A103.A103878`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A103878.P11328935177657858651

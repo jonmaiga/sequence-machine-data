@@ -35,6 +35,7 @@ import Seq.B000.C045
 import Seq.B000.C047
 import Seq.B001.C000
 import Seq.B001.C001
+import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C006
 import Seq.B001.C008
@@ -6827,7 +6828,7 @@ end A063351
 /-!
 # A063352: Dimension of the space of weight n cuspidal newforms for Gamma_1( 79 ).
 
-The programs for A063352, the canonical program `A063352.P226120115990009649` is in `Seq.B001.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A063352 has offset 2).
+The programs for A063352, the canonical program `A063352.P226120115990009649` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A063352 has offset 2).
 
 The definition of A063352 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -6836,7 +6837,7 @@ The definition of A063352 is `conjectured`: the Lean definition is a formula tha
 
 `A063320(n+2)+A063360(n+2)-A063312(n+2)`
 
-The canonical program, it is in `Seq.B001.C003`.
+The canonical program, it is in `Seq.B001.C002`.
 -/
 
 namespace A063352
@@ -7281,7 +7282,7 @@ end A063357
 /-!
 # A063358: Dimension of the space of weight n cuspidal newforms for Gamma_1( 85 ).
 
-The programs for A063358, the canonical program `A063358.P2991736760799400020` is in `Seq.B001.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A063358 has offset 2).
+The programs for A063358, the canonical program `A063358.P2991736760799400020` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A063358 has offset 2).
 
 The definition of A063358 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -7290,7 +7291,7 @@ The definition of A063358 is `conjectured`: the Lean definition is a formula tha
 
 `A063350(2+n)+A044102(n)`
 
-The canonical program, it is in `Seq.B001.C003`.
+The canonical program, it is in `Seq.B001.C002`.
 -/
 
 namespace A063358

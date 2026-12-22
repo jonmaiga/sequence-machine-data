@@ -32,7 +32,7 @@ import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
-import Seq.B000.C032
+import Seq.B000.C033
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
@@ -3352,10 +3352,6 @@ namespace A038508
 /-- `(A016116(2*n)+A002605(n+1))/2` -/
 def P15153559601467443519.Spec : Prop :=
   ∀ n, P15153559601467443519.a n = (A038508 n : ℚ)
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P15153559601467443519.correct : P15153559601467443519.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A038508] [A038508.P15153559601467443519.a, A038508.P8474496301089087671.a] [A002605, A002605.P4908228614026404610.a, A016116, A016116.P661627231399665482.a]
 
 end A038508
 

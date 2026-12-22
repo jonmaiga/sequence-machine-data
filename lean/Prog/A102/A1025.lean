@@ -7484,27 +7484,31 @@ end A102560
 /-!
 # A102561: a(n) = 2^floor(n/2)*((-1)^floor(n/2) + (-1)^n)/2.
 
-The programs for A102561, the canonical program `A102561.P8439547545124440301` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102561 has offset 0).
+The programs for A102561, the canonical program `A102561.P6406026825189912385` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102561 has offset 0).
 
-The definition of A102561 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A102561 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A102561.anchor (n : ℕ) : (A102561 n : ℚ) = (2 : ℚ) ^ (⌊(n : ℚ) / 2⌋ : ℤ) * ((-1 : ℚ) ^ (⌊(n : ℚ) / 2⌋ : ℤ) + ((-1) ^ n : ℚ)) / 2` in `Proof.A102.A102561`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A102561.P8439547545124440301
 
 `4*a(n-4)` with `a(0)=1, a(1)=0, a(2)=0, a(3)=-2`
-
-The canonical program, it is in `Seq.B000.C018`.
 -/
+
+namespace A102561.P8439547545124440301
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 0, 0, -2] fun n a =>
+  4 * a (n - 4)
+
+end
+
+end A102561.P8439547545124440301
 
 namespace A102561
 
 /-- `4*a(n-4)` -/
 def P8439547545124440301.Spec : Prop :=
   ∀ n, P8439547545124440301.a n = A102561 n
-
-theorem P8439547545124440301.correct : P8439547545124440301.Spec := by
-  intro n
-  simp only [A102561]
 
 end A102561
 
@@ -7552,28 +7556,14 @@ namespace A102561
 def P5107428596394675077.Spec : Prop :=
   ∀ n, P5107428596394675077.a n = A102561 n
 
-/-- Found by the tactic `generating_function`. -/
-theorem P5107428596394675077.correct : P5107428596394675077.Spec := by
-  sequence_tactic Tactics.generating_function [A102561] [A102561.P5107428596394675077.a, A102561.P8439547545124440301.a] [] {numerator := [1, 0, 0, -2], denominator := [1, 0, 0, 0, -4], expansion := "program", seeds := 4, shifts := [4], features := []}
-
 end A102561
 
 /-! ## A102561.P6406026825189912385
 
 `2^floor(n/2)*((-1)^floor(n/2)+(-1)^n)/2`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C018`.
 -/
-
-namespace A102561.P6406026825189912385
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (2 : ℚ) ^ (⌊(n : ℚ) / 2⌋ : ℤ) * ((-1 : ℚ) ^ (⌊(n : ℚ) / 2⌋ : ℤ) + ((-1) ^ n : ℚ)) / 2
-
-end
-
-end A102561.P6406026825189912385
 
 namespace A102561
 
@@ -7676,10 +7666,6 @@ namespace A102561
 def P13513823163086398990.Spec : Prop :=
   ∀ n, P13513823163086398990.a n = A102561 n
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P13513823163086398990.correct : P13513823163086398990.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A102561] [A102561.P13513823163086398990.a, A102561.P8439547545124440301.a] [A009116, A009116.P721434042884447878.a, A046980, A046980.P9487901244505494090.a, A146559, A146559.P10823798363315330489.a]
-
 end A102561
 
 /-! ## A102561.P15463968657018602412
@@ -7702,10 +7688,6 @@ namespace A102561
 /-- `A016116(n)*A102560(n)` -/
 def P15463968657018602412.Spec : Prop :=
   ∀ n, P15463968657018602412.a n = A102561 n
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P15463968657018602412.correct : P15463968657018602412.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A102561] [A102561.P15463968657018602412.a, A102561.P8439547545124440301.a] [A016116, A016116.P661627231399665482.a, A102560, A102560.P3921218091727018225.a]
 
 end A102561
 

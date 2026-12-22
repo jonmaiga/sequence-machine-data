@@ -45,7 +45,7 @@ import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C046
-import Seq.B000.C049
+import Seq.B000.C050
 import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
@@ -6426,10 +6426,6 @@ namespace A033122
 /-- `A033140(n+1)+A368345(n+1)-A368345(n)` -/
 def P2429973098300830476.Spec : Prop :=
   ∀ n, P2429973098300830476.a n = A033122 (n + 1)
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P2429973098300830476.correct : P2429973098300830476.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A033122] [A033122.P2429973098300830476.a, A033122.P9281212660425605738.a] [A033140, A033140.P17669525988068157691.a, A368345, A368345.P15596673633477586949.a]
 
 end A033122
 
@@ -14818,10 +14814,6 @@ namespace A033140
 /-- `Δ[A368345(n+2)]` -/
 def P13603759579820196377.Spec : Prop :=
   ∀ n, P13603759579820196377.a n = A033140 (n + 1)
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P13603759579820196377.correct : P13603759579820196377.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A033140] [A033140.P13603759579820196377.f1, A033140.P13603759579820196377.a, A033140.P17669525988068157691.a] [A368345, A368345.P15596673633477586949.a]
 
 end A033140
 

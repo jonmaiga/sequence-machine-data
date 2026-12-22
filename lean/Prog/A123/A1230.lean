@@ -2924,10 +2924,6 @@ namespace A123020
 def P2408456225088030561.Spec : Prop :=
   ∀ n, P2408456225088030561.a n = A123020 n
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P2408456225088030561.correct : P2408456225088030561.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A123020] [A123020.P2408456225088030561.a, A123020.P93184283964784805.a] [A099780, A099780.P3300022809467527779.a]
-
 end A123020
 
 /-! ## A123020.P24074424192428135
@@ -3306,10 +3302,6 @@ namespace A123020
 /-- `Δ[A099780(n)/2-A001835(n)]` -/
 def P2197229984424737968.Spec : Prop :=
   ∀ n, P2197229984424737968.a n = (A123020 n : ℚ)
-
-/-- Found by the tactic `common_recurrence`. -/
-theorem P2197229984424737968.correct : P2197229984424737968.Spec := by
-  sequence_tactic Tactics.common_recurrence [A123020] [A123020.P2197229984424737968.f1, A123020.P2197229984424737968.a, A123020.P93184283964784805.a] [A001835, A001835.P17952656133348368422.a, A099780, A099780.P3300022809467527779.a] {expansion := "canonical", numerator := [1, -5, 5], denominator := [1, -6, 9, -2], common := [1, -6, 9, -2], part := [1, -6, 9, -2], cofactor := [1], base := 3, partial_sum := 0, terms := [[[0, 0], [1, -4, 1], [1, -2], 0, 0, [2, 1, 2]], [[0, 0], [1, -4, 1], [1, -2], 1, 0, [2, 1, 2]], [[0, 0, 0], [1, -6, 9, -2], [1], 0, 0, [3, 1, 2, 3]], [[0, 0, 0], [1, -6, 9, -2], [1], 1, 0, [3, 1, 2, 3]]]}
 
 end A123020
 

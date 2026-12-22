@@ -22,7 +22,6 @@ import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
-import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
@@ -31,7 +30,7 @@ import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
-import Seq.B000.C034
+import Seq.B000.C035
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
@@ -1513,7 +1512,7 @@ end A017909
 
 The programs for A017910, the canonical program `A017910.P15542471758442603211` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017910 has offset 0).
 
-The definition of A017910 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A017910 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017910.anchor (n : ℕ) : A017910 n = ⌊√(2 : ℝ) ^ n⌋` in `Proof.A017.A017910`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017910.P15542471758442603211
@@ -2310,7 +2309,7 @@ end A017911
 
 The programs for A017912, the canonical program `A017912.P5863680861404256064` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017912 has offset 0).
 
-The definition of A017912 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A017912 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017912.anchor (n : ℕ) : A017912 n = ⌈√(2 : ℝ) ^ n⌉` in `Proof.A017.A017912`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017912.P5863680861404256064
@@ -2751,7 +2750,7 @@ end A017912
 
 The programs for A017913, the canonical program `A017913.P9232263445672830313` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017913 has offset 0).
 
-The definition of A017913 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A017913 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017913.anchor (n : ℕ) : A017913 n = ⌊√(3 : ℝ) ^ n⌋` in `Proof.A017.A017913`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017913.P9232263445672830313
@@ -3058,7 +3057,7 @@ end A017913
 
 The programs for A017914, the canonical program `A017914.P3352247530673536423` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017914 has offset 0).
 
-The definition of A017914 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 420 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A017914 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017914.anchor (n : ℕ) : A017914 n = round (√(3 : ℝ) ^ n)` in `Proof.A017.A017914`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017914.P3352247530673536423
@@ -3291,7 +3290,7 @@ end A017914
 
 The programs for A017915, the canonical program `A017915.P6110732589952207282` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017915 has offset 0).
 
-The definition of A017915 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A017915 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017915.anchor (n : ℕ) : A017915 n = ⌈√(3 : ℝ) ^ n⌉` in `Proof.A017.A017915`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017915.P6110732589952207282
@@ -4332,7 +4331,7 @@ end A017918
 
 The programs for A017919, the canonical program `A017919.P3552188439400927295` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017919 has offset 0).
 
-The definition of A017919 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A017919 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017919.anchor (n : ℕ) : A017919 n = ⌊√(5 : ℝ) ^ n⌋` in `Proof.A017.A017919`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017919.P3552188439400927295
@@ -4730,7 +4729,7 @@ end A017919
 
 The programs for A017920, the canonical program `A017920.P15956833670751895637` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017920 has offset 0).
 
-The definition of A017920 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 287 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A017920 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017920.anchor (n : ℕ) : A017920 n = round (√(5 : ℝ) ^ n)` in `Proof.A017.A017920`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017920.P15956833670751895637
@@ -4987,7 +4986,7 @@ end A017920
 
 The programs for A017921, the canonical program `A017921.P12717952701421239029` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017921 has offset 0).
 
-The definition of A017921 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A017921 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017921.anchor (n : ℕ) : A017921 n = ⌈√(5 : ℝ) ^ n⌉` in `Proof.A017.A017921`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017921.P12717952701421239029
@@ -5398,7 +5397,7 @@ end A017921
 
 The programs for A017922, the canonical program `A017922.P3143830636783746622` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017922 has offset 0).
 
-The definition of A017922 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A017922 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017922.anchor (n : ℕ) : A017922 n = ⌊√(6 : ℝ) ^ n⌋` in `Proof.A017.A017922`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017922.P3143830636783746622
@@ -5787,7 +5786,7 @@ end A017922
 
 The programs for A017923, the canonical program `A017923.P4780253269424895750` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017923 has offset 0).
 
-The definition of A017923 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 258 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A017923 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017923.anchor (n : ℕ) : A017923 n = round (√(6 : ℝ) ^ n)` in `Proof.A017.A017923`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017923.P4780253269424895750
@@ -5965,7 +5964,7 @@ end A017923
 
 The programs for A017924, the canonical program `A017924.P11130058852722133170` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017924 has offset 0).
 
-The definition of A017924 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A017924 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017924.anchor (n : ℕ) : A017924 n = ⌈√(6 : ℝ) ^ n⌉` in `Proof.A017.A017924`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017924.P11130058852722133170
@@ -6389,7 +6388,7 @@ end A017924
 
 The programs for A017925, the canonical program `A017925.P5362820570440638091` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017925 has offset 0).
 
-The definition of A017925 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A017925 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017925.anchor (n : ℕ) : A017925 n = ⌊√(7 : ℝ) ^ n⌋` in `Proof.A017.A017925`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017925.P5362820570440638091
@@ -6853,7 +6852,7 @@ end A017925
 
 The programs for A017926, the canonical program `A017926.P13722127793896628655` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017926 has offset 0).
 
-The definition of A017926 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 237 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A017926 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017926.anchor (n : ℕ) : A017926 n = round (√(7 : ℝ) ^ n)` in `Proof.A017.A017926`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017926.P13722127793896628655
@@ -7126,7 +7125,7 @@ end A017926
 
 The programs for A017927, the canonical program `A017927.P6728662461545588756` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017927 has offset 0).
 
-The definition of A017927 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A017927 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017927.anchor (n : ℕ) : A017927 n = ⌈√(7 : ℝ) ^ n⌉` in `Proof.A017.A017927`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017927.P6728662461545588756
@@ -9570,7 +9569,7 @@ end A017933
 
 The programs for A017934, the canonical program `A017934.P2786931500845398224` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017934 has offset 0).
 
-The definition of A017934 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A017934 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017934.anchor (n : ℕ) : A017934 n = ⌊√(10 : ℝ) ^ n⌋` in `Proof.A017.A017934`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017934.P2786931500845398224
@@ -9941,7 +9940,7 @@ end A017934
 
 The programs for A017935, the canonical program `A017935.P14683990616673394281` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017935 has offset 0).
 
-The definition of A017935 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 201 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A017935 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017935.anchor (n : ℕ) : A017935 n = round (√(10 : ℝ) ^ n)` in `Proof.A017.A017935`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017935.P14683990616673394281
@@ -10711,7 +10710,7 @@ end A017936
 
 The programs for A017937, the canonical program `A017937.P13320950827206059659` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017937 has offset 0).
 
-The definition of A017937 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A017937 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017937.anchor (n : ℕ) : A017937 n = ⌊√(11 : ℝ) ^ n⌋` in `Proof.A017.A017937`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017937.P13320950827206059659
@@ -11054,7 +11053,7 @@ end A017937
 
 The programs for A017938, the canonical program `A017938.P5449101172350679803` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017938 has offset 0).
 
-The definition of A017938 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 193 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A017938 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017938.anchor (n : ℕ) : A017938 n = round (√(11 : ℝ) ^ n)` in `Proof.A017.A017938`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017938.P5449101172350679803
@@ -11176,7 +11175,7 @@ end A017938
 
 The programs for A017939, the canonical program `A017939.P1779623224888557858` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017939 has offset 0).
 
-The definition of A017939 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A017939 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017939.anchor (n : ℕ) : A017939 n = ⌈√(11 : ℝ) ^ n⌉` in `Proof.A017.A017939`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017939.P1779623224888557858
@@ -11623,7 +11622,7 @@ end A017939
 
 The programs for A017940, the canonical program `A017940.P16374725668855636944` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017940 has offset 0).
 
-The definition of A017940 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A017940 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017940.anchor (n : ℕ) : A017940 n = ⌊√(12 : ℝ) ^ n⌋` in `Proof.A017.A017940`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017940.P16374725668855636944
@@ -11962,7 +11961,7 @@ end A017940
 
 The programs for A017941, the canonical program `A017941.P6984830912706819860` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017941 has offset 0).
 
-The definition of A017941 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 186 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A017941 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017941.anchor (n : ℕ) : A017941 n = round (√(12 : ℝ) ^ n)` in `Proof.A017.A017941`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017941.P6984830912706819860
@@ -12110,7 +12109,7 @@ end A017941
 
 The programs for A017942, the canonical program `A017942.P3996894579897601799` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017942 has offset 0).
 
-The definition of A017942 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A017942 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017942.anchor (n : ℕ) : A017942 n = ⌈√(12 : ℝ) ^ n⌉` in `Proof.A017.A017942`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017942.P3996894579897601799
@@ -12552,7 +12551,7 @@ end A017942
 
 The programs for A017943, the canonical program `A017943.P13793515004937900677` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017943 has offset 0).
 
-The definition of A017943 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A017943 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017943.anchor (n : ℕ) : A017943 n = ⌊√(13 : ℝ) ^ n⌋` in `Proof.A017.A017943`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017943.P13793515004937900677
@@ -13027,7 +13026,7 @@ end A017943
 
 The programs for A017944, the canonical program `A017944.P1513595564302998042` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017944 has offset 0).
 
-The definition of A017944 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 180 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A017944 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017944.anchor (n : ℕ) : A017944 n = round (√(13 : ℝ) ^ n)` in `Proof.A017.A017944`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017944.P1513595564302998042
@@ -13250,7 +13249,7 @@ end A017944
 
 The programs for A017945, the canonical program `A017945.P1346838137632415498` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017945 has offset 0).
 
-The definition of A017945 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A017945 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017945.anchor (n : ℕ) : A017945 n = ⌈√(13 : ℝ) ^ n⌉` in `Proof.A017.A017945`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017945.P1346838137632415498
@@ -13540,7 +13539,7 @@ end A017945
 
 The programs for A017946, the canonical program `A017946.P6063358024097126326` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017946 has offset 0).
 
-The definition of A017946 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A017946 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017946.anchor (n : ℕ) : A017946 n = ⌊√(14 : ℝ) ^ n⌋` in `Proof.A017.A017946`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017946.P6063358024097126326
@@ -13757,7 +13756,7 @@ end A017946
 
 The programs for A017947, the canonical program `A017947.P32567246775280054` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017947 has offset 0).
 
-The definition of A017947 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 175 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A017947 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017947.anchor (n : ℕ) : A017947 n = round (√(14 : ℝ) ^ n)` in `Proof.A017.A017947`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017947.P32567246775280054
@@ -13954,7 +13953,7 @@ end A017947
 
 The programs for A017948, the canonical program `A017948.P14549424571590619429` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017948 has offset 0).
 
-The definition of A017948 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A017948 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017948.anchor (n : ℕ) : A017948 n = ⌈√(14 : ℝ) ^ n⌉` in `Proof.A017.A017948`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017948.P14549424571590619429
@@ -14343,7 +14342,7 @@ end A017948
 
 The programs for A017949, the canonical program `A017949.P14583680733829456344` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017949 has offset 0).
 
-The definition of A017949 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A017949 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017949.anchor (n : ℕ) : A017949 n = ⌊√(15 : ℝ) ^ n⌋` in `Proof.A017.A017949`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017949.P14583680733829456344
@@ -14688,7 +14687,7 @@ end A017949
 
 The programs for A017950, the canonical program `A017950.P15998525358839181329` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017950 has offset 0).
 
-The definition of A017950 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 171 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A017950 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017950.anchor (n : ℕ) : A017950 n = round (√(15 : ℝ) ^ n)` in `Proof.A017.A017950`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017950.P15998525358839181329
@@ -14905,7 +14904,7 @@ end A017950
 
 The programs for A017951, the canonical program `A017951.P4743721663244329506` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017951 has offset 0).
 
-The definition of A017951 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A017951 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017951.anchor (n : ℕ) : A017951 n = ⌈√(15 : ℝ) ^ n⌉` in `Proof.A017.A017951`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017951.P4743721663244329506
@@ -15830,7 +15829,7 @@ end A017954
 
 The programs for A017955, the canonical program `A017955.P9984987457799614466` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017955 has offset 0).
 
-The definition of A017955 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A017955 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017955.anchor (n : ℕ) : A017955 n = ⌊√(17 : ℝ) ^ n⌋` in `Proof.A017.A017955`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017955.P9984987457799614466
@@ -16226,7 +16225,7 @@ end A017955
 
 The programs for A017956, the canonical program `A017956.P6177832784213659451` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017956 has offset 0).
 
-The definition of A017956 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 163 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A017956 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017956.anchor (n : ℕ) : A017956 n = round (√(17 : ℝ) ^ n)` in `Proof.A017.A017956`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017956.P6177832784213659451
@@ -16449,7 +16448,7 @@ end A017956
 
 The programs for A017957, the canonical program `A017957.P5148408155058597547` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017957 has offset 0).
 
-The definition of A017957 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A017957 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017957.anchor (n : ℕ) : A017957 n = ⌈√(17 : ℝ) ^ n⌉` in `Proof.A017.A017957`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017957.P5148408155058597547
@@ -16866,7 +16865,7 @@ end A017957
 
 The programs for A017958, the canonical program `A017958.P2527308695026847057` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017958 has offset 0).
 
-The definition of A017958 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A017958 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017958.anchor (n : ℕ) : A017958 n = ⌊√(18 : ℝ) ^ n⌋` in `Proof.A017.A017958`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017958.P2527308695026847057
@@ -17109,7 +17108,7 @@ end A017958
 
 The programs for A017959, the canonical program `A017959.P15740402028586738101` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017959 has offset 0).
 
-The definition of A017959 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 160 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A017959 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017959.anchor (n : ℕ) : A017959 n = round (√(18 : ℝ) ^ n)` in `Proof.A017.A017959`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017959.P15740402028586738101
@@ -17300,7 +17299,7 @@ end A017959
 
 The programs for A017960, the canonical program `A017960.P17529597812179164494` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017960 has offset 0).
 
-The definition of A017960 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A017960 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017960.anchor (n : ℕ) : A017960 n = ⌈√(18 : ℝ) ^ n⌉` in `Proof.A017.A017960`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017960.P17529597812179164494
@@ -17636,7 +17635,7 @@ end A017960
 
 The programs for A017961, the canonical program `A017961.P10892891714077674605` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017961 has offset 0).
 
-The definition of A017961 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A017961 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017961.anchor (n : ℕ) : A017961 n = ⌊√(19 : ℝ) ^ n⌋` in `Proof.A017.A017961`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017961.P10892891714077674605
@@ -17995,7 +17994,7 @@ end A017961
 
 The programs for A017962, the canonical program `A017962.P18158187199415792782` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017962 has offset 0).
 
-The definition of A017962 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 157 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A017962 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017962.anchor (n : ℕ) : A017962 n = round (√(19 : ℝ) ^ n)` in `Proof.A017.A017962`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017962.P18158187199415792782
@@ -18163,7 +18162,7 @@ end A017962
 
 The programs for A017963, the canonical program `A017963.P8816144771398755226` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017963 has offset 0).
 
-The definition of A017963 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A017963 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017963.anchor (n : ℕ) : A017963 n = ⌈√(19 : ℝ) ^ n⌉` in `Proof.A017.A017963`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017963.P8816144771398755226
@@ -18575,7 +18574,7 @@ end A017963
 
 The programs for A017964, the canonical program `A017964.P8214688072289645585` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017964 has offset 0).
 
-The definition of A017964 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A017964 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017964.anchor (n : ℕ) : A017964 n = ⌊√(20 : ℝ) ^ n⌋` in `Proof.A017.A017964`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017964.P8214688072289645585
@@ -18895,7 +18894,7 @@ end A017964
 
 The programs for A017965, the canonical program `A017965.P577559006634562251` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017965 has offset 0).
 
-The definition of A017965 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 154 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A017965 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017965.anchor (n : ℕ) : A017965 n = round (√(20 : ℝ) ^ n)` in `Proof.A017.A017965`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017965.P577559006634562251
@@ -19017,7 +19016,7 @@ end A017965
 
 The programs for A017966, the canonical program `A017966.P140310431696499413` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017966 has offset 0).
 
-The definition of A017966 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A017966 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017966.anchor (n : ℕ) : A017966 n = ⌈√(20 : ℝ) ^ n⌉` in `Proof.A017.A017966`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017966.P140310431696499413
@@ -19403,7 +19402,7 @@ end A017966
 
 The programs for A017967, the canonical program `A017967.P17121751743321943625` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017967 has offset 0).
 
-The definition of A017967 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A017967 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017967.anchor (n : ℕ) : A017967 n = ⌊√(21 : ℝ) ^ n⌋` in `Proof.A017.A017967`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017967.P17121751743321943625
@@ -19744,7 +19743,7 @@ end A017967
 
 The programs for A017968, the canonical program `A017968.P3313262516108285858` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017968 has offset 0).
 
-The definition of A017968 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 152 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A017968 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017968.anchor (n : ℕ) : A017968 n = round (√(21 : ℝ) ^ n)` in `Proof.A017.A017968`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017968.P3313262516108285858
@@ -19863,7 +19862,7 @@ end A017968
 
 The programs for A017969, the canonical program `A017969.P7362430290746515714` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017969 has offset 0).
 
-The definition of A017969 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A017969 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017969.anchor (n : ℕ) : A017969 n = ⌈√(21 : ℝ) ^ n⌉` in `Proof.A017.A017969`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017969.P7362430290746515714
@@ -20345,7 +20344,7 @@ end A017969
 
 The programs for A017970, the canonical program `A017970.P2286175100179775483` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017970 has offset 0).
 
-The definition of A017970 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A017970 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017970.anchor (n : ℕ) : A017970 n = ⌊√(22 : ℝ) ^ n⌋` in `Proof.A017.A017970`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017970.P2286175100179775483
@@ -20615,7 +20614,7 @@ end A017970
 
 The programs for A017971, the canonical program `A017971.P4030443112695631511` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017971 has offset 0).
 
-The definition of A017971 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 149 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A017971 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017971.anchor (n : ℕ) : A017971 n = round (√(22 : ℝ) ^ n)` in `Proof.A017.A017971`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017971.P4030443112695631511
@@ -20812,7 +20811,7 @@ end A017971
 
 The programs for A017972, the canonical program `A017972.P17522841527677559939` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017972 has offset 0).
 
-The definition of A017972 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A017972 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017972.anchor (n : ℕ) : A017972 n = ⌈√(22 : ℝ) ^ n⌉` in `Proof.A017.A017972`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017972.P17522841527677559939
@@ -21175,7 +21174,7 @@ end A017972
 
 The programs for A017973, the canonical program `A017973.P5626673355597780268` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017973 has offset 0).
 
-The definition of A017973 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A017973 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017973.anchor (n : ℕ) : A017973 n = ⌊√(23 : ℝ) ^ n⌋` in `Proof.A017.A017973`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017973.P5626673355597780268
@@ -21624,7 +21623,7 @@ end A017973
 
 The programs for A017974, the canonical program `A017974.P17644686889605105599` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017974 has offset 0).
 
-The definition of A017974 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 147 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A017974 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017974.anchor (n : ℕ) : A017974 n = round (√(23 : ℝ) ^ n)` in `Proof.A017.A017974`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017974.P17644686889605105599
@@ -21818,7 +21817,7 @@ end A017974
 
 The programs for A017975, the canonical program `A017975.P14785410818165074267` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017975 has offset 0).
 
-The definition of A017975 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A017975 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017975.anchor (n : ℕ) : A017975 n = ⌈√(23 : ℝ) ^ n⌉` in `Proof.A017.A017975`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017975.P14785410818165074267
@@ -22185,7 +22184,7 @@ end A017975
 
 The programs for A017976, the canonical program `A017976.P14997319104183218160` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017976 has offset 0).
 
-The definition of A017976 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A017976 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017976.anchor (n : ℕ) : A017976 n = ⌊√(24 : ℝ) ^ n⌋` in `Proof.A017.A017976`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017976.P14997319104183218160
@@ -22524,7 +22523,7 @@ end A017976
 
 The programs for A017977, the canonical program `A017977.P6768353009805850750` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017977 has offset 0).
 
-The definition of A017977 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 145 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A017977 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017977.anchor (n : ℕ) : A017977 n = round (√(24 : ℝ) ^ n)` in `Proof.A017.A017977`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017977.P6768353009805850750
@@ -22773,7 +22772,7 @@ end A017977
 
 The programs for A017978, the canonical program `A017978.P7810504544621147641` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017978 has offset 0).
 
-The definition of A017978 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A017978 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017978.anchor (n : ℕ) : A017978 n = ⌈√(24 : ℝ) ^ n⌉` in `Proof.A017.A017978`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017978.P7810504544621147641
@@ -24010,7 +24009,7 @@ end A017981
 
 The programs for A017982, the canonical program `A017982.P15637322331268037130` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017982 has offset 0).
 
-The definition of A017982 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 629 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A017982 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017982.anchor (n : ℕ) : A017982 n = ⌊((3 : ℝ) ^ ((1 : ℝ) / 3)) ^ n⌋` in `Proof.A017.A017982`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017982.P15637322331268037130
@@ -24167,7 +24166,7 @@ end A017982
 
 The programs for A017983, the canonical program `A017983.P1771809161547523124` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017983 has offset 0).
 
-The definition of A017983 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 629 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A017983 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017983.anchor (n : ℕ) : A017983 n = round (((3 : ℝ) ^ ((1 : ℝ) / 3)) ^ n)` in `Proof.A017.A017983`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017983.P1771809161547523124
@@ -25006,7 +25005,7 @@ end A017985
 
 The programs for A017986, the canonical program `A017986.P4285738452838893498` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017986 has offset 0).
 
-The definition of A017986 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 499 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A017986 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017986.anchor (n : ℕ) : A017986 n = round (((4 : ℝ) ^ ((1 : ℝ) / 3)) ^ n)` in `Proof.A017.A017986`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017986.P4285738452838893498
@@ -26752,7 +26751,7 @@ end A017991
 
 The programs for A017992, the canonical program `A017992.P7080197699977789945` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017992 has offset 0).
 
-The definition of A017992 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 386 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A017992 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017992.anchor (n : ℕ) : A017992 n = round (((6 : ℝ) ^ ((1 : ℝ) / 3)) ^ n)` in `Proof.A017.A017992`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017992.P7080197699977789945
@@ -27170,7 +27169,7 @@ end A017993
 
 The programs for A017994, the canonical program `A017994.P5264065172002727403` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017994 has offset 0).
 
-The definition of A017994 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 355 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A017994 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017994.anchor (n : ℕ) : A017994 n = ⌊((7 : ℝ) ^ ((1 : ℝ) / 3)) ^ n⌋` in `Proof.A017.A017994`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017994.P5264065172002727403
@@ -27472,7 +27471,7 @@ end A017994
 
 The programs for A017995, the canonical program `A017995.P10481796493008747646` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017995 has offset 0).
 
-The definition of A017995 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 355 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A017995 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017995.anchor (n : ℕ) : A017995 n = round (((7 : ℝ) ^ ((1 : ℝ) / 3)) ^ n)` in `Proof.A017.A017995`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A017995.P10481796493008747646

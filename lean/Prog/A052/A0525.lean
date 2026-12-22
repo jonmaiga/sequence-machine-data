@@ -18583,27 +18583,17 @@ end A052576.P1061944174043346688
 /-!
 # A052577: a(n) = (3^(n+1)-1)*n!/2.
 
-The programs for A052577, the canonical program `A052577.P1440392319022274675` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A052577 has offset 0).
+The programs for A052577, the canonical program `A052577.P6713629511574825598` is in `Seq.B000.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A052577 has offset 0).
 
-The definition of A052577 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A052577 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A052577.anchor (n : ℕ) : (A052577 n : ℚ) = (((3 ^ (n + 1) : ℤ) - 1) * (Nat.factorial n : ℤ) : ℚ) / 2` in `Proof.A052.A052577`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A052577.P6713629511574825598
 
 `(3^(n+1)-1)*n!/2`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C010`.
 -/
-
-namespace A052577.P6713629511574825598
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (((3 ^ (n + 1) : ℤ) - 1) * (Nat.factorial n : ℤ) : ℚ) / 2
-
-end
-
-end A052577.P6713629511574825598
 
 namespace A052577
 
@@ -18616,19 +18606,23 @@ end A052577
 /-! ## A052577.P1440392319022274675
 
 `n!*A003462(n+1)`
-
-The canonical program, it is in `Seq.B001.C002`.
 -/
+
+namespace A052577.P1440392319022274675
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (Nat.factorial n : ℤ) * A003462 (n + 1)
+
+end
+
+end A052577.P1440392319022274675
 
 namespace A052577
 
 /-- `n!*A003462(n+1)` -/
 def P1440392319022274675.Spec : Prop :=
   ∀ n, P1440392319022274675.a n = A052577 n
-
-theorem P1440392319022274675.correct : P1440392319022274675.Spec := by
-  intro n
-  simp only [A052577]
 
 end A052577
 
@@ -18750,10 +18744,6 @@ namespace A052577
 /-- `A000142(n)*A003462(n+1)` -/
 def P9371725504552906147.Spec : Prop :=
   ∀ n, P9371725504552906147.a n = A052577 n
-
-/-- Found by the tactic `offset_window_closers`. -/
-theorem P9371725504552906147.correct : P9371725504552906147.Spec := by
-  sequence_tactic Tactics.offset_window_closers [A052577] [A052577.P9371725504552906147.a, A052577.P1440392319022274675.a] []
 
 end A052577
 

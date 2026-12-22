@@ -284,7 +284,7 @@ end A164600
 
 The programs for A164602, the canonical program `A164602.P5696899452797165930` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A164602 has offset 0).
 
-The definition of A164602 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A164602 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A164602.anchor (n : ℕ) : (A164602 n : ℝ) = ((1 + 4 * √2) * (1 + 2 * √2) ^ n + (1 - 4 * √2) * (1 - 2 * √2) ^ n) / 2` in `Proof.A164.A164602`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A164602.P7075290076448452843
@@ -621,7 +621,7 @@ end A164602
 
 The programs for A164603, the canonical program `A164603.P8387248700862899132` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A164603 has offset 0).
 
-The definition of A164603 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A164603 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A164603.anchor (n : ℕ) : (A164603 n : ℝ) = ((1 + 4 * √2) * (2 + 2 * √2) ^ n + (1 - 4 * √2) * (2 - 2 * √2) ^ n) / 2` in `Proof.A164.A164603`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A164603.P10243935209482671336
@@ -1076,7 +1076,7 @@ end A164603
 
 The programs for A164604, the canonical program `A164604.P9461524173921126507` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A164604 has offset 0).
 
-The definition of A164604 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A164604 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A164604.anchor (n : ℕ) : (A164604 n : ℝ) = ((1 + 4 * √2) * (3 + 2 * √2) ^ n + (1 - 4 * √2) * (3 - 2 * √2) ^ n) / 2` in `Proof.A164.A164604`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A164604.P14082377746101255841
@@ -1618,7 +1618,7 @@ end A164604
 
 The programs for A164605, the canonical program `A164605.P7558677959195558587` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A164605 has offset 0).
 
-The definition of A164605 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A164605 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A164605.anchor (n : ℕ) : (A164605 n : ℝ) = ((1 + 4 * √2) * (4 + 2 * √2) ^ n + (1 - 4 * √2) * (4 - 2 * √2) ^ n) / 2` in `Proof.A164.A164605`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A164605.P3568726360694058427
@@ -2918,10 +2918,6 @@ namespace A164608
 /-- `(A001882(2*(n+1))-A001882(2*n+1))*A016116(2*n)` -/
 def P625521528471550244.Spec : Prop :=
   ∀ n, P625521528471550244.a n = A164608 n
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P625521528471550244.correct : P625521528471550244.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A164608] [A164608.P625521528471550244.a, A164608.P17584599678209992795.a] [A001882, A001882.P2143820425762026234.a, A016116, A016116.P661627231399665482.a]
 
 end A164608
 
@@ -5553,10 +5549,6 @@ namespace A164640
 def P12740129617484794729.Spec : Prop :=
   ∀ n, P12740129617484794729.a n = A164640 (n + 1)
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P12740129617484794729.correct : P12740129617484794729.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A164640] [A164640.P12740129617484794729.f1, A164640.P12740129617484794729.a, A164640.P17599331194322331872.a] [A016116, A016116.P661627231399665482.a]
-
 end A164640
 
 /-! ## A164640.P17988651257442411999
@@ -7331,10 +7323,6 @@ namespace A164654
 def P16854510025582820687.Spec : Prop :=
   ∀ n, P16854510025582820687.a n = A164654 (n + 1)
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P16854510025582820687.correct : P16854510025582820687.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A164654] [A164654.P16854510025582820687.a, A164654.P4184274757137879506.a] [A016116, A016116.P661627231399665482.a, A143095, A143095.P12742843081317708221.a]
-
 end A164654
 
 /-! ## A164654.P6904938023313983224
@@ -7357,10 +7345,6 @@ namespace A164654
 /-- `A164073(n+3)+A060546(n)` -/
 def P6904938023313983224.Spec : Prop :=
   ∀ n, P6904938023313983224.a n = A164654 (n + 1)
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P6904938023313983224.correct : P6904938023313983224.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A164654] [A164654.P6904938023313983224.a, A164654.P4184274757137879506.a] [A060546, A060546.P1654444225821562750.a, A164073, A164073.P6166109323877883918.a, A016116, A016116.P661627231399665482.a]
 
 end A164654
 
@@ -7515,10 +7499,6 @@ namespace A164654
 /-- `A074323(n+1)+A074323(n+1)+A016116(n+1)` -/
 def P1745054943899453885.Spec : Prop :=
   ∀ n, P1745054943899453885.a n = A164654 (n + 1)
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P1745054943899453885.correct : P1745054943899453885.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A164654] [A164654.P1745054943899453885.a, A164654.P4184274757137879506.a] [A016116, A016116.P661627231399665482.a, A074323, A074323.P17540863446012312962.a]
 
 end A164654
 

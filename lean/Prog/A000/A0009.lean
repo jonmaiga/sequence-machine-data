@@ -62,7 +62,6 @@ import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
-import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -1277,9 +1276,9 @@ end A000908.P437178327077663713
 /-!
 # A000909: a(n) = (2*n)!*(2*n+1)! / n!^2.
 
-The programs for A000909, the canonical program `A000909.P2394326780231115835` is in `Seq.B001.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A000909 has offset 0).
+The programs for A000909, the canonical program `A000909.P3437921218044562064` is in `Seq.B000.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A000909 has offset 0).
 
-The definition of A000909 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A000909 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A000909.anchor (n : ℕ) : (A000909 n : ℚ) = (Nat.factorial (2 * n) * Nat.factorial (2 * n + 1) : ℚ) / (Nat.factorial n ^ 2 : ℚ)` in `Proof.A000.A000909`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A000909.P13954660612786816652
@@ -1308,19 +1307,23 @@ end A000909
 /-! ## A000909.P2394326780231115835
 
 `4^n*A079484(n)`
-
-The canonical program, it is in `Seq.B001.C000`.
 -/
+
+namespace A000909.P2394326780231115835
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (4 ^ n : ℤ) * A079484 n
+
+end
+
+end A000909.P2394326780231115835
 
 namespace A000909
 
 /-- `4^n*A079484(n)` -/
 def P2394326780231115835.Spec : Prop :=
   ∀ n, P2394326780231115835.a n = A000909 n
-
-theorem P2394326780231115835.correct : P2394326780231115835.Spec := by
-  intro n
-  simp only [A000909]
 
 end A000909
 
@@ -1374,18 +1377,8 @@ end A000909
 
 `(2*n)!*(2*n+1)!/n!²`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C000`.
 -/
-
-namespace A000909.P3437921218044562064
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Nat.factorial (2 * n) * Nat.factorial (2 * n + 1) : ℚ) / (Nat.factorial n ^ 2 : ℚ)
-
-end
-
-end A000909.P3437921218044562064
 
 namespace A000909
 
@@ -8412,10 +8405,6 @@ namespace A000943
 /-- `A007147(n+5)-(A008619(n)+2)` -/
 def P7299345207893046640.Spec : Prop :=
   ∀ n, P7299345207893046640.a n = A000943 (n + 1)
-
-/-- Found by the tactic `unfold_references`. -/
-theorem P7299345207893046640.correct : P7299345207893046640.Spec := by
-  sequence_tactic Tactics.unfold_references [A000943] [A000943.P7299345207893046640.a, A000943.P14876099365519847051.a] [A004526, A004526.P10084182425416171735.a, A007147, A007147.P16521925321400448179.a, A008619, A008619.P16053834178911111118.a, A263768, A263768.P14993877093812272533.a, A000016, A000016.P8500875009608658723.a, A016116, A016116.P661627231399665482.a, A011782, A011782.P7461078519819856082.a, A327477, A327477.P17478202587199191785.f1, A327477.P17478202587199191785.a, A327471, A327471.P11969612927539878657.a] {features := ["zpow"]}
 
 end A000943
 

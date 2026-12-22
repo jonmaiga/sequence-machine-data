@@ -2521,17 +2521,25 @@ end A323414.P15421108926209892278
 /-!
 # A323416: a(n) = (n-1)! * (10^n - 1) / 9.
 
-The programs for A323416, the canonical program `A323416.P13129628002392901990` is in `Seq.B000.C046`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A323416 has offset 1).
+The programs for A323416, the canonical program `A323416.P18391136238738970258` is in `Seq.B000.C046`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A323416 has offset 1).
 
-The definition of A323416 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A323416 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A323416.anchor (n : ℕ) : (A323416 (n + 1) : ℚ) = ((Nat.factorial n : ℤ) * ((10 ^ (n + 1) : ℤ) - 1) : ℚ) / 9` in `Proof.A323.A323416`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A323416.P13129628002392901990
 
 `(10^(n+1)-1)/9*n!`
-
-The canonical program, it is in `Seq.B000.C046`.
 -/
+
+namespace A323416.P13129628002392901990
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  ((10 ^ (n + 1) : ℤ) - 1 : ℚ) / 9 * (Nat.factorial n : ℚ)
+
+end
+
+end A323416.P13129628002392901990
 
 namespace A323416
 
@@ -2545,18 +2553,8 @@ end A323416
 
 `n!*(10^(n+1)-1)/9`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C046`.
 -/
-
-namespace A323416.P18391136238738970258
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ((Nat.factorial n : ℤ) * ((10 ^ (n + 1) : ℤ) - 1) : ℚ) / 9
-
-end
-
-end A323416.P18391136238738970258
 
 namespace A323416
 

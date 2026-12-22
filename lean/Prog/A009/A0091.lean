@@ -1097,10 +1097,6 @@ namespace A009116
 def P4911805147115805145.Spec : Prop :=
   ∀ n, P4911805147115805145.a n = A009116 n
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P4911805147115805145.correct : P4911805147115805145.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A009116] [A009116.P4911805147115805145.a, A009116.P721434042884447878.a] [A016116, A016116.P661627231399665482.a, A075553, A075553.P1697496914360159627.a, A146559, A146559.P10823798363315330489.a]
-
 end A009116
 
 /-! ## A009116.P14491956058197977798
@@ -2112,27 +2108,31 @@ end A009119.P4993532399872993935
 /-!
 # A009120: a(n) = (4*n)!/(2*n)!.
 
-The programs for A009120, the canonical program `A009120.P1081582788580545597` is in `Seq.B000.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A009120 has offset 0).
+The programs for A009120, the canonical program `A009120.P12415532121367050102` is in `Seq.B000.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A009120 has offset 0).
 
-The definition of A009120 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A009120 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A009120.anchor (n : ℕ) : (A009120 n : ℚ) = (Nat.factorial (4 * n) : ℚ) / (Nat.factorial (2 * n) : ℚ)` in `Proof.A009.A009120`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A009120.P1081582788580545597
 
 `4*(4*n-1)*(4*n-3)*a(n-1)` with `a(0)=1`
-
-The canonical program, it is in `Seq.B000.C002`.
 -/
+
+namespace A009120.P1081582788580545597
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
+  4 * ((4 * n : ℤ) - 1) * ((4 * n : ℤ) - 3) * a (n - 1)
+
+end
+
+end A009120.P1081582788580545597
 
 namespace A009120
 
 /-- `4*(4*n-1)*(4*n-3)*a(n-1)` -/
 def P1081582788580545597.Spec : Prop :=
   ∀ n, P1081582788580545597.a n = A009120 n
-
-theorem P1081582788580545597.correct : P1081582788580545597.Spec := by
-  intro n
-  simp only [A009120]
 
 end A009120
 
@@ -2163,18 +2163,8 @@ end A009120
 
 `(4*n)!/(2*n)!`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C002`.
 -/
-
-namespace A009120.P12415532121367050102
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Nat.factorial (4 * n) : ℚ) / (Nat.factorial (2 * n) : ℚ)
-
-end
-
-end A009120.P12415532121367050102
 
 namespace A009120
 

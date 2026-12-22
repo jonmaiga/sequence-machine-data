@@ -34,7 +34,6 @@ import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
-import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
@@ -10556,10 +10555,6 @@ namespace A063759
 def P17289545113865088590.Spec : Prop :=
   ∀ n, P17289545113865088590.a n = A063759 n
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P17289545113865088590.correct : P17289545113865088590.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A063759] [A063759.P17289545113865088590.a, A063759.P13169766541335737416.a] [A016116, A016116.P661627231399665482.a]
-
 end A063759
 
 /-! ## A063759.P13835937893358941181
@@ -10609,10 +10604,6 @@ namespace A063759
 /-- `A060546(n-2)+a(n-1)` -/
 def P14225122319982909384.Spec : Prop :=
   ∀ n, P14225122319982909384.a n = A063759 n
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P14225122319982909384.correct : P14225122319982909384.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A063759] [A063759.P14225122319982909384.a, A063759.P13169766541335737416.a] [A060546, A060546.P1654444225821562750.a, A016116, A016116.P661627231399665482.a]
 
 end A063759
 

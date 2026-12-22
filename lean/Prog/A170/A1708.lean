@@ -4641,7 +4641,7 @@ end A170829
 
 The programs for A170831, the canonical program `A170831.P11931213341435273746` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A170831 has offset 2).
 
-The definition of A170831 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A170831 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A170831.anchor (n : ℕ) : (A170831 (n + 2) : ℚ) = (2 : ℚ) ^ (⌊(n + 2 : ℚ) / 2⌋ : ℤ) + (2 : ℚ) ^ (⌊(n + 2 : ℚ) / 2⌋ - 1 : ℤ) - (2 : ℚ) ^ (⌊(n + 1 : ℚ) / 3⌋ : ℤ)` in `Proof.A170.A170831`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A170831.P11931213341435273746
@@ -4756,7 +4756,7 @@ end A170831
 
 The programs for A170832, the canonical program `A170832.P8466777058666994696` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A170832 has offset 2).
 
-The definition of A170832 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A170832 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A170832.anchor (n : ℕ) : (A170832 (n + 2) : ℚ) = (3 : ℚ) ^ (⌊(n + 2 : ℚ) / 2⌋ : ℤ) + (3 : ℚ) ^ (⌊(n + 2 : ℚ) / 2⌋ - 1 : ℤ) - (3 : ℚ) ^ (⌊(n + 1 : ℚ) / 3⌋ : ℤ)` in `Proof.A170.A170832`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A170832.P8466777058666994696
@@ -4871,7 +4871,7 @@ end A170832
 
 The programs for A170833, the canonical program `A170833.P5916120971791279919` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A170833 has offset 2).
 
-The definition of A170833 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A170833 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A170833.anchor (n : ℕ) : (A170833 (n + 2) : ℚ) = (4 : ℚ) ^ (⌊(n + 2 : ℚ) / 2⌋ : ℤ) + (4 : ℚ) ^ (⌊(n + 2 : ℚ) / 2⌋ - 1 : ℤ) - (4 : ℚ) ^ (⌊(n + 1 : ℚ) / 3⌋ : ℤ)` in `Proof.A170.A170833`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A170833.P9602463899690804334
@@ -4984,17 +4984,25 @@ end A170833
 /-!
 # A170834: a(n) = 5^(floor(n/2))+5^(floor(n/2)-1)-5^(floor((n-1)/3)).
 
-The programs for A170834, the canonical program `A170834.P7707564578098555318` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A170834 has offset 2).
+The programs for A170834, the canonical program `A170834.P9398841432695542311` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A170834 has offset 2).
 
-The definition of A170834 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A170834 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A170834.anchor (n : ℕ) : (A170834 (n + 2) : ℚ) = (5 : ℚ) ^ (⌊(n + 2 : ℚ) / 2⌋ : ℤ) + (5 : ℚ) ^ (⌊(n + 2 : ℚ) / 2⌋ - 1 : ℤ) - (5 : ℚ) ^ (⌊(n + 1 : ℚ) / 3⌋ : ℤ)` in `Proof.A170.A170834`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A170834.P7707564578098555318
 
 `5*a(n-2)+5*a(n-3)-25*a(n-5)` with `a(0)=5, a(1)=5, a(2)=25, a(3)=25, a(4)=145`
-
-The canonical program, it is in `Seq.B000.C029`.
 -/
+
+namespace A170834.P7707564578098555318
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [5, 5, 25, 25, 145] fun n a =>
+  5 * a (n - 2) + 5 * a (n - 3) - 25 * a (n - 5)
+
+end
+
+end A170834.P7707564578098555318
 
 namespace A170834
 
@@ -5002,28 +5010,14 @@ namespace A170834
 def P7707564578098555318.Spec : Prop :=
   ∀ n, P7707564578098555318.a n = A170834 (n + 2)
 
-theorem P7707564578098555318.correct : P7707564578098555318.Spec := by
-  intro n
-  simp only [A170834, Nat.add_sub_cancel]
-
 end A170834
 
 /-! ## A170834.P9398841432695542311
 
 `5^floor((n+2)/2)+5^(floor((n+2)/2)-1)-5^floor((n+1)/3)`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C029`.
 -/
-
-namespace A170834.P9398841432695542311
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (5 : ℚ) ^ (⌊(n + 2 : ℚ) / 2⌋ : ℤ) + (5 : ℚ) ^ (⌊(n + 2 : ℚ) / 2⌋ - 1 : ℤ) - (5 : ℚ) ^ (⌊(n + 1 : ℚ) / 3⌋ : ℤ)
-
-end
-
-end A170834.P9398841432695542311
 
 namespace A170834
 
@@ -5053,10 +5047,6 @@ namespace A170834
 /-- `ogf((5+5x-25x^3-5x^4)/(1-5x^2-5x^3+25x^5))` -/
 def P10137929192953753036.Spec : Prop :=
   ∀ n, P10137929192953753036.a n = A170834 (n + 2)
-
-/-- Found by the tactic `generating_function`. -/
-theorem P10137929192953753036.correct : P10137929192953753036.Spec := by
-  sequence_tactic Tactics.generating_function [A170834] [A170834.P10137929192953753036.a, A170834.P7707564578098555318.a] [] {numerator := [5, 5, 0, -25, -5], denominator := [1, 0, -5, -5, 0, 25], expansion := "program", seeds := 5, shifts := [2, 3, 5], features := []}
 
 end A170834
 

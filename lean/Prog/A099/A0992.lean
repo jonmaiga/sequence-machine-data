@@ -298,27 +298,17 @@ end A099201.P3526118315866180286
 /-!
 # A099202: a(n) = 2^floor(n^2/2).
 
-The programs for A099202, the canonical program `A099202.P2511305183935106863` is in `Seq.B001.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A099202 has offset 0).
+The programs for A099202, the canonical program `A099202.P14717466240843944639` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A099202 has offset 0).
 
-The definition of A099202 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A099202 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A099202.anchor (n : ℕ) : (A099202 n : ℚ) = (2 : ℚ) ^ (⌊(n ^ 2 : ℚ) / 2⌋ : ℤ)` in `Proof.A099.A099202`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A099202.P14717466240843944639
 
 `2^floor(n²/2)`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C018`.
 -/
-
-namespace A099202.P14717466240843944639
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (2 : ℚ) ^ (⌊(n ^ 2 : ℚ) / 2⌋ : ℤ)
-
-end
-
-end A099202.P14717466240843944639
 
 namespace A099202
 
@@ -331,19 +321,23 @@ end A099202
 /-! ## A099202.P2511305183935106863
 
 `A016116(n)*A006125(n)`
-
-The canonical program, it is in `Seq.B001.C004`.
 -/
+
+namespace A099202.P2511305183935106863
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A016116 n * A006125 n
+
+end
+
+end A099202.P2511305183935106863
 
 namespace A099202
 
 /-- `A016116(n)*A006125(n)` -/
 def P2511305183935106863.Spec : Prop :=
   ∀ n, P2511305183935106863.a n = A099202 n
-
-theorem P2511305183935106863.correct : P2511305183935106863.Spec := by
-  intro n
-  simp only [A099202]
 
 end A099202
 

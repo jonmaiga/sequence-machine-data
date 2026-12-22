@@ -2341,27 +2341,17 @@ end A283439
 /-!
 # A283442: a(n) = lcm(n,5) / gcd(n,5).
 
-The programs for A283442, the canonical program `A283442.P12980461920346723807` is in `Seq.B000.C043`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A283442 has offset 0).
+The programs for A283442, the canonical program `A283442.P16748523457761472280` is in `Seq.B000.C043`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A283442 has offset 0).
 
-The definition of A283442 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A283442 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A283442.anchor (n : ℕ) : (A283442 n : ℚ) = (Nat.lcm n 5 : ℚ) / (Nat.gcd n 5 : ℚ)` in `Proof.A283.A283442`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A283442.P16748523457761472280
 
 `lcm(n, 5)/gcd(n, 5)`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C043`.
 -/
-
-namespace A283442.P16748523457761472280
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Nat.lcm n 5 : ℚ) / (Nat.gcd n 5 : ℚ)
-
-end
-
-end A283442.P16748523457761472280
 
 namespace A283442
 
@@ -2374,19 +2364,23 @@ end A283442
 /-! ## A283442.P12980461920346723807
 
 `2*a(n-5)-a(n-10)` with `a(0)=0, a(1)=5, a(2)=10, a(3)=15, a(4)=20, a(5)=1, a(6)=30, a(7)=35, a(8)=40, a(9)=45`
-
-The canonical program, it is in `Seq.B000.C043`.
 -/
+
+namespace A283442.P12980461920346723807
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [0, 5, 10, 15, 20, 1, 30, 35, 40, 45] fun n a =>
+  2 * a (n - 5) - a (n - 10)
+
+end
+
+end A283442.P12980461920346723807
 
 namespace A283442
 
 /-- `2*a(n-5)-a(n-10)` -/
 def P12980461920346723807.Spec : Prop :=
   ∀ n, P12980461920346723807.a n = A283442 n
-
-theorem P12980461920346723807.correct : P12980461920346723807.Spec := by
-  intro n
-  simp only [A283442]
 
 end A283442
 
@@ -2410,10 +2404,6 @@ namespace A283442
 /-- `ogf((5x+10x^2+15x^3+20x^4+x^5+20x^6+15x^7+10x^8+5x^9)/(1-2x^5+x^10))` -/
 def P7360101453315102376.Spec : Prop :=
   ∀ n, P7360101453315102376.a n = A283442 n
-
-/-- Found by the tactic `generating_function`. -/
-theorem P7360101453315102376.correct : P7360101453315102376.Spec := by
-  sequence_tactic Tactics.generating_function [A283442] [A283442.P7360101453315102376.a, A283442.P12980461920346723807.a] [] {numerator := [0, 5, 10, 15, 20, 1, 20, 15, 10, 5], denominator := [1, 0, 0, 0, 0, -2, 0, 0, 0, 0, 1], expansion := "program", seeds := 10, shifts := [5, 10], features := []}
 
 end A283442
 
@@ -2675,7 +2665,7 @@ end A283442
 
 The programs for A283443, the canonical program `A283443.P16196385434680599749` is in `Seq.B000.C043`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A283443 has offset 0).
 
-The definition of A283443 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A283443 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A283443.anchor (n : ℕ) : (A283443 n : ℚ) = (Nat.lcm n 6 : ℚ) / (Nat.gcd n 6 : ℚ)` in `Proof.A283.A283443`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A283443.P16196385434680599749
@@ -3089,7 +3079,7 @@ end A283443
 
 The programs for A283444, the canonical program `A283444.P4178322343271575943` is in `Seq.B000.C043`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A283444 has offset 0).
 
-The definition of A283444 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A283444 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A283444.anchor (n : ℕ) : (A283444 n : ℚ) = (Nat.lcm n 7 : ℚ) / (Nat.gcd n 7 : ℚ)` in `Proof.A283.A283444`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A283444.P4178322343271575943

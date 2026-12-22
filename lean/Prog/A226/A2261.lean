@@ -9791,7 +9791,7 @@ end A226198
 /-!
 # A226199: a(n) = 7^n + n.
 
-The programs for A226199, the canonical program `A226199.P3513308682891619503` is in `Seq.B000.C036`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A226199 has offset 0).
+The programs for A226199, the canonical program `A226199.P3513308682891619503` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A226199 has offset 0).
 
 The definition of A226199 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `7^n+n` (program `A226199.P3513308682891619503`, by `A226199.P3513308682891619503.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -9800,7 +9800,7 @@ The definition of A226199 is `verified`: the Lean definition is proven equivalen
 
 `7^n+n`
 
-The canonical program, it is in `Seq.B000.C036`.
+The canonical program, it is in `Seq.B000.C037`.
 -/
 
 namespace A226199

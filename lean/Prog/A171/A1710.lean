@@ -4561,7 +4561,7 @@ end A171063.P4961432652976222635
 
 The programs for A171064, the canonical program `A171064.P9862448793497247171` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A171064 has offset 0).
 
-The definition of A171064 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A171064 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A171064.anchor (n : ℕ) : (A171064 n : ℚ) = coeff n ((-X * (X - 1) * (1 + X)) * (1 - X - 7 * X ^ 2 - X ^ 3 + X ^ 4)⁻¹)` in `Proof.A171.A171064`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A171064.P9862448793497247171
@@ -4611,7 +4611,7 @@ end A171064
 
 The programs for A171065, the canonical program `A171065.P18020595071575170545` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A171065 has offset 0).
 
-The definition of A171065 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A171065 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A171065.anchor (n : ℕ) : (A171065 n : ℚ) = coeff n ((-X * (X - 1) * (1 + X)) * (1 - X - 8 * X ^ 2 - X ^ 3 + X ^ 4)⁻¹)` in `Proof.A171.A171065`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A171065.P18020595071575170545
@@ -4823,7 +4823,7 @@ end A171068
 
 The programs for A171069, the canonical program `A171069.P5568525462411660648` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A171069 has offset 0).
 
-The definition of A171069 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A171069 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A171069.anchor (n : ℕ) : (A171069 n : ℚ) = coeff n ((-X * (X - 1) * (1 + X)) * (1 - X - 12 * X ^ 2 - X ^ 3 + X ^ 4)⁻¹)` in `Proof.A171.A171069`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A171069.P5568525462411660648

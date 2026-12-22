@@ -66,6 +66,7 @@ import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
+import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B002.C006
@@ -1577,7 +1578,7 @@ end A143021
 /-!
 # A143023: Sum of the root degrees over all non-crossing connected graphs on n nodes on a circle (by root we mean a distinguished node).
 
-The programs for A143023, the canonical program `A143023.P14212091565924185343` is in `Seq.B002.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A143023 has offset 2).
+The programs for A143023, the canonical program `A143023.P14212091565924185343` is in `Seq.B002.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A143023 has offset 2).
 
 The definition of A143023 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 101 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1639,7 +1640,7 @@ end A143023
 
 `A085614(n+2)-A078531(n+1)`
 
-The canonical program, it is in `Seq.B002.C004`.
+The canonical program, it is in `Seq.B002.C003`.
 -/
 
 namespace A143023
@@ -2526,7 +2527,7 @@ end A143033.P4526855566327591278
 /-!
 # A143037: Triangle read by rows, A000012 * A127773 * A000012. A000012 is an infinite lower triangular matrix with all 1's, A127773 = (1; 0,3; 0,0,6; 0,0,0,10; ...).
 
-The programs for A143037, the canonical program `A143037.P245684199888480199` is in `Seq.B002.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A143037 has offset 1).
+The programs for A143037, the canonical program `A143037.P245684199888480199` is in `Seq.B002.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A143037 has offset 1).
 
 The definition of A143037 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2719,7 +2720,7 @@ end A143037
 
 `∑[A004736(n+1)]-C(A004736(n+1), 3)`
 
-The canonical program, it is in `Seq.B002.C004`.
+The canonical program, it is in `Seq.B002.C003`.
 -/
 
 namespace A143037
@@ -3687,7 +3688,7 @@ end A143052.P10767855205911207695
 /-!
 # A143053: a(n) = A143051(A143051(n)).
 
-The programs for A143053, the canonical program `A143053.P16641876007468896160` is in `Seq.B002.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A143053 has offset 0).
+The programs for A143053, the canonical program `A143053.P16641876007468896160` is in `Seq.B002.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A143053 has offset 0).
 
 The definition of A143053 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A143051, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -3696,7 +3697,7 @@ The definition of A143053 is `conditional`: the Lean definition is an OEIS formu
 
 `A143051(A143051(n))`
 
-The canonical program, it is in `Seq.B002.C004`.
+The canonical program, it is in `Seq.B002.C003`.
 -/
 
 namespace A143053
@@ -6739,7 +6740,7 @@ end A143070
 /-!
 # A143071: A positive integer n is included if the number of 1's in the binary representation of n is a power of 2 (including being possibly 1).
 
-The programs for A143071, the canonical program `A143071.P10370426072631450913` is in `Seq.B002.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A143071 has offset 1).
+The programs for A143071, the canonical program `A143071.P10370426072631450913` is in `Seq.B002.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A143071 has offset 1).
 
 The definition of A143071 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -6777,7 +6778,7 @@ end A143071
 
 `eq[1, A000120(log2(A001316(n)))]`
 
-The canonical program, it is in `Seq.B002.C004`.
+The canonical program, it is in `Seq.B002.C003`.
 -/
 
 namespace A143071

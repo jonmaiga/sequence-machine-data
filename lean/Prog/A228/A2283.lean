@@ -31,7 +31,6 @@ import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
-import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
@@ -63,7 +62,7 @@ import Seq.B002.C002
 import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C005
-import Seq.B002.C008
+import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
@@ -664,10 +663,6 @@ namespace A228305
 /-- `A076736(n+3)+A016116(n+2)` -/
 def P14431195814327561198.Spec : Prop :=
   ∀ n, P14431195814327561198.a n = A228305 (n + 1)
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P14431195814327561198.correct : P14431195814327561198.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A228305] [A228305.P14431195814327561198.a, A228305.P11064539550250345772.a] [A016116, A016116.P661627231399665482.a, A076736, A076736.P17828977214609758998.a]
 
 end A228305
 
@@ -9310,7 +9305,7 @@ end A228363.P5125428023642074380
 
 The programs for A228364, the canonical program `A228364.P514550158594810868` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A228364 has offset 0).
 
-The definition of A228364 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A228364 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A228364.anchor (n : ℕ) : (A228364 n : ℚ) = coeff n ((X ^ 2 * (X + 1) ^ 2) * ((X ^ 3 + X ^ 2 - 1) ^ 2)⁻¹)` in `Proof.A228.A228364`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A228364.P17763121551855612799

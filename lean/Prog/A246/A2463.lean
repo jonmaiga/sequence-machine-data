@@ -2415,7 +2415,7 @@ end A246307.P4856339267944012643
 
 The programs for A246313, the canonical program `A246313.P17421018869796444675` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A246313 has offset 0).
 
-The definition of A246313 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A246313 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A246313.anchor (n : ℕ) : (A246313 n : ℚ) = coeff n ((-1 + 6 * X) * (1 - 3 * X - 2 * X ^ 2)⁻¹)` in `Proof.A246.A246313`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A246313.P17421018869796444675

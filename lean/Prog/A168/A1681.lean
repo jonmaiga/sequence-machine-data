@@ -1331,17 +1331,25 @@ end A168115.P5657663333935341207
 /-!
 # A168116: a(n) = n*(n^8+1)/2.
 
-The programs for A168116, the canonical program `A168116.P4133675787103511348` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A168116 has offset 0).
+The programs for A168116, the canonical program `A168116.P2134200745871545788` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A168116 has offset 0).
 
-The definition of A168116 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A168116 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A168116.anchor (n : ℕ) : (A168116 n : ℚ) = (n * (n ^ 8 + 1) : ℚ) / 2` in `Proof.A168.A168116`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A168116.P4133675787103511348
 
 `(n^9+n)/2`
-
-The canonical program, it is in `Seq.B000.C029`.
 -/
+
+namespace A168116.P4133675787103511348
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (n ^ 9 + n : ℚ) / 2
+
+end
+
+end A168116.P4133675787103511348
 
 namespace A168116
 
@@ -1355,18 +1363,8 @@ end A168116
 
 `n*(n^8+1)/2`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C029`.
 -/
-
-namespace A168116.P2134200745871545788
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (n * (n ^ 8 + 1) : ℚ) / 2
-
-end
-
-end A168116.P2134200745871545788
 
 namespace A168116
 

@@ -32,7 +32,6 @@ import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
-import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C037
@@ -100,7 +99,6 @@ import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_ring
-import Tactics.Generated.window7_closers_references
 import Tactics.common_recurrence
 import Tactics.generating_function
 import Tactics.recursion_induction_closers
@@ -1259,10 +1257,6 @@ namespace A143608
 def P3125361121361003211.Spec : Prop :=
   ∀ n, P3125361121361003211.a n = (A143608 n : ℚ)
 
-/-- Found by the tactic `window7_closers_references`. -/
-theorem P3125361121361003211.correct : P3125361121361003211.Spec := by
-  sequence_tactic Tactics.window7_closers_references [A143608] [A143608.P3125361121361003211.a, A143608.P14849968275609373896.a] [A060546, A060546.P1654444225821562750.a, A060995, A060995.P18033901739238950703.a, A016116, A016116.P661627231399665482.a]
-
 end A143608
 
 /-! ## A143608.P13793616510609137587
@@ -1285,10 +1279,6 @@ namespace A143608
 /-- `A060995(n+1)/A016116(n+1)` -/
 def P13793616510609137587.Spec : Prop :=
   ∀ n, P13793616510609137587.a n = (A143608 n : ℚ)
-
-/-- Found by the tactic `window7_closers_references`. -/
-theorem P13793616510609137587.correct : P13793616510609137587.Spec := by
-  sequence_tactic Tactics.window7_closers_references [A143608] [A143608.P13793616510609137587.a, A143608.P14849968275609373896.a] [A016116, A016116.P661627231399665482.a, A060995, A060995.P18033901739238950703.a]
 
 end A143608
 
@@ -4906,7 +4896,7 @@ end A143646.P307900468217811588
 
 The programs for A143647, the canonical program `A143647.P14834715568352761673` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A143647 has offset 0).
 
-The definition of A143647 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A143647 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A143647.anchor (n : ℕ) : (A143647 n : ℝ) = ((5 + √3) ^ n + (5 - √3) ^ n) / 2` in `Proof.A143.A143647`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A143647.P15781605442303976449

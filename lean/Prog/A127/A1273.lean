@@ -28,7 +28,6 @@ import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C030
 import Seq.B000.C031
-import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C037
 import Seq.B000.C038
@@ -10454,7 +10453,7 @@ end A127357
 
 The programs for A127358, the canonical program `A127358.P11096201331160099703` is in `Seq.B000.C022`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A127358 has offset 0).
 
-The definition of A127358 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A127358 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A127358.anchor (n : ℕ) : (A127358 n : ℚ) = ∑ k ∈ Finset.range (n + 1), (Nat.choose n ⌊(k : ℚ) / 2⌋.toNat : ℚ) * (2 : ℚ) ^ ((n : ℤ) - (k : ℤ) : ℤ)` in `Proof.A127.A127358`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A127358.P11096201331160099703
@@ -10768,7 +10767,7 @@ end A127358
 
 The programs for A127359, the canonical program `A127359.P11731568619301020474` is in `Seq.B000.C022`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A127359 has offset 0).
 
-The definition of A127359 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A127359 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A127359.anchor (n : ℕ) : (A127359 n : ℚ) = ∑ k ∈ Finset.range (n + 1), (Nat.choose n ⌊(k : ℚ) / 2⌋.toNat : ℚ) * (3 : ℚ) ^ ((n : ℤ) - (k : ℤ) : ℤ)` in `Proof.A127.A127359`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A127359.P11731568619301020474
@@ -10837,7 +10836,7 @@ end A127359
 
 The programs for A127360, the canonical program `A127360.P15969734876591059888` is in `Seq.B000.C022`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A127360 has offset 0).
 
-The definition of A127360 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A127360 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A127360.anchor (n : ℕ) : (A127360 n : ℚ) = ∑ k ∈ Finset.range (n + 1), (Nat.choose n ⌊(k : ℚ) / 2⌋.toNat : ℚ) * (4 : ℚ) ^ ((n : ℤ) - (k : ℤ) : ℤ)` in `Proof.A127.A127360`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A127360.P15969734876591059888
@@ -10883,7 +10882,7 @@ end A127360
 
 The programs for A127361, the canonical program `A127361.P12526281858412450814` is in `Seq.B000.C022`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A127361 has offset 0).
 
-The definition of A127361 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A127361 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A127361.anchor (n : ℕ) : (A127361 n : ℚ) = ∑ k ∈ Finset.range (n + 1), (Nat.choose n ⌊(k : ℚ) / 2⌋.toNat : ℚ) * (-2 : ℚ) ^ ((n : ℤ) - (k : ℤ) : ℤ)` in `Proof.A127.A127361`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A127361.P12526281858412450814
@@ -11001,7 +11000,7 @@ end A127361
 
 The programs for A127362, the canonical program `A127362.P2329190178609179265` is in `Seq.B000.C022`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A127362 has offset 0).
 
-The definition of A127362 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A127362 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A127362.anchor (n : ℕ) : (A127362 n : ℚ) = ∑ k ∈ Finset.range (n + 1), (Nat.choose n ⌊(k : ℚ) / 2⌋.toNat : ℚ) * (-3 : ℚ) ^ ((n : ℤ) - (k : ℤ) : ℤ)` in `Proof.A127.A127362`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A127362.P2329190178609179265
@@ -11070,7 +11069,7 @@ end A127362
 
 The programs for A127363, the canonical program `A127363.P9475775321650490468` is in `Seq.B000.C022`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A127363 has offset 0).
 
-The definition of A127363 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A127363 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A127363.anchor (n : ℕ) : (A127363 n : ℚ) = ∑ k ∈ Finset.range (n + 1), (Nat.choose n ⌊(k : ℚ) / 2⌋.toNat : ℚ) * (-4 : ℚ) ^ ((n : ℤ) - (k : ℤ) : ℤ)` in `Proof.A127.A127363`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A127363.P9475775321650490468

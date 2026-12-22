@@ -55,7 +55,6 @@ import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
-import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
@@ -2446,7 +2445,7 @@ end A063014
 /-!
 # A063015: Numbers k such that k + mu(k) is prime.
 
-The programs for A063015, the canonical program `A063015.P1688984176363202503` is in `Seq.B001.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A063015 has offset 1).
+The programs for A063015, the canonical program `A063015.P1688984176363202503` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A063015 has offset 1).
 
 The definition of A063015 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 3584 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2455,7 +2454,7 @@ The definition of A063015 is `conjectured`: the Lean definition is a formula tha
 
 `record[(n+1)*A010051(A008683(n+1)+n+1)]`
 
-The canonical program, it is in `Seq.B001.C003`.
+The canonical program, it is in `Seq.B001.C002`.
 -/
 
 namespace A063015
@@ -2668,7 +2667,7 @@ end A063015
 /-!
 # A063016: a(n) is the product of Catalan(n) and (2^(n+1) - 1).
 
-The programs for A063016, the canonical program `A063016.P14975510898561426144` is in `Seq.B001.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A063016 has offset 0).
+The programs for A063016, the canonical program `A063016.P14975510898561426144` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A063016 has offset 0).
 
 The definition of A063016 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2677,7 +2676,7 @@ The definition of A063016 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A000108(n)*(2^(n+1)-1)`
 
-The canonical program, it is in `Seq.B001.C003`.
+The canonical program, it is in `Seq.B001.C002`.
 -/
 
 namespace A063016
@@ -7178,7 +7177,7 @@ end A063075.P13985091849316619007
 /-!
 # A063076: Differences of A011757 ("Primes with square indices").
 
-The programs for A063076, the canonical program `A063076.P5267493948838015482` is in `Seq.B001.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A063076 has offset 1).
+The programs for A063076, the canonical program `A063076.P5267493948838015482` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A063076 has offset 1).
 
 The definition of A063076 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -7187,7 +7186,7 @@ The definition of A063076 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A000040((n+2)²)-A000040((n+1)²)`
 
-The canonical program, it is in `Seq.B001.C003`.
+The canonical program, it is in `Seq.B001.C002`.
 -/
 
 namespace A063076
@@ -9805,7 +9804,7 @@ end A063085
 /-!
 # A063086: a(n) = gcd(1 + prime(n+1), 1 + prime(n)).
 
-The programs for A063086, the canonical program `A063086.P5598111624573631494` is in `Seq.B001.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A063086 has offset 1).
+The programs for A063086, the canonical program `A063086.P5598111624573631494` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A063086 has offset 1).
 
 The definition of A063086 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `gcd(1+A000040(n+2), 1+A000040(n+1))` (program `A063086.P5598111624573631494`, by `A063086.P5598111624573631494.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -9814,7 +9813,7 @@ The definition of A063086 is `verified`: the Lean definition is proven equivalen
 
 `gcd(1+A000040(n+2), 1+A000040(n+1))`
 
-The canonical program, it is in `Seq.B001.C003`.
+The canonical program, it is in `Seq.B001.C002`.
 -/
 
 namespace A063086

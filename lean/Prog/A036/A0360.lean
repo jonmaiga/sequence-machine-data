@@ -7342,10 +7342,6 @@ namespace A036071
 def P4126363300817457007.Spec : Prop :=
   ∀ n, P4126363300817457007.a n = (A036071 n : ℚ)
 
-/-- Found by the tactic `unfold_references`. -/
-theorem P4126363300817457007.correct : P4126363300817457007.Spec := by
-  sequence_tactic Tactics.unfold_references [A036071] [A036071.P4126363300817457007.a, A036071.P13945972300625865625.a] [A154128, A154128.P7872891340682016042.a] {features := ["choose"]}
-
 end A036071
 
 /-! ## A036071.P13166861375743423271

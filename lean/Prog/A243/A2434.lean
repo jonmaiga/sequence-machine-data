@@ -96,7 +96,6 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
-import Tactics.Generated.window7_closers_references
 import Tactics.generating_function
 import Tactics.unfold_references
 
@@ -3844,10 +3843,6 @@ namespace A243469
 /-- `ratio[A016116(n)]*A041111(n)` -/
 def P4363130194877312787.Spec : Prop :=
   ∀ n, P4363130194877312787.a n = (A243469 (n + 1) : ℚ)
-
-/-- Found by the tactic `window7_closers_references`. -/
-theorem P4363130194877312787.correct : P4363130194877312787.Spec := by
-  sequence_tactic Tactics.window7_closers_references [A243469] [A243469.P4363130194877312787.f1, A243469.P4363130194877312787.a, A243469.P15025580723211482668.a] [A016116, A016116.P661627231399665482.a, A041111, A041111.P6815192844580179073.a]
 
 end A243469
 

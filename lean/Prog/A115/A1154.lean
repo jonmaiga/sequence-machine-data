@@ -30,7 +30,7 @@ import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C042
 import Seq.B000.C046
-import Seq.B000.C049
+import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -81,7 +81,6 @@ import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_ring
-import Tactics.common_recurrence
 import Tactics.generating_function
 import Tactics.recursion_induction
 import Tactics.unfold_references
@@ -1645,7 +1644,7 @@ end A115411.P12088747429913388629
 
 The programs for A115412, the canonical program `A115412.P13422381437492962097` is in `Seq.B000.C020`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A115412 has offset 0).
 
-The definition of A115412 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1398 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A115412 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A115412.anchor (n : ℕ) : (A115412 n : ℚ) = coeff n ((X - 1) * (X ^ 5 - X ^ 3 - X ^ 2 - X - 1)⁻¹)` in `Proof.A115.A115412`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A115412.P13422381437492962097
@@ -4390,10 +4389,6 @@ namespace A115451
 /-- `Δ[Δ[A368346(n+2)]]` -/
 def P15016430549809509729.Spec : Prop :=
   ∀ n, P15016430549809509729.a n = A115451 n
-
-/-- Found by the tactic `common_recurrence`. -/
-theorem P15016430549809509729.correct : P15016430549809509729.Spec := by
-  sequence_tactic Tactics.common_recurrence [A115451] [A115451.P15016430549809509729.f2, A115451.P15016430549809509729.f1, A115451.P15016430549809509729.a, A115451.P1064776782662161810.a] [A368346, A368346.P10125156157257497537.a] {expansion := "canonical", numerator := [1], denominator := [1, -1, -1, -1, -2], common := [1, -4, 4, 0, -2, 8, -8, 0, 1, -4, 4], part := [1, -4, 4, 0, -2, 8, -8, 0, 1, -4, 4], cofactor := [1, -3, 2, 0, -1, 3, -2], base := 10, partial_sum := 0, terms := [[[0, 0, 0, 0, 0, 0], [1, -3, 2, 0, -1, 3, -2], [1, -1, -1, -1, -2], 2, 0, [6, 1, 2, 4, 5, 6]], [[0, 0, 0, 0, 0, 0], [1, -3, 2, 0, -1, 3, -2], [1, -1, -1, -1, -2], 3, 0, [6, 1, 2, 4, 5, 6]], [[0, 0, 0, 0, 0, 0], [1, -3, 2, 0, -1, 3, -2], [1, -1, -1, -1, -2], 4, 0, [6, 1, 2, 4, 5, 6]]]}
 
 end A115451
 

@@ -21,6 +21,7 @@ import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C023
 import Seq.B000.C025
+import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C031
 import Seq.B000.C038
@@ -399,10 +400,6 @@ namespace A016724
 /-- `∑[Δ[Δ[A016116(n)]]+1]` -/
 def P10198408169306766533.Spec : Prop :=
   ∀ n, P10198408169306766533.a n = A016724 n
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P10198408169306766533.correct : P10198408169306766533.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A016724] [A016724.P10198408169306766533.f3, A016724.P10198408169306766533.f2, A016724.P10198408169306766533.f1, A016724.P10198408169306766533.a, A016724.P4509874517795098382.a] [A016116, A016116.P661627231399665482.a]
 
 end A016724
 

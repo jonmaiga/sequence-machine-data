@@ -41,7 +41,6 @@ import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
-import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
@@ -1636,10 +1635,6 @@ namespace A212314
 /-- `eq[32-A131762(n), A130724(A192085(n))]` -/
 def P2550182079953688052.Spec : Prop :=
   ∀ n, (P2550182079953688052.a n : ℤ) = A212314 (n + 1)
-
-/-- Found by the tactic `unfold_references`. -/
-theorem P2550182079953688052.correct : P2550182079953688052.Spec := by
-  sequence_tactic Tactics.unfold_references [A212314] [A212314.P2550182079953688052.f1, A212314.P2550182079953688052.f2, A212314.P2550182079953688052.a, A212314.P11095941826537081414.f1, A212314.P11095941826537081414.f2, A212314.P11095941826537081414.a] [A000120, A000120.P2816527436160941581.a, A130724, A130724.P6857967124393143818.a, A131762, A131762.P2142285092514220910.a, A192085, A192085.P1830900292803087252.a, A005187, A005187.P3874015513960485494.a] {features := []}
 
 end A212314
 
@@ -5933,7 +5928,7 @@ end A212339
 
 The programs for A212340, the canonical program `A212340.P7397349170739899536` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A212340 has offset 0).
 
-The definition of A212340 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 283 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A212340 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A212340.anchor (n : ℕ) : (A212340 n : ℚ) = coeff n ((1 - X - X ^ 2 - 2 * X ^ 3 - 5 * X ^ 4)⁻¹)` in `Proof.A212.A212340`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A212340.P7397349170739899536

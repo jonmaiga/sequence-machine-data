@@ -18,7 +18,6 @@ import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
-import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
@@ -6971,7 +6970,7 @@ end A004442
 
 The programs for A004443, the canonical program `A004443.P9647128915024091745` is in `Seq.B000.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A004443 has offset 0).
 
-The definition of A004443 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A004443 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A004443.anchor (n : ℕ) : A004443 n = ((n ^^^ 2 : ℕ) : ℤ)` in `Proof.A004.A004443`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A004443.P9647128915024091745
@@ -8833,7 +8832,7 @@ end A004446
 
 The programs for A004447, the canonical program `A004447.P4564016562929070659` is in `Seq.B000.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A004447 has offset 0).
 
-The definition of A004447 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A004447 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A004447.anchor (n : ℕ) : A004447 n = ((n ^^^ 6 : ℕ) : ℤ)` in `Proof.A004.A004447`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A004447.P4564016562929070659
@@ -9763,7 +9762,7 @@ end A004448
 
 The programs for A004449, the canonical program `A004449.P313340910208716549` is in `Seq.B000.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A004449 has offset 0).
 
-The definition of A004449 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A004449 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A004449.anchor (n : ℕ) : A004449 n = ((n ^^^ 8 : ℕ) : ℤ)` in `Proof.A004.A004449`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A004449.P313340910208716549
@@ -10138,7 +10137,7 @@ end A004449
 
 The programs for A004450, the canonical program `A004450.P1899869037817167883` is in `Seq.B000.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A004450 has offset 0).
 
-The definition of A004450 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A004450 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A004450.anchor (n : ℕ) : A004450 n = ((n ^^^ 9 : ℕ) : ℤ)` in `Proof.A004.A004450`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A004450.P1899869037817167883
@@ -10930,7 +10929,7 @@ end A004451
 
 The programs for A004452, the canonical program `A004452.P9652803155959929146` is in `Seq.B000.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A004452 has offset 0).
 
-The definition of A004452 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A004452 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A004452.anchor (n : ℕ) : A004452 n = ((n ^^^ 11 : ℕ) : ℤ)` in `Proof.A004.A004452`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A004452.P9652803155959929146
@@ -11305,7 +11304,7 @@ end A004452
 
 The programs for A004453, the canonical program `A004453.P17981870500129272563` is in `Seq.B000.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A004453 has offset 0).
 
-The definition of A004453 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A004453 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A004453.anchor (n : ℕ) : A004453 n = ((n ^^^ 12 : ℕ) : ℤ)` in `Proof.A004.A004453`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A004453.P17981870500129272563
@@ -11608,7 +11607,7 @@ end A004453
 
 The programs for A004454, the canonical program `A004454.P13525141591151696075` is in `Seq.B000.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A004454 has offset 0).
 
-The definition of A004454 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A004454 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A004454.anchor (n : ℕ) : A004454 n = ((n ^^^ 13 : ℕ) : ℤ)` in `Proof.A004.A004454`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A004454.P13525141591151696075
@@ -11868,7 +11867,7 @@ end A004454
 
 The programs for A004455, the canonical program `A004455.P10627834048321180499` is in `Seq.B000.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A004455 has offset 0).
 
-The definition of A004455 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A004455 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A004455.anchor (n : ℕ) : A004455 n = ((n ^^^ 14 : ℕ) : ℤ)` in `Proof.A004.A004455`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A004455.P10627834048321180499
@@ -12125,7 +12124,7 @@ end A004455
 
 The programs for A004456, the canonical program `A004456.P11933863548073512996` is in `Seq.B000.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A004456 has offset 0).
 
-The definition of A004456 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A004456 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A004456.anchor (n : ℕ) : A004456 n = ((n ^^^ 15 : ℕ) : ℤ)` in `Proof.A004.A004456`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A004456.P11933863548073512996
@@ -12635,7 +12634,7 @@ end A004457
 
 The programs for A004458, the canonical program `A004458.P13122105448155442734` is in `Seq.B000.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A004458 has offset 0).
 
-The definition of A004458 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A004458 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A004458.anchor (n : ℕ) : A004458 n = ((n ^^^ 17 : ℕ) : ℤ)` in `Proof.A004.A004458`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A004458.P13122105448155442734
@@ -12892,7 +12891,7 @@ end A004458
 
 The programs for A004459, the canonical program `A004459.P6315174008285999898` is in `Seq.B000.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A004459 has offset 0).
 
-The definition of A004459 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A004459 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A004459.anchor (n : ℕ) : A004459 n = ((n ^^^ 18 : ℕ) : ℤ)` in `Proof.A004.A004459`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A004459.P6315174008285999898
@@ -13195,7 +13194,7 @@ end A004459
 
 The programs for A004460, the canonical program `A004460.P12866462814468922612` is in `Seq.B000.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A004460 has offset 0).
 
-The definition of A004460 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A004460 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A004460.anchor (n : ℕ) : A004460 n = ((n ^^^ 19 : ℕ) : ℤ)` in `Proof.A004.A004460`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A004460.P12866462814468922612
@@ -13544,7 +13543,7 @@ end A004460
 
 The programs for A004461, the canonical program `A004461.P6677947374748279948` is in `Seq.B000.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A004461 has offset 0).
 
-The definition of A004461 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A004461 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A004461.anchor (n : ℕ) : A004461 n = ((n ^^^ 20 : ℕ) : ℤ)` in `Proof.A004.A004461`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A004461.P6677947374748279948
@@ -13824,7 +13823,7 @@ end A004461
 
 The programs for A004462, the canonical program `A004462.P8309459996160460028` is in `Seq.B000.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A004462 has offset 0).
 
-The definition of A004462 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A004462 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A004462.anchor (n : ℕ) : A004462 n = ((n ^^^ 21 : ℕ) : ℤ)` in `Proof.A004.A004462`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A004462.P8309459996160460028
@@ -14081,7 +14080,7 @@ end A004462
 
 The programs for A004463, the canonical program `A004463.P4983739786013873500` is in `Seq.B000.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A004463 has offset 0).
 
-The definition of A004463 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A004463 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A004463.anchor (n : ℕ) : A004463 n = ((n ^^^ 22 : ℕ) : ℤ)` in `Proof.A004.A004463`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A004463.P4983739786013873500
@@ -14341,7 +14340,7 @@ end A004463
 
 The programs for A004464, the canonical program `A004464.P11103565470095839840` is in `Seq.B000.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A004464 has offset 0).
 
-The definition of A004464 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A004464 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A004464.anchor (n : ℕ) : A004464 n = ((n ^^^ 23 : ℕ) : ℤ)` in `Proof.A004.A004464`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A004464.P11103565470095839840
@@ -14621,7 +14620,7 @@ end A004464
 
 The programs for A004465, the canonical program `A004465.P16475507626578770177` is in `Seq.B000.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A004465 has offset 0).
 
-The definition of A004465 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A004465 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A004465.anchor (n : ℕ) : A004465 n = ((n ^^^ 24 : ℕ) : ℤ)` in `Proof.A004.A004465`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A004465.P16475507626578770177

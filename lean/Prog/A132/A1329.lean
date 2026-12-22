@@ -7141,7 +7141,7 @@ end A132957.P9094277582641154612
 
 The programs for A132958, the canonical program `A132958.P10033216117985234881` is in `Seq.B000.C023`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A132958 has offset 1).
 
-The definition of A132958 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A132958 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A132958.anchor (n : ℕ) : (A132958 (n + 1) : ℚ) = (Nat.factorial (n + 1) : ℚ) * (∑ d ∈ Nat.divisors (n + 1 : ℕ), ((-1) ^ (d + 1) : ℚ) / (Nat.factorial d : ℚ))` in `Proof.A132.A132958`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A132958.P10033216117985234881

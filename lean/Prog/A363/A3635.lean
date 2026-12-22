@@ -110,9 +110,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
-import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
-import Tactics.Generated.offset_window_closers_references
 import Tactics.generating_function
 
 set_option linter.unusedSimpArgs false
@@ -542,7 +540,7 @@ end A363513.P852961691826381509
 /-!
 # A363514: Sum of divisors of 3*n-1 of form 3*k+1.
 
-The programs for A363514, the canonical program `A363514.P8280304186650269992` is in `Seq.B002.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A363514 has offset 1).
+The programs for A363514, the canonical program `A363514.P8280304186650269992` is in `Seq.B002.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A363514 has offset 1).
 
 The definition of A363514 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A078181, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -551,7 +549,7 @@ The definition of A363514 is `conditional`: the Lean definition is an OEIS formu
 
 `A078181(3*(n+1)-1)`
 
-The canonical program, it is in `Seq.B002.C008`.
+The canonical program, it is in `Seq.B002.C007`.
 -/
 
 namespace A363514
@@ -1186,10 +1184,6 @@ namespace A363524
 def P11979607996947785743.Spec : Prop :=
   ∀ n, P11979607996947785743.a n = A363524 n
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P11979607996947785743.correct : P11979607996947785743.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A363524] [A363524.P11979607996947785743.a, A363524.P12689076876959330093.a] [A016116, A016116.P661627231399665482.a, A046978, A046978.P5249761119991592258.a]
-
 end A363524
 
 /-! ## A363524.P1809509795633623540
@@ -1331,10 +1325,6 @@ namespace A363524
 def P13502974041596783927.Spec : Prop :=
   ∀ n, P13502974041596783927.a n = (A363524 n : ℚ)
 
-/-- Found by the tactic `offset_window_closers_references`. -/
-theorem P13502974041596783927.correct : P13502974041596783927.Spec := by
-  sequence_tactic Tactics.offset_window_closers_references [A363524] [A363524.P13502974041596783927.a, A363524.P12689076876959330093.a] [A000034, A000034.P10773112074177680709.a, A016116, A016116.P661627231399665482.a, A046978, A046978.P5249761119991592258.a, A099087, A099087.P2365621033626007359.a]
-
 end A363524
 
 /-! ## A363524.P9818049121912418299
@@ -1381,10 +1371,6 @@ namespace A363524
 def P14392724971684571683.Spec : Prop :=
   ∀ n, P14392724971684571683.a n = (A363524 n : ℚ)
 
-/-- Found by the tactic `offset_window_closers_references`. -/
-theorem P14392724971684571683.correct : P14392724971684571683.Spec := by
-  sequence_tactic Tactics.offset_window_closers_references [A363524] [A363524.P14392724971684571683.a, A363524.P12689076876959330093.a] [A000034, A000034.P10773112074177680709.a, A009545, A009545.P3649878572304201088.a, A016116, A016116.P661627231399665482.a, A046978, A046978.P5249761119991592258.a]
-
 end A363524
 
 /-! ## A363524.P9254094391691922302
@@ -1407,10 +1393,6 @@ namespace A363524
 /-- `A099087(n)/(A000035(n)+1)` -/
 def P9254094391691922302.Spec : Prop :=
   ∀ n, P9254094391691922302.a n = (A363524 n : ℚ)
-
-/-- Found by the tactic `offset_window_closers_references`. -/
-theorem P9254094391691922302.correct : P9254094391691922302.Spec := by
-  sequence_tactic Tactics.offset_window_closers_references [A363524] [A363524.P9254094391691922302.a, A363524.P12689076876959330093.a] [A000035, A000035.P2023072528413494694.a, A016116, A016116.P661627231399665482.a, A046978, A046978.P5249761119991592258.a, A099087, A099087.P2365621033626007359.a]
 
 end A363524
 
@@ -4866,7 +4848,7 @@ end A363590.P6422431543675975206
 
 The programs for A363591, the canonical program `A363591.P3536837345739149481` is in `Seq.B000.C049`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A363591 has offset 3).
 
-The definition of A363591 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A363591 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A363591.anchor (n : ℕ) : (A363591 (n + 3) : ℚ) = (3 * ((3 ^ (n + 2) : ℤ) - (2 ^ (n + 3) : ℤ) + 1) : ℚ) / 2 - (Nat.choose (n + 3) 2 : ℚ)` in `Proof.A363.A363591`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A363591.P11190655420803790832

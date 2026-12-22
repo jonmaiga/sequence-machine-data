@@ -5108,7 +5108,7 @@ end A098553.P6176078050100629208
 
 The programs for A098554, the canonical program `A098554.P7705384674583934779` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A098554 has offset 0).
 
-The definition of A098554 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A098554 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A098554.anchor (n : ℕ) : (A098554 n : ℚ) = coeff n ((X * (1 - X ^ 2)) * ((1 + X ^ 2) * (1 + X + X ^ 2))⁻¹)` in `Proof.A098.A098554`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A098554.P7705384674583934779

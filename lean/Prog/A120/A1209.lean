@@ -834,7 +834,7 @@ end A120908
 /-!
 # A120909: Triangle read by rows: T(n,k) is the number of ternary words of length n having k runs (i.e., subwords of maximal length) of identical letters (1 <= k <= n).
 
-The programs for A120909, the canonical program `A120909.P4196849936456534046` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A120909 has offset 1).
+The programs for A120909, the canonical program `A120909.P4196849936456534046` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A120909 has offset 1).
 
 The definition of A120909 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -866,7 +866,7 @@ end A120909
 
 `3*A013609(n)`
 
-The canonical program, it is in `Seq.B001.C006`.
+The canonical program, it is in `Seq.B001.C005`.
 -/
 
 namespace A120909
@@ -1216,7 +1216,7 @@ end A120909
 /-!
 # A120910: Triangle read by rows: T(n,k) is the number of ternary words of length n having k levels (n >= 1, 0 <= k <= n-1). A level is a pair of identical consecutive letters.
 
-The programs for A120910, the canonical program `A120910.P7512489130627834766` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A120910 has offset 1).
+The programs for A120910, the canonical program `A120910.P7512489130627834766` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A120910 has offset 1).
 
 The definition of A120910 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1340,7 +1340,7 @@ end A120910
 
 `3*A038207(n)`
 
-The canonical program, it is in `Seq.B001.C006`.
+The canonical program, it is in `Seq.B001.C005`.
 -/
 
 namespace A120910
@@ -3924,7 +3924,7 @@ end A120935.P603810325229968781
 /-!
 # A120936: Number of primes in the interval [n,n+log(n)].
 
-The programs for A120936, the canonical program `A120936.P18312104383638621353` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A120936 has offset 1).
+The programs for A120936, the canonical program `A120936.P18312104383638621353` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A120936 has offset 1).
 
 The definition of A120936 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 5000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3956,7 +3956,7 @@ end A120936
 
 `A000720(A212445(1+n))-A000720(A028310(n))`
 
-The canonical program, it is in `Seq.B001.C006`.
+The canonical program, it is in `Seq.B001.C005`.
 -/
 
 namespace A120936
@@ -7625,7 +7625,7 @@ end A120961.P6675626168880101299
 /-!
 # A120962: Final digit (in decimal system) of n^(n^n), i.e., n^(n^n) mod 10.
 
-The programs for A120962, the canonical program `A120962.P8977230875951755456` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A120962 has offset 0).
+The programs for A120962, the canonical program `A120962.P8977230875951755456` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A120962 has offset 0).
 
 The definition of A120962 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -7634,7 +7634,7 @@ The definition of A120962 is `conjectured`: the Lean definition is a formula tha
 
 `(n^(4+A101455(n)))%10`
 
-The canonical program, it is in `Seq.B001.C006`.
+The canonical program, it is in `Seq.B001.C005`.
 -/
 
 namespace A120962

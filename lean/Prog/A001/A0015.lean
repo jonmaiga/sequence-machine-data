@@ -5430,7 +5430,7 @@ end A001524.P6683221023163046023
 
 The programs for A001525, the canonical program `A001525.P3295657892788346840` is in `Seq.B000.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A001525 has offset 1).
 
-The definition of A001525 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A001525 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A001525.anchor (n : ℕ) : (A001525 (n + 1) : ℚ) = (Nat.factorial (3 * (n + 1)) : ℚ) / (Nat.factorial 3 * Nat.factorial (n + 1) : ℚ)` in `Proof.A001.A001525`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A001525.P3295657892788346840

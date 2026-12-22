@@ -2520,10 +2520,6 @@ namespace A013823
 def P861196259573537827.Spec : Prop :=
   ∀ n, P861196259573537827.a n = A013823 n
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P861196259573537827.correct : P861196259573537827.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A013823] [A013823.P861196259573537827.a, A013823.P13296377485291357389.a] [A016116, A016116.P661627231399665482.a]
-
 end A013823
 
 /-!

@@ -4150,17 +4150,25 @@ end A152024
 /-!
 # A152029: a(n) = 2^n*(2*n)!/((n+1)!).
 
-The programs for A152029, the canonical program `A152029.P2042950158805901060` is in `Seq.B002.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A152029 has offset 0).
+The programs for A152029, the canonical program `A152029.P15103840590265565453` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A152029 has offset 0).
 
-The definition of A152029 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A152029 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A152029.anchor (n : ℕ) : (A152029 n : ℚ) = (2 ^ n * Nat.factorial (2 * n) : ℚ) / (Nat.factorial (n + 1) : ℚ)` in `Proof.A152.A152029`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A152029.P2042950158805901060
 
 `2^n*A001761(n)`
-
-The canonical program, it is in `Seq.B002.C004`.
 -/
+
+namespace A152029.P2042950158805901060
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (2 ^ n : ℤ) * A001761 n
+
+end
+
+end A152029.P2042950158805901060
 
 namespace A152029
 
@@ -4168,28 +4176,14 @@ namespace A152029
 def P2042950158805901060.Spec : Prop :=
   ∀ n, P2042950158805901060.a n = A152029 n
 
-theorem P2042950158805901060.correct : P2042950158805901060.Spec := by
-  intro n
-  simp only [A152029]
-
 end A152029
 
 /-! ## A152029.P15103840590265565453
 
 `2^n*(2*n)!/(n+1)!`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C026`.
 -/
-
-namespace A152029.P15103840590265565453
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (2 ^ n * Nat.factorial (2 * n) : ℚ) / (Nat.factorial (n + 1) : ℚ)
-
-end
-
-end A152029.P15103840590265565453
 
 namespace A152029
 
@@ -8670,7 +8664,7 @@ end A152054.P4013495015211924354
 
 The programs for A152055, the canonical program `A152055.P3230418354831069794` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A152055 has offset 0).
 
-The definition of A152055 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A152055 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A152055.anchor (n : ℕ) : (A152055 n : ℝ) = ((8 + √3) ^ n + (8 - √3) ^ n) / 2` in `Proof.A152.A152055`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A152055.P7064120967265526946
@@ -8750,7 +8744,7 @@ end A152055
 
 The programs for A152056, the canonical program `A152056.P7619741161251331427` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A152056 has offset 0).
 
-The definition of A152056 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A152056 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A152056.anchor (n : ℕ) : (A152056 n : ℝ) = ((9 + √3) ^ n + (9 - √3) ^ n) / 2` in `Proof.A152.A152056`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A152056.P817066480925838857

@@ -1342,7 +1342,7 @@ end A064202
 
 The programs for A064203, the canonical program `A064203.P15791012687366591583` is in `Seq.B000.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A064203 has offset 0).
 
-The definition of A064203 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A064203 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A064203.anchor (n : ℕ) : (A064203 n : ℚ) = (n : ℚ) * ((n : ℚ) ^ 2 - 1) * ((n : ℚ) + 2) * (2 * (n : ℚ) ^ 5 + 14 * (n : ℚ) ^ 4 + 49 * (n : ℚ) ^ 3 + 91 * (n : ℚ) ^ 2 + 90 * (n : ℚ) + 18) / 324` in `Proof.A064.A064203`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A064203.P15791012687366591583

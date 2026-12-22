@@ -2581,7 +2581,7 @@ end A200861.P6705971354621008539
 
 The programs for A200862, the canonical program `A200862.P13432163804005641005` is in `Seq.B000.C033`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A200862 has offset 0).
 
-The definition of A200862 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A200862 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A200862.anchor (n : ℕ) : (A200862 n : ℚ) = coeff n ((1 - 2 * X ^ 2) * (1 - 2 * X - 5 * X ^ 2 + 9 * X ^ 3)⁻¹)` in `Proof.A200.A200862`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A200862.P13432163804005641005

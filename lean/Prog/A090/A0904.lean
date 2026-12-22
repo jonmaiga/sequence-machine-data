@@ -6927,7 +6927,7 @@ end A090442
 
 The programs for A090443, the canonical program `A090443.P17401668172233967195` is in `Seq.B000.C016`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A090443 has offset 0).
 
-The definition of A090443 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A090443 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A090443.anchor (n : ℕ) : (A090443 n : ℚ) = (Nat.factorial (n + 2) * Nat.factorial (n + 1) * Nat.factorial n : ℚ) / 2` in `Proof.A090.A090443`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A090443.P17401668172233967195
@@ -10944,7 +10944,7 @@ end A090490.P979688816255942302
 
 The programs for A090491, the canonical program `A090491.P862414221409097924` is in `Seq.B000.C016`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A090491 has offset 0).
 
-The definition of A090491 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A090491 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A090491.anchor (n : ℕ) : (A090491 n : ℚ) = coeff n ((1 + X ^ 3 + X ^ 4 + X ^ 5 + X ^ 6 + X ^ 9) * ((1 - X) * (1 - X ^ 2) ^ 2 * (1 - X ^ 3) * (1 - X ^ 4))⁻¹)` in `Proof.A090.A090491`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A090491.P862414221409097924
@@ -11072,7 +11072,7 @@ end A090491
 
 The programs for A090492, the canonical program `A090492.P5682503915740978560` is in `Seq.B000.C016`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A090492 has offset 0).
 
-The definition of A090492 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A090492 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A090492.anchor (n : ℕ) : (A090492 n : ℚ) = coeff n ((1 + X ^ 10) * ((1 - X ^ 2) * (1 - X ^ 3) * (1 - X ^ 4) * (1 - X ^ 5))⁻¹)` in `Proof.A090.A090492`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A090492.P5682503915740978560

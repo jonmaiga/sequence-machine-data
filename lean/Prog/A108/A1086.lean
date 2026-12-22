@@ -12030,7 +12030,7 @@ end A108669
 
 The programs for A108670, the canonical program `A108670.P10378720867509501674` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A108670 has offset 0).
 
-The definition of A108670 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A108670 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A108670.anchor (n : ℕ) : (A108670 n : ℚ) = ((n : ℚ) + 1) * ((n : ℚ) + 2) ^ 3 * ((n : ℚ) + 3) * ((n : ℚ) + 4) * (5 * (n : ℚ) ^ 2 + 16 * (n : ℚ) + 15) / 1440` in `Proof.A108.A108670`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A108670.P10378720867509501674

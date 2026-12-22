@@ -489,7 +489,7 @@ end A255108
 /-!
 # A255109: Number of length n+2 0..2 arrays with at most one downstep in every n consecutive neighbor pairs.
 
-The programs for A255109, the canonical program `A255109.P13602261014294267061` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A255109 has offset 1).
+The programs for A255109, the canonical program `A255109.P13602261014294267061` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A255109 has offset 1).
 
 The definition of A255109 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 9999 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -521,7 +521,7 @@ end A255109
 
 `A000217(2*(n+2))+A000574(n+4)+A000217(n+1)`
 
-The canonical program, it is in `Seq.B001.C011`.
+The canonical program, it is in `Seq.B001.C010`.
 -/
 
 namespace A255109
@@ -3729,7 +3729,7 @@ end A255138
 /-!
 # A255139: a(n) = n! - Fibonacci(n).
 
-The programs for A255139, the canonical program `A255139.P12832101334896343710` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A255139 has offset 0).
+The programs for A255139, the canonical program `A255139.P12832101334896343710` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A255139 has offset 0).
 
 The definition of A255139 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `n!-A000045(n)` (program `A255139.P12832101334896343710`, by `A255139.P12832101334896343710.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -3738,7 +3738,7 @@ The definition of A255139 is `verified`: the Lean definition is proven equivalen
 
 `n!-A000045(n)`
 
-The canonical program, it is in `Seq.B001.C011`.
+The canonical program, it is in `Seq.B001.C010`.
 -/
 
 namespace A255139
@@ -6359,7 +6359,7 @@ end A255173.P17667640561271185781
 /-!
 # A255174: a(n) = prime(3*n) - prime(2*n).
 
-The programs for A255174, the canonical program `A255174.P18399948904925372527` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A255174 has offset 1).
+The programs for A255174, the canonical program `A255174.P18399948904925372527` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A255174 has offset 1).
 
 The definition of A255174 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A000040(3*(n+1))-A000040(2*(n+1))` (program `A255174.P18399948904925372527`, by `A255174.P18399948904925372527.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -6368,7 +6368,7 @@ The definition of A255174 is `verified`: the Lean definition is proven equivalen
 
 `A000040(3*(n+1))-A000040(2*(n+1))`
 
-The canonical program, it is in `Seq.B001.C011`.
+The canonical program, it is in `Seq.B001.C010`.
 -/
 
 namespace A255174
@@ -6816,7 +6816,7 @@ end A255174
 /-!
 # A255175: Expansion of phi(-x) / (1 - x)^2 in powers of x where phi() is a Ramanujan theta function.
 
-The programs for A255175, the canonical program `A255175.P5498492901961726310` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A255175 has offset 0).
+The programs for A255175, the canonical program `A255175.P5498492901961726310` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A255175 has offset 0).
 
 The definition of A255175 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -6963,7 +6963,7 @@ end A255175
 
 `(A196199(n)+1)*A339265(n)`
 
-The canonical program, it is in `Seq.B001.C011`.
+The canonical program, it is in `Seq.B001.C010`.
 -/
 
 namespace A255175
@@ -7330,7 +7330,7 @@ end A255176
 /-!
 # A255177: Second differences of seventh powers (A001015).
 
-The programs for A255177, the canonical program `A255177.P6164696374415755256` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A255177 has offset 0).
+The programs for A255177, the canonical program `A255177.P6164696374415755256` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A255177 has offset 0).
 
 The definition of A255177 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 9998 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -7472,7 +7472,7 @@ end A255177
 
 `Δ[Δ[A001015(n-A057427(n))]]`
 
-The canonical program, it is in `Seq.B001.C011`.
+The canonical program, it is in `Seq.B001.C010`.
 -/
 
 namespace A255177
@@ -7787,7 +7787,7 @@ end A255178
 /-!
 # A255179: Second differences of ninth powers (A001017).
 
-The programs for A255179, the canonical program `A255179.P5015956987194778166` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A255179 has offset 0).
+The programs for A255179, the canonical program `A255179.P5015956987194778166` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A255179 has offset 0).
 
 The definition of A255179 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 7071 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -7897,7 +7897,7 @@ end A255179
 
 `Δ[record[Δ[A049472(n)^9]]]`
 
-The canonical program, it is in `Seq.B001.C011`.
+The canonical program, it is in `Seq.B001.C010`.
 -/
 
 namespace A255179
@@ -7968,7 +7968,7 @@ end A255180.P9164542484559009218
 /-!
 # A255181: Third differences of seventh powers (A001015).
 
-The programs for A255181, the canonical program `A255181.P14353804197790131909` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A255181 has offset 0).
+The programs for A255181, the canonical program `A255181.P14353804197790131909` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A255181 has offset 0).
 
 The definition of A255181 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 9997 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -8006,7 +8006,7 @@ end A255181
 
 `Δ[Δ[Δ[A289207(n)^7]]]`
 
-The canonical program, it is in `Seq.B001.C011`.
+The canonical program, it is in `Seq.B001.C010`.
 -/
 
 namespace A255181

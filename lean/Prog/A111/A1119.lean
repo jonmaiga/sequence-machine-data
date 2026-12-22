@@ -25,6 +25,7 @@ import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C026
+import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
@@ -38,7 +39,7 @@ import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C043
-import Seq.B000.C047
+import Seq.B000.C048
 import Seq.B000.C049
 import Seq.B001.C000
 import Seq.B001.C001
@@ -11405,7 +11406,7 @@ end A111988.P11301164632161546884
 
 The programs for A111989, the canonical program `A111989.P3783058857212624465` is in `Seq.B000.C020`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A111989 has offset 0).
 
-The definition of A111989 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A111989 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A111989.anchor (n : ℕ) : (A111989 n : ℚ) = coeff n ((1 - 6 * X + 8 * X ^ 3)⁻¹)` in `Proof.A111.A111989`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A111989.P3783058857212624465
@@ -11780,10 +11781,6 @@ namespace A111989
 /-- `∑[A052536(n)]*A016116(2*n)` -/
 def P3745409252833445621.Spec : Prop :=
   ∀ n, P3745409252833445621.a n = A111989 n
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P3745409252833445621.correct : P3745409252833445621.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A111989] [A111989.P3745409252833445621.f1, A111989.P3745409252833445621.a, A111989.P3783058857212624465.a] [A016116, A016116.P661627231399665482.a, A052536, A052536.P4388754108064257520.a]
 
 end A111989
 

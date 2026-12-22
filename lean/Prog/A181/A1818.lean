@@ -10020,27 +10020,17 @@ end A181891.P16317969970080782946
 /-!
 # A181892: a(n) = (n!/4-1)^2.
 
-The programs for A181892, the canonical program `A181892.P2473477457107646532` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A181892 has offset 4).
+The programs for A181892, the canonical program `A181892.P15895565099510022214` is in `Seq.B000.C031`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A181892 has offset 4).
 
-The definition of A181892 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A181892 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A181892.anchor (n : ℕ) : (A181892 (n + 4) : ℚ) = ((Nat.factorial (n + 4) : ℚ) / 4 - 1) ^ 2` in `Proof.A181.A181892`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A181892.P15895565099510022214
 
 `((n+4)!/4-1)²`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C031`.
 -/
-
-namespace A181892.P15895565099510022214
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ((Nat.factorial (n + 4) : ℚ) / 4 - 1) ^ 2
-
-end
-
-end A181892.P15895565099510022214
 
 namespace A181892
 
@@ -10053,19 +10043,23 @@ end A181892
 /-! ## A181892.P2473477457107646532
 
 `A139174(n+4)²`
-
-The canonical program, it is in `Seq.B001.C008`.
 -/
+
+namespace A181892.P2473477457107646532
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A139174 (n + 4) ^ 2
+
+end
+
+end A181892.P2473477457107646532
 
 namespace A181892
 
 /-- `A139174(n+4)²` -/
 def P2473477457107646532.Spec : Prop :=
   ∀ n, P2473477457107646532.a n = A181892 (n + 4)
-
-theorem P2473477457107646532.correct : P2473477457107646532.Spec := by
-  intro n
-  simp only [A181892, Nat.add_sub_cancel]
 
 end A181892
 

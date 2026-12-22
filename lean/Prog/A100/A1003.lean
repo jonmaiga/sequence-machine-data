@@ -57,6 +57,7 @@ import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C003
 import Seq.B002.C004
+import Seq.B002.C005
 import Seq.B002.C006
 import Seq.B002.C007
 import Seq.B003.C000
@@ -14926,7 +14927,7 @@ end A100387
 /-!
 # A100388: a(n) = Bell(n) + Fibonacci(n).
 
-The programs for A100388, the canonical program `A100388.P3433262729925208208` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A100388 has offset 0).
+The programs for A100388, the canonical program `A100388.P3433262729925208208` is in `Seq.B001.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A100388 has offset 0).
 
 The definition of A100388 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A000110(n)+A000045(n)` (program `A100388.P3433262729925208208`, by `A100388.P3433262729925208208.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -14962,7 +14963,7 @@ end A100388
 
 `A000110(n)+A000045(n)`
 
-The canonical program, it is in `Seq.B001.C005`.
+The canonical program, it is in `Seq.B001.C004`.
 -/
 
 namespace A100388
@@ -15182,7 +15183,7 @@ end A100388
 /-!
 # A100389: a(n) = Bell(n) - Fibonacci(n).
 
-The programs for A100389, the canonical program `A100389.P1875209427902554330` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A100389 has offset 0).
+The programs for A100389, the canonical program `A100389.P1875209427902554330` is in `Seq.B001.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A100389 has offset 0).
 
 The definition of A100389 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A000110(n)-A000045(n)` (program `A100389.P1875209427902554330`, by `A100389.P1875209427902554330.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -15191,7 +15192,7 @@ The definition of A100389 is `verified`: the Lean definition is proven equivalen
 
 `A000110(n)-A000045(n)`
 
-The canonical program, it is in `Seq.B001.C005`.
+The canonical program, it is in `Seq.B001.C004`.
 -/
 
 namespace A100389
@@ -17039,7 +17040,7 @@ end A100397.P12991693226645681288
 /-!
 # A100399: a(n) = Fibonacci(n)^n.
 
-The programs for A100399, the canonical program `A100399.P867976258850218576` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A100399 has offset 0).
+The programs for A100399, the canonical program `A100399.P867976258850218576` is in `Seq.B001.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A100399 has offset 0).
 
 The definition of A100399 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A000045(n)^n` (program `A100399.P867976258850218576`, by `A100399.P867976258850218576.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -17048,7 +17049,7 @@ The definition of A100399 is `verified`: the Lean definition is proven equivalen
 
 `A000045(n)^n`
 
-The canonical program, it is in `Seq.B001.C005`.
+The canonical program, it is in `Seq.B001.C004`.
 -/
 
 namespace A100399

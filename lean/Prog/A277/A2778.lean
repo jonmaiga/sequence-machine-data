@@ -49,7 +49,6 @@ import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C014
-import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -386,10 +385,6 @@ namespace A277800
 /-- `(A016116(n)+A000035(n))*A106624(n)` -/
 def P18050176054537013762.Spec : Prop :=
   ∀ n, P18050176054537013762.a n = A277800 n
-
-/-- Found by the tactic `window7_closers_references`. -/
-theorem P18050176054537013762.correct : P18050176054537013762.Spec := by
-  sequence_tactic Tactics.window7_closers_references [A277800] [A277800.P18050176054537013762.a, A277800.P17841282104543833248.a] [A000035, A000035.P2023072528413494694.a, A016116, A016116.P661627231399665482.a, A106624, A106624.P14898792505523328215.a]
 
 end A277800
 

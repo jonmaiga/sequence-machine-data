@@ -158,7 +158,7 @@ end A014600.P17615802717376009735
 /-!
 # A014601: Numbers congruent to 0 or 3 mod 4.
 
-The programs for A014601, the canonical program `A014601.P15167012504094999713` is in `Seq.B000.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A014601 has offset 0).
+The programs for A014601, the canonical program `A014601.P15167012504094999713` is in `Seq.B000.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A014601 has offset 0).
 
 The definition of A014601 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A014601.anchor (n : ℕ) : A014601 n = (Nat.nth (fun k => k % 4 ∈ ({0, 3} : Finset ℕ)) (n) : ℤ)` in `Proof.A014.A014601`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -167,7 +167,7 @@ The definition of A014601 is `verified`: an anchor theorem with a hand-written p
 
 `2*n+n%2`
 
-The canonical program, it is in `Seq.B000.C002`.
+The canonical program, it is in `Seq.B000.C003`.
 -/
 
 namespace A014601
@@ -941,7 +941,7 @@ end A014605.P9623086177610010794
 /-!
 # A014606: a(n) = (3n)!/(6^n).
 
-The programs for A014606, the canonical program `A014606.P8810441277372417473` is in `Seq.B000.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A014606 has offset 0).
+The programs for A014606, the canonical program `A014606.P8810441277372417473` is in `Seq.B000.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A014606 has offset 0).
 
 The definition of A014606 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -973,7 +973,7 @@ end A014606
 
 `(3*n)!/6^n`
 
-The canonical program, it is in `Seq.B000.C002`.
+The canonical program, it is in `Seq.B000.C003`.
 -/
 
 namespace A014606
@@ -1083,7 +1083,7 @@ end A014607.P9367706528917838670
 /-!
 # A014608: a(n) = (4n)!/(24^n).
 
-The programs for A014608, the canonical program `A014608.P10987299112937126242` is in `Seq.B000.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A014608 has offset 0).
+The programs for A014608, the canonical program `A014608.P10987299112937126242` is in `Seq.B000.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A014608 has offset 0).
 
 The definition of A014608 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1115,7 +1115,7 @@ end A014608
 
 `(4*n)!/24^n`
 
-The canonical program, it is in `Seq.B000.C002`.
+The canonical program, it is in `Seq.B000.C003`.
 -/
 
 namespace A014608
@@ -1282,7 +1282,7 @@ end A014609.P2705252193054311254
 /-!
 # A014610: Tetranacci numbers arising in connection with current algebras sp(2)_n.
 
-The programs for A014610, the canonical program `A014610.P14468616751136250844` is in `Seq.B000.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A014610 has offset 0).
+The programs for A014610, the canonical program `A014610.P14468616751136250844` is in `Seq.B000.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A014610 has offset 0).
 
 The definition of A014610 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1291,7 +1291,7 @@ The definition of A014610 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((3+2x+2x^2+x^3)/(1-x-x^2-x^3-x^4))`
 
-The canonical program, it is in `Seq.B000.C002`.
+The canonical program, it is in `Seq.B000.C003`.
 -/
 
 namespace A014610
@@ -4192,7 +4192,7 @@ end A014625.P12173388953011452173
 /-!
 # A014626: Number of intersection points of diagonals of an n-gon in general position, plus number of vertices.
 
-The programs for A014626, the canonical program `A014626.P3477622905836536451` is in `Seq.B000.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A014626 has offset 0).
+The programs for A014626, the canonical program `A014626.P3477622905836536451` is in `Seq.B000.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A014626 has offset 0).
 
 The definition of A014626 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4201,7 +4201,7 @@ The definition of A014626 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((x-3x^2+3x^3)/(1-5x+10x^2-10x^3+5x^4-x^5))`
 
-The canonical program, it is in `Seq.B000.C002`.
+The canonical program, it is in `Seq.B000.C003`.
 -/
 
 namespace A014626

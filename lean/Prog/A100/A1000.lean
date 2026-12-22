@@ -10648,7 +10648,7 @@ end A100066
 
 The programs for A100067, the canonical program `A100067.P13671019376509850418` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A100067 has offset 0).
 
-The definition of A100067 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A100067 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A100067.anchor (n : ℕ) : (A100067 n : ℚ) = ∑ k ∈ Finset.range ((⌊(n : ℚ) / 2⌋ : ℤ) + 1).toNat, (Nat.choose n k : ℚ) * (2 : ℚ) ^ ((n : ℤ) - (2 * k : ℤ) : ℤ)` in `Proof.A100.A100067`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A100067.P13671019376509850418
@@ -10832,7 +10832,7 @@ end A100067
 
 The programs for A100068, the canonical program `A100068.P15481447812142204754` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A100068 has offset 0).
 
-The definition of A100068 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A100068 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A100068.anchor (n : ℕ) : (A100068 n : ℚ) = ∑ k ∈ Finset.range ((⌊(n : ℚ) / 2⌋ : ℤ) + 1).toNat, (Nat.choose n k : ℚ) * (3 : ℚ) ^ ((n : ℤ) - (2 * k : ℤ) : ℤ)` in `Proof.A100.A100068`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A100068.P15481447812142204754
@@ -10927,7 +10927,7 @@ end A100068
 
 The programs for A100069, the canonical program `A100069.P1205419056824447652` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A100069 has offset 0).
 
-The definition of A100069 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A100069 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A100069.anchor (n : ℕ) : (A100069 n : ℚ) = ∑ k ∈ Finset.range ((⌊(n : ℚ) / 2⌋ : ℤ) + 1).toNat, (Nat.choose n k : ℚ) * (4 : ℚ) ^ ((n : ℤ) - (2 * k : ℤ) : ℤ)` in `Proof.A100.A100069`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A100069.P1205419056824447652
@@ -13417,10 +13417,6 @@ namespace A100097
 def P9371351384769025538.Spec : Prop :=
   ∀ n, P9371351384769025538.a n = (A100097 n : ℚ)
 
-/-- Found by the tactic `unfold_references`. -/
-theorem P9371351384769025538.correct : P9371351384769025538.Spec := by
-  sequence_tactic Tactics.unfold_references [A100097] [A100097.P9371351384769025538.a, A100097.P481258095471177934.f1, A100097.P481258095471177934.a] [A000129, A000129.P3563729298025900801.a, A098617, A098617.P7179912907923077978.a, A126869, A126869.P7982398467358120385.a] {features := ["choose"]}
-
 end A100097
 
 /-! ## A100097.P12242612868292427145
@@ -13779,10 +13775,6 @@ namespace A100099
 /-- `A100098(n)-A126869(n)` -/
 def P15340271273340184667.Spec : Prop :=
   ∀ n, P15340271273340184667.a n = A100099 n
-
-/-- Found by the tactic `unfold_references`. -/
-theorem P15340271273340184667.correct : P15340271273340184667.Spec := by
-  sequence_tactic Tactics.unfold_references [A100099] [A100099.P15340271273340184667.a, A100099.P9209090280099343260.f1, A100099.P9209090280099343260.a] [A001045, A001045.P7867134490160464591.a, A100098, A100098.P15120307028825142980.a, A126869, A126869.P7982398467358120385.a] {features := ["choose"]}
 
 end A100099
 
