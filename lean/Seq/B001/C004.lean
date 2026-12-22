@@ -11500,14 +11500,14 @@ noncomputable section
 
 /-- A088932: G.f.: 1/((1-x)^2*(1-x^2)*(1-x^4)*(1-x^8)).
 
-Offset 0, canonical program `A088932.P12918642318921764939`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+Offset 0, canonical program `A088932.P12918642318921764939`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A088932.anchor (n : ℕ) : (A088932 n : ℚ) = coeff n (((1 - X) ^ 2 * (1 - X ^ 2) * (1 - X ^ 4) * (1 - X ^ 8))⁻¹)` in `Proof.A088.A088932`. -/
 def A088932 (n : ℕ) : ℤ :=
   A088932.P12918642318921764939.a n
 
 end
 
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
-def A088932.provenance : SequenceMachineLib.Provenance := .conjectured
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A088932.anchor (n : ℕ) : (A088932 n : ℚ) = coeff n (((1 - X) ^ 2 * (1 - X ^ 2) * (1 - X ^ 4) * (1 - X ^ 8))⁻¹)` in `Proof.A088.A088932`. -/
+def A088932.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A089013.P9819339987167635013
 

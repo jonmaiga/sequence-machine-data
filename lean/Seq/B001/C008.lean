@@ -20345,14 +20345,14 @@ noncomputable section
 
 /-- A180153: a(n) = 10*a(n-1) + A109242(n).
 
-Offset 1, canonical program `A180153.P10697429087781370174`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A180153.P10697429087781370174`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `10*a(n-1)+A109242(n)` (program `A180153.P10697429087781370174`, by `A180153.P10697429087781370174.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. -/
 def A180153 (n : ℕ) : ℤ :=
   A180153.P10697429087781370174.a (n - 1)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A180153.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `10*a(n-1)+A109242(n)` (program `A180153.P10697429087781370174`, by `A180153.P10697429087781370174.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. -/
+def A180153.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A180170.P8442958474247998015
 

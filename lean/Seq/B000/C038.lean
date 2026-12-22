@@ -27869,14 +27869,14 @@ noncomputable section
 
 /-- A246313: G.f.: (-1+6*x)/(1-3*x-2*x^2).
 
-Offset 0, canonical program `A246313.P17421018869796444675`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A246313.P17421018869796444675`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A246313.anchor (n : ℕ) : (A246313 n : ℚ) = coeff n ((-1 + 6 * X) * (1 - 3 * X - 2 * X ^ 2)⁻¹)` in `Proof.A246.A246313`. -/
 def A246313 (n : ℕ) : ℤ :=
   A246313.P17421018869796444675.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A246313.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A246313.anchor (n : ℕ) : (A246313 n : ℚ) = coeff n ((-1 + 6 * X) * (1 - 3 * X - 2 * X ^ 2)⁻¹)` in `Proof.A246.A246313`. -/
+def A246313.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A246347.P15498033822864157959
 

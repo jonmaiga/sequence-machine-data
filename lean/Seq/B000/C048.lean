@@ -7898,14 +7898,14 @@ noncomputable section
 
 /-- A349466: Expansion of 1/((1-12*x)*(1-16*x)*(1-18*x)*(1-24*x)).
 
-Offset 0, canonical program `A349466.P901409884523713457`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A349466.P901409884523713457`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A349466.anchor (n : ℕ) : (A349466 n : ℚ) = coeff n (((1 - 12 * X) * (1 - 16 * X) * (1 - 18 * X) * (1 - 24 * X))⁻¹)` in `Proof.A349.A349466`. -/
 def A349466 (n : ℕ) : ℤ :=
   A349466.P901409884523713457.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A349466.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A349466.anchor (n : ℕ) : (A349466 n : ℚ) = coeff n (((1 - 12 * X) * (1 - 16 * X) * (1 - 18 * X) * (1 - 24 * X))⁻¹)` in `Proof.A349.A349466`. -/
+def A349466.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A349470.P10871356869312892619
 

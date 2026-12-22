@@ -9355,7 +9355,7 @@ end A174958.P10076332994647074234
 
 The programs for A174959, the canonical program `A174959.P10307397227822754556` is in `Seq.B000.C030`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A174959 has offset 0).
 
-The definition of A174959 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A174959 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A174959.anchor (n : ℕ) : (A174959 n : ℚ) = coeff n ((X ^ 3 * (2 * X - 1)) * ((1 - X) * (1 - X - X ^ 2) * (1 - 2 * X ^ 2))⁻¹)` in `Proof.A174.A174959`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A174959.P10307397227822754556

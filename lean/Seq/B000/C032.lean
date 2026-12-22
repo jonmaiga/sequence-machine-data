@@ -2461,14 +2461,14 @@ noncomputable section
 
 /-- A188578: Expansion of (1 - x^3) * (1 - x^5) * (1 - x^6) / (1 - x^15) in powers of x.
 
-Offset 0, canonical program `A188578.P16934499551718335768`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A188578.P16934499551718335768`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A188578.anchor (n : ℕ) : (A188578 n : ℚ) = coeff n (((1 - X ^ 3) * (1 - X ^ 5) * (1 - X ^ 6)) * (1 - X ^ 15)⁻¹)` in `Proof.A188.A188578`. -/
 def A188578 (n : ℕ) : ℤ :=
   A188578.P16934499551718335768.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A188578.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A188578.anchor (n : ℕ) : (A188578 n : ℚ) = coeff n (((1 - X ^ 3) * (1 - X ^ 5) * (1 - X ^ 6)) * (1 - X ^ 15)⁻¹)` in `Proof.A188.A188578`. -/
+def A188578.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A188580.P16552747066726778049
 

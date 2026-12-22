@@ -4906,7 +4906,7 @@ end A143646.P307900468217811588
 
 The programs for A143647, the canonical program `A143647.P14834715568352761673` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A143647 has offset 0).
 
-The definition of A143647 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A143647 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A143647.anchor (n : ℕ) : (A143647 n : ℝ) = ((5 + √3) ^ n + (5 - √3) ^ n) / 2` in `Proof.A143.A143647`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A143647.P15781605442303976449

@@ -1290,7 +1290,7 @@ end A016108.P6922477825867300423
 
 The programs for A016109, the canonical program `A016109.P15188837992162782543` is in `Seq.B000.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A016109 has offset 0).
 
-The definition of A016109 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A016109 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A016109.anchor (n : ℕ) : (A016109 n : ℚ) = coeff n (((1 - 7 * X) * (1 - 8 * X) * (1 - 9 * X) * (1 - 10 * X))⁻¹)` in `Proof.A016.A016109`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A016109.P15188837992162782543

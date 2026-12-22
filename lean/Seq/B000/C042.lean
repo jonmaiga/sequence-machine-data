@@ -3690,14 +3690,14 @@ noncomputable section
 
 /-- A274520: a(n) = ((1 + sqrt(7))^n - (1 - sqrt(7))^n)/sqrt(7).
 
-Offset 0, canonical program `A274520.P9716390320391314937`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A274520.P9716390320391314937`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A274520.anchor (n : ℕ) : (A274520 n : ℝ) = ((1 + √7) ^ n - (1 - √7) ^ n) / √7` in `Proof.A274.A274520`. -/
 def A274520 (n : ℕ) : ℤ :=
   (A274520.P9716390320391314937.a n : ℤ)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A274520.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A274520.anchor (n : ℕ) : (A274520 n : ℝ) = ((1 + √7) ^ n - (1 - √7) ^ n) / √7` in `Proof.A274.A274520`. -/
+def A274520.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A274526.P7205059878583090779
 
@@ -12665,14 +12665,14 @@ noncomputable section
 
 /-- A277091: a(n) = ((1 + sqrt(15))^n - (1 - sqrt(15))^n)/sqrt(15).
 
-Offset 0, canonical program `A277091.P15286472454636285972`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A277091.P15286472454636285972`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A277091.anchor (n : ℕ) : (A277091 n : ℝ) = ((1 + √15) ^ n - (1 - √15) ^ n) / √15` in `Proof.A277.A277091`. -/
 def A277091 (n : ℕ) : ℤ :=
   (A277091.P15286472454636285972.a n : ℤ)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A277091.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A277091.anchor (n : ℕ) : (A277091 n : ℝ) = ((1 + √15) ^ n - (1 - √15) ^ n) / √15` in `Proof.A277.A277091`. -/
+def A277091.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A277093.P3863544537346536205
 

@@ -378,14 +378,14 @@ noncomputable section
 
 /-- A124024: G.f.: 1/(1+2*x-9*x^2-10*x^3+5*x^4).
 
-Offset 0, canonical program `A124024.P10808439546098973034`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 180 terms. -/
+Offset 0, canonical program `A124024.P10808439546098973034`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A124024.anchor (n : ℕ) : (A124024 n : ℚ) = coeff n ((1 + 2 * X - 9 * X ^ 2 - 10 * X ^ 3 + 5 * X ^ 4)⁻¹)` in `Proof.A124.A124024`. -/
 def A124024 (n : ℕ) : ℤ :=
   A124024.P10808439546098973034.a n
 
 end
 
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 180 terms. -/
-def A124024.provenance : SequenceMachineLib.Provenance := .conjectured
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A124024.anchor (n : ℕ) : (A124024 n : ℚ) = coeff n ((1 + 2 * X - 9 * X ^ 2 - 10 * X ^ 3 + 5 * X ^ 4)⁻¹)` in `Proof.A124.A124024`. -/
+def A124024.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A124026.P2667189305924375580
 
@@ -6620,14 +6620,14 @@ noncomputable section
 
 /-- A125817: a(n) = ((1 + 3*sqrt(2))^n - (1 - 3*sqrt(2))^n)/(2*sqrt(2)).
 
-Offset 0, canonical program `A125817.P13475978616578989257`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A125817.P13475978616578989257`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A125817.anchor (n : ℕ) : (A125817 n : ℝ) = ((1 + 3 * √2) ^ n - (1 - 3 * √2) ^ n) / (2 * √2)` in `Proof.A125.A125817`. -/
 def A125817 (n : ℕ) : ℤ :=
   (A125817.P13475978616578989257.a n : ℤ)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A125817.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A125817.anchor (n : ℕ) : (A125817 n : ℝ) = ((1 + 3 * √2) ^ n - (1 - 3 * √2) ^ n) / (2 * √2)` in `Proof.A125.A125817`. -/
+def A125817.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A125818.P16181218501811496427
 
@@ -15937,14 +15937,14 @@ noncomputable section
 
 /-- A127790: G.f.: (2*x+4*x^2+4*x^3+4*x^4+2*x^5)/((1-x)^2*(1-x^2)^3*(1-x^3)^4*(1-x^4)).
 
-Offset 0, canonical program `A127790.P5792481007171978486`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A127790.P5792481007171978486`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A127790.anchor (n : ℕ) : (A127790 n : ℚ) = coeff n ((2 * X + 4 * X ^ 2 + 4 * X ^ 3 + 4 * X ^ 4 + 2 * X ^ 5) * ((1 - X) ^ 2 * (1 - X ^ 2) ^ 3 * (1 - X ^ 3) ^ 4 * (1 - X ^ 4))⁻¹)` in `Proof.A127.A127790`. -/
 def A127790 (n : ℕ) : ℤ :=
   A127790.P5792481007171978486.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A127790.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A127790.anchor (n : ℕ) : (A127790 n : ℚ) = coeff n ((2 * X + 4 * X ^ 2 + 4 * X ^ 3 + 4 * X ^ 4 + 2 * X ^ 5) * ((1 - X) ^ 2 * (1 - X ^ 2) ^ 3 * (1 - X ^ 3) ^ 4 * (1 - X ^ 4))⁻¹)` in `Proof.A127.A127790`. -/
+def A127790.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A127802.P4897484044617219963
 

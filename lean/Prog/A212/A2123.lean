@@ -5933,7 +5933,7 @@ end A212339
 
 The programs for A212340, the canonical program `A212340.P7397349170739899536` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A212340 has offset 0).
 
-The definition of A212340 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 283 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A212340 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A212340.anchor (n : ℕ) : (A212340 n : ℚ) = coeff n ((1 - X - X ^ 2 - 2 * X ^ 3 - 5 * X ^ 4)⁻¹)` in `Proof.A212.A212340`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A212340.P7397349170739899536

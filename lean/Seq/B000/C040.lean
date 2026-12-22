@@ -24999,14 +24999,14 @@ noncomputable section
 
 /-- A265037: G.f.: (1 + 22*x - 34*x^2 + 14*x^3)/((1 - x)^2*(1 - 6*x + 8*x^2)).
 
-Offset 0, canonical program `A265037.P16345106435264009009`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A265037.P16345106435264009009`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A265037.anchor (n : ℕ) : (A265037 n : ℚ) = coeff n ((1 + 22 * X - 34 * X ^ 2 + 14 * X ^ 3) * ((1 - X) ^ 2 * (1 - 6 * X + 8 * X ^ 2))⁻¹)` in `Proof.A265.A265037`. -/
 def A265037 (n : ℕ) : ℤ :=
   A265037.P16345106435264009009.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A265037.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A265037.anchor (n : ℕ) : (A265037 n : ℚ) = coeff n ((1 + 22 * X - 34 * X ^ 2 + 14 * X ^ 3) * ((1 - X) ^ 2 * (1 - 6 * X + 8 * X ^ 2))⁻¹)` in `Proof.A265.A265037`. -/
+def A265037.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A265038.P7397363918746298259
 

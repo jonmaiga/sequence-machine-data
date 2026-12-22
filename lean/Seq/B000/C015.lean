@@ -13721,14 +13721,14 @@ noncomputable section
 
 /-- A081554: a(n) = sqrt(2)*( (3+2*sqrt(2))^n - (3-2*sqrt(2))^n ).
 
-Offset 0, canonical program `A081554.P7660695786809032518`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A081554.P7660695786809032518`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A081554.anchor (n : ℕ) : (A081554 n : ℝ) = √2 * ((3 + 2 * √2) ^ n - (3 - 2 * √2) ^ n)` in `Proof.A081.A081554`. -/
 def A081554 (n : ℕ) : ℤ :=
   A081554.P7660695786809032518.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A081554.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A081554.anchor (n : ℕ) : (A081554 n : ℝ) = √2 * ((3 + 2 * √2) ^ n - (3 - 2 * √2) ^ n)` in `Proof.A081.A081554`. -/
+def A081554.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A081555.P12286667004095670904
 
@@ -26682,14 +26682,14 @@ noncomputable section
 
 /-- A083839: G.f.: ( x - 3*x^2 + 6*x^3 - 8*x^4 + 4*x^5 - x^7 ) / (1 - 4*x + 6*x^2 - 5*x^3 + 2*x^4 + x^5 - x^6 + x^7 ).
 
-Offset 0, canonical program `A083839.P4153771243167630771`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A083839.P4153771243167630771`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A083839.anchor (n : ℕ) : (A083839 n : ℚ) = coeff n ((X - 3 * X ^ 2 + 6 * X ^ 3 - 8 * X ^ 4 + 4 * X ^ 5 - X ^ 7) * (1 - 4 * X + 6 * X ^ 2 - 5 * X ^ 3 + 2 * X ^ 4 + X ^ 5 - X ^ 6 + X ^ 7)⁻¹)` in `Proof.A083.A083839`. -/
 def A083839 (n : ℕ) : ℤ :=
   A083839.P4153771243167630771.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A083839.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A083839.anchor (n : ℕ) : (A083839 n : ℚ) = coeff n ((X - 3 * X ^ 2 + 6 * X ^ 3 - 8 * X ^ 4 + 4 * X ^ 5 - X ^ 7) * (1 - 4 * X + 6 * X ^ 2 - 5 * X ^ 3 + 2 * X ^ 4 + X ^ 5 - X ^ 6 + X ^ 7)⁻¹)` in `Proof.A083.A083839`. -/
+def A083839.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A083858.P7938592878406307187
 

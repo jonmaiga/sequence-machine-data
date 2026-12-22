@@ -926,7 +926,7 @@ end A165806
 
 The programs for A165808, the canonical program `A165808.P11081368149051131965` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A165808 has offset 1).
 
-The definition of A165808 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A165808 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165808.anchor (n : ℕ) (hn : 1 ≤ n) : (A165808 n : ℚ) = coeff n ((X * (403 + 2967 * X + 1047 * X ^ 2 - X ^ 3)) * ((1 - X) ^ 4)⁻¹)` in `Proof.A165.A165808`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A165808.P11081368149051131965

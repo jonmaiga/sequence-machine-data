@@ -10682,7 +10682,7 @@ end A091970.P12110476226163786909
 
 The programs for A091971, the canonical program `A091971.P14898648234058889630` is in `Seq.B000.C017`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A091971 has offset 0).
 
-The definition of A091971 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A091971 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A091971.anchor (n : ℕ) : (A091971 n : ℚ) = coeff n (((1 + X ^ 3) * (1 + X ^ 5) * (1 + X ^ 6)) * ((1 - X ^ 4) * (1 - X ^ 5) * (1 - X ^ 6))⁻¹)` in `Proof.A091.A091971`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A091971.P14898648234058889630

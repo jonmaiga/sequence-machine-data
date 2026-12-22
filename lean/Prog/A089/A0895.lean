@@ -9782,7 +9782,7 @@ end A089596.P14003733033142406999
 
 The programs for A089597, the canonical program `A089597.P14302633569759008262` is in `Seq.B000.C016`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A089597 has offset 0).
 
-The definition of A089597 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A089597 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A089597.anchor (n : ℕ) : (A089597 n : ℚ) = coeff n (((1 + X) * (1 + X ^ 3) * (1 + X ^ 5) * (1 + X ^ 7)) * ((1 - X ^ 2) * (1 - X ^ 4) * (1 - X ^ 6) * (1 - X ^ 8))⁻¹)` in `Proof.A089.A089597`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A089597.P14302633569759008262
@@ -9884,7 +9884,7 @@ end A089597
 
 The programs for A089598, the canonical program `A089598.P9123825779424341457` is in `Seq.B000.C016`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A089598 has offset 0).
 
-The definition of A089598 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A089598 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A089598.anchor (n : ℕ) : (A089598 n : ℚ) = coeff n ((1 + X ^ 2 + X ^ 3) * ((1 - X ^ 3) ^ 2)⁻¹)` in `Proof.A089.A089598`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A089598.P9123825779424341457

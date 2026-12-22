@@ -11405,7 +11405,7 @@ end A111988.P11301164632161546884
 
 The programs for A111989, the canonical program `A111989.P3783058857212624465` is in `Seq.B000.C020`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A111989 has offset 0).
 
-The definition of A111989 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A111989 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A111989.anchor (n : ℕ) : (A111989 n : ℚ) = coeff n ((1 - 6 * X + 8 * X ^ 3)⁻¹)` in `Proof.A111.A111989`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A111989.P3783058857212624465

@@ -1757,7 +1757,7 @@ end A167415.P13736953747794504786
 
 The programs for A167418, the canonical program `A167418.P14897352866414224652` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A167418 has offset 0).
 
-The definition of A167418 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A167418 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A167418.anchor (n : ℕ) : (A167418 n : ℚ) = coeff n ((1 - 4 * X + 5 * X ^ 2 - 100 * X ^ 3)⁻¹)` in `Proof.A167.A167418`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A167418.P14897352866414224652

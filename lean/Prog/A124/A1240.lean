@@ -1872,7 +1872,7 @@ end A124023
 
 The programs for A124024, the canonical program `A124024.P10808439546098973034` is in `Seq.B000.C022`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A124024 has offset 0).
 
-The definition of A124024 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 180 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A124024 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A124024.anchor (n : ℕ) : (A124024 n : ℚ) = coeff n ((1 + 2 * X - 9 * X ^ 2 - 10 * X ^ 3 + 5 * X ^ 4)⁻¹)` in `Proof.A124.A124024`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A124024.P10808439546098973034

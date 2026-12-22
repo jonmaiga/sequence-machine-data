@@ -14123,7 +14123,7 @@ end A038341
 
 The programs for A038342, the canonical program `A038342.P6399310212395469356` is in `Seq.B000.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A038342 has offset 0).
 
-The definition of A038342 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A038342 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A038342.anchor (n : ℕ) : (A038342 n : ℚ) = coeff n ((1 - 3 * X - 3 * X ^ 2 + 4 * X ^ 3 + X ^ 4 - X ^ 5)⁻¹)` in `Proof.A038.A038342`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A038342.P8277990700903990065

@@ -23260,14 +23260,14 @@ noncomputable section
 
 /-- A254011: Expansion of (1 - x^18) / ((1 - x^5) * (1 - x^6) * (1 - x^9)) in powers of x.
 
-Offset 0, canonical program `A254011.P3620395150187198682`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A254011.P3620395150187198682`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A254011.anchor (n : ℕ) : (A254011 n : ℚ) = coeff n ((1 - X ^ 18) * ((1 - X ^ 5) * (1 - X ^ 6) * (1 - X ^ 9))⁻¹)` in `Proof.A254.A254011`. -/
 def A254011 (n : ℕ) : ℤ :=
   A254011.P3620395150187198682.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A254011.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A254011.anchor (n : ℕ) : (A254011 n : ℚ) = coeff n ((1 - X ^ 18) * ((1 - X ^ 5) * (1 - X ^ 6) * (1 - X ^ 9))⁻¹)` in `Proof.A254.A254011`. -/
+def A254011.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A254027.P8393796952429484563
 

@@ -1551,7 +1551,7 @@ end A228706
 
 The programs for A228707, the canonical program `A228707.P11495089545065310332` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A228707 has offset 0).
 
-The definition of A228707 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A228707 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A228707.anchor (n : ℕ) : (A228707 n : ℚ) = coeff n ((1 - 3 * X + 5 * X ^ 2 - 5 * X ^ 3 + 5 * X ^ 4 - 5 * X ^ 5 + 5 * X ^ 6 - 3 * X ^ 7 + X ^ 8) * ((1 - X) ^ 4 * (1 + X ^ 4) * (1 + X ^ 2) ^ 2)⁻¹)` in `Proof.A228.A228707`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A228707.P11495089545065310332

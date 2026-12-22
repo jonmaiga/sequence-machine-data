@@ -8670,7 +8670,7 @@ end A152054.P4013495015211924354
 
 The programs for A152055, the canonical program `A152055.P3230418354831069794` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A152055 has offset 0).
 
-The definition of A152055 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A152055 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A152055.anchor (n : ℕ) : (A152055 n : ℝ) = ((8 + √3) ^ n + (8 - √3) ^ n) / 2` in `Proof.A152.A152055`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A152055.P7064120967265526946
@@ -8750,7 +8750,7 @@ end A152055
 
 The programs for A152056, the canonical program `A152056.P7619741161251331427` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A152056 has offset 0).
 
-The definition of A152056 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A152056 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A152056.anchor (n : ℕ) : (A152056 n : ℝ) = ((9 + √3) ^ n + (9 - √3) ^ n) / 2` in `Proof.A152.A152056`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A152056.P817066480925838857

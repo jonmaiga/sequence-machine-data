@@ -301,7 +301,7 @@ end A145301
 
 The programs for A145302, the canonical program `A145302.P11663080953578143865` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A145302 has offset 0).
 
-The definition of A145302 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A145302 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A145302.anchor (n : ℕ) : (A145302 n : ℝ) = ((7 + √7) ^ n + (7 - √7) ^ n) / 2` in `Proof.A145.A145302`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A145302.P2737344333505850372

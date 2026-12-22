@@ -18831,14 +18831,14 @@ noncomputable section
 
 /-- A122009: G.f. x*(1-11*x+6*x^2)/(1-12*x+15*x^2-2*x^3).
 
-Offset 1, canonical program `A122009.P7686855830054409497`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A122009.P7686855830054409497`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A122009.anchor (n : ℕ) (hn : 1 ≤ n) : (A122009 n : ℚ) = coeff n ((X * (1 - 11 * X + 6 * X ^ 2)) * (1 - 12 * X + 15 * X ^ 2 - 2 * X ^ 3)⁻¹)` in `Proof.A122.A122009`. -/
 def A122009 (n : ℕ) : ℤ :=
   A122009.P7686855830054409497.a (n - 1)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A122009.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A122009.anchor (n : ℕ) (hn : 1 ≤ n) : (A122009 n : ℚ) = coeff n ((X * (1 - 11 * X + 6 * X ^ 2)) * (1 - 12 * X + 15 * X ^ 2 - 2 * X ^ 3)⁻¹)` in `Proof.A122.A122009`. -/
+def A122009.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A122010.P9787334408878106347
 
@@ -18859,14 +18859,14 @@ noncomputable section
 
 /-- A122010: G.f. x^2*(1-5*x)/(1-12*x+15*x^2-2*x^3).
 
-Offset 1, canonical program `A122010.P9787334408878106347`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A122010.P9787334408878106347`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A122010.anchor (n : ℕ) (hn : 1 ≤ n) : (A122010 n : ℚ) = coeff n ((X ^ 2 * (1 - 5 * X)) * (1 - 12 * X + 15 * X ^ 2 - 2 * X ^ 3)⁻¹)` in `Proof.A122.A122010`. -/
 def A122010 (n : ℕ) : ℤ :=
   A122010.P9787334408878106347.a (n - 1)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A122010.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A122010.anchor (n : ℕ) (hn : 1 ≤ n) : (A122010 n : ℚ) = coeff n ((X ^ 2 * (1 - 5 * X)) * (1 - 12 * X + 15 * X ^ 2 - 2 * X ^ 3)⁻¹)` in `Proof.A122.A122010`. -/
+def A122010.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A122011.P8787108409207591018
 
@@ -18887,14 +18887,14 @@ noncomputable section
 
 /-- A122011: G.f. x^2*(1+x)/(1-12*x+15*x^2-2*x^3).
 
-Offset 1, canonical program `A122011.P8787108409207591018`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A122011.P8787108409207591018`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A122011.anchor (n : ℕ) (hn : 1 ≤ n) : (A122011 n : ℚ) = coeff n ((X ^ 2 * (1 + X)) * (1 - 12 * X + 15 * X ^ 2 - 2 * X ^ 3)⁻¹)` in `Proof.A122.A122011`. -/
 def A122011 (n : ℕ) : ℤ :=
   A122011.P8787108409207591018.a (n - 1)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A122011.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A122011.anchor (n : ℕ) (hn : 1 ≤ n) : (A122011 n : ℚ) = coeff n ((X ^ 2 * (1 + X)) * (1 - 12 * X + 15 * X ^ 2 - 2 * X ^ 3)⁻¹)` in `Proof.A122.A122011`. -/
+def A122011.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A122012.P16950815244662836799
 
@@ -18915,14 +18915,14 @@ noncomputable section
 
 /-- A122012: G.f.: x^2*(3+3*x-2*x^2)/ ( (x^2-x-1) * (x^2+x-1)).
 
-Offset 1, canonical program `A122012.P16950815244662836799`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A122012.P16950815244662836799`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A122012.anchor (n : ℕ) (hn : 1 ≤ n) : (A122012 n : ℚ) = coeff n ((X ^ 2 * (3 + 3 * X - 2 * X ^ 2)) * ((X ^ 2 - X - 1) * (X ^ 2 + X - 1))⁻¹)` in `Proof.A122.A122012`. -/
 def A122012 (n : ℕ) : ℤ :=
   A122012.P16950815244662836799.a (n - 1)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A122012.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A122012.anchor (n : ℕ) (hn : 1 ≤ n) : (A122012 n : ℚ) = coeff n ((X ^ 2 * (3 + 3 * X - 2 * X ^ 2)) * ((X ^ 2 - X - 1) * (X ^ 2 + X - 1))⁻¹)` in `Proof.A122.A122012`. -/
+def A122012.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A122013.P16973060973382398851
 
@@ -21422,14 +21422,14 @@ noncomputable section
 
 /-- A122517: G.f.: 1/(1 - x^3 - 2 x^4 + x^5).
 
-Offset 0, canonical program `A122517.P5449583536680177871`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 902 terms. -/
+Offset 0, canonical program `A122517.P5449583536680177871`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A122517.anchor (n : ℕ) : (A122517 n : ℚ) = coeff n ((1 - X ^ 3 - 2 * X ^ 4 + X ^ 5)⁻¹)` in `Proof.A122.A122517`. -/
 def A122517 (n : ℕ) : ℤ :=
   A122517.P5449583536680177871.a n
 
 end
 
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 902 terms. -/
-def A122517.provenance : SequenceMachineLib.Provenance := .conjectured
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A122517.anchor (n : ℕ) : (A122517 n : ℚ) = coeff n ((1 - X ^ 3 - 2 * X ^ 4 + X ^ 5)⁻¹)` in `Proof.A122.A122517`. -/
+def A122517.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A122518.P4163835182008851658
 
@@ -21450,14 +21450,14 @@ noncomputable section
 
 /-- A122518: G.f.: 1/(1 -2 x^3 - x^4 + x^5).
 
-Offset 0, canonical program `A122518.P4163835182008851658`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 790 terms. -/
+Offset 0, canonical program `A122518.P4163835182008851658`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A122518.anchor (n : ℕ) : (A122518 n : ℚ) = coeff n ((1 - 2 * X ^ 3 - X ^ 4 + X ^ 5)⁻¹)` in `Proof.A122.A122518`. -/
 def A122518 (n : ℕ) : ℤ :=
   A122518.P4163835182008851658.a n
 
 end
 
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 790 terms. -/
-def A122518.provenance : SequenceMachineLib.Provenance := .conjectured
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A122518.anchor (n : ℕ) : (A122518 n : ℚ) = coeff n ((1 - 2 * X ^ 3 - X ^ 4 + X ^ 5)⁻¹)` in `Proof.A122.A122518`. -/
+def A122518.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A122519.P7866659114058839393
 
@@ -24061,14 +24061,14 @@ noncomputable section
 
 /-- A122911: Expansion of (1+x)*(1-6*x-25*x^2)/((1+2x)(1-4x)(1+8x)(1-16x)).
 
-Offset 0, canonical program `A122911.P17480980547006842859`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A122911.P17480980547006842859`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A122911.anchor (n : ℕ) : (A122911 n : ℚ) = coeff n (((1 + X) * (1 - 6 * X - 25 * X ^ 2)) * ((1 + 2 * X) * (1 - 4 * X) * (1 + 8 * X) * (1 - 16 * X))⁻¹)` in `Proof.A122.A122911`. -/
 def A122911 (n : ℕ) : ℤ :=
   SequenceMachineLib.roundAway (A122911.P17480980547006842859.a n)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A122911.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A122911.anchor (n : ℕ) : (A122911 n : ℚ) = coeff n (((1 + X) * (1 - 6 * X - 25 * X ^ 2)) * ((1 + 2 * X) * (1 - 4 * X) * (1 + 8 * X) * (1 - 16 * X))⁻¹)` in `Proof.A122.A122911`. -/
+def A122911.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A122918.P17001793735053914088
 

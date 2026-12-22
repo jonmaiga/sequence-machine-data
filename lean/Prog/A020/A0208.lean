@@ -3340,7 +3340,7 @@ end A020875
 
 The programs for A020876, the canonical program `A020876.P14077743003153328435` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A020876 has offset 0).
 
-The definition of A020876 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A020876 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A020876.anchor (n : ℕ) : (A020876 n : ℝ) = ((5 + √5) / 2) ^ n + ((5 - √5) / 2) ^ n` in `Proof.A020.A020876`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A020876.P7575554778577121989

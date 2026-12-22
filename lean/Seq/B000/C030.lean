@@ -5205,14 +5205,14 @@ noncomputable section
 
 /-- A174959: G.f.: x^3*(2*x-1) / ((1-x)*(1-x-x^2)*(1-2*x^2)).
 
-Offset 0, canonical program `A174959.P10307397227822754556`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A174959.P10307397227822754556`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A174959.anchor (n : ℕ) : (A174959 n : ℚ) = coeff n ((X ^ 3 * (2 * X - 1)) * ((1 - X) * (1 - X - X ^ 2) * (1 - 2 * X ^ 2))⁻¹)` in `Proof.A174.A174959`. -/
 def A174959 (n : ℕ) : ℤ :=
   A174959.P10307397227822754556.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A174959.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A174959.anchor (n : ℕ) : (A174959 n : ℚ) = coeff n ((X ^ 3 * (2 * X - 1)) * ((1 - X) * (1 - X - X ^ 2) * (1 - 2 * X ^ 2))⁻¹)` in `Proof.A174.A174959`. -/
+def A174959.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A174962.P5762574764306155447
 

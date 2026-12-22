@@ -27750,14 +27750,14 @@ noncomputable section
 
 /-- A143647: a(n) = ((5 + sqrt(3))^n + (5 - sqrt(3))^n)/2.
 
-Offset 0, canonical program `A143647.P14834715568352761673`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A143647.P14834715568352761673`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A143647.anchor (n : ℕ) : (A143647 n : ℝ) = ((5 + √3) ^ n + (5 - √3) ^ n) / 2` in `Proof.A143.A143647`. -/
 def A143647 (n : ℕ) : ℤ :=
   A143647.P14834715568352761673.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A143647.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A143647.anchor (n : ℕ) : (A143647 n : ℝ) = ((5 + √3) ^ n + (5 - √3) ^ n) / 2` in `Proof.A143.A143647`. -/
+def A143647.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A143648.P10048607322197163001
 

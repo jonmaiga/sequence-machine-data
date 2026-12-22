@@ -8194,7 +8194,7 @@ end A090174
 
 The programs for A090176, the canonical program `A090176.P9815199208357804422` is in `Seq.B000.C016`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A090176 has offset 0).
 
-The definition of A090176 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A090176 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A090176.anchor (n : ℕ) : (A090176 n : ℚ) = coeff n ((1 + X ^ 9) * ((1 - X ^ 4) * (1 - X ^ 6) * (1 - X ^ 12))⁻¹)` in `Proof.A090.A090176`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A090176.P9815199208357804422

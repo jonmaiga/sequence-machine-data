@@ -1941,7 +1941,7 @@ end A152109
 
 The programs for A152110, the canonical program `A152110.P6665379440970141223` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A152110 has offset 0).
 
-The definition of A152110 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A152110 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A152110.anchor (n : ℕ) : (A152110 n : ℚ) = coeff n ((-2 * (-2 - 11 * X - 4 * X ^ 2 + X ^ 3)) * ((X - 1) ^ 4)⁻¹)` in `Proof.A152.A152110`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A152110.P6665379440970141223

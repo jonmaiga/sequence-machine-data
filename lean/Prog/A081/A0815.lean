@@ -4980,7 +4980,7 @@ end A081553
 
 The programs for A081554, the canonical program `A081554.P7660695786809032518` is in `Seq.B000.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A081554 has offset 0).
 
-The definition of A081554 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A081554 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A081554.anchor (n : ℕ) : (A081554 n : ℝ) = √2 * ((3 + 2 * √2) ^ n - (3 - 2 * √2) ^ n)` in `Proof.A081.A081554`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A081554.P3595664889954383861

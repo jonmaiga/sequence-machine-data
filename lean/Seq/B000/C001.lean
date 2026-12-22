@@ -28397,14 +28397,14 @@ noncomputable section
 
 /-- A008495: Expansion of (1-x^13) / (1-x)^13.
 
-Offset 0, canonical program `A008495.P3270464120808226208`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A008495.P3270464120808226208`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A008495.anchor (n : ℕ) : (A008495 n : ℚ) = coeff n ((1 - X ^ 13) * ((1 - X) ^ 13)⁻¹)` in `Proof.A008.A008495`. -/
 def A008495 (n : ℕ) : ℤ :=
   A008495.P3270464120808226208.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A008495.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A008495.anchor (n : ℕ) : (A008495 n : ℚ) = coeff n ((1 - X ^ 13) * ((1 - X) ^ 13)⁻¹)` in `Proof.A008.A008495`. -/
+def A008495.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A008496.P1921842672619919529
 

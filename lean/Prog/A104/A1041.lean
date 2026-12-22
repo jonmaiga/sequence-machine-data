@@ -7556,7 +7556,7 @@ end A104158.P12554697374415658190
 
 The programs for A104161, the canonical program `A104161.P5632195011433953415` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A104161 has offset 0).
 
-The definition of A104161 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A104161 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A104161.anchor (n : ℕ) : (A104161 n : ℚ) = coeff n ((X * (1 - X + X ^ 2)) * ((1 - X) ^ 2 * (1 - X - X ^ 2))⁻¹)` in `Proof.A104.A104161`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A104161.P5632195011433953415

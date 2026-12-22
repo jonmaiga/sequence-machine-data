@@ -18017,7 +18017,7 @@ end A164588
 
 The programs for A164589, the canonical program `A164589.P4856848706483471735` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A164589 has offset 0).
 
-The definition of A164589 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A164589 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A164589.anchor (n : ℕ) : (A164589 n : ℝ) = ((4 + 3 * √2) * (1 + 2 * √2) ^ n + (4 - 3 * √2) * (1 - 2 * √2) ^ n) / 8` in `Proof.A164.A164589`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A164589.P2452854709473357915

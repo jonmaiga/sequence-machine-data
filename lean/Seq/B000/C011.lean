@@ -12624,14 +12624,14 @@ noncomputable section
 
 /-- A056236: a(n) = (2 + sqrt(2))^n + (2 - sqrt(2))^n.
 
-Offset 0, canonical program `A056236.P4307867653412060877`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A056236.P4307867653412060877`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A056236.anchor (n : ℕ) : (A056236 n : ℝ) = (2 + √2) ^ n + (2 - √2) ^ n` in `Proof.A056.A056236`. -/
 def A056236 (n : ℕ) : ℤ :=
   A056236.P4307867653412060877.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A056236.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A056236.anchor (n : ℕ) : (A056236 n : ℝ) = (2 + √2) ^ n + (2 - √2) ^ n` in `Proof.A056.A056236`. -/
+def A056236.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A056237.P7210447433602134809
 

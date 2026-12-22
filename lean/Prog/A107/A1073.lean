@@ -5244,7 +5244,7 @@ end A107333.P48587964700711755
 
 The programs for A107334, the canonical program `A107334.P11079122347900541437` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A107334 has offset 0).
 
-The definition of A107334 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 223 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A107334 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A107334.anchor (n : ℕ) : (A107334 n : ℚ) = coeff n ((3 - 4 * X - 3 * X ^ 2) * (1 - 2 * X - 3 * X ^ 2 + 2 * X ^ 3)⁻¹)` in `Proof.A107.A107334`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A107334.P8548115005667898935
@@ -7844,7 +7844,7 @@ end A107360.P1768804356055958034
 
 The programs for A107361, the canonical program `A107361.P10143930156582203452` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A107361 has offset 0).
 
-The definition of A107361 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A107361 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A107361.anchor (n : ℕ) : (A107361 n : ℚ) = coeff n (((3 * X - 1) * (X ^ 2 - X - 1))⁻¹)` in `Proof.A107.A107361`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A107361.P10143930156582203452

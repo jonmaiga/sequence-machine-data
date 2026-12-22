@@ -4583,7 +4583,7 @@ end A200780.P1682562859418912887
 
 The programs for A200781, the canonical program `A200781.P15183415105326495596` is in `Seq.B000.C033`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A200781 has offset 0).
 
-The definition of A200781 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A200781 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A200781.anchor (n : ℕ) : (A200781 n : ℚ) = coeff n ((1 - 5 * X + 10 * X ^ 3 - 5 * X ^ 4)⁻¹)` in `Proof.A200.A200781`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A200781.P15183415105326495596

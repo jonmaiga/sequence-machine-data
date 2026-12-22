@@ -11565,14 +11565,14 @@ noncomputable section
 
 /-- A228568: a(n) = 2^n*A056236(n).
 
-Offset 0, canonical program `A228568.P10699281856534938319`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A228568.P10699281856534938319`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `2^n*A056236(n)` (program `A228568.P10699281856534938319`, by `A228568.P10699281856534938319.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. -/
 def A228568 (n : ℕ) : ℤ :=
   A228568.P10699281856534938319.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A228568.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `2^n*A056236(n)` (program `A228568.P10699281856534938319`, by `A228568.P10699281856534938319.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. -/
+def A228568.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A228612.P2182773633763659922
 

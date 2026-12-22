@@ -284,7 +284,7 @@ end A164600
 
 The programs for A164602, the canonical program `A164602.P5696899452797165930` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A164602 has offset 0).
 
-The definition of A164602 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A164602 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A164602.anchor (n : ℕ) : (A164602 n : ℝ) = ((1 + 4 * √2) * (1 + 2 * √2) ^ n + (1 - 4 * √2) * (1 - 2 * √2) ^ n) / 2` in `Proof.A164.A164602`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A164602.P7075290076448452843
@@ -621,7 +621,7 @@ end A164602
 
 The programs for A164603, the canonical program `A164603.P8387248700862899132` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A164603 has offset 0).
 
-The definition of A164603 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A164603 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A164603.anchor (n : ℕ) : (A164603 n : ℝ) = ((1 + 4 * √2) * (2 + 2 * √2) ^ n + (1 - 4 * √2) * (2 - 2 * √2) ^ n) / 2` in `Proof.A164.A164603`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A164603.P10243935209482671336
@@ -1076,7 +1076,7 @@ end A164603
 
 The programs for A164604, the canonical program `A164604.P9461524173921126507` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A164604 has offset 0).
 
-The definition of A164604 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A164604 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A164604.anchor (n : ℕ) : (A164604 n : ℝ) = ((1 + 4 * √2) * (3 + 2 * √2) ^ n + (1 - 4 * √2) * (3 - 2 * √2) ^ n) / 2` in `Proof.A164.A164604`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A164604.P14082377746101255841
@@ -1618,7 +1618,7 @@ end A164604
 
 The programs for A164605, the canonical program `A164605.P7558677959195558587` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A164605 has offset 0).
 
-The definition of A164605 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A164605 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A164605.anchor (n : ℕ) : (A164605 n : ℝ) = ((1 + 4 * √2) * (4 + 2 * √2) ^ n + (1 - 4 * √2) * (4 - 2 * √2) ^ n) / 2` in `Proof.A164.A164605`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A164605.P3568726360694058427

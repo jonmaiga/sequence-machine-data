@@ -1774,7 +1774,7 @@ end A163605
 
 The programs for A163606, the canonical program `A163606.P404356851543253425` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A163606 has offset 0).
 
-The definition of A163606 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A163606 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A163606.anchor (n : ℕ) : (A163606 n : ℝ) = ((3 + 2 * √2) * (3 + √2) ^ n + (3 - 2 * √2) * (3 - √2) ^ n) / 2` in `Proof.A163.A163606`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A163606.P14663474018281281803
@@ -2321,7 +2321,7 @@ end A163606
 
 The programs for A163607, the canonical program `A163607.P8543922765040950589` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A163607 has offset 0).
 
-The definition of A163607 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A163607 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A163607.anchor (n : ℕ) : (A163607 n : ℝ) = ((5 + 2 * √2) * (1 + √2) ^ n + (5 - 2 * √2) * (1 - √2) ^ n) / 2` in `Proof.A163.A163607`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A163607.P11156483615852287940
@@ -2856,7 +2856,7 @@ end A163607
 
 The programs for A163608, the canonical program `A163608.P1663082391884477451` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A163608 has offset 0).
 
-The definition of A163608 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A163608 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A163608.anchor (n : ℕ) : (A163608 n : ℝ) = ((5 + 2 * √2) * (2 + √2) ^ n + (5 - 2 * √2) * (2 - √2) ^ n) / 2` in `Proof.A163.A163608`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A163608.P14182135331772941588
@@ -3395,7 +3395,7 @@ end A163608
 
 The programs for A163609, the canonical program `A163609.P5453406577255148823` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A163609 has offset 0).
 
-The definition of A163609 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A163609 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A163609.anchor (n : ℕ) : (A163609 n : ℝ) = ((5 + 2 * √2) * (3 + √2) ^ n + (5 - 2 * √2) * (3 - √2) ^ n) / 2` in `Proof.A163.A163609`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A163609.P17977272455563215777
@@ -3746,7 +3746,7 @@ end A163609
 
 The programs for A163610, the canonical program `A163610.P11225952386309572997` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A163610 has offset 0).
 
-The definition of A163610 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A163610 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A163610.anchor (n : ℕ) : (A163610 n : ℝ) = ((5 + 2 * √2) * (4 + √2) ^ n + (5 - 2 * √2) * (4 - √2) ^ n) / 2` in `Proof.A163.A163610`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A163610.P17219837708925042212
@@ -4257,7 +4257,7 @@ end A163611
 
 The programs for A163613, the canonical program `A163613.P3604274273288887266` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A163613 has offset 0).
 
-The definition of A163613 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A163613 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A163613.anchor (n : ℕ) : (A163613 n : ℝ) = ((1 + 3 * √2) * (2 + √2) ^ n + (1 - 3 * √2) * (2 - √2) ^ n) / 2` in `Proof.A163.A163613`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A163613.P7059155304835760461

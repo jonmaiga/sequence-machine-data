@@ -5398,14 +5398,14 @@ noncomputable section
 
 /-- A317981: Expansion of x*(125 + 8028*x + 42237*x^2 + 42272*x^3 + 8007*x^4 + 132*x^5 - x^6) / (1 - x)^8.
 
-Offset 1, canonical program `A317981.P5573603697589932580`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A317981.P5573603697589932580`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A317981.anchor (n : ℕ) (hn : 1 ≤ n) : (A317981 n : ℚ) = coeff n ((X * (125 + 8028 * X + 42237 * X ^ 2 + 42272 * X ^ 3 + 8007 * X ^ 4 + 132 * X ^ 5 - X ^ 6)) * ((1 - X) ^ 8)⁻¹)` in `Proof.A317.A317981`. -/
 def A317981 (n : ℕ) : ℤ :=
   A317981.P5573603697589932580.a (n - 1)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A317981.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A317981.anchor (n : ℕ) (hn : 1 ≤ n) : (A317981 n : ℚ) = coeff n ((X * (125 + 8028 * X + 42237 * X ^ 2 + 42272 * X ^ 3 + 8007 * X ^ 4 + 132 * X ^ 5 - X ^ 6)) * ((1 - X) ^ 8)⁻¹)` in `Proof.A317.A317981`. -/
+def A317981.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A317982.P6409656463389282082
 
@@ -5426,14 +5426,14 @@ noncomputable section
 
 /-- A317982: Expansion of 14*x*(29 + 784*x + 1974*x^2 + 784*x^3 + 29*x^4) / (1 - x)^7.
 
-Offset 1, canonical program `A317982.P6409656463389282082`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A317982.P6409656463389282082`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A317982.anchor (n : ℕ) (hn : 1 ≤ n) : (A317982 n : ℚ) = coeff n ((14 * X * (29 + 784 * X + 1974 * X ^ 2 + 784 * X ^ 3 + 29 * X ^ 4)) * ((1 - X) ^ 7)⁻¹)` in `Proof.A317.A317982`. -/
 def A317982 (n : ℕ) : ℤ :=
   A317982.P6409656463389282082.a (n - 1)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A317982.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A317982.anchor (n : ℕ) (hn : 1 ≤ n) : (A317982 n : ℚ) = coeff n ((14 * X * (29 + 784 * X + 1974 * X ^ 2 + 784 * X ^ 3 + 29 * X ^ 4)) * ((1 - X) ^ 7)⁻¹)` in `Proof.A317.A317982`. -/
+def A317982.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A317983.P728339327642909911
 
@@ -5454,14 +5454,14 @@ noncomputable section
 
 /-- A317983: Expansion of 420*x*(1 + x)*(1 + 10*x + x^2) / (1 - x)^6.
 
-Offset 1, canonical program `A317983.P728339327642909911`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A317983.P728339327642909911`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A317983.anchor (n : ℕ) (hn : 1 ≤ n) : (A317983 n : ℚ) = coeff n ((420 * X * (1 + X) * (1 + 10 * X + X ^ 2)) * ((1 - X) ^ 6)⁻¹)` in `Proof.A317.A317983`. -/
 def A317983 (n : ℕ) : ℤ :=
   A317983.P728339327642909911.a (n - 1)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A317983.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A317983.anchor (n : ℕ) (hn : 1 ≤ n) : (A317983 n : ℚ) = coeff n ((420 * X * (1 + X) * (1 + 10 * X + X ^ 2)) * ((1 - X) ^ 6)⁻¹)` in `Proof.A317.A317983`. -/
+def A317983.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A317984.P15653232882426572643
 

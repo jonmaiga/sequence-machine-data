@@ -5720,7 +5720,7 @@ end A220891.P13423894161209347339
 
 The programs for A220892, the canonical program `A220892.P5253584960924880092` is in `Seq.B000.C036`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A220892 has offset 0).
 
-The definition of A220892 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A220892 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A220892.anchor (n : ℕ) : (A220892 n : ℚ) = coeff n ((1 + 8 * X + 22 * X ^ 2 + 8 * X ^ 3 + X ^ 4) * ((1 - X) ^ 6)⁻¹)` in `Proof.A220.A220892`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A220892.P5253584960924880092

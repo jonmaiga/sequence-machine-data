@@ -1989,7 +1989,7 @@ end A159616
 
 The programs for A159617, the canonical program `A159617.P8025375314088827828` is in `Seq.B000.C027`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A159617 has offset 0).
 
-The definition of A159617 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A159617 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A159617.anchor (n : ℕ) : (A159617 n : ℚ) = coeff n ((1 - X) * (1 - 8 * X - 8 * X ^ 2 + 8 * X ^ 3)⁻¹)` in `Proof.A159.A159617`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A159617.P8025375314088827828

@@ -526,7 +526,7 @@ end A053802.P13072047438490319280
 
 The programs for A053805, the canonical program `A053805.P2188720576023365537` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A053805 has offset 0).
 
-The definition of A053805 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A053805 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A053805.anchor (n : ℕ) : (A053805 n : ℚ) = coeff n (((1 + X) ^ 12) * ((1 - X) ^ 13)⁻¹)` in `Proof.A053.A053805`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A053805.P2188720576023365537

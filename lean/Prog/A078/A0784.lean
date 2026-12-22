@@ -13134,7 +13134,7 @@ end A078483
 
 The programs for A078484, the canonical program `A078484.P7462744529974171622` is in `Seq.B000.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A078484 has offset 0).
 
-The definition of A078484 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A078484 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A078484.anchor (n : ℕ) : (A078484 n : ℚ) = coeff n ((-X * (1 - 2 * X + 2 * X ^ 2)) * (2 * X ^ 3 - 4 * X ^ 2 + 4 * X - 1)⁻¹)` in `Proof.A078.A078484`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A078484.P7462744529974171622

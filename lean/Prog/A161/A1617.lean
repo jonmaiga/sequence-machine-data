@@ -5679,7 +5679,7 @@ end A161733.P13540418330641566791
 
 The programs for A161734, the canonical program `A161734.P17907890004486119413` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A161734 has offset 0).
 
-The definition of A161734 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A161734 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A161734.anchor (n : ℕ) : (A161734 n : ℝ) = ((2 + √2) * (5 + √2) ^ n + (2 - √2) * (5 - √2) ^ n) / 4` in `Proof.A161.A161734`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A161734.P5453239514477613052

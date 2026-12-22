@@ -10617,7 +10617,7 @@ end A164297.P2929533341895189232
 
 The programs for A164298, the canonical program `A164298.P15462841741568578987` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A164298 has offset 0).
 
-The definition of A164298 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A164298 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A164298.anchor (n : ℕ) : (A164298 n : ℝ) = ((1 + 4 * √2) * (2 + √2) ^ n + (1 - 4 * √2) * (2 - √2) ^ n) / 2` in `Proof.A164.A164298`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A164298.P17707896341894213214
@@ -11158,7 +11158,7 @@ end A164298
 
 The programs for A164299, the canonical program `A164299.P11916543774408298108` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A164299 has offset 0).
 
-The definition of A164299 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A164299 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A164299.anchor (n : ℕ) : (A164299 n : ℝ) = ((1 + 4 * √2) * (3 + √2) ^ n + (1 - 4 * √2) * (3 - √2) ^ n) / 2` in `Proof.A164.A164299`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A164299.P2708343689858605231

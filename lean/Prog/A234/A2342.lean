@@ -4443,7 +4443,7 @@ end A234271.P17541764924081435379
 
 The programs for A234272, the canonical program `A234272.P6511088581616772627` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234272 has offset 0).
 
-The definition of A234272 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A234272 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A234272.anchor (n : ℕ) : (A234272 n : ℚ) = coeff n ((1 + 4 * X + X ^ 2) * (1 - 4 * X + X ^ 2)⁻¹)` in `Proof.A234.A234272`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A234272.P6511088581616772627

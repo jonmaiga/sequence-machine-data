@@ -3206,14 +3206,14 @@ noncomputable section
 
 /-- A098554: G.f.: x*(1-x^2)/((1+x^2)*(1+x+x^2)).
 
-Offset 0, canonical program `A098554.P7705384674583934779`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+Offset 0, canonical program `A098554.P7705384674583934779`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A098554.anchor (n : ℕ) : (A098554 n : ℚ) = coeff n ((X * (1 - X ^ 2)) * ((1 + X ^ 2) * (1 + X + X ^ 2))⁻¹)` in `Proof.A098.A098554`. -/
 def A098554 (n : ℕ) : ℤ :=
   A098554.P7705384674583934779.a n
 
 end
 
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
-def A098554.provenance : SequenceMachineLib.Provenance := .conjectured
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A098554.anchor (n : ℕ) : (A098554 n : ℚ) = coeff n ((X * (1 - X ^ 2)) * ((1 + X ^ 2) * (1 + X + X ^ 2))⁻¹)` in `Proof.A098.A098554`. -/
+def A098554.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A098560.P8564095964971371090
 
@@ -6993,14 +6993,14 @@ noncomputable section
 
 /-- A099167: G.f.: (1+x^2)/((1-3x)(1-x-x^2)).
 
-Offset 0, canonical program `A099167.P13968901032191508213`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A099167.P13968901032191508213`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A099167.anchor (n : ℕ) : (A099167 n : ℚ) = coeff n ((1 + X ^ 2) * ((1 - 3 * X) * (1 - X - X ^ 2))⁻¹)` in `Proof.A099.A099167`. -/
 def A099167 (n : ℕ) : ℤ :=
   A099167.P13968901032191508213.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A099167.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A099167.anchor (n : ℕ) : (A099167 n : ℚ) = coeff n ((1 + X ^ 2) * ((1 - 3 * X) * (1 - X - X ^ 2))⁻¹)` in `Proof.A099.A099167`. -/
+def A099167.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A099168.P16822937818402916388
 
@@ -25116,14 +25116,14 @@ noncomputable section
 
 /-- A102285: G.f. (1-x)/(7*x^2-6*x+1).
 
-Offset 0, canonical program `A102285.P2644579289363652315`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A102285.P2644579289363652315`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A102285.anchor (n : ℕ) : (A102285 n : ℚ) = coeff n ((1 - X) * (7 * X ^ 2 - 6 * X + 1)⁻¹)` in `Proof.A102.A102285`. -/
 def A102285 (n : ℕ) : ℤ :=
   A102285.P2644579289363652315.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A102285.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A102285.anchor (n : ℕ) : (A102285 n : ℚ) = coeff n ((1 - X) * (7 * X ^ 2 - 6 * X + 1)⁻¹)` in `Proof.A102.A102285`. -/
+def A102285.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A102289.P17410022765882101304
 

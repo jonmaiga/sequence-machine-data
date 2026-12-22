@@ -4989,7 +4989,7 @@ end A029122
 
 The programs for A029123, the canonical program `A029123.P5153650302212498034` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A029123 has offset 0).
 
-The definition of A029123 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A029123 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A029123.anchor (n : ℕ) : (A029123 n : ℚ) = coeff n (((1 - X) * (1 - X ^ 7) * (1 - X ^ 9) * (1 - X ^ 12))⁻¹)` in `Proof.A029.A029123`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A029123.P5153650302212498034
@@ -5134,7 +5134,7 @@ end A029123
 
 The programs for A029124, the canonical program `A029124.P10923443697703344622` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A029124 has offset 0).
 
-The definition of A029124 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A029124 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A029124.anchor (n : ℕ) : (A029124 n : ℚ) = coeff n (((1 - X) * (1 - X ^ 7) * (1 - X ^ 10) * (1 - X ^ 11))⁻¹)` in `Proof.A029.A029124`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A029124.P10923443697703344622
@@ -5764,7 +5764,7 @@ end A029127
 
 The programs for A029128, the canonical program `A029128.P7892556659566413608` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A029128 has offset 0).
 
-The definition of A029128 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A029128 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A029128.anchor (n : ℕ) : (A029128 n : ℚ) = coeff n (((1 - X) * (1 - X ^ 8) * (1 - X ^ 9) * (1 - X ^ 11))⁻¹)` in `Proof.A029.A029128`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A029128.P14404011442114632178
@@ -19679,7 +19679,7 @@ end A029191
 
 The programs for A029192, the canonical program `A029192.P625533738884100242` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A029192 has offset 0).
 
-The definition of A029192 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A029192 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A029192.anchor (n : ℕ) : (A029192 n : ℚ) = coeff n (((1 - X ^ 2) * (1 - X ^ 4) * (1 - X ^ 11) * (1 - X ^ 12))⁻¹)` in `Proof.A029.A029192`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A029192.P625533738884100242

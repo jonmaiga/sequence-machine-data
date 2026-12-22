@@ -1645,7 +1645,7 @@ end A115411.P12088747429913388629
 
 The programs for A115412, the canonical program `A115412.P13422381437492962097` is in `Seq.B000.C020`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A115412 has offset 0).
 
-The definition of A115412 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1398 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A115412 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A115412.anchor (n : ℕ) : (A115412 n : ℚ) = coeff n ((X - 1) * (X ^ 5 - X ^ 3 - X ^ 2 - X - 1)⁻¹)` in `Proof.A115.A115412`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A115412.P13422381437492962097

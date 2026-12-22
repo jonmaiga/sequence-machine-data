@@ -2278,7 +2278,7 @@ end A154236
 
 The programs for A154237, the canonical program `A154237.P17687993323743831265` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A154237 has offset 1).
 
-The definition of A154237 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A154237 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A154237.anchor (n : ℕ) (hn : 1 ≤ n) : (A154237 n : ℝ) = ((6 + √6) ^ n - (6 - √6) ^ n) / (2 * √6)` in `Proof.A154.A154237`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A154237.P9620449775698220056
@@ -2409,7 +2409,7 @@ end A154237
 
 The programs for A154239, the canonical program `A154239.P5485970863809865940` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A154239 has offset 1).
 
-The definition of A154239 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A154239 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A154239.anchor (n : ℕ) (hn : 1 ≤ n) : (A154239 n : ℝ) = ((7 + √6) ^ n - (7 - √6) ^ n) / (2 * √6)` in `Proof.A154.A154239`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A154239.P11693605920777102758
@@ -2627,7 +2627,7 @@ end A154240
 
 The programs for A154241, the canonical program `A154241.P10184433855030782007` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A154241 has offset 1).
 
-The definition of A154241 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A154241 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A154241.anchor (n : ℕ) (hn : 1 ≤ n) : (A154241 n : ℝ) = ((9 + √6) ^ n - (9 - √6) ^ n) / (2 * √6)` in `Proof.A154.A154241`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A154241.P16219815405379206398
@@ -3488,7 +3488,7 @@ end A154246
 
 The programs for A154247, the canonical program `A154247.P6843118373545751470` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A154247 has offset 1).
 
-The definition of A154247 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A154247 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A154247.anchor (n : ℕ) (hn : 1 ≤ n) : (A154247 n : ℝ) = ((6 + √7) ^ n - (6 - √7) ^ n) / (2 * √7)` in `Proof.A154.A154247`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A154247.P10179196935832109945
@@ -3569,7 +3569,7 @@ end A154247
 
 The programs for A154248, the canonical program `A154248.P11593170440518132133` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A154248 has offset 1).
 
-The definition of A154248 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A154248 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A154248.anchor (n : ℕ) (hn : 1 ≤ n) : (A154248 n : ℝ) = ((7 + √7) ^ n - (7 - √7) ^ n) / (2 * √7)` in `Proof.A154.A154248`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A154248.P1481596785602619498

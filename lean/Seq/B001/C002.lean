@@ -12663,14 +12663,14 @@ noncomputable section
 
 /-- A053805: Expansion of (1 + x)^12 / (1 - x)^13.
 
-Offset 0, canonical program `A053805.P2188720576023365537`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+Offset 0, canonical program `A053805.P2188720576023365537`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A053805.anchor (n : ℕ) : (A053805 n : ℚ) = coeff n (((1 + X) ^ 12) * ((1 - X) ^ 13)⁻¹)` in `Proof.A053.A053805`. -/
 def A053805 (n : ℕ) : ℤ :=
   A053805.P2188720576023365537.a n
 
 end
 
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
-def A053805.provenance : SequenceMachineLib.Provenance := .conjectured
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A053805.anchor (n : ℕ) : (A053805 n : ℚ) = coeff n (((1 + X) ^ 12) * ((1 - X) ^ 13)⁻¹)` in `Proof.A053.A053805`. -/
+def A053805.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A053813.P7251305670303798114
 

@@ -10554,7 +10554,7 @@ end A111584.P5666176983578279066
 
 The programs for A111586, the canonical program `A111586.P6286474755017366276` is in `Seq.B000.C020`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A111586 has offset 0).
 
-The definition of A111586 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A111586 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A111586.anchor (n : ℕ) : (A111586 n : ℚ) = coeff n ((-X * (1 + X + X ^ 2 + 2 * X ^ 3 + 3 * X ^ 4 + 3 * X ^ 5 + X ^ 6 - X ^ 7 - X ^ 9)) * ((1 + X) * (-1 + 2 * X + X ^ 3))⁻¹)` in `Proof.A111.A111586`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A111586.P6286474755017366276

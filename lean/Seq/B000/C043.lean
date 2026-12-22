@@ -20016,14 +20016,14 @@ noncomputable section
 
 /-- A289414: a(n) = ((10-sqrt(10))^n + (10+sqrt(10))^n) / 2.
 
-Offset 0, canonical program `A289414.P12523990465831911840`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A289414.P12523990465831911840`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A289414.anchor (n : ℕ) : (A289414 n : ℝ) = ((10 - √10) ^ n + (10 + √10) ^ n) / 2` in `Proof.A289.A289414`. -/
 def A289414 (n : ℕ) : ℤ :=
   A289414.P12523990465831911840.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A289414.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A289414.anchor (n : ℕ) : (A289414 n : ℝ) = ((10 - √10) ^ n + (10 + √10) ^ n) / 2` in `Proof.A289.A289414`. -/
+def A289414.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A289415.P8930500336262889892
 

@@ -9310,7 +9310,7 @@ end A228363.P5125428023642074380
 
 The programs for A228364, the canonical program `A228364.P514550158594810868` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A228364 has offset 0).
 
-The definition of A228364 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A228364 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A228364.anchor (n : ℕ) : (A228364 n : ℚ) = coeff n ((X ^ 2 * (X + 1) ^ 2) * ((X ^ 3 + X ^ 2 - 1) ^ 2)⁻¹)` in `Proof.A228.A228364`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A228364.P17763121551855612799

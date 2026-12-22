@@ -8783,7 +8783,7 @@ end A227375.P268919572693786031
 
 The programs for A227376, the canonical program `A227376.P11978753163755170615` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A227376 has offset 0).
 
-The definition of A227376 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A227376 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A227376.anchor (n : ℕ) : (A227376 n : ℚ) = coeff n ((1 - X - X ^ 2 - X ^ 3 + X ^ 5 + X ^ 6 + X ^ 7)⁻¹)` in `Proof.A227.A227376`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A227376.P11978753163755170615

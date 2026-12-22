@@ -8017,7 +8017,7 @@ end A349464.P2538489947528141537
 
 The programs for A349466, the canonical program `A349466.P901409884523713457` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A349466 has offset 0).
 
-The definition of A349466 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A349466 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A349466.anchor (n : ℕ) : (A349466 n : ℚ) = coeff n (((1 - 12 * X) * (1 - 16 * X) * (1 - 18 * X) * (1 - 24 * X))⁻¹)` in `Proof.A349.A349466`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A349466.P901409884523713457

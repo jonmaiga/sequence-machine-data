@@ -9225,7 +9225,7 @@ end A099166
 
 The programs for A099167, the canonical program `A099167.P13968901032191508213` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A099167 has offset 0).
 
-The definition of A099167 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A099167 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A099167.anchor (n : ℕ) : (A099167 n : ℚ) = coeff n ((1 + X ^ 2) * ((1 - 3 * X) * (1 - X - X ^ 2))⁻¹)` in `Proof.A099.A099167`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A099167.P13968901032191508213

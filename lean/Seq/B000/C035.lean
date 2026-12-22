@@ -6658,14 +6658,14 @@ noncomputable section
 
 /-- A212340: G.f.: 1/(1-x-x^2-2*x^3-5*x^4).
 
-Offset 0, canonical program `A212340.P7397349170739899536`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 283 terms. -/
+Offset 0, canonical program `A212340.P7397349170739899536`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A212340.anchor (n : ℕ) : (A212340 n : ℚ) = coeff n ((1 - X - X ^ 2 - 2 * X ^ 3 - 5 * X ^ 4)⁻¹)` in `Proof.A212.A212340`. -/
 def A212340 (n : ℕ) : ℤ :=
   A212340.P7397349170739899536.a n
 
 end
 
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 283 terms. -/
-def A212340.provenance : SequenceMachineLib.Provenance := .conjectured
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A212340.anchor (n : ℕ) : (A212340 n : ℚ) = coeff n ((1 - X - X ^ 2 - 2 * X ^ 3 - 5 * X ^ 4)⁻¹)` in `Proof.A212.A212340`. -/
+def A212340.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A212341.P11406062358829066644
 
