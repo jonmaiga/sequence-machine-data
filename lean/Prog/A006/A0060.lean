@@ -84,7 +84,6 @@ import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
 import Seq.B004.C003
-import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
@@ -9327,17 +9326,25 @@ end A006039.P10547481261169476856
 /-!
 # A006040: a(n) = Sum_{i=0..n} (n!/(n-i)!)^2.
 
-The programs for A006040, the canonical program `A006040.P13051466268710621442` is in `Seq.B000.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A006040 has offset 0).
+The programs for A006040, the canonical program `A006040.P3570948485038010766` is in `Seq.B000.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A006040 has offset 0).
 
-The definition of A006040 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A006040 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A006040.anchor (n : ℕ) : (A006040 n : ℚ) = ∑ k ∈ Finset.range (n + 1), ((Nat.factorial n : ℚ) / (Nat.factorial ((n : ℤ) - (k : ℤ)).toNat : ℚ)) ^ 2` in `Proof.A006.A006040`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A006040.P13051466268710621442
 
 `n²*a(n-1)+1` with `a(0)=1`
-
-The canonical program, it is in `Seq.B000.C001`.
 -/
+
+namespace A006040.P13051466268710621442
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  n ^ 2 * a (n - 1) + 1
+
+end
+
+end A006040.P13051466268710621442
 
 namespace A006040
 
@@ -9345,31 +9352,14 @@ namespace A006040
 def P13051466268710621442.Spec : Prop :=
   ∀ n, (P13051466268710621442.a n : ℤ) = A006040 n
 
-theorem P13051466268710621442.correct : P13051466268710621442.Spec := by
-  intro n
-  simp only [A006040]
-
 end A006040
 
 /-! ## A006040.P3570948485038010766
 
 `∑{#}[n, (n!/(n-#)!)²]`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C001`.
 -/
-
-namespace A006040.P3570948485038010766
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1), ((Nat.factorial n : ℚ) / (Nat.factorial ((n : ℤ) - (k : ℤ)).toNat : ℚ)) ^ 2
-
-end
-
-end A006040.P3570948485038010766
 
 namespace A006040
 

@@ -25,7 +25,6 @@ import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C036
 import Seq.B000.C037
-import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
@@ -258,7 +257,7 @@ end A363603
 /-!
 # A363604: Expansion of Sum_{k>0} x^(2*k)/(1-x^k)^4.
 
-The programs for A363604, the canonical program `A363604.P1742819399348317644` is in `Seq.B002.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A363604 has offset 1).
+The programs for A363604, the canonical program `A363604.P1742819399348317644` is in `Seq.B002.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A363604 has offset 1).
 
 The definition of A363604 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -267,7 +266,7 @@ The definition of A363604 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A092348(n+1)/6`
 
-The canonical program, it is in `Seq.B002.C008`.
+The canonical program, it is in `Seq.B002.C007`.
 -/
 
 namespace A363604
@@ -4742,7 +4741,7 @@ end A363660
 
 The programs for A363661, the canonical program `A363661.P11061351640704384869` is in `Seq.B000.C049`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A363661 has offset 1).
 
-The definition of A363661 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A363661 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A363661.anchor (n : ℕ) : (A363661 (n + 1) : ℚ) = ∑ d ∈ Nat.divisors (n + 1 : ℕ), ((n + 1 : ℚ) / (d : ℚ)) ^ d * (Nat.choose (d + (n + 1)) (n + 1) : ℚ)` in `Proof.A363.A363661`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A363661.P11061351640704384869
@@ -4765,7 +4764,7 @@ end A363661
 
 The programs for A363662, the canonical program `A363662.P920872754303451667` is in `Seq.B000.C049`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A363662 has offset 1).
 
-The definition of A363662 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A363662 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A363662.anchor (n : ℕ) : (A363662 (n + 1) : ℚ) = ∑ d ∈ Nat.divisors (n + 1 : ℕ), ((n + 1 : ℚ) / (d : ℚ)) ^ (n + 1) * (Nat.choose (d + (n + 1)) (n + 1) : ℚ)` in `Proof.A363.A363662`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A363662.P920872754303451667
@@ -4788,7 +4787,7 @@ end A363662
 
 The programs for A363663, the canonical program `A363663.P6094860369156472002` is in `Seq.B000.C049`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A363663 has offset 1).
 
-The definition of A363663 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A363663 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A363663.anchor (n : ℕ) : (A363663 (n + 1) : ℚ) = ∑ d ∈ Nat.divisors (n + 1 : ℕ), ((n + 1 : ℚ) / (d : ℚ)) ^ ((d : ℤ) - 1 : ℤ) * (Nat.choose ((d + (n + 1) : ℤ) - 1).toNat (n + 1) : ℚ)` in `Proof.A363.A363663`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A363663.P6094860369156472002
@@ -4857,7 +4856,7 @@ end A363664
 
 The programs for A363666, the canonical program `A363666.P9510609923883226574` is in `Seq.B000.C049`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A363666 has offset 1).
 
-The definition of A363666 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A363666 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A363666.anchor (n : ℕ) : (A363666 (n + 1) : ℚ) = ∑ d ∈ Nat.divisors (n + 1 : ℕ), ((n + 1 : ℚ) / (d : ℚ)) ^ ((d : ℤ) - 1 : ℤ) * (Nat.choose ((d + (n + 1) : ℤ) - 2).toNat n : ℚ)` in `Proof.A363.A363666`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A363666.P9510609923883226574
@@ -4962,7 +4961,7 @@ end A363667
 
 The programs for A363668, the canonical program `A363668.P964038748943404093` is in `Seq.B000.C049`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A363668 has offset 1).
 
-The definition of A363668 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A363668 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A363668.anchor (n : ℕ) : (A363668 (n + 1) : ℚ) = ∑ d ∈ Nat.divisors (n + 1 : ℕ), ((n + 1 : ℚ) / (d : ℚ)) ^ d * (Nat.choose ((d + (n + 1) : ℤ) - 1).toNat d : ℚ)` in `Proof.A363.A363668`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A363668.P964038748943404093
@@ -4985,7 +4984,7 @@ end A363668
 
 The programs for A363669, the canonical program `A363669.P232056496276681960` is in `Seq.B000.C049`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A363669 has offset 1).
 
-The definition of A363669 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A363669 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A363669.anchor (n : ℕ) : (A363669 (n + 1) : ℚ) = ∑ d ∈ Nat.divisors (n + 1 : ℕ), ((n + 1 : ℚ) / (d : ℚ)) ^ (n + 1) * (Nat.choose ((d + (n + 1) : ℤ) - 1).toNat d : ℚ)` in `Proof.A363.A363669`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A363669.P232056496276681960

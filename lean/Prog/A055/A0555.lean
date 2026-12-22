@@ -4934,27 +4934,17 @@ end A055553.P9237510631587141495
 /-!
 # A055555: a(n) = n!*(n!+1)/2.
 
-The programs for A055555, the canonical program `A055555.P16369070575649091683` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A055555 has offset 0).
+The programs for A055555, the canonical program `A055555.P5282640096807892348` is in `Seq.B000.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A055555 has offset 0).
 
-The definition of A055555 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A055555 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A055555.anchor (n : ℕ) : (A055555 n : ℚ) = (Nat.factorial n * (Nat.factorial n + 1) : ℚ) / 2` in `Proof.A055.A055555`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A055555.P5282640096807892348
 
 `n!*(n!+1)/2`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C011`.
 -/
-
-namespace A055555.P5282640096807892348
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Nat.factorial n * (Nat.factorial n + 1) : ℚ) / 2
-
-end
-
-end A055555.P5282640096807892348
 
 namespace A055555
 
@@ -4967,19 +4957,23 @@ end A055555
 /-! ## A055555.P16369070575649091683
 
 `A000217(A000142(n))`
-
-The canonical program, it is in `Seq.B001.C002`.
 -/
+
+namespace A055555.P16369070575649091683
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000217 (A000142 n).toNat
+
+end
+
+end A055555.P16369070575649091683
 
 namespace A055555
 
 /-- `A000217(A000142(n))` -/
 def P16369070575649091683.Spec : Prop :=
   ∀ n, P16369070575649091683.a n = A055555 n
-
-theorem P16369070575649091683.correct : P16369070575649091683.Spec := by
-  intro n
-  simp only [A055555]
 
 end A055555
 
@@ -5029,10 +5023,6 @@ namespace A055555
 /-- `C(1+n!, 2)` -/
 def P10168221030887872830.Spec : Prop :=
   ∀ n, (P10168221030887872830.a n : ℤ) = A055555 n
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P10168221030887872830.correct : P10168221030887872830.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A055555] [A055555.P10168221030887872830.a, A055555.P16369070575649091683.a] [A000142, A000142.P3272619076580183195.a, A000217, A000217.P10269402890581615239.a]
 
 end A055555
 

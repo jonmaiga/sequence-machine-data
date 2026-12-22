@@ -30,6 +30,7 @@ import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
+import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
@@ -64,6 +65,7 @@ import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C003
 import Seq.B002.C004
+import Seq.B002.C005
 import Seq.B002.C006
 import Seq.B002.C008
 import Seq.B003.C000
@@ -4137,10 +4139,6 @@ namespace A164532
 /-- `Δ[A016116(n)*A038754(n)]` -/
 def P6578702265163826977.Spec : Prop :=
   ∀ n, P6578702265163826977.a n = A164532 (n + 1)
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P6578702265163826977.correct : P6578702265163826977.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A164532] [A164532.P6578702265163826977.f1, A164532.P6578702265163826977.a, A164532.P17557103870540829807.a] [A016116, A016116.P661627231399665482.a, A038754, A038754.P7116722868587840909.a]
 
 end A164532
 
@@ -19539,10 +19537,6 @@ namespace A164593
 def P10873945338827330750.Spec : Prop :=
   ∀ n, P10873945338827330750.a n = A164593 n
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P10873945338827330750.correct : P10873945338827330750.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A164593] [A164593.P10873945338827330750.f1, A164593.P10873945338827330750.a, A164593.P6558870009680052316.a] [A001333, A001333.P7655660048620087713.a, A016116, A016116.P661627231399665482.a]
-
 end A164593
 
 /-! ## A164593.P12639507422581529190
@@ -20024,10 +20018,6 @@ namespace A164594
 /-- `(A001882(2*n+1)+A001882(2*(n+1)))*A016116(2*n)` -/
 def P7258696552541431390.Spec : Prop :=
   ∀ n, P7258696552541431390.a n = A164594 n
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P7258696552541431390.correct : P7258696552541431390.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A164594] [A164594.P7258696552541431390.a, A164594.P9190275772798710729.a] [A001882, A001882.P2143820425762026234.a, A016116, A016116.P661627231399665482.a]
 
 end A164594
 

@@ -459,9 +459,9 @@ end A126802.P10239430649815077658
 /-!
 # A126804: a(n) = (2n)! / (n-1)!.
 
-The programs for A126804, the canonical program `A126804.P13276352623796629092` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A126804 has offset 1).
+The programs for A126804, the canonical program `A126804.P7779408470627561210` is in `Seq.B000.C022`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A126804 has offset 1).
 
-The definition of A126804 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A126804 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A126804.anchor (n : ℕ) : (A126804 (n + 1) : ℚ) = (Nat.factorial (2 * (n + 1)) : ℚ) / (Nat.factorial n : ℚ)` in `Proof.A126.A126804`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A126804.P16758421694415812403
@@ -490,9 +490,17 @@ end A126804
 /-! ## A126804.P13276352623796629092
 
 `2*A001814(n+1)`
-
-The canonical program, it is in `Seq.B001.C006`.
 -/
+
+namespace A126804.P13276352623796629092
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  2 * A001814 (n + 1)
+
+end
+
+end A126804.P13276352623796629092
 
 namespace A126804
 
@@ -500,28 +508,14 @@ namespace A126804
 def P13276352623796629092.Spec : Prop :=
   ∀ n, P13276352623796629092.a n = A126804 (n + 1)
 
-theorem P13276352623796629092.correct : P13276352623796629092.Spec := by
-  intro n
-  simp only [A126804, Nat.add_sub_cancel]
-
 end A126804
 
 /-! ## A126804.P7779408470627561210
 
 `(2*(n+1))!/n!`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C022`.
 -/
-
-namespace A126804.P7779408470627561210
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Nat.factorial (2 * (n + 1)) : ℚ) / (Nat.factorial n : ℚ)
-
-end
-
-end A126804.P7779408470627561210
 
 namespace A126804
 
@@ -7639,17 +7633,25 @@ end A126868
 /-!
 # A126869: a(n) = Sum_{k = 0..n} binomial(n,floor(k/2))*(-1)^(n-k).
 
-The programs for A126869, the canonical program `A126869.P7982398467358120385` is in `Seq.B000.C022`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A126869 has offset 0).
+The programs for A126869, the canonical program `A126869.P3308235940990733235` is in `Seq.B000.C022`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A126869 has offset 0).
 
-The definition of A126869 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A126869 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A126869.anchor (n : ℕ) : (A126869 n : ℚ) = ∑ k ∈ Finset.range (n + 1), (Nat.choose n ⌊(k : ℚ) / 2⌋.toNat : ℚ) * (-1 : ℚ) ^ ((n : ℤ) - (k : ℤ) : ℤ)` in `Proof.A126.A126869`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A126869.P7982398467358120385
 
 `4*(n-1)/n*a(n-2)` with `a(0)=1, a(1)=0`
-
-The canonical program, it is in `Seq.B000.C022`.
 -/
+
+namespace A126869.P7982398467358120385
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.rec [1, 0] fun n a =>
+  (4 * ((n : ℤ) - 1) : ℚ) / (n : ℚ) * a (n - 2)
+
+end
+
+end A126869.P7982398467358120385
 
 namespace A126869
 
@@ -7663,21 +7665,8 @@ end A126869
 
 `∑{#}[n, C(n, floor(#/2))*(-1)^(n-#)]`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C022`.
 -/
-
-namespace A126869.P3308235940990733235
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1), (Nat.choose n ⌊(k : ℚ) / 2⌋.toNat : ℚ) * (-1 : ℚ) ^ ((n : ℤ) - (k : ℤ) : ℤ)
-
-end
-
-end A126869.P3308235940990733235
 
 namespace A126869
 

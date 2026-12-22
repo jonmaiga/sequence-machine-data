@@ -1881,27 +1881,31 @@ end A090815
 /-!
 # A090816: a(n) = (3*n+1)!/((2*n)! * n!).
 
-The programs for A090816, the canonical program `A090816.P4122459984160275442` is in `Seq.B001.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A090816 has offset 0).
+The programs for A090816, the canonical program `A090816.P6054432647692135982` is in `Seq.B000.C016`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A090816 has offset 0).
 
-The definition of A090816 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A090816 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A090816.anchor (n : ℕ) : (A090816 n : ℚ) = (Nat.factorial (3 * n + 1) : ℚ) / (Nat.factorial (2 * n) * Nat.factorial n : ℚ)` in `Proof.A090.A090816`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A090816.P4122459984160275442
 
 `A005809(n)*A016777(n)`
-
-The canonical program, it is in `Seq.B001.C004`.
 -/
+
+namespace A090816.P4122459984160275442
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A005809 n * A016777 n
+
+end
+
+end A090816.P4122459984160275442
 
 namespace A090816
 
 /-- `A005809(n)*A016777(n)` -/
 def P4122459984160275442.Spec : Prop :=
   ∀ n, P4122459984160275442.a n = A090816 n
-
-theorem P4122459984160275442.correct : P4122459984160275442.Spec := by
-  intro n
-  simp only [A090816]
 
 end A090816
 
@@ -1932,18 +1936,8 @@ end A090816
 
 `(3*n+1)!/((2*n)!*n!)`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C016`.
 -/
-
-namespace A090816.P6054432647692135982
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Nat.factorial (3 * n + 1) : ℚ) / (Nat.factorial (2 * n) * Nat.factorial n : ℚ)
-
-end
-
-end A090816.P6054432647692135982
 
 namespace A090816
 

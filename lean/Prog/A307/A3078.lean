@@ -35,7 +35,6 @@ import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
-import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C043
 import Seq.B000.C044
@@ -888,17 +887,25 @@ end A307812.P8060481097489087693
 /-!
 # A307813: a(n) = (5/32)*4^n - floor((n^2 + 1)/2)*2^(n - 2).
 
-The programs for A307813, the canonical program `A307813.P16154051539786875330` is in `Seq.B000.C045`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A307813 has offset 3).
+The programs for A307813, the canonical program `A307813.P6499140880062289053` is in `Seq.B000.C045`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A307813 has offset 3).
 
-The definition of A307813 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A307813 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A307813.anchor (n : ℕ) : (A307813 (n + 3) : ℚ) = (5 : ℚ) / 32 * (4 ^ (n + 3) : ℚ) - (⌊((n + 3) ^ 2 + 1 : ℚ) / 2⌋ * (2 ^ (n + 1) : ℤ) : ℚ)` in `Proof.A307.A307813`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A307813.P16154051539786875330
 
 `2^(n-2)*(5*2^(n+3)-4*(n+3)²+2*(-1)^(n+3)-2)`
-
-The canonical program, it is in `Seq.B000.C045`.
 -/
+
+namespace A307813.P16154051539786875330
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (2 : ℚ) ^ ((n : ℤ) - 2 : ℤ) * ((5 * 2 ^ (n + 3) : ℤ) - (4 * (n + 3) ^ 2 : ℤ) + 2 * (-1) ^ (n + 3) - 2 : ℚ)
+
+end
+
+end A307813.P16154051539786875330
 
 namespace A307813
 
@@ -935,18 +942,8 @@ end A307813
 
 `5/32*4^(n+3)-floor(((n+3)²+1)/2)*2^(n+1)`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C045`.
 -/
-
-namespace A307813.P6499140880062289053
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (5 : ℚ) / 32 * (4 ^ (n + 3) : ℚ) - (⌊((n + 3) ^ 2 + 1 : ℚ) / 2⌋ * (2 ^ (n + 1) : ℤ) : ℚ)
-
-end
-
-end A307813.P6499140880062289053
 
 namespace A307813
 

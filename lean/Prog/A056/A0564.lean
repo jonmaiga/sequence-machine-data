@@ -27,7 +27,6 @@ import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
-import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C033
 import Seq.B000.C037
@@ -4716,17 +4715,25 @@ end A056448.P12150064870942057709
 /-!
 # A056449: a(n) = 3^floor((n+1)/2).
 
-The programs for A056449, the canonical program `A056449.P5897977624199721980` is in `Seq.B000.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A056449 has offset 0).
+The programs for A056449, the canonical program `A056449.P9006969413668558248` is in `Seq.B000.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A056449 has offset 0).
 
-The definition of A056449 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A056449 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A056449.anchor (n : ℕ) : (A056449 n : ℚ) = (3 : ℚ) ^ (⌊(n + 1 : ℚ) / 2⌋ : ℤ)` in `Proof.A056.A056449`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A056449.P5897977624199721980
 
 `3^ceil(n/2)`
-
-The canonical program, it is in `Seq.B000.C011`.
 -/
+
+namespace A056449.P5897977624199721980
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (3 : ℚ) ^ (⌈(n : ℚ) / 2⌉ : ℤ)
+
+end
+
+end A056449.P5897977624199721980
 
 namespace A056449
 
@@ -4763,18 +4770,8 @@ end A056449
 
 `3^floor((n+1)/2)`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C011`.
 -/
-
-namespace A056449.P9006969413668558248
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (3 : ℚ) ^ (⌊(n + 1 : ℚ) / 2⌋ : ℤ)
-
-end
-
-end A056449.P9006969413668558248
 
 namespace A056449
 
@@ -6312,9 +6309,9 @@ end A056451
 /-!
 # A056452: a(n) = 6^floor((n+1)/2).
 
-The programs for A056452, the canonical program `A056452.P11000333368806549846` is in `Seq.B000.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A056452 has offset 0).
+The programs for A056452, the canonical program `A056452.P15343463421138567329` is in `Seq.B000.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A056452 has offset 0).
 
-The definition of A056452 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A056452 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A056452.anchor (n : ℕ) : (A056452 n : ℚ) = (6 : ℚ) ^ (⌊(n + 1 : ℚ) / 2⌋ : ℤ)` in `Proof.A056.A056452`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A056452.P6433303754097633689
@@ -6361,18 +6358,22 @@ namespace A056452
 def P14014769525428453441.Spec : Prop :=
   ∀ n, P14014769525428453441.a n = A056452 n
 
-/-- Found by the tactic `generating_function`. -/
-theorem P14014769525428453441.correct : P14014769525428453441.Spec := by
-  sequence_tactic Tactics.generating_function [A056452] [A056452.P14014769525428453441.a, A056452.P11000333368806549846.a] [] {numerator := [1, 6], denominator := [1, 0, -6], expansion := "program", seeds := 2, shifts := [2], features := []}
-
 end A056452
 
 /-! ## A056452.P11000333368806549846
 
 `6*a(n-2)` with `a(0)=1, a(1)=6`
-
-The canonical program, it is in `Seq.B000.C011`.
 -/
+
+namespace A056452.P11000333368806549846
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1, 6] fun n a =>
+  6 * a (n - 2)
+
+end
+
+end A056452.P11000333368806549846
 
 namespace A056452
 
@@ -6380,28 +6381,14 @@ namespace A056452
 def P11000333368806549846.Spec : Prop :=
   ∀ n, (P11000333368806549846.a n : ℤ) = A056452 n
 
-theorem P11000333368806549846.correct : P11000333368806549846.Spec := by
-  intro n
-  simp only [A056452]
-
 end A056452
 
 /-! ## A056452.P15343463421138567329
 
 `6^floor((n+1)/2)`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C011`.
 -/
-
-namespace A056452.P15343463421138567329
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (6 : ℚ) ^ (⌊(n + 1 : ℚ) / 2⌋ : ℤ)
-
-end
-
-end A056452.P15343463421138567329
 
 namespace A056452
 
@@ -14194,10 +14181,6 @@ namespace A056488
 /-- `A056452(n+1)+Δ[A056452(n+1)/2]` -/
 def P6016596518205118966.Spec : Prop :=
   ∀ n, P6016596518205118966.a n = (A056488 (n + 1) : ℚ)
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P6016596518205118966.correct : P6016596518205118966.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A056488] [A056488.P6016596518205118966.f1, A056488.P6016596518205118966.a, A056488.P15460708360106429628.a] [A056452, A056452.P11000333368806549846.a]
 
 end A056488
 

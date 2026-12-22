@@ -6927,7 +6927,7 @@ end A090442
 
 The programs for A090443, the canonical program `A090443.P17401668172233967195` is in `Seq.B000.C016`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A090443 has offset 0).
 
-The definition of A090443 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A090443 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A090443.anchor (n : ℕ) : (A090443 n : ℚ) = (Nat.factorial (n + 2) * Nat.factorial (n + 1) * Nat.factorial n : ℚ) / 2` in `Proof.A090.A090443`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A090443.P17401668172233967195

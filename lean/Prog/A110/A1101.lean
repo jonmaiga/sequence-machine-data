@@ -2732,7 +2732,7 @@ end A110131.P9352012035275059976
 
 The programs for A110132, the canonical program `A110132.P6375423696429330557` is in `Seq.B000.C020`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A110132 has offset 0).
 
-The definition of A110132 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A110132 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A110132.anchor (n : ℕ) : (A110132 n : ℚ) = (⌊(n : ℚ) / 2⌋ : ℚ) ^ (⌈(n : ℚ) / 2⌉ : ℤ)` in `Proof.A110.A110132`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A110132.P6375423696429330557
@@ -3506,7 +3506,7 @@ end A110137.P12982901225808562286
 
 The programs for A110138, the canonical program `A110138.P17328954715644610400` is in `Seq.B000.C020`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A110138 has offset 0).
 
-The definition of A110138 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A110138 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A110138.anchor (n : ℕ) : (A110138 n : ℚ) = (⌈(n : ℚ) / 2⌉ : ℚ) ^ (⌊(n : ℚ) / 2⌋ : ℤ)` in `Proof.A110.A110138`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A110138.P17328954715644610400
@@ -3745,7 +3745,7 @@ end A110138
 
 The programs for A110139, the canonical program `A110139.P169449073818456767` is in `Seq.B000.C020`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A110139 has offset 0).
 
-The definition of A110139 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A110139 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A110139.anchor (n : ℕ) : (A110139 n : ℚ) = (⌊(n : ℚ) / 2⌋ : ℚ) ^ (⌊(n : ℚ) / 2⌋ : ℤ)` in `Proof.A110.A110139`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A110139.P169449073818456767

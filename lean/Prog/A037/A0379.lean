@@ -6501,7 +6501,7 @@ end A037958
 
 The programs for A037959, the canonical program `A037959.P6444191580139124184` is in `Seq.B000.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A037959 has offset 2).
 
-The definition of A037959 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A037959 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A037959.anchor (n : ℕ) : (A037959 (n + 2) : ℚ) = ((n + 2) ^ 2 * (n + 3) * Nat.factorial (n + 4) : ℚ) / 48` in `Proof.A037.A037959`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A037959.P6444191580139124184
@@ -6701,17 +6701,25 @@ end A037959
 /-!
 # A037960: a(n) = n*(3*n+1)*(n+2)!/24.
 
-The programs for A037960, the canonical program `A037960.P13915048637891699170` is in `Seq.B000.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A037960 has offset 0).
+The programs for A037960, the canonical program `A037960.P9410149460442906501` is in `Seq.B000.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A037960 has offset 0).
 
-The definition of A037960 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A037960 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A037960.anchor (n : ℕ) : (A037960 n : ℚ) = (n * (3 * n + 1) * Nat.factorial (n + 2) : ℚ) / 24` in `Proof.A037.A037960`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A037960.P13915048637891699170
 
 `(n+2)!*n*(3*n+1)/24`
-
-The canonical program, it is in `Seq.B000.C008`.
 -/
+
+namespace A037960.P13915048637891699170
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (Nat.factorial (n + 2) * n * (3 * n + 1) : ℚ) / 24
+
+end
+
+end A037960.P13915048637891699170
 
 namespace A037960
 
@@ -6725,18 +6733,8 @@ end A037960
 
 `n*(3*n+1)*(n+2)!/24`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C008`.
 -/
-
-namespace A037960.P9410149460442906501
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (n * (3 * n + 1) * Nat.factorial (n + 2) : ℚ) / 24
-
-end
-
-end A037960.P9410149460442906501
 
 namespace A037960
 
@@ -6948,17 +6946,25 @@ end A037960
 /-!
 # A037961: a(n) = n^2*(n+1)*(n+3)!/48.
 
-The programs for A037961, the canonical program `A037961.P16852343252226929747` is in `Seq.B000.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A037961 has offset 0).
+The programs for A037961, the canonical program `A037961.P4470763405499156393` is in `Seq.B000.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A037961 has offset 0).
 
-The definition of A037961 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A037961 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A037961.anchor (n : ℕ) : (A037961 n : ℚ) = (n ^ 2 * (n + 1) * Nat.factorial (n + 3) : ℚ) / 48` in `Proof.A037.A037961`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A037961.P16852343252226929747
 
 `(n+3)!*n²*(n+1)/48`
-
-The canonical program, it is in `Seq.B000.C008`.
 -/
+
+namespace A037961.P16852343252226929747
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (Nat.factorial (n + 3) * n ^ 2 * (n + 1) : ℚ) / 48
+
+end
+
+end A037961.P16852343252226929747
 
 namespace A037961
 
@@ -6972,18 +6978,8 @@ end A037961
 
 `n²*(n+1)*(n+3)!/48`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C008`.
 -/
-
-namespace A037961.P4470763405499156393
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (n ^ 2 * (n + 1) * Nat.factorial (n + 3) : ℚ) / 48
-
-end
-
-end A037961.P4470763405499156393
 
 namespace A037961
 

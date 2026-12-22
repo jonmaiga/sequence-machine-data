@@ -112,17 +112,28 @@ set_option linter.unreachableTactic false
 /-!
 # A383000: a(n) = Sum_{d|n} phi(n/d) * (-3)^(d-1).
 
-The programs for A383000, the canonical program `A383000.P344369250117156454` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A383000 has offset 1).
+The programs for A383000, the canonical program `A383000.P4006934156176495964` is in `Seq.B003.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A383000 has offset 1).
 
-The definition of A383000 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A383000 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A383000.anchor (n : ℕ) : (A383000 (n + 1) : ℚ) = ∑ d ∈ Nat.divisors (n + 1 : ℕ), (A000010 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (d : ℚ))).toNat : ℚ) * (-3 : ℚ) ^ ((d : ℤ) - 1 : ℤ)` in `Proof.A383.A383000`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A383000.P344369250117156454
 
 `∑{#}[n, (-3)^(gcd(n+1, #+1)-1)]`
-
-The canonical program, it is in `Seq.B000.C051`.
 -/
+
+namespace A383000.P344369250117156454
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  ∑ k ∈ Finset.range (f1 n + 1), (-3 : ℚ) ^ ((Nat.gcd (n + 1) (k + 1) : ℤ) - 1 : ℤ)
+
+end
+
+end A383000.P344369250117156454
 
 namespace A383000
 
@@ -136,21 +147,8 @@ end A383000
 
 `∑{d}[n+1, A000010((n+1)/#)*(-3)^(#-1)]`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B003.C006`.
 -/
-
-namespace A383000.P4006934156176495964
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f1 n), (A000010 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (d : ℚ))).toNat : ℚ) * (-3 : ℚ) ^ ((d : ℤ) - 1 : ℤ)
-
-end
-
-end A383000.P4006934156176495964
 
 namespace A383000
 
@@ -2067,7 +2065,7 @@ end A383010
 
 The programs for A383012, the canonical program `A383012.P15133058864581982057` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A383012 has offset 1).
 
-The definition of A383012 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A383012 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A383012.anchor (n : ℕ) : (A383012 (n + 1) : ℚ) = ∑ d ∈ Nat.divisors (n + 1 : ℕ), (A008683 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (d : ℚ))).toNat : ℚ) * (-(n + 1 : ℤ) : ℚ) ^ ((d : ℤ) - 1 : ℤ)` in `Proof.A383.A383012`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A383012.P15133058864581982057

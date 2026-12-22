@@ -97,7 +97,6 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
-import Tactics.Generated.window7_closers_references
 import Tactics.generating_function
 import Tactics.unfold_references
 
@@ -2763,10 +2762,6 @@ namespace A084431
 /-- `A029744(2*n+1)/A016116(3*n)*A029744(3*n+1)` -/
 def P4995278844558875678.Spec : Prop :=
   ∀ n, P4995278844558875678.a n = (A084431 n : ℚ)
-
-/-- Found by the tactic `window7_closers_references`. -/
-theorem P4995278844558875678.correct : P4995278844558875678.Spec := by
-  sequence_tactic Tactics.window7_closers_references [A084431] [A084431.P4995278844558875678.a, A084431.P6506379133463896881.a] [A016116, A016116.P661627231399665482.a, A029744, A029744.P1115822501332250061.a]
 
 end A084431
 

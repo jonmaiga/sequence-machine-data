@@ -41,7 +41,6 @@ import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C048
 import Seq.B000.C049
-import Seq.B000.C052
 import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
@@ -897,10 +896,6 @@ namespace A081108
 /-- `A053539(n)+A016116(6*n)` -/
 def P2724577241002523980.Spec : Prop :=
   ∀ n, P2724577241002523980.a n = A081108 n
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P2724577241002523980.correct : P2724577241002523980.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A081108] [A081108.P2724577241002523980.a, A081108.P5986217988635475361.a] [A016116, A016116.P661627231399665482.a, A053539, A053539.P12297489494819513465.a]
 
 end A081108
 
@@ -4063,7 +4058,7 @@ end A081124
 
 The programs for A081125, the canonical program `A081125.P3254837725225927038` is in `Seq.B000.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A081125 has offset 0).
 
-The definition of A081125 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A081125 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A081125.anchor (n : ℕ) : (A081125 n : ℚ) = (Nat.factorial n : ℚ) / (Nat.factorial ⌊(n : ℚ) / 2⌋.toNat : ℚ)` in `Proof.A081.A081125`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A081125.P3254837725225927038

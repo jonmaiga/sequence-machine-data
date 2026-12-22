@@ -1204,7 +1204,7 @@ end A288807
 /-!
 # A288808: Decimal representation of the diagonal from the origin to the corner of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 510", based on the 5-celled von Neumann neighborhood.
 
-The programs for A288808, the canonical program `A288808.P2515137361207868188` is in `Seq.B002.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A288808 has offset 0).
+The programs for A288808, the canonical program `A288808.P2515137361207868188` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A288808 has offset 0).
 
 The definition of A288808 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 393 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1213,7 +1213,7 @@ The definition of A288808 is `conjectured`: the Lean definition is a formula tha
 
 `A060546(n)*A133179(n)`
 
-The canonical program, it is in `Seq.B002.C006`.
+The canonical program, it is in `Seq.B001.C012`.
 -/
 
 namespace A288808
@@ -1849,10 +1849,6 @@ namespace A288811
 def P8911071170078687141.Spec : Prop :=
   ∀ n, P8911071170078687141.a n = A288811 n
 
-/-- Found by the tactic `unfold_references`. -/
-theorem P8911071170078687141.correct : P8911071170078687141.Spec := by
-  sequence_tactic Tactics.unfold_references [A288811] [A288811.P8911071170078687141.a, A288811.P11306443262646702706.a] [A095121, A095121.P4101196610852856255.a, A288807, A288807.P2449499733387383223.a, A288808, A288808.P2515137361207868188.a, A288812, A288812.P14573539789979862981.a, A000034, A000034.P10773112074177680709.a, A060546, A060546.P1654444225821562750.a, A133179, A133179.P11437397994830581707.f1, A133179.P11437397994830581707.a, A174296, A174296.P16336704727504652649.a, A285436, A285436.P11623261315318011481.a, A016116, A016116.P661627231399665482.a, A277918, A277918.P6699242724950859550.a, A026644, A026644.P16501472109801589792.a, A062878, A062878.P6885173359431436958.f1, A062878.P6885173359431436958.a] {features := ["choose"]}
-
 end A288811
 
 /-! ## A288811.P15139559838863536936
@@ -1904,7 +1900,7 @@ end A288811
 /-!
 # A288812: Decimal representation of the diagonal from the origin to the corner of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 513", based on the 5-celled von Neumann neighborhood.
 
-The programs for A288812, the canonical program `A288812.P14573539789979862981` is in `Seq.B003.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A288812 has offset 0).
+The programs for A288812, the canonical program `A288812.P14573539789979862981` is in `Seq.B002.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A288812 has offset 0).
 
 The definition of A288812 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 332 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1913,7 +1909,7 @@ The definition of A288812 is `conjectured`: the Lean definition is a formula tha
 
 `A095121(n)+1-A288808(n)`
 
-The canonical program, it is in `Seq.B003.C004`.
+The canonical program, it is in `Seq.B002.C006`.
 -/
 
 namespace A288812
@@ -2112,10 +2108,6 @@ namespace A288812
 /-- `A288807(n)+A288811(n)-A288808(n)` -/
 def P7042620218109531937.Spec : Prop :=
   ∀ n, P7042620218109531937.a n = A288812 n
-
-/-- Found by the tactic `unfold_references`. -/
-theorem P7042620218109531937.correct : P7042620218109531937.Spec := by
-  sequence_tactic Tactics.unfold_references [A288812] [A288812.P7042620218109531937.a, A288812.P14573539789979862981.a] [A095121, A095121.P4101196610852856255.a, A288807, A288807.P2449499733387383223.a, A288808, A288808.P2515137361207868188.a, A288811, A288811.P11306443262646702706.a, A000034, A000034.P10773112074177680709.a, A060546, A060546.P1654444225821562750.a, A133179, A133179.P11437397994830581707.f1, A133179.P11437397994830581707.a, A174296, A174296.P16336704727504652649.a, A285436, A285436.P11623261315318011481.a, A016116, A016116.P661627231399665482.a, A277918, A277918.P6699242724950859550.a, A026644, A026644.P16501472109801589792.a, A062878, A062878.P6885173359431436958.f1, A062878.P6885173359431436958.a] {features := ["choose"]}
 
 end A288812
 

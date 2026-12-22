@@ -25,7 +25,6 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
@@ -114,7 +113,6 @@ import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
-import Tactics.Generated.window7_closers_references
 import Tactics.common_recurrence
 import Tactics.generating_function
 import Tactics.recursion_induction
@@ -16652,10 +16650,6 @@ namespace A190787
 def P3128820196369884617.Spec : Prop :=
   ∀ n, P3128820196369884617.a n = A190787 (n + 1)
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P3128820196369884617.correct : P3128820196369884617.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A190787] [A190787.P3128820196369884617.a, A190787.P4099652425594785.a] [A135092, A135092.P17755858082793932819.a, A213173, A213173.P16493910666287653192.a]
-
 end A190787
 
 /-! ## A190787.P7223120181176520148
@@ -16892,10 +16886,6 @@ namespace A190787
 /-- `2*(A122756(n)/A016116(n))²` -/
 def P9548791549450438676.Spec : Prop :=
   ∀ n, P9548791549450438676.a n = (A190787 (n + 1) : ℚ)
-
-/-- Found by the tactic `window7_closers_references`. -/
-theorem P9548791549450438676.correct : P9548791549450438676.Spec := by
-  sequence_tactic Tactics.window7_closers_references [A190787] [A190787.P9548791549450438676.a, A190787.P4099652425594785.a] [A016116, A016116.P661627231399665482.a, A122756, A122756.P538582825866431459.a]
 
 end A190787
 

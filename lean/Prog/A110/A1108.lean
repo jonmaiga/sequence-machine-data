@@ -22,7 +22,6 @@ import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C022
 import Seq.B000.C023
-import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C029
 import Seq.B000.C030
@@ -688,7 +687,7 @@ end A110801
 /-!
 # A110803: n times the number of digits in the decimal expansion of n.
 
-The programs for A110803, the canonical program `A110803.P6341764083761505143` is in `Seq.B002.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A110803 has offset 1).
+The programs for A110803, the canonical program `A110803.P6341764083761505143` is in `Seq.B002.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A110803 has offset 1).
 
 The definition of A110803 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -697,7 +696,7 @@ The definition of A110803 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(n+1)*A055642(n+1)`
 
-The canonical program, it is in `Seq.B002.C003`.
+The canonical program, it is in `Seq.B002.C002`.
 -/
 
 namespace A110803
@@ -1019,7 +1018,7 @@ end A110804.P2584086240992478172
 /-!
 # A110805: Sum of digits of n times number of digits of n.
 
-The programs for A110805, the canonical program `A110805.P11855113545855583108` is in `Seq.B002.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A110805 has offset 1).
+The programs for A110805, the canonical program `A110805.P11855113545855583108` is in `Seq.B002.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A110805 has offset 1).
 
 The definition of A110805 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1028,7 +1027,7 @@ The definition of A110805 is `conjectured`: the Lean definition is a formula tha
 
 `∑{digits}[n+1, #*A055642(n+1)]`
 
-The canonical program, it is in `Seq.B002.C003`.
+The canonical program, it is in `Seq.B002.C002`.
 -/
 
 namespace A110805
@@ -7951,7 +7950,7 @@ end A110895
 /-!
 # A110896: Difference between prime(10^n) and prime(10^(n-1)).
 
-The programs for A110896, the canonical program `A110896.P4972123815413617607` is in `Seq.B002.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A110896 has offset 1).
+The programs for A110896, the canonical program `A110896.P4972123815413617607` is in `Seq.B002.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A110896 has offset 1).
 
 The definition of A110896 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -7960,7 +7959,7 @@ The definition of A110896 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A006988(n+1)-A006988(n)`
 
-The canonical program, it is in `Seq.B002.C003`.
+The canonical program, it is in `Seq.B002.C002`.
 -/
 
 namespace A110896

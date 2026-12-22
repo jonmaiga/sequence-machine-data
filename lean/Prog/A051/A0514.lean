@@ -5466,27 +5466,17 @@ end A051430
 /-!
 # A051431: a(n) = (n+10)!/10!.
 
-The programs for A051431, the canonical program `A051431.P11009714235933406796` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A051431 has offset 0).
+The programs for A051431, the canonical program `A051431.P10394421035400062220` is in `Seq.B000.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A051431 has offset 0).
 
-The definition of A051431 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A051431 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A051431.anchor (n : ℕ) : (A051431 n : ℚ) = (Nat.factorial (n + 10) : ℚ) / (Nat.factorial 10 : ℚ)` in `Proof.A051.A051431`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A051431.P10394421035400062220
 
 `(n+10)!/10!`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C010`.
 -/
-
-namespace A051431.P10394421035400062220
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Nat.factorial (n + 10) : ℚ) / (Nat.factorial 10 : ℚ)
-
-end
-
-end A051431.P10394421035400062220
 
 namespace A051431
 
@@ -5499,19 +5489,23 @@ end A051431
 /-! ## A051431.P11009714235933406796
 
 `A173333(C(n+10, 2)+10)`
-
-The canonical program, it is in `Seq.B001.C002`.
 -/
+
+namespace A051431.P11009714235933406796
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A173333 (Nat.choose (n + 10) 2 + 10)
+
+end
+
+end A051431.P11009714235933406796
 
 namespace A051431
 
 /-- `A173333(C(n+10, 2)+10)` -/
 def P11009714235933406796.Spec : Prop :=
   ∀ n, P11009714235933406796.a n = A051431 n
-
-theorem P11009714235933406796.correct : P11009714235933406796.Spec := by
-  intro n
-  simp only [A051431]
 
 end A051431
 
@@ -5659,10 +5653,6 @@ namespace A051431
 /-- `A267141(n)/6` -/
 def P3996519129475918635.Spec : Prop :=
   ∀ n, P3996519129475918635.a n = (A051431 n : ℚ)
-
-/-- Found by the tactic `unfold_references`. -/
-theorem P3996519129475918635.correct : P3996519129475918635.Spec := by
-  sequence_tactic Tactics.unfold_references [A051431] [A051431.P3996519129475918635.a, A051431.P11009714235933406796.a] [A173333, A173333.P16013124754843551855.a, A267141, A267141.P9990484793633317975.a] {features := ["choose"]}
 
 end A051431
 
@@ -6712,10 +6702,6 @@ namespace A051437
 def P6913088870434331892.Spec : Prop :=
   ∀ n, P6913088870434331892.a n = A051437 n
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P6913088870434331892.correct : P6913088870434331892.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A051437] [A051437.P6913088870434331892.a, A051437.P8835444752392196218.a] [A000035, A000035.P2023072528413494694.a, A016116, A016116.P661627231399665482.a]
-
 end A051437
 
 /-! ## A051437.P15569089611128584558
@@ -6884,10 +6870,6 @@ namespace A051437
 /-- `Δ[A016116(n)+A000225(n)]` -/
 def P11762574317501972022.Spec : Prop :=
   ∀ n, P11762574317501972022.a n = A051437 n
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P11762574317501972022.correct : P11762574317501972022.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A051437] [A051437.P11762574317501972022.f1, A051437.P11762574317501972022.a, A051437.P8835444752392196218.a] [A000225, A000225.P6535533121115206393.a, A016116, A016116.P661627231399665482.a]
 
 end A051437
 

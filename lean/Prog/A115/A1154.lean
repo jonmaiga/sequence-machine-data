@@ -30,7 +30,7 @@ import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C042
 import Seq.B000.C046
-import Seq.B000.C049
+import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -81,7 +81,6 @@ import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_ring
-import Tactics.common_recurrence
 import Tactics.generating_function
 import Tactics.recursion_induction
 import Tactics.unfold_references
@@ -4390,10 +4389,6 @@ namespace A115451
 /-- `Δ[Δ[A368346(n+2)]]` -/
 def P15016430549809509729.Spec : Prop :=
   ∀ n, P15016430549809509729.a n = A115451 n
-
-/-- Found by the tactic `common_recurrence`. -/
-theorem P15016430549809509729.correct : P15016430549809509729.Spec := by
-  sequence_tactic Tactics.common_recurrence [A115451] [A115451.P15016430549809509729.f2, A115451.P15016430549809509729.f1, A115451.P15016430549809509729.a, A115451.P1064776782662161810.a] [A368346, A368346.P10125156157257497537.a] {expansion := "canonical", numerator := [1], denominator := [1, -1, -1, -1, -2], common := [1, -4, 4, 0, -2, 8, -8, 0, 1, -4, 4], part := [1, -4, 4, 0, -2, 8, -8, 0, 1, -4, 4], cofactor := [1, -3, 2, 0, -1, 3, -2], base := 10, partial_sum := 0, terms := [[[0, 0, 0, 0, 0, 0], [1, -3, 2, 0, -1, 3, -2], [1, -1, -1, -1, -2], 2, 0, [6, 1, 2, 4, 5, 6]], [[0, 0, 0, 0, 0, 0], [1, -3, 2, 0, -1, 3, -2], [1, -1, -1, -1, -2], 3, 0, [6, 1, 2, 4, 5, 6]], [[0, 0, 0, 0, 0, 0], [1, -3, 2, 0, -1, 3, -2], [1, -1, -1, -1, -2], 4, 0, [6, 1, 2, 4, 5, 6]]]}
 
 end A115451
 

@@ -1982,17 +1982,25 @@ end A186414
 /-!
 # A186415: a(n) = binomial(2n,n)^3/(n+1).
 
-The programs for A186415, the canonical program `A186415.P15094829752616771025` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A186415 has offset 0).
+The programs for A186415, the canonical program `A186415.P590363061419345902` is in `Seq.B000.C031`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A186415 has offset 0).
 
-The definition of A186415 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A186415 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A186415.anchor (n : ℕ) : (A186415 n : ℚ) = (Nat.choose (2 * n) n ^ 3 : ℚ) / (n + 1 : ℚ)` in `Proof.A186.A186415`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A186415.P15094829752616771025
 
 `A000888(n)*A000984(n)`
-
-The canonical program, it is in `Seq.B001.C008`.
 -/
+
+namespace A186415.P15094829752616771025
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000888 n * A000984 n
+
+end
+
+end A186415.P15094829752616771025
 
 namespace A186415
 
@@ -2000,28 +2008,14 @@ namespace A186415
 def P15094829752616771025.Spec : Prop :=
   ∀ n, P15094829752616771025.a n = A186415 n
 
-theorem P15094829752616771025.correct : P15094829752616771025.Spec := by
-  intro n
-  simp only [A186415]
-
 end A186415
 
 /-! ## A186415.P590363061419345902
 
 `C(2*n, n)^3/(n+1)`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C031`.
 -/
-
-namespace A186415.P590363061419345902
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Nat.choose (2 * n) n ^ 3 : ℚ) / (n + 1 : ℚ)
-
-end
-
-end A186415.P590363061419345902
 
 namespace A186415
 
@@ -2537,7 +2531,7 @@ end A186418
 
 The programs for A186419, the canonical program `A186419.P17494307921442992007` is in `Seq.B000.C031`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A186419 has offset 0).
 
-The definition of A186419 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A186419 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A186419.anchor (n : ℕ) : (A186419 n : ℚ) = (Nat.choose (2 * n) n ^ 4 : ℚ) / (n + 1 : ℚ)` in `Proof.A186.A186419`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A186419.P17494307921442992007

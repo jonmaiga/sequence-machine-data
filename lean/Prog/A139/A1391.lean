@@ -12,6 +12,7 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
+import Seq.B000.C014
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C019
@@ -5429,7 +5430,7 @@ end A139149
 
 The programs for A139150, the canonical program `A139150.P3842910290868980269` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139150 has offset 3).
 
-The definition of A139150 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A139150 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A139150.anchor (n : ℕ) : (A139150 (n + 3) : ℚ) = (Nat.factorial (n + 3) + 3 : ℚ) / 3` in `Proof.A139.A139150`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A139150.P3842910290868980269
@@ -5597,17 +5598,25 @@ end A139150
 /-!
 # A139151: a(n) = (n!+4)/4.
 
-The programs for A139151, the canonical program `A139151.P13620984075549297940` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139151 has offset 4).
+The programs for A139151, the canonical program `A139151.P10883640519865518548` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139151 has offset 4).
 
-The definition of A139151 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A139151 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A139151.anchor (n : ℕ) : (A139151 (n + 4) : ℚ) = (Nat.factorial (n + 4) + 4 : ℚ) / 4` in `Proof.A139.A139151`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A139151.P13620984075549297940
 
 `(n+4)!/4+1`
-
-The canonical program, it is in `Seq.B000.C024`.
 -/
+
+namespace A139151.P13620984075549297940
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (Nat.factorial (n + 4) : ℚ) / 4 + 1
+
+end
+
+end A139151.P13620984075549297940
 
 namespace A139151
 
@@ -5621,18 +5630,8 @@ end A139151
 
 `((n+4)!+4)/4`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C024`.
 -/
-
-namespace A139151.P10883640519865518548
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Nat.factorial (n + 4) + 4 : ℚ) / 4
-
-end
-
-end A139151.P10883640519865518548
 
 namespace A139151
 
@@ -5843,7 +5842,7 @@ end A139151
 
 The programs for A139152, the canonical program `A139152.P5563027913017586745` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139152 has offset 5).
 
-The definition of A139152 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A139152 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A139152.anchor (n : ℕ) : (A139152 (n + 5) : ℚ) = (Nat.factorial (n + 5) + 5 : ℚ) / 5` in `Proof.A139.A139152`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A139152.P5563027913017586745
@@ -5961,7 +5960,7 @@ end A139152
 
 The programs for A139153, the canonical program `A139153.P17340200470554223603` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139153 has offset 3).
 
-The definition of A139153 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A139153 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A139153.anchor (n : ℕ) : (A139153 (n + 3) : ℚ) = (Nat.factorial (n + 3) + 6 : ℚ) / 6` in `Proof.A139.A139153`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A139153.P17340200470554223603
@@ -6203,7 +6202,7 @@ end A139153
 
 The programs for A139154, the canonical program `A139154.P179793868901678839` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139154 has offset 7).
 
-The definition of A139154 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A139154 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A139154.anchor (n : ℕ) : (A139154 (n + 7) : ℚ) = (Nat.factorial (n + 7) + 7 : ℚ) / 7` in `Proof.A139.A139154`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A139154.P179793868901678839
@@ -6379,7 +6378,7 @@ end A139154
 
 The programs for A139155, the canonical program `A139155.P3874214721629287708` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139155 has offset 4).
 
-The definition of A139155 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A139155 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A139155.anchor (n : ℕ) : (A139155 (n + 4) : ℚ) = (Nat.factorial (n + 4) + 8 : ℚ) / 8` in `Proof.A139.A139155`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A139155.P3874214721629287708
@@ -6572,7 +6571,7 @@ end A139155
 
 The programs for A139156, the canonical program `A139156.P16722853912806983826` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139156 has offset 6).
 
-The definition of A139156 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A139156 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A139156.anchor (n : ℕ) : (A139156 (n + 6) : ℚ) = (Nat.factorial (n + 6) + 9 : ℚ) / 9` in `Proof.A139.A139156`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A139156.P16722853912806983826
@@ -6739,7 +6738,7 @@ end A139156
 
 The programs for A139157, the canonical program `A139157.P10511775240515308670` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139157 has offset 5).
 
-The definition of A139157 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A139157 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A139157.anchor (n : ℕ) : (A139157 (n + 5) : ℚ) = (Nat.factorial (n + 5) + 10 : ℚ) / 10` in `Proof.A139.A139157`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A139157.P10511775240515308670
@@ -7529,7 +7528,7 @@ end A139163
 /-!
 # A139164: a(n) = (prime(n)!+6)/6.
 
-The programs for A139164, the canonical program `A139164.P16127144022618689803` is in `Seq.B001.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139164 has offset 2).
+The programs for A139164, the canonical program `A139164.P16127144022618689803` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139164 has offset 2).
 
 The definition of A139164 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -7538,7 +7537,7 @@ The definition of A139164 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(A000040(n+2)!+6)/6`
 
-The canonical program, it is in `Seq.B001.C007`.
+The canonical program, it is in `Seq.B001.C006`.
 -/
 
 namespace A139164
@@ -7690,7 +7689,7 @@ end A139165.P17631748812600657529
 /-!
 # A139166: a(n) = (prime(n)!+8)/8.
 
-The programs for A139166, the canonical program `A139166.P10230724260589450500` is in `Seq.B001.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139166 has offset 3).
+The programs for A139166, the canonical program `A139166.P10230724260589450500` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139166 has offset 3).
 
 The definition of A139166 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -7699,7 +7698,7 @@ The definition of A139166 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(A000040(n+3)!+8)/8`
 
-The canonical program, it is in `Seq.B001.C007`.
+The canonical program, it is in `Seq.B001.C006`.
 -/
 
 namespace A139166
@@ -7805,7 +7804,7 @@ end A139166
 /-!
 # A139168: a(n) = (prime(n)! + 10)/10.
 
-The programs for A139168, the canonical program `A139168.P14886487286884899385` is in `Seq.B001.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139168 has offset 3).
+The programs for A139168, the canonical program `A139168.P14886487286884899385` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139168 has offset 3).
 
 The definition of A139168 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -7814,7 +7813,7 @@ The definition of A139168 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(A000040(n+3)!+10)/10`
 
-The canonical program, it is in `Seq.B001.C007`.
+The canonical program, it is in `Seq.B001.C006`.
 -/
 
 namespace A139168
@@ -8270,17 +8269,25 @@ end A139171.P9027998586640833808
 /-!
 # A139172: a(n) = n!/2 - 1.
 
-The programs for A139172, the canonical program `A139172.P9257642213506398662` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139172 has offset 2).
+The programs for A139172, the canonical program `A139172.P18014556774168766662` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139172 has offset 2).
 
-The definition of A139172 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A139172 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A139172.anchor (n : ℕ) : (A139172 (n + 2) : ℚ) = (Nat.factorial (n + 2) : ℚ) / 2 - 1` in `Proof.A139.A139172`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A139172.P9257642213506398662
 
 `(n+2)*(a(n-1)+1)-1` with `a(0)=0`
-
-The canonical program, it is in `Seq.B000.C024`.
 -/
+
+namespace A139172.P9257642213506398662
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
+  (n + 2 : ℤ) * (a (n - 1) + 1) - 1
+
+end
+
+end A139172.P9257642213506398662
 
 namespace A139172
 
@@ -8288,28 +8295,14 @@ namespace A139172
 def P9257642213506398662.Spec : Prop :=
   ∀ n, P9257642213506398662.a n = A139172 (n + 2)
 
-theorem P9257642213506398662.correct : P9257642213506398662.Spec := by
-  intro n
-  simp only [A139172, Nat.add_sub_cancel]
-
 end A139172
 
 /-! ## A139172.P18014556774168766662
 
 `(n+2)!/2-1`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C024`.
 -/
-
-namespace A139172.P18014556774168766662
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Nat.factorial (n + 2) : ℚ) / 2 - 1
-
-end
-
-end A139172.P18014556774168766662
 
 namespace A139172
 
@@ -8532,7 +8525,7 @@ end A139172
 
 The programs for A139173, the canonical program `A139173.P10846667605477271443` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139173 has offset 3).
 
-The definition of A139173 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A139173 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A139173.anchor (n : ℕ) : (A139173 (n + 3) : ℚ) = (Nat.factorial (n + 3) : ℚ) / 3 - 1` in `Proof.A139.A139173`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A139173.P10846667605477271443
@@ -8783,7 +8776,7 @@ end A139173
 
 The programs for A139174, the canonical program `A139174.P4389456424274336810` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139174 has offset 4).
 
-The definition of A139174 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A139174 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A139174.anchor (n : ℕ) : (A139174 (n + 4) : ℚ) = ((Nat.factorial (n + 4) : ℤ) - 4 : ℚ) / 4` in `Proof.A139.A139174`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A139174.P4389456424274336810
@@ -9002,7 +8995,7 @@ end A139174
 
 The programs for A139175, the canonical program `A139175.P7915671891485856204` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139175 has offset 5).
 
-The definition of A139175 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A139175 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A139175.anchor (n : ℕ) : (A139175 (n + 5) : ℚ) = ((Nat.factorial (n + 5) : ℤ) - 5 : ℚ) / 5` in `Proof.A139.A139175`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A139175.P7915671891485856204
@@ -9120,7 +9113,7 @@ end A139175
 
 The programs for A139176, the canonical program `A139176.P3331549257962755377` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139176 has offset 3).
 
-The definition of A139176 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A139176 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A139176.anchor (n : ℕ) : (A139176 (n + 3) : ℚ) = ((Nat.factorial (n + 3) : ℤ) - 6 : ℚ) / 6` in `Proof.A139.A139176`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A139176.P3331549257962755377
@@ -9365,7 +9358,7 @@ end A139176
 
 The programs for A139177, the canonical program `A139177.P4420276472244323298` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139177 has offset 7).
 
-The definition of A139177 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A139177 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A139177.anchor (n : ℕ) : (A139177 (n + 7) : ℚ) = ((Nat.factorial (n + 7) : ℤ) - 7 : ℚ) / 7` in `Proof.A139.A139177`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A139177.P4420276472244323298
@@ -10051,7 +10044,7 @@ end A139179
 
 The programs for A139183, the canonical program `A139183.P2016555765250567333` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139183 has offset 4).
 
-The definition of A139183 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A139183 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A139183.anchor (n : ℕ) : (A139183 (n + 4) : ℚ) = ((Nat.factorial (n + 4) : ℤ) - 8 : ℚ) / 8` in `Proof.A139.A139183`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A139183.P2016555765250567333
@@ -10296,7 +10289,7 @@ end A139183
 
 The programs for A139184, the canonical program `A139184.P4156465304544441237` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139184 has offset 6).
 
-The definition of A139184 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A139184 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A139184.anchor (n : ℕ) : (A139184 (n + 6) : ℚ) = ((Nat.factorial (n + 6) : ℤ) - 9 : ℚ) / 9` in `Proof.A139.A139184`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A139184.P4156465304544441237
@@ -10411,7 +10404,7 @@ end A139184
 
 The programs for A139185, the canonical program `A139185.P12628085446828687069` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139185 has offset 5).
 
-The definition of A139185 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A139185 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A139185.anchor (n : ℕ) : (A139185 (n + 5) : ℚ) = ((Nat.factorial (n + 5) : ℤ) - 10 : ℚ) / 10` in `Proof.A139.A139185`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A139185.P12628085446828687069
@@ -10625,7 +10618,7 @@ end A139185
 /-!
 # A139189: a(n) = prime(n)!-1.
 
-The programs for A139189, the canonical program `A139189.P270170874357845193` is in `Seq.B001.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139189 has offset 1).
+The programs for A139189, the canonical program `A139189.P270170874357845193` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139189 has offset 1).
 
 The definition of A139189 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A000040(n+1)!-1` (program `A139189.P270170874357845193`, by `A139189.P270170874357845193.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -10661,7 +10654,7 @@ end A139189
 
 `A000040(n+1)!-1`
 
-The canonical program, it is in `Seq.B001.C007`.
+The canonical program, it is in `Seq.B001.C006`.
 -/
 
 namespace A139189

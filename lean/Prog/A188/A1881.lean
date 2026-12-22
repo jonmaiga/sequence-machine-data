@@ -365,7 +365,7 @@ end A188107
 /-!
 # A188108: Triangle T(n,m) read by rows, obtained from [A(x)]^m = Sum_{n>=m} T(n,m)*x^n, where A(x) (the g.f. for A069271) satisfies 2*x^2*A(x)^3 = 1 - 2*x*A(x) - sqrt(1-4*x*A(x)).
 
-The programs for A188108, the canonical program `A188108.P445922708759714120` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188108 has offset 1).
+The programs for A188108, the canonical program `A188108.P445922708759714120` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188108 has offset 1).
 
 The definition of A188108 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -374,7 +374,7 @@ The definition of A188108 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(col(n)+1)/(row(n)+1)*A039598(C(2*(row(n)+1)-(col(n)+1), 2)+row(n))`
 
-The canonical program, it is in `Seq.B001.C009`.
+The canonical program, it is in `Seq.B001.C008`.
 -/
 
 namespace A188108

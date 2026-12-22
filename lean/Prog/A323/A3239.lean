@@ -3397,7 +3397,7 @@ end A323920.P17922710116150482651
 
 The programs for A323921, the canonical program `A323921.P8620096806486934226` is in `Seq.B000.C046`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A323921 has offset 1).
 
-The definition of A323921 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A323921 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A323921.anchor (n : ℕ) : (A323921 (n + 1) : ℚ) = ((4 ^ (SequenceMachineLib.valuation (n + 1) 4 + 1) : ℤ) - 1 : ℚ) / 3` in `Proof.A323.A323921`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A323921.P8620096806486934226

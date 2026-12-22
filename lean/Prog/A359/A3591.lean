@@ -923,9 +923,9 @@ end A359102
 /-!
 # A359103: a(n) = Sum_{d|n} d * (n/d)^d.
 
-The programs for A359103, the canonical program `A359103.P9432903221071312981` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A359103 has offset 1).
+The programs for A359103, the canonical program `A359103.P18160265993207120320` is in `Seq.B000.C049`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A359103 has offset 1).
 
-The definition of A359103 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A359103 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A359103.anchor (n : ℕ) : (A359103 (n + 1) : ℚ) = ∑ d ∈ Nat.divisors (n + 1 : ℕ), (d : ℚ) * ((n + 1 : ℚ) / (d : ℚ)) ^ d` in `Proof.A359.A359103`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A359103.P1833160224801445912
@@ -958,21 +958,8 @@ end A359103
 
 `∑{d}[n+1, #*((n+1)/#)^#]`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C049`.
 -/
-
-namespace A359103.P18160265993207120320
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f1 n), (d : ℚ) * ((n + 1 : ℚ) / (d : ℚ)) ^ d
-
-end
-
-end A359103.P18160265993207120320
 
 namespace A359103
 
@@ -985,19 +972,23 @@ end A359103
 /-! ## A359103.P9432903221071312981
 
 `(n+1)*A087909(n+1)`
-
-The canonical program, it is in `Seq.B001.C014`.
 -/
+
+namespace A359103.P9432903221071312981
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (n + 1 : ℤ) * A087909 (n + 1)
+
+end
+
+end A359103.P9432903221071312981
 
 namespace A359103
 
 /-- `(n+1)*A087909(n+1)` -/
 def P9432903221071312981.Spec : Prop :=
   ∀ n, P9432903221071312981.a n = A359103 (n + 1)
-
-theorem P9432903221071312981.correct : P9432903221071312981.Spec := by
-  intro n
-  simp only [A359103, Nat.add_sub_cancel]
 
 end A359103
 
@@ -1047,10 +1038,6 @@ namespace A359103
 /-- `A362683(n+1)-A055225(n+1)` -/
 def P17235921560136382350.Spec : Prop :=
   ∀ n, P17235921560136382350.a n = A359103 (n + 1)
-
-/-- Found by the tactic `unfold_references`. -/
-theorem P17235921560136382350.correct : P17235921560136382350.Spec := by
-  sequence_tactic Tactics.unfold_references [A359103] [A359103.P17235921560136382350.a, A359103.P9432903221071312981.a] [A055225, A055225.P5906361628157316120.f1, A055225.P5906361628157316120.a, A087909, A087909.P16712763867366152426.f1, A087909.P16712763867366152426.a, A362683, A362683.P14326268890355957891.a] {features := ["zpow"]}
 
 end A359103
 
@@ -16108,7 +16095,7 @@ end A359187.P10575187748094869166
 
 The programs for A359188, the canonical program `A359188.P2469218433772145555` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A359188 has offset 1).
 
-The definition of A359188 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A359188 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A359188.anchor (n : ℕ) : (A359188 (n + 1) : ℚ) = ∑ d ∈ Nat.divisors (n + 1 : ℕ), (A008683 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (d : ℚ))).toNat * (d : ℤ) : ℚ) * ((n + 1 : ℚ) / (d : ℚ)) ^ ((d : ℤ) - 1 : ℤ)` in `Proof.A359.A359188`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A359188.P2469218433772145555

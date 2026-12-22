@@ -846,7 +846,7 @@ end A295504.P16216608070838443786
 
 The programs for A295505, the canonical program `A295505.P7080475511588809232` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A295505 has offset 1).
 
-The definition of A295505 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A295505 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A295505.anchor (n : ℕ) : (A295505 (n + 1) : ℚ) = ∑ d ∈ Nat.divisors (n + 1 : ℕ), (A008683 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (d : ℚ))).toNat : ℚ) * (4 : ℚ) ^ ((d : ℤ) - 1 : ℤ)` in `Proof.A295.A295505`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A295505.P7080475511588809232
@@ -1065,7 +1065,7 @@ end A295505
 
 The programs for A295506, the canonical program `A295506.P11062977929518269718` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A295506 has offset 1).
 
-The definition of A295506 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A295506 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A295506.anchor (n : ℕ) : (A295506 (n + 1) : ℚ) = ∑ d ∈ Nat.divisors (n + 1 : ℕ), (A008683 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (d : ℚ))).toNat : ℚ) * (5 : ℚ) ^ ((d : ℤ) - 1 : ℤ)` in `Proof.A295.A295506`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A295506.P11062977929518269718

@@ -17,7 +17,7 @@ import Seq.B000.C017
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
-import Seq.B000.C022
+import Seq.B000.C023
 import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C029
@@ -25,7 +25,6 @@ import Seq.B000.C033
 import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C046
-import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C049
 import Seq.B000.C050
@@ -3939,7 +3938,7 @@ end A365339.P11743470093319580047
 
 The programs for A365340, the canonical program `A365340.P3771936836746351564` is in `Seq.B000.C049`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A365340 has offset 0).
 
-The definition of A365340 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A365340 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A365340.anchor (n : ℕ) : (A365340 n : ℚ) = (Nat.factorial (4 * n) : ℚ) / (Nat.factorial (3 * n + 1) : ℚ)` in `Proof.A365.A365340`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A365340.P16897110384681019452

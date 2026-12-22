@@ -1087,7 +1087,7 @@ end A357012.P13989150591907793891
 
 The programs for A357013, the canonical program `A357013.P3082350506738276268` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A357013 has offset 0).
 
-The definition of A357013 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A357013 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A357013.anchor (n : ℕ) : (A357013 n : ℚ) = (Nat.factorial (2 * SequenceMachineLib.triRow n) * Nat.factorial (SequenceMachineLib.triCol n) : ℚ) / (Nat.factorial (SequenceMachineLib.triRow n + SequenceMachineLib.triCol n) : ℚ)` in `Proof.A357.A357013`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A357013.P3082350506738276268
@@ -2765,7 +2765,7 @@ end A357040.P1361584743004140847
 
 The programs for A357041, the canonical program `A357041.P15972317864597366540` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A357041 has offset 1).
 
-The definition of A357041 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A357041 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A357041.anchor (n : ℕ) : (A357041 (n + 1) : ℚ) = ∑ d ∈ Nat.divisors (n + 1 : ℕ), (2 : ℚ) ^ ((d : ℤ) - 1 : ℤ) * (Nat.choose (SequenceMachineLib.roundAway ((d : ℚ) + (n + 1 : ℚ) / (d : ℚ) - 1)).toNat d : ℚ)` in `Proof.A357.A357041`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A357041.P15972317864597366540

@@ -2575,9 +2575,9 @@ end A001714
 /-!
 # A001715: a(n) = n!/6.
 
-The programs for A001715, the canonical program `A001715.P12375138554085539332` is in `Seq.B001.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A001715 has offset 3).
+The programs for A001715, the canonical program `A001715.P3403089565618059266` is in `Seq.B000.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A001715 has offset 3).
 
-The definition of A001715 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A001715 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A001715.anchor (n : ℕ) : (A001715 (n + 3) : ℚ) = (Nat.factorial (n + 3) : ℚ) / 6` in `Proof.A001.A001715`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A001715.P9998247817222775399
@@ -2607,18 +2607,8 @@ end A001715
 
 `(n+3)!/6`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C000`.
 -/
-
-namespace A001715.P3403089565618059266
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Nat.factorial (n + 3) : ℚ) / 6
-
-end
-
-end A001715.P3403089565618059266
 
 namespace A001715
 
@@ -2631,19 +2621,23 @@ end A001715
 /-! ## A001715.P12375138554085539332
 
 `A173333(C(n+3, 2)+3)`
-
-The canonical program, it is in `Seq.B001.C000`.
 -/
+
+namespace A001715.P12375138554085539332
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A173333 (Nat.choose (n + 3) 2 + 3)
+
+end
+
+end A001715.P12375138554085539332
 
 namespace A001715
 
 /-- `A173333(C(n+3, 2)+3)` -/
 def P12375138554085539332.Spec : Prop :=
   ∀ n, P12375138554085539332.a n = A001715 (n + 3)
-
-theorem P12375138554085539332.correct : P12375138554085539332.Spec := by
-  intro n
-  simp only [A001715, Nat.add_sub_cancel]
 
 end A001715
 
@@ -4847,9 +4841,9 @@ end A001729
 /-!
 # A001730: a(n) = n!/6!.
 
-The programs for A001730, the canonical program `A001730.P13344367716643822217` is in `Seq.B001.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A001730 has offset 6).
+The programs for A001730, the canonical program `A001730.P11561657581245631056` is in `Seq.B000.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A001730 has offset 6).
 
-The definition of A001730 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A001730 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A001730.anchor (n : ℕ) : (A001730 (n + 6) : ℚ) = (Nat.factorial (n + 6) : ℚ) / (Nat.factorial 6 : ℚ)` in `Proof.A001.A001730`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A001730.P16561628462448301538
@@ -4902,18 +4896,8 @@ end A001730
 
 `(n+6)!/6!`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C000`.
 -/
-
-namespace A001730.P11561657581245631056
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Nat.factorial (n + 6) : ℚ) / (Nat.factorial 6 : ℚ)
-
-end
-
-end A001730.P11561657581245631056
 
 namespace A001730
 
@@ -4926,19 +4910,23 @@ end A001730
 /-! ## A001730.P13344367716643822217
 
 `A173333(C(n+6, 2)+6)`
-
-The canonical program, it is in `Seq.B001.C000`.
 -/
+
+namespace A001730.P13344367716643822217
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A173333 (Nat.choose (n + 6) 2 + 6)
+
+end
+
+end A001730.P13344367716643822217
 
 namespace A001730
 
 /-- `A173333(C(n+6, 2)+6)` -/
 def P13344367716643822217.Spec : Prop :=
   ∀ n, P13344367716643822217.a n = A001730 (n + 6)
-
-theorem P13344367716643822217.correct : P13344367716643822217.Spec := by
-  intro n
-  simp only [A001730, Nat.add_sub_cancel]
 
 end A001730
 
@@ -12923,17 +12911,25 @@ end A001753
 /-!
 # A001754: Lah numbers: a(n) = n!*binomial(n-1,2)/6.
 
-The programs for A001754, the canonical program `A001754.P13932366453656870782` is in `Seq.B000.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A001754 has offset 1).
+The programs for A001754, the canonical program `A001754.P6483445979629010244` is in `Seq.B000.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A001754 has offset 1).
 
-The definition of A001754 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A001754 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A001754.anchor (n : ℕ) : (A001754 (n + 1) : ℚ) = (Nat.factorial (n + 1) * Nat.choose n 2 : ℚ) / 6` in `Proof.A001.A001754`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A001754.P13932366453656870782
 
 `n!*C(n+1, 3)/2`
-
-The canonical program, it is in `Seq.B000.C000`.
 -/
+
+namespace A001754.P13932366453656870782
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (Nat.factorial n * Nat.choose (n + 1) 3 : ℚ) / 2
+
+end
+
+end A001754.P13932366453656870782
 
 namespace A001754
 
@@ -12947,18 +12943,8 @@ end A001754
 
 `(n+1)!*C(n, 2)/6`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C000`.
 -/
-
-namespace A001754.P6483445979629010244
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Nat.factorial (n + 1) * Nat.choose n 2 : ℚ) / 6
-
-end
-
-end A001754.P6483445979629010244
 
 namespace A001754
 
@@ -13170,17 +13156,25 @@ end A001754
 /-!
 # A001755: Lah numbers: a(n) = n! * binomial(n-1, 3)/4!.
 
-The programs for A001755, the canonical program `A001755.P3433470889744630281` is in `Seq.B000.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A001755 has offset 4).
+The programs for A001755, the canonical program `A001755.P15310260306412586733` is in `Seq.B000.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A001755 has offset 4).
 
-The definition of A001755 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A001755 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A001755.anchor (n : ℕ) : (A001755 (n + 4) : ℚ) = (Nat.factorial (n + 4) * Nat.choose (n + 3) 3 : ℚ) / (Nat.factorial 4 : ℚ)` in `Proof.A001.A001755`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A001755.P3433470889744630281
 
 `(n+3)!*C(n+4, 4)/6`
-
-The canonical program, it is in `Seq.B000.C000`.
 -/
+
+namespace A001755.P3433470889744630281
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (Nat.factorial (n + 3) * Nat.choose (n + 4) 4 : ℚ) / 6
+
+end
+
+end A001755.P3433470889744630281
 
 namespace A001755
 
@@ -13194,18 +13188,8 @@ end A001755
 
 `(n+4)!*C(n+3, 3)/4!`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C000`.
 -/
-
-namespace A001755.P15310260306412586733
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Nat.factorial (n + 4) * Nat.choose (n + 3) 3 : ℚ) / (Nat.factorial 4 : ℚ)
-
-end
-
-end A001755.P15310260306412586733
 
 namespace A001755
 
@@ -13935,9 +13919,9 @@ end A001760.P7126779405781821998
 /-!
 # A001761: a(n) = (2*n)!/(n+1)!.
 
-The programs for A001761, the canonical program `A001761.P10294266062950325525` is in `Seq.B001.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A001761 has offset 0).
+The programs for A001761, the canonical program `A001761.P6111851038271118161` is in `Seq.B000.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A001761 has offset 0).
 
-The definition of A001761 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A001761 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A001761.anchor (n : ℕ) : (A001761 n : ℚ) = (Nat.factorial (2 * n) : ℚ) / (Nat.factorial (n + 1) : ℚ)` in `Proof.A001.A001761`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A001761.P17420970556459927
@@ -13966,9 +13950,17 @@ end A001761
 /-! ## A001761.P10294266062950325525
 
 `n!*A000108(n)`
-
-The canonical program, it is in `Seq.B001.C000`.
 -/
+
+namespace A001761.P10294266062950325525
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (Nat.factorial n : ℤ) * A000108 n
+
+end
+
+end A001761.P10294266062950325525
 
 namespace A001761
 
@@ -13976,28 +13968,14 @@ namespace A001761
 def P10294266062950325525.Spec : Prop :=
   ∀ n, P10294266062950325525.a n = A001761 n
 
-theorem P10294266062950325525.correct : P10294266062950325525.Spec := by
-  intro n
-  simp only [A001761]
-
 end A001761
 
 /-! ## A001761.P6111851038271118161
 
 `(2*n)!/(n+1)!`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C000`.
 -/
-
-namespace A001761.P6111851038271118161
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Nat.factorial (2 * n) : ℚ) / (Nat.factorial (n + 1) : ℚ)
-
-end
-
-end A001761.P6111851038271118161
 
 namespace A001761
 

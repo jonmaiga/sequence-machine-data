@@ -273,7 +273,7 @@ end A387508
 
 The programs for A387509, the canonical program `A387509.P15065618505902022722` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A387509 has offset 0).
 
-The definition of A387509 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A387509 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A387509.anchor (n : ℕ) : (A387509 n : ℚ) = ∑ k ∈ Finset.range ((⌊(n : ℚ) / 3⌋ : ℤ) + 1).toNat, (2 : ℚ) ^ ((n : ℤ) - (k : ℤ) : ℤ) * (Nat.choose ((n : ℤ) - (2 * k : ℤ)).toNat k ^ 2 : ℚ)` in `Proof.A387.A387509`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A387509.P15065618505902022722
@@ -319,7 +319,7 @@ end A387509
 
 The programs for A387510, the canonical program `A387510.P16113778041349223362` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A387510 has offset 0).
 
-The definition of A387510 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A387510 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A387510.anchor (n : ℕ) : (A387510 n : ℚ) = ∑ k ∈ Finset.range ((⌊(n : ℚ) / 3⌋ : ℤ) + 1).toNat, (2 : ℚ) ^ ((n : ℤ) - (2 * k : ℤ) : ℤ) * (Nat.choose ((n : ℤ) - (2 * k : ℤ)).toNat k ^ 2 : ℚ)` in `Proof.A387.A387510`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A387510.P16113778041349223362
@@ -388,7 +388,7 @@ end A387510
 
 The programs for A387511, the canonical program `A387511.P1711295928675942067` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A387511 has offset 0).
 
-The definition of A387511 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A387511 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A387511.anchor (n : ℕ) : (A387511 n : ℚ) = ∑ k ∈ Finset.range ((⌊(n : ℚ) / 3⌋ : ℤ) + 1).toNat, (3 ^ k : ℚ) * (2 : ℚ) ^ ((n : ℤ) - (2 * k : ℤ) : ℤ) * (Nat.choose ((n : ℤ) - (2 * k : ℤ)).toNat k ^ 2 : ℚ)` in `Proof.A387.A387511`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A387511.P1711295928675942067
@@ -434,7 +434,7 @@ end A387511
 
 The programs for A387512, the canonical program `A387512.P11550588704948231740` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A387512 has offset 0).
 
-The definition of A387512 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A387512 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A387512.anchor (n : ℕ) : (A387512 n : ℚ) = ∑ k ∈ Finset.range ((⌊(n : ℚ) / 3⌋ : ℤ) + 1).toNat, (2 ^ k : ℚ) * (3 : ℚ) ^ ((n : ℤ) - (2 * k : ℤ) : ℤ) * (Nat.choose ((n : ℤ) - (2 * k : ℤ)).toNat k ^ 2 : ℚ)` in `Proof.A387.A387512`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A387512.P11550588704948231740
@@ -480,7 +480,7 @@ end A387512
 
 The programs for A387513, the canonical program `A387513.P16660032465696329182` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A387513 has offset 0).
 
-The definition of A387513 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A387513 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A387513.anchor (n : ℕ) : (A387513 n : ℚ) = ∑ k ∈ Finset.range ((⌊(n : ℚ) / 3⌋ : ℤ) + 1).toNat, (3 : ℚ) ^ ((n : ℤ) - (2 * k : ℤ) : ℤ) * (Nat.choose ((n : ℤ) - (2 * k : ℤ)).toNat k ^ 2 : ℚ)` in `Proof.A387.A387513`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A387513.P16660032465696329182
@@ -632,7 +632,7 @@ end A387514
 
 The programs for A387515, the canonical program `A387515.P15677695181318317046` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A387515 has offset 0).
 
-The definition of A387515 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A387515 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A387515.anchor (n : ℕ) : (A387515 n : ℚ) = ∑ k ∈ Finset.range ((⌊(n : ℚ) / 2⌋ : ℤ) + 1).toNat, (2 : ℚ) ^ ((n : ℤ) - (2 * k : ℤ) : ℤ) * (Nat.choose k ((n : ℤ) - (2 * k : ℤ)).toNat ^ 2 : ℚ)` in `Proof.A387.A387515`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A387515.P15677695181318317046
@@ -701,7 +701,7 @@ end A387515
 
 The programs for A387516, the canonical program `A387516.P8912306644860457453` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A387516 has offset 0).
 
-The definition of A387516 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A387516 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A387516.anchor (n : ℕ) : (A387516 n : ℚ) = ∑ k ∈ Finset.range ((⌊(n : ℚ) / 3⌋ : ℤ) + 1).toNat, (2 : ℚ) ^ ((n : ℤ) - (3 * k : ℤ) : ℤ) * (Nat.choose k ((n : ℤ) - (3 * k : ℤ)).toNat ^ 2 : ℚ)` in `Proof.A387.A387516`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A387516.P8912306644860457453

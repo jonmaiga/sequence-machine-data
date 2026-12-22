@@ -8319,7 +8319,7 @@ end A361280
 
 The programs for A361281, the canonical program `A361281.P4601606874070573132` is in `Seq.B000.C049`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A361281 has offset 0).
 
-The definition of A361281 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A361281 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A361281.anchor (n : ℕ) : (A361281 n : ℚ) = (Nat.factorial n : ℚ) * (∑ k ∈ Finset.range (n + 1), (Nat.choose (n * k) ((n : ℤ) - (k : ℤ)).toNat : ℚ) / (Nat.factorial k : ℚ))` in `Proof.A361.A361281`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A361281.P4601606874070573132
@@ -8690,7 +8690,7 @@ end A361290.P17960340928301524188
 
 The programs for A361291, the canonical program `A361291.P12874385080101824080` is in `Seq.B000.C049`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A361291 has offset 1).
 
-The definition of A361291 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A361291 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A361291.anchor (n : ℕ) : (A361291 (n + 1) : ℚ) = (((2 * (n + 1) + 1) ^ (n + 1) : ℤ) - 1 : ℚ) / (2 * (n + 1) : ℚ)` in `Proof.A361.A361291`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A361291.P17929703737225771814

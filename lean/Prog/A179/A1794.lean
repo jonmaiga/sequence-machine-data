@@ -24,17 +24,16 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
-import Seq.B000.C033
+import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C037
-import Seq.B000.C039
+import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C043
@@ -102,7 +101,6 @@ import SequenceMachineLib.Triangle
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
-import Tactics.Generated.unfold_norm_num
 import Tactics.generating_function
 import Tactics.recursion_induction
 import Tactics.unfold_references
@@ -3080,17 +3078,25 @@ end A179441
 /-!
 # A179442: a(n) = ((n-1)! * (n+1)!) / n.
 
-The programs for A179442, the canonical program `A179442.P16760136323409824133` is in `Seq.B000.C030`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A179442 has offset 1).
+The programs for A179442, the canonical program `A179442.P9697320009761250102` is in `Seq.B000.C030`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A179442 has offset 1).
 
-The definition of A179442 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A179442 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A179442.anchor (n : ℕ) : (A179442 (n + 1) : ℚ) = (Nat.factorial n * Nat.factorial (n + 2) : ℚ) / (n + 1 : ℚ)` in `Proof.A179.A179442`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A179442.P16760136323409824133
 
 `n!²*(n+2)`
-
-The canonical program, it is in `Seq.B000.C030`.
 -/
+
+namespace A179442.P16760136323409824133
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Nat.factorial n ^ 2 * (n + 2)
+
+end
+
+end A179442.P16760136323409824133
 
 namespace A179442
 
@@ -3098,28 +3104,14 @@ namespace A179442
 def P16760136323409824133.Spec : Prop :=
   ∀ n, (P16760136323409824133.a n : ℤ) = A179442 (n + 1)
 
-theorem P16760136323409824133.correct : P16760136323409824133.Spec := by
-  intro n
-  simp only [A179442, Nat.add_sub_cancel]
-
 end A179442
 
 /-! ## A179442.P9697320009761250102
 
 `n!*(n+2)!/(n+1)`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C030`.
 -/
-
-namespace A179442.P9697320009761250102
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Nat.factorial n * Nat.factorial (n + 2) : ℚ) / (n + 1 : ℚ)
-
-end
-
-end A179442.P9697320009761250102
 
 namespace A179442
 
@@ -3149,10 +3141,6 @@ namespace A179442
 /-- `A001044(n)*(n+2)` -/
 def P11644890166148132504.Spec : Prop :=
   ∀ n, P11644890166148132504.a n = A179442 (n + 1)
-
-/-- Found by the tactic `unfold_references`. -/
-theorem P11644890166148132504.correct : P11644890166148132504.Spec := by
-  sequence_tactic Tactics.unfold_references [A179442] [A179442.P11644890166148132504.a, A179442.P16760136323409824133.a] [A001044, A001044.P12042438856590203725.a] {features := []}
 
 end A179442
 
@@ -3199,10 +3187,6 @@ namespace A179442
 /-- `(n+2)*n!^(4/2)` -/
 def P5744252487615279336.Spec : Prop :=
   ∀ n, P5744252487615279336.a n = (A179442 (n + 1) : ℝ)
-
-/-- Found by the tactic `unfold_norm_num`. -/
-theorem P5744252487615279336.correct : P5744252487615279336.Spec := by
-  sequence_tactic Tactics.unfold_norm_num [A179442] [A179442.P5744252487615279336.a, A179442.P16760136323409824133.a] []
 
 end A179442
 

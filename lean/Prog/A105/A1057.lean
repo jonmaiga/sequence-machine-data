@@ -2074,7 +2074,7 @@ end A105723
 
 The programs for A105725, the canonical program `A105725.P11880557678506006424` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A105725 has offset 1).
 
-The definition of A105725 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A105725 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A105725.anchor (n : ℕ) : (A105725 (n + 1) : ℚ) = (Nat.factorial (SequenceMachineLib.triRow n + 1 + SequenceMachineLib.triCol n) : ℚ) / (Nat.factorial (SequenceMachineLib.triCol n) : ℚ)` in `Proof.A105.A105725`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A105725.P11880557678506006424
@@ -6509,7 +6509,7 @@ end A105772
 /-!
 # A105773: Numbers n such that 11*n + 97 is prime.
 
-The programs for A105773, the canonical program `A105773.P13844115073168234676` is in `Seq.B003.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A105773 has offset 1).
+The programs for A105773, the canonical program `A105773.P13844115073168234676` is in `Seq.B003.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A105773 has offset 1).
 
 The definition of A105773 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 9998 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -6541,7 +6541,7 @@ end A105773
 
 `A107994(n+3)-9`
 
-The canonical program, it is in `Seq.B003.C001`.
+The canonical program, it is in `Seq.B003.C002`.
 -/
 
 namespace A105773

@@ -3,6 +3,7 @@ import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
+import Seq.B000.C003
 import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
@@ -15,6 +16,7 @@ import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
+import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
@@ -4642,17 +4644,25 @@ end A154127
 /-!
 # A154128: a(n) = 5^n*(n+4)!/n!.
 
-The programs for A154128, the canonical program `A154128.P7872891340682016042` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A154128 has offset 0).
+The programs for A154128, the canonical program `A154128.P14696053276879485481` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A154128 has offset 0).
 
-The definition of A154128 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A154128 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A154128.anchor (n : ℕ) : (A154128 n : ℚ) = (5 ^ n * Nat.factorial (n + 4) : ℚ) / (Nat.factorial n : ℚ)` in `Proof.A154.A154128`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A154128.P7872891340682016042
 
 `5^n*(n+4)*(n+3)*(n+2)*(n+1)`
-
-The canonical program, it is in `Seq.B000.C026`.
 -/
+
+namespace A154128.P7872891340682016042
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  5 ^ n * (n + 4) * (n + 3) * (n + 2) * (n + 1)
+
+end
+
+end A154128.P7872891340682016042
 
 namespace A154128
 
@@ -4660,28 +4670,14 @@ namespace A154128
 def P7872891340682016042.Spec : Prop :=
   ∀ n, (P7872891340682016042.a n : ℤ) = A154128 n
 
-theorem P7872891340682016042.correct : P7872891340682016042.Spec := by
-  intro n
-  simp only [A154128]
-
 end A154128
 
 /-! ## A154128.P14696053276879485481
 
 `5^n*(n+4)!/n!`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C026`.
 -/
-
-namespace A154128.P14696053276879485481
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (5 ^ n * Nat.factorial (n + 4) : ℚ) / (Nat.factorial n : ℚ)
-
-end
-
-end A154128.P14696053276879485481
 
 namespace A154128
 
@@ -4711,10 +4707,6 @@ namespace A154128
 /-- `25*A036071(n)-A036071(n)` -/
 def P5623855291591545979.Spec : Prop :=
   ∀ n, P5623855291591545979.a n = A154128 n
-
-/-- Found by the tactic `unfold_references`. -/
-theorem P5623855291591545979.correct : P5623855291591545979.Spec := by
-  sequence_tactic Tactics.unfold_references [A154128] [A154128.P5623855291591545979.a, A154128.P7872891340682016042.a] [A036071, A036071.P13945972300625865625.a] {features := ["choose"]}
 
 end A154128
 

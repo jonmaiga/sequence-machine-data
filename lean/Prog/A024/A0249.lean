@@ -60,7 +60,7 @@ import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B002.C006
-import Seq.B002.C008
+import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
@@ -2954,7 +2954,7 @@ end A024905
 /-!
 # A024906: Numbers k such that 9*k + 1 is prime.
 
-The programs for A024906, the canonical program `A024906.P1505522596758710894` is in `Seq.B000.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A024906 has offset 1).
+The programs for A024906, the canonical program `A024906.P1505522596758710894` is in `Seq.B000.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A024906 has offset 1).
 
 The definition of A024906 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A024906.anchor (n : ℕ) (hn : 1 ≤ n) : A024906 n = (Nat.nth (fun k => (9 * k + 1).Prime) (n - 1) : ℤ)` in `Proof.A024.A024906`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -2963,7 +2963,7 @@ The definition of A024906 is `verified`: an anchor theorem with a hand-written p
 
 `floor(p?[9*n+1]/9)`
 
-The canonical program, it is in `Seq.B000.C005`.
+The canonical program, it is in `Seq.B000.C006`.
 -/
 
 namespace A024906
@@ -3472,7 +3472,7 @@ end A024906
 /-!
 # A024907: Numbers k such that 9*k - 7 is prime.
 
-The programs for A024907, the canonical program `A024907.P8830342782417231830` is in `Seq.B000.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A024907 has offset 1).
+The programs for A024907, the canonical program `A024907.P8830342782417231830` is in `Seq.B000.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A024907 has offset 1).
 
 The definition of A024907 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3481,7 +3481,7 @@ The definition of A024907 is `conjectured`: the Lean definition is a formula tha
 
 `ceil(p?[9*n+2]/9)`
 
-The canonical program, it is in `Seq.B000.C005`.
+The canonical program, it is in `Seq.B000.C006`.
 -/
 
 namespace A024907
@@ -3944,7 +3944,7 @@ end A024907
 /-!
 # A024908: Numbers k such that 9*k - 5 is prime.
 
-The programs for A024908, the canonical program `A024908.P14689352966177144441` is in `Seq.B000.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A024908 has offset 1).
+The programs for A024908, the canonical program `A024908.P14689352966177144441` is in `Seq.B000.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A024908 has offset 1).
 
 The definition of A024908 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3953,7 +3953,7 @@ The definition of A024908 is `conjectured`: the Lean definition is a formula tha
 
 `ceil(p?[a(n-1)+9]/9)` with `a(0)=4`
 
-The canonical program, it is in `Seq.B000.C005`.
+The canonical program, it is in `Seq.B000.C006`.
 -/
 
 namespace A024908
@@ -4333,7 +4333,7 @@ end A024908
 /-!
 # A024909: Numbers k such that 9*k - 4 is prime.
 
-The programs for A024909, the canonical program `A024909.P17748045192989733879` is in `Seq.B000.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A024909 has offset 1).
+The programs for A024909, the canonical program `A024909.P17748045192989733879` is in `Seq.B000.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A024909 has offset 1).
 
 The definition of A024909 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -4342,7 +4342,7 @@ The definition of A024909 is `conjectured`: the Lean definition is a formula tha
 
 `ceil(p?[a(n-1)+9]/9)` with `a(0)=5`
 
-The canonical program, it is in `Seq.B000.C005`.
+The canonical program, it is in `Seq.B000.C006`.
 -/
 
 namespace A024909
@@ -4719,7 +4719,7 @@ end A024909
 /-!
 # A024910: Numbers k such that 9*k - 2 is prime.
 
-The programs for A024910, the canonical program `A024910.P8101714270751029746` is in `Seq.B000.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A024910 has offset 1).
+The programs for A024910, the canonical program `A024910.P8101714270751029746` is in `Seq.B000.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A024910 has offset 1).
 
 The definition of A024910 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A024910.anchor (n : ℕ) (hn : 1 ≤ n) : A024910 n = (Nat.nth (fun k => (9 * k - 2).Prime) (n - 1) : ℤ)` in `Proof.A024.A024910`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -4728,7 +4728,7 @@ The definition of A024910 is `verified`: an anchor theorem with a hand-written p
 
 `ceil(p?[9*n-2]/9)`
 
-The canonical program, it is in `Seq.B000.C005`.
+The canonical program, it is in `Seq.B000.C006`.
 -/
 
 namespace A024910
@@ -6660,7 +6660,7 @@ end A024914
 /-!
 # A024916: a(n) = Sum_{k=1..n} k*floor(n/k); also Sum_{k=1..n} sigma(k) where sigma(n) = sum of divisors of n (A000203).
 
-The programs for A024916, the canonical program `A024916.P288223747059110690` is in `Seq.B000.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A024916 has offset 1).
+The programs for A024916, the canonical program `A024916.P288223747059110690` is in `Seq.B000.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A024916 has offset 1).
 
 The definition of A024916 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `∑{#}[n, (#+1)*floor((n+1)/(#+1))]` (program `A024916.P288223747059110690`, by `A024916.P288223747059110690.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -6841,7 +6841,7 @@ end A024916
 
 `∑{#}[n, (#+1)*floor((n+1)/(#+1))]`
 
-The canonical program, it is in `Seq.B000.C005`.
+The canonical program, it is in `Seq.B000.C006`.
 -/
 
 namespace A024916

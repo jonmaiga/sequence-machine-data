@@ -6134,17 +6134,25 @@ end A093352.P13351941410053460440
 /-!
 # A093353: a(n) = (n + (n mod 2))*(n + 1)/2.
 
-The programs for A093353, the canonical program `A093353.P3260188406593260230` is in `Seq.B000.C017`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A093353 has offset 0).
+The programs for A093353, the canonical program `A093353.P5770451489536427532` is in `Seq.B000.C017`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A093353 has offset 0).
 
-The definition of A093353 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A093353 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A093353.anchor (n : ℕ) : (A093353 n : ℚ) = (((n + n % 2) * (n + 1) : ℕ) : ℚ) / 2` in `Proof.A093.A093353`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A093353.P3260188406593260230
 
 `(n+1)*floor((n+1)/2)`
-
-The canonical program, it is in `Seq.B000.C017`.
 -/
+
+namespace A093353.P3260188406593260230
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (n + 1 : ℤ) * ⌊(n + 1 : ℚ) / 2⌋
+
+end
+
+end A093353.P3260188406593260230
 
 namespace A093353
 
@@ -6152,28 +6160,14 @@ namespace A093353
 def P3260188406593260230.Spec : Prop :=
   ∀ n, P3260188406593260230.a n = A093353 n
 
-theorem P3260188406593260230.correct : P3260188406593260230.Spec := by
-  intro n
-  simp only [A093353]
-
 end A093353
 
 /-! ## A093353.P5770451489536427532
 
 `(n+n%2)*(n+1)/2`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C017`.
 -/
-
-namespace A093353.P5770451489536427532
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (((n + n % 2) * (n + 1) : ℕ) : ℚ) / 2
-
-end
-
-end A093353.P5770451489536427532
 
 namespace A093353
 

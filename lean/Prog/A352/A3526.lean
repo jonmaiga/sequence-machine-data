@@ -3963,7 +3963,7 @@ end A352658.P16706719922273865830
 
 The programs for A352659, the canonical program `A352659.P3834559574112007284` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A352659 has offset 0).
 
-The definition of A352659 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A352659 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A352659.anchor (n : ℕ) : (A352659 n : ℚ) = (Nat.factorial n : ℚ) * (∑ k ∈ Finset.range ((⌊(n : ℚ) / 3⌋ : ℤ) + 1).toNat, 1 / (Nat.factorial (3 * k) : ℚ))` in `Proof.A352.A352659`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A352659.P3834559574112007284
@@ -4113,7 +4113,7 @@ end A352659
 
 The programs for A352660, the canonical program `A352660.P5195237108390458905` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A352660 has offset 0).
 
-The definition of A352660 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A352660 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A352660.anchor (n : ℕ) : (A352660 n : ℚ) = (Nat.factorial n : ℚ) * (∑ k ∈ Finset.range ((⌊(n : ℚ) / 4⌋ : ℤ) + 1).toNat, 1 / (Nat.factorial (4 * k) : ℚ))` in `Proof.A352.A352660`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A352660.P5195237108390458905

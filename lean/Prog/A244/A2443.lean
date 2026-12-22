@@ -1993,7 +1993,7 @@ end A244316.P10885402625722126698
 /-!
 # A244317: n occurs A014138(n) times.
 
-The programs for A244317, the canonical program `A244317.P16462041930066927993` is in `Seq.B003.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A244317 has offset 0).
+The programs for A244317, the canonical program `A244317.P16462041930066927993` is in `Seq.B003.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A244317 has offset 0).
 
 The definition of A244317 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2002,7 +2002,7 @@ The definition of A244317 is `conjectured`: the Lean definition is a formula tha
 
 `fp[A294790(n)]`
 
-The canonical program, it is in `Seq.B003.C003`.
+The canonical program, it is in `Seq.B003.C004`.
 -/
 
 namespace A244317
@@ -2429,7 +2429,7 @@ end A244319.P11786799338147693079
 /-!
 # A244320: a(n) = n - A014420(n).
 
-The programs for A244320, the canonical program `A244320.P4637654026684033109` is in `Seq.B003.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A244320 has offset 0).
+The programs for A244320, the canonical program `A244320.P4637654026684033109` is in `Seq.B003.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A244320 has offset 0).
 
 The definition of A244320 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A014420, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -2438,7 +2438,7 @@ The definition of A244320 is `conditional`: the Lean definition is an OEIS formu
 
 `n-A014420(n)`
 
-The canonical program, it is in `Seq.B003.C003`.
+The canonical program, it is in `Seq.B003.C004`.
 -/
 
 namespace A244320

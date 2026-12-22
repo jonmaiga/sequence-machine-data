@@ -32,6 +32,7 @@ import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
+import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C037
@@ -8988,7 +8989,7 @@ end A213750
 /-!
 # A213751: Rectangular array: (row n) = b**c, where b(h) = 2*h-1, c(h) = n-1+h, n>=1, h>=1, and ** = convolution.
 
-The programs for A213751, the canonical program `A213751.P16813503874429268793` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A213751 has offset 1).
+The programs for A213751, the canonical program `A213751.P16813503874429268793` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A213751 has offset 1).
 
 The definition of A213751 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -8997,7 +8998,7 @@ The definition of A213751 is `conjectured`: the Lean definition is a formula tha
 
 `A104634(1+n)+A062707(n)`
 
-The canonical program, it is in `Seq.B001.C010`.
+The canonical program, it is in `Seq.B001.C009`.
 -/
 
 namespace A213751
@@ -9883,7 +9884,7 @@ end A213752
 /-!
 # A213754: Principal diagonal of the convolution array A213753.
 
-The programs for A213754, the canonical program `A213754.P8480363023296275666` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A213754 has offset 1).
+The programs for A213754, the canonical program `A213754.P8480363023296275666` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A213754 has offset 1).
 
 The definition of A213754 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 165 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -9892,7 +9893,7 @@ The definition of A213754 is `conjectured`: the Lean definition is a formula tha
 
 `Δ[A286778(n)-∑[n²]]`
 
-The canonical program, it is in `Seq.B001.C010`.
+The canonical program, it is in `Seq.B001.C009`.
 -/
 
 namespace A213754
@@ -10071,7 +10072,7 @@ end A213754
 /-!
 # A213755: Antidiagonal sums of the convolution array A213753.
 
-The programs for A213755, the canonical program `A213755.P14938991153294945988` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A213755 has offset 1).
+The programs for A213755, the canonical program `A213755.P14938991153294945988` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A213755 has offset 1).
 
 The definition of A213755 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 321 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -10080,7 +10081,7 @@ The definition of A213755 is `conjectured`: the Lean definition is a formula tha
 
 `∑[∑[A288038(n+1)-2*(n+1)]]`
 
-The canonical program, it is in `Seq.B001.C010`.
+The canonical program, it is in `Seq.B001.C009`.
 -/
 
 namespace A213755
@@ -10293,7 +10294,7 @@ end A213756
 /-!
 # A213757: Principal diagonal of the convolution array A213756.
 
-The programs for A213757, the canonical program `A213757.P16311074821919734922` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A213757 has offset 1).
+The programs for A213757, the canonical program `A213757.P16311074821919734922` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A213757 has offset 1).
 
 The definition of A213757 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 321 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -10302,7 +10303,7 @@ The definition of A213757 is `conjectured`: the Lean definition is a formula tha
 
 `∑[∑[Δ[A128135(n+2)]-6]]`
 
-The canonical program, it is in `Seq.B001.C010`.
+The canonical program, it is in `Seq.B001.C009`.
 -/
 
 namespace A213757
@@ -11241,7 +11242,7 @@ end A213759
 /-!
 # A213760: Antidiagonal sums of the convolution array A213783.
 
-The programs for A213760, the canonical program `A213760.P13577969311337118050` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A213760 has offset 1).
+The programs for A213760, the canonical program `A213760.P13577969311337118050` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A213760 has offset 1).
 
 The definition of A213760 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -11250,7 +11251,7 @@ The definition of A213760 is `conjectured`: the Lean definition is a formula tha
 
 `∑[∑[A093005(1+n)-A245288(n)]]`
 
-The canonical program, it is in `Seq.B001.C010`.
+The canonical program, it is in `Seq.B001.C009`.
 -/
 
 namespace A213760

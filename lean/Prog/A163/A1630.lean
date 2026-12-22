@@ -30,7 +30,6 @@ import Seq.B000.C032
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C036
-import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C041
@@ -3364,7 +3363,7 @@ end A163057
 /-!
 # A163058: Primes in A163057.
 
-The programs for A163058, the canonical program `A163058.P17793405762297747335` is in `Seq.B003.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A163058 has offset 1).
+The programs for A163058, the canonical program `A163058.P17793405762297747335` is in `Seq.B003.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A163058 has offset 1).
 
 The definition of A163058 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1004 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3373,7 +3372,7 @@ The definition of A163058 is `conjectured`: the Lean definition is a formula tha
 
 `p?[A163057(n+1)]`
 
-The canonical program, it is in `Seq.B003.C002`.
+The canonical program, it is in `Seq.B003.C003`.
 -/
 
 namespace A163058
@@ -6519,10 +6518,6 @@ namespace A163065
 /-- `A016116(2*n)*A178381(2*n+3)` -/
 def P18391950614876083119.Spec : Prop :=
   ∀ n, P18391950614876083119.a n = A163065 n
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P18391950614876083119.correct : P18391950614876083119.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A163065] [A163065.P18391950614876083119.a, A163065.P10231856712595889122.a] [A016116, A016116.P661627231399665482.a, A178381, A178381.P7048481444014556393.a]
 
 end A163065
 
@@ -10092,7 +10087,7 @@ end A163094.P17874318935225707325
 /-!
 # A163095: a(n) = A000788(n)^2.
 
-The programs for A163095, the canonical program `A163095.P4667298633254708483` is in `Seq.B003.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A163095 has offset 0).
+The programs for A163095, the canonical program `A163095.P4667298633254708483` is in `Seq.B003.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A163095 has offset 0).
 
 The definition of A163095 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A000788, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -10101,7 +10096,7 @@ The definition of A163095 is `conditional`: the Lean definition is an OEIS formu
 
 `A000788(n)²`
 
-The canonical program, it is in `Seq.B003.C002`.
+The canonical program, it is in `Seq.B003.C003`.
 -/
 
 namespace A163095

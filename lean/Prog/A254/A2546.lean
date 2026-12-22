@@ -54,7 +54,7 @@ import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
-import Seq.B001.C015
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -2058,17 +2058,25 @@ end A254618.P17672149454595686050
 /-!
 # A254619: a(n) = 4^n*(2*n + 1)!/n!.
 
-The programs for A254619, the canonical program `A254619.P15966439354140218939` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A254619 has offset 0).
+The programs for A254619, the canonical program `A254619.P8708076214448732758` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A254619 has offset 0).
 
-The definition of A254619 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A254619 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A254619.anchor (n : ℕ) : (A254619 n : ℚ) = (4 ^ n * Nat.factorial (2 * n + 1) : ℚ) / (Nat.factorial n : ℚ)` in `Proof.A254.A254619`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A254619.P15966439354140218939
 
 `8*(2*n+1)*a(n-1)` with `a(0)=1`
-
-The canonical program, it is in `Seq.B000.C039`.
 -/
+
+namespace A254619.P15966439354140218939
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  8 * (2 * n + 1) * a (n - 1)
+
+end
+
+end A254619.P15966439354140218939
 
 namespace A254619
 
@@ -2076,28 +2084,14 @@ namespace A254619
 def P15966439354140218939.Spec : Prop :=
   ∀ n, (P15966439354140218939.a n : ℤ) = A254619 n
 
-theorem P15966439354140218939.correct : P15966439354140218939.Spec := by
-  intro n
-  simp only [A254619]
-
 end A254619
 
 /-! ## A254619.P8708076214448732758
 
 `4^n*(2*n+1)!/n!`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C039`.
 -/
-
-namespace A254619.P8708076214448732758
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (4 ^ n * Nat.factorial (2 * n + 1) : ℚ) / (Nat.factorial n : ℚ)
-
-end
-
-end A254619.P8708076214448732758
 
 namespace A254619
 
@@ -2194,17 +2188,25 @@ end A254619
 /-!
 # A254620: a(n) = 9^n*(2*n + 1)!/n!.
 
-The programs for A254620, the canonical program `A254620.P11484436571754414942` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A254620 has offset 0).
+The programs for A254620, the canonical program `A254620.P6452054728418188076` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A254620 has offset 0).
 
-The definition of A254620 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A254620 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A254620.anchor (n : ℕ) : (A254620 n : ℚ) = (9 ^ n * Nat.factorial (2 * n + 1) : ℚ) / (Nat.factorial n : ℚ)` in `Proof.A254.A254620`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A254620.P11484436571754414942
 
 `18*(2*n+1)*a(n-1)` with `a(0)=1`
-
-The canonical program, it is in `Seq.B000.C039`.
 -/
+
+namespace A254620.P11484436571754414942
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  18 * (2 * n + 1) * a (n - 1)
+
+end
+
+end A254620.P11484436571754414942
 
 namespace A254620
 
@@ -2212,28 +2214,14 @@ namespace A254620
 def P11484436571754414942.Spec : Prop :=
   ∀ n, (P11484436571754414942.a n : ℤ) = A254620 n
 
-theorem P11484436571754414942.correct : P11484436571754414942.Spec := by
-  intro n
-  simp only [A254620]
-
 end A254620
 
 /-! ## A254620.P6452054728418188076
 
 `9^n*(2*n+1)!/n!`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C039`.
 -/
-
-namespace A254620.P6452054728418188076
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (9 ^ n * Nat.factorial (2 * n + 1) : ℚ) / (Nat.factorial n : ℚ)
-
-end
-
-end A254620.P6452054728418188076
 
 namespace A254620
 
@@ -3768,7 +3756,7 @@ end A254631.P15497234185237037082
 /-!
 # A254632: Triangle read by rows, T(n, k) = 4^n*[x^k]hypergeometric([3/2, -n], [3], -x), n>=0, 0<=k<=n.
 
-The programs for A254632, the canonical program `A254632.P3228446956241715925` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A254632 has offset 0).
+The programs for A254632, the canonical program `A254632.P3228446956241715925` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A254632 has offset 0).
 
 The definition of A254632 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3777,7 +3765,7 @@ The definition of A254632 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `4^(row(n)-col(n))*C(row(n), col(n))*A000108(col(n)+1)`
 
-The canonical program, it is in `Seq.B001.C011`.
+The canonical program, it is in `Seq.B001.C010`.
 -/
 
 namespace A254632
@@ -3890,7 +3878,7 @@ end A254632
 /-!
 # A254633: a(n) = 16^n*[x^n]hypergeometric([3/2, -2*n], [3], -x).
 
-The programs for A254633, the canonical program `A254633.P6403475487283811037` is in `Seq.B003.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A254633 has offset 0).
+The programs for A254633, the canonical program `A254633.P6403475487283811037` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A254633 has offset 0).
 
 The definition of A254633 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3922,7 +3910,7 @@ end A254633
 
 `4^n*A172392(n)`
 
-The canonical program, it is in `Seq.B003.C004`.
+The canonical program, it is in `Seq.B001.C010`.
 -/
 
 namespace A254633

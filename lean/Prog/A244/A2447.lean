@@ -2954,7 +2954,7 @@ end A244736
 /-!
 # A244737: Numbers k such that (prime(k) mod 5) is odd.
 
-The programs for A244737, the canonical program `A244737.P1957845354810666174` is in `Seq.B003.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A244737 has offset 1).
+The programs for A244737, the canonical program `A244737.P1957845354810666174` is in `Seq.B003.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A244737 has offset 1).
 
 The definition of A244737 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 5000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3020,7 +3020,7 @@ end A244737
 
 `lt[A005097(n+1)%5, 2]+2`
 
-The canonical program, it is in `Seq.B003.C003`.
+The canonical program, it is in `Seq.B003.C004`.
 -/
 
 namespace A244737

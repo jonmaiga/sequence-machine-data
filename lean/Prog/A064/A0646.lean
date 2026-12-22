@@ -23,6 +23,7 @@ import Seq.B000.C021
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C025
+import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
@@ -5232,7 +5233,7 @@ end A064632.P6325545676408655701
 
 The programs for A064633, the canonical program `A064633.P13094384076149203170` is in `Seq.B000.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A064633 has offset 0).
 
-The definition of A064633 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A064633 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A064633.anchor (n : ℕ) : (A064633 n : ℚ) = (3 ^ n * Nat.factorial n * Nat.factorial (n + 2) : ℚ) / 2` in `Proof.A064.A064633`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A064633.P13094384076149203170

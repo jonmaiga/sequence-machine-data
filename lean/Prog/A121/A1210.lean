@@ -43,7 +43,6 @@ import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C005
-import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C010
@@ -1789,7 +1788,7 @@ end A121022
 /-!
 # A121023: Multiples of 3 containing a 3 in their decimal representation.
 
-The programs for A121023, the canonical program `A121023.P14288287031024909193` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A121023 has offset 1).
+The programs for A121023, the canonical program `A121023.P14288287031024909193` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A121023 has offset 1).
 
 The definition of A121023 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 3334 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1798,7 +1797,7 @@ The definition of A121023 is `conjectured`: the Lean definition is a formula tha
 
 `A011533(1+3*n)`
 
-The canonical program, it is in `Seq.B001.C006`.
+The canonical program, it is in `Seq.B001.C005`.
 -/
 
 namespace A121023
@@ -6263,7 +6262,7 @@ end A121055.P3586373369213094034
 /-!
 # A121057: Triangle read by rows: T(n,m) = prime(n)^m*(prime(n) - 1)/2, 1 <= m <= n.
 
-The programs for A121057, the canonical program `A121057.P4166192659528076731` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A121057 has offset 1).
+The programs for A121057, the canonical program `A121057.P4166192659528076731` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A121057 has offset 1).
 
 The definition of A121057 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -6272,7 +6271,7 @@ The definition of A121057 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A000040(row(n)+1)^(col(n)+1)*(A000040(row(n)+1)-1)/2`
 
-The canonical program, it is in `Seq.B001.C006`.
+The canonical program, it is in `Seq.B001.C005`.
 -/
 
 namespace A121057
@@ -6309,7 +6308,7 @@ end A121057
 /-!
 # A121058: Positive integers x such that x+d+1 is composite for all divisors d of x.
 
-The programs for A121058, the canonical program `A121058.P3211295042155491648` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A121058 has offset 1).
+The programs for A121058, the canonical program `A121058.P3211295042155491648` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A121058 has offset 1).
 
 The definition of A121058 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -6318,7 +6317,7 @@ The definition of A121058 is `conjectured`: the Lean definition is a formula tha
 
 `lt[∑{d}[n, A020639(n+1+#)], n]`
 
-The canonical program, it is in `Seq.B001.C006`.
+The canonical program, it is in `Seq.B001.C005`.
 -/
 
 namespace A121058

@@ -3626,10 +3626,6 @@ namespace A216241
 def P3825177662107831328.Spec : Prop :=
   ∀ n, P3825177662107831328.a n = A216241 n
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P3825177662107831328.correct : P3825177662107831328.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A216241] [A216241.P3825177662107831328.a, A216241.P11630865342568682381.a] [A016116, A016116.P661627231399665482.a, A336678, A336678.P4291911260104477670.a]
-
 end A216241
 
 /-! ## A216241.P2108361666357132613
@@ -6098,10 +6094,6 @@ namespace A216263
 def P11459587631840832533.Spec : Prop :=
   ∀ n, P11459587631840832533.a n = A216263 n
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P11459587631840832533.correct : P11459587631840832533.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A216263] [A216263.P11459587631840832533.a, A216263.P718383590417838761.a] [A099780, A099780.P3300022809467527779.a]
-
 end A216263
 
 /-! ## A216263.P8676406270710008223
@@ -6357,10 +6349,6 @@ namespace A216263
 def P15256282763527946578.Spec : Prop :=
   ∀ n, P15256282763527946578.a n = A216263 n
 
-/-- Found by the tactic `common_recurrence`. -/
-theorem P15256282763527946578.correct : P15256282763527946578.Spec := by
-  sequence_tactic Tactics.common_recurrence [A216263] [A216263.P15256282763527946578.f1, A216263.P15256282763527946578.a, A216263.P718383590417838761.a] [A052530, A052530.P4486985900610601816.a, A099780, A099780.P3300022809467527779.a] {expansion := "canonical", numerator := [1], denominator := [1, -6, 9, -2], common := [1, -7, 15, -11, 2], part := [1, -6, 9, -2], cofactor := [1, -1], base := 4, partial_sum := 1, terms := [[[0, 0], [1, -4, 1], [1, -2], 1, 0, [2, 1, 2]], [[0, 0, 0], [1, -6, 9, -2], [1], 0, 0, [3, 1, 2, 3]]]}
-
 end A216263
 
 /-! ## A216263.P874767239938047077
@@ -6413,10 +6401,6 @@ namespace A216263
 /-- `∑[A099780(n+1)-A000079(n+1)]` -/
 def P11685173842311614156.Spec : Prop :=
   ∀ n, P11685173842311614156.a n = A216263 n
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P11685173842311614156.correct : P11685173842311614156.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A216263] [A216263.P11685173842311614156.f1, A216263.P11685173842311614156.a, A216263.P718383590417838761.a] [A000079, A000079.P10855139691139572931.a, A099780, A099780.P3300022809467527779.a]
 
 end A216263
 
@@ -7091,10 +7075,6 @@ namespace A216271
 def P3358970684585026163.Spec : Prop :=
   ∀ n, P3358970684585026163.a n = A216271 n
 
-/-- Found by the tactic `common_recurrence`. -/
-theorem P3358970684585026163.correct : P3358970684585026163.Spec := by
-  sequence_tactic Tactics.common_recurrence [A216271] [A216271.P3358970684585026163.a, A216271.P5512590866456044048.a] [A099780, A099780.P3300022809467527779.a] {expansion := "canonical", numerator := [1, -1], denominator := [1, -6, 9, -2], common := [1, -6, 9, -2], part := [1, -6, 9, -2], cofactor := [1], base := 3, partial_sum := 0, terms := [[[0, 0, 0], [1, -6, 9, -2], [1], 1, 0, [3, 1, 2, 3]]]}
-
 end A216271
 
 /-! ## A216271.P11423851748380110994
@@ -7265,10 +7245,6 @@ namespace A216271
 def P5232774322040676539.Spec : Prop :=
   ∀ n, P5232774322040676539.a n = A216271 n
 
-/-- Found by the tactic `common_recurrence`. -/
-theorem P5232774322040676539.correct : P5232774322040676539.Spec := by
-  sequence_tactic Tactics.common_recurrence [A216271] [A216271.P5232774322040676539.a, A216271.P5512590866456044048.a] [A052530, A052530.P4486985900610601816.a, A099780, A099780.P3300022809467527779.a] {expansion := "canonical", numerator := [1, -1], denominator := [1, -6, 9, -2], common := [1, -6, 9, -2], part := [1, -6, 9, -2], cofactor := [1], base := 3, partial_sum := 0, terms := [[[0, 0], [1, -4, 1], [1, -2], 1, 0, [2, 1, 2]], [[0, 0, 0], [1, -6, 9, -2], [1], 0, 0, [3, 1, 2, 3]]]}
-
 end A216271
 
 /-! ## A216271.P3425821863903780758
@@ -7324,10 +7300,6 @@ namespace A216271
 /-- `∑[Δ[A099780(n)]-A000079(n)]` -/
 def P10188753813855166462.Spec : Prop :=
   ∀ n, P10188753813855166462.a n = A216271 n
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P10188753813855166462.correct : P10188753813855166462.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A216271] [A216271.P10188753813855166462.f2, A216271.P10188753813855166462.f1, A216271.P10188753813855166462.a, A216271.P5512590866456044048.a] [A000079, A000079.P10855139691139572931.a, A099780, A099780.P3300022809467527779.a]
 
 end A216271
 
@@ -7410,10 +7382,6 @@ namespace A216271
 /-- `Δ[A001835(n+1)]-A099780(n)` -/
 def P1739607081476661048.Spec : Prop :=
   ∀ n, P1739607081476661048.a n = A216271 n
-
-/-- Found by the tactic `common_recurrence`. -/
-theorem P1739607081476661048.correct : P1739607081476661048.Spec := by
-  sequence_tactic Tactics.common_recurrence [A216271] [A216271.P1739607081476661048.f1, A216271.P1739607081476661048.a, A216271.P5512590866456044048.a] [A001835, A001835.P17952656133348368422.a, A099780, A099780.P3300022809467527779.a] {expansion := "canonical", numerator := [1, -1], denominator := [1, -6, 9, -2], common := [1, -6, 9, -2], part := [1, -6, 9, -2], cofactor := [1], base := 3, partial_sum := 0, terms := [[[0, 0], [1, -4, 1], [1, -2], 1, 0, [2, 1, 2]], [[0, 0], [1, -4, 1], [1, -2], 2, 0, [2, 1, 2]], [[0, 0, 0], [1, -6, 9, -2], [1], 0, 0, [3, 1, 2, 3]]]}
 
 end A216271
 

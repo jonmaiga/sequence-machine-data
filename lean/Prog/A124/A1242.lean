@@ -26,7 +26,7 @@ import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
-import Seq.B000.C030
+import Seq.B000.C031
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
@@ -7223,7 +7223,7 @@ end A124270
 
 The programs for A124271, the canonical program `A124271.P17610740576468294974` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A124271 has offset 1).
 
-The definition of A124271 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A124271 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A124271.anchor (n : ℕ) : (A124271 (n + 1) : ℚ) = ∑ k ∈ Finset.range (n + 1), (A000040 (k + 1) ^ (n + 1) - 1 : ℚ) / (A000040 (k + 1) - 1 : ℚ)` in `Proof.A124.A124271`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A124271.P17610740576468294974

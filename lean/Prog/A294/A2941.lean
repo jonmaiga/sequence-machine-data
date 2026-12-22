@@ -40,7 +40,6 @@ import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
-import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B001.C000
@@ -10951,7 +10950,7 @@ end A294192.P1142219022518065778
 /-!
 # A294193: a(n) = sum of integers between n!+1 and (n+1)!.
 
-The programs for A294193, the canonical program `A294193.P17962944169664122984` is in `Seq.B002.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A294193 has offset 0).
+The programs for A294193, the canonical program `A294193.P17962944169664122984` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A294193 has offset 0).
 
 The definition of A294193 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -10983,7 +10982,7 @@ end A294193
 
 `A055555(n+1)-A055555(n)`
 
-The canonical program, it is in `Seq.B002.C006`.
+The canonical program, it is in `Seq.B001.C012`.
 -/
 
 namespace A294193
@@ -11021,10 +11020,6 @@ namespace A294193
 /-- `Δ[C(1+n!, 2)]` -/
 def P2530079285982219048.Spec : Prop :=
   ∀ n, P2530079285982219048.a n = A294193 n
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P2530079285982219048.correct : P2530079285982219048.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A294193] [A294193.P2530079285982219048.f1, A294193.P2530079285982219048.a, A294193.P17962944169664122984.a] [A055555, A055555.P16369070575649091683.a, A000142, A000142.P3272619076580183195.a, A000217, A000217.P10269402890581615239.a]
 
 end A294193
 

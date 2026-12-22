@@ -9865,7 +9865,7 @@ end A037255
 
 The programs for A037256, the canonical program `A037256.P15091177249955718764` is in `Seq.B000.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A037256 has offset 0).
 
-The definition of A037256 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A037256 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A037256.anchor (n : ℕ) : (A037256 n : ℚ) = (Nat.factorial n : ℚ) * (∑ k ∈ Finset.range (((n : ℤ) - 1 : ℤ) + 1).toNat, (((n : ℤ) - (k : ℤ)) * (-2) ^ k : ℚ) / (Nat.factorial (k + 1) : ℚ))` in `Proof.A037.A037256`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A037256.P15091177249955718764

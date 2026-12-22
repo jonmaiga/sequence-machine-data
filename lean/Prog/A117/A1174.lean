@@ -5174,7 +5174,7 @@ end A117447
 /-!
 # A117448: Diagonal sums of number triangle A117446.
 
-The programs for A117448, the canonical program `A117448.P5594489001857009874` is in `Seq.B000.C020`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A117448 has offset 0).
+The programs for A117448, the canonical program `A117448.P5594489001857009874` is in `Seq.B000.C021`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A117448 has offset 0).
 
 The definition of A117448 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1594 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -5183,7 +5183,7 @@ The definition of A117448 is `conjectured`: the Lean definition is a formula tha
 
 `floor(sqrt((n+1)%6))-a(n-1)` with `a(0)=1`
 
-The canonical program, it is in `Seq.B000.C020`.
+The canonical program, it is in `Seq.B000.C021`.
 -/
 
 namespace A117448
@@ -5449,7 +5449,7 @@ end A117449.P15806182751932768003
 /-!
 # A117450: Expansion of (1-x+x^2+x^5)/((1-x)^2*(1-x^5)).
 
-The programs for A117450, the canonical program `A117450.P9816735927536814409` is in `Seq.B000.C020`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A117450 has offset 0).
+The programs for A117450, the canonical program `A117450.P9816735927536814409` is in `Seq.B000.C021`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A117450 has offset 0).
 
 The definition of A117450 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ogf((1-x+x^2+x^5)/(1-2x+x^2-x^5+2x^6-x^7))` (program `A117450.P9816735927536814409`, by `A117450.P9816735927536814409.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -5458,7 +5458,7 @@ The definition of A117450 is `verified`: the Lean definition is proven equivalen
 
 `ogf((1-x+x^2+x^5)/(1-2x+x^2-x^5+2x^6-x^7))`
 
-The canonical program, it is in `Seq.B000.C020`.
+The canonical program, it is in `Seq.B000.C021`.
 -/
 
 namespace A117450
@@ -5878,7 +5878,7 @@ end A117450
 /-!
 # A117451: Expansion of (1-x+x^2+x^5)/((1-x)*(1-x^5)).
 
-The programs for A117451, the canonical program `A117451.P332678875958734587` is in `Seq.B000.C020`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A117451 has offset 0).
+The programs for A117451, the canonical program `A117451.P332678875958734587` is in `Seq.B000.C021`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A117451 has offset 0).
 
 The definition of A117451 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ogf((1-x+x^2+x^5)/(1-x-x^5+x^6))` (program `A117451.P332678875958734587`, by `A117451.P332678875958734587.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -5887,7 +5887,7 @@ The definition of A117451 is `verified`: the Lean definition is proven equivalen
 
 `ogf((1-x+x^2+x^5)/(1-x-x^5+x^6))`
 
-The canonical program, it is in `Seq.B000.C020`.
+The canonical program, it is in `Seq.B000.C021`.
 -/
 
 namespace A117451
@@ -6317,7 +6317,7 @@ end A117451
 /-!
 # A117452: Periodic {2, -1, 1, 0, 0} - 0^n.
 
-The programs for A117452, the canonical program `A117452.P8693817658150513441` is in `Seq.B000.C020`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A117452 has offset 0).
+The programs for A117452, the canonical program `A117452.P8693817658150513441` is in `Seq.B000.C021`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A117452 has offset 0).
 
 The definition of A117452 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -6326,7 +6326,7 @@ The definition of A117452 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1-x+x^2+x^5)/(1-x^5))`
 
-The canonical program, it is in `Seq.B000.C020`.
+The canonical program, it is in `Seq.B000.C021`.
 -/
 
 namespace A117452
@@ -7160,7 +7160,7 @@ end A117464.P9289101908434331209
 /-!
 # A117465: Denominator of -16/((n+2)*n*(n-2)*(n-4)).
 
-The programs for A117465, the canonical program `A117465.P16487617804321954159` is in `Seq.B000.C020`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A117465 has offset 1).
+The programs for A117465, the canonical program `A117465.P16487617804321954159` is in `Seq.B000.C021`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A117465 has offset 1).
 
 The definition of A117465 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -7169,7 +7169,7 @@ The definition of A117465 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((9-30x^2+120x^4+24x^5+480x^6-315x^8+150x^10-30x^12)/(1-5x^2+10x^4-10x^6+5x^8-x^10))`
 
-The canonical program, it is in `Seq.B000.C020`.
+The canonical program, it is in `Seq.B000.C021`.
 -/
 
 namespace A117465
@@ -7697,7 +7697,7 @@ end A117471.P16769963736170649911
 /-!
 # A117472: Values of c in a^2 + b^2 = c^2, where b - a = 17 and gcd(a,b,c)=1.
 
-The programs for A117472, the canonical program `A117472.P8209652946633525889` is in `Seq.B000.C020`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A117472 has offset 1).
+The programs for A117472, the canonical program `A117472.P8209652946633525889` is in `Seq.B000.C021`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A117472 has offset 1).
 
 The definition of A117472 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -7706,7 +7706,7 @@ The definition of A117472 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((25+53x-13x^2-13x^3)/(1-6x^2+x^4))`
 
-The canonical program, it is in `Seq.B000.C020`.
+The canonical program, it is in `Seq.B000.C021`.
 -/
 
 namespace A117472
@@ -7826,7 +7826,7 @@ end A117472
 /-!
 # A117473: The values of 'a' in a^2 + b^2 = c^2, where b - a = 17 and gcd(a, b, c) = 1.
 
-The programs for A117473, the canonical program `A117473.P1158169075622179175` is in `Seq.B000.C020`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A117473 has offset 1).
+The programs for A117473, the canonical program `A117473.P1158169075622179175` is in `Seq.B000.C021`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A117473 has offset 1).
 
 The definition of A117473 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -7835,7 +7835,7 @@ The definition of A117473 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `6*a(n-2)-a(n-4)+34` with `a(0)=7, a(1)=28, a(2)=88, a(3)=207, a(4)=555`
 
-The canonical program, it is in `Seq.B000.C020`.
+The canonical program, it is in `Seq.B000.C021`.
 -/
 
 namespace A117473

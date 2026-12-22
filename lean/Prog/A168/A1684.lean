@@ -17533,7 +17533,7 @@ end A168492.P15296737043953392142
 
 The programs for A168493, the canonical program `A168493.P16909772803698968531` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A168493 has offset 0).
 
-The definition of A168493 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A168493 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A168493.anchor (n : ℕ) : (A168493 n : ℚ) = (3 : ℚ) ^ (⌊(n ^ 2 : ℚ) / 2⌋ : ℤ)` in `Proof.A168.A168493`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A168493.P16909772803698968531
@@ -17711,7 +17711,7 @@ end A168494.P7308834854653216677
 
 The programs for A168495, the canonical program `A168495.P15465610623800476770` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A168495 has offset 0).
 
-The definition of A168495 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A168495 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A168495.anchor (n : ℕ) : (A168495 n : ℚ) = (3 : ℚ) ^ (⌊(n ^ 2 : ℚ) / 3⌋ : ℤ)` in `Proof.A168.A168495`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A168495.P15465610623800476770

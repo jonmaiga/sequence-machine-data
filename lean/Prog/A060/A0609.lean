@@ -44,7 +44,7 @@ import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C048
-import Seq.B000.C049
+import Seq.B000.C050
 import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
@@ -5483,7 +5483,7 @@ end A060938.P12196417027765085732
 /-!
 # A060939: a(n) = (Sum of the first n primes) + n.
 
-The programs for A060939, the canonical program `A060939.P1241768612471461444` is in `Seq.B003.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A060939 has offset 1).
+The programs for A060939, the canonical program `A060939.P1241768612471461444` is in `Seq.B003.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A060939 has offset 1).
 
 The definition of A060939 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -5492,7 +5492,7 @@ The definition of A060939 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A007504(n+1)+n+1`
 
-The canonical program, it is in `Seq.B003.C000`.
+The canonical program, it is in `Seq.B003.C001`.
 -/
 
 namespace A060939
@@ -8620,7 +8620,7 @@ end A060967
 /-!
 # A060968: Number of solutions to x^2 + y^2 == 1 (mod n).
 
-The programs for A060968, the canonical program `A060968.P17331185296749833849` is in `Seq.B003.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A060968 has offset 1).
+The programs for A060968, the canonical program `A060968.P17331185296749833849` is in `Seq.B003.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A060968 has offset 1).
 
 The definition of A060968 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -8675,7 +8675,7 @@ end A060968
 
 `A177704(n)*A395768(n+1)`
 
-The canonical program, it is in `Seq.B003.C000`.
+The canonical program, it is in `Seq.B003.C001`.
 -/
 
 namespace A060968

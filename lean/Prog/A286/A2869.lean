@@ -2135,7 +2135,7 @@ end A286906.P15941348643804209536
 /-!
 # A286907: {0->00,1->01}-transform of the Sturmian word A080764.
 
-The programs for A286907, the canonical program `A286907.P8258803295073410708` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A286907 has offset 1).
+The programs for A286907, the canonical program `A286907.P8258803295073410708` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A286907 has offset 1).
 
 The definition of A286907 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2249,7 +2249,7 @@ end A286907
 
 `and(n, A080764(floor(n/2)))`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C011`.
 -/
 
 namespace A286907
@@ -5841,7 +5841,7 @@ end A286925
 /-!
 # A286926: Positions of 0 in A286925; complement of A286927.
 
-The programs for A286926, the canonical program `A286926.P4754940036988776719` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A286926 has offset 1).
+The programs for A286926, the canonical program `A286926.P4754940036988776719` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A286926 has offset 1).
 
 The definition of A286926 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -6133,7 +6133,7 @@ end A286926
 
 `∑[A144611(n+1)+A144611(n)]`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C011`.
 -/
 
 namespace A286926
@@ -6364,7 +6364,7 @@ end A286926
 /-!
 # A286927: Positions of 1 in A286925; complement of A286926.
 
-The programs for A286927, the canonical program `A286927.P17246180618763280689` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A286927 has offset 1).
+The programs for A286927, the canonical program `A286927.P17246180618763280689` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A286927 has offset 1).
 
 The definition of A286927 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -6373,7 +6373,7 @@ The definition of A286927 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `2*A001952(n+1)`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C011`.
 -/
 
 namespace A286927
@@ -11077,7 +11077,7 @@ end A286986
 /-!
 # A286987: {111->1}-transform of the Sturmian word A080764.
 
-The programs for A286987, the canonical program `A286987.P16803975928135307818` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A286987 has offset 1).
+The programs for A286987, the canonical program `A286987.P16803975928135307818` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A286987 has offset 1).
 
 The definition of A286987 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -11113,7 +11113,7 @@ end A286987
 
 `Δ[fp[A286989(n+1)]]`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C011`.
 -/
 
 namespace A286987
@@ -11265,7 +11265,7 @@ end A286987
 /-!
 # A286988: Positions of 0 in A286987; complement of A286989.
 
-The programs for A286988, the canonical program `A286988.P18403024785931774095` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A286988 has offset 1).
+The programs for A286988, the canonical program `A286988.P18403024785931774095` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A286988 has offset 1).
 
 The definition of A286988 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -11382,7 +11382,7 @@ end A286988
 
 `∑[Δ[A195176(n)]+1]`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C011`.
 -/
 
 namespace A286988
@@ -13182,7 +13182,7 @@ end A286992
 /-!
 # A286993: {0->000, 111->1}-transform of the Sturmian word A080764.
 
-The programs for A286993, the canonical program `A286993.P4314425597877776517` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A286993 has offset 1).
+The programs for A286993, the canonical program `A286993.P4314425597877776517` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A286993 has offset 1).
 
 The definition of A286993 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -13191,7 +13191,7 @@ The definition of A286993 is `conjectured`: the Lean definition is a formula tha
 
 `Δ[fp[A286995(n+1)]]`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C011`.
 -/
 
 namespace A286993
@@ -13304,7 +13304,7 @@ end A286993
 /-!
 # A286994: Positions of 0 in A286993; complement of A286995.
 
-The programs for A286994, the canonical program `A286994.P1062580341009753336` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A286994 has offset 1).
+The programs for A286994, the canonical program `A286994.P1062580341009753336` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A286994 has offset 1).
 
 The definition of A286994 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -13370,7 +13370,7 @@ end A286994
 
 `n+1+A195176(A008620(n))`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C011`.
 -/
 
 namespace A286994

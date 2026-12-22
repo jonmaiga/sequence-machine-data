@@ -28,6 +28,7 @@ import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
+import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
@@ -1525,10 +1526,6 @@ namespace A005418
 /-- `(A000079(n)+A060546(n))/2` -/
 def P9604317211166260698.Spec : Prop :=
   ∀ n, P9604317211166260698.a n = (A005418 (n + 1) : ℚ)
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P9604317211166260698.correct : P9604317211166260698.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A005418] [A005418.P9604317211166260698.a, A005418.P8346751238457652040.a] [A000079, A000079.P10855139691139572931.a, A060546, A060546.P1654444225821562750.a, A016116, A016116.P661627231399665482.a]
 
 end A005418
 
@@ -7710,17 +7707,25 @@ end A005458.P13727966704808327913
 /-!
 # A005460: a(n) = (3*n+4)*(n+3)!/24.
 
-The programs for A005460, the canonical program `A005460.P5868538651287863130` is in `Seq.B001.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A005460 has offset 0).
+The programs for A005460, the canonical program `A005460.P17836548577723515684` is in `Seq.B000.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A005460 has offset 0).
 
-The definition of A005460 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A005460 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A005460.anchor (n : ℕ) : (A005460 n : ℚ) = ((3 * n + 4) * Nat.factorial (n + 3) : ℚ) / 24` in `Proof.A005.A005460`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A005460.P5868538651287863130
 
 `n!*A001296(n+1)`
-
-The canonical program, it is in `Seq.B001.C000`.
 -/
+
+namespace A005460.P5868538651287863130
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (Nat.factorial n : ℤ) * A001296 (n + 1)
+
+end
+
+end A005460.P5868538651287863130
 
 namespace A005460
 
@@ -7728,28 +7733,14 @@ namespace A005460
 def P5868538651287863130.Spec : Prop :=
   ∀ n, P5868538651287863130.a n = A005460 n
 
-theorem P5868538651287863130.correct : P5868538651287863130.Spec := by
-  intro n
-  simp only [A005460]
-
 end A005460
 
 /-! ## A005460.P17836548577723515684
 
 `(3*n+4)*(n+3)!/24`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C001`.
 -/
-
-namespace A005460.P17836548577723515684
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ((3 * n + 4) * Nat.factorial (n + 3) : ℚ) / 24
-
-end
-
-end A005460.P17836548577723515684
 
 namespace A005460
 
@@ -7924,10 +7915,6 @@ namespace A005460
 /-- `A000142(n)*A001296(n+1)` -/
 def P2256670815247794286.Spec : Prop :=
   ∀ n, P2256670815247794286.a n = A005460 n
-
-/-- Found by the tactic `offset_window_closers`. -/
-theorem P2256670815247794286.correct : P2256670815247794286.Spec := by
-  sequence_tactic Tactics.offset_window_closers [A005460] [A005460.P2256670815247794286.a, A005460.P5868538651287863130.a] []
 
 end A005460
 

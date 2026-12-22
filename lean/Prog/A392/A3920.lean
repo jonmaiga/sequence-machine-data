@@ -29,6 +29,7 @@ import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C034
 import Seq.B000.C035
+import Seq.B000.C036
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C042
@@ -4566,27 +4567,31 @@ end A392040.P1121509085298292349
 /-!
 # A392042: a(n) = Sum_{k=0..floor(n/3)} 2^k * 3^(n-3*k) * binomial(k,3*(n-3*k)).
 
-The programs for A392042, the canonical program `A392042.P4313322309876102670` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A392042 has offset 0).
+The programs for A392042, the canonical program `A392042.P5322131813692174804` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A392042 has offset 0).
 
-The definition of A392042 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A392042 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A392042.anchor (n : ℕ) : (A392042 n : ℚ) = ∑ k ∈ Finset.range ((⌊(n : ℚ) / 3⌋ : ℤ) + 1).toNat, (2 ^ k : ℚ) * (3 : ℚ) ^ ((n : ℤ) - (3 * k : ℤ) : ℤ) * (Nat.choose k (3 * ((n : ℤ) - (3 * k : ℤ))).toNat : ℚ)` in `Proof.A392.A392042`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A392042.P4313322309876102670
 
 `6*a(n-3)-12*a(n-6)+8*a(n-9)+24*a(n-10)` with `a(0)=1, a(1)=0, a(2)=0, a(3)=2, a(4)=0, a(5)=0, a(6)=4, a(7)=0, a(8)=0, a(9)=8`
-
-The canonical program, it is in `Seq.B000.C052`.
 -/
+
+namespace A392042.P4313322309876102670
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 0, 0, 2, 0, 0, 4, 0, 0, 8] fun n a =>
+  6 * a (n - 3) - 12 * a (n - 6) + 8 * a (n - 9) + 24 * a (n - 10)
+
+end
+
+end A392042.P4313322309876102670
 
 namespace A392042
 
 /-- `6*a(n-3)-12*a(n-6)+8*a(n-9)+24*a(n-10)` -/
 def P4313322309876102670.Spec : Prop :=
   ∀ n, P4313322309876102670.a n = A392042 n
-
-theorem P4313322309876102670.correct : P4313322309876102670.Spec := by
-  intro n
-  simp only [A392042]
 
 end A392042
 
@@ -4611,31 +4616,14 @@ namespace A392042
 def P16142609870498748261.Spec : Prop :=
   ∀ n, P16142609870498748261.a n = A392042 n
 
-/-- Found by the tactic `generating_function`. -/
-theorem P16142609870498748261.correct : P16142609870498748261.Spec := by
-  sequence_tactic Tactics.generating_function [A392042] [A392042.P16142609870498748261.a, A392042.P4313322309876102670.a] [] {numerator := [1, 0, 0, -4, 0, 0, 4], denominator := [1, 0, 0, -6, 0, 0, 12, 0, 0, -8, -24], expansion := "program", seeds := 10, shifts := [3, 6, 9, 10], features := []}
-
 end A392042
 
 /-! ## A392042.P5322131813692174804
 
 `∑{#}[floor(n/3), 2^#*3^(n-3*#)*C(#, 3*(n-3*#))]`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C052`.
 -/
-
-namespace A392042.P5322131813692174804
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℚ) / 3⌋
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1).toNat, (2 ^ k : ℚ) * (3 : ℚ) ^ ((n : ℤ) - (3 * k : ℤ) : ℤ) * (Nat.choose k (3 * ((n : ℤ) - (3 * k : ℤ))).toNat : ℚ)
-
-end
-
-end A392042.P5322131813692174804
 
 namespace A392042
 
@@ -4650,7 +4638,7 @@ end A392042
 
 The programs for A392043, the canonical program `A392043.P5549059451558430750` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A392043 has offset 0).
 
-The definition of A392043 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A392043 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A392043.anchor (n : ℕ) : (A392043 n : ℚ) = ∑ k ∈ Finset.range ((⌊(n : ℚ) / 3⌋ : ℤ) + 1).toNat, ((k + 1) * 2 ^ k : ℚ) * (3 : ℚ) ^ ((n : ℤ) - (3 * k : ℤ) : ℤ) * (Nat.choose k (3 * ((n : ℤ) - (3 * k : ℤ))).toNat : ℚ)` in `Proof.A392.A392043`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A392043.P5549059451558430750
@@ -6892,17 +6880,25 @@ end A392072.P249598608100915399
 /-!
 # A392074: a(n) = Sum_{k=0..floor(n/3)} 2^k * 3^(n-3*k) * binomial(k,4*(n-3*k)).
 
-The programs for A392074, the canonical program `A392074.P16278646405851700105` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A392074 has offset 0).
+The programs for A392074, the canonical program `A392074.P1874826503629238224` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A392074 has offset 0).
 
-The definition of A392074 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A392074 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A392074.anchor (n : ℕ) : (A392074 n : ℚ) = ∑ k ∈ Finset.range ((⌊(n : ℚ) / 3⌋ : ℤ) + 1).toNat, (2 ^ k : ℚ) * (3 : ℚ) ^ ((n : ℤ) - (3 * k : ℤ) : ℤ) * (Nat.choose k (4 * ((n : ℤ) - (3 * k : ℤ))).toNat : ℚ)` in `Proof.A392.A392074`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A392074.P16278646405851700105
 
 `ogf((1-6x^3+12x^6-8x^9)/(1-8x^3+24x^6-32x^9+16x^12-48x^13))`
-
-The canonical program, it is in `Seq.B000.C052`.
 -/
+
+namespace A392074.P16278646405851700105
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 0, 0, -6, 0, 0, 12, 0, 0, -8] [1, 0, 0, -8, 0, 0, 24, 0, 0, -32, 0, 0, 16, -48] n
+
+end
+
+end A392074.P16278646405851700105
 
 namespace A392074
 
@@ -6910,31 +6906,14 @@ namespace A392074
 def P16278646405851700105.Spec : Prop :=
   ∀ n, P16278646405851700105.a n = A392074 n
 
-theorem P16278646405851700105.correct : P16278646405851700105.Spec := by
-  intro n
-  simp only [A392074]
-
 end A392074
 
 /-! ## A392074.P1874826503629238224
 
 `∑{#}[floor(n/3), 2^#*3^(n-3*#)*C(#, 4*(n-3*#))]`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C052`.
 -/
-
-namespace A392074.P1874826503629238224
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℚ) / 3⌋
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1).toNat, (2 ^ k : ℚ) * (3 : ℚ) ^ ((n : ℤ) - (3 * k : ℤ) : ℤ) * (Nat.choose k (4 * ((n : ℤ) - (3 * k : ℤ))).toNat : ℚ)
-
-end
-
-end A392074.P1874826503629238224
 
 namespace A392074
 
@@ -6949,7 +6928,7 @@ end A392074
 
 The programs for A392075, the canonical program `A392075.P14081317142767377812` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A392075 has offset 0).
 
-The definition of A392075 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A392075 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A392075.anchor (n : ℕ) : (A392075 n : ℚ) = ∑ k ∈ Finset.range ((⌊(n : ℚ) / 3⌋ : ℤ) + 1).toNat, ((k + 1) * 2 ^ k : ℚ) * (3 : ℚ) ^ ((n : ℤ) - (3 * k : ℤ) : ℤ) * (Nat.choose k (4 * ((n : ℤ) - (3 * k : ℤ))).toNat : ℚ)` in `Proof.A392.A392075`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A392075.P14081317142767377812

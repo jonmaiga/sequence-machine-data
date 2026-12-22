@@ -9523,7 +9523,7 @@ end A162774.P2781223892472865279
 /-!
 # A162775: a(n) = A141042(n+1)/2.
 
-The programs for A162775, the canonical program `A162775.P15991706861221470785` is in `Seq.B003.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A162775 has offset 1).
+The programs for A162775, the canonical program `A162775.P15991706861221470785` is in `Seq.B003.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A162775 has offset 1).
 
 The definition of A162775 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -9532,7 +9532,7 @@ The definition of A162775 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A141042(n+2)/2`
 
-The canonical program, it is in `Seq.B003.C002`.
+The canonical program, it is in `Seq.B003.C003`.
 -/
 
 namespace A162775
@@ -10979,7 +10979,7 @@ end A162783
 /-!
 # A162784: a(n) = (A048883(n)+1)/2.
 
-The programs for A162784, the canonical program `A162784.P6167208712163994257` is in `Seq.B003.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A162784 has offset 0).
+The programs for A162784, the canonical program `A162784.P6167208712163994257` is in `Seq.B003.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A162784 has offset 0).
 
 The definition of A162784 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -10988,7 +10988,7 @@ The definition of A162784 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A151712(n)/2`
 
-The canonical program, it is in `Seq.B003.C002`.
+The canonical program, it is in `Seq.B003.C003`.
 -/
 
 namespace A162784

@@ -8769,10 +8769,6 @@ namespace A123357
 def P3644420325514473180.Spec : Prop :=
   ∀ n, P3644420325514473180.a n = A123357 n
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P3644420325514473180.correct : P3644420325514473180.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A123357] [A123357.P3644420325514473180.a, A123357.P1571050166145034866.a] [A007052, A007052.P1028179172353174515.a, A016116, A016116.P661627231399665482.a]
-
 end A123357
 
 /-! ## A123357.P4195202789656271535
@@ -10637,7 +10633,7 @@ end A123365
 
 The programs for A123367, the canonical program `A123367.P12920090617579708559` is in `Seq.B000.C021`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A123367 has offset 4).
 
-The definition of A123367 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A123367 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A123367.anchor (n : ℕ) : (A123367 (n + 4) : ℚ) = ((Nat.factorial (n + 4) : ℤ) - (2 ^ (n + 4) : ℤ) : ℚ) / 8` in `Proof.A123.A123367`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A123367.P12920090617579708559
@@ -11931,7 +11927,7 @@ end A123384
 
 The programs for A123385, the canonical program `A123385.P5413672517600473098` is in `Seq.B000.C021`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A123385 has offset 2).
 
-The definition of A123385 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A123385 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A123385.anchor (n : ℕ) : (A123385 (n + 2) : ℚ) = (Nat.factorial (n + 2) ^ 2 : ℚ) / 2` in `Proof.A123.A123385`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A123385.P5413672517600473098

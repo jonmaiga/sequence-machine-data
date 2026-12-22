@@ -3911,7 +3911,7 @@ end A065228
 
 The programs for A065236, the canonical program `A065236.P2191422335204547360` is in `Seq.B000.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A065236 has offset 0).
 
-The definition of A065236 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A065236 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A065236.anchor (n : ℕ) : (A065236 n : ℚ) = (Nat.factorial (4 * n) * Nat.factorial (n + 1) : ℚ) / (Nat.factorial (2 * n) : ℚ)` in `Proof.A065.A065236`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A065236.P2191422335204547360

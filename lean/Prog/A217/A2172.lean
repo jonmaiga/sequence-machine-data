@@ -102,7 +102,6 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
-import Tactics.Generated.unfold_ring
 import Tactics.common_recurrence
 import Tactics.generating_function
 import Tactics.unfold_references
@@ -3682,10 +3681,6 @@ namespace A217233
 def P18043440115929527245.Spec : Prop :=
   ∀ n, P18043440115929527245.a n = A217233 n
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P18043440115929527245.correct : P18043440115929527245.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A217233] [A217233.P18043440115929527245.a, A217233.P16953981567978296025.a] [A014113, A014113.P15218329138423502317.a, A099780, A099780.P3300022809467527779.a]
-
 end A217233
 
 /-! ## A217233.P11598022384644124698
@@ -6665,30 +6660,17 @@ end A217283.P13566596646650054988
 /-!
 # A217284: a(n) = Sum_{k=0..n} (n!/k!)^3.
 
-The programs for A217284, the canonical program `A217284.P3798004988318645130` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A217284 has offset 0).
+The programs for A217284, the canonical program `A217284.P2876918692382855189` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A217284 has offset 0).
 
-The definition of A217284 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A217284 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A217284.anchor (n : ℕ) : (A217284 n : ℚ) = ∑ k ∈ Finset.range (n + 1), ((Nat.factorial n : ℚ) / (Nat.factorial k : ℚ)) ^ 3` in `Proof.A217.A217284`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A217284.P2876918692382855189
 
 `∑{#}[n, (n!/#!)^3]`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C035`.
 -/
-
-namespace A217284.P2876918692382855189
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1), ((Nat.factorial n : ℚ) / (Nat.factorial k : ℚ)) ^ 3
-
-end
-
-end A217284.P2876918692382855189
 
 namespace A217284
 
@@ -6701,19 +6683,23 @@ end A217284
 /-! ## A217284.P3798004988318645130
 
 `n^3*a(n-1)+1` with `a(0)=1`
-
-The canonical program, it is in `Seq.B000.C035`.
 -/
+
+namespace A217284.P3798004988318645130
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  n ^ 3 * a (n - 1) + 1
+
+end
+
+end A217284.P3798004988318645130
 
 namespace A217284
 
 /-- `n^3*a(n-1)+1` -/
 def P3798004988318645130.Spec : Prop :=
   ∀ n, (P3798004988318645130.a n : ℤ) = A217284 n
-
-theorem P3798004988318645130.correct : P3798004988318645130.Spec := by
-  intro n
-  simp only [A217284]
 
 end A217284
 
@@ -6786,10 +6772,6 @@ namespace A217284
 /-- `n*n²*a(n-1)+1` -/
 def P16512362745200308937.Spec : Prop :=
   ∀ n, (P16512362745200308937.a n : ℤ) = A217284 n
-
-/-- Found by the tactic `unfold_ring`. -/
-theorem P16512362745200308937.correct : P16512362745200308937.Spec := by
-  sequence_tactic Tactics.unfold_ring [A217284] [A217284.P16512362745200308937.a, A217284.P3798004988318645130.a] []
 
 end A217284
 

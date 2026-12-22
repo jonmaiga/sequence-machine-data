@@ -47,7 +47,6 @@ import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C049
-import Seq.B000.C050
 import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
@@ -7887,10 +7886,6 @@ namespace A072251
 /-- `A072201(n+1)-A132314(4*n)` -/
 def P7274463831792372321.Spec : Prop :=
   ∀ n, P7274463831792372321.a n = A072251 n
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P7274463831792372321.correct : P7274463831792372321.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A072251] [A072251.P7274463831792372321.a, A072251.P4308487452525966764.a] [A072201, A072201.P16901063875416523831.a, A132314, A132314.P2744517062766010455.a]
 
 end A072251
 

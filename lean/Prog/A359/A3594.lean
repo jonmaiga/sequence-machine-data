@@ -15240,7 +15240,7 @@ end A359498
 /-!
 # A359499: a(n) = ((2*n+1)^16 - 1)/64.
 
-The programs for A359499, the canonical program `A359499.P4428695671887271465` is in `Seq.B003.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A359499 has offset 0).
+The programs for A359499, the canonical program `A359499.P4428695671887271465` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A359499 has offset 0).
 
 The definition of A359499 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -15274,7 +15274,7 @@ end A359499
 
 `A219086(n)*A175110(n)*A359844(n)`
 
-The canonical program, it is in `Seq.B003.C005`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A359499

@@ -13804,7 +13804,7 @@ end A077269.P10959118264274305158
 
 The programs for A077272, the canonical program `A077272.P14312882124461953282` is in `Seq.B000.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A077272 has offset 0).
 
-The definition of A077272 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A077272 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A077272.anchor (n : ℕ) : (A077272 n : ℚ) = ∑ d ∈ Nat.divisors n, (d ^ 2 : ℚ) * (2 : ℚ) ^ ((d : ℤ) - 1 : ℤ) * ((n : ℚ) / (d : ℚ) - 1)` in `Proof.A077.A077272`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A077272.P14312882124461953282

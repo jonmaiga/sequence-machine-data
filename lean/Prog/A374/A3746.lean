@@ -27,7 +27,6 @@ import Seq.B000.C027
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C034
-import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C045
 import Seq.B000.C046
@@ -2758,17 +2757,25 @@ end A374647
 /-!
 # A374648: a(n) = n! / (floor(n/3))! - n! / (floor(n/2))!.
 
-The programs for A374648, the canonical program `A374648.P14007990213428452594` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A374648 has offset 0).
+The programs for A374648, the canonical program `A374648.P13025949469420011090` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A374648 has offset 0).
 
-The definition of A374648 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A374648 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A374648.anchor (n : ℕ) : (A374648 n : ℚ) = (Nat.factorial n : ℚ) / (Nat.factorial ⌊(n : ℚ) / 3⌋.toNat : ℚ) - (Nat.factorial n : ℚ) / (Nat.factorial ⌊(n : ℚ) / 2⌋.toNat : ℚ)` in `Proof.A374.A374648`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A374648.P14007990213428452594
 
 `A355988(n)-A081125(n)`
-
-The canonical program, it is in `Seq.B001.C014`.
 -/
+
+namespace A374648.P14007990213428452594
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A355988 n - A081125 n
+
+end
+
+end A374648.P14007990213428452594
 
 namespace A374648
 
@@ -2776,28 +2783,14 @@ namespace A374648
 def P14007990213428452594.Spec : Prop :=
   ∀ n, P14007990213428452594.a n = A374648 n
 
-theorem P14007990213428452594.correct : P14007990213428452594.Spec := by
-  intro n
-  simp only [A374648]
-
 end A374648
 
 /-! ## A374648.P13025949469420011090
 
 `n!/floor(n/3)!-n!/floor(n/2)!`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C050`.
 -/
-
-namespace A374648.P13025949469420011090
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Nat.factorial n : ℚ) / (Nat.factorial ⌊(n : ℚ) / 3⌋.toNat : ℚ) - (Nat.factorial n : ℚ) / (Nat.factorial ⌊(n : ℚ) / 2⌋.toNat : ℚ)
-
-end
-
-end A374648.P13025949469420011090
 
 namespace A374648
 

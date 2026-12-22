@@ -2209,7 +2209,7 @@ end A257023
 /-!
 # A257024: Number of squares in the quarter-sum representation of n.
 
-The programs for A257024, the canonical program `A257024.P2776205982935152132` is in `Seq.B002.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A257024 has offset 0).
+The programs for A257024, the canonical program `A257024.P2776205982935152132` is in `Seq.B002.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A257024 has offset 0).
 
 The definition of A257024 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1001 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2218,7 +2218,7 @@ The definition of A257024 is `conjectured`: the Lean definition is a formula tha
 
 `A008574(n)-A260740(4*n+3)`
 
-The canonical program, it is in `Seq.B002.C006`.
+The canonical program, it is in `Seq.B002.C005`.
 -/
 
 namespace A257024
@@ -8360,7 +8360,7 @@ end A257088
 /-!
 # A257089: a(n) = log_3 (A256689(n)).
 
-The programs for A257089, the canonical program `A257089.P3849951302181853917` is in `Seq.B002.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A257089 has offset 1).
+The programs for A257089, the canonical program `A257089.P3849951302181853917` is in `Seq.B002.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A257089 has offset 1).
 
 The definition of A257089 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A256689, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -8369,7 +8369,7 @@ The definition of A257089 is `conditional`: the Lean definition is an OEIS formu
 
 `A007949(A256689(n+1))`
 
-The canonical program, it is in `Seq.B002.C006`.
+The canonical program, it is in `Seq.B002.C005`.
 -/
 
 namespace A257089
@@ -8756,7 +8756,7 @@ end A257089
 /-!
 # A257090: a(n) = log_2 (A256691(n)).
 
-The programs for A257090, the canonical program `A257090.P18330022939788008876` is in `Seq.B002.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A257090 has offset 1).
+The programs for A257090, the canonical program `A257090.P18330022939788008876` is in `Seq.B002.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A257090 has offset 1).
 
 The definition of A257090 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A256691, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -8765,7 +8765,7 @@ The definition of A257090 is `conditional`: the Lean definition is an OEIS formu
 
 `log2(A256691(n+1))`
 
-The canonical program, it is in `Seq.B002.C006`.
+The canonical program, it is in `Seq.B002.C005`.
 -/
 
 namespace A257090

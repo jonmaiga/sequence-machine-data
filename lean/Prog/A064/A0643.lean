@@ -25,6 +25,7 @@ import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C030
+import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C037
@@ -101,7 +102,6 @@ import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
-import Tactics.Generated.unfold_ring
 import Tactics.Generated.unfold_simp
 import Tactics.Generated.window7_closers_references
 import Tactics.generating_function
@@ -2993,7 +2993,7 @@ end A064333.P4050004866976695601
 
 The programs for A064335, the canonical program `A064335.P8957484775733374507` is in `Seq.B000.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A064335 has offset 0).
 
-The definition of A064335 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A064335 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A064335.anchor (n : ℕ) : (A064335 n : ℚ) = (6 * Nat.factorial (2 * n) : ℚ) / (n + 2 : ℚ)` in `Proof.A064.A064335`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A064335.P8957484775733374507
@@ -3696,17 +3696,25 @@ end A064348.P5713124072164505020
 /-!
 # A064350: a(n) = (3*n)!/n!.
 
-The programs for A064350, the canonical program `A064350.P6352301221126572588` is in `Seq.B000.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A064350 has offset 0).
+The programs for A064350, the canonical program `A064350.P9496377288614967027` is in `Seq.B000.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A064350 has offset 0).
 
-The definition of A064350 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A064350 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A064350.anchor (n : ℕ) : (A064350 n : ℚ) = (Nat.factorial (3 * n) : ℚ) / (Nat.factorial n : ℚ)` in `Proof.A064.A064350`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A064350.P6352301221126572588
 
 `(27*(n-1)²+27*(n-1)+6)*a(n-1)` with `a(0)=1`
-
-The canonical program, it is in `Seq.B000.C012`.
 -/
+
+namespace A064350.P6352301221126572588
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
+  (27 * ((n : ℤ) - 1) ^ 2 + 27 * ((n : ℤ) - 1) + 6) * a (n - 1)
+
+end
+
+end A064350.P6352301221126572588
 
 namespace A064350
 
@@ -3714,28 +3722,14 @@ namespace A064350
 def P6352301221126572588.Spec : Prop :=
   ∀ n, P6352301221126572588.a n = A064350 n
 
-theorem P6352301221126572588.correct : P6352301221126572588.Spec := by
-  intro n
-  simp only [A064350]
-
 end A064350
 
 /-! ## A064350.P9496377288614967027
 
 `(3*n)!/n!`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C012`.
 -/
-
-namespace A064350.P9496377288614967027
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Nat.factorial (3 * n) : ℚ) / (Nat.factorial n : ℚ)
-
-end
-
-end A064350.P9496377288614967027
 
 namespace A064350
 
@@ -3811,10 +3805,6 @@ namespace A064350
 /-- `3*((n-1)*9*n+2)*a(n-1)` -/
 def P17139423814493515991.Spec : Prop :=
   ∀ n, P17139423814493515991.a n = A064350 n
-
-/-- Found by the tactic `unfold_ring`. -/
-theorem P17139423814493515991.correct : P17139423814493515991.Spec := by
-  sequence_tactic Tactics.unfold_ring [A064350] [A064350.P17139423814493515991.a, A064350.P6352301221126572588.a] []
 
 end A064350
 

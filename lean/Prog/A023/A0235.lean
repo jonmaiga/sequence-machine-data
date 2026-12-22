@@ -11422,7 +11422,7 @@ end A023533
 /-!
 # A023534: Numbers k such that the largest power of 2 dividing k equals 2^omega(k).
 
-The programs for A023534, the canonical program `A023534.P15990485128086430200` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A023534 has offset 1).
+The programs for A023534, the canonical program `A023534.P15990485128086430200` is in `Seq.B001.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A023534 has offset 1).
 
 The definition of A023534 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 3399 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -11431,7 +11431,7 @@ The definition of A023534 is `conjectured`: the Lean definition is a formula tha
 
 `eq[val(n+1, 2), A001221(n+1)]+1`
 
-The canonical program, it is in `Seq.B001.C001`.
+The canonical program, it is in `Seq.B001.C000`.
 -/
 
 namespace A023534
@@ -12056,7 +12056,7 @@ end A023535
 /-!
 # A023536: Convolution of natural numbers with A023532.
 
-The programs for A023536, the canonical program `A023536.P17768721522352995612` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A023536 has offset 1).
+The programs for A023536, the canonical program `A023536.P17768721522352995612` is in `Seq.B001.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A023536 has offset 1).
 
 The definition of A023536 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -12258,7 +12258,7 @@ end A023536
 
 `-∑[∑[∑[A103452(n+1)]]]`
 
-The canonical program, it is in `Seq.B001.C001`.
+The canonical program, it is in `Seq.B001.C000`.
 -/
 
 namespace A023536
@@ -12556,7 +12556,7 @@ end A023536
 /-!
 # A023537: a(n) = Lucas(n+4) - (3*n+7).
 
-The programs for A023537, the canonical program `A023537.P8170499368705976005` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A023537 has offset 1).
+The programs for A023537, the canonical program `A023537.P8170499368705976005` is in `Seq.B001.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A023537 has offset 1).
 
 The definition of A023537 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A000032(n+5)-(3*(n+1)+7)` (program `A023537.P8170499368705976005`, by `A023537.P8170499368705976005.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -12619,7 +12619,7 @@ end A023537
 
 `A000032(n+5)-(3*(n+1)+7)`
 
-The canonical program, it is in `Seq.B001.C001`.
+The canonical program, it is in `Seq.B001.C000`.
 -/
 
 namespace A023537
@@ -13089,7 +13089,7 @@ end A023537
 /-!
 # A023538: Convolution of natural numbers with (1, p(1), p(2), ... ), where p(k) is the k-th prime.
 
-The programs for A023538, the canonical program `A023538.P2498540562425885631` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A023538 has offset 1).
+The programs for A023538, the canonical program `A023538.P2498540562425885631` is in `Seq.B001.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A023538 has offset 1).
 
 The definition of A023538 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -13431,7 +13431,7 @@ end A023538
 
 `∑[A000040(n)+a(n-1)]` with `a(0)=1`
 
-The canonical program, it is in `Seq.B001.C001`.
+The canonical program, it is in `Seq.B001.C000`.
 -/
 
 namespace A023538
@@ -15183,7 +15183,7 @@ end A023542
 /-!
 # A023543: Convolution of natural numbers with A023533.
 
-The programs for A023543, the canonical program `A023543.P14152490566558709800` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A023543 has offset 1).
+The programs for A023543, the canonical program `A023543.P14152490566558709800` is in `Seq.B001.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A023543 has offset 1).
 
 The definition of A023543 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -15339,7 +15339,7 @@ end A023543
 
 `∑[n+1]-∑[∑[A014306(n+1)]]`
 
-The canonical program, it is in `Seq.B001.C001`.
+The canonical program, it is in `Seq.B001.C000`.
 -/
 
 namespace A023543

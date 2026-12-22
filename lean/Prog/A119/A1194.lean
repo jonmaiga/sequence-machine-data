@@ -31,7 +31,6 @@ import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C037
-import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
@@ -119,17 +118,28 @@ set_option linter.unreachableTactic false
 /-!
 # A119400: a(n) = Sum_{k=0..n} (n!/k!)^2*binomial(n,k).
 
-The programs for A119400, the canonical program `A119400.P17188051513101422196` is in `Seq.B000.C021`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A119400 has offset 0).
+The programs for A119400, the canonical program `A119400.P4445604146844900665` is in `Seq.B000.C021`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A119400 has offset 0).
 
-The definition of A119400 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A119400 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A119400.anchor (n : ℕ) : (A119400 n : ℚ) = ∑ k ∈ Finset.range (n + 1), ((Nat.factorial n : ℚ) / (Nat.factorial k : ℚ)) ^ 2 * (Nat.choose n k : ℚ)` in `Proof.A119.A119400`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A119400.P17188051513101422196
 
 `∑{#}[n, #!²*C(n, #)^3]`
-
-The canonical program, it is in `Seq.B000.C021`.
 -/
+
+namespace A119400.P17188051513101422196
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ k ∈ Finset.range (f1 n + 1), Nat.factorial k ^ 2 * Nat.choose n k ^ 3
+
+end
+
+end A119400.P17188051513101422196
 
 namespace A119400
 
@@ -137,31 +147,14 @@ namespace A119400
 def P17188051513101422196.Spec : Prop :=
   ∀ n, (P17188051513101422196.a n : ℤ) = A119400 n
 
-theorem P17188051513101422196.correct : P17188051513101422196.Spec := by
-  intro n
-  simp only [A119400]
-
 end A119400
 
 /-! ## A119400.P4445604146844900665
 
 `∑{#}[n, (n!/#!)²*C(n, #)]`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C021`.
 -/
-
-namespace A119400.P4445604146844900665
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1), ((Nat.factorial n : ℚ) / (Nat.factorial k : ℚ)) ^ 2 * (Nat.choose n k : ℚ)
-
-end
-
-end A119400.P4445604146844900665
 
 namespace A119400
 
@@ -174,17 +167,28 @@ end A119400
 /-!
 # A119401: a(n) = Sum_{k=0..n} (-1)^(n-k)*(n!/k!)^2*binomial(n,k).
 
-The programs for A119401, the canonical program `A119401.P14741283598949598940` is in `Seq.B000.C021`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A119401 has offset 0).
+The programs for A119401, the canonical program `A119401.P744965296880388294` is in `Seq.B000.C021`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A119401 has offset 0).
 
-The definition of A119401 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A119401 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A119401.anchor (n : ℕ) : (A119401 n : ℚ) = ∑ k ∈ Finset.range (n + 1), (-1 : ℚ) ^ ((n : ℤ) - (k : ℤ) : ℤ) * ((Nat.factorial n : ℚ) / (Nat.factorial k : ℚ)) ^ 2 * (Nat.choose n k : ℚ)` in `Proof.A119.A119401`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A119401.P14741283598949598940
 
 `∑{#}[n, (-1)^#*#!²*C(n, #)^3]`
-
-The canonical program, it is in `Seq.B000.C021`.
 -/
+
+namespace A119401.P14741283598949598940
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ k ∈ Finset.range (f1 n + 1), (-1) ^ k * (Nat.factorial k ^ 2 : ℤ) * (Nat.choose n k ^ 3 : ℤ)
+
+end
+
+end A119401.P14741283598949598940
 
 namespace A119401
 
@@ -192,31 +196,14 @@ namespace A119401
 def P14741283598949598940.Spec : Prop :=
   ∀ n, P14741283598949598940.a n = A119401 n
 
-theorem P14741283598949598940.correct : P14741283598949598940.Spec := by
-  intro n
-  simp only [A119401]
-
 end A119401
 
 /-! ## A119401.P744965296880388294
 
 `∑{#}[n, (-1)^(n-#)*(n!/#!)²*C(n, #)]`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C021`.
 -/
-
-namespace A119401.P744965296880388294
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1), (-1 : ℚ) ^ ((n : ℤ) - (k : ℤ) : ℤ) * ((Nat.factorial n : ℚ) / (Nat.factorial k : ℚ)) ^ 2 * (Nat.choose n k : ℚ)
-
-end
-
-end A119401.P744965296880388294
 
 namespace A119401
 

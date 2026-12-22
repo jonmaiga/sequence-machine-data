@@ -11844,17 +11844,25 @@ end A119696
 /-!
 # A119697: a(n) = Fibonacci(n)*n*binomial(2*n,n)/(n+1).
 
-The programs for A119697, the canonical program `A119697.P9446901935336878940` is in `Seq.B002.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A119697 has offset 0).
+The programs for A119697, the canonical program `A119697.P1327659810489249966` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A119697 has offset 0).
 
-The definition of A119697 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A119697 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A119697.anchor (n : ℕ) : (A119697 n : ℚ) = (A000045 n * (n : ℤ) * (Nat.choose (2 * n) n : ℤ) : ℚ) / (n + 1 : ℚ)` in `Proof.A119.A119697`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A119697.P9446901935336878940
 
 `n*A119694(n)`
-
-The canonical program, it is in `Seq.B002.C003`.
 -/
+
+namespace A119697.P9446901935336878940
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (n : ℤ) * A119694 n
+
+end
+
+end A119697.P9446901935336878940
 
 namespace A119697
 
@@ -11862,28 +11870,14 @@ namespace A119697
 def P9446901935336878940.Spec : Prop :=
   ∀ n, P9446901935336878940.a n = A119697 n
 
-theorem P9446901935336878940.correct : P9446901935336878940.Spec := by
-  intro n
-  simp only [A119697]
-
 end A119697
 
 /-! ## A119697.P1327659810489249966
 
 `A000045(n)*n*C(2*n, n)/(n+1)`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B001.C005`.
 -/
-
-namespace A119697.P1327659810489249966
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A000045 n * (n : ℤ) * (Nat.choose (2 * n) n : ℤ) : ℚ) / (n + 1 : ℚ)
-
-end
-
-end A119697.P1327659810489249966
 
 namespace A119697
 
@@ -11986,10 +11980,6 @@ namespace A119697
 def P2634449460517304504.Spec : Prop :=
   ∀ n, P2634449460517304504.a n = A119697 n
 
-/-- Found by the tactic `unfold_references`. -/
-theorem P2634449460517304504.correct : P2634449460517304504.Spec := by
-  sequence_tactic Tactics.unfold_references [A119697] [A119697.P2634449460517304504.a, A119697.P9446901935336878940.a] [A000045, A000045.P11838749114346432762.a, A001791, A001791.P9713013280951293137.a, A119694, A119694.P9770232383195286344.a, A000108, A000108.P17551949696095299361.a] {features := []}
-
 end A119697
 
 /-! ## A119697.P15340065050481755838
@@ -12012,10 +12002,6 @@ namespace A119697
 /-- `A000108(n)*A045925(n)` -/
 def P15340065050481755838.Spec : Prop :=
   ∀ n, P15340065050481755838.a n = A119697 n
-
-/-- Found by the tactic `unfold_references`. -/
-theorem P15340065050481755838.correct : P15340065050481755838.Spec := by
-  sequence_tactic Tactics.unfold_references [A119697] [A119697.P15340065050481755838.a, A119697.P9446901935336878940.a] [A000108, A000108.P17551949696095299361.a, A045925, A045925.P2609971174242523106.a, A119694, A119694.P9770232383195286344.a, A000045, A000045.P11838749114346432762.a] {features := []}
 
 end A119697
 
@@ -12112,10 +12098,6 @@ namespace A119697
 def P2261636236078438895.Spec : Prop :=
   ∀ n, P2261636236078438895.a n = A119697 n
 
-/-- Found by the tactic `offset_window_closers`. -/
-theorem P2261636236078438895.correct : P2261636236078438895.Spec := by
-  sequence_tactic Tactics.offset_window_closers [A119697] [A119697.P2261636236078438895.a, A119697.P9446901935336878940.a] []
-
 end A119697
 
 /-! ## A119697.P9983384270213670425
@@ -12184,10 +12166,6 @@ namespace A119697
 /-- `n*A000108(n)*sqrt(A007598(n))` -/
 def P7094695215008069159.Spec : Prop :=
   ∀ n, P7094695215008069159.a n = (A119697 n : ℝ)
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P7094695215008069159.correct : P7094695215008069159.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A119697] [A119697.P7094695215008069159.a, A119697.P9446901935336878940.a] [A000108, A000108.P17551949696095299361.a, A007598, A007598.P12226372241189459830.a, A119694, A119694.P9770232383195286344.a, A000045, A000045.P11838749114346432762.a]
 
 end A119697
 

@@ -6319,7 +6319,7 @@ end A008528
 /-!
 # A008529: Coordination sequence for 4-dimensional face-centered cubic orthogonal lattice.
 
-The programs for A008529, the canonical program `A008529.P1862183649986564800` is in `Seq.B000.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A008529 has offset 0).
+The programs for A008529, the canonical program `A008529.P1862183649986564800` is in `Seq.B000.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A008529 has offset 0).
 
 The definition of A008529 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -6328,7 +6328,7 @@ The definition of A008529 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+10x+18x^2+10x^3+x^4)/(1-4x+6x^2-4x^3+x^4))`
 
-The canonical program, it is in `Seq.B000.C001`.
+The canonical program, it is in `Seq.B000.C002`.
 -/
 
 namespace A008529
@@ -6731,7 +6731,7 @@ end A008529
 /-!
 # A008530: Coordination sequence for 4-dimensional primitive di-isohexagonal orthogonal lattice.
 
-The programs for A008530, the canonical program `A008530.P13991553151222428372` is in `Seq.B000.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A008530 has offset 0).
+The programs for A008530, the canonical program `A008530.P13991553151222428372` is in `Seq.B000.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A008530 has offset 0).
 
 The definition of A008530 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -6740,7 +6740,7 @@ The definition of A008530 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+8x+18x^2+8x^3+x^4)/(1-4x+6x^2-4x^3+x^4))`
 
-The canonical program, it is in `Seq.B000.C001`.
+The canonical program, it is in `Seq.B000.C002`.
 -/
 
 namespace A008530
@@ -7250,7 +7250,7 @@ end A008530
 /-!
 # A008531: Coordination sequence for {A_4}* lattice.
 
-The programs for A008531, the canonical program `A008531.P6720789752039949472` is in `Seq.B000.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A008531 has offset 0).
+The programs for A008531, the canonical program `A008531.P6720789752039949472` is in `Seq.B000.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A008531 has offset 0).
 
 The definition of A008531 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -7259,7 +7259,7 @@ The definition of A008531 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+6x+16x^2+6x^3+x^4)/(1-4x+6x^2-4x^3+x^4))`
 
-The canonical program, it is in `Seq.B000.C001`.
+The canonical program, it is in `Seq.B000.C002`.
 -/
 
 namespace A008531
@@ -7778,7 +7778,7 @@ end A008531
 /-!
 # A008532: Coordination sequence for 4-dimensional I-centered cubic orthogonal lattice.
 
-The programs for A008532, the canonical program `A008532.P7941238656224235068` is in `Seq.B000.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A008532 has offset 0).
+The programs for A008532, the canonical program `A008532.P7941238656224235068` is in `Seq.B000.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A008532 has offset 0).
 
 The definition of A008532 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -7814,7 +7814,7 @@ end A008532
 
 `4*a(n-1)-6*a(n-2)+4*a(n-3)-a(n-4)` with `a(0)=1, a(1)=10, a(2)=44, a(3)=126, a(4)=280`
 
-The canonical program, it is in `Seq.B000.C001`.
+The canonical program, it is in `Seq.B000.C002`.
 -/
 
 namespace A008532
@@ -8321,7 +8321,7 @@ end A008532
 /-!
 # A008533: Coordination sequence for {A_5}* lattice.
 
-The programs for A008533, the canonical program `A008533.P3052324603905272466` is in `Seq.B000.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A008533 has offset 0).
+The programs for A008533, the canonical program `A008533.P3052324603905272466` is in `Seq.B000.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A008533 has offset 0).
 
 The definition of A008533 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -8330,7 +8330,7 @@ The definition of A008533 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+7x+22x^2+22x^3+7x^4+x^5)/(1-5x+10x^2-10x^3+5x^4-x^5))`
 
-The canonical program, it is in `Seq.B000.C001`.
+The canonical program, it is in `Seq.B000.C002`.
 -/
 
 namespace A008533

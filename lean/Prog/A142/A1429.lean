@@ -65,7 +65,6 @@ import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C003
-import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B002.C006
 import Seq.B002.C007
@@ -73,7 +72,7 @@ import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C003
-import Seq.B003.C004
+import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C004
 import Seq.B005.C000
@@ -22755,7 +22754,7 @@ end A142947
 /-!
 # A142948: Primes congruent to 51 mod 64.
 
-The programs for A142948, the canonical program `A142948.P11630965134437301542` is in `Seq.B002.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A142948 has offset 1).
+The programs for A142948, the canonical program `A142948.P11630965134437301542` is in `Seq.B002.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A142948 has offset 1).
 
 The definition of A142948 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2497 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -22764,7 +22763,7 @@ The definition of A142948 is `conjectured`: the Lean definition is a formula tha
 
 `A091968(eq[3, and(3, A092022(n+1))]+1)`
 
-The canonical program, it is in `Seq.B002.C004`.
+The canonical program, it is in `Seq.B002.C003`.
 -/
 
 namespace A142948
@@ -28706,7 +28705,7 @@ end A142970
 /-!
 # A142971: Triangle read by rows: A061397 with negative signs interleaved with (k-1) zeros.
 
-The programs for A142971, the canonical program `A142971.P11295584291541300663` is in `Seq.B002.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A142971 has offset 1).
+The programs for A142971, the canonical program `A142971.P11295584291541300663` is in `Seq.B002.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A142971 has offset 1).
 
 The definition of A142971 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 117 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -28951,7 +28950,7 @@ end A142971
 
 `-(A051731(n+1)*A061397(A054531(n+1)))`
 
-The canonical program, it is in `Seq.B002.C004`.
+The canonical program, it is in `Seq.B002.C003`.
 -/
 
 namespace A142971

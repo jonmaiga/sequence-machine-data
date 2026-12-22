@@ -2422,7 +2422,7 @@ end A317623.P15539274585760801806
 /-!
 # A317625: a(n) = Sum_{k=1..n} phi(floor(n/k)) where phi is the Euler totient function.
 
-The programs for A317625, the canonical program `A317625.P13437238132825811599` is in `Seq.B003.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A317625 has offset 1).
+The programs for A317625, the canonical program `A317625.P13437238132825811599` is in `Seq.B003.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A317625 has offset 1).
 
 The definition of A317625 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `∑{#}[n, A000010(floor((n+1)/(#+1)))]` (program `A317625.P13437238132825811599`, by `A317625.P13437238132825811599.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -2431,7 +2431,7 @@ The definition of A317625 is `verified`: the Lean definition is proven equivalen
 
 `∑{#}[n, A000010(floor((n+1)/(#+1)))]`
 
-The canonical program, it is in `Seq.B003.C004`.
+The canonical program, it is in `Seq.B003.C005`.
 -/
 
 namespace A317625

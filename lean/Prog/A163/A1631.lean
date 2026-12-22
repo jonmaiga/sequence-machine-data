@@ -28,7 +28,6 @@ import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
-import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C033
 import Seq.B000.C035
@@ -5675,7 +5674,7 @@ end A163139.P15420999453242399307
 /-!
 # A163140: Integers n such that in base 2, 3 `1`'s for each `0`.
 
-The programs for A163140, the canonical program `A163140.P8912314780080089725` is in `Seq.B003.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A163140 has offset 1).
+The programs for A163140, the canonical program `A163140.P8912314780080089725` is in `Seq.B003.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A163140 has offset 1).
 
 The definition of A163140 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 189 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -5713,7 +5712,7 @@ end A163140
 
 `eq[2*A023416(n), A145037(n)]`
 
-The canonical program, it is in `Seq.B003.C002`.
+The canonical program, it is in `Seq.B003.C003`.
 -/
 
 namespace A163140

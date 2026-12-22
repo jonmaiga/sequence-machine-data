@@ -33,7 +33,6 @@ import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
-import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
@@ -7686,9 +7685,9 @@ end A172391.P4686088883574359739
 /-!
 # A172392: a(n) = C(2n,n)*C(2n+2,n+1)/(n+2).
 
-The programs for A172392, the canonical program `A172392.P14099812267270023863` is in `Seq.B002.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A172392 has offset 0).
+The programs for A172392, the canonical program `A172392.P4046189626069374579` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A172392 has offset 0).
 
-The definition of A172392 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A172392 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A172392.anchor (n : ℕ) : (A172392 n : ℚ) = (Nat.choose (2 * n) n * Nat.choose (2 * n + 2) (n + 1) : ℚ) / (n + 2 : ℚ)` in `Proof.A172.A172392`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A172392.P15506859730053998395
@@ -7717,19 +7716,23 @@ end A172392
 /-! ## A172392.P14099812267270023863
 
 `(n+1)*A005568(n)`
-
-The canonical program, it is in `Seq.B002.C004`.
 -/
+
+namespace A172392.P14099812267270023863
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (n + 1 : ℤ) * A005568 n
+
+end
+
+end A172392.P14099812267270023863
 
 namespace A172392
 
 /-- `(n+1)*A005568(n)` -/
 def P14099812267270023863.Spec : Prop :=
   ∀ n, P14099812267270023863.a n = A172392 n
-
-theorem P14099812267270023863.correct : P14099812267270023863.Spec := by
-  intro n
-  simp only [A172392]
 
 end A172392
 
@@ -7760,18 +7763,8 @@ end A172392
 
 `C(2*n, n)*C(2*n+2, n+1)/(n+2)`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C029`.
 -/
-
-namespace A172392.P4046189626069374579
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Nat.choose (2 * n) n * Nat.choose (2 * n + 2) (n + 1) : ℚ) / (n + 2 : ℚ)
-
-end
-
-end A172392.P4046189626069374579
 
 namespace A172392
 

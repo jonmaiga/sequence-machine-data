@@ -4720,7 +4720,7 @@ end A043722
 /-!
 # A043723: Numbers whose number of runs in their base-2 representation is congruent to 2 mod 3.
 
-The programs for A043723, the canonical program `A043723.P3291077158498690155` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A043723 has offset 1).
+The programs for A043723, the canonical program `A043723.P3291077158498690155` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A043723 has offset 1).
 
 The definition of A043723 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -4729,7 +4729,7 @@ The definition of A043723 is `conjectured`: the Lean definition is a formula tha
 
 `eq[1, gcd(48, a(n-A006257(n))+1)!]` with `a(0)=2`
 
-The canonical program, it is in `Seq.B001.C002`.
+The canonical program, it is in `Seq.B001.C001`.
 -/
 
 namespace A043723
@@ -5273,7 +5273,7 @@ end A043723
 /-!
 # A043724: Numbers whose number of runs in the base-2 representation is congruent to 0 mod 4.
 
-The programs for A043724, the canonical program `A043724.P14069713857294714269` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A043724 has offset 1).
+The programs for A043724, the canonical program `A043724.P14069713857294714269` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A043724 has offset 1).
 
 The definition of A043724 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -5311,7 +5311,7 @@ end A043724
 
 `lt[3, gcd(48, a(n-A006257(n))+1)]` with `a(0)=0`
 
-The canonical program, it is in `Seq.B001.C002`.
+The canonical program, it is in `Seq.B001.C001`.
 -/
 
 namespace A043724

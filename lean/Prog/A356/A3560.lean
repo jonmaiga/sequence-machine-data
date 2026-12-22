@@ -20,7 +20,6 @@ import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
-import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C027
@@ -49,7 +48,6 @@ import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
-import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -104,7 +102,6 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_ring
-import Tactics.Generated.window7_closers_references
 import Tactics.generating_function
 import Tactics.unfold_references
 
@@ -619,7 +616,7 @@ end A356009.P10559619425408814331
 
 The programs for A356010, the canonical program `A356010.P12530747764151657585` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A356010 has offset 1).
 
-The definition of A356010 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A356010 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A356010.anchor (n : ℕ) : (A356010 (n + 1) : ℚ) = (Nat.factorial (n + 1) : ℚ) * (∑ k ∈ Finset.range (n + 1), (⌊(n + 1 : ℚ) / (k + 1 : ℚ)⌋ : ℚ) / (k + 1 : ℚ))` in `Proof.A356.A356010`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A356010.P12530747764151657585
@@ -3280,10 +3277,6 @@ namespace A356050
 def P10152488873370506807.Spec : Prop :=
   ∀ n, P10152488873370506807.a n = A356050 n
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P10152488873370506807.correct : P10152488873370506807.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A356050] [A356050.P10152488873370506807.a, A356050.P14022949044699761598.a] [A016116, A016116.P661627231399665482.a, A033999, A033999.P17703899380244199787.a, A133684, A133684.P15309708026615829844.a, A135318, A135318.P10650517794508722738.a]
-
 end A356050
 
 /-! ## A356050.P5428487721401576608
@@ -3360,10 +3353,6 @@ namespace A356050
 /-- `A016116(n+1)-A133684(n)/A033999(n+1)` -/
 def P18188238948937365204.Spec : Prop :=
   ∀ n, P18188238948937365204.a n = (A356050 n : ℚ)
-
-/-- Found by the tactic `window7_closers_references`. -/
-theorem P18188238948937365204.correct : P18188238948937365204.Spec := by
-  sequence_tactic Tactics.window7_closers_references [A356050] [A356050.P18188238948937365204.a, A356050.P14022949044699761598.a] [A016116, A016116.P661627231399665482.a, A033999, A033999.P17703899380244199787.a, A133684, A133684.P15309708026615829844.a, A135318, A135318.P10650517794508722738.a]
 
 end A356050
 

@@ -29,7 +29,6 @@ import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
-import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
@@ -115,7 +114,6 @@ import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
-import Tactics.Generated.offset_window_closers_references
 import Tactics.Generated.unfold
 import Tactics.Generated.unfold_ring
 import Tactics.Generated.window7_closers_references
@@ -8630,10 +8628,6 @@ namespace A175658
 /-- `Δ[Δ[A001333(n+1)-A016116(2*n)]]` -/
 def P1865632340047281775.Spec : Prop :=
   ∀ n, P1865632340047281775.a n = A175658 n
-
-/-- Found by the tactic `offset_window_closers_references`. -/
-theorem P1865632340047281775.correct : P1865632340047281775.Spec := by
-  sequence_tactic Tactics.offset_window_closers_references [A175658] [A175658.P1865632340047281775.f2, A175658.P1865632340047281775.f1, A175658.P1865632340047281775.a, A175658.P17172643571797688786.a] [A000129, A000129.P3563729298025900801.a, A001333, A001333.P7655660048620087713.a, A016116, A016116.P661627231399665482.a]
 
 end A175658
 

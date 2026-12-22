@@ -32,6 +32,7 @@ import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C040
+import Seq.B000.C041
 import Seq.B000.C044
 import Seq.B000.C049
 import Seq.B000.C050
@@ -2639,7 +2640,7 @@ end A370053.P10170252919361318567
 
 The programs for A370054, the canonical program `A370054.P3727325619776216794` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A370054 has offset 0).
 
-The definition of A370054 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A370054 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A370054.anchor (n : ℕ) : (A370054 n : ℚ) = (2 * Nat.factorial (3 * n + 1) : ℚ) / (Nat.factorial (2 * n + 2) : ℚ)` in `Proof.A370.A370054`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A370054.P1153014076237508315
@@ -2755,17 +2756,25 @@ end A370054
 /-!
 # A370055: a(n) = 3*(3*n+2)!/(2*n+3)!.
 
-The programs for A370055, the canonical program `A370055.P10063796133977021406` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A370055 has offset 0).
+The programs for A370055, the canonical program `A370055.P10174726325974098538` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A370055 has offset 0).
 
-The definition of A370055 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A370055 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A370055.anchor (n : ℕ) : (A370055 n : ℚ) = (3 * Nat.factorial (3 * n + 2) : ℚ) / (Nat.factorial (2 * n + 3) : ℚ)` in `Proof.A370.A370055`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A370055.P10063796133977021406
 
 `A000142(n)*A001764(n+1)`
-
-The canonical program, it is in `Seq.B001.C014`.
 -/
+
+namespace A370055.P10063796133977021406
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000142 n * A001764 (n + 1)
+
+end
+
+end A370055.P10063796133977021406
 
 namespace A370055
 
@@ -2773,28 +2782,14 @@ namespace A370055
 def P10063796133977021406.Spec : Prop :=
   ∀ n, P10063796133977021406.a n = A370055 n
 
-theorem P10063796133977021406.correct : P10063796133977021406.Spec := by
-  intro n
-  simp only [A370055]
-
 end A370055
 
 /-! ## A370055.P10174726325974098538
 
 `3*(3*n+2)!/(2*n+3)!`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C050`.
 -/
-
-namespace A370055.P10174726325974098538
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (3 * Nat.factorial (3 * n + 2) : ℚ) / (Nat.factorial (2 * n + 3) : ℚ)
-
-end
-
-end A370055.P10174726325974098538
 
 namespace A370055
 
@@ -2824,10 +2819,6 @@ namespace A370055
 /-- `A001764(n+1)*n!` -/
 def P16860505901759597564.Spec : Prop :=
   ∀ n, P16860505901759597564.a n = A370055 n
-
-/-- Found by the tactic `unfold_references`. -/
-theorem P16860505901759597564.correct : P16860505901759597564.Spec := by
-  sequence_tactic Tactics.unfold_references [A370055] [A370055.P16860505901759597564.a, A370055.P10063796133977021406.a] [A000142, A000142.P3272619076580183195.a, A001764, A001764.P3774870437871613604.a] {features := []}
 
 end A370055
 
@@ -2885,7 +2876,7 @@ end A370055
 
 The programs for A370056, the canonical program `A370056.P5858772419301510931` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A370056 has offset 0).
 
-The definition of A370056 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A370056 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A370056.anchor (n : ℕ) : (A370056 n : ℚ) = (2 * Nat.factorial (4 * n + 1) : ℚ) / (Nat.factorial (3 * n + 2) : ℚ)` in `Proof.A370.A370056`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A370056.P7659907036642739045

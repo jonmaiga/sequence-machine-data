@@ -8078,17 +8078,25 @@ end A379098.P9320108353766788416
 /-!
 # A379099: a(n) = Sum_{k=0..n} binomial(2*k, k)*binomial(2*n, n)/(n + 1). Row sums of A379100.
 
-The programs for A379099, the canonical program `A379099.P6794364004104742208` is in `Seq.B003.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A379099 has offset 0).
+The programs for A379099, the canonical program `A379099.P1985994973812961502` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A379099 has offset 0).
 
-The definition of A379099 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A006134, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
+The definition of A379099 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A379099.anchor (n : ℕ) : (A379099 n : ℚ) = ∑ k ∈ Finset.range (n + 1), (Nat.choose (2 * k) k * Nat.choose (2 * n) n : ℚ) / (n + 1 : ℚ)` in `Proof.A379.A379099`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A379099.P6794364004104742208
 
 `A000108(n)*A006134(n)`
-
-The canonical program, it is in `Seq.B003.C006`.
 -/
+
+namespace A379099.P6794364004104742208
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000108 n * A006134 n
+
+end
+
+end A379099.P6794364004104742208
 
 namespace A379099
 
@@ -8096,31 +8104,14 @@ namespace A379099
 def P6794364004104742208.Spec : Prop :=
   ∀ n, P6794364004104742208.a n = A379099 n
 
-theorem P6794364004104742208.correct : P6794364004104742208.Spec := by
-  intro n
-  simp only [A379099]
-
 end A379099
 
 /-! ## A379099.P1985994973812961502
 
 `∑{#}[n, C(2*#, #)*C(2*n, n)/(n+1)]`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C051`.
 -/
-
-namespace A379099.P1985994973812961502
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1), (Nat.choose (2 * k) k * Nat.choose (2 * n) n : ℚ) / (n + 1 : ℚ)
-
-end
-
-end A379099.P1985994973812961502
 
 namespace A379099
 

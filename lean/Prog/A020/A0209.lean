@@ -12809,7 +12809,7 @@ end A020971
 /-!
 # A020972: Expansion of 1/((1-7*x)*(1-9*x)*(1-12*x)).
 
-The programs for A020972, the canonical program `A020972.P13879290360524555929` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A020972 has offset 0).
+The programs for A020972, the canonical program `A020972.P13879290360524555929` is in `Seq.B000.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A020972 has offset 0).
 
 The definition of A020972 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ogf(1/(1-28x+255x^2-756x^3))` (program `A020972.P13879290360524555929`, by `A020972.P13879290360524555929.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -12818,7 +12818,7 @@ The definition of A020972 is `verified`: the Lean definition is proven equivalen
 
 `ogf(1/(1-28x+255x^2-756x^3))`
 
-The canonical program, it is in `Seq.B000.C004`.
+The canonical program, it is in `Seq.B000.C005`.
 -/
 
 namespace A020972
@@ -13079,7 +13079,7 @@ end A020972
 /-!
 # A020973: Expansion of 1/((1-7*x)*(1-10*x)*(1-11*x)).
 
-The programs for A020973, the canonical program `A020973.P4529278794005261862` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A020973 has offset 0).
+The programs for A020973, the canonical program `A020973.P4529278794005261862` is in `Seq.B000.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A020973 has offset 0).
 
 The definition of A020973 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ogf(1/(1-28x+257x^2-770x^3))` (program `A020973.P4529278794005261862`, by `A020973.P4529278794005261862.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -13115,7 +13115,7 @@ end A020973
 
 `ogf(1/(1-28x+257x^2-770x^3))`
 
-The canonical program, it is in `Seq.B000.C004`.
+The canonical program, it is in `Seq.B000.C005`.
 -/
 
 namespace A020973
@@ -13271,7 +13271,7 @@ end A020973
 /-!
 # A020974: Expansion of 1/((1-7*x)*(1-10*x)*(1-12*x)).
 
-The programs for A020974, the canonical program `A020974.P515431724126619022` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A020974 has offset 0).
+The programs for A020974, the canonical program `A020974.P515431724126619022` is in `Seq.B000.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A020974 has offset 0).
 
 The definition of A020974 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ogf(1/(1-29x+274x^2-840x^3))` (program `A020974.P515431724126619022`, by `A020974.P515431724126619022.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -13307,7 +13307,7 @@ end A020974
 
 `ogf(1/(1-29x+274x^2-840x^3))`
 
-The canonical program, it is in `Seq.B000.C004`.
+The canonical program, it is in `Seq.B000.C005`.
 -/
 
 namespace A020974
@@ -13510,7 +13510,7 @@ end A020974
 /-!
 # A020975: Expansion of 1/((1-7*x)*(1-11*x)*(1-12*x)).
 
-The programs for A020975, the canonical program `A020975.P12728257005022162472` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A020975 has offset 0).
+The programs for A020975, the canonical program `A020975.P12728257005022162472` is in `Seq.B000.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A020975 has offset 0).
 
 The definition of A020975 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ogf(1/(1-30x+293x^2-924x^3))` (program `A020975.P12728257005022162472`, by `A020975.P12728257005022162472.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -13546,7 +13546,7 @@ end A020975
 
 `ogf(1/(1-30x+293x^2-924x^3))`
 
-The canonical program, it is in `Seq.B000.C004`.
+The canonical program, it is in `Seq.B000.C005`.
 -/
 
 namespace A020975
@@ -13648,7 +13648,7 @@ end A020975
 /-!
 # A020976: Expansion of 1/((1-8*x)*(1-9*x)*(1-10*x)).
 
-The programs for A020976, the canonical program `A020976.P7934533177074195732` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A020976 has offset 0).
+The programs for A020976, the canonical program `A020976.P7934533177074195732` is in `Seq.B000.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A020976 has offset 0).
 
 The definition of A020976 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ogf(1/(1-27x+242x^2-720x^3))` (program `A020976.P7934533177074195732`, by `A020976.P7934533177074195732.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -13684,7 +13684,7 @@ end A020976
 
 `ogf(1/(1-27x+242x^2-720x^3))`
 
-The canonical program, it is in `Seq.B000.C004`.
+The canonical program, it is in `Seq.B000.C005`.
 -/
 
 namespace A020976
@@ -13822,7 +13822,7 @@ end A020976
 /-!
 # A020977: Expansion of 1/((1-8*x)*(1-9*x)*(1-11*x)).
 
-The programs for A020977, the canonical program `A020977.P8877902374104096923` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A020977 has offset 0).
+The programs for A020977, the canonical program `A020977.P8877902374104096923` is in `Seq.B000.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A020977 has offset 0).
 
 The definition of A020977 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ogf(1/(1-28x+259x^2-792x^3))` (program `A020977.P8877902374104096923`, by `A020977.P8877902374104096923.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -13885,7 +13885,7 @@ end A020977
 
 `ogf(1/(1-28x+259x^2-792x^3))`
 
-The canonical program, it is in `Seq.B000.C004`.
+The canonical program, it is in `Seq.B000.C005`.
 -/
 
 namespace A020977
@@ -14654,10 +14654,6 @@ namespace A020980
 /-- `A016103(n)*A016116(2*n)` -/
 def P13065168369742229298.Spec : Prop :=
   ∀ n, P13065168369742229298.a n = A020980 n
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P13065168369742229298.correct : P13065168369742229298.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A020980] [A020980.P13065168369742229298.a, A020980.P9511233741445216713.a] [A016103, A016103.P5976294777569307564.a, A016116, A016116.P661627231399665482.a]
 
 end A020980
 

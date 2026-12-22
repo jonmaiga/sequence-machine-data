@@ -1178,7 +1178,7 @@ end A355817.P16978243982511684371
 /-!
 # A355818: Greatest common divisor of n, sigma(n) and A276086(n), where A276086 is primorial base exp-function.
 
-The programs for A355818, the canonical program `A355818.P8434009146016127657` is in `Seq.B005.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A355818 has offset 1).
+The programs for A355818, the canonical program `A355818.P8434009146016127657` is in `Seq.B005.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A355818 has offset 1).
 
 The definition of A355818 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1187,7 +1187,7 @@ The definition of A355818 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `gcd(n+1, A324644(n+1))`
 
-The canonical program, it is in `Seq.B005.C003`.
+The canonical program, it is in `Seq.B005.C002`.
 -/
 
 namespace A355818

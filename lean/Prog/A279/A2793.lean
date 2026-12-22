@@ -7,6 +7,7 @@ import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C008
 import Seq.B000.C009
+import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
@@ -572,10 +573,6 @@ namespace A279312
 /-- `A060546(n)*A103609(n+4)` -/
 def P17248264482863322949.Spec : Prop :=
   ∀ n, P17248264482863322949.a n = A279312 n
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P17248264482863322949.correct : P17248264482863322949.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A279312] [A279312.P17248264482863322949.a, A279312.P18329410404252926570.a] [A060546, A060546.P1654444225821562750.a, A103609, A103609.P15544429394990847361.a, A016116, A016116.P661627231399665482.a]
 
 end A279312
 

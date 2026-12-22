@@ -2709,27 +2709,34 @@ end A054609
 /-!
 # A054610: a(n) = Sum_{d|n} phi(d)*3^(n/d).
 
-The programs for A054610, the canonical program `A054610.P16803001812894648101` is in `Seq.B000.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A054610 has offset 0).
+The programs for A054610, the canonical program `A054610.P13763326780114971711` is in `Seq.B003.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A054610 has offset 0).
 
-The definition of A054610 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A054610 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A054610.anchor (n : ℕ) : (A054610 n : ℝ) = ∑ d ∈ Nat.divisors n, (A000010 d : ℝ) * (3 : ℝ) ^ ((n : ℚ) / (d : ℚ) : ℝ)` in `Proof.A054.A054610`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A054610.P16803001812894648101
 
 `∑{#}[n-1, 3^gcd(n, #)]`
-
-The canonical program, it is in `Seq.B000.C011`.
 -/
+
+namespace A054610.P16803001812894648101
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (n : ℤ) - 1
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ k ∈ Finset.range (f1 n + 1).toNat, 3 ^ Nat.gcd n k
+
+end
+
+end A054610.P16803001812894648101
 
 namespace A054610
 
 /-- `∑{#}[n-1, 3^gcd(n, #)]` -/
 def P16803001812894648101.Spec : Prop :=
   ∀ n, (P16803001812894648101.a n : ℤ) = A054610 n
-
-theorem P16803001812894648101.correct : P16803001812894648101.Spec := by
-  intro n
-  simp only [A054610]
 
 end A054610
 
@@ -2760,21 +2767,8 @@ end A054610
 
 `∑{d}[n, A000010(#)*3^(n/#)]`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B003.C000`.
 -/
-
-namespace A054610.P13763326780114971711
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f1 n), (A000010 d : ℝ) * (3 : ℝ) ^ ((n : ℚ) / (d : ℚ) : ℝ)
-
-end
-
-end A054610.P13763326780114971711
 
 namespace A054610
 
@@ -2959,7 +2953,7 @@ end A054610
 
 The programs for A054611, the canonical program `A054611.P8729778112367523733` is in `Seq.B003.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A054611 has offset 0).
 
-The definition of A054611 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A054611 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A054611.anchor (n : ℕ) : (A054611 n : ℝ) = ∑ d ∈ Nat.divisors n, (A000010 d : ℝ) * (4 : ℝ) ^ ((n : ℚ) / (d : ℚ) : ℝ)` in `Proof.A054.A054611`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A054611.P8167525497691665460
@@ -3104,17 +3098,28 @@ end A054611
 /-!
 # A054612: a(n) = Sum_{d|n} phi(d)*5^(n/d).
 
-The programs for A054612, the canonical program `A054612.P10930703136900829833` is in `Seq.B000.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A054612 has offset 0).
+The programs for A054612, the canonical program `A054612.P15163803312242540494` is in `Seq.B003.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A054612 has offset 0).
 
-The definition of A054612 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A054612 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A054612.anchor (n : ℕ) : (A054612 n : ℝ) = ∑ d ∈ Nat.divisors n, (A000010 d : ℝ) * (5 : ℝ) ^ ((n : ℚ) / (d : ℚ) : ℝ)` in `Proof.A054.A054612`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A054612.P10930703136900829833
 
 `∑{#}[n-1, 5^gcd(n, #)]`
-
-The canonical program, it is in `Seq.B000.C011`.
 -/
+
+namespace A054612.P10930703136900829833
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (n : ℤ) - 1
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ k ∈ Finset.range (f1 n + 1).toNat, 5 ^ Nat.gcd n k
+
+end
+
+end A054612.P10930703136900829833
 
 namespace A054612
 
@@ -3122,31 +3127,14 @@ namespace A054612
 def P10930703136900829833.Spec : Prop :=
   ∀ n, (P10930703136900829833.a n : ℤ) = A054612 n
 
-theorem P10930703136900829833.correct : P10930703136900829833.Spec := by
-  intro n
-  simp only [A054612]
-
 end A054612
 
 /-! ## A054612.P15163803312242540494
 
 `∑{d}[n, A000010(#)*5^(n/#)]`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B003.C000`.
 -/
-
-namespace A054612.P15163803312242540494
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f1 n), (A000010 d : ℝ) * (5 : ℝ) ^ ((n : ℚ) / (d : ℚ) : ℝ)
-
-end
-
-end A054612.P15163803312242540494
 
 namespace A054612
 
@@ -3292,27 +3280,34 @@ end A054612
 /-!
 # A054613: a(n) = Sum_{d|n} phi(d)*6^(n/d).
 
-The programs for A054613, the canonical program `A054613.P195531679476304738` is in `Seq.B000.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A054613 has offset 0).
+The programs for A054613, the canonical program `A054613.P4827855853809213154` is in `Seq.B003.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A054613 has offset 0).
 
-The definition of A054613 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A054613 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A054613.anchor (n : ℕ) : (A054613 n : ℝ) = ∑ d ∈ Nat.divisors n, (A000010 d : ℝ) * (6 : ℝ) ^ ((n : ℚ) / (d : ℚ) : ℝ)` in `Proof.A054.A054613`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A054613.P195531679476304738
 
 `∑{#}[n-1, 6^gcd(n, #)]`
-
-The canonical program, it is in `Seq.B000.C011`.
 -/
+
+namespace A054613.P195531679476304738
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (n : ℤ) - 1
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ k ∈ Finset.range (f1 n + 1).toNat, 6 ^ Nat.gcd n k
+
+end
+
+end A054613.P195531679476304738
 
 namespace A054613
 
 /-- `∑{#}[n-1, 6^gcd(n, #)]` -/
 def P195531679476304738.Spec : Prop :=
   ∀ n, (P195531679476304738.a n : ℤ) = A054613 n
-
-theorem P195531679476304738.correct : P195531679476304738.Spec := by
-  intro n
-  simp only [A054613]
 
 end A054613
 
@@ -3343,21 +3338,8 @@ end A054613
 
 `∑{d}[n, A000010(#)*6^(n/#)]`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B003.C000`.
 -/
-
-namespace A054613.P4827855853809213154
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f1 n), (A000010 d : ℝ) * (6 : ℝ) ^ ((n : ℚ) / (d : ℚ) : ℝ)
-
-end
-
-end A054613.P4827855853809213154
 
 namespace A054613
 
@@ -3399,17 +3381,28 @@ end A054613
 /-!
 # A054614: a(n) = Sum_{d|n} phi(d)*7^(n/d).
 
-The programs for A054614, the canonical program `A054614.P12435713144432469999` is in `Seq.B000.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A054614 has offset 0).
+The programs for A054614, the canonical program `A054614.P3356402115689952925` is in `Seq.B003.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A054614 has offset 0).
 
-The definition of A054614 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A054614 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A054614.anchor (n : ℕ) : (A054614 n : ℝ) = ∑ d ∈ Nat.divisors n, (A000010 d : ℝ) * (7 : ℝ) ^ ((n : ℚ) / (d : ℚ) : ℝ)` in `Proof.A054.A054614`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A054614.P12435713144432469999
 
 `∑{#}[n-1, 7^gcd(n, #)]`
-
-The canonical program, it is in `Seq.B000.C011`.
 -/
+
+namespace A054614.P12435713144432469999
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (n : ℤ) - 1
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ k ∈ Finset.range (f1 n + 1).toNat, 7 ^ Nat.gcd n k
+
+end
+
+end A054614.P12435713144432469999
 
 namespace A054614
 
@@ -3417,31 +3410,14 @@ namespace A054614
 def P12435713144432469999.Spec : Prop :=
   ∀ n, (P12435713144432469999.a n : ℤ) = A054614 n
 
-theorem P12435713144432469999.correct : P12435713144432469999.Spec := by
-  intro n
-  simp only [A054614]
-
 end A054614
 
 /-! ## A054614.P3356402115689952925
 
 `∑{d}[n, A000010(#)*7^(n/#)]`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B003.C000`.
 -/
-
-namespace A054614.P3356402115689952925
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f1 n), (A000010 d : ℝ) * (7 : ℝ) ^ ((n : ℚ) / (d : ℚ) : ℝ)
-
-end
-
-end A054614.P3356402115689952925
 
 namespace A054614
 
@@ -3526,17 +3502,28 @@ end A054614
 /-!
 # A054615: a(n) = Sum_{d|n} phi(d)*8^(n/d).
 
-The programs for A054615, the canonical program `A054615.P9818743615839349419` is in `Seq.B000.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A054615 has offset 0).
+The programs for A054615, the canonical program `A054615.P10640093843904341803` is in `Seq.B003.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A054615 has offset 0).
 
-The definition of A054615 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A054615 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A054615.anchor (n : ℕ) : (A054615 n : ℝ) = ∑ d ∈ Nat.divisors n, (A000010 d : ℝ) * (8 : ℝ) ^ ((n : ℚ) / (d : ℚ) : ℝ)` in `Proof.A054.A054615`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A054615.P9818743615839349419
 
 `∑{#}[n-1, 8^gcd(n, #)]`
-
-The canonical program, it is in `Seq.B000.C011`.
 -/
+
+namespace A054615.P9818743615839349419
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (n : ℤ) - 1
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ k ∈ Finset.range (f1 n + 1).toNat, 8 ^ Nat.gcd n k
+
+end
+
+end A054615.P9818743615839349419
 
 namespace A054615
 
@@ -3544,31 +3531,14 @@ namespace A054615
 def P9818743615839349419.Spec : Prop :=
   ∀ n, (P9818743615839349419.a n : ℤ) = A054615 n
 
-theorem P9818743615839349419.correct : P9818743615839349419.Spec := by
-  intro n
-  simp only [A054615]
-
 end A054615
 
 /-! ## A054615.P10640093843904341803
 
 `∑{d}[n, A000010(#)*8^(n/#)]`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B003.C000`.
 -/
-
-namespace A054615.P10640093843904341803
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f1 n), (A000010 d : ℝ) * (8 : ℝ) ^ ((n : ℚ) / (d : ℚ) : ℝ)
-
-end
-
-end A054615.P10640093843904341803
 
 namespace A054615
 
@@ -3627,17 +3597,28 @@ end A054615
 /-!
 # A054616: a(n) = Sum_{d|n} phi(d)*9^(n/d).
 
-The programs for A054616, the canonical program `A054616.P4333203759357430352` is in `Seq.B000.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A054616 has offset 0).
+The programs for A054616, the canonical program `A054616.P6885404987101378724` is in `Seq.B003.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A054616 has offset 0).
 
-The definition of A054616 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A054616 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A054616.anchor (n : ℕ) : (A054616 n : ℝ) = ∑ d ∈ Nat.divisors n, (A000010 d : ℝ) * (9 : ℝ) ^ ((n : ℚ) / (d : ℚ) : ℝ)` in `Proof.A054.A054616`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A054616.P4333203759357430352
 
 `∑{#}[n-1, 9^gcd(n, #)]`
-
-The canonical program, it is in `Seq.B000.C011`.
 -/
+
+namespace A054616.P4333203759357430352
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (n : ℤ) - 1
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ k ∈ Finset.range (f1 n + 1).toNat, 9 ^ Nat.gcd n k
+
+end
+
+end A054616.P4333203759357430352
 
 namespace A054616
 
@@ -3645,31 +3626,14 @@ namespace A054616
 def P4333203759357430352.Spec : Prop :=
   ∀ n, (P4333203759357430352.a n : ℤ) = A054616 n
 
-theorem P4333203759357430352.correct : P4333203759357430352.Spec := by
-  intro n
-  simp only [A054616]
-
 end A054616
 
 /-! ## A054616.P6885404987101378724
 
 `∑{d}[n, A000010(#)*9^(n/#)]`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B003.C000`.
 -/
-
-namespace A054616.P6885404987101378724
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f1 n), (A000010 d : ℝ) * (9 : ℝ) ^ ((n : ℚ) / (d : ℚ) : ℝ)
-
-end
-
-end A054616.P6885404987101378724
 
 namespace A054616
 
@@ -3751,17 +3715,28 @@ end A054616
 /-!
 # A054617: a(n) = Sum_{d|n} phi(d)*10^(n/d).
 
-The programs for A054617, the canonical program `A054617.P13366521450547617572` is in `Seq.B000.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A054617 has offset 0).
+The programs for A054617, the canonical program `A054617.P11625102593584214526` is in `Seq.B003.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A054617 has offset 0).
 
-The definition of A054617 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A054617 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A054617.anchor (n : ℕ) : (A054617 n : ℝ) = ∑ d ∈ Nat.divisors n, (A000010 d : ℝ) * (10 : ℝ) ^ ((n : ℚ) / (d : ℚ) : ℝ)` in `Proof.A054.A054617`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A054617.P13366521450547617572
 
 `∑{#}[n-1, 10^gcd(n, #)]`
-
-The canonical program, it is in `Seq.B000.C011`.
 -/
+
+namespace A054617.P13366521450547617572
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (n : ℤ) - 1
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ k ∈ Finset.range (f1 n + 1).toNat, 10 ^ Nat.gcd n k
+
+end
+
+end A054617.P13366521450547617572
 
 namespace A054617
 
@@ -3769,31 +3744,14 @@ namespace A054617
 def P13366521450547617572.Spec : Prop :=
   ∀ n, (P13366521450547617572.a n : ℤ) = A054617 n
 
-theorem P13366521450547617572.correct : P13366521450547617572.Spec := by
-  intro n
-  simp only [A054617]
-
 end A054617
 
 /-! ## A054617.P11625102593584214526
 
 `∑{d}[n, A000010(#)*10^(n/#)]`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B003.C000`.
 -/
-
-namespace A054617.P11625102593584214526
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f1 n), (A000010 d : ℝ) * (10 : ℝ) ^ ((n : ℚ) / (d : ℚ) : ℝ)
-
-end
-
-end A054617.P11625102593584214526
 
 namespace A054617
 

@@ -87,7 +87,6 @@ import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
-import Tactics.Generated.offset_window_closers
 import Tactics.Generated.unfold_norm_num
 import Tactics.Generated.unfold_ring
 import Tactics.Generated.window7_closers_references
@@ -3642,27 +3641,17 @@ end A213172.P7572124810570586636
 /-!
 # A213173: a(n) = 4^floor(n/2), Powers of 4 repeated.
 
-The programs for A213173, the canonical program `A213173.P16493910666287653192` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A213173 has offset 0).
+The programs for A213173, the canonical program `A213173.P3402366546355462428` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A213173 has offset 0).
 
-The definition of A213173 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A213173 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A213173.anchor (n : ℕ) : (A213173 n : ℚ) = (4 : ℚ) ^ (⌊(n : ℚ) / 2⌋ : ℤ)` in `Proof.A213.A213173`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A213173.P3402366546355462428
 
 `4^floor(n/2)`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C035`.
 -/
-
-namespace A213173.P3402366546355462428
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (4 : ℚ) ^ (⌊(n : ℚ) / 2⌋ : ℤ)
-
-end
-
-end A213173.P3402366546355462428
 
 namespace A213173
 
@@ -3693,28 +3682,28 @@ namespace A213173
 def P1619087183298396983.Spec : Prop :=
   ∀ n, P1619087183298396983.a n = A213173 n
 
-/-- Found by the tactic `generating_function`. -/
-theorem P1619087183298396983.correct : P1619087183298396983.Spec := by
-  sequence_tactic Tactics.generating_function [A213173] [A213173.P1619087183298396983.a, A213173.P16493910666287653192.a] [] {numerator := [1, 1], denominator := [1, 0, -4], expansion := "program", seeds := 2, shifts := [2], features := []}
-
 end A213173
 
 /-! ## A213173.P16493910666287653192
 
 `4*a(n-2)` with `a(0)=1, a(1)=1`
-
-The canonical program, it is in `Seq.B000.C035`.
 -/
+
+namespace A213173.P16493910666287653192
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1, 1] fun n a =>
+  4 * a (n - 2)
+
+end
+
+end A213173.P16493910666287653192
 
 namespace A213173
 
 /-- `4*a(n-2)` -/
 def P16493910666287653192.Spec : Prop :=
   ∀ n, (P16493910666287653192.a n : ℤ) = A213173 n
-
-theorem P16493910666287653192.correct : P16493910666287653192.Spec := by
-  intro n
-  simp only [A213173]
 
 end A213173
 
@@ -3739,10 +3728,6 @@ namespace A213173
 def P9894368840412385620.Spec : Prop :=
   ∀ n, P9894368840412385620.a n = A213173 n
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P9894368840412385620.correct : P9894368840412385620.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A213173] [A213173.P9894368840412385620.a, A213173.P16493910666287653192.a] [A016116, A016116.P661627231399665482.a]
-
 end A213173
 
 /-! ## A213173.P15221264668502088508
@@ -3765,10 +3750,6 @@ namespace A213173
 /-- `A117856(n+1)/3` -/
 def P15221264668502088508.Spec : Prop :=
   ∀ n, P15221264668502088508.a n = (A213173 n : ℚ)
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P15221264668502088508.correct : P15221264668502088508.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A213173] [A213173.P15221264668502088508.a, A213173.P16493910666287653192.a] [A117856, A117856.P15098391357658261084.a]
 
 end A213173
 
@@ -4092,10 +4073,6 @@ namespace A213173
 /-- `a(n-2)/(1/2)²` -/
 def P10247046755560641481.Spec : Prop :=
   ∀ n, P10247046755560641481.a n = (A213173 n : ℚ)
-
-/-- Found by the tactic `offset_window_closers`. -/
-theorem P10247046755560641481.correct : P10247046755560641481.Spec := by
-  sequence_tactic Tactics.offset_window_closers [A213173] [A213173.P10247046755560641481.a, A213173.P16493910666287653192.a] []
 
 end A213173
 

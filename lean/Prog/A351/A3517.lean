@@ -20,7 +20,7 @@ import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C030
-import Seq.B000.C038
+import Seq.B000.C039
 import Seq.B000.C042
 import Seq.B000.C046
 import Seq.B000.C048
@@ -6338,7 +6338,7 @@ end A351793.P16433933345823049991
 
 The programs for A351795, the canonical program `A351795.P16269658439476908717` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A351795 has offset 0).
 
-The definition of A351795 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A351795 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A351795.anchor (n : ℕ) : (A351795 n : ℚ) = (Nat.factorial n : ℚ) * (∑ k ∈ Finset.range (n + 1), (((k : ℤ) * ((n : ℤ) - (k : ℤ))) ^ k : ℚ) / (Nat.factorial k : ℚ))` in `Proof.A351.A351795`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A351795.P16269658439476908717
@@ -6361,7 +6361,7 @@ end A351795
 
 The programs for A351796, the canonical program `A351796.P15613426103877211164` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A351796 has offset 0).
 
-The definition of A351796 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A351796 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A351796.anchor (n : ℕ) : (A351796 n : ℚ) = (Nat.factorial n : ℚ) * (∑ k ∈ Finset.range (n + 1), (((-(k : ℤ)) * ((n : ℤ) - (k : ℤ))) ^ k : ℚ) / (Nat.factorial k : ℚ))` in `Proof.A351.A351796`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A351796.P15613426103877211164

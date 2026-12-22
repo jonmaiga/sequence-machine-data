@@ -36,7 +36,6 @@ import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
-import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C050
 import Seq.B001.C000
@@ -6632,17 +6631,25 @@ end A065960
 /-!
 # A065961: a(n) = (3*n - 1)!*n/2.
 
-The programs for A065961, the canonical program `A065961.P17290473748255014114` is in `Seq.B000.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A065961 has offset 1).
+The programs for A065961, the canonical program `A065961.P16991695486680778786` is in `Seq.B000.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A065961 has offset 1).
 
-The definition of A065961 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A065961 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A065961.anchor (n : ℕ) : (A065961 (n + 1) : ℚ) = (Nat.factorial ((3 * (n + 1) : ℤ) - 1).toNat * (n + 1) : ℚ) / 2` in `Proof.A065.A065961`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A065961.P17290473748255014114
 
 `(3*(n+1))!/6`
-
-The canonical program, it is in `Seq.B000.C012`.
 -/
+
+namespace A065961.P17290473748255014114
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (Nat.factorial (3 * (n + 1)) : ℚ) / 6
+
+end
+
+end A065961.P17290473748255014114
 
 namespace A065961
 
@@ -6656,18 +6663,8 @@ end A065961
 
 `(3*(n+1)-1)!*(n+1)/2`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C012`.
 -/
-
-namespace A065961.P16991695486680778786
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Nat.factorial ((3 * (n + 1) : ℤ) - 1).toNat * (n + 1) : ℚ) / 2
-
-end
-
-end A065961.P16991695486680778786
 
 namespace A065961
 

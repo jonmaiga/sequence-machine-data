@@ -6994,17 +6994,25 @@ end A008278
 /-!
 # A008279: Triangle T(n,k) = n!/(n-k)! (0 <= k <= n) read by rows, giving number of permutations of n things k at a time.
 
-The programs for A008279, the canonical program `A008279.P8600957270209025573` is in `Seq.B000.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A008279 has offset 0).
+The programs for A008279, the canonical program `A008279.P12470087349334944780` is in `Seq.B000.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A008279 has offset 0).
 
-The definition of A008279 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A008279 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A008279.anchor (n : ℕ) : (A008279 n : ℚ) = (Nat.factorial (SequenceMachineLib.triRow n) : ℚ) / (Nat.factorial ((SequenceMachineLib.triRow n : ℤ) - (SequenceMachineLib.triCol n : ℤ)).toNat : ℚ)` in `Proof.A008.A008279`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A008279.P8600957270209025573
 
 `col(n)*T(n-1,k-1)+T(n-1,k)` with `a(0)=1`
-
-The canonical program, it is in `Seq.B000.C001`.
 -/
+
+namespace A008279.P8600957270209025573
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  SequenceMachineLib.triCol n * SequenceMachineLib.triUpLeft a n + SequenceMachineLib.triUp a n
+
+end
+
+end A008279.P8600957270209025573
 
 namespace A008279
 
@@ -7012,28 +7020,14 @@ namespace A008279
 def P8600957270209025573.Spec : Prop :=
   ∀ n, (P8600957270209025573.a n : ℤ) = A008279 n
 
-theorem P8600957270209025573.correct : P8600957270209025573.Spec := by
-  intro n
-  simp only [A008279]
-
 end A008279
 
 /-! ## A008279.P12470087349334944780
 
 `row(n)!/(row(n)-col(n))!`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C001`.
 -/
-
-namespace A008279.P12470087349334944780
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Nat.factorial (SequenceMachineLib.triRow n) : ℚ) / (Nat.factorial ((SequenceMachineLib.triRow n : ℤ) - (SequenceMachineLib.triCol n : ℤ)).toNat : ℚ)
-
-end
-
-end A008279.P12470087349334944780
 
 namespace A008279
 

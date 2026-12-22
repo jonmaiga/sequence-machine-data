@@ -44,7 +44,7 @@ set_option linter.unreachableTactic false
 /-!
 # A017300: a(n) = (10*n + 2)^8.
 
-The programs for A017300, the canonical program `A017300.P1178456864602225787` is in `Seq.B000.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017300 has offset 0).
+The programs for A017300, the canonical program `A017300.P1178456864602225787` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017300 has offset 0).
 
 The definition of A017300 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(10*n+2)^8` (program `A017300.P1178456864602225787`, by `A017300.P1178456864602225787.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -53,7 +53,7 @@ The definition of A017300 is `verified`: the Lean definition is proven equivalen
 
 `(10*n+2)^8`
 
-The canonical program, it is in `Seq.B000.C003`.
+The canonical program, it is in `Seq.B000.C004`.
 -/
 
 namespace A017300
@@ -586,7 +586,7 @@ end A017300
 /-!
 # A017301: a(n) = (10*n + 2)^9.
 
-The programs for A017301, the canonical program `A017301.P10489631051312385110` is in `Seq.B000.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017301 has offset 0).
+The programs for A017301, the canonical program `A017301.P10489631051312385110` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017301 has offset 0).
 
 The definition of A017301 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(10*n+2)^9` (program `A017301.P10489631051312385110`, by `A017301.P10489631051312385110.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -595,7 +595,7 @@ The definition of A017301 is `verified`: the Lean definition is proven equivalen
 
 `(10*n+2)^9`
 
-The canonical program, it is in `Seq.B000.C003`.
+The canonical program, it is in `Seq.B000.C004`.
 -/
 
 namespace A017301
@@ -890,7 +890,7 @@ end A017301
 /-!
 # A017302: a(n) = (10*n + 2)^10.
 
-The programs for A017302, the canonical program `A017302.P8077548078838105756` is in `Seq.B000.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017302 has offset 0).
+The programs for A017302, the canonical program `A017302.P8077548078838105756` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017302 has offset 0).
 
 The definition of A017302 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017302.anchor (n : ℕ) : A017302 n = (10 * (n : ℤ) + 2) ^ 10` in `Proof.A017.A017302`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -899,7 +899,7 @@ The definition of A017302 is `verified`: an anchor theorem with a hand-written p
 
 `(10*n+2)^10`
 
-The canonical program, it is in `Seq.B000.C003`.
+The canonical program, it is in `Seq.B000.C004`.
 -/
 
 namespace A017302
@@ -1147,7 +1147,7 @@ end A017302
 /-!
 # A017303: a(n) = (10*n + 2)^11.
 
-The programs for A017303, the canonical program `A017303.P8592015519256419117` is in `Seq.B000.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017303 has offset 0).
+The programs for A017303, the canonical program `A017303.P8592015519256419117` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017303 has offset 0).
 
 The definition of A017303 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017303.anchor (n : ℕ) : A017303 n = (10 * (n : ℤ) + 2) ^ 11` in `Proof.A017.A017303`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -1156,7 +1156,7 @@ The definition of A017303 is `verified`: an anchor theorem with a hand-written p
 
 `(10*n+2)^11`
 
-The canonical program, it is in `Seq.B000.C003`.
+The canonical program, it is in `Seq.B000.C004`.
 -/
 
 namespace A017303
@@ -1247,7 +1247,7 @@ end A017303
 /-!
 # A017304: a(n) = (10*n + 2)^12.
 
-The programs for A017304, the canonical program `A017304.P18415540906574917366` is in `Seq.B000.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017304 has offset 0).
+The programs for A017304, the canonical program `A017304.P18415540906574917366` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017304 has offset 0).
 
 The definition of A017304 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A017304.anchor (n : ℕ) : A017304 n = (10 * (n : ℤ) + 2) ^ 12` in `Proof.A017.A017304`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -1256,7 +1256,7 @@ The definition of A017304 is `verified`: an anchor theorem with a hand-written p
 
 `(10*n+2)^12`
 
-The canonical program, it is in `Seq.B000.C003`.
+The canonical program, it is in `Seq.B000.C004`.
 -/
 
 namespace A017304
@@ -1539,7 +1539,7 @@ end A017304
 /-!
 # A017305: a(n) = 10*n + 3.
 
-The programs for A017305, the canonical program `A017305.P18400868229800390008` is in `Seq.B000.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017305 has offset 0).
+The programs for A017305, the canonical program `A017305.P18400868229800390008` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017305 has offset 0).
 
 The definition of A017305 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `10*n+3` (program `A017305.P18400868229800390008`, by `A017305.P18400868229800390008.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -1548,7 +1548,7 @@ The definition of A017305 is `verified`: the Lean definition is proven equivalen
 
 `10*n+3`
 
-The canonical program, it is in `Seq.B000.C003`.
+The canonical program, it is in `Seq.B000.C004`.
 -/
 
 namespace A017305

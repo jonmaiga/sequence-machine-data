@@ -46,6 +46,7 @@ import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
+import Seq.B000.C048
 import Seq.B000.C052
 import Seq.B001.C000
 import Seq.B001.C001
@@ -118,8 +119,6 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
-import Tactics.Generated.offset_window_closers_references
-import Tactics.Generated.window7_closers_references
 import Tactics.generating_function
 import Tactics.unfold_references
 
@@ -10652,10 +10651,6 @@ namespace A079496
 def P13802987505796579294.Spec : Prop :=
   ∀ n, P13802987505796579294.a n = (A079496 n : ℚ)
 
-/-- Found by the tactic `window7_closers_references`. -/
-theorem P13802987505796579294.correct : P13802987505796579294.Spec := by
-  sequence_tactic Tactics.window7_closers_references [A079496] [A079496.P13802987505796579294.a, A079496.P13642259077477733113.a] [A006012, A006012.P2662888881248971976.a, A060546, A060546.P1654444225821562750.a, A016116, A016116.P661627231399665482.a]
-
 end A079496
 
 /-! ## A079496.P4645361079247652095
@@ -10678,10 +10673,6 @@ namespace A079496
 /-- `A030436(2*n)/A016116(n+1)` -/
 def P4645361079247652095.Spec : Prop :=
   ∀ n, P4645361079247652095.a n = (A079496 n : ℚ)
-
-/-- Found by the tactic `offset_window_closers_references`. -/
-theorem P4645361079247652095.correct : P4645361079247652095.Spec := by
-  sequence_tactic Tactics.offset_window_closers_references [A079496] [A079496.P4645361079247652095.a, A079496.P13642259077477733113.a] [A016116, A016116.P661627231399665482.a, A030436, A030436.P1358741159160658929.a]
 
 end A079496
 

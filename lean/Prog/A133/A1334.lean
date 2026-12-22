@@ -3879,30 +3879,17 @@ end A133440.P6557100690536330205
 /-!
 # A133443: a(n) = Sum_{k=0..n} C(n,floor(k/2))*(-1)^k*3^(n-k).
 
-The programs for A133443, the canonical program `A133443.P13009190984328709085` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A133443 has offset 0).
+The programs for A133443, the canonical program `A133443.P9739965390645845508` is in `Seq.B000.C023`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A133443 has offset 0).
 
-The definition of A133443 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A133443 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A133443.anchor (n : ℕ) : (A133443 n : ℚ) = ∑ k ∈ Finset.range (n + 1), ((Nat.choose n ⌊(k : ℚ) / 2⌋.toNat : ℤ) * (-1) ^ k : ℚ) * (3 : ℚ) ^ ((n : ℤ) - (k : ℤ) : ℤ)` in `Proof.A133.A133443`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A133443.P9739965390645845508
 
 `∑{#}[n, C(n, floor(#/2))*(-1)^#*3^(n-#)]`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C023`.
 -/
-
-namespace A133443.P9739965390645845508
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1), ((Nat.choose n ⌊(k : ℚ) / 2⌋.toNat : ℤ) * (-1) ^ k : ℚ) * (3 : ℚ) ^ ((n : ℤ) - (k : ℤ) : ℤ)
-
-end
-
-end A133443.P9739965390645845508
 
 namespace A133443
 
@@ -3915,19 +3902,23 @@ end A133443
 /-! ## A133443.P13009190984328709085
 
 `(-1)^n*A127362(n)`
-
-The canonical program, it is in `Seq.B001.C006`.
 -/
+
+namespace A133443.P13009190984328709085
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (-1) ^ n * A127362 n
+
+end
+
+end A133443.P13009190984328709085
 
 namespace A133443
 
 /-- `(-1)^n*A127362(n)` -/
 def P13009190984328709085.Spec : Prop :=
   ∀ n, P13009190984328709085.a n = A133443 n
-
-theorem P13009190984328709085.correct : P13009190984328709085.Spec := by
-  intro n
-  simp only [A133443]
 
 end A133443
 

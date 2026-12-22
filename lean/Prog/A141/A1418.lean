@@ -43,7 +43,6 @@ import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C048
-import Seq.B000.C049
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
@@ -64,7 +63,6 @@ import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B002.C006
-import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
@@ -2801,10 +2799,6 @@ namespace A141844
 def P1884095989119321764.Spec : Prop :=
   ∀ n, P1884095989119321764.a n = A141844 n
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P1884095989119321764.correct : P1884095989119321764.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A141844] [A141844.P1884095989119321764.a, A141844.P514248244883112106.a] [A014825, A014825.P16985129911822375235.a, A368345, A368345.P15596673633477586949.a]
-
 end A141844
 
 /-! ## A141844.P15037826974766286353
@@ -2969,10 +2963,6 @@ namespace A141844
 /-- `A033140(n+1)+A368345(n)+A178710(n+1)` -/
 def P9104066220016411871.Spec : Prop :=
   ∀ n, P9104066220016411871.a n = A141844 n
-
-/-- Found by the tactic `common_recurrence`. -/
-theorem P9104066220016411871.correct : P9104066220016411871.Spec := by
-  sequence_tactic Tactics.common_recurrence [A141844] [A141844.P9104066220016411871.a, A141844.P514248244883112106.a] [A033140, A033140.P17669525988068157691.a, A178710, A178710.P5337105725423011229.a, A368345, A368345.P15596673633477586949.a] {expansion := "canonical", numerator := [1, 1, 1, 1], denominator := [1, -5, 4, -1, 5, -4], common := [1, -5, 4, -1, 5, -4], part := [1, -5, 4, -1, 5, -4], cofactor := [1], base := 5, partial_sum := 0, terms := [[[0, 0, 0, 0], [1, -4, 0, -1, 4], [1, -1], 1, 1, [4, 1, 3, 4]], [[0, 0, 0, 0, 0], [1, -5, 4, -1, 5, -4], [1], 1, 1, [5, 1, 2, 3, 4, 5]], [[0, 0, 0, 0, 0], [1, -5, 4, -1, 5, -4], [1], 0, 0, [5, 1, 2, 3, 4, 5]]]}
 
 end A141844
 

@@ -8184,10 +8184,6 @@ namespace A271286
 def P8052149997317216249.Spec : Prop :=
   ∀ n, P8052149997317216249.a n = A271286 n
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P8052149997317216249.correct : P8052149997317216249.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A271286] [A271286.P8052149997317216249.a, A271286.P466430080262577780.a] [A016116, A016116.P661627231399665482.a]
-
 end A271286
 
 /-! ## A271286.P922627479622314070

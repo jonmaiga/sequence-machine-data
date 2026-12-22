@@ -25,13 +25,13 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
+import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
@@ -5184,7 +5184,7 @@ end A171450.P6532444941749034481
 
 The programs for A171451, the canonical program `A171451.P4773756822073675630` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A171451 has offset 0).
 
-The definition of A171451 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A171451 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A171451.anchor (n : ℕ) : (A171451 n : ℚ) = (2 ^ Nat.choose n 2 : ℚ) * (2 : ℚ) ^ (⌊(n : ℚ) / 3⌋ : ℤ)` in `Proof.A171.A171451`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A171451.P4773756822073675630
@@ -16442,10 +16442,6 @@ namespace A171499
 /-- `A213173(n)*A281500(n+1)` -/
 def P5867357053780543552.Spec : Prop :=
   ∀ n, P5867357053780543552.a n = A171499 n
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P5867357053780543552.correct : P5867357053780543552.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A171499] [A171499.P5867357053780543552.a, A171499.P1740878569669530478.a] [A213173, A213173.P16493910666287653192.a, A281500, A281500.P2681938232247418297.a, A117856, A117856.P15098391357658261084.a]
 
 end A171499
 

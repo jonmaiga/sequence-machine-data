@@ -4505,7 +4505,7 @@ end A256444.P10647914632497463129
 /-!
 # A256446: First differences of A250477: a(n) = A250477(n+1) - A250477(n).
 
-The programs for A256446, the canonical program `A256446.P17907843069056531532` is in `Seq.B004.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A256446 has offset 1).
+The programs for A256446, the canonical program `A256446.P17907843069056531532` is in `Seq.B004.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A256446 has offset 1).
 
 The definition of A256446 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A250477, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -4541,7 +4541,7 @@ end A256446
 
 `A250477(n+2)-A250477(n+1)`
 
-The canonical program, it is in `Seq.B004.C003`.
+The canonical program, it is in `Seq.B004.C002`.
 -/
 
 namespace A256446

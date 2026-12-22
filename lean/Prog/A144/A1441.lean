@@ -550,7 +550,7 @@ end A144100
 /-!
 # A144101: Characteristic sequence for A144100.
 
-The programs for A144101, the canonical program `A144101.P11412887638920219634` is in `Seq.B004.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A144101 has offset 1).
+The programs for A144101, the canonical program `A144101.P11412887638920219634` is in `Seq.B004.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A144101 has offset 1).
 
 The definition of A144101 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -726,7 +726,7 @@ end A144101
 
 `A000040((n+1)/A144907(n+1))%2`
 
-The canonical program, it is in `Seq.B004.C002`.
+The canonical program, it is in `Seq.B004.C001`.
 -/
 
 namespace A144101

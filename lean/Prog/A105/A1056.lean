@@ -2620,7 +2620,7 @@ end A105632.P15366217298566047640
 /-!
 # A105633: Row sums of triangle A105632.
 
-The programs for A105633, the canonical program `A105633.P12636671373568454996` is in `Seq.B003.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A105633 has offset 0).
+The programs for A105633, the canonical program `A105633.P12636671373568454996` is in `Seq.B003.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A105633 has offset 0).
 
 The definition of A105633 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 191 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2760,7 +2760,7 @@ end A105633
 
 `A108626(n+1)+A108626(n)-A047086(n+1)`
 
-The canonical program, it is in `Seq.B003.C001`.
+The canonical program, it is in `Seq.B003.C002`.
 -/
 
 namespace A105633
@@ -7654,7 +7654,7 @@ end A105668.P4265063830735895992
 /-!
 # A105669: A "fractal" transform of the Fibonacci numbers F(n)=A000045(n): a(1)=1, then for n>1 if F(n) < k < F(n+1) we have a(k) = F(n+1)-a(k-F(n)) and when k = F(n+1) we force a(F(n+1)) = F(n+1) + (1+(-1)^n)*F(n).
 
-The programs for A105669, the canonical program `A105669.P9380696929717866588` is in `Seq.B003.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A105669 has offset 1).
+The programs for A105669, the canonical program `A105669.P9380696929717866588` is in `Seq.B003.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A105669 has offset 1).
 
 The definition of A105669 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -7663,7 +7663,7 @@ The definition of A105669 is `conjectured`: the Lean definition is a formula tha
 
 `A105774(Δ[floor(ϕ*n)]+n)`
 
-The canonical program, it is in `Seq.B003.C001`.
+The canonical program, it is in `Seq.B003.C002`.
 -/
 
 namespace A105669
@@ -11062,7 +11062,7 @@ end A105694
 /-!
 # A105695: Expansion of (1-x)*c(x/(1+x)), where c(x) is the g.f. of the Catalan numbers (A000108).
 
-The programs for A105695, the canonical program `A105695.P7871953186196150134` is in `Seq.B003.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A105695 has offset 0).
+The programs for A105695, the canonical program `A105695.P7871953186196150134` is in `Seq.B003.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A105695 has offset 0).
 
 The definition of A105695 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 218 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -11071,7 +11071,7 @@ The definition of A105695 is `conjectured`: the Lean definition is a formula tha
 
 `Δ[A086246(n)]`
 
-The canonical program, it is in `Seq.B003.C001`.
+The canonical program, it is in `Seq.B003.C002`.
 -/
 
 namespace A105695

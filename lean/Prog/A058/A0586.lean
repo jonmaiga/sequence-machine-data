@@ -1243,10 +1243,6 @@ namespace A058622
 def P5820764950256992474.Spec : Prop :=
   ∀ n, P5820764950256992474.a n = A058622 n
 
-/-- Found by the tactic `unfold_references`. -/
-theorem P5820764950256992474.correct : P5820764950256992474.Spec := by
-  sequence_tactic Tactics.unfold_references [A058622] [A058622.P5820764950256992474.a, A058622.P7570831990351998700.a] [A001405, A001405.P5205018418992951678.a, A027306, A027306.P2966041652703629727.a, A126869, A126869.P7982398467358120385.a, A294175, A294175.P1326977934770168492.a] {features := ["choose"]}
-
 end A058622
 
 /-! ## A058622.P14391502590684050542
@@ -4963,7 +4959,7 @@ end A058666.P14074466165889033722
 
 The programs for A058667, the canonical program `A058667.P15963305141726422647` is in `Seq.B000.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A058667 has offset 0).
 
-The definition of A058667 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A058667 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A058667.anchor (n : ℕ) : (A058667 n : ℚ) = (2 : ℚ) ^ ((n : ℤ) - 2 : ℤ) * (n : ℚ) * (Nat.factorial (n + 2) : ℚ) / 3` in `Proof.A058.A058667`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A058667.P15963305141726422647

@@ -31,6 +31,7 @@ import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
+import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C037
@@ -6429,7 +6430,7 @@ end A291777.P93713010378850063
 
 The programs for A291778, the canonical program `A291778.P10198138018419453041` is in `Seq.B000.C044`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A291778 has offset 0).
 
-The definition of A291778 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A291778 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A291778.anchor (n : ℕ) : (A291778 n : ℚ) = (2 : ℚ) ^ (⌊(2 * n : ℚ) / 3⌋ : ℤ)` in `Proof.A291.A291778`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A291778.P10198138018419453041
@@ -6947,7 +6948,7 @@ end A291778
 
 The programs for A291779, the canonical program `A291779.P1766320799201324658` is in `Seq.B000.C044`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A291779 has offset 0).
 
-The definition of A291779 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A291779 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A291779.anchor (n : ℕ) : (A291779 n : ℚ) = (2 ^ n : ℚ) - (2 : ℚ) ^ (⌊(2 * n : ℚ) / 3⌋ : ℤ)` in `Proof.A291.A291779`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A291779.P1766320799201324658

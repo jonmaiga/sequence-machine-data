@@ -1024,7 +1024,7 @@ end A399442.P9757745288652177560
 
 The programs for A399443, the canonical program `A399443.P12779427697152541881` is in `Seq.B000.C053`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A399443 has offset 0).
 
-The definition of A399443 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A399443 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A399443.anchor (n : ℕ) : (A399443 n : ℚ) = (n * (n ^ 2 + 3 * n + 1) * Nat.factorial (n + 3) : ℚ) / 8` in `Proof.A399.A399443`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A399443.P12779427697152541881

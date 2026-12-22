@@ -43,6 +43,7 @@ import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C046
 import Seq.B000.C049
+import Seq.B000.C050
 import Seq.B000.C051
 import Seq.B001.C003
 import Seq.B001.C004
@@ -16551,10 +16552,6 @@ namespace A037545
 /-- `A368345(n)+A037604(n+1)-A368345(n+1)` -/
 def P4749808775595595930.Spec : Prop :=
   ∀ n, P4749808775595595930.a n = A037545 (n + 1)
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P4749808775595595930.correct : P4749808775595595930.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A037545] [A037545.P4749808775595595930.a, A037545.P15835810236773892591.a] [A037604, A037604.P9552812687882311232.a, A368345, A368345.P15596673633477586949.a]
 
 end A037545
 

@@ -3685,9 +3685,9 @@ end A387646
 /-!
 # A387647: a(n) = Sum_{k=0..floor(n/2)} 2^(n-2*k) * binomial(2*k,2*n-4*k).
 
-The programs for A387647, the canonical program `A387647.P18070227687903299509` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A387647 has offset 0).
+The programs for A387647, the canonical program `A387647.P12497766316028486041` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A387647 has offset 0).
 
-The definition of A387647 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A387647 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A387647.anchor (n : ℕ) : (A387647 n : ℚ) = ∑ k ∈ Finset.range ((⌊(n : ℚ) / 2⌋ : ℤ) + 1).toNat, (2 : ℚ) ^ ((n : ℤ) - (2 * k : ℤ) : ℤ) * (Nat.choose (2 * k) ((2 * n : ℤ) - (4 * k : ℤ)).toNat : ℚ)` in `Proof.A387.A387647`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A387647.P14775761251742210071
@@ -3711,18 +3711,22 @@ namespace A387647
 def P14775761251742210071.Spec : Prop :=
   ∀ n, P14775761251742210071.a n = A387647 n
 
-/-- Found by the tactic `generating_function`. -/
-theorem P14775761251742210071.correct : P14775761251742210071.Spec := by
-  sequence_tactic Tactics.generating_function [A387647] [A387647.P14775761251742210071.a, A387647.P18070227687903299509.a] [] {numerator := [1, 0, -1, -2], denominator := [1, 0, -2, -4, 1, -4, 4], expansion := "program", seeds := 6, shifts := [2, 3, 4, 5, 6], features := []}
-
 end A387647
 
 /-! ## A387647.P18070227687903299509
 
 `2*a(n-2)+4*a(n-3)-a(n-4)+4*a(n-5)-4*a(n-6)` with `a(0)=1, a(1)=0, a(2)=1, a(3)=2, a(4)=1, a(5)=12`
-
-The canonical program, it is in `Seq.B000.C052`.
 -/
+
+namespace A387647.P18070227687903299509
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 0, 1, 2, 1, 12] fun n a =>
+  2 * a (n - 2) + 4 * a (n - 3) - a (n - 4) + 4 * a (n - 5) - 4 * a (n - 6)
+
+end
+
+end A387647.P18070227687903299509
 
 namespace A387647
 
@@ -3730,31 +3734,14 @@ namespace A387647
 def P18070227687903299509.Spec : Prop :=
   ∀ n, P18070227687903299509.a n = A387647 n
 
-theorem P18070227687903299509.correct : P18070227687903299509.Spec := by
-  intro n
-  simp only [A387647]
-
 end A387647
 
 /-! ## A387647.P12497766316028486041
 
 `∑{#}[floor(n/2), 2^(n-2*#)*C(2*#, 2*n-4*#)]`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C052`.
 -/
-
-namespace A387647.P12497766316028486041
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℚ) / 2⌋
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1).toNat, (2 : ℚ) ^ ((n : ℤ) - (2 * k : ℤ) : ℤ) * (Nat.choose (2 * k) ((2 * n : ℤ) - (4 * k : ℤ)).toNat : ℚ)
-
-end
-
-end A387647.P12497766316028486041
 
 namespace A387647
 
@@ -3767,27 +3754,31 @@ end A387647
 /-!
 # A387648: a(n) = Sum_{k=0..floor(n/3)} 2^(n-3*k) * binomial(2*k,2*n-6*k).
 
-The programs for A387648, the canonical program `A387648.P14380713438877395612` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A387648 has offset 0).
+The programs for A387648, the canonical program `A387648.P6330519567778460163` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A387648 has offset 0).
 
-The definition of A387648 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A387648 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A387648.anchor (n : ℕ) : (A387648 n : ℚ) = ∑ k ∈ Finset.range ((⌊(n : ℚ) / 3⌋ : ℤ) + 1).toNat, (2 : ℚ) ^ ((n : ℤ) - (3 * k : ℤ) : ℤ) * (Nat.choose (2 * k) ((2 * n : ℤ) - (6 * k : ℤ)).toNat : ℚ)` in `Proof.A387.A387648`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A387648.P14380713438877395612
 
 `2*a(n-3)+4*a(n-4)-a(n-6)+4*a(n-7)-4*a(n-8)` with `a(0)=1, a(1)=0, a(2)=0, a(3)=1, a(4)=2, a(5)=0, a(6)=1, a(7)=12`
-
-The canonical program, it is in `Seq.B000.C052`.
 -/
+
+namespace A387648.P14380713438877395612
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 0, 0, 1, 2, 0, 1, 12] fun n a =>
+  2 * a (n - 3) + 4 * a (n - 4) - a (n - 6) + 4 * a (n - 7) - 4 * a (n - 8)
+
+end
+
+end A387648.P14380713438877395612
 
 namespace A387648
 
 /-- `2*a(n-3)+4*a(n-4)-a(n-6)+4*a(n-7)-4*a(n-8)` -/
 def P14380713438877395612.Spec : Prop :=
   ∀ n, P14380713438877395612.a n = A387648 n
-
-theorem P14380713438877395612.correct : P14380713438877395612.Spec := by
-  intro n
-  simp only [A387648]
 
 end A387648
 
@@ -3812,31 +3803,14 @@ namespace A387648
 def P9980917353021054660.Spec : Prop :=
   ∀ n, P9980917353021054660.a n = A387648 n
 
-/-- Found by the tactic `generating_function`. -/
-theorem P9980917353021054660.correct : P9980917353021054660.Spec := by
-  sequence_tactic Tactics.generating_function [A387648] [A387648.P9980917353021054660.a, A387648.P14380713438877395612.a] [] {numerator := [1, 0, 0, -1, -2], denominator := [1, 0, 0, -2, -4, 0, 1, -4, 4], expansion := "program", seeds := 8, shifts := [3, 4, 6, 7, 8], features := []}
-
 end A387648
 
 /-! ## A387648.P6330519567778460163
 
 `∑{#}[floor(n/3), 2^(n-3*#)*C(2*#, 2*n-6*#)]`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C052`.
 -/
-
-namespace A387648.P6330519567778460163
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℚ) / 3⌋
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1).toNat, (2 : ℚ) ^ ((n : ℤ) - (3 * k : ℤ) : ℤ) * (Nat.choose (2 * k) ((2 * n : ℤ) - (6 * k : ℤ)).toNat : ℚ)
-
-end
-
-end A387648.P6330519567778460163
 
 namespace A387648
 
@@ -3849,9 +3823,9 @@ end A387648
 /-!
 # A387649: a(n) = Sum_{k=0..floor(n/2)} 2^(n-2*k) * binomial(2*k+1,2*n-4*k).
 
-The programs for A387649, the canonical program `A387649.P14837382352768733732` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A387649 has offset 0).
+The programs for A387649, the canonical program `A387649.P1075706011990482210` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A387649 has offset 0).
 
-The definition of A387649 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A387649 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A387649.anchor (n : ℕ) : (A387649 n : ℚ) = ∑ k ∈ Finset.range ((⌊(n : ℚ) / 2⌋ : ℤ) + 1).toNat, (2 : ℚ) ^ ((n : ℤ) - (2 * k : ℤ) : ℤ) * (Nat.choose (2 * k + 1) ((2 * n : ℤ) - (4 * k : ℤ)).toNat : ℚ)` in `Proof.A387.A387649`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A387649.P7607269957596433269
@@ -3875,18 +3849,22 @@ namespace A387649
 def P7607269957596433269.Spec : Prop :=
   ∀ n, P7607269957596433269.a n = A387649 n
 
-/-- Found by the tactic `generating_function`. -/
-theorem P7607269957596433269.correct : P7607269957596433269.Spec := by
-  sequence_tactic Tactics.generating_function [A387649] [A387649.P7607269957596433269.a, A387649.P14837382352768733732.a] [] {numerator := [1, 0, -1, 2], denominator := [1, 0, -2, -4, 1, -4, 4], expansion := "program", seeds := 6, shifts := [2, 3, 4, 5, 6], features := []}
-
 end A387649
 
 /-! ## A387649.P14837382352768733732
 
 `2*a(n-2)+4*a(n-3)-a(n-4)+4*a(n-5)-4*a(n-6)` with `a(0)=1, a(1)=0, a(2)=1, a(3)=6, a(4)=1, a(5)=20`
-
-The canonical program, it is in `Seq.B000.C052`.
 -/
+
+namespace A387649.P14837382352768733732
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 0, 1, 6, 1, 20] fun n a =>
+  2 * a (n - 2) + 4 * a (n - 3) - a (n - 4) + 4 * a (n - 5) - 4 * a (n - 6)
+
+end
+
+end A387649.P14837382352768733732
 
 namespace A387649
 
@@ -3894,31 +3872,14 @@ namespace A387649
 def P14837382352768733732.Spec : Prop :=
   ∀ n, P14837382352768733732.a n = A387649 n
 
-theorem P14837382352768733732.correct : P14837382352768733732.Spec := by
-  intro n
-  simp only [A387649]
-
 end A387649
 
 /-! ## A387649.P1075706011990482210
 
 `∑{#}[floor(n/2), 2^(n-2*#)*C(2*#+1, 2*n-4*#)]`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C052`.
 -/
-
-namespace A387649.P1075706011990482210
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℚ) / 2⌋
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1).toNat, (2 : ℚ) ^ ((n : ℤ) - (2 * k : ℤ) : ℤ) * (Nat.choose (2 * k + 1) ((2 * n : ℤ) - (4 * k : ℤ)).toNat : ℚ)
-
-end
-
-end A387649.P1075706011990482210
 
 namespace A387649
 
@@ -3931,27 +3892,31 @@ end A387649
 /-!
 # A387650: a(n) = Sum_{k=0..floor(n/3)} 2^(n-3*k) * binomial(2*k+1,2*n-6*k).
 
-The programs for A387650, the canonical program `A387650.P16435050881725697743` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A387650 has offset 0).
+The programs for A387650, the canonical program `A387650.P15681175952059571062` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A387650 has offset 0).
 
-The definition of A387650 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A387650 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A387650.anchor (n : ℕ) : (A387650 n : ℚ) = ∑ k ∈ Finset.range ((⌊(n : ℚ) / 3⌋ : ℤ) + 1).toNat, (2 : ℚ) ^ ((n : ℤ) - (3 * k : ℤ) : ℤ) * (Nat.choose (2 * k + 1) ((2 * n : ℤ) - (6 * k : ℤ)).toNat : ℚ)` in `Proof.A387.A387650`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A387650.P16435050881725697743
 
 `2*a(n-3)+4*a(n-4)-a(n-6)+4*a(n-7)-4*a(n-8)` with `a(0)=1, a(1)=0, a(2)=0, a(3)=1, a(4)=6, a(5)=0, a(6)=1, a(7)=20`
-
-The canonical program, it is in `Seq.B000.C052`.
 -/
+
+namespace A387650.P16435050881725697743
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 0, 0, 1, 6, 0, 1, 20] fun n a =>
+  2 * a (n - 3) + 4 * a (n - 4) - a (n - 6) + 4 * a (n - 7) - 4 * a (n - 8)
+
+end
+
+end A387650.P16435050881725697743
 
 namespace A387650
 
 /-- `2*a(n-3)+4*a(n-4)-a(n-6)+4*a(n-7)-4*a(n-8)` -/
 def P16435050881725697743.Spec : Prop :=
   ∀ n, P16435050881725697743.a n = A387650 n
-
-theorem P16435050881725697743.correct : P16435050881725697743.Spec := by
-  intro n
-  simp only [A387650]
 
 end A387650
 
@@ -3976,31 +3941,14 @@ namespace A387650
 def P2190858501693734684.Spec : Prop :=
   ∀ n, P2190858501693734684.a n = A387650 n
 
-/-- Found by the tactic `generating_function`. -/
-theorem P2190858501693734684.correct : P2190858501693734684.Spec := by
-  sequence_tactic Tactics.generating_function [A387650] [A387650.P2190858501693734684.a, A387650.P16435050881725697743.a] [] {numerator := [1, 0, 0, -1, 2], denominator := [1, 0, 0, -2, -4, 0, 1, -4, 4], expansion := "program", seeds := 8, shifts := [3, 4, 6, 7, 8], features := []}
-
 end A387650
 
 /-! ## A387650.P15681175952059571062
 
 `∑{#}[floor(n/3), 2^(n-3*#)*C(2*#+1, 2*n-6*#)]`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C052`.
 -/
-
-namespace A387650.P15681175952059571062
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℚ) / 3⌋
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1).toNat, (2 : ℚ) ^ ((n : ℤ) - (3 * k : ℤ) : ℤ) * (Nat.choose (2 * k + 1) ((2 * n : ℤ) - (6 * k : ℤ)).toNat : ℚ)
-
-end
-
-end A387650.P15681175952059571062
 
 namespace A387650
 
@@ -4013,9 +3961,9 @@ end A387650
 /-!
 # A387651: a(n) = Sum_{k=0..floor(n/2)} 2^(n-2*k) * binomial(2*k+1,2*n-4*k+1).
 
-The programs for A387651, the canonical program `A387651.P1240963754905520773` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A387651 has offset 0).
+The programs for A387651, the canonical program `A387651.P15641942693853711845` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A387651 has offset 0).
 
-The definition of A387651 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A387651 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A387651.anchor (n : ℕ) : (A387651 n : ℚ) = ∑ k ∈ Finset.range ((⌊(n : ℚ) / 2⌋ : ℤ) + 1).toNat, (2 : ℚ) ^ ((n : ℤ) - (2 * k : ℤ) : ℤ) * (Nat.choose (2 * k + 1) ((2 * n : ℤ) - (4 * k : ℤ) + 1).toNat : ℚ)` in `Proof.A387.A387651`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A387651.P246216595131843976
@@ -4039,18 +3987,22 @@ namespace A387651
 def P246216595131843976.Spec : Prop :=
   ∀ n, P246216595131843976.a n = A387651 n
 
-/-- Found by the tactic `generating_function`. -/
-theorem P246216595131843976.correct : P246216595131843976.Spec := by
-  sequence_tactic Tactics.generating_function [A387651] [A387651.P246216595131843976.a, A387651.P1240963754905520773.a] [] {numerator := [1, 0, 1, -2], denominator := [1, 0, -2, -4, 1, -4, 4], expansion := "program", seeds := 6, shifts := [2, 3, 4, 5, 6], features := []}
-
 end A387651
 
 /-! ## A387651.P1240963754905520773
 
 `2*a(n-2)+4*a(n-3)-a(n-4)+4*a(n-5)-4*a(n-6)` with `a(0)=1, a(1)=0, a(2)=3, a(3)=2, a(4)=5, a(5)=20`
-
-The canonical program, it is in `Seq.B000.C052`.
 -/
+
+namespace A387651.P1240963754905520773
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 0, 3, 2, 5, 20] fun n a =>
+  2 * a (n - 2) + 4 * a (n - 3) - a (n - 4) + 4 * a (n - 5) - 4 * a (n - 6)
+
+end
+
+end A387651.P1240963754905520773
 
 namespace A387651
 
@@ -4058,31 +4010,14 @@ namespace A387651
 def P1240963754905520773.Spec : Prop :=
   ∀ n, P1240963754905520773.a n = A387651 n
 
-theorem P1240963754905520773.correct : P1240963754905520773.Spec := by
-  intro n
-  simp only [A387651]
-
 end A387651
 
 /-! ## A387651.P15641942693853711845
 
 `∑{#}[floor(n/2), 2^(n-2*#)*C(2*#+1, 2*n-4*#+1)]`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C052`.
 -/
-
-namespace A387651.P15641942693853711845
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℚ) / 2⌋
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1).toNat, (2 : ℚ) ^ ((n : ℤ) - (2 * k : ℤ) : ℤ) * (Nat.choose (2 * k + 1) ((2 * n : ℤ) - (4 * k : ℤ) + 1).toNat : ℚ)
-
-end
-
-end A387651.P15641942693853711845
 
 namespace A387651
 
@@ -4095,9 +4030,9 @@ end A387651
 /-!
 # A387652: a(n) = Sum_{k=0..floor(n/3)} 2^(n-3*k) * binomial(2*k+1,2*n-6*k+1).
 
-The programs for A387652, the canonical program `A387652.P42630545566347521` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A387652 has offset 0).
+The programs for A387652, the canonical program `A387652.P8487401973048201334` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A387652 has offset 0).
 
-The definition of A387652 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A387652 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A387652.anchor (n : ℕ) : (A387652 n : ℚ) = ∑ k ∈ Finset.range ((⌊(n : ℚ) / 3⌋ : ℤ) + 1).toNat, (2 : ℚ) ^ ((n : ℤ) - (3 * k : ℤ) : ℤ) * (Nat.choose (2 * k + 1) ((2 * n : ℤ) - (6 * k : ℤ) + 1).toNat : ℚ)` in `Proof.A387.A387652`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A387652.P12841884583891248734
@@ -4121,18 +4056,22 @@ namespace A387652
 def P12841884583891248734.Spec : Prop :=
   ∀ n, P12841884583891248734.a n = A387652 n
 
-/-- Found by the tactic `generating_function`. -/
-theorem P12841884583891248734.correct : P12841884583891248734.Spec := by
-  sequence_tactic Tactics.generating_function [A387652] [A387652.P12841884583891248734.a, A387652.P42630545566347521.a] [] {numerator := [1, 0, 0, 1, -2], denominator := [1, 0, 0, -2, -4, 0, 1, -4, 4], expansion := "program", seeds := 8, shifts := [3, 4, 6, 7, 8], features := []}
-
 end A387652
 
 /-! ## A387652.P42630545566347521
 
 `2*a(n-3)+4*a(n-4)-a(n-6)+4*a(n-7)-4*a(n-8)` with `a(0)=1, a(1)=0, a(2)=0, a(3)=3, a(4)=2, a(5)=0, a(6)=5, a(7)=20`
-
-The canonical program, it is in `Seq.B000.C052`.
 -/
+
+namespace A387652.P42630545566347521
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 0, 0, 3, 2, 0, 5, 20] fun n a =>
+  2 * a (n - 3) + 4 * a (n - 4) - a (n - 6) + 4 * a (n - 7) - 4 * a (n - 8)
+
+end
+
+end A387652.P42630545566347521
 
 namespace A387652
 
@@ -4140,31 +4079,14 @@ namespace A387652
 def P42630545566347521.Spec : Prop :=
   ∀ n, P42630545566347521.a n = A387652 n
 
-theorem P42630545566347521.correct : P42630545566347521.Spec := by
-  intro n
-  simp only [A387652]
-
 end A387652
 
 /-! ## A387652.P8487401973048201334
 
 `∑{#}[floor(n/3), 2^(n-3*#)*C(2*#+1, 2*n-6*#+1)]`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C052`.
 -/
-
-namespace A387652.P8487401973048201334
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℚ) / 3⌋
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1).toNat, (2 : ℚ) ^ ((n : ℤ) - (3 * k : ℤ) : ℤ) * (Nat.choose (2 * k + 1) ((2 * n : ℤ) - (6 * k : ℤ) + 1).toNat : ℚ)
-
-end
-
-end A387652.P8487401973048201334
 
 namespace A387652
 
@@ -6581,9 +6503,9 @@ end A387685.P1750081619215991408
 /-!
 # A387689: a(n) = Sum_{k=0..floor(n/2)} 2^(n-2*k) * binomial(2*n-2*k,2*k).
 
-The programs for A387689, the canonical program `A387689.P9455251819028227511` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A387689 has offset 0).
+The programs for A387689, the canonical program `A387689.P8839665092952985848` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A387689 has offset 0).
 
-The definition of A387689 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A387689 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A387689.anchor (n : ℕ) : (A387689 n : ℚ) = ∑ k ∈ Finset.range ((⌊(n : ℚ) / 2⌋ : ℤ) + 1).toNat, (2 : ℚ) ^ ((n : ℤ) - (2 * k : ℤ) : ℤ) * (Nat.choose ((2 * n : ℤ) - (2 * k : ℤ)).toNat (2 * k) : ℚ)` in `Proof.A387.A387689`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A387689.P3195290616620576071
@@ -6607,31 +6529,14 @@ namespace A387689
 def P3195290616620576071.Spec : Prop :=
   ∀ n, P3195290616620576071.a n = A387689 n
 
-/-- Found by the tactic `generating_function`. -/
-theorem P3195290616620576071.correct : P3195290616620576071.Spec := by
-  sequence_tactic Tactics.generating_function [A387689] [A387689.P3195290616620576071.a, A387689.P9455251819028227511.a] [] {numerator := [1, -2, -1], denominator := [1, -4, 2, -4, 1], expansion := "program", seeds := 4, shifts := [1, 2, 3, 4], features := []}
-
 end A387689
 
 /-! ## A387689.P8839665092952985848
 
 `∑{#}[floor(n/2), 2^(n-2*#)*C(2*n-2*#, 2*#)]`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C052`.
 -/
-
-namespace A387689.P8839665092952985848
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℚ) / 2⌋
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1).toNat, (2 : ℚ) ^ ((n : ℤ) - (2 * k : ℤ) : ℤ) * (Nat.choose ((2 * n : ℤ) - (2 * k : ℤ)).toNat (2 * k) : ℚ)
-
-end
-
-end A387689.P8839665092952985848
 
 namespace A387689
 
@@ -6644,19 +6549,23 @@ end A387689
 /-! ## A387689.P9455251819028227511
 
 `4*a(n-1)-2*a(n-2)+4*a(n-3)-a(n-4)` with `a(0)=1, a(1)=2, a(2)=5, a(3)=20`
-
-The canonical program, it is in `Seq.B000.C052`.
 -/
+
+namespace A387689.P9455251819028227511
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2, 5, 20] fun n a =>
+  4 * a (n - 1) - 2 * a (n - 2) + 4 * a (n - 3) - a (n - 4)
+
+end
+
+end A387689.P9455251819028227511
 
 namespace A387689
 
 /-- `4*a(n-1)-2*a(n-2)+4*a(n-3)-a(n-4)` -/
 def P9455251819028227511.Spec : Prop :=
   ∀ n, P9455251819028227511.a n = A387689 n
-
-theorem P9455251819028227511.correct : P9455251819028227511.Spec := by
-  intro n
-  simp only [A387689]
 
 end A387689
 
@@ -6776,10 +6685,6 @@ namespace A387689
 def P5851563297972290589.Spec : Prop :=
   ∀ n, P5851563297972290589.a n = A387689 n
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P5851563297972290589.correct : P5851563297972290589.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A387689] [A387689.P5851563297972290589.a, A387689.P9455251819028227511.a] [A290908, A290908.P2152940187460962757.a, A387694, A387694.P9471301431738774999.a]
-
 end A387689
 
 /-! ## A387689.P12763990282853105796
@@ -6803,18 +6708,14 @@ namespace A387689
 def P12763990282853105796.Spec : Prop :=
   ∀ n, P12763990282853105796.a n = A387689 n
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P12763990282853105796.correct : P12763990282853105796.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A387689] [A387689.P12763990282853105796.a, A387689.P9455251819028227511.a] [A001834, A001834.P9583742377851660408.a, A387694, A387694.P9471301431738774999.a]
-
 end A387689
 
 /-!
 # A387690: a(n) = Sum_{k=0..floor(n/3)} 2^(n-3*k) * binomial(2*n-4*k,2*k).
 
-The programs for A387690, the canonical program `A387690.P18366013979878445201` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A387690 has offset 0).
+The programs for A387690, the canonical program `A387690.P11911650351634842613` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A387690 has offset 0).
 
-The definition of A387690 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A387690 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A387690.anchor (n : ℕ) : (A387690 n : ℚ) = ∑ k ∈ Finset.range ((⌊(n : ℚ) / 3⌋ : ℤ) + 1).toNat, (2 : ℚ) ^ ((n : ℤ) - (3 * k : ℤ) : ℤ) * (Nat.choose ((2 * n : ℤ) - (4 * k : ℤ)).toNat (2 * k) : ℚ)` in `Proof.A387.A387690`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A387690.P3318515276462731356
@@ -6838,31 +6739,14 @@ namespace A387690
 def P3318515276462731356.Spec : Prop :=
   ∀ n, P3318515276462731356.a n = A387690 n
 
-/-- Found by the tactic `generating_function`. -/
-theorem P3318515276462731356.correct : P3318515276462731356.Spec := by
-  sequence_tactic Tactics.generating_function [A387690] [A387690.P3318515276462731356.a, A387690.P18366013979878445201.a] [] {numerator := [1, -2, 0, -1], denominator := [1, -4, 4, -2, -4, 0, 1], expansion := "program", seeds := 6, shifts := [1, 2, 3, 4, 6], features := []}
-
 end A387690
 
 /-! ## A387690.P11911650351634842613
 
 `∑{#}[floor(n/3), 2^(n-3*#)*C(2*n-4*#, 2*#)]`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C052`.
 -/
-
-namespace A387690.P11911650351634842613
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℚ) / 3⌋
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1).toNat, (2 : ℚ) ^ ((n : ℤ) - (3 * k : ℤ) : ℤ) * (Nat.choose ((2 * n : ℤ) - (4 * k : ℤ)).toNat (2 * k) : ℚ)
-
-end
-
-end A387690.P11911650351634842613
 
 namespace A387690
 
@@ -6875,9 +6759,17 @@ end A387690
 /-! ## A387690.P18366013979878445201
 
 `4*a(n-1)-4*a(n-2)+2*a(n-3)+4*a(n-4)-a(n-6)` with `a(0)=1, a(1)=2, a(2)=4, a(3)=9, a(4)=28, a(5)=92`
-
-The canonical program, it is in `Seq.B000.C052`.
 -/
+
+namespace A387690.P18366013979878445201
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2, 4, 9, 28, 92] fun n a =>
+  4 * a (n - 1) - 4 * a (n - 2) + 2 * a (n - 3) + 4 * a (n - 4) - a (n - 6)
+
+end
+
+end A387690.P18366013979878445201
 
 namespace A387690
 
@@ -6885,18 +6777,14 @@ namespace A387690
 def P18366013979878445201.Spec : Prop :=
   ∀ n, P18366013979878445201.a n = A387690 n
 
-theorem P18366013979878445201.correct : P18366013979878445201.Spec := by
-  intro n
-  simp only [A387690]
-
 end A387690
 
 /-!
 # A387691: a(n) = Sum_{k=0..floor(n/4)} 2^(n-4*k) * binomial(2*n-6*k,2*k).
 
-The programs for A387691, the canonical program `A387691.P13392601389255870572` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A387691 has offset 0).
+The programs for A387691, the canonical program `A387691.P7670236206777295259` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A387691 has offset 0).
 
-The definition of A387691 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A387691 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A387691.anchor (n : ℕ) : (A387691 n : ℚ) = ∑ k ∈ Finset.range ((⌊(n : ℚ) / 4⌋ : ℤ) + 1).toNat, (2 : ℚ) ^ ((n : ℤ) - (4 * k : ℤ) : ℤ) * (Nat.choose ((2 * n : ℤ) - (6 * k : ℤ)).toNat (2 * k) : ℚ)` in `Proof.A387.A387691`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A387691.P15168829688389072684
@@ -6920,31 +6808,14 @@ namespace A387691
 def P15168829688389072684.Spec : Prop :=
   ∀ n, P15168829688389072684.a n = A387691 n
 
-/-- Found by the tactic `generating_function`. -/
-theorem P15168829688389072684.correct : P15168829688389072684.Spec := by
-  sequence_tactic Tactics.generating_function [A387691] [A387691.P15168829688389072684.a, A387691.P13392601389255870572.a] [] {numerator := [1, -2, 0, 0, -1], denominator := [1, -4, 4, 0, -2, -4, 0, 0, 1], expansion := "program", seeds := 8, shifts := [1, 2, 4, 5, 8], features := []}
-
 end A387691
 
 /-! ## A387691.P7670236206777295259
 
 `∑{#}[floor(n/4), 2^(n-4*#)*C(2*n-6*#, 2*#)]`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C052`.
 -/
-
-namespace A387691.P7670236206777295259
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℚ) / 4⌋
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1).toNat, (2 : ℚ) ^ ((n : ℤ) - (4 * k : ℤ) : ℤ) * (Nat.choose ((2 * n : ℤ) - (6 * k : ℤ)).toNat (2 * k) : ℚ)
-
-end
-
-end A387691.P7670236206777295259
 
 namespace A387691
 
@@ -6957,19 +6828,23 @@ end A387691
 /-! ## A387691.P13392601389255870572
 
 `4*a(n-1)-4*a(n-2)+2*a(n-4)+4*a(n-5)-a(n-8)` with `a(0)=1, a(1)=2, a(2)=4, a(3)=8, a(4)=17, a(5)=44, a(6)=124, a(7)=352`
-
-The canonical program, it is in `Seq.B000.C052`.
 -/
+
+namespace A387691.P13392601389255870572
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2, 4, 8, 17, 44, 124, 352] fun n a =>
+  4 * a (n - 1) - 4 * a (n - 2) + 2 * a (n - 4) + 4 * a (n - 5) - a (n - 8)
+
+end
+
+end A387691.P13392601389255870572
 
 namespace A387691
 
 /-- `4*a(n-1)-4*a(n-2)+2*a(n-4)+4*a(n-5)-a(n-8)` -/
 def P13392601389255870572.Spec : Prop :=
   ∀ n, P13392601389255870572.a n = A387691 n
-
-theorem P13392601389255870572.correct : P13392601389255870572.Spec := by
-  intro n
-  simp only [A387691]
 
 end A387691
 
@@ -6999,9 +6874,9 @@ end A387691
 /-!
 # A387692: a(n) = Sum_{k=0..floor(n/3)} 2^(n-3*k) * binomial(2*n-4*k+1,2*k).
 
-The programs for A387692, the canonical program `A387692.P427402047839379410` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A387692 has offset 0).
+The programs for A387692, the canonical program `A387692.P7833295513925341616` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A387692 has offset 0).
 
-The definition of A387692 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A387692 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A387692.anchor (n : ℕ) : (A387692 n : ℚ) = ∑ k ∈ Finset.range ((⌊(n : ℚ) / 3⌋ : ℤ) + 1).toNat, (2 : ℚ) ^ ((n : ℤ) - (3 * k : ℤ) : ℤ) * (Nat.choose ((2 * n : ℤ) - (4 * k : ℤ) + 1).toNat (2 * k) : ℚ)` in `Proof.A387.A387692`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A387692.P17140781418153283055
@@ -7025,31 +6900,14 @@ namespace A387692
 def P17140781418153283055.Spec : Prop :=
   ∀ n, P17140781418153283055.a n = A387692 n
 
-/-- Found by the tactic `generating_function`. -/
-theorem P17140781418153283055.correct : P17140781418153283055.Spec := by
-  sequence_tactic Tactics.generating_function [A387692] [A387692.P17140781418153283055.a, A387692.P427402047839379410.a] [] {numerator := [1, -2, 0, 1], denominator := [1, -4, 4, -2, -4, 0, 1], expansion := "program", seeds := 6, shifts := [1, 2, 3, 4, 6], features := []}
-
 end A387692
 
 /-! ## A387692.P7833295513925341616
 
 `∑{#}[floor(n/3), 2^(n-3*#)*C(2*n-4*#+1, 2*#)]`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C052`.
 -/
-
-namespace A387692.P7833295513925341616
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℚ) / 3⌋
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1).toNat, (2 : ℚ) ^ ((n : ℤ) - (3 * k : ℤ) : ℤ) * (Nat.choose ((2 * n : ℤ) - (4 * k : ℤ) + 1).toNat (2 * k) : ℚ)
-
-end
-
-end A387692.P7833295513925341616
 
 namespace A387692
 
@@ -7062,9 +6920,17 @@ end A387692
 /-! ## A387692.P427402047839379410
 
 `4*a(n-1)-4*a(n-2)+2*a(n-3)+4*a(n-4)-a(n-6)` with `a(0)=1, a(1)=2, a(2)=4, a(3)=11, a(4)=36, a(5)=116`
-
-The canonical program, it is in `Seq.B000.C052`.
 -/
+
+namespace A387692.P427402047839379410
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2, 4, 11, 36, 116] fun n a =>
+  4 * a (n - 1) - 4 * a (n - 2) + 2 * a (n - 3) + 4 * a (n - 4) - a (n - 6)
+
+end
+
+end A387692.P427402047839379410
 
 namespace A387692
 
@@ -7072,18 +6938,14 @@ namespace A387692
 def P427402047839379410.Spec : Prop :=
   ∀ n, P427402047839379410.a n = A387692 n
 
-theorem P427402047839379410.correct : P427402047839379410.Spec := by
-  intro n
-  simp only [A387692]
-
 end A387692
 
 /-!
 # A387693: a(n) = Sum_{k=0..floor(n/4)} 2^(n-4*k) * binomial(2*n-6*k+1,2*k).
 
-The programs for A387693, the canonical program `A387693.P15185850816940270829` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A387693 has offset 0).
+The programs for A387693, the canonical program `A387693.P5789760263090905080` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A387693 has offset 0).
 
-The definition of A387693 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A387693 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A387693.anchor (n : ℕ) : (A387693 n : ℚ) = ∑ k ∈ Finset.range ((⌊(n : ℚ) / 4⌋ : ℤ) + 1).toNat, (2 : ℚ) ^ ((n : ℤ) - (4 * k : ℤ) : ℤ) * (Nat.choose ((2 * n : ℤ) - (6 * k : ℤ) + 1).toNat (2 * k) : ℚ)` in `Proof.A387.A387693`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A387693.P14363933203264141174
@@ -7107,31 +6969,14 @@ namespace A387693
 def P14363933203264141174.Spec : Prop :=
   ∀ n, P14363933203264141174.a n = A387693 n
 
-/-- Found by the tactic `generating_function`. -/
-theorem P14363933203264141174.correct : P14363933203264141174.Spec := by
-  sequence_tactic Tactics.generating_function [A387693] [A387693.P14363933203264141174.a, A387693.P15185850816940270829.a] [] {numerator := [1, -2, 0, 0, 1], denominator := [1, -4, 4, 0, -2, -4, 0, 0, 1], expansion := "program", seeds := 8, shifts := [1, 2, 4, 5, 8], features := []}
-
 end A387693
 
 /-! ## A387693.P5789760263090905080
 
 `∑{#}[floor(n/4), 2^(n-4*#)*C(2*n-6*#+1, 2*#)]`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C052`.
 -/
-
-namespace A387693.P5789760263090905080
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℚ) / 4⌋
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1).toNat, (2 : ℚ) ^ ((n : ℤ) - (4 * k : ℤ) : ℤ) * (Nat.choose ((2 * n : ℤ) - (6 * k : ℤ) + 1).toNat (2 * k) : ℚ)
-
-end
-
-end A387693.P5789760263090905080
 
 namespace A387693
 
@@ -7144,9 +6989,17 @@ end A387693
 /-! ## A387693.P15185850816940270829
 
 `4*a(n-1)-4*a(n-2)+2*a(n-4)+4*a(n-5)-a(n-8)` with `a(0)=1, a(1)=2, a(2)=4, a(3)=8, a(4)=19, a(5)=52, a(6)=148, a(7)=416`
-
-The canonical program, it is in `Seq.B000.C052`.
 -/
+
+namespace A387693.P15185850816940270829
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2, 4, 8, 19, 52, 148, 416] fun n a =>
+  4 * a (n - 1) - 4 * a (n - 2) + 2 * a (n - 4) + 4 * a (n - 5) - a (n - 8)
+
+end
+
+end A387693.P15185850816940270829
 
 namespace A387693
 
@@ -7154,18 +7007,14 @@ namespace A387693
 def P15185850816940270829.Spec : Prop :=
   ∀ n, P15185850816940270829.a n = A387693 n
 
-theorem P15185850816940270829.correct : P15185850816940270829.Spec := by
-  intro n
-  simp only [A387693]
-
 end A387693
 
 /-!
 # A387694: a(n) = Sum_{k=0..floor(n/2)} 2^(n-2*k) * binomial(2*n-2*k+1,2*k+1).
 
-The programs for A387694, the canonical program `A387694.P9471301431738774999` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A387694 has offset 0).
+The programs for A387694, the canonical program `A387694.P949573170531510482` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A387694 has offset 0).
 
-The definition of A387694 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A387694 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A387694.anchor (n : ℕ) : (A387694 n : ℚ) = ∑ k ∈ Finset.range ((⌊(n : ℚ) / 2⌋ : ℤ) + 1).toNat, (2 : ℚ) ^ ((n : ℤ) - (2 * k : ℤ) : ℤ) * (Nat.choose ((2 * n : ℤ) - (2 * k : ℤ) + 1).toNat (2 * k + 1) : ℚ)` in `Proof.A387.A387694`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A387694.P3838829334793098195
@@ -7189,31 +7038,14 @@ namespace A387694
 def P3838829334793098195.Spec : Prop :=
   ∀ n, P3838829334793098195.a n = A387694 n
 
-/-- Found by the tactic `generating_function`. -/
-theorem P3838829334793098195.correct : P3838829334793098195.Spec := by
-  sequence_tactic Tactics.generating_function [A387694] [A387694.P3838829334793098195.a, A387694.P9471301431738774999.a] [] {numerator := [1, 2, -1], denominator := [1, -4, 2, -4, 1], expansion := "program", seeds := 4, shifts := [1, 2, 3, 4], features := []}
-
 end A387694
 
 /-! ## A387694.P949573170531510482
 
 `∑{#}[floor(n/2), 2^(n-2*#)*C(2*n-2*#+1, 2*#+1)]`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C052`.
 -/
-
-namespace A387694.P949573170531510482
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℚ) / 2⌋
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1).toNat, (2 : ℚ) ^ ((n : ℤ) - (2 * k : ℤ) : ℤ) * (Nat.choose ((2 * n : ℤ) - (2 * k : ℤ) + 1).toNat (2 * k + 1) : ℚ)
-
-end
-
-end A387694.P949573170531510482
 
 namespace A387694
 
@@ -7226,19 +7058,23 @@ end A387694
 /-! ## A387694.P9471301431738774999
 
 `4*a(n-1)-2*a(n-2)+4*a(n-3)-a(n-4)` with `a(0)=1, a(1)=6, a(2)=21, a(3)=76`
-
-The canonical program, it is in `Seq.B000.C052`.
 -/
+
+namespace A387694.P9471301431738774999
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 6, 21, 76] fun n a =>
+  4 * a (n - 1) - 2 * a (n - 2) + 4 * a (n - 3) - a (n - 4)
+
+end
+
+end A387694.P9471301431738774999
 
 namespace A387694
 
 /-- `4*a(n-1)-2*a(n-2)+4*a(n-3)-a(n-4)` -/
 def P9471301431738774999.Spec : Prop :=
   ∀ n, P9471301431738774999.a n = A387694 n
-
-theorem P9471301431738774999.correct : P9471301431738774999.Spec := by
-  intro n
-  simp only [A387694]
 
 end A387694
 
@@ -7263,10 +7099,6 @@ namespace A387694
 def P4160313506768149787.Spec : Prop :=
   ∀ n, P4160313506768149787.a n = A387694 n
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P4160313506768149787.correct : P4160313506768149787.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A387694] [A387694.P4160313506768149787.a, A387694.P9471301431738774999.a] [A003699, A003699.P12714379156896456777.a]
-
 end A387694
 
 /-! ## A387694.P17606746150378270129
@@ -7289,10 +7121,6 @@ namespace A387694
 /-- `A387689(n)+A290908(n)` -/
 def P17606746150378270129.Spec : Prop :=
   ∀ n, P17606746150378270129.a n = A387694 n
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P17606746150378270129.correct : P17606746150378270129.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A387694] [A387694.P17606746150378270129.a, A387694.P9471301431738774999.a] [A290908, A290908.P2152940187460962757.a, A387689, A387689.P9455251819028227511.a]
 
 end A387694
 
@@ -7363,10 +7191,6 @@ namespace A387694
 def P7182142445820555870.Spec : Prop :=
   ∀ n, P7182142445820555870.a n = A387694 n
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P7182142445820555870.correct : P7182142445820555870.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A387694] [A387694.P7182142445820555870.a, A387694.P9471301431738774999.a] [A056594, A056594.P16236062631889685808.a, A099488, A099488.P8948974621669907724.a]
-
 end A387694
 
 /-! ## A387694.P10013171735294225347
@@ -7389,10 +7213,6 @@ namespace A387694
 /-- `A099486(n+1)+A099486(n+1)-A099488(n)` -/
 def P10013171735294225347.Spec : Prop :=
   ∀ n, P10013171735294225347.a n = A387694 n
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P10013171735294225347.correct : P10013171735294225347.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A387694] [A387694.P10013171735294225347.a, A387694.P9471301431738774999.a] [A099486, A099486.P10151564919221540922.a, A099488, A099488.P8948974621669907724.a]
 
 end A387694
 
@@ -7417,18 +7237,14 @@ namespace A387694
 def P3762400093775915530.Spec : Prop :=
   ∀ n, P3762400093775915530.a n = A387694 n
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P3762400093775915530.correct : P3762400093775915530.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A387694] [A387694.P3762400093775915530.a, A387694.P9471301431738774999.a] [A099487, A099487.P1310383990226242092.a, A099488, A099488.P8948974621669907724.a, A099489, A099489.P15720654369767921367.a]
-
 end A387694
 
 /-!
 # A387695: a(n) = Sum_{k=0..floor(n/3)} 2^(n-3*k) * binomial(2*n-4*k+1,2*k+1).
 
-The programs for A387695, the canonical program `A387695.P12302221396290479493` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A387695 has offset 0).
+The programs for A387695, the canonical program `A387695.P7605436233734963592` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A387695 has offset 0).
 
-The definition of A387695 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A387695 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A387695.anchor (n : ℕ) : (A387695 n : ℚ) = ∑ k ∈ Finset.range ((⌊(n : ℚ) / 3⌋ : ℤ) + 1).toNat, (2 : ℚ) ^ ((n : ℤ) - (3 * k : ℤ) : ℤ) * (Nat.choose ((2 * n : ℤ) - (4 * k : ℤ) + 1).toNat (2 * k + 1) : ℚ)` in `Proof.A387.A387695`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A387695.P5656092132400599011
@@ -7452,31 +7268,14 @@ namespace A387695
 def P5656092132400599011.Spec : Prop :=
   ∀ n, P5656092132400599011.a n = A387695 n
 
-/-- Found by the tactic `generating_function`. -/
-theorem P5656092132400599011.correct : P5656092132400599011.Spec := by
-  sequence_tactic Tactics.generating_function [A387695] [A387695.P5656092132400599011.a, A387695.P12302221396290479493.a] [] {numerator := [1, 2, 0, -1], denominator := [1, -4, 4, -2, -4, 0, 1], expansion := "program", seeds := 6, shifts := [1, 2, 3, 4, 6], features := []}
-
 end A387695
 
 /-! ## A387695.P7605436233734963592
 
 `∑{#}[floor(n/3), 2^(n-3*#)*C(2*n-4*#+1, 2*#+1)]`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C052`.
 -/
-
-namespace A387695.P7605436233734963592
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℚ) / 3⌋
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1).toNat, (2 : ℚ) ^ ((n : ℤ) - (3 * k : ℤ) : ℤ) * (Nat.choose ((2 * n : ℤ) - (4 * k : ℤ) + 1).toNat (2 * k + 1) : ℚ)
-
-end
-
-end A387695.P7605436233734963592
 
 namespace A387695
 
@@ -7489,9 +7288,17 @@ end A387695
 /-! ## A387695.P12302221396290479493
 
 `4*a(n-1)-4*a(n-2)+2*a(n-3)+4*a(n-4)-a(n-6)` with `a(0)=1, a(1)=6, a(2)=20, a(3)=57, a(4)=164, a(5)=492`
-
-The canonical program, it is in `Seq.B000.C052`.
 -/
+
+namespace A387695.P12302221396290479493
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 6, 20, 57, 164, 492] fun n a =>
+  4 * a (n - 1) - 4 * a (n - 2) + 2 * a (n - 3) + 4 * a (n - 4) - a (n - 6)
+
+end
+
+end A387695.P12302221396290479493
 
 namespace A387695
 
@@ -7499,26 +7306,30 @@ namespace A387695
 def P12302221396290479493.Spec : Prop :=
   ∀ n, P12302221396290479493.a n = A387695 n
 
-theorem P12302221396290479493.correct : P12302221396290479493.Spec := by
-  intro n
-  simp only [A387695]
-
 end A387695
 
 /-!
 # A387696: a(n) = Sum_{k=0..floor(n/4)} 2^(n-4*k) * binomial(2*n-6*k+1,2*k+1).
 
-The programs for A387696, the canonical program `A387696.P5319228612014759619` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A387696 has offset 0).
+The programs for A387696, the canonical program `A387696.P5654964861941045939` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A387696 has offset 0).
 
-The definition of A387696 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A387696 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A387696.anchor (n : ℕ) : (A387696 n : ℚ) = ∑ k ∈ Finset.range ((⌊(n : ℚ) / 4⌋ : ℤ) + 1).toNat, (2 : ℚ) ^ ((n : ℤ) - (4 * k : ℤ) : ℤ) * (Nat.choose ((2 * n : ℤ) - (6 * k : ℤ) + 1).toNat (2 * k + 1) : ℚ)` in `Proof.A387.A387696`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A387696.P5319228612014759619
 
 `ogf((1+2x-x^4)/(1-4x+4x^2-2x^4-4x^5+x^8))`
-
-The canonical program, it is in `Seq.B000.C052`.
 -/
+
+namespace A387696.P5319228612014759619
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 2, 0, 0, -1] [1, -4, 4, 0, -2, -4, 0, 0, 1] n
+
+end
+
+end A387696.P5319228612014759619
 
 namespace A387696
 
@@ -7526,31 +7337,14 @@ namespace A387696
 def P5319228612014759619.Spec : Prop :=
   ∀ n, P5319228612014759619.a n = A387696 n
 
-theorem P5319228612014759619.correct : P5319228612014759619.Spec := by
-  intro n
-  simp only [A387696]
-
 end A387696
 
 /-! ## A387696.P5654964861941045939
 
 `∑{#}[floor(n/4), 2^(n-4*#)*C(2*n-6*#+1, 2*#+1)]`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C052`.
 -/
-
-namespace A387696.P5654964861941045939
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℚ) / 4⌋
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1).toNat, (2 : ℚ) ^ ((n : ℤ) - (4 * k : ℤ) : ℤ) * (Nat.choose ((2 * n : ℤ) - (6 * k : ℤ) + 1).toNat (2 * k + 1) : ℚ)
-
-end
-
-end A387696.P5654964861941045939
 
 namespace A387696
 

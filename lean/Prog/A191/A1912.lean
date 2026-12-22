@@ -24,7 +24,6 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
@@ -4690,7 +4689,7 @@ end A191229.P237109600758456392
 /-!
 # A191230: Positions of 0 in A191152; complement of A191231.
 
-The programs for A191230, the canonical program `A191230.P11104053836377727927` is in `Seq.B002.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A191230 has offset 1).
+The programs for A191230, the canonical program `A191230.P11104053836377727927` is in `Seq.B002.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A191230 has offset 1).
 
 The definition of A191230 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 9999 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -4699,7 +4698,7 @@ The definition of A191230 is `conjectured`: the Lean definition is a formula tha
 
 `comp[A191231(n+1)-1]+1`
 
-The canonical program, it is in `Seq.B002.C005`.
+The canonical program, it is in `Seq.B002.C004`.
 -/
 
 namespace A191230

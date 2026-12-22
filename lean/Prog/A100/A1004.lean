@@ -1290,7 +1290,7 @@ end A100412
 /-!
 # A100413: Numbers k such that k is reversal(k)-th even composite number (k is A004086(k)-th even composite number).
 
-The programs for A100413, the canonical program `A100413.P6816807704567596716` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A100413 has offset 1).
+The programs for A100413, the canonical program `A100413.P6816807704567596716` is in `Seq.B001.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A100413 has offset 1).
 
 The definition of A100413 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1353,7 +1353,7 @@ end A100413
 
 `2*(A086943(n+1)+3)`
 
-The canonical program, it is in `Seq.B001.C005`.
+The canonical program, it is in `Seq.B001.C004`.
 -/
 
 namespace A100413
@@ -2591,7 +2591,7 @@ end A100428
 /-!
 # A100429: Bisection of Kolakoski sequence A000002.
 
-The programs for A100429, the canonical program `A100429.P11083441272266622495` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A100429 has offset 1).
+The programs for A100429, the canonical program `A100429.P11083441272266622495` is in `Seq.B001.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A100429 has offset 1).
 
 The definition of A100429 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2600,7 +2600,7 @@ The definition of A100429 is `conjectured`: the Lean definition is a formula tha
 
 `A022303(comp[2*n+5]+2)`
 
-The canonical program, it is in `Seq.B001.C005`.
+The canonical program, it is in `Seq.B001.C004`.
 -/
 
 namespace A100429
@@ -3071,7 +3071,7 @@ end A100429
 /-!
 # A100430: Bisection of A002417.
 
-The programs for A100430, the canonical program `A100430.P16836244561636270343` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A100430 has offset 0).
+The programs for A100430, the canonical program `A100430.P16836244561636270343` is in `Seq.B001.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A100430 has offset 0).
 
 The definition of A100430 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3157,7 +3157,7 @@ end A100430
 
 `(2*n+1)*A000447(n+1)`
 
-The canonical program, it is in `Seq.B001.C005`.
+The canonical program, it is in `Seq.B001.C004`.
 -/
 
 namespace A100430
@@ -4740,7 +4740,7 @@ end A100441
 /-!
 # A100442: Binomial transform of A003418.
 
-The programs for A100442, the canonical program `A100442.P2002750041429877398` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A100442 has offset 1).
+The programs for A100442, the canonical program `A100442.P2002750041429877398` is in `Seq.B001.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A100442 has offset 1).
 
 The definition of A100442 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4749,7 +4749,7 @@ The definition of A100442 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{#}[n, C(n, #)*A003418(#)]`
 
-The canonical program, it is in `Seq.B001.C005`.
+The canonical program, it is in `Seq.B001.C004`.
 -/
 
 namespace A100442

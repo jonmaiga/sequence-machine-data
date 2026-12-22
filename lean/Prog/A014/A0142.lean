@@ -7139,10 +7139,6 @@ namespace A014236
 def P7277875882072511707.Spec : Prop :=
   ∀ n, P7277875882072511707.a n = A014236 n
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P7277875882072511707.correct : P7277875882072511707.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A014236] [A014236.P7277875882072511707.a, A014236.P15879854864166839203.a] [A016116, A016116.P661627231399665482.a, A051437, A051437.P8835444752392196218.a]
-
 end A014236
 
 /-! ## A014236.P17462062212421464624
@@ -16971,7 +16967,7 @@ end A014297
 
 The programs for A014298, the canonical program `A014298.P6934900401611836865` is in `Seq.B000.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A014298 has offset 0).
 
-The definition of A014298 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A014298 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A014298.anchor (n : ℕ) : (A014298 n : ℚ) = (2 ^ n * Nat.factorial (3 * n) : ℚ) / (Nat.factorial (2 * n + 1) : ℚ)` in `Proof.A014.A014298`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A014298.P6934900401611836865

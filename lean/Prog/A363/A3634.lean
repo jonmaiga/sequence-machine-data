@@ -18,7 +18,6 @@ import Seq.B000.C017
 import Seq.B000.C019
 import Seq.B000.C021
 import Seq.B000.C023
-import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C031
@@ -52,7 +51,6 @@ import Seq.B002.C003
 import Seq.B002.C005
 import Seq.B002.C006
 import Seq.B002.C007
-import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
@@ -110,7 +108,7 @@ set_option linter.unreachableTactic false
 /-!
 # A363402: a(n) = n * (4^n - 2^n) / Clausen(n, 0).
 
-The programs for A363402, the canonical program `A363402.P1607210361541194741` is in `Seq.B002.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A363402 has offset 0).
+The programs for A363402, the canonical program `A363402.P1607210361541194741` is in `Seq.B002.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A363402 has offset 0).
 
 The definition of A363402 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 167 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -142,7 +140,7 @@ end A363402
 
 `A003557(A028310(n))*A020522(n)`
 
-The canonical program, it is in `Seq.B002.C008`.
+The canonical program, it is in `Seq.B002.C007`.
 -/
 
 namespace A363402
@@ -4254,7 +4252,7 @@ end A363457.P4004973201806462692
 /-!
 # A363459: Sum of the first n prime powers A246655.
 
-The programs for A363459, the canonical program `A363459.P15388970718301156450` is in `Seq.B002.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A363459 has offset 1).
+The programs for A363459, the canonical program `A363459.P15388970718301156450` is in `Seq.B002.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A363459 has offset 1).
 
 The definition of A363459 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A024918, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -4263,7 +4261,7 @@ The definition of A363459 is `conditional`: the Lean definition is an OEIS formu
 
 `A024918(n+2)-1`
 
-The canonical program, it is in `Seq.B002.C008`.
+The canonical program, it is in `Seq.B002.C007`.
 -/
 
 namespace A363459

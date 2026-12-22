@@ -101,7 +101,6 @@ import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.unfold_ring
-import Tactics.Generated.window7_closers_references
 import Tactics.common_recurrence
 import Tactics.generating_function
 
@@ -3370,7 +3369,7 @@ end A365643.P4508272681060200693
 
 The programs for A365644, the canonical program `A365644.P15929545534792937222` is in `Seq.B000.C049`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A365644 has offset 0).
 
-The definition of A365644 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A365644 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A365644.anchor (n : ℕ) : (A365644 n : ℚ) = (SequenceMachineLib.triCol n : ℚ) * ((10 : ℚ) ^ ((SequenceMachineLib.triRow n : ℤ) - (SequenceMachineLib.triCol n : ℤ) : ℤ) - 1) / 9` in `Proof.A365.A365644`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A365644.P15929545534792937222
@@ -6125,10 +6124,6 @@ namespace A365679
 def P55186632579291823.Spec : Prop :=
   ∀ n, P55186632579291823.a n = A365679 (n + 2)
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P55186632579291823.correct : P55186632579291823.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A365679] [A365679.P55186632579291823.a, A365679.P18014666904836412421.a] [A058582, A058582.P7890681402605512508.a, A060546, A060546.P1654444225821562750.a, A016116, A016116.P661627231399665482.a]
-
 end A365679
 
 /-! ## A365679.P535570243094305868
@@ -6151,10 +6146,6 @@ namespace A365679
 /-- `A058582(n+1)+A016116(n+1)` -/
 def P535570243094305868.Spec : Prop :=
   ∀ n, P535570243094305868.a n = A365679 (n + 2)
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P535570243094305868.correct : P535570243094305868.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A365679] [A365679.P535570243094305868.a, A365679.P18014666904836412421.a] [A016116, A016116.P661627231399665482.a, A058582, A058582.P7890681402605512508.a]
 
 end A365679
 
@@ -6204,10 +6195,6 @@ namespace A365679
 /-- `A016116(n)+A084858(n+1)/A016116(n)` -/
 def P6511859808837178431.Spec : Prop :=
   ∀ n, P6511859808837178431.a n = (A365679 (n + 2) : ℚ)
-
-/-- Found by the tactic `window7_closers_references`. -/
-theorem P6511859808837178431.correct : P6511859808837178431.Spec := by
-  sequence_tactic Tactics.window7_closers_references [A365679] [A365679.P6511859808837178431.a, A365679.P18014666904836412421.a] [A016116, A016116.P661627231399665482.a, A084858, A084858.P6395500371567663106.a]
 
 end A365679
 

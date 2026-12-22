@@ -4213,10 +4213,6 @@ namespace A118417
 def P6555746609055376216.Spec : Prop :=
   ∀ n, P6555746609055376216.a n = A118417 n
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P6555746609055376216.correct : P6555746609055376216.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A118417] [A118417.P6555746609055376216.f1, A118417.P6555746609055376216.a, A118417.P9530151106302004125.a] [A132314, A132314.P2744517062766010455.a]
-
 end A118417
 
 /-! ## A118417.P7351862017386933313
@@ -5537,7 +5533,7 @@ end A118432.P16632877737051143318
 
 The programs for A118433, the canonical program `A118433.P14242427755727928732` is in `Seq.B000.C021`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A118433 has offset 0).
 
-The definition of A118433 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A118433 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A118433.anchor (n : ℕ) : (A118433 n : ℚ) = (Nat.choose (SequenceMachineLib.triRow n) (SequenceMachineLib.triCol n) : ℚ) * (-1 : ℚ) ^ (⌊(SequenceMachineLib.triRow n + 1 : ℚ) / 2⌋ - ⌊(SequenceMachineLib.triCol n : ℚ) / 2⌋ + (SequenceMachineLib.triRow n : ℤ) - (SequenceMachineLib.triCol n : ℤ) : ℤ)` in `Proof.A118.A118433`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A118433.P14242427755727928732

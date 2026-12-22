@@ -3358,10 +3358,6 @@ namespace A250740
 def P5604603888391541098.Spec : Prop :=
   ∀ n, P5604603888391541098.a n = A250740 (n + 1)
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P5604603888391541098.correct : P5604603888391541098.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A250740] [A250740.P5604603888391541098.a, A250740.P12736213861167451840.a] [A016116, A016116.P661627231399665482.a]
-
 end A250740
 
 /-! ## A250740.P1279777066812261433

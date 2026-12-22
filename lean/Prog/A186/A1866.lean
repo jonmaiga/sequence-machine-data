@@ -20,7 +20,6 @@ import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
-import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
@@ -2957,7 +2956,7 @@ end A186638
 
 The programs for A186639, the canonical program `A186639.P16269390112344783220` is in `Seq.B000.C031`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A186639 has offset 0).
 
-The definition of A186639 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A186639 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A186639.anchor (n : ℕ) : (A186639 n : ℚ) = (Nat.factorial n : ℚ) / 2 - (-2 : ℚ) ^ ((n : ℤ) - 2 : ℤ) * ((n : ℤ) - 2 : ℚ)` in `Proof.A186.A186639`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A186639.P16269390112344783220

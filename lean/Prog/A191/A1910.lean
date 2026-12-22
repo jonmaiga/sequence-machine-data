@@ -26,7 +26,6 @@ import Seq.B000.C024
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
-import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C034
@@ -15632,7 +15631,7 @@ end A191065.P14051605349538470830
 /-!
 # A191066: Primes p that have Kronecker symbol (p|30) = -1.
 
-The programs for A191066, the canonical program `A191066.P12295551427309365829` is in `Seq.B002.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A191066 has offset 1).
+The programs for A191066, the canonical program `A191066.P12295551427309365829` is in `Seq.B002.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A191066 has offset 1).
 
 The definition of A191066 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 617 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -15641,7 +15640,7 @@ The definition of A191066 is `conjectured`: the Lean definition is a formula tha
 
 `p?[eq[-A226162(n), A322796(n)]]`
 
-The canonical program, it is in `Seq.B002.C005`.
+The canonical program, it is in `Seq.B002.C004`.
 -/
 
 namespace A191066

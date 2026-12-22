@@ -12501,7 +12501,7 @@ end A060864.P5657921600321021835
 /-!
 # A060865: a(n) is the exact power of 2 that divides the n-th Fibonacci number (A000045).
 
-The programs for A060865, the canonical program `A060865.P5933490346264711898` is in `Seq.B003.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A060865 has offset 1).
+The programs for A060865, the canonical program `A060865.P5933490346264711898` is in `Seq.B003.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A060865 has offset 1).
 
 The definition of A060865 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -12556,7 +12556,7 @@ end A060865
 
 `A006519(A000045(n+1))`
 
-The canonical program, it is in `Seq.B003.C000`.
+The canonical program, it is in `Seq.B003.C001`.
 -/
 
 namespace A060865

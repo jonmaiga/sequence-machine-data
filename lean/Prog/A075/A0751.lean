@@ -760,7 +760,7 @@ end A075104
 /-!
 # A075105: Numerator of n/floor(log_2(n)); denominator is A075106(n).
 
-The programs for A075105, the canonical program `A075105.P11919910157851516665` is in `Seq.B002.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A075105 has offset 2).
+The programs for A075105, the canonical program `A075105.P11919910157851516665` is in `Seq.B002.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A075105 has offset 2).
 
 The definition of A075105 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -769,7 +769,7 @@ The definition of A075105 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(n+2)/A075104(n+2)`
 
-The canonical program, it is in `Seq.B002.C002`.
+The canonical program, it is in `Seq.B002.C001`.
 -/
 
 namespace A075105
@@ -878,7 +878,7 @@ end A075105
 /-!
 # A075106: Denominator of n/floor(log_2(n)); numerator is A075105(n).
 
-The programs for A075106, the canonical program `A075106.P12256319414279370391` is in `Seq.B002.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A075106 has offset 2).
+The programs for A075106, the canonical program `A075106.P12256319414279370391` is in `Seq.B002.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A075106 has offset 2).
 
 The definition of A075106 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -887,7 +887,7 @@ The definition of A075106 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A000523(n+2)/A075104(n+2)`
 
-The canonical program, it is in `Seq.B002.C002`.
+The canonical program, it is in `Seq.B002.C001`.
 -/
 
 namespace A075106
@@ -4901,7 +4901,7 @@ end A075148.P3494979213680130845
 /-!
 # A075149: Sum_{i=0..2*A053645(n)} (C(2*A053645(n),i) mod 2)*A000045(n-i) [where C(r,c) is the binomial coefficient (A007318) and A000045(n) is the n-th Fibonacci number].
 
-The programs for A075149, the canonical program `A075149.P18175513624776809686` is in `Seq.B002.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A075149 has offset 0).
+The programs for A075149, the canonical program `A075149.P18175513624776809686` is in `Seq.B002.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A075149 has offset 0).
 
 The definition of A075149 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 241 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -4910,7 +4910,7 @@ The definition of A075149 is `conjectured`: the Lean definition is a formula tha
 
 `floor(A051656(n)/A000032(n))`
 
-The canonical program, it is in `Seq.B002.C002`.
+The canonical program, it is in `Seq.B002.C001`.
 -/
 
 namespace A075149

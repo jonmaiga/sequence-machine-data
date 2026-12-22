@@ -34,6 +34,7 @@ import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
+import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C014
@@ -53,6 +54,120 @@ import SequenceMachineLib.Triangle
 
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
+
+/-! ## A375184.P6361993029201309949
+
+`A375183(A165199(n))`
+-/
+
+namespace A375184.P6361993029201309949
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A375183 (A165199 n).toNat
+
+end
+
+end A375184.P6361993029201309949
+
+noncomputable section
+
+/-- A375184: In the binary expansion of n, complement bits at even positions and to the right of a 0 (the most significant bit corresponding to position 1).
+
+Offset 0, canonical program `A375184.P6361993029201309949`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1024 terms. -/
+def A375184 (n : ℕ) : ℤ :=
+  A375184.P6361993029201309949.a n
+
+end
+
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1024 terms. -/
+def A375184.provenance : SequenceMachineLib.Provenance := .conjectured
+
+/-! ## A375337.P16252604061458685989
+
+`C(A000040(n+1), A000010(A000040(n+1)+1))`
+
+The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+-/
+
+namespace A375337.P16252604061458685989
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Nat.choose (A000040 (n + 1)).toNat (A000010 (A000040 (n + 1) + 1).toNat).toNat
+
+end
+
+end A375337.P16252604061458685989
+
+noncomputable section
+
+/-- A375337: a(n) = binomial(prime(n), phi(prime(n) + 1)).
+
+Offset 1, canonical program `A375337.P16252604061458685989`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `C(A000040(n+1), A000010(A000040(n+1)+1))` (program `A375337.P16252604061458685989`, by `A375337.P16252604061458685989.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. -/
+def A375337 (n : ℕ) : ℤ :=
+  (A375337.P16252604061458685989.a (n - 1) : ℤ)
+
+end
+
+/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `C(A000040(n+1), A000010(A000040(n+1)+1))` (program `A375337.P16252604061458685989`, by `A375337.P16252604061458685989.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. -/
+def A375337.provenance : SequenceMachineLib.Provenance := .verified
+
+/-! ## A375349.P12087631011185153804
+
+`A000035(A004709(n+1))`
+-/
+
+namespace A375349.P12087631011185153804
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000035 (A004709 (n + 1)).toNat
+
+end
+
+end A375349.P12087631011185153804
+
+noncomputable section
+
+/-- A375349: a(n) is the parity of the n-th cubefree number.
+
+Offset 1, canonical program `A375349.P12087631011185153804`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A004709, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A375349 (n : ℕ) : ℤ :=
+  A375349.P12087631011185153804.a (n - 1)
+
+end
+
+/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A004709, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A375349.provenance : SequenceMachineLib.Provenance := .conditional
+
+/-! ## A375359.P18365082364199674777
+
+`ceil(A051903(n+1)/2)`
+-/
+
+namespace A375359.P18365082364199674777
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ⌈(A051903 (n + 1) : ℚ) / 2⌉
+
+end
+
+end A375359.P18365082364199674777
+
+noncomputable section
+
+/-- A375359: The maximum exponent in the prime factorization of the smallest number whose square is divisible by n.
+
+Offset 1, canonical program `A375359.P18365082364199674777`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A051903, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A375359 (n : ℕ) : ℤ :=
+  A375359.P18365082364199674777.a (n - 1)
+
+end
+
+/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A051903, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A375359.provenance : SequenceMachineLib.Provenance := .conditional
 
 /-! ## A375360.P7444135275151362843
 
@@ -1668,34 +1783,6 @@ end
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
 def A379005.provenance : SequenceMachineLib.Provenance := .conjectured
 
-/-! ## A379099.P6794364004104742208
-
-`A000108(n)*A006134(n)`
--/
-
-namespace A379099.P6794364004104742208
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000108 n * A006134 n
-
-end
-
-end A379099.P6794364004104742208
-
-noncomputable section
-
-/-- A379099: a(n) = Sum_{k=0..n} binomial(2*k, k)*binomial(2*n, n)/(n + 1). Row sums of A379100.
-
-Offset 0, canonical program `A379099.P6794364004104742208`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A006134, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A379099 (n : ℕ) : ℤ :=
-  A379099.P6794364004104742208.a n
-
-end
-
-/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A006134, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A379099.provenance : SequenceMachineLib.Provenance := .conditional
-
 /-! ## A379109.P7269606756069471216
 
 `∑{d}[n+1, A046692(#)*A336923((n+1)/#)]`
@@ -2926,6 +3013,105 @@ end
 
 /-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `-∑{d}[n+1, A000010((n+1)/#)*(-(n+1))^#]` (program `A382997.P10898860162257266095`, by `A382997.P10898860162257266095.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. -/
 def A382997.provenance : SequenceMachineLib.Provenance := .verified
+
+/-! ## A382998.P14796599555694671067
+
+`∑{d}[n+1, A000010((n+1)/#)*(-(n+1))^(#-1)]`
+
+The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+-/
+
+namespace A382998.P14796599555694671067
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  ∑ d ∈ Nat.divisors (f1 n), (A000010 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (d : ℚ))).toNat : ℚ) * (-(n + 1 : ℤ) : ℚ) ^ ((d : ℤ) - 1 : ℤ)
+
+end
+
+end A382998.P14796599555694671067
+
+noncomputable section
+
+/-- A382998: a(n) = Sum_{d|n} phi(n/d) * (-n)^(d-1).
+
+Offset 1, canonical program `A382998.P14796599555694671067`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A382998.anchor (n : ℕ) : (A382998 (n + 1) : ℚ) = ∑ d ∈ Nat.divisors (n + 1 : ℕ), (A000010 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (d : ℚ))).toNat : ℚ) * (-(n + 1 : ℤ) : ℚ) ^ ((d : ℤ) - 1 : ℤ)` in `Proof.A382.A382998`. -/
+def A382998 (n : ℕ) : ℤ :=
+  SequenceMachineLib.roundAway (A382998.P14796599555694671067.a (n - 1))
+
+end
+
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A382998.anchor (n : ℕ) : (A382998 (n + 1) : ℚ) = ∑ d ∈ Nat.divisors (n + 1 : ℕ), (A000010 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (d : ℚ))).toNat : ℚ) * (-(n + 1 : ℤ) : ℚ) ^ ((d : ℤ) - 1 : ℤ)` in `Proof.A382.A382998`. -/
+def A382998.provenance : SequenceMachineLib.Provenance := .verified
+
+/-! ## A382999.P14207978658770117198
+
+`∑{d}[n+1, A000010((n+1)/#)*(-2)^(#-1)]`
+
+The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+-/
+
+namespace A382999.P14207978658770117198
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  ∑ d ∈ Nat.divisors (f1 n), (A000010 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (d : ℚ))).toNat : ℚ) * (-2 : ℚ) ^ ((d : ℤ) - 1 : ℤ)
+
+end
+
+end A382999.P14207978658770117198
+
+noncomputable section
+
+/-- A382999: a(n) = Sum_{d|n} phi(n/d) * (-2)^(d-1).
+
+Offset 1, canonical program `A382999.P14207978658770117198`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A382999.anchor (n : ℕ) : (A382999 (n + 1) : ℚ) = ∑ d ∈ Nat.divisors (n + 1 : ℕ), (A000010 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (d : ℚ))).toNat : ℚ) * (-2 : ℚ) ^ ((d : ℤ) - 1 : ℤ)` in `Proof.A382.A382999`. -/
+def A382999 (n : ℕ) : ℤ :=
+  SequenceMachineLib.roundAway (A382999.P14207978658770117198.a (n - 1))
+
+end
+
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A382999.anchor (n : ℕ) : (A382999 (n + 1) : ℚ) = ∑ d ∈ Nat.divisors (n + 1 : ℕ), (A000010 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (d : ℚ))).toNat : ℚ) * (-2 : ℚ) ^ ((d : ℤ) - 1 : ℤ)` in `Proof.A382.A382999`. -/
+def A382999.provenance : SequenceMachineLib.Provenance := .verified
+
+/-! ## A383000.P4006934156176495964
+
+`∑{d}[n+1, A000010((n+1)/#)*(-3)^(#-1)]`
+
+The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+-/
+
+namespace A383000.P4006934156176495964
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  ∑ d ∈ Nat.divisors (f1 n), (A000010 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (d : ℚ))).toNat : ℚ) * (-3 : ℚ) ^ ((d : ℤ) - 1 : ℤ)
+
+end
+
+end A383000.P4006934156176495964
+
+noncomputable section
+
+/-- A383000: a(n) = Sum_{d|n} phi(n/d) * (-3)^(d-1).
+
+Offset 1, canonical program `A383000.P4006934156176495964`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A383000.anchor (n : ℕ) : (A383000 (n + 1) : ℚ) = ∑ d ∈ Nat.divisors (n + 1 : ℕ), (A000010 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (d : ℚ))).toNat : ℚ) * (-3 : ℚ) ^ ((d : ℤ) - 1 : ℤ)` in `Proof.A383.A383000`. -/
+def A383000 (n : ℕ) : ℤ :=
+  SequenceMachineLib.roundAway (A383000.P4006934156176495964.a (n - 1))
+
+end
+
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A383000.anchor (n : ℕ) : (A383000 (n + 1) : ℚ) = ∑ d ∈ Nat.divisors (n + 1 : ℕ), (A000010 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (d : ℚ))).toNat : ℚ) * (-3 : ℚ) ^ ((d : ℤ) - 1 : ℤ)` in `Proof.A383.A383000`. -/
+def A383000.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A383035.P5927521060712911379
 

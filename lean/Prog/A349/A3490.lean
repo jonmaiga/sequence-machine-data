@@ -23,7 +23,7 @@ import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
-import Seq.B000.C030
+import Seq.B000.C031
 import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C037
@@ -4903,7 +4903,7 @@ end A349080.P15632266095541850846
 
 The programs for A349087, the canonical program `A349087.P9626688818577334563` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A349087 has offset 0).
 
-The definition of A349087 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A349087 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A349087.anchor (n : ℕ) : (A349087 n : ℚ) = (Nat.factorial n : ℚ) * (∑ k ∈ Finset.range ((⌊(n : ℚ) / 4⌋ : ℤ) + 1).toNat, ((-1) ^ k : ℚ) / (Nat.factorial (4 * k) : ℚ))` in `Proof.A349.A349087`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A349087.P9626688818577334563
@@ -4995,7 +4995,7 @@ end A349087
 
 The programs for A349088, the canonical program `A349088.P12400358635700523346` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A349088 has offset 0).
 
-The definition of A349088 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A349088 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A349088.anchor (n : ℕ) : (A349088 n : ℚ) = (Nat.factorial n : ℚ) * (∑ k ∈ Finset.range ((⌊((n : ℤ) - 1 : ℚ) / 3⌋ : ℤ) + 1).toNat, 1 / (Nat.factorial (3 * k + 1) : ℚ))` in `Proof.A349.A349088`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A349088.P12400358635700523346
@@ -5116,7 +5116,7 @@ end A349088
 
 The programs for A349089, the canonical program `A349089.P6125796455400241482` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A349089 has offset 0).
 
-The definition of A349089 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A349089 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A349089.anchor (n : ℕ) : (A349089 n : ℚ) = (Nat.factorial n : ℚ) * (∑ k ∈ Finset.range ((⌊((n : ℤ) - 1 : ℚ) / 4⌋ : ℤ) + 1).toNat, 1 / (Nat.factorial (4 * k + 1) : ℚ))` in `Proof.A349.A349089`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A349089.P6125796455400241482

@@ -7976,7 +7976,7 @@ end A125593.P4288046292710333355
 
 The programs for A125598, the canonical program `A125598.P11528141545182748958` is in `Seq.B000.C022`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A125598 has offset 1).
 
-The definition of A125598 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A125598 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A125598.anchor (n : ℕ) : (A125598 (n + 1) : ℚ) = (((n + 2) ^ n : ℤ) - 1 : ℚ) / (n + 1 : ℚ)` in `Proof.A125.A125598`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A125598.P3745676915765770704

@@ -4785,17 +4785,25 @@ end A391756.P7869904156018770835
 /-!
 # A391757: a(n) = Sum_{k=0..floor(n/4)} 2^k * 3^(n-3*k) * binomial(2*(n-3*k),2*k).
 
-The programs for A391757, the canonical program `A391757.P2078055472882295698` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A391757 has offset 0).
+The programs for A391757, the canonical program `A391757.P3420203961819040509` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A391757 has offset 0).
 
-The definition of A391757 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A391757 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A391757.anchor (n : ℕ) : (A391757 n : ℚ) = ∑ k ∈ Finset.range ((⌊(n : ℚ) / 4⌋ : ℤ) + 1).toNat, (2 ^ k : ℚ) * (3 : ℚ) ^ ((n : ℤ) - (3 * k : ℤ) : ℤ) * (Nat.choose (2 * ((n : ℤ) - (3 * k : ℤ))).toNat (2 * k) : ℚ)` in `Proof.A391.A391757`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A391757.P2078055472882295698
 
 `ogf((1-3x-6x^4)/(1-6x+9x^2-12x^4-36x^5+36x^8))`
-
-The canonical program, it is in `Seq.B000.C052`.
 -/
+
+namespace A391757.P2078055472882295698
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, -3, 0, 0, -6] [1, -6, 9, 0, -12, -36, 0, 0, 36] n
+
+end
+
+end A391757.P2078055472882295698
 
 namespace A391757
 
@@ -4803,31 +4811,14 @@ namespace A391757
 def P2078055472882295698.Spec : Prop :=
   ∀ n, P2078055472882295698.a n = A391757 n
 
-theorem P2078055472882295698.correct : P2078055472882295698.Spec := by
-  intro n
-  simp only [A391757]
-
 end A391757
 
 /-! ## A391757.P3420203961819040509
 
 `∑{#}[floor(n/4), 2^#*3^(n-3*#)*C(2*(n-3*#), 2*#)]`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C052`.
 -/
-
-namespace A391757.P3420203961819040509
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℚ) / 4⌋
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1).toNat, (2 ^ k : ℚ) * (3 : ℚ) ^ ((n : ℤ) - (3 * k : ℤ) : ℤ) * (Nat.choose (2 * ((n : ℤ) - (3 * k : ℤ))).toNat (2 * k) : ℚ)
-
-end
-
-end A391757.P3420203961819040509
 
 namespace A391757
 

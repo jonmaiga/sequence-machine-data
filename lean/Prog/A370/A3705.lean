@@ -3965,30 +3965,17 @@ end A370578.P3182795041680190244
 /-!
 # A370579: a(n) = n! * Sum_{d|n} 1/(d-1)!.
 
-The programs for A370579, the canonical program `A370579.P13829268499602601867` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A370579 has offset 1).
+The programs for A370579, the canonical program `A370579.P4047468383481424527` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A370579 has offset 1).
 
-The definition of A370579 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A370579 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A370579.anchor (n : ℕ) : (A370579 (n + 1) : ℚ) = (Nat.factorial (n + 1) : ℚ) * (∑ d ∈ Nat.divisors (n + 1 : ℕ), 1 / (Nat.factorial ((d : ℤ) - 1).toNat : ℚ))` in `Proof.A370.A370579`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A370579.P4047468383481424527
 
 `(n+1)!*∑{d}[n+1, 1/(#-1)!]`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C050`.
 -/
-
-namespace A370579.P4047468383481424527
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Nat.factorial (n + 1) : ℚ) * (∑ d ∈ Nat.divisors (f1 n), 1 / (Nat.factorial ((d : ℤ) - 1).toNat : ℚ))
-
-end
-
-end A370579.P4047468383481424527
 
 namespace A370579
 
@@ -4001,19 +3988,23 @@ end A370579
 /-! ## A370579.P13829268499602601867
 
 `(n+1)*A087906(n+1)`
-
-The canonical program, it is in `Seq.B001.C014`.
 -/
+
+namespace A370579.P13829268499602601867
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (n + 1 : ℤ) * A087906 (n + 1)
+
+end
+
+end A370579.P13829268499602601867
 
 namespace A370579
 
 /-- `(n+1)*A087906(n+1)` -/
 def P13829268499602601867.Spec : Prop :=
   ∀ n, P13829268499602601867.a n = A370579 (n + 1)
-
-theorem P13829268499602601867.correct : P13829268499602601867.Spec := by
-  intro n
-  simp only [A370579, Nat.add_sub_cancel]
 
 end A370579
 

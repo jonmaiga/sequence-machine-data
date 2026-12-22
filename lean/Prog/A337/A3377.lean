@@ -30,7 +30,7 @@ import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
-import Seq.B000.C035
+import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
@@ -106,7 +106,6 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
-import Tactics.Generated.unfold_ring
 import Tactics.generating_function
 import Tactics.unfold_references
 
@@ -2715,17 +2714,25 @@ end A337747.P14843293919776900894
 /-!
 # A337749: a(n) = n! * Sum_{k=0..floor(n/2)} (-1)^k / (n-2*k)!.
 
-The programs for A337749, the canonical program `A337749.P3502740530701578083` is in `Seq.B000.C047`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A337749 has offset 0).
+The programs for A337749, the canonical program `A337749.P13213651012002639819` is in `Seq.B000.C047`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A337749 has offset 0).
 
-The definition of A337749 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A337749 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A337749.anchor (n : ℕ) : (A337749 n : ℚ) = (Nat.factorial n : ℚ) * (∑ k ∈ Finset.range ((⌊(n : ℚ) / 2⌋ : ℤ) + 1).toNat, ((-1) ^ k : ℚ) / (Nat.factorial ((n : ℤ) - (2 * k : ℤ)).toNat : ℚ))` in `Proof.A337.A337749`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A337749.P3502740530701578083
 
 `1-n*(n-1)*a(n-2)` with `a(0)=1, a(1)=1`
-
-The canonical program, it is in `Seq.B000.C047`.
 -/
+
+namespace A337749.P3502740530701578083
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1] fun n a =>
+  1 - (n : ℤ) * ((n : ℤ) - 1) * a (n - 2)
+
+end
+
+end A337749.P3502740530701578083
 
 namespace A337749
 
@@ -2733,31 +2740,14 @@ namespace A337749
 def P3502740530701578083.Spec : Prop :=
   ∀ n, P3502740530701578083.a n = A337749 n
 
-theorem P3502740530701578083.correct : P3502740530701578083.Spec := by
-  intro n
-  simp only [A337749]
-
 end A337749
 
 /-! ## A337749.P13213651012002639819
 
 `n!*∑{#}[floor(n/2), (-1)^#/(n-2*#)!]`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C047`.
 -/
-
-namespace A337749.P13213651012002639819
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℚ) / 2⌋
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Nat.factorial n : ℚ) * (∑ k ∈ Finset.range (f1 n + 1).toNat, ((-1) ^ k : ℚ) / (Nat.factorial ((n : ℤ) - (2 * k : ℤ)).toNat : ℚ))
-
-end
-
-end A337749.P13213651012002639819
 
 namespace A337749
 
@@ -2787,10 +2777,6 @@ namespace A337749
 /-- `(n-n²)*a(n-2)+1` -/
 def P7471065138381018551.Spec : Prop :=
   ∀ n, P7471065138381018551.a n = A337749 n
-
-/-- Found by the tactic `unfold_ring`. -/
-theorem P7471065138381018551.correct : P7471065138381018551.Spec := by
-  sequence_tactic Tactics.unfold_ring [A337749] [A337749.P7471065138381018551.a, A337749.P3502740530701578083.a] []
 
 end A337749
 
@@ -2838,10 +2824,6 @@ namespace A337749
 def P10823592827714068913.Spec : Prop :=
   ∀ n, P10823592827714068913.a n = A337749 n
 
-/-- Found by the tactic `unfold_ring`. -/
-theorem P10823592827714068913.correct : P10823592827714068913.Spec := by
-  sequence_tactic Tactics.unfold_ring [A337749] [A337749.P10823592827714068913.a, A337749.P3502740530701578083.a] []
-
 end A337749
 
 /-! ## A337749.P15276863598401803710
@@ -2864,10 +2846,6 @@ namespace A337749
 /-- `1-(n-1)*a(n-2)*n` -/
 def P15276863598401803710.Spec : Prop :=
   ∀ n, P15276863598401803710.a n = A337749 n
-
-/-- Found by the tactic `unfold_ring`. -/
-theorem P15276863598401803710.correct : P15276863598401803710.Spec := by
-  sequence_tactic Tactics.unfold_ring [A337749] [A337749.P15276863598401803710.a, A337749.P3502740530701578083.a] []
 
 end A337749
 
@@ -2975,17 +2953,25 @@ end A337749
 /-!
 # A337750: a(n) = n! * Sum_{k=0..floor(n/3)} (-1)^k / (n-3*k)!.
 
-The programs for A337750, the canonical program `A337750.P10108675881762157112` is in `Seq.B000.C047`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A337750 has offset 0).
+The programs for A337750, the canonical program `A337750.P4494739760697453920` is in `Seq.B000.C047`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A337750 has offset 0).
 
-The definition of A337750 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A337750 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A337750.anchor (n : ℕ) : (A337750 n : ℚ) = (Nat.factorial n : ℚ) * (∑ k ∈ Finset.range ((⌊(n : ℚ) / 3⌋ : ℤ) + 1).toNat, ((-1) ^ k : ℚ) / (Nat.factorial ((n : ℤ) - (3 * k : ℤ)).toNat : ℚ))` in `Proof.A337.A337750`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A337750.P10108675881762157112
 
 `1-n*(n-1)*(n-2)*a(n-3)` with `a(0)=1, a(1)=1, a(2)=1`
-
-The canonical program, it is in `Seq.B000.C047`.
 -/
+
+namespace A337750.P10108675881762157112
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1, 1] fun n a =>
+  1 - (n : ℤ) * ((n : ℤ) - 1) * ((n : ℤ) - 2) * a (n - 3)
+
+end
+
+end A337750.P10108675881762157112
 
 namespace A337750
 
@@ -2993,31 +2979,14 @@ namespace A337750
 def P10108675881762157112.Spec : Prop :=
   ∀ n, P10108675881762157112.a n = A337750 n
 
-theorem P10108675881762157112.correct : P10108675881762157112.Spec := by
-  intro n
-  simp only [A337750]
-
 end A337750
 
 /-! ## A337750.P4494739760697453920
 
 `n!*∑{#}[floor(n/3), (-1)^#/(n-3*#)!]`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C047`.
 -/
-
-namespace A337750.P4494739760697453920
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℚ) / 3⌋
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Nat.factorial n : ℚ) * (∑ k ∈ Finset.range (f1 n + 1).toNat, ((-1) ^ k : ℚ) / (Nat.factorial ((n : ℤ) - (3 * k : ℤ)).toNat : ℚ))
-
-end
-
-end A337750.P4494739760697453920
 
 namespace A337750
 
@@ -3076,17 +3045,25 @@ end A337750
 /-!
 # A337751: a(n) = n! * Sum_{k=0..floor(n/4)} (-1)^k / (n-4*k)!.
 
-The programs for A337751, the canonical program `A337751.P12451650902162973482` is in `Seq.B000.C047`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A337751 has offset 0).
+The programs for A337751, the canonical program `A337751.P14820087013097577641` is in `Seq.B000.C047`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A337751 has offset 0).
 
-The definition of A337751 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A337751 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A337751.anchor (n : ℕ) : (A337751 n : ℚ) = (Nat.factorial n : ℚ) * (∑ k ∈ Finset.range ((⌊(n : ℚ) / 4⌋ : ℤ) + 1).toNat, ((-1) ^ k : ℚ) / (Nat.factorial ((n : ℤ) - (4 * k : ℤ)).toNat : ℚ))` in `Proof.A337.A337751`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A337751.P12451650902162973482
 
 `1-n*(n-1)*(n-2)*(n-3)*a(n-4)` with `a(0)=1, a(1)=1, a(2)=1, a(3)=1`
-
-The canonical program, it is in `Seq.B000.C047`.
 -/
+
+namespace A337751.P12451650902162973482
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1, 1, 1] fun n a =>
+  1 - (n : ℤ) * ((n : ℤ) - 1) * ((n : ℤ) - 2) * ((n : ℤ) - 3) * a (n - 4)
+
+end
+
+end A337751.P12451650902162973482
 
 namespace A337751
 
@@ -3094,31 +3071,14 @@ namespace A337751
 def P12451650902162973482.Spec : Prop :=
   ∀ n, P12451650902162973482.a n = A337751 n
 
-theorem P12451650902162973482.correct : P12451650902162973482.Spec := by
-  intro n
-  simp only [A337751]
-
 end A337751
 
 /-! ## A337751.P14820087013097577641
 
 `n!*∑{#}[floor(n/4), (-1)^#/(n-4*#)!]`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C047`.
 -/
-
-namespace A337751.P14820087013097577641
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℚ) / 4⌋
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Nat.factorial n : ℚ) * (∑ k ∈ Finset.range (f1 n + 1).toNat, ((-1) ^ k : ℚ) / (Nat.factorial ((n : ℤ) - (4 * k : ℤ)).toNat : ℚ))
-
-end
-
-end A337751.P14820087013097577641
 
 namespace A337751
 

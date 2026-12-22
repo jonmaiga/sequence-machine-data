@@ -4848,7 +4848,7 @@ end A287073.P1402225755305830076
 /-!
 # A287074: Positions of 1 in A287072.
 
-The programs for A287074, the canonical program `A287074.P17501817725091917794` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A287074 has offset 1).
+The programs for A287074, the canonical program `A287074.P17501817725091917794` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A287074 has offset 1).
 
 The definition of A287074 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -4857,7 +4857,7 @@ The definition of A287074 is `conjectured`: the Lean definition is a formula tha
 
 `∑[1+ceil((3-A287104(n+1))/2)]`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C011`.
 -/
 
 namespace A287074

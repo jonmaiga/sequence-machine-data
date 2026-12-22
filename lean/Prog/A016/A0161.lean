@@ -113,9 +113,7 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
-import Tactics.Generated.offset_window_closers
 import Tactics.Generated.offset_window_closers_references
-import Tactics.Generated.unfold_ring
 import Tactics.Generated.window7_closers_references
 import Tactics.common_recurrence
 import Tactics.generating_function
@@ -2238,27 +2236,17 @@ end A016115.P7326522529887698739
 /-!
 # A016116: a(n) = 2^floor(n/2).
 
-The programs for A016116, the canonical program `A016116.P661627231399665482` is in `Seq.B000.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A016116 has offset 0).
+The programs for A016116, the canonical program `A016116.P6211292814120846871` is in `Seq.B000.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A016116 has offset 0).
 
-The definition of A016116 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A016116 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A016116.anchor (n : ℕ) : (A016116 n : ℚ) = (2 : ℚ) ^ (⌊(n : ℚ) / 2⌋ : ℤ)` in `Proof.A016.A016116`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A016116.P6211292814120846871
 
 `2^floor(n/2)`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C003`.
 -/
-
-namespace A016116.P6211292814120846871
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (2 : ℚ) ^ (⌊(n : ℚ) / 2⌋ : ℤ)
-
-end
-
-end A016116.P6211292814120846871
 
 namespace A016116
 
@@ -2289,28 +2277,28 @@ namespace A016116
 def P7254655476162453972.Spec : Prop :=
   ∀ n, P7254655476162453972.a n = A016116 n
 
-/-- Found by the tactic `generating_function`. -/
-theorem P7254655476162453972.correct : P7254655476162453972.Spec := by
-  sequence_tactic Tactics.generating_function [A016116] [A016116.P7254655476162453972.a, A016116.P661627231399665482.a] [] {numerator := [1, 1], denominator := [1, 0, -2], expansion := "program", seeds := 2, shifts := [2], features := []}
-
 end A016116
 
 /-! ## A016116.P661627231399665482
 
 `2*a(n-2)` with `a(0)=1, a(1)=1`
-
-The canonical program, it is in `Seq.B000.C003`.
 -/
+
+namespace A016116.P661627231399665482
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1, 1] fun n a =>
+  2 * a (n - 2)
+
+end
+
+end A016116.P661627231399665482
 
 namespace A016116
 
 /-- `2*a(n-2)` -/
 def P661627231399665482.Spec : Prop :=
   ∀ n, (P661627231399665482.a n : ℤ) = A016116 n
-
-theorem P661627231399665482.correct : P661627231399665482.Spec := by
-  intro n
-  simp only [A016116]
 
 end A016116
 
@@ -2646,10 +2634,6 @@ namespace A016116
 def P10204178318378388611.Spec : Prop :=
   ∀ n, P10204178318378388611.a n = (A016116 n : ℝ)
 
-/-- Found by the tactic `offset_window_closers`. -/
-theorem P10204178318378388611.correct : P10204178318378388611.Spec := by
-  sequence_tactic Tactics.offset_window_closers [A016116] [A016116.P10204178318378388611.a, A016116.P661627231399665482.a] []
-
 end A016116
 
 /-! ## A016116.P14060824834024661524
@@ -2699,10 +2683,6 @@ namespace A016116
 def P14571696483919192544.Spec : Prop :=
   ∀ n, (P14571696483919192544.a n : ℤ) = A016116 n
 
-/-- Found by the tactic `unfold_ring`. -/
-theorem P14571696483919192544.correct : P14571696483919192544.Spec := by
-  sequence_tactic Tactics.unfold_ring [A016116] [A016116.P14571696483919192544.a, A016116.P661627231399665482.a] []
-
 end A016116
 
 /-! ## A016116.P7895480159906877104
@@ -2727,10 +2707,6 @@ namespace A016116
 /-- `1-floor(1-a(n-2)-a(n-2))` -/
 def P7895480159906877104.Spec : Prop :=
   ∀ n, P7895480159906877104.a n = A016116 n
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P7895480159906877104.correct : P7895480159906877104.Spec := by
-  sequence_tactic Tactics.keepers_merged [A016116] [A016116.P7895480159906877104.a, A016116.P661627231399665482.a] []
 
 end A016116
 
@@ -14307,10 +14283,6 @@ namespace A016164
 /-- `A016116(2*n)*A026383(2*n+1)-A026383(2*n)` -/
 def P18029673030449454544.Spec : Prop :=
   ∀ n, P18029673030449454544.a n = A016164 n
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P18029673030449454544.correct : P18029673030449454544.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A016164] [A016164.P18029673030449454544.a, A016164.P6708028263228457112.a] [A016116, A016116.P661627231399665482.a, A026383, A026383.P10508355315579602220.a]
 
 end A016164
 

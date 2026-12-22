@@ -181,7 +181,7 @@ end A006901.P8865063499342330613
 
 The programs for A006902, the canonical program `A006902.P6967937207008616211` is in `Seq.B000.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A006902 has offset 0).
 
-The definition of A006902 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A006902 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A006902.anchor (n : ℕ) : (A006902 n : ℚ) = (Nat.factorial (2 * n) : ℚ) * (∑ k ∈ Finset.range (n + 1), ((-1) ^ k * (Nat.choose n k : ℤ) : ℚ) / (Nat.factorial (n + k) : ℚ))` in `Proof.A006.A006902`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A006902.P6967937207008616211

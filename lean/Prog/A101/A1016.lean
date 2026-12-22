@@ -2941,30 +2941,17 @@ end A101608
 /-!
 # A101609: a(n) = n! * Sum_{k=1..floor(n/2)} 1/k.
 
-The programs for A101609, the canonical program `A101609.P16251961433629584322` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A101609 has offset 1).
+The programs for A101609, the canonical program `A101609.P1095463436023166174` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A101609 has offset 1).
 
-The definition of A101609 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A101609 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A101609.anchor (n : ℕ) : (A101609 (n + 1) : ℚ) = (Nat.factorial (n + 1) : ℚ) * (∑ k ∈ Finset.range ((⌊(n + 1 : ℚ) / 2⌋ - 1 : ℤ) + 1).toNat, 1 / (k + 1 : ℚ))` in `Proof.A101.A101609`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A101609.P1095463436023166174
 
 `(n+1)!*∑{#}[floor((n+1)/2)-1, 1/(#+1)]`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C018`.
 -/
-
-namespace A101609.P1095463436023166174
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n + 1 : ℚ) / 2⌋ - 1
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Nat.factorial (n + 1) : ℚ) * (∑ k ∈ Finset.range (f1 n + 1).toNat, 1 / (k + 1 : ℚ))
-
-end
-
-end A101609.P1095463436023166174
 
 namespace A101609
 
@@ -2977,19 +2964,23 @@ end A101609
 /-! ## A101609.P16251961433629584322
 
 `a(n-1)*(n+1)+(1+(-1)^(n+1))*n!` with `a(0)=0`
-
-The canonical program, it is in `Seq.B000.C018`.
 -/
+
+namespace A101609.P16251961433629584322
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
+  a (n - 1) * (n + 1 : ℤ) + (1 + (-1) ^ (n + 1)) * (Nat.factorial n : ℤ)
+
+end
+
+end A101609.P16251961433629584322
 
 namespace A101609
 
 /-- `a(n-1)*(n+1)+(1+(-1)^(n+1))*n!` -/
 def P16251961433629584322.Spec : Prop :=
   ∀ n, P16251961433629584322.a n = A101609 (n + 1)
-
-theorem P16251961433629584322.correct : P16251961433629584322.Spec := by
-  intro n
-  simp only [A101609, Nat.add_sub_cancel]
 
 end A101609
 

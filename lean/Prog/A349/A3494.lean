@@ -30,10 +30,11 @@ import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
-import Seq.B000.C032
+import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C037
 import Seq.B000.C039
+import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
@@ -8276,9 +8277,9 @@ end A349467.P17676959560925076042
 /-!
 # A349468: a(n) = (4*n)! / (n! * (2*n)!).
 
-The programs for A349468, the canonical program `A349468.P13649440491470996391` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A349468 has offset 0).
+The programs for A349468, the canonical program `A349468.P6722521204235903172` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A349468 has offset 0).
 
-The definition of A349468 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A349468 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A349468.anchor (n : ℕ) : (A349468 n : ℚ) = (Nat.factorial (4 * n) : ℚ) / (Nat.factorial n * Nat.factorial (2 * n) : ℚ)` in `Proof.A349.A349468`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A349468.P14949337212695836062
@@ -8307,19 +8308,23 @@ end A349468
 /-! ## A349468.P13649440491470996391
 
 `A001448(n)*A001813(n)`
-
-The canonical program, it is in `Seq.B001.C013`.
 -/
+
+namespace A349468.P13649440491470996391
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001448 n * A001813 n
+
+end
+
+end A349468.P13649440491470996391
 
 namespace A349468
 
 /-- `A001448(n)*A001813(n)` -/
 def P13649440491470996391.Spec : Prop :=
   ∀ n, P13649440491470996391.a n = A349468 n
-
-theorem P13649440491470996391.correct : P13649440491470996391.Spec := by
-  intro n
-  simp only [A349468]
 
 end A349468
 
@@ -8373,18 +8378,8 @@ end A349468
 
 `(4*n)!/(n!*(2*n)!)`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C048`.
 -/
-
-namespace A349468.P6722521204235903172
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Nat.factorial (4 * n) : ℚ) / (Nat.factorial n * Nat.factorial (2 * n) : ℚ)
-
-end
-
-end A349468.P6722521204235903172
 
 namespace A349468
 

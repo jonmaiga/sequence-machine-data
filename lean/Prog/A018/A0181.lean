@@ -14111,7 +14111,7 @@ end A018190.P5467075392955454683
 
 The programs for A018191, the canonical program `A018191.P4172100114090608066` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A018191 has offset 0).
 
-The definition of A018191 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A018191 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A018191.anchor (n : ℕ) : (A018191 n : ℚ) = ∑ k ∈ Finset.range (n + 1), (Nat.choose n k * Nat.factorial k : ℚ) / (Nat.factorial ⌊(k : ℚ) / 2⌋.toNat : ℚ)` in `Proof.A018.A018191`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A018191.P4172100114090608066

@@ -3883,17 +3883,25 @@ end A391958
 /-!
 # A391960: a(n) = Sum_{k=0..floor(n/3)} (k+1) * 2^k * 3^(n-3*k) * binomial(k,2*(n-3*k)).
 
-The programs for A391960, the canonical program `A391960.P17236783854700114957` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A391960 has offset 0).
+The programs for A391960, the canonical program `A391960.P16418868995171988047` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A391960 has offset 0).
 
-The definition of A391960 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A391960 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A391960.anchor (n : ℕ) : (A391960 n : ℚ) = ∑ k ∈ Finset.range ((⌊(n : ℚ) / 3⌋ : ℤ) + 1).toNat, ((k + 1) * 2 ^ k : ℚ) * (3 : ℚ) ^ ((n : ℤ) - (3 * k : ℤ) : ℤ) * (Nat.choose k (2 * ((n : ℤ) - (3 * k : ℤ))).toNat : ℚ)` in `Proof.A391.A391960`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A391960.P17236783854700114957
 
 `ogf((1-4x^3+4x^6+12x^7)/(1-8x^3+24x^6-24x^7-32x^9+96x^10+16x^12-96x^13+144x^14))`
-
-The canonical program, it is in `Seq.B000.C052`.
 -/
+
+namespace A391960.P17236783854700114957
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 0, 0, -4, 0, 0, 4, 12] [1, 0, 0, -8, 0, 0, 24, -24, 0, -32, 96, 0, 16, -96, 144] n
+
+end
+
+end A391960.P17236783854700114957
 
 namespace A391960
 
@@ -3901,31 +3909,14 @@ namespace A391960
 def P17236783854700114957.Spec : Prop :=
   ∀ n, P17236783854700114957.a n = A391960 n
 
-theorem P17236783854700114957.correct : P17236783854700114957.Spec := by
-  intro n
-  simp only [A391960]
-
 end A391960
 
 /-! ## A391960.P16418868995171988047
 
 `∑{#}[floor(n/3), (#+1)*2^#*3^(n-3*#)*C(#, 2*(n-3*#))]`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C052`.
 -/
-
-namespace A391960.P16418868995171988047
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℚ) / 3⌋
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1).toNat, ((k + 1) * 2 ^ k : ℚ) * (3 : ℚ) ^ ((n : ℤ) - (3 * k : ℤ) : ℤ) * (Nat.choose k (2 * ((n : ℤ) - (3 * k : ℤ))).toNat : ℚ)
-
-end
-
-end A391960.P16418868995171988047
 
 namespace A391960
 
@@ -4009,7 +4000,7 @@ end A391960
 
 The programs for A391961, the canonical program `A391961.P8303945704842500307` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A391961 has offset 0).
 
-The definition of A391961 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A391961 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A391961.anchor (n : ℕ) : (A391961 n : ℚ) = ∑ k ∈ Finset.range ((⌊(n : ℚ) / 3⌋ : ℤ) + 1).toNat, (2 ^ k : ℚ) * (3 : ℚ) ^ ((n : ℤ) - (3 * k : ℤ) : ℤ) * (Nat.choose (k + 6) 6 : ℚ) * (Nat.choose k (2 * ((n : ℤ) - (3 * k : ℤ))).toNat : ℚ)` in `Proof.A391.A391961`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A391961.P8303945704842500307

@@ -46,6 +46,7 @@ import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C049
+import Seq.B000.C050
 import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
@@ -5940,10 +5941,6 @@ namespace A115243
 /-- `Δ[2*A368346(2*n)]` -/
 def P17380041976956107651.Spec : Prop :=
   ∀ n, P17380041976956107651.a n = A115243 n
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P17380041976956107651.correct : P17380041976956107651.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A115243] [A115243.P17380041976956107651.f1, A115243.P17380041976956107651.a, A115243.P13825584967554566451.a] [A368346, A368346.P10125156157257497537.a]
 
 end A115243
 

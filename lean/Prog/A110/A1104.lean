@@ -6634,7 +6634,7 @@ end A110467
 
 The programs for A110468, the canonical program `A110468.P18066431316145297717` is in `Seq.B000.C020`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A110468 has offset 0).
 
-The definition of A110468 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A110468 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A110468.anchor (n : ℕ) : (A110468 n : ℚ) = (Nat.factorial (2 * n + 1) : ℚ) / (n + 1 : ℚ)` in `Proof.A110.A110468`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A110468.P18066431316145297717

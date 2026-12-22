@@ -40,7 +40,6 @@ import Seq.B001.C003
 import Seq.B001.C006
 import Seq.B001.C009
 import Seq.B001.C010
-import Seq.B001.C011
 import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C001
@@ -1580,7 +1579,7 @@ end A254521.P17629504354021553723
 /-!
 # A254522: Numerators of (2^n - 1 + (-1)^n)/(2*n), n > 0.
 
-The programs for A254522, the canonical program `A254522.P18432962942992038742` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A254522 has offset 1).
+The programs for A254522, the canonical program `A254522.P18432962942992038742` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A254522 has offset 1).
 
 The definition of A254522 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 333 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1589,7 +1588,7 @@ The definition of A254522 is `conjectured`: the Lean definition is a formula tha
 
 `A166920(n)/gcd(n+1, A166920(n))`
 
-The canonical program, it is in `Seq.B001.C011`.
+The canonical program, it is in `Seq.B001.C010`.
 -/
 
 namespace A254522

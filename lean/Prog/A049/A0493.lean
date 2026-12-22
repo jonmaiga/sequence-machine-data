@@ -54,6 +54,7 @@ import Seq.B002.C002
 import Seq.B002.C003
 import Seq.B002.C007
 import Seq.B003.C000
+import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C004
@@ -6753,27 +6754,17 @@ end A049387.P5188932582005575614
 /-!
 # A049388: a(n) = (n+7)!/7!.
 
-The programs for A049388, the canonical program `A049388.P10382191610260255718` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A049388 has offset 0).
+The programs for A049388, the canonical program `A049388.P8292320767875962588` is in `Seq.B000.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A049388 has offset 0).
 
-The definition of A049388 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A049388 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A049388.anchor (n : ℕ) : (A049388 n : ℚ) = (Nat.factorial (n + 7) : ℚ) / (Nat.factorial 7 : ℚ)` in `Proof.A049.A049388`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A049388.P8292320767875962588
 
 `(n+7)!/7!`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C010`.
 -/
-
-namespace A049388.P8292320767875962588
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Nat.factorial (n + 7) : ℚ) / (Nat.factorial 7 : ℚ)
-
-end
-
-end A049388.P8292320767875962588
 
 namespace A049388
 
@@ -6786,19 +6777,23 @@ end A049388
 /-! ## A049388.P10382191610260255718
 
 `A173333(C(n+7, 2)+7)`
-
-The canonical program, it is in `Seq.B001.C002`.
 -/
+
+namespace A049388.P10382191610260255718
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A173333 (Nat.choose (n + 7) 2 + 7)
+
+end
+
+end A049388.P10382191610260255718
 
 namespace A049388
 
 /-- `A173333(C(n+7, 2)+7)` -/
 def P10382191610260255718.Spec : Prop :=
   ∀ n, P10382191610260255718.a n = A049388 n
-
-theorem P10382191610260255718.correct : P10382191610260255718.Spec := by
-  intro n
-  simp only [A049388]
 
 end A049388
 
@@ -7007,27 +7002,17 @@ end A049388
 /-!
 # A049389: a(n) = (n+8)!/8!.
 
-The programs for A049389, the canonical program `A049389.P13309395198035344969` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A049389 has offset 0).
+The programs for A049389, the canonical program `A049389.P184417335868236512` is in `Seq.B000.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A049389 has offset 0).
 
-The definition of A049389 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A049389 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A049389.anchor (n : ℕ) : (A049389 n : ℚ) = (Nat.factorial (n + 8) : ℚ) / (Nat.factorial 8 : ℚ)` in `Proof.A049.A049389`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A049389.P184417335868236512
 
 `(n+8)!/8!`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C010`.
 -/
-
-namespace A049389.P184417335868236512
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Nat.factorial (n + 8) : ℚ) / (Nat.factorial 8 : ℚ)
-
-end
-
-end A049389.P184417335868236512
 
 namespace A049389
 
@@ -7040,19 +7025,23 @@ end A049389
 /-! ## A049389.P13309395198035344969
 
 `A173333(C(n+8, 2)+8)`
-
-The canonical program, it is in `Seq.B001.C002`.
 -/
+
+namespace A049389.P13309395198035344969
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A173333 (Nat.choose (n + 8) 2 + 8)
+
+end
+
+end A049389.P13309395198035344969
 
 namespace A049389
 
 /-- `A173333(C(n+8, 2)+8)` -/
 def P13309395198035344969.Spec : Prop :=
   ∀ n, P13309395198035344969.a n = A049389 n
-
-theorem P13309395198035344969.correct : P13309395198035344969.Spec := by
-  intro n
-  simp only [A049389]
 
 end A049389
 
