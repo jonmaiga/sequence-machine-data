@@ -1,0 +1,6 @@
+-- Unfold the sequence and both programs, then grind: congruence closure with linear
+-- integer arithmetic and commutative ring normalization.
+intro n
+simp only [{sequence}, Nat.add_sub_cancel, Nat.add_sub_cancel_left, {definitions}, SequenceMachineLib.memo_apply]
+try push_cast
+grind
