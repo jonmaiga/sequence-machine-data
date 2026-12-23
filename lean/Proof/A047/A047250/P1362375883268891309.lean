@@ -231,7 +231,6 @@ theorem A047250.P1362375883268891309.correct : A047250.P1362375883268891309.Spec
       | exact Nat.count_nth hinfinite
       | exact Nat.count_nth_ofInfinite hinfinite n
       | exact Nat.count_nth_ofInfinite hinfinite
-      | exact?
   have hnth_mem : ∀ n, ∀ j, P1362375883268891309.f1 j ≠ Nat.nth (fun x => ∀ j, P1362375883268891309.f1 j ≠ x) n := by
     intro n
     first
@@ -241,7 +240,6 @@ theorem A047250.P1362375883268891309.correct : A047250.P1362375883268891309.Spec
       | exact Nat.nth_mem hinfinite
       | exact Nat.nth_mem_ofInfinite hinfinite n
       | exact Nat.nth_mem_ofInfinite hinfinite
-      | exact?
   have hcount_mono_k : ∀ (k a : ℕ), Nat.count (fun x => ∀ j, P1362375883268891309.f1 j ≠ x) a ≤ Nat.count (fun x => ∀ j, P1362375883268891309.f1 j ≠ x) (a + k) := by
     intro k
     induction k with

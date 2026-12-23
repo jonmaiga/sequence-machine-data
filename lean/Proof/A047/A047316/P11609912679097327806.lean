@@ -221,7 +221,6 @@ theorem A047316.P11609912679097327806.correct : A047316.P11609912679097327806.Sp
   have hc_mono : StrictMono c := by
     first
       | exact strictMono_nat_of_lt_succ hc_succ
-      | exact?
   have hc_shift : ∀ k, c (k + 5) = c k + 7 := by
     intro k
     rw [hc (k + 5), hc k, show (k + 5) / 5 = k / 5 + 1 by omega,
@@ -311,7 +310,7 @@ theorem A047316.P11609912679097327806.correct : A047316.P11609912679097327806.Sp
       | exact Nat.strictMono_nth_of_infinite hinf
       | exact strictMonoOn_univ.mp (Nat.nth_strictMonoOn_of_infinite hinf)
       | exact strictMonoOn_univ.mp (Nat.strictMonoOn_nth_of_infinite hinf)
-      | exact?
+      | exact Nat.nth_strictMono hinf
   have huniq : ∀ n, c n = Nat.nth p n := by
     intro n
     induction n using Nat.strong_induction_on with

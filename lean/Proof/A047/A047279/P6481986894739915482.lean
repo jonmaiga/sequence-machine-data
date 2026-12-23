@@ -199,12 +199,10 @@ theorem A047279.P6481986894739915482.correct : A047279.P6481986894739915482.Spec
       first
         | exact Nat.nth_mem_of_infinite hpinf n
         | exact Nat.nth_mem hpinf n
-        | exact?
     have hcount : Nat.count pp (Nat.nth pp n) = n := by
       first
         | exact Nat.count_nth_of_infinite hpinf n
         | exact Nat.count_nth hpinf n
-        | exact?
     exact count_unique_pp hmem (hpAn n) (by rw [hcount, hcountAn n])
   intro n
   have hn1 : n + 1 - 1 = n := by omega

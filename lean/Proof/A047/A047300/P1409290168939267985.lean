@@ -217,7 +217,6 @@ theorem A047300.P1409290168939267985.correct : A047300.P1409290168939267985.Spec
       | exact Set.Infinite.nth_strictMono hinf1 hab
       | exact (Set.Infinite.nth_strictMono hinf1) hab
       | exact Nat.nth_strict_mono_of_infinite hinf1 hab
-      | exact?
   have hrange1 : Set.range (Nat.nth (fun x : ℕ => ∀ j : ℕ, P1409290168939267985.f1 j ≠ (x : ℤ))) =
       {x : ℕ | ∀ j : ℕ, P1409290168939267985.f1 j ≠ (x : ℤ)} :=
     Nat.range_nth_of_infinite hinf1

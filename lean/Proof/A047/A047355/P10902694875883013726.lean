@@ -90,7 +90,6 @@ theorem A047355.P10902694875883013726.correct : A047355.P10902694875883013726.Sp
         | exact Nat.nth_count hmain.1
         | exact Nat.nth_count_eq_self hmain.1
         | simp [hmain.1]
-        | exact?
     rw [hcount] at key
     exact key
   have ha : P10902694875883013726.a n = c := by

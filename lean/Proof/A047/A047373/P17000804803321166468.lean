@@ -280,7 +280,6 @@ theorem A047373.P17000804803321166468.correct : A047373.P17000804803321166468.Sp
       | exact Nat.nth_strictMono_of_infinite hq_inf hxy
       | exact Nat.strictMono_nth hq_inf hxy
       | exact Nat.nth_strictMono hq_inf hxy
-      | exact?
   have ha_p : ∀ k, (P17000804803321166468.a k) % 7 ≠ 4 ∧
       (P17000804803321166468.a k) % 7 ≠ 6 := by
     intro k
@@ -297,7 +296,7 @@ theorem A047373.P17000804803321166468.correct : A047373.P17000804803321166468.Sp
     first
       | exact Nat.nth_count_of_infinite hq_inf hqx
       | exact Nat.nth_count hq_inf hqx
-      | exact?
+      | exact Nat.nth_count hqx
   have key : ∀ n, P17000804803321166468.a n = P12421009453321775014.a n := by
     intro n
     induction n using Nat.strong_induction_on with

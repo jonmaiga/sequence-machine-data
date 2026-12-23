@@ -131,7 +131,7 @@ theorem A047305.P17647636814196190301.correct : A047305.P17647636814196190301.Sp
     exact hmem
   have hnth_mono : StrictMono (Nat.nth (fun x => ∀ j, P17647636814196190301.f1 j ≠ x)) := by
     intro a b hab
-    first | exact Nat.nth_lt_nth_of_infinite hinf hab | exact Nat.nth_lt_nth hinf hab | exact Nat.strictMono_nth_of_infinite hinf hab | exact Nat.nth_strictMono hinf hab | exact?
+    first | exact Nat.nth_lt_nth_of_infinite hinf hab | exact Nat.nth_lt_nth hinf hab | exact Nat.strictMono_nth_of_infinite hinf hab | exact Nat.nth_strictMono hinf hab
   have h_eq_g : ∀ n, Nat.nth (fun x => ∀ j, P17647636814196190301.f1 j ≠ x) n = 7 * (n / 5) + (n % 5) + 2 := by
     intro n
     induction n using Nat.strong_induction_on with

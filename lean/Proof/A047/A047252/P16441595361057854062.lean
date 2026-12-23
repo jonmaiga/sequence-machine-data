@@ -104,7 +104,6 @@ theorem A047252.P16441595361057854062.correct : A047252.P16441595361057854062.Sp
   haveI : Infinite {x // ∀ j, A047252.P16441595361057854062.f1 j ≠ x} := by
     first
       | exact Set.infinite_coe_iff.mpr hinf
-      | exact?
   have hf_strict : StrictMono (Nat.nth (fun x => ∀ j, A047252.P16441595361057854062.f1 j ≠ x)) := by
     first
       | exact Nat.nth_strictMono_of_infinite hinf
@@ -118,7 +117,6 @@ theorem A047252.P16441595361057854062.correct : A047252.P16441595361057854062.Sp
       | exact fun a b hab => Nat.nth_lt_nth hinf hab
       | exact fun a b hab => Nat.nth_lt_nth_of_infinite hab
       | exact fun a b hab => Nat.nth_lt_nth hab
-      | exact?
   have hrange_nth : Set.range (Nat.nth (fun x => ∀ j, A047252.P16441595361057854062.f1 j ≠ x)) = ({x | ∀ j, A047252.P16441595361057854062.f1 j ≠ x} : Set ℕ) := by
     first
       | exact Nat.range_nth_of_infinite hinf
@@ -129,7 +127,6 @@ theorem A047252.P16441595361057854062.correct : A047252.P16441595361057854062.Sp
       | exact (Nat.range_nth_of_infinite hinf).symm
       | exact (Nat.range_nth hinf).symm
       | exact (Nat.range_nth).symm
-      | exact?
   have hrange_eq : Set.range (Nat.nth (fun x => ∀ j, A047252.P16441595361057854062.f1 j ≠ x)) = Set.range (fun n => n + (n + 3) / 5) := by
     rw [hrange_nth, hset]
   have hnth_eq : ∀ n, Nat.nth (fun x => ∀ j, A047252.P16441595361057854062.f1 j ≠ x) n = n + (n + 3) / 5 := by

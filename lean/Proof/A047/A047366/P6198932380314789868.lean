@@ -401,7 +401,7 @@ theorem A047366.P6198932380314789868.correct : A047366.P6198932380314789868.Spec
   have hnth : SequenceMachineLib.nth
       (fun x : ℕ => ∀ j, P6198932380314789868.f1 j ≠ (x : ℤ)) n = x := by
     rw [SequenceMachineLib.nth_eq, ← hxcount]
-    exact?
+    exact Nat.nth_count hpx
   simp only [P6198932380314789868.a, SequenceMachineLib.memo_apply]
   rw [hnth]
   have hn1 : n + 1 - 1 = n := by omega

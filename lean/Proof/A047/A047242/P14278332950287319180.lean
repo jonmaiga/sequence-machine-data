@@ -50,7 +50,6 @@ theorem A047242.P14278332950287319180.correct : A047242.P14278332950287319180.Sp
       solve
         | norm_num
         | omega
-        | exact?
     rw [hf1, hf2, hs]
     rw [h] at hnZ
     omega

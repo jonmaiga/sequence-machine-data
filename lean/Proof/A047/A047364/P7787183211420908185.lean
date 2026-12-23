@@ -219,7 +219,7 @@ theorem A047364.P7787183211420908185.correct : A047364.P7787183211420908185.Spec
     have hc : Nat.count p (3 + 7 * (k / 3) + k % 3) = k := hcount k
     have hpc : p (3 + 7 * (k / 3) + k % 3) := hpT k
     have hmain : Nat.nth p (Nat.count p (3 + 7 * (k / 3) + k % 3)) =
-        3 + 7 * (k / 3) + k % 3 := by exact?
+        3 + 7 * (k / 3) + k % 3 := by exact Nat.nth_count (hpT k)
     rw [hc] at hmain
     exact hmain
   have haexp : P7787183211420908185.a n = 3 + 7 * (n / 3) + n % 3 := by
