@@ -106,6 +106,7 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
 import Tactics.common_recurrence
 import Tactics.generating_function
@@ -6094,6 +6095,10 @@ namespace A046736
 /-- `A222763(n)/(n+1)` -/
 def P10663397738257482732.Spec : Prop :=
   ∀ n, P10663397738257482732.a n = (A046736 (n + 2) : ℚ)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P10663397738257482732.correct : P10663397738257482732.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A046736] [A046736.P10663397738257482732.a, A046736.P811384115133273399.a] [A222763, A222763.P9947241186755586665.a, A232665, A232665.P5891118158449811280.a, A028310, A028310.P18130301328277559831.a, A222283, A222283.P5441497307895474527.f1, A222283.P5441497307895474527.a, A105422, A105422.P1251763794497062541.a]
 
 end A046736
 

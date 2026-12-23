@@ -82,6 +82,7 @@ import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.window7_closers_references
 import Tactics.generating_function
 import Tactics.unfold_references
@@ -4011,7 +4012,7 @@ end A181280.P17573143754218228396
 /-!
 # A181281: A version of Josephus problem: a(n) is the surviving integer under the following elimination process. Arrange 1,2,3,...,n in a circle, increasing clockwise. Starting with i=1, delete the integer 4 places clockwise from i. Repeat, counting 4 places from the next undeleted integer, until only one integer remains.
 
-The programs for A181281, the canonical program `A181281.P10334692078892070540` is in `Seq.B000.C030`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A181281 has offset 1).
+The programs for A181281, the canonical program `A181281.P10334692078892070540` is in `Seq.B000.C031`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A181281 has offset 1).
 
 The definition of A181281 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4020,7 +4021,7 @@ The definition of A181281 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(a(n-1)+4)%(n+1)+1` with `a(0)=1`
 
-The canonical program, it is in `Seq.B000.C030`.
+The canonical program, it is in `Seq.B000.C031`.
 -/
 
 namespace A181281
@@ -4055,6 +4056,10 @@ namespace A181281
 /-- `(abs(a(A023443(n)))+4)%(n+1)+1` -/
 def P4801385196368304253.Spec : Prop :=
   ∀ n, (P4801385196368304253.a n : ℤ) = A181281 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P4801385196368304253.correct : P4801385196368304253.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A181281] [A181281.P4801385196368304253.a, A181281.P10334692078892070540.a] [A023443, A023443.P2966051066474347068.a]
 
 end A181281
 

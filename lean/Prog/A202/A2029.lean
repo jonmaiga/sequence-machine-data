@@ -73,6 +73,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
+import Tactics.Generated.unfold_grind_references
 import Tactics.generating_function
 
 set_option linter.unusedSimpArgs false
@@ -4223,6 +4224,10 @@ namespace A202989
 def P3125838489207441882.Spec : Prop :=
   ∀ n, P3125838489207441882.a n = (A202989 n : ℚ)
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P3125838489207441882.correct : P3125838489207441882.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A202989] [A202989.P3125838489207441882.a, A202989.P13721506249447940972.a] [A326013, A326013.P17174483589274862197.a]
+
 end A202989
 
 /-! ## A202989.P2995207559214054581
@@ -4541,6 +4546,10 @@ namespace A202994
 /-- `A065764((1+n)²)` -/
 def P6768282824091931806.Spec : Prop :=
   ∀ n, P6768282824091931806.a n = A202994 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P6768282824091931806.correct : P6768282824091931806.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A202994] [A202994.P6768282824091931806.a, A202994.P11175815109015794068.a] [A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A065764, A065764.P16236740945723656355.a]
 
 end A202994
 

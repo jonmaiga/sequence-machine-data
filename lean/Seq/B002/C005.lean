@@ -68,40 +68,6 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
-/-! ## A191380.P12902362753717035089
-
-`eq[0, A191340(1+n)]+1`
--/
-
-namespace A191380.P12902362753717035089
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  0
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A191340 (1 + n)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n + 1
-
-end
-
-end A191380.P12902362753717035089
-
-noncomputable section
-
-/-- A191380: Positions of 0 in A191340.
-
-Offset 1, canonical program `A191380.P12902362753717035089`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2502 terms. -/
-def A191380 (n : ℕ) : ℤ :=
-  (A191380.P12902362753717035089.a (n - 1) : ℤ)
-
-end
-
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2502 terms. -/
-def A191380.provenance : SequenceMachineLib.Provenance := .conjectured
-
 /-! ## A191381.P8815304691913368404
 
 `eq[1, A191340(1+n)]+1`
@@ -30002,4 +29968,32 @@ end
 
 /-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A256691, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
 def A257090.provenance : SequenceMachineLib.Provenance := .conditional
+
+/-! ## A257213.P15189177021721227426
+
+`A259361(n)+1+floor(sqrt(A232091(n+1)-1-n+A079813(n+1))+A079813(n+1)/2)`
+-/
+
+namespace A257213.P15189177021721227426
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A259361 n + 1 + ⌊Real.sqrt (A232091 (n + 1) - 1 - (n : ℤ) + A079813 (n + 1) : ℝ) + ((A079813 (n + 1) : ℚ) / 2 : ℝ)⌋
+
+end
+
+end A257213.P15189177021721227426
+
+noncomputable section
+
+/-- A257213: Least d>0 such that floor(n/d) = floor(n/(d+1)).
+
+Offset 0, canonical program `A257213.P15189177021721227426`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A232091, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A257213 (n : ℕ) : ℤ :=
+  A257213.P15189177021721227426.a n
+
+end
+
+/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A232091, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A257213.provenance : SequenceMachineLib.Provenance := .conditional
 

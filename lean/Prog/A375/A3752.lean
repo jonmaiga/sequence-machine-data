@@ -104,6 +104,7 @@ import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
+import Tactics.Generated.unfold_grind_references
 import Tactics.generating_function
 import Tactics.recursion_induction_closers
 import Tactics.unfold_references
@@ -4471,6 +4472,10 @@ namespace A375257
 /-- `eq[A000120(n), A173523(n+1)]` -/
 def P8734491275753198964.Spec : Prop :=
   ∀ n, (P8734491275753198964.a n : ℤ) = A375257 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P8734491275753198964.correct : P8734491275753198964.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A375257] [A375257.P8734491275753198964.f1, A375257.P8734491275753198964.f2, A375257.P8734491275753198964.a, A375257.P7772889362552758042.f1, A375257.P7772889362552758042.f2, A375257.P7772889362552758042.a] [A000120, A000120.P2816527436160941581.a, A173523, A173523.P2383759421144788857.a, A180017, A180017.P1955405444060819929.a, A005187, A005187.P3874015513960485494.a, A011371, A011371.P12398255777927387864.a, A053735, A053735.P3640341592284089632.a, A054861, A054861.P6137810495506521191.a]
 
 end A375257
 

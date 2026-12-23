@@ -26,7 +26,6 @@ import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
-import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C036
@@ -108,6 +107,7 @@ import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
 import Tactics.Generated.unfold_simp
 import Tactics.common_recurrence
@@ -373,6 +373,10 @@ namespace A386201
 /-- `2*A380824(n)/A380821(n)` -/
 def P4610723041960813781.Spec : Prop :=
   ∀ n, P4610723041960813781.a n = (A386201 n : ℚ)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P4610723041960813781.correct : P4610723041960813781.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A386201] [A386201.P4610723041960813781.a, A386201.P11856909807172330877.a] [A000032, A000032.P8352177345629330861.a, A380821, A380821.P10996316985306517664.a, A380824, A380824.P12530804268031175926.a]
 
 end A386201
 

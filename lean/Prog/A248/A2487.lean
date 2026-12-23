@@ -87,6 +87,7 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.offset_window_closers
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
 import Tactics.unfold_references
 
@@ -1588,6 +1589,10 @@ namespace A248720
 /-- `abs((n-A005563(n))^5)` -/
 def P8535043972993733580.Spec : Prop :=
   ∀ n, P8535043972993733580.a n = A248720 n
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P8535043972993733580.correct : P8535043972993733580.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A248720] [A248720.P8535043972993733580.a, A248720.P14698641325103046806.a] [A005563, A005563.P13300161655551567421.a]
 
 end A248720
 

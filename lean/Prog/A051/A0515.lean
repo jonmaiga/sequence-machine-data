@@ -92,6 +92,7 @@ import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.unfold_grind
 import Tactics.Generated.unfold_ring
 import Tactics.Generated.unfold_simp
 import Tactics.generating_function
@@ -5334,6 +5335,10 @@ namespace A051540
 /-- `lcm(n+2+n+n, floor(a(n-1)))` -/
 def P14606589550037513707.Spec : Prop :=
   ∀ n, (P14606589550037513707.a n : ℤ) = A051540 n
+
+/-- Found by the tactic `unfold_grind`. -/
+theorem P14606589550037513707.correct : P14606589550037513707.Spec := by
+  sequence_tactic Tactics.unfold_grind [A051540] [A051540.P14606589550037513707.a, A051540.P2159255785120683839.a] []
 
 end A051540
 

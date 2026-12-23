@@ -7,6 +7,34 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A282051.P15460662354380910423
+
+`ogf((2-2x+x^2-14x^3+8x^4)/(1-8x+11x^2-20x^3+24x^4-8x^5))`
+-/
+
+namespace A282051.P15460662354380910423
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [2, -2, 1, -14, 8] [1, -8, 11, -20, 24, -8] n
+
+end
+
+end A282051.P15460662354380910423
+
+noncomputable section
+
+/-- A282051: Number of n X 2 0..2 arrays with no element unequal to more than four of its king-move neighbors and with new values introduced in order 0 sequentially upwards.
+
+Offset 1, canonical program `A282051.P15460662354380910423`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 121 terms. -/
+def A282051 (n : ℕ) : ℤ :=
+  A282051.P15460662354380910423.a (n - 1)
+
+end
+
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 121 terms. -/
+def A282051.provenance : SequenceMachineLib.Provenance := .conjectured
+
 /-! ## A282060.P5316906224555445883
 
 `∑{d}[n, n*#^7]`
@@ -28810,32 +28838,4 @@ end
 
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A291102.provenance : SequenceMachineLib.Provenance := .assumedProven
-
-/-! ## A291107.P13325288419692030841
-
-`a(n-1)+a(n-2)+a(n-4)-a(n-6)` with `a(0)=3, a(1)=5, a(2)=7, a(3)=16, a(4)=26, a(5)=42`
--/
-
-namespace A291107.P13325288419692030841
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [3, 5, 7, 16, 26, 42] fun n a =>
-  a (n - 1) + a (n - 2) + a (n - 4) - a (n - 6)
-
-end
-
-end A291107.P13325288419692030841
-
-noncomputable section
-
-/-- A291107: Number of irredundant sets in the n-pan graph.
-
-Offset 1, canonical program `A291107.P13325288419692030841`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A291107 (n : ℕ) : ℤ :=
-  A291107.P13325288419692030841.a (n - 1)
-
-end
-
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A291107.provenance : SequenceMachineLib.Provenance := .assumedProven
 

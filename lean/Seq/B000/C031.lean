@@ -7,6 +7,34 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A181281.P10334692078892070540
+
+`(a(n-1)+4)%(n+1)+1` with `a(0)=1`
+-/
+
+namespace A181281.P10334692078892070540
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  (a (n - 1) + 4) % (n + 1) + 1
+
+end
+
+end A181281.P10334692078892070540
+
+noncomputable section
+
+/-- A181281: A version of Josephus problem: a(n) is the surviving integer under the following elimination process. Arrange 1,2,3,...,n in a circle, increasing clockwise. Starting with i=1, delete the integer 4 places clockwise from i. Repeat, counting 4 places from the next undeleted integer, until only one integer remains.
+
+Offset 1, canonical program `A181281.P10334692078892070540`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A181281 (n : ℕ) : ℤ :=
+  (A181281.P10334692078892070540.a (n - 1) : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A181281.provenance : SequenceMachineLib.Provenance := .assumedProven
+
 /-! ## A181286.P5877068577342220388
 
 `a(n-3)+(n-1)²` with `a(0)=0, a(1)=0, a(2)=1`
@@ -29005,34 +29033,4 @@ end
 
 /-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `a(n-1)+a(n-2)-1` (program `A187890.P3805988241375962523`, by `A187890.P3805988241375962523.correct`). Lean does not check the parsing of the name. -/
 def A187890.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A187891.P13631464360419839394
-
-`a(n-1)+a(n-2)-1` with `a(0)=0, a(1)=5`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A187891.P13631464360419839394
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0, 5] fun n a =>
-  a (n - 1) + a (n - 2) - 1
-
-end
-
-end A187891.P13631464360419839394
-
-noncomputable section
-
-/-- A187891: a(0)=0, a(1)=5, a(n)=a(n-1)+a(n-2)-1.
-
-Offset 0, canonical program `A187891.P13631464360419839394`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `a(n-1)+a(n-2)-1` (program `A187891.P13631464360419839394`, by `A187891.P13631464360419839394.correct`). Lean does not check the parsing of the name. -/
-def A187891 (n : ℕ) : ℤ :=
-  A187891.P13631464360419839394.a n
-
-end
-
-/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `a(n-1)+a(n-2)-1` (program `A187891.P13631464360419839394`, by `A187891.P13631464360419839394.correct`). Lean does not check the parsing of the name. -/
-def A187891.provenance : SequenceMachineLib.Provenance := .verified
 

@@ -29,7 +29,6 @@ import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C032
 import Seq.B000.C033
-import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C037
 import Seq.B000.C038
@@ -68,7 +67,6 @@ import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C004
-import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
@@ -110,6 +108,7 @@ import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
+import Tactics.Generated.unfold_grind_references
 import Tactics.unfold_references
 
 set_option linter.unusedSimpArgs false
@@ -18446,6 +18445,10 @@ namespace A033286
 /-- `A356868(n+1)/(n+1)` -/
 def P15177741192238103400.Spec : Prop :=
   ∀ n, P15177741192238103400.a n = (A033286 (n + 1) : ℚ)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P15177741192238103400.correct : P15177741192238103400.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A033286] [A033286.P15177741192238103400.a, A033286.P2794343547372572705.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A356868, A356868.P3374517036359758124.a]
 
 end A033286
 

@@ -98,6 +98,7 @@ import SequenceMachineLib.Triangle
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.unfold_grind
 import Tactics.Generated.unfold_ring
 import Tactics.common_recurrence
 import Tactics.generating_function
@@ -4464,6 +4465,10 @@ namespace A202834
 def P3853796810635951385.Spec : Prop :=
   ∀ n, P3853796810635951385.a n = A202834 n
 
+/-- Found by the tactic `unfold_grind`. -/
+theorem P3853796810635951385.correct : P3853796810635951385.Spec := by
+  sequence_tactic Tactics.unfold_grind [A202834] [A202834.P3853796810635951385.a, A202834.P1106173587577263497.a] []
+
 end A202834
 
 /-! ## A202834.P16461458487452158144
@@ -7199,6 +7204,10 @@ namespace A202879
 /-- `4*a(n-1)-(a(n-2)-n*a(n-2))` -/
 def P3268846464419123698.Spec : Prop :=
   ∀ n, P3268846464419123698.a n = A202879 n
+
+/-- Found by the tactic `unfold_grind`. -/
+theorem P3268846464419123698.correct : P3268846464419123698.Spec := by
+  sequence_tactic Tactics.unfold_grind [A202879] [A202879.P3268846464419123698.a, A202879.P12286200823337711048.a] []
 
 end A202879
 

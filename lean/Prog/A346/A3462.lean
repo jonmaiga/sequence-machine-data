@@ -96,6 +96,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
 import Tactics.common_recurrence
 import Tactics.generating_function
@@ -3251,6 +3252,10 @@ namespace A346244
 /-- `1-(A342001(Δ[n²]-n)-n)` -/
 def P9778975749040194528.Spec : Prop :=
   ∀ n, P9778975749040194528.a n = A346244 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P9778975749040194528.correct : P9778975749040194528.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A346244] [A346244.P9778975749040194528.f1, A346244.P9778975749040194528.a, A346244.P12938821840467746322.a] [A342001, A342001.P4805983025243635594.a, A003415, A003415.P13310047267010681054.f1, A003415.P13310047267010681054.a, A003557, A003557.P6364735403900941810.a, A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a, A349394, A349394.P210516795435731064.a, A069513, A069513.P8111133275882580857.f1, A069513.P8111133275882580857.a]
 
 end A346244
 

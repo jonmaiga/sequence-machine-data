@@ -66,6 +66,7 @@ import Seq.B002.C008
 import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C004
+import Seq.B003.C005
 import Seq.B003.C006
 import Seq.B004.C000
 import Seq.B004.C002
@@ -106,6 +107,8 @@ import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.offset_window_closers_references
+import Tactics.Generated.unfold_grind
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.window7_closers_references
 import Tactics.generating_function
 import Tactics.unfold_references
@@ -140,7 +143,7 @@ end A258700.P6541326077899248633
 
 The programs for A258703, the canonical program `A258703.P9502853239000925438` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A258703 has offset 1).
 
-The definition of A258703 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A258703 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `floor((n+1)/sqrt(2)-1/2)` (program `A258703.P15425856152604165142`, by `A258703.P15425856152604165142.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A258703.P9502853239000925438
@@ -184,6 +187,10 @@ namespace A258703
 /-- `floor((n+1)/sqrt(2)-1/2)` -/
 def P15425856152604165142.Spec : Prop :=
   ∀ n, P15425856152604165142.a n = A258703 (n + 1)
+
+/-- Found by the tactic `unfold_grind`. -/
+theorem P15425856152604165142.correct : P15425856152604165142.Spec := by
+  sequence_tactic Tactics.unfold_grind [A258703] [A258703.P15425856152604165142.a, A258703.P9502853239000925438.a] []
 
 end A258703
 
@@ -3494,6 +3501,10 @@ namespace A258731
 /-- `A001919(n+3)+Δ[A005718(n)]+1` -/
 def P462237810027651823.Spec : Prop :=
   ∀ n, P462237810027651823.a n = A258731 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P462237810027651823.correct : P462237810027651823.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A258731] [A258731.P462237810027651823.f1, A258731.P462237810027651823.a, A258731.P8474192831176115530.a] [A001919, A001919.P17973059972441841009.a, A005718, A005718.P1183563811903939973.a]
 
 end A258731
 

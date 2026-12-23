@@ -96,6 +96,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
 
 set_option linter.unusedSimpArgs false
@@ -1022,6 +1023,10 @@ namespace A387913
 def P5892551519182746966.Spec : Prop :=
   ∀ n, P5892551519182746966.a n = A387913 (n + 1)
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P5892551519182746966.correct : P5892551519182746966.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A387913] [A387913.P5892551519182746966.a, A387913.P16167928465628734526.a] [A359435, A359435.P12367973474869994760.a]
+
 end A387913
 
 /-! ## A387913.P13831050961603992653
@@ -1070,6 +1075,10 @@ namespace A387913
 /-- `A352027(n+3)-(n+2)` -/
 def P15200234680300308068.Spec : Prop :=
   ∀ n, P15200234680300308068.a n = A387913 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P15200234680300308068.correct : P15200234680300308068.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A387913] [A387913.P15200234680300308068.a, A387913.P16167928465628734526.a] [A352027, A352027.P3046958745770125700.a]
 
 end A387913
 
@@ -1552,6 +1561,10 @@ namespace A387922
 /-- `A003409(n+2)-A117950(n+2)` -/
 def P11727995871184624636.Spec : Prop :=
   ∀ n, P11727995871184624636.a n = A387922 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P11727995871184624636.correct : P11727995871184624636.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A387922] [A387922.P11727995871184624636.a, A387922.P17855346880793473304.a] [A003409, A003409.P14280900282895762854.a, A117950, A117950.P14722515508371885867.a]
 
 end A387922
 

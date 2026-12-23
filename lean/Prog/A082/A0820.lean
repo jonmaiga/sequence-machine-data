@@ -112,6 +112,8 @@ import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.unfold
+import Tactics.Generated.unfold_grind
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_norm_num
 import Tactics.Generated.unfold_ring
 import Tactics.Generated.window7_closers_references
@@ -3427,6 +3429,10 @@ namespace A082036
 /-- `A000142(n)*A016777(n*A016777(n))` -/
 def P17583255058433116242.Spec : Prop :=
   ∀ n, P17583255058433116242.a n = A082036 n
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P17583255058433116242.correct : P17583255058433116242.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A082036] [A082036.P17583255058433116242.a, A082036.P16492465448424613186.a] [A000142, A000142.P3272619076580183195.a, A016777, A016777.P9931792138852554157.a]
 
 end A082036
 
@@ -13150,6 +13156,10 @@ namespace A082075
 def P14032230095625004954.Spec : Prop :=
   ∀ n, P14032230095625004954.a n = (A082075 (n + 1) : ℚ)
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P14032230095625004954.correct : P14032230095625004954.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A082075] [A082075.P14032230095625004954.a, A082075.P3357822425675514285.a] [A002144, A002144.P15538936588089724505.f1, A002144.P15538936588089724505.a, A002145, A002145.P4185971227795926526.f1, A002145.P4185971227795926526.a, A048628, A048628.P16421708468092121704.a, A048630, A048630.P1585536363652979874.a]
+
 end A082075
 
 /-! ## A082075.P434153302860402259
@@ -15924,6 +15934,10 @@ namespace A082096
 /-- `A000040(a(n-1)+a(n-2))` -/
 def P14950257233715833475.Spec : Prop :=
   ∀ n, P14950257233715833475.a n = A082096 (n + 1)
+
+/-- Found by the tactic `unfold_grind`. -/
+theorem P14950257233715833475.correct : P14950257233715833475.Spec := by
+  sequence_tactic Tactics.unfold_grind [A082096] [A082096.P14950257233715833475.a, A082096.P9035175122493942486.a] []
 
 end A082096
 

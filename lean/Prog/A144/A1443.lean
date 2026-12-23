@@ -99,6 +99,7 @@ import SequenceMachineLib.Triangle
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.unfold_grind
 import Tactics.Generated.unfold_norm_num
 import Tactics.Generated.unfold_ring
 import Tactics.Generated.window7_closers_references
@@ -487,6 +488,10 @@ namespace A144301
 /-- `a(n-2)-(3-2*n)*a(n-1)` -/
 def P1296147369070153766.Spec : Prop :=
   ∀ n, P1296147369070153766.a n = A144301 n
+
+/-- Found by the tactic `unfold_grind`. -/
+theorem P1296147369070153766.correct : P1296147369070153766.Spec := by
+  sequence_tactic Tactics.unfold_grind [A144301] [A144301.P1296147369070153766.a, A144301.P7302560893740921483.a] []
 
 end A144301
 
@@ -1949,7 +1954,7 @@ end A144313.P10237451642982958580
 /-!
 # A144314: a(n) = 3*n*(6*n + 1).
 
-The programs for A144314, the canonical program `A144314.P8498779635623249334` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A144314 has offset 0).
+The programs for A144314, the canonical program `A144314.P8498779635623249334` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A144314 has offset 0).
 
 The definition of A144314 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `3*n*(6*n+1)` (program `A144314.P8498779635623249334`, by `A144314.P8498779635623249334.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -1985,7 +1990,7 @@ end A144314
 
 `3*n*(6*n+1)`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C026`.
 -/
 
 namespace A144314

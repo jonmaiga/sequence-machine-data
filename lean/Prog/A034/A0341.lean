@@ -95,6 +95,7 @@ import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
+import Tactics.Generated.unfold_grind
 import Tactics.Generated.unfold_ring
 import Tactics.generating_function
 import Tactics.generating_function_floor
@@ -9286,6 +9287,10 @@ namespace A034176
 /-- `a(n-1)*Δ[n*Δ[n²]]` -/
 def P15412370472037820102.Spec : Prop :=
   ∀ n, P15412370472037820102.a n = A034176 (n + 1)
+
+/-- Found by the tactic `unfold_grind`. -/
+theorem P15412370472037820102.correct : P15412370472037820102.Spec := by
+  sequence_tactic Tactics.unfold_grind [A034176] [A034176.P15412370472037820102.f2, A034176.P15412370472037820102.f1, A034176.P15412370472037820102.a, A034176.P8261132067949011157.a] []
 
 end A034176
 

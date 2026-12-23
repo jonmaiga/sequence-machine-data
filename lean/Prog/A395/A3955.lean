@@ -4196,7 +4196,7 @@ end A395575.P14049437115556257490
 /-!
 # A395577: 1 = Sum_{n>=0} a(n) * x^n * (1 - (4*n+1)*x)^2.
 
-The programs for A395577, the canonical program `A395577.P15864192331152809571` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395577 has offset 0).
+The programs for A395577, the canonical program `A395577.P15864192331152809571` is in `Seq.B000.C053`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395577 has offset 0).
 
 The definition of A395577 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4205,7 +4205,7 @@ The definition of A395577 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `2*(4*n-3)*a(n-1)-(4*n-7)²*a(n-2)` with `a(0)=1, a(1)=2`
 
-The canonical program, it is in `Seq.B000.C052`.
+The canonical program, it is in `Seq.B000.C053`.
 -/
 
 namespace A395577
@@ -4631,7 +4631,7 @@ end A395584.P5912135609482405046
 /-!
 # A395585: a(n) = floor(r*(a(n-1) + a(n-2))), a(0) = 0, a(1) = 1 and r = (3 + sqrt(13))/2.
 
-The programs for A395585, the canonical program `A395585.P1910700753436105600` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395585 has offset 0).
+The programs for A395585, the canonical program `A395585.P1910700753436105600` is in `Seq.B001.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395585 has offset 0).
 
 The definition of A395585 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4686,7 +4686,7 @@ end A395585
 
 `A080081(a(n-1)+a(n-2))` with `a(0)=0, a(1)=1`
 
-The canonical program, it is in `Seq.B001.C014`.
+The canonical program, it is in `Seq.B001.C015`.
 -/
 
 namespace A395585

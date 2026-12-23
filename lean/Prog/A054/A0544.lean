@@ -117,6 +117,7 @@ import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.offset_window_closers_references
+import Tactics.Generated.unfold_grind
 import Tactics.Generated.unfold_ring
 import Tactics.Generated.window7_closers_references
 import Tactics.common_recurrence
@@ -10802,6 +10803,10 @@ namespace A054456
 def P7927784049413045342.Spec : Prop :=
   ∀ n, (P7927784049413045342.a n : ℤ) = A054456 n
 
+/-- Found by the tactic `unfold_grind`. -/
+theorem P7927784049413045342.correct : P7927784049413045342.Spec := by
+  sequence_tactic Tactics.unfold_grind [A054456] [A054456.P7927784049413045342.a, A054456.P14114917123055818161.a] []
+
 end A054456
 
 /-! ## A054456.P17283024298796187732
@@ -10824,6 +10829,10 @@ namespace A054456
 /-- `T(n-1,k)+T(n-1,k)+T(n-1,k-1)+T(n-2,k)` -/
 def P17283024298796187732.Spec : Prop :=
   ∀ n, (P17283024298796187732.a n : ℤ) = A054456 n
+
+/-- Found by the tactic `unfold_grind`. -/
+theorem P17283024298796187732.correct : P17283024298796187732.Spec := by
+  sequence_tactic Tactics.unfold_grind [A054456] [A054456.P17283024298796187732.a, A054456.P14114917123055818161.a] []
 
 end A054456
 

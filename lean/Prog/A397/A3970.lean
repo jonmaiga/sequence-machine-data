@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -83,6 +84,11 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.unfold_grind_references
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A397000: Square array A(n,k), n >= 1, k >= 0, read by antidiagonals downwards, where column k is the expansion of e.g.f. F^k(x), where F(x) is the e.g.f. of A396996.
@@ -293,6 +299,10 @@ namespace A397012
 /-- `lt[1, A129402(4*n+1)+1]` -/
 def P10325997133501882564.Spec : Prop :=
   ∀ n, (P10325997133501882564.a n : ℤ) = A397012 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P10325997133501882564.correct : P10325997133501882564.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A397012] [A397012.P10325997133501882564.f1, A397012.P10325997133501882564.f2, A397012.P10325997133501882564.a, A397012.P13393912576675427376.f1, A397012.P13393912576675427376.f2, A397012.P13393912576675427376.a] [A129402, A129402.P17023160629255680060.a, A257920, A257920.P5446588784630324172.a, A000377, A000377.P184209413050086787.a, A192013, A192013.P9428922321752629191.f1, A192013.P9428922321752629191.a, A109017, A109017.P1459438255938505797.a]
 
 end A397012
 

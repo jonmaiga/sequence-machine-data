@@ -116,6 +116,7 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
 import Tactics.Generated.window7_closers_references
 import Tactics.common_recurrence
@@ -2378,6 +2379,10 @@ namespace A379223
 def P78213971151112101.Spec : Prop :=
   ∀ n, P78213971151112101.a n = A379223 (n + 1)
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P78213971151112101.correct : P78213971151112101.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A379223] [A379223.P78213971151112101.f1, A379223.P78213971151112101.a, A379223.P17221684455262730927.a] [A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A065764, A065764.P16236740945723656355.a]
+
 end A379223
 
 /-! ## A379223.P2857329670270800816
@@ -2574,6 +2579,10 @@ namespace A379223
 def P6099073978258132978.Spec : Prop :=
   ∀ n, (P6099073978258132978.a n : ℤ) = A379223 (n + 1)
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P6099073978258132978.correct : P6099073978258132978.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A379223] [A379223.P6099073978258132978.f2, A379223.P6099073978258132978.f1, A379223.P6099073978258132978.a, A379223.P17221684455262730927.a] [A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a]
+
 end A379223
 
 /-! ## A379223.P14410411503525861547
@@ -2677,6 +2686,10 @@ namespace A379223
 /-- `∑{d}[(2*n+1)², #]+C(2, n+3)` -/
 def P456766383347748116.Spec : Prop :=
   ∀ n, (P456766383347748116.a n : ℤ) = A379223 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P456766383347748116.correct : P456766383347748116.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A379223] [A379223.P456766383347748116.f1, A379223.P456766383347748116.a, A379223.P17221684455262730927.a] [A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a]
 
 end A379223
 

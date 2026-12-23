@@ -102,6 +102,7 @@ import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_norm_num
 import Tactics.Generated.unfold_ring
 import Tactics.generating_function
@@ -3121,6 +3122,10 @@ namespace A078917
 def P992002810486563008.Spec : Prop :=
   ∀ n, P992002810486563008.a n = A078917 (n + 1)
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P992002810486563008.correct : P992002810486563008.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A078917] [A078917.P992002810486563008.f1, A078917.P992002810486563008.a, A078917.P17733498996506050839.f1, A078917.P17733498996506050839.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A078916, A078916.P17748288243755169363.a]
+
 end A078917
 
 /-! ## A078917.P3494464242229831045
@@ -3602,7 +3607,7 @@ end A078920.P11598966728735364011
 /-!
 # A078921: Signed variant of A077012.
 
-The programs for A078921, the canonical program `A078921.P12951957102178765924` is in `Seq.B000.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A078921 has offset 1).
+The programs for A078921, the canonical program `A078921.P12951957102178765924` is in `Seq.B000.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A078921 has offset 1).
 
 The definition of A078921 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2476 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3611,7 +3616,7 @@ The definition of A078921 is `conjectured`: the Lean definition is a formula tha
 
 `T(n-1,k-1)+(T(n-1,k-1)+row(n)*T(n-2,k-1)-T(n-1,k))*row(n)` with `a(0)=1`
 
-The canonical program, it is in `Seq.B000.C014`.
+The canonical program, it is in `Seq.B000.C015`.
 -/
 
 namespace A078921

@@ -51,7 +51,7 @@ import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C006
 import Seq.B001.C007
-import Seq.B001.C008
+import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
@@ -106,6 +106,7 @@ import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
 import Tactics.generating_function
 import Tactics.generating_function_floor
@@ -16332,6 +16333,10 @@ namespace A002299
 /-- `A277935(2*(n+1))/2` -/
 def P7665770261110725995.Spec : Prop :=
   ∀ n, P7665770261110725995.a n = (A002299 n : ℚ)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P7665770261110725995.correct : P7665770261110725995.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A002299] [A002299.P7665770261110725995.a, A002299.P11477607172706309717.a] [A277935, A277935.P11391963306517879859.a, A000389, A000389.P15450220129395289428.a]
 
 end A002299
 

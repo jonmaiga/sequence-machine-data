@@ -108,6 +108,7 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
 import Tactics.Generated.window7_closers_references
 import Tactics.common_recurrence
@@ -1428,6 +1429,10 @@ namespace A089013
 /-- `A317333(n+1)%2` -/
 def P14951163491347197033.Spec : Prop :=
   ∀ n, P14951163491347197033.a n = A089013 n
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P14951163491347197033.correct : P14951163491347197033.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A089013] [A089013.P14951163491347197033.a, A089013.P9819339987167635013.a] [A088567, A088567.P12410704258799709771.a, A317333, A317333.P17629716713966033561.a, A317336, A317336.P2580992099563760864.a]
 
 end A089013
 
@@ -9725,6 +9730,10 @@ namespace A089072
 def P9291159266988519182.Spec : Prop :=
   ∀ n, P9291159266988519182.a n = A089072 (n + 1)
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P9291159266988519182.correct : P9291159266988519182.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A089072] [A089072.P9291159266988519182.a, A089072.P7848010540190067138.a] [A068424, A068424.P39123959342676534.a, A344112, A344112.P7378944795478784964.a, A344115, A344115.P8807128078899641983.a, A000079, A000079.P10855139691139572931.a, A075362, A075362.P14519753816398962141.a]
+
 end A089072
 
 /-!
@@ -11966,6 +11975,10 @@ namespace A089090
 /-- `(A087560(n+1)/(n+1))²` -/
 def P3437825304471750378.Spec : Prop :=
   ∀ n, P3437825304471750378.a n = (A089090 (n + 1) : ℚ)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P3437825304471750378.correct : P3437825304471750378.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A089090] [A089090.P3437825304471750378.a, A089090.P8039764880459484324.a] [A053669, A053669.P10326959857469451860.f1, A053669.P10326959857469451860.a, A087560, A087560.P14733438951607485534.a]
 
 end A089090
 

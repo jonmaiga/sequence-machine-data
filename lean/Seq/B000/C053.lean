@@ -7,6 +7,34 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A395577.P15864192331152809571
+
+`2*(4*n-3)*a(n-1)-(4*n-7)²*a(n-2)` with `a(0)=1, a(1)=2`
+-/
+
+namespace A395577.P15864192331152809571
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2] fun n a =>
+  2 * ((4 * n : ℤ) - 3) * a (n - 1) - ((4 * n : ℤ) - 7) ^ 2 * a (n - 2)
+
+end
+
+end A395577.P15864192331152809571
+
+noncomputable section
+
+/-- A395577: 1 = Sum_{n>=0} a(n) * x^n * (1 - (4*n+1)*x)^2.
+
+Offset 0, canonical program `A395577.P15864192331152809571`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A395577 (n : ℕ) : ℤ :=
+  A395577.P15864192331152809571.a n
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A395577.provenance : SequenceMachineLib.Provenance := .assumedProven
+
 /-! ## A395593.P5978937968690005499
 
 `a(n-1)+a(n-3)+a(n-4)` with `a(0)=1, a(1)=8, a(2)=64, a(3)=72`

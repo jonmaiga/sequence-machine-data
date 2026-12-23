@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -110,6 +111,11 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.unfold_grind_references
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A307500: Expansion of Product_{k>=1} 1/(1 - (x*(1 - x))^k).
@@ -6289,6 +6295,10 @@ namespace A307563
 /-- `floor(A087680(2+n)/6)` -/
 def P11638982463924183023.Spec : Prop :=
   ∀ n, P11638982463924183023.a n = A307563 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P11638982463924183023.correct : P11638982463924183023.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A307563] [A307563.P11638982463924183023.a, A307563.P16467976950140794453.a] [A087680, A087680.P10355844668314196368.a, A164385, A164385.P969803390570272299.a, A023202, A023202.P11096894219968463901.f1, A023202.P11096894219968463901.a, A015915, A015915.P7648696316371349775.f1, A015915.P7648696316371349775.f2, A015915.P7648696316371349775.a, A005408, A005408.P17437947328870227736.a, A054024, A054024.P118057642486655144.a]
 
 end A307563
 

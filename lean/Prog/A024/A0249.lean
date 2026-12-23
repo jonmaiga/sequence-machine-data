@@ -109,6 +109,7 @@ import Seq.Opaque.C024
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.unfold_grind
 import Tactics.Generated.unfold_ring
 import Tactics.generating_function
 import Tactics.unfold_references
@@ -10078,6 +10079,10 @@ namespace A024925
 /-- `∑[1-∑{p}[n+1, #]+2*n]` -/
 def P15288161785037875713.Spec : Prop :=
   ∀ n, P15288161785037875713.a n = A024925 (n + 1)
+
+/-- Found by the tactic `unfold_grind`. -/
+theorem P15288161785037875713.correct : P15288161785037875713.Spec := by
+  sequence_tactic Tactics.unfold_grind [A024925] [A024925.P15288161785037875713.f2, A024925.P15288161785037875713.f1, A024925.P15288161785037875713.a, A024925.P14636487250434258242.f2, A024925.P14636487250434258242.f3, A024925.P14636487250434258242.f1, A024925.P14636487250434258242.a] []
 
 end A024925
 

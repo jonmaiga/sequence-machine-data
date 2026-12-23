@@ -116,6 +116,7 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
 import Tactics.common_recurrence
 import Tactics.generating_function
@@ -11812,6 +11813,10 @@ namespace A108667
 def P1227147707176284120.Spec : Prop :=
   ∀ n, P1227147707176284120.a n = A108667 n
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P1227147707176284120.correct : P1227147707176284120.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A108667] [A108667.P1227147707176284120.a, A108667.P9639995323631567996.a] [A017017, A017017.P16632027915442464889.a, A017173, A017173.P17951010485655810208.a, A076110, A076110.P1795246513683719096.a, A131421, A131421.P16745487656165401881.a]
+
 end A108667
 
 /-! ## A108667.P11925041236740785530
@@ -11835,6 +11840,10 @@ namespace A108667
 def P11925041236740785530.Spec : Prop :=
   ∀ n, P11925041236740785530.a n = A108667 n
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P11925041236740785530.correct : P11925041236740785530.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A108667] [A108667.P11925041236740785530.a, A108667.P9639995323631567996.a] [A016861, A016861.P12760207785627616280.a, A075362, A075362.P14519753816398962141.a, A083487, A083487.P8449240486603242499.a]
+
 end A108667
 
 /-! ## A108667.P13738203704216345577
@@ -11857,6 +11866,10 @@ namespace A108667
 /-- `A008587(A083487(n+1))-A223544(n+1)` -/
 def P13738203704216345577.Spec : Prop :=
   ∀ n, P13738203704216345577.a n = A108667 n
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P13738203704216345577.correct : P13738203704216345577.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A108667] [A108667.P13738203704216345577.a, A108667.P9639995323631567996.a] [A008587, A008587.P15238079008432610842.a, A083487, A083487.P8449240486603242499.a, A223544, A223544.P8917817385832941990.a]
 
 end A108667
 

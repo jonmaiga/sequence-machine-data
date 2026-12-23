@@ -86,6 +86,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
 import Tactics.Generated.window7_closers_references
 import Tactics.unfold_references
@@ -8837,6 +8838,10 @@ namespace A048274
 /-- `abs(∑[2-A018892(1+n)])` -/
 def P12253251331860258980.Spec : Prop :=
   ∀ n, P12253251331860258980.a n = A048274 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P12253251331860258980.correct : P12253251331860258980.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A048274] [A048274.P12253251331860258980.f1, A048274.P12253251331860258980.a, A048274.P10497283210798871903.f1, A048274.P10497283210798871903.a] [A018892, A018892.P739243444939951687.a, A046079, A046079.P15449202977402527081.f1, A046079.P15449202977402527081.a, A024361, A024361.P2504190704601925330.a, A317528, A317528.P11231978490309807637.f1, A317528.P11231978490309807637.a, A008966, A008966.P18444031257857153223.f1, A008966.P18444031257857153223.a]
 
 end A048274
 

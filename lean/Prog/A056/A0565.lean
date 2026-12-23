@@ -116,6 +116,7 @@ import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
+import Tactics.Generated.unfold_grind
 import Tactics.generating_function
 import Tactics.recursion_induction
 import Tactics.unfold_references
@@ -7405,6 +7406,10 @@ namespace A056541
 def P2266223955650540698.Spec : Prop :=
   ∀ n, (P2266223955650540698.a n : ℤ) = A056541 n
 
+/-- Found by the tactic `unfold_grind`. -/
+theorem P2266223955650540698.correct : P2266223955650540698.Spec := by
+  sequence_tactic Tactics.unfold_grind [A056541] [A056541.P2266223955650540698.a, A056541.P12860003948867919403.a] []
+
 end A056541
 
 /-! ## A056541.P1124532403271496698
@@ -7992,6 +7997,10 @@ namespace A056543
 def P6936204923826951568.Spec : Prop :=
   ∀ n, P6936204923826951568.a n = A056543 (n + 1)
 
+/-- Found by the tactic `unfold_grind`. -/
+theorem P6936204923826951568.correct : P6936204923826951568.Spec := by
+  sequence_tactic Tactics.unfold_grind [A056543] [A056543.P6936204923826951568.a, A056543.P17116018265884080687.a] []
+
 end A056543
 
 /-! ## A056543.P1309646289833294985
@@ -8352,6 +8361,10 @@ namespace A056545
 def P4665080395571016666.Spec : Prop :=
   ∀ n, (P4665080395571016666.a n : ℤ) = A056545 n
 
+/-- Found by the tactic `unfold_grind`. -/
+theorem P4665080395571016666.correct : P4665080395571016666.Spec := by
+  sequence_tactic Tactics.unfold_grind [A056545] [A056545.P4665080395571016666.a, A056545.P201113123268637334.a] []
+
 end A056545
 
 /-! ## A056545.P5914690413002881530
@@ -8571,6 +8584,10 @@ namespace A056546
 /-- `1+5*a(n-1)*n` -/
 def P6992914521372652406.Spec : Prop :=
   ∀ n, (P6992914521372652406.a n : ℤ) = A056546 n
+
+/-- Found by the tactic `unfold_grind`. -/
+theorem P6992914521372652406.correct : P6992914521372652406.Spec := by
+  sequence_tactic Tactics.unfold_grind [A056546] [A056546.P6992914521372652406.a, A056546.P9966808733055611075.a] []
 
 end A056546
 
@@ -8793,6 +8810,10 @@ namespace A056547
 /-- `1+6*a(n-1)*n` -/
 def P17223112080541815477.Spec : Prop :=
   ∀ n, (P17223112080541815477.a n : ℤ) = A056547 n
+
+/-- Found by the tactic `unfold_grind`. -/
+theorem P17223112080541815477.correct : P17223112080541815477.Spec := by
+  sequence_tactic Tactics.unfold_grind [A056547] [A056547.P17223112080541815477.a, A056547.P13401110703735884687.a] []
 
 end A056547
 

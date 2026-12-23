@@ -117,6 +117,8 @@ import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
+import Tactics.Generated.unfold_grind
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
 import Tactics.Generated.window7_closers_references
 import Tactics.common_recurrence
@@ -8742,6 +8744,10 @@ namespace A143084
 def P444061609285402599.Spec : Prop :=
   ∀ n, (P444061609285402599.a n : ℤ) = A143084 n
 
+/-- Found by the tactic `unfold_grind`. -/
+theorem P444061609285402599.correct : P444061609285402599.Spec := by
+  sequence_tactic Tactics.unfold_grind [A143084] [A143084.P444061609285402599.a, A143084.P832692363427462180.a] []
+
 end A143084
 
 /-! ## A143084.P14392944641066899387
@@ -8833,6 +8839,10 @@ namespace A143084
 /-- `A051162(n)!` -/
 def P17645620774275274829.Spec : Prop :=
   ∀ n, (P17645620774275274829.a n : ℤ) = A143084 n
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P17645620774275274829.correct : P17645620774275274829.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A143084] [A143084.P17645620774275274829.a, A143084.P832692363427462180.a] [A051162, A051162.P4484969187050632534.a]
 
 end A143084
 
@@ -9337,7 +9347,7 @@ end A143085
 /-!
 # A143086: Triangle read by rows: T(n,k) = 2^(k + 1) - 1 if k < = floor(n/2), otherwise 2^(n - k + 1) - 1, for 0 <= k <= n.
 
-The programs for A143086, the canonical program `A143086.P9163126404409703882` is in `Seq.B002.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A143086 has offset 0).
+The programs for A143086, the canonical program `A143086.P9163126404409703882` is in `Seq.B002.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A143086 has offset 0).
 
 The definition of A143086 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -9606,7 +9616,7 @@ end A143086
 
 `A126646(A004197(n))`
 
-The canonical program, it is in `Seq.B002.C004`.
+The canonical program, it is in `Seq.B002.C003`.
 -/
 
 namespace A143086

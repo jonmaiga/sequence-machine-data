@@ -106,6 +106,8 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.unfold_grind
+import Tactics.Generated.unfold_grind_references
 import Tactics.common_recurrence
 import Tactics.generating_function
 import Tactics.unfold_references
@@ -2176,6 +2178,10 @@ namespace A035607
 def P10009147969319523121.Spec : Prop :=
   ∀ n, (P10009147969319523121.a n : ℤ) = A035607 n
 
+/-- Found by the tactic `unfold_grind`. -/
+theorem P10009147969319523121.correct : P10009147969319523121.Spec := by
+  sequence_tactic Tactics.unfold_grind [A035607] [A035607.P10009147969319523121.a, A035607.P2767228634989126353.a] []
+
 end A035607
 
 /-! ## A035607.P18355352542355530237
@@ -3810,6 +3816,10 @@ namespace A035612
 def P5160647911464976230.Spec : Prop :=
   ∀ n, (P5160647911464976230.a n : ℤ) = A035612 (n + 1)
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P5160647911464976230.correct : P5160647911464976230.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A035612] [A035612.P5160647911464976230.a, A035612.P10790304675127339633.a] [A022340, A022340.P3334581410869230776.a, A118113, A118113.P10341986219208380266.a, A003714, A003714.P565032106299634425.a, A022342, A022342.P1190268710273068250.a, A003849, A003849.P15070805603138295355.a, A193564, A193564.P7428461359431683456.f1, A193564.P7428461359431683456.a]
+
 end A035612
 
 /-! ## A035612.P8228914083886575288
@@ -4095,6 +4105,10 @@ namespace A035614
 /-- `val(A022340(n+1), 2)-1` -/
 def P13957327866372850873.Spec : Prop :=
   ∀ n, P13957327866372850873.a n = A035614 n
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P13957327866372850873.correct : P13957327866372850873.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A035614] [A035614.P13957327866372850873.a, A035614.P10309424226365457496.a] [A022340, A022340.P3334581410869230776.a, A035612, A035612.P10790304675127339633.a, A003714, A003714.P565032106299634425.a, A022342, A022342.P1190268710273068250.a, A003849, A003849.P15070805603138295355.a, A193564, A193564.P7428461359431683456.f1, A193564.P7428461359431683456.a]
 
 end A035614
 

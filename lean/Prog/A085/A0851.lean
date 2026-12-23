@@ -89,6 +89,7 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.unfold_grind
 import Tactics.generating_function
 import Tactics.recursion_induction
 import Tactics.unfold_references
@@ -784,6 +785,10 @@ namespace A085110
 /-- `(a(n-1)-(-1)^n)*(n+1)` -/
 def P6138002892275615872.Spec : Prop :=
   ∀ n, P6138002892275615872.a n = A085110 (n + 1)
+
+/-- Found by the tactic `unfold_grind`. -/
+theorem P6138002892275615872.correct : P6138002892275615872.Spec := by
+  sequence_tactic Tactics.unfold_grind [A085110] [A085110.P6138002892275615872.a, A085110.P4714223032922209821.a] []
 
 end A085110
 

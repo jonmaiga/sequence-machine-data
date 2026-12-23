@@ -16609,14 +16609,14 @@ noncomputable section
 
 /-- A001953: a(n) = floor((n + 1/2) * sqrt(2)).
 
-Offset 0, canonical program `A001953.P2047094880503061030`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A001953.P2047094880503061030`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `floor((n+1/2)*sqrt(2))` (program `A001953.P10388478555328930541`, by `A001953.P10388478555328930541.correct`). Lean does not check the parsing of the name. -/
 def A001953 (n : ℕ) : ℤ :=
   A001953.P2047094880503061030.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A001953.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `floor((n+1/2)*sqrt(2))` (program `A001953.P10388478555328930541`, by `A001953.P10388478555328930541.correct`). Lean does not check the parsing of the name. -/
+def A001953.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A001954.P3123798433681886876
 

@@ -102,6 +102,7 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.unfold_grind_references
 import Tactics.generating_function
 import Tactics.unfold_references
 
@@ -6551,6 +6552,10 @@ namespace A082863
 def P2254119626292854643.Spec : Prop :=
   ∀ n, P2254119626292854643.a n = A082863 (n + 2)
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P2254119626292854643.correct : P2254119626292854643.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A082863] [A082863.P2254119626292854643.f1, A082863.P2254119626292854643.a, A082863.P15401385756754220590.a] [A001221, A001221.P14816172234621668833.f1, A001221.P14816172234621668833.a]
+
 end A082863
 
 /-! ## A082863.P4360705876545304314
@@ -9160,7 +9165,7 @@ end A082897.P14367051287988641362
 /-!
 # A082898: a(n) = A082895(n)/n, where A082895(n) is the closest number to sigma(n) which is divisible by n.
 
-The programs for A082898, the canonical program `A082898.P8644397962785130186` is in `Seq.B002.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A082898 has offset 1).
+The programs for A082898, the canonical program `A082898.P2526395434830994409` is in `Seq.B001.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A082898 has offset 1).
 
 The definition of A082898 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -9169,8 +9174,18 @@ The definition of A082898 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A082895(n+1)/(n+1)`
 
-The canonical program, it is in `Seq.B002.C002`.
+The name formula of the sequence (the formula in its OEIS name, parsed automatically).
 -/
+
+namespace A082898.P8644397962785130186
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A082895 (n + 1) : ℚ) / (n + 1 : ℚ)
+
+end
+
+end A082898.P8644397962785130186
 
 namespace A082898
 
@@ -9178,28 +9193,28 @@ namespace A082898
 def P8644397962785130186.Spec : Prop :=
   ∀ n, P8644397962785130186.a n = (A082898 (n + 1) : ℚ)
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P8644397962785130186.correct : P8644397962785130186.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A082898] [A082898.P8644397962785130186.a, A082898.P2526395434830994409.a] [A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A082895, A082895.P17846742454117809356.a]
+
 end A082898
 
 /-! ## A082898.P2526395434830994409
 
 `floor((floor((n+1)/2)+A000203(n+1))/(n+1))`
+
+The canonical program, it is in `Seq.B001.C004`.
 -/
-
-namespace A082898.P2526395434830994409
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(⌊(n + 1 : ℚ) / 2⌋ + A000203 (n + 1) : ℚ) / (n + 1 : ℚ)⌋
-
-end
-
-end A082898.P2526395434830994409
 
 namespace A082898
 
 /-- `floor((floor((n+1)/2)+A000203(n+1))/(n+1))` -/
 def P2526395434830994409.Spec : Prop :=
   ∀ n, P2526395434830994409.a n = A082898 (n + 1)
+
+theorem P2526395434830994409.correct : P2526395434830994409.Spec := by
+  intro n
+  simp only [A082898, Nat.add_sub_cancel]
 
 end A082898
 

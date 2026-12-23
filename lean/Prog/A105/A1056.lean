@@ -113,6 +113,7 @@ import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.unfold
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.window7_closers_references
 import Tactics.generating_function
 import Tactics.recursion_induction
@@ -1114,6 +1115,10 @@ namespace A105610
 /-- `∑[floor(Δ[A005382(n+1)/2])]` -/
 def P6410913220085500321.Spec : Prop :=
   ∀ n, P6410913220085500321.a n = A105610 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P6410913220085500321.correct : P6410913220085500321.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A105610] [A105610.P6410913220085500321.f2, A105610.P6410913220085500321.f1, A105610.P6410913220085500321.a, A105610.P4887799625474708464.f1, A105610.P4887799625474708464.a] [A005382, A005382.P6052769528681184091.f1, A005382.P6052769528681184091.f2, A005382.P6052769528681184091.a, A074258, A074258.P17491479545300873811.f1, A074258.P17491479545300873811.a, A232667, A232667.P15325416728092359477.f1, A232667.P15325416728092359477.f2, A232667.P15325416728092359477.a, A234999, A234999.P3604876205550161988.f1, A234999.P3604876205550161988.a, A027697, A027697.P8971640768606976312.f1, A027697.P8971640768606976312.f2, A027697.P8971640768606976312.a, A027699, A027699.P13565929154440483330.f1, A027699.P13565929154440483330.a, A068080, A068080.P15022809947655922069.f1, A068080.P15022809947655922069.f2, A068080.P15022809947655922069.a, A000010, A000010.P4673923239450215316.a, A001222, A001222.P667907507343207792.f1, A001222.P667907507343207792.a, A027705, A027705.P11345454911343154343.a, A027707, A027707.P15810114307957499977.a, A093688, A093688.P16553081961736122512.f1, A093688.P16553081961736122512.f2, A093688.P16553081961736122512.a]
 
 end A105610
 
@@ -2620,7 +2625,7 @@ end A105632.P15366217298566047640
 /-!
 # A105633: Row sums of triangle A105632.
 
-The programs for A105633, the canonical program `A105633.P12636671373568454996` is in `Seq.B003.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A105633 has offset 0).
+The programs for A105633, the canonical program `A105633.P12636671373568454996` is in `Seq.B003.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A105633 has offset 0).
 
 The definition of A105633 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 191 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2760,7 +2765,7 @@ end A105633
 
 `A108626(n+1)+A108626(n)-A047086(n+1)`
 
-The canonical program, it is in `Seq.B003.C002`.
+The canonical program, it is in `Seq.B003.C001`.
 -/
 
 namespace A105633

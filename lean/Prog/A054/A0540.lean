@@ -111,6 +111,7 @@ import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
+import Tactics.Generated.unfold_grind
 import Tactics.Generated.unfold_norm_num
 import Tactics.generating_function
 import Tactics.recursion_induction
@@ -16780,6 +16781,10 @@ namespace A054091
 /-- `2-a(n-1)*(1-n)` -/
 def P15199751167040023123.Spec : Prop :=
   ∀ n, P15199751167040023123.a n = A054091 n
+
+/-- Found by the tactic `unfold_grind`. -/
+theorem P15199751167040023123.correct : P15199751167040023123.Spec := by
+  sequence_tactic Tactics.unfold_grind [A054091] [A054091.P15199751167040023123.a, A054091.P17627261631344330357.a] []
 
 end A054091
 

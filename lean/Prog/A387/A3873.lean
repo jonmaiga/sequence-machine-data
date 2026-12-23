@@ -3014,7 +3014,7 @@ end A387339
 /-!
 # A387340: a(n) = Sum_{k=0..n} 3^k * binomial(n+3,k) * binomial(n+3,k+3).
 
-The programs for A387340, the canonical program `A387340.P18286900053417325063` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A387340 has offset 0).
+The programs for A387340, the canonical program `A387340.P18286900053417325063` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A387340 has offset 0).
 
 The definition of A387340 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `∑{#}[n, 3^#*C(n+3, #)*C(n+3, #+3)]` (program `A387340.P18286900053417325063`, by `A387340.P18286900053417325063.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -3023,7 +3023,7 @@ The definition of A387340 is `verified`: the Lean definition is proven equivalen
 
 `∑{#}[n, 3^#*C(n+3, #)*C(n+3, #+3)]`
 
-The canonical program, it is in `Seq.B000.C051`.
+The canonical program, it is in `Seq.B000.C052`.
 -/
 
 namespace A387340

@@ -7,6 +7,34 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A123941.P14233956720767662706
+
+`3*a(n-1)-a(n-3)` with `a(0)=0, a(1)=1, a(2)=3`
+-/
+
+namespace A123941.P14233956720767662706
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [0, 1, 3] fun n a =>
+  3 * a (n - 1) - a (n - 3)
+
+end
+
+end A123941.P14233956720767662706
+
+noncomputable section
+
+/-- A123941: The (1,2)-entry in the 3 X 3 matrix M^n, where M = {{2, 1, 1}, {1, 1, 0}, {1, 0, 0}}.
+
+Offset 0, canonical program `A123941.P14233956720767662706`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A123941 (n : ℕ) : ℤ :=
+  A123941.P14233956720767662706.a n
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A123941.provenance : SequenceMachineLib.Provenance := .assumedProven
+
 /-! ## A123942.P17345646413702673826
 
 `4*a(n-1)+4*a(n-2)-a(n-3)-a(n-4)` with `a(0)=0, a(1)=1, a(2)=3, a(3)=15`
@@ -28955,32 +28983,4 @@ end
 
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A130497.provenance : SequenceMachineLib.Provenance := .assumedProven
-
-/-! ## A130505.P10593945286097140961
-
-`18*a(n-2)` with `a(0)=1, a(1)=3`
--/
-
-namespace A130505.P10593945286097140961
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [1, 3] fun n a =>
-  18 * a (n - 2)
-
-end
-
-end A130505.P10593945286097140961
-
-noncomputable section
-
-/-- A130505: a(n) = 3*a(n-1) if n is odd, otherwise 6*a(n-1).
-
-Offset 0, canonical program `A130505.P10593945286097140961`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A130505 (n : ℕ) : ℤ :=
-  (A130505.P10593945286097140961.a n : ℤ)
-
-end
-
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A130505.provenance : SequenceMachineLib.Provenance := .assumedProven
 

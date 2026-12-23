@@ -1,7 +1,13 @@
 import SequenceMachineLib.Basic
+import Mathlib.Tactic
 import Seq.B000.C002
 import Seq.B000.C004
 import Seq.B001.C000
+import Tactics.Generated.unfold_grind_references
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A011000: a(n) = binomial coefficient C(n,47).
@@ -162,6 +168,10 @@ namespace A011000
 /-- `A011001(n+1)-(A011001(n)+A010999(n+1))` -/
 def P31069263202991355.Spec : Prop :=
   ∀ n, P31069263202991355.a n = A011000 (n + 47)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P31069263202991355.correct : P31069263202991355.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A011000] [A011000.P31069263202991355.a, A011000.P7264108481264943678.a] [A010999, A010999.P8994891719768339841.a, A011001, A011001.P17732690108139867920.a]
 
 end A011000
 
@@ -348,6 +358,10 @@ namespace A011001
 /-- `A017713(n+1)-(A017713(n)+A011000(n+1))` -/
 def P2829621440398576899.Spec : Prop :=
   ∀ n, P2829621440398576899.a n = A011001 (n + 48)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P2829621440398576899.correct : P2829621440398576899.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A011001] [A011001.P2829621440398576899.a, A011001.P17732690108139867920.a] [A011000, A011000.P7264108481264943678.a, A017713, A017713.P9807602577676882251.a]
 
 end A011001
 

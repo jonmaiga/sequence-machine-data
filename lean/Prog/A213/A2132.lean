@@ -101,6 +101,7 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.window7_closers_references
 import Tactics.generating_function
 import Tactics.recursion_induction
@@ -2517,6 +2518,10 @@ namespace A213223
 /-- `abs(3*5*n-A011557(n)-25*n)` -/
 def P7201979852507949602.Spec : Prop :=
   ∀ n, P7201979852507949602.a n = A213223 n
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P7201979852507949602.correct : P7201979852507949602.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A213223] [A213223.P7201979852507949602.a, A213223.P4229889062137049557.a] [A011557, A011557.P11220211478167790856.a]
 
 end A213223
 
@@ -5814,6 +5819,10 @@ namespace A213258
 def P15925490163359238210.Spec : Prop :=
   ∀ n, P15925490163359238210.a n = A213258 (n + 1)
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P15925490163359238210.correct : P15925490163359238210.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A213258] [A213258.P15925490163359238210.a, A213258.P18308358314319043973.a] [A067368, A067368.P1907791272494275587.f1, A067368.P1907791272494275587.f2, A067368.P1907791272494275587.a, A067396, A067396.P76496660823402310.f1, A067396.P76496660823402310.f2, A067396.P76496660823402310.a]
+
 end A213258
 
 /-! ## A213258.P8970693649301793470
@@ -5859,6 +5868,10 @@ namespace A213258
 /-- `A067368(n+1)+A067368(n+2)-A067395(n+1)` -/
 def P17794993542702388987.Spec : Prop :=
   ∀ n, P17794993542702388987.a n = A213258 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P17794993542702388987.correct : P17794993542702388987.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A213258] [A213258.P17794993542702388987.a, A213258.P18308358314319043973.a] [A067368, A067368.P1907791272494275587.f1, A067368.P1907791272494275587.f2, A067368.P1907791272494275587.a, A067395, A067395.P8754836084216769136.f2, A067395.P8754836084216769136.f3, A067395.P8754836084216769136.f1, A067395.P8754836084216769136.a]
 
 end A213258
 

@@ -7355,7 +7355,7 @@ end A235282
 /-!
 # A235283: Number of (n+1) X (2+1) 0..3 arrays with every 2 X 2 subblock having its diagonal sum differing from its antidiagonal sum by 4 (constant-stress 1 X 1 tilings).
 
-The programs for A235283, the canonical program `A235283.P13491122564006078046` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A235283 has offset 1).
+The programs for A235283, the canonical program `A235283.P13491122564006078046` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A235283 has offset 1).
 
 The definition of A235283 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 328 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -7364,7 +7364,7 @@ The definition of A235283 is `conjectured`: the Lean definition is a formula tha
 
 `ogf((40-52x-220x^2+272x^3+288x^4-336x^5)/(1-3x-3x^2+15x^3-4x^4-18x^5+12x^6))`
 
-The canonical program, it is in `Seq.B000.C037`.
+The canonical program, it is in `Seq.B000.C038`.
 -/
 
 namespace A235283

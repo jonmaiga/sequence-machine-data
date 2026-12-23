@@ -94,6 +94,7 @@ import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.unfold
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
 import Tactics.generating_function
 import Tactics.recursion_induction
@@ -8234,6 +8235,10 @@ namespace A029882
 /-- `∑{d}[n+1, A000034(A001969(#))]` -/
 def P2020762226610036945.Spec : Prop :=
   ∀ n, P2020762226610036945.a n = A029882 n
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P2020762226610036945.correct : P2020762226610036945.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A029882] [A029882.P2020762226610036945.f1, A029882.P2020762226610036945.a, A029882.P16866122924636438170.f1, A029882.P16866122924636438170.a] [A000034, A000034.P10773112074177680709.a, A001285, A001285.P11616636227895161122.a, A001969, A001969.P9139304774861292784.a, A010060, A010060.P3080921269106500717.a, A000035, A000035.P2023072528413494694.a, A000120, A000120.P2816527436160941581.a, A005187, A005187.P3874015513960485494.a]
 
 end A029882
 

@@ -1,4 +1,5 @@
 import SequenceMachineLib.Basic
+import Mathlib.Tactic
 import Seq.B000.C001
 import Seq.B000.C002
 import Seq.B000.C005
@@ -16,6 +17,11 @@ import Seq.Opaque.C004
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C024
+import Tactics.Generated.unfold_grind_references
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A010670: Decimal expansion of cube root of 100.
@@ -64,6 +70,10 @@ namespace A010670
 /-- `A061439(3*n+2)%(-10)` -/
 def P5977545363770984341.Spec : Prop :=
   ∀ n, P5977545363770984341.a n = A010670 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P5977545363770984341.correct : P5977545363770984341.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A010670] [A010670.P5977545363770984341.a, A010670.P877938217777980581.a] [A018003, A018003.P8392069369485400393.a, A061439, A061439.P14979859112829597070.a, A018005, A018005.P1217500562103082431.a, A011655, A011655.P15232422005463079339.a]
 
 end A010670
 

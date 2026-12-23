@@ -100,6 +100,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
+import Tactics.Generated.unfold_grind_references
 import Tactics.unfold_references
 
 set_option linter.unusedSimpArgs false
@@ -1993,7 +1994,7 @@ end A244316.P10885402625722126698
 /-!
 # A244317: n occurs A014138(n) times.
 
-The programs for A244317, the canonical program `A244317.P16462041930066927993` is in `Seq.B003.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A244317 has offset 0).
+The programs for A244317, the canonical program `A244317.P16462041930066927993` is in `Seq.B003.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A244317 has offset 0).
 
 The definition of A244317 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2002,7 +2003,7 @@ The definition of A244317 is `conjectured`: the Lean definition is a formula tha
 
 `fp[A294790(n)]`
 
-The canonical program, it is in `Seq.B003.C004`.
+The canonical program, it is in `Seq.B003.C003`.
 -/
 
 namespace A244317
@@ -4271,6 +4272,10 @@ namespace A244329
 /-- `floor(A066859(n+1)/A072861(n+1))` -/
 def P6382375358287854266.Spec : Prop :=
   ∀ n, P6382375358287854266.a n = A244329 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P6382375358287854266.correct : P6382375358287854266.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A244329] [A244329.P6382375358287854266.a, A244329.P12240149953231840397.a] [A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A024816, A024816.P7425508905437877161.f1, A024816.P7425508905437877161.f2, A024816.P7425508905437877161.a, A066859, A066859.P18175774334382217177.a, A072861, A072861.P7379814568350881994.a]
 
 end A244329
 

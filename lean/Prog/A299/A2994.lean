@@ -89,6 +89,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.unfold_grind_references
 import Tactics.unfold_references
 
 set_option linter.unusedSimpArgs false
@@ -2473,7 +2474,7 @@ end A299428
 /-!
 # A299429: a(n) = binomial((n+1)*(2*n+1), n) / ((n+1)*(2*n+1)).
 
-The programs for A299429, the canonical program `A299429.P1276466131338795399` is in `Seq.B000.C044`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A299429 has offset 0).
+The programs for A299429, the canonical program `A299429.P1276466131338795399` is in `Seq.B000.C045`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A299429 has offset 0).
 
 The definition of A299429 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2482,7 +2483,7 @@ The definition of A299429 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `C((n+1)*(2*n+1), n)/((n+1)*(2*n+1))`
 
-The canonical program, it is in `Seq.B000.C044`.
+The canonical program, it is in `Seq.B000.C045`.
 -/
 
 namespace A299429
@@ -5289,6 +5290,10 @@ namespace A299480
 /-- `∑{d}[A008619(n), A000035(A000035(n)+#)]` -/
 def P17179226207752893787.Spec : Prop :=
   ∀ n, P17179226207752893787.a n = A299480 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P17179226207752893787.correct : P17179226207752893787.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A299480] [A299480.P17179226207752893787.f1, A299480.P17179226207752893787.a, A299480.P2351146114190544127.f1, A299480.P2351146114190544127.a] [A000035, A000035.P2023072528413494694.a, A008619, A008619.P16053834178911111118.a]
 
 end A299480
 

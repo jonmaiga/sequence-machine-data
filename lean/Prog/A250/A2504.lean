@@ -60,6 +60,7 @@ import Seq.B003.C004
 import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C002
+import Seq.B004.C003
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
@@ -90,6 +91,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.unfold_grind
 import Tactics.Generated.unfold_ring
 import Tactics.Generated.window7_closers_references
 import Tactics.generating_function
@@ -5696,6 +5698,10 @@ namespace A250473
 /-- `A000879(Δ[n²]-n)-(n-1)` -/
 def P16932426887407776958.Spec : Prop :=
   ∀ n, P16932426887407776958.a n = A250473 (n + 1)
+
+/-- Found by the tactic `unfold_grind`. -/
+theorem P16932426887407776958.correct : P16932426887407776958.Spec := by
+  sequence_tactic Tactics.unfold_grind [A250473] [A250473.P16932426887407776958.f1, A250473.P16932426887407776958.a, A250473.P15728952414264512561.a] []
 
 end A250473
 

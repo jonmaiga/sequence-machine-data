@@ -57,34 +57,6 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
-/-! ## A063362.P9307569621251314589
-
-`A063346(n+2)+A063366(n+2)-A063342(n+2)`
--/
-
-namespace A063362.P9307569621251314589
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A063346 (n + 2) + (A063366 (n + 2) - A063342 (n + 2))
-
-end
-
-end A063362.P9307569621251314589
-
-noncomputable section
-
-/-- A063362: Dimension of the space of weight n cuspidal newforms for Gamma_1( 89 ).
-
-Offset 2, canonical program `A063362.P9307569621251314589`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
-def A063362 (n : ℕ) : ℤ :=
-  A063362.P9307569621251314589.a (n - 2)
-
-end
-
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
-def A063362.provenance : SequenceMachineLib.Provenance := .conjectured
-
 /-! ## A063364.P1042879225699115212
 
 `A063328(n+2)+A063346(n+2)-A063290(n+2)`
@@ -16354,6 +16326,37 @@ end
 
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
 def A074132.provenance : SequenceMachineLib.Provenance := .conjectured
+
+/-! ## A074133.P12937287342913901643
+
+`∑[n+A003188(A171960(n))%2]`
+-/
+
+namespace A074133.P12937287342913901643
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (n : ℤ) + Int.tmod (A003188 (A171960 n).toNat) 2
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A074133.P12937287342913901643
+
+noncomputable section
+
+/-- A074133: Average of the n-th group, if positive integers are rearranged in groups of k=1,2,3,... numbers whose sum is a multiple of k.
+
+Offset 1, canonical program `A074133.P12937287342913901643`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A074132, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A074133 (n : ℕ) : ℤ :=
+  A074133.P12937287342913901643.a (n - 1)
+
+end
+
+/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A074132, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A074133.provenance : SequenceMachineLib.Provenance := .conditional
 
 /-! ## A074134.P14482655219537014998
 

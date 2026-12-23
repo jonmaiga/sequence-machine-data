@@ -94,6 +94,7 @@ import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.offset_window_closers
+import Tactics.Generated.unfold_grind
 import Tactics.Generated.unfold_ring
 
 set_option linter.unusedSimpArgs false
@@ -2006,6 +2007,10 @@ namespace A346943
 def P11588526914184965989.Spec : Prop :=
   ∀ n, (P11588526914184965989.a n : ℤ) = A346943 n
 
+/-- Found by the tactic `unfold_grind`. -/
+theorem P11588526914184965989.correct : P11588526914184965989.Spec := by
+  sequence_tactic Tactics.unfold_grind [A346943] [A346943.P11588526914184965989.a, A346943.P12632916990111295225.a] []
+
 end A346943
 
 /-! ## A346943.P7502137998398618550
@@ -3268,6 +3273,10 @@ namespace A346960
 /-- `a(n-2)+(n+n²)*a(n-1)` -/
 def P709950281231364987.Spec : Prop :=
   ∀ n, (P709950281231364987.a n : ℤ) = A346960 n
+
+/-- Found by the tactic `unfold_grind`. -/
+theorem P709950281231364987.correct : P709950281231364987.Spec := by
+  sequence_tactic Tactics.unfold_grind [A346960] [A346960.P709950281231364987.a, A346960.P16475961536989566450.a] []
 
 end A346960
 

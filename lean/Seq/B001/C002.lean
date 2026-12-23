@@ -25541,36 +25541,6 @@ end
 /-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A000040(n+1)!²` (program `A061024.P9540300146082084684`, by `A061024.P9540300146082084684.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. -/
 def A061024.provenance : SequenceMachineLib.Provenance := .verified
 
-/-! ## A061082.P12036528215142081119
-
-`A053061(n+1)/(n+1)`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A061082.P12036528215142081119
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A053061 (n + 1) : ℚ) / (n + 1 : ℚ)
-
-end
-
-end A061082.P12036528215142081119
-
-noncomputable section
-
-/-- A061082: a(n) = A053061(n)/n.
-
-Offset 1, canonical program `A061082.P12036528215142081119`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A053061, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A061082 (n : ℕ) : ℤ :=
-  SequenceMachineLib.roundAway (A061082.P12036528215142081119.a (n - 1))
-
-end
-
-/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A053061, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A061082.provenance : SequenceMachineLib.Provenance := .conditional
-
 /-! ## A061142.P11536751681473563595
 
 `2^A001222(n+1)`
@@ -29407,4 +29377,32 @@ end
 
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
 def A063358.provenance : SequenceMachineLib.Provenance := .conjectured
+
+/-! ## A063362.P9307569621251314589
+
+`A063346(n+2)+A063366(n+2)-A063342(n+2)`
+-/
+
+namespace A063362.P9307569621251314589
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A063346 (n + 2) + (A063366 (n + 2) - A063342 (n + 2))
+
+end
+
+end A063362.P9307569621251314589
+
+noncomputable section
+
+/-- A063362: Dimension of the space of weight n cuspidal newforms for Gamma_1( 89 ).
+
+Offset 2, canonical program `A063362.P9307569621251314589`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+def A063362 (n : ℕ) : ℤ :=
+  A063362.P9307569621251314589.a (n - 2)
+
+end
+
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+def A063362.provenance : SequenceMachineLib.Provenance := .conjectured
 

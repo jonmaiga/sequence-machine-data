@@ -116,6 +116,7 @@ import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
 import Tactics.Generated.window7_closers_references
 import Tactics.generating_function
@@ -6768,6 +6769,10 @@ namespace A103245
 def P9787006095091815659.Spec : Prop :=
   ∀ n, P9787006095091815659.a n = A103245 n
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P9787006095091815659.correct : P9787006095091815659.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A103245] [A103245.P9787006095091815659.a, A103245.P16535944623617503347.a] [A000045, A000045.P11838749114346432762.a, A111418, A111418.P12366176547225755175.a, A158405, A158405.P5173674940907569791.a]
+
 end A103245
 
 /-! ## A103245.P13110126164160652780
@@ -10115,7 +10120,7 @@ end A103289.P9310172563828043178
 /-!
 # A103290: a(n) = n*(n-1)*(n^2-n+4)/6.
 
-The programs for A103290, the canonical program `A103290.P8332542490144600548` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A103290 has offset 0).
+The programs for A103290, the canonical program `A103290.P8332542490144600548` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A103290 has offset 0).
 
 The definition of A103290 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `n*(n-1)*(n²-n+4)/6` (program `A103290.P6203770922839463055`, by `A103290.P6203770922839463055.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -10180,7 +10185,7 @@ end A103290
 
 `5*a(n-1)-10*a(n-2)+10*a(n-3)-5*a(n-4)+a(n-5)` with `a(0)=0, a(1)=0, a(2)=2, a(3)=10, a(4)=32`
 
-The canonical program, it is in `Seq.B000.C018`.
+The canonical program, it is in `Seq.B000.C019`.
 -/
 
 namespace A103290

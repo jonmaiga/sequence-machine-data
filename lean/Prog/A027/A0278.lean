@@ -120,6 +120,7 @@ import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
 import Tactics.Generated.unfold_simp
 import Tactics.generating_function
@@ -1479,6 +1480,10 @@ namespace A027802
 def P9093062039952503052.Spec : Prop :=
   ∀ n, P9093062039952503052.a n = A027802 (n + 2)
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P9093062039952503052.correct : P9093062039952503052.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A027802] [A027802.P9093062039952503052.a, A027802.P17069534335543527034.a] [A000910, A000910.P14640695646812070873.a, A020715, A020715.P16829433482326866133.a]
+
 end A027802
 
 /-! ## A027802.P1481573632973646128
@@ -2023,6 +2028,10 @@ namespace A027804
 /-- `A000581(n+8)*A008589(A020744(n+1))` -/
 def P16480245521069589872.Spec : Prop :=
   ∀ n, P16480245521069589872.a n = A027804 (n + 4)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P16480245521069589872.correct : P16480245521069589872.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A027804] [A027804.P16480245521069589872.a, A027804.P723827974120069819.a] [A000581, A000581.P12083568850536544774.a, A008589, A008589.P8963889148823201939.a, A020744, A020744.P3278150809387574168.a]
 
 end A027804
 
@@ -4513,6 +4522,10 @@ namespace A027813
 /-- `A000581(n+8)*A008589(A020744(n))` -/
 def P11580946064535283733.Spec : Prop :=
   ∀ n, P11580946064535283733.a n = A027813 (n + 3)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P11580946064535283733.correct : P11580946064535283733.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A027813] [A027813.P11580946064535283733.a, A027813.P5526844112962584415.a] [A000581, A000581.P12083568850536544774.a, A008589, A008589.P8963889148823201939.a, A020744, A020744.P3278150809387574168.a]
 
 end A027813
 

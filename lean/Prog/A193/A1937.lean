@@ -93,6 +93,7 @@ import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.unfold_grind
 import Tactics.Generated.unfold_ring
 import Tactics.common_recurrence
 import Tactics.generating_function
@@ -1511,6 +1512,10 @@ namespace A193723
 def P11265425725020827230.Spec : Prop :=
   ∀ n, (P11265425725020827230.a n : ℤ) = A193723 n
 
+/-- Found by the tactic `unfold_grind`. -/
+theorem P11265425725020827230.correct : P11265425725020827230.Spec := by
+  sequence_tactic Tactics.unfold_grind [A193723] [A193723.P11265425725020827230.a, A193723.P9321591250898106811.a] []
+
 end A193723
 
 /-! ## A193723.P13476596785134179041
@@ -1786,6 +1791,10 @@ namespace A193725
 def P265445826414142562.Spec : Prop :=
   ∀ n, (P265445826414142562.a n : ℤ) = A193725 n
 
+/-- Found by the tactic `unfold_grind`. -/
+theorem P265445826414142562.correct : P265445826414142562.Spec := by
+  sequence_tactic Tactics.unfold_grind [A193725] [A193725.P265445826414142562.a, A193725.P16993124865302032133.a] []
+
 end A193725
 
 /-! ## A193725.P13323069318362416009
@@ -2048,7 +2057,7 @@ end A193726
 /-!
 # A193727: Mirror of the triangle A193726.
 
-The programs for A193727, the canonical program `A193727.P13646280353157627052` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193727 has offset 0).
+The programs for A193727, the canonical program `A193727.P13646280353157627052` is in `Seq.B000.C033`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193727 has offset 0).
 
 The definition of A193727 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2057,7 +2066,7 @@ The definition of A193727 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `2*T(n-1,k-1)+5*T(n-1,k)` with `a(0)=1, a(1)=2, a(2)=1`
 
-The canonical program, it is in `Seq.B000.C032`.
+The canonical program, it is in `Seq.B000.C033`.
 -/
 
 namespace A193727
@@ -2825,6 +2834,10 @@ namespace A193731
 /-- `T(n-1,k)+T(n-1,k)+T(n-1,k-1)+T(n-1,k)+T(n-1,k-1)` -/
 def P2638190861236606313.Spec : Prop :=
   ∀ n, (P2638190861236606313.a n : ℤ) = A193731 n
+
+/-- Found by the tactic `unfold_grind`. -/
+theorem P2638190861236606313.correct : P2638190861236606313.Spec := by
+  sequence_tactic Tactics.unfold_grind [A193731] [A193731.P2638190861236606313.a, A193731.P14502063409570705098.a] []
 
 end A193731
 
@@ -3963,6 +3976,10 @@ namespace A193736
 /-- `T(row(n)-2, col(n)-2)+T(n-1,k-1)+T(n-1,k)` -/
 def P2537108840898416253.Spec : Prop :=
   ∀ n, (P2537108840898416253.a n : ℤ) = A193736 n
+
+/-- Found by the tactic `unfold_grind`. -/
+theorem P2537108840898416253.correct : P2537108840898416253.Spec := by
+  sequence_tactic Tactics.unfold_grind [A193736] [A193736.P2537108840898416253.a, A193736.P6184378175373610872.a] []
 
 end A193736
 

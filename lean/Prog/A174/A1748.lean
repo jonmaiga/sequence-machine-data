@@ -111,6 +111,7 @@ import SequenceMachineLib.Triangle
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_norm_num
 import Tactics.Generated.unfold_ring
 import Tactics.Generated.window7_closers_references
@@ -8499,6 +8500,10 @@ namespace A174868
 def P7581240928505072091.Spec : Prop :=
   ∀ n, P7581240928505072091.a n = A174868 n
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P7581240928505072091.correct : P7581240928505072091.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A174868] [A174868.P7581240928505072091.f1, A174868.P7581240928505072091.a, A174868.P8863606013298281785.f1, A174868.P8863606013298281785.a] [A002487, A002487.P14011177000981426228.a]
+
 end A174868
 
 /-! ## A174868.P2025762685558563938
@@ -8524,6 +8529,10 @@ namespace A174868
 /-- `∑[n-A284013(n)]` -/
 def P2025762685558563938.Spec : Prop :=
   ∀ n, P2025762685558563938.a n = A174868 n
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P2025762685558563938.correct : P2025762685558563938.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A174868] [A174868.P2025762685558563938.f1, A174868.P2025762685558563938.a, A174868.P8863606013298281785.f1, A174868.P8863606013298281785.a] [A284013, A284013.P1136611558935881771.a, A002487, A002487.P14011177000981426228.a]
 
 end A174868
 
@@ -8579,6 +8588,10 @@ namespace A174868
 /-- `∑[A126606(n+1)/2]` -/
 def P17389369215555927310.Spec : Prop :=
   ∀ n, P17389369215555927310.a n = (A174868 n : ℚ)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P17389369215555927310.correct : P17389369215555927310.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A174868] [A174868.P17389369215555927310.f1, A174868.P17389369215555927310.a, A174868.P8863606013298281785.f1, A174868.P8863606013298281785.a] [A126606, A126606.P13163570229275066813.a, A002487, A002487.P14011177000981426228.a]
 
 end A174868
 

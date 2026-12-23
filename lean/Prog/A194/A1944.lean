@@ -101,6 +101,7 @@ import Seq.Opaque.C024
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.unfold_grind_references
 import Tactics.generating_function
 import Tactics.recursion_induction
 import Tactics.recursion_induction_closers
@@ -6936,6 +6937,10 @@ namespace A194455
 /-- `abs(3-(A016777(n+1)+A000079(n)))` -/
 def P8339466600758764408.Spec : Prop :=
   ∀ n, P8339466600758764408.a n = A194455 n
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P8339466600758764408.correct : P8339466600758764408.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A194455] [A194455.P8339466600758764408.a, A194455.P8801365097512041252.a] [A000079, A000079.P10855139691139572931.a, A016777, A016777.P9931792138852554157.a]
 
 end A194455
 

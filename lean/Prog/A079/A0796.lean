@@ -112,6 +112,7 @@ import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
+import Tactics.Generated.unfold_grind_references
 import Tactics.generating_function
 import Tactics.unfold_references
 
@@ -642,6 +643,10 @@ namespace A079610
 def P9713655041711825857.Spec : Prop :=
   ∀ n, P9713655041711825857.a n = A079610 n
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P9713655041711825857.correct : P9713655041711825857.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A079610] [A079610.P9713655041711825857.a, A079610.P8560138265542221169.a] [A016897, A016897.P9287350145607759688.a, A177058, A177058.P1386879316244507660.a]
+
 end A079610
 
 /-! ## A079610.P11615848270725497546
@@ -664,6 +669,10 @@ namespace A079610
 /-- `A000578(A016885(n))-A305074(n+1)` -/
 def P11615848270725497546.Spec : Prop :=
   ∀ n, P11615848270725497546.a n = A079610 n
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P11615848270725497546.correct : P11615848270725497546.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A079610] [A079610.P11615848270725497546.a, A079610.P8560138265542221169.a] [A000578, A000578.P12162961755414704816.a, A016885, A016885.P12442016633976001399.a, A305074, A305074.P9440456111715766458.a]
 
 end A079610
 
@@ -10780,6 +10789,10 @@ namespace A079696
 /-- `A071228(n+1)/(n+1)+1` -/
 def P10410711905908921242.Spec : Prop :=
   ∀ n, P10410711905908921242.a n = (A079696 (n + 1) : ℚ)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P10410711905908921242.correct : P10410711905908921242.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A079696] [A079696.P10410711905908921242.a, A079696.P2621453534582977077.a] [A002808, A002808.P568819275912777150.f1, A002808.P568819275912777150.f2, A002808.P568819275912777150.a, A071228, A071228.P4535194681487630780.a, A000005, A000005.P16091521709108585461.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A051731, A051731.P11318043630102858095.a]
 
 end A079696
 

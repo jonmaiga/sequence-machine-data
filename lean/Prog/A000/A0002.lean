@@ -111,6 +111,8 @@ import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.offset_window_closers_references
 import Tactics.Generated.unfold
+import Tactics.Generated.unfold_grind
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
 import Tactics.generating_function
 import Tactics.generating_function_floor
@@ -10433,6 +10435,10 @@ namespace A000252
 def P6281056483387262106.Spec : Prop :=
   ∀ n, P6281056483387262106.a n = (A000252 (n + 1) : ℚ)
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P6281056483387262106.correct : P6281056483387262106.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A000252] [A000252.P6281056483387262106.a, A000252.P10509989210323719014.a] [A000010, A000010.P4673923239450215316.a, A000056, A000056.P18166110637332708364.a, A001615, A001615.P12078511981713404634.a, A007434, A007434.P3432859153295839493.a, A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A003557, A003557.P6364735403900941810.a, A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a, A173557, A173557.P308518469657070908.f1, A173557.P308518469657070908.a]
+
 end A000252
 
 /-!
@@ -16045,6 +16051,10 @@ namespace A000284
 def P10286696879417669397.Spec : Prop :=
   ∀ n, (P10286696879417669397.a n : ℤ) = A000284 n
 
+/-- Found by the tactic `unfold_grind`. -/
+theorem P10286696879417669397.correct : P10286696879417669397.Spec := by
+  sequence_tactic Tactics.unfold_grind [A000284] [A000284.P10286696879417669397.a, A000284.P10738632260438626266.a] []
+
 end A000284
 
 /-! ## A000284.P7608280619144602661
@@ -16067,6 +16077,10 @@ namespace A000284
 /-- `a(n-2)+a(n-1)*a(n-1)*a(n-1)` -/
 def P7608280619144602661.Spec : Prop :=
   ∀ n, (P7608280619144602661.a n : ℤ) = A000284 n
+
+/-- Found by the tactic `unfold_grind`. -/
+theorem P7608280619144602661.correct : P7608280619144602661.Spec := by
+  sequence_tactic Tactics.unfold_grind [A000284] [A000284.P7608280619144602661.a, A000284.P10738632260438626266.a] []
 
 end A000284
 

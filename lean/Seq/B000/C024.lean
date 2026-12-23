@@ -7,6 +7,34 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A135447.P7666175994631057679
+
+`a(n-1)-a(n-2)+a(n-3)-a(n-4)` with `a(0)=1, a(1)=2, a(2)=4, a(3)=8`
+-/
+
+namespace A135447.P7666175994631057679
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2, 4, 8] fun n a =>
+  a (n - 1) - a (n - 2) + a (n - 3) - a (n - 4)
+
+end
+
+end A135447.P7666175994631057679
+
+noncomputable section
+
+/-- A135447: Period 10: repeat [1, 2, 4, 8, 5, -1, -2, -4, -8, -5].
+
+Offset 0, canonical program `A135447.P7666175994631057679`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A135447.anchor (n : ℕ) : A135447 n = [1, 2, 4, 8, 5, -1, -2, -4, -8, -5].getD (n % 10) 0` in `Proof.A135.A135447`. -/
+def A135447 (n : ℕ) : ℤ :=
+  A135447.P7666175994631057679.a n
+
+end
+
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A135447.anchor (n : ℕ) : A135447 n = [1, 2, 4, 8, 5, -1, -2, -4, -8, -5].getD (n % 10) 0` in `Proof.A135.A135447`. -/
+def A135447.provenance : SequenceMachineLib.Provenance := .verified
+
 /-! ## A135448.P13555360226038008842
 
 `a(n-5)` with `a(0)=1, a(1)=5, a(2)=3, a(3)=4, a(4)=-2`
@@ -29504,35 +29532,4 @@ end
 
 /-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141979.anchor (n : ℕ) (hn : 1 ≤ n) : A141979 n = (Nat.nth (fun p => p.Prime ∧ p % 29 = 3) (n - 1) : ℤ)` in `Proof.A141.A141979`. -/
 def A141979.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A141980.P3857999304278642684
-
-`p?[29*n+4]`
--/
-
-namespace A141980.P3857999304278642684
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  29 * n + 4
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => (f1 j).Prime) n)
-
-end
-
-end A141980.P3857999304278642684
-
-noncomputable section
-
-/-- A141980: Primes congruent to 4 mod 29.
-
-Offset 1, canonical program `A141980.P3857999304278642684`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141980.anchor (n : ℕ) (hn : 1 ≤ n) : A141980 n = (Nat.nth (fun p => p.Prime ∧ p % 29 = 4) (n - 1) : ℤ)` in `Proof.A141.A141980`. -/
-def A141980 (n : ℕ) : ℤ :=
-  (A141980.P3857999304278642684.a (n - 1) : ℤ)
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141980.anchor (n : ℕ) (hn : 1 ≤ n) : A141980 n = (Nat.nth (fun p => p.Prime ∧ p % 29 = 4) (n - 1) : ℤ)` in `Proof.A141.A141980`. -/
-def A141980.provenance : SequenceMachineLib.Provenance := .verified
 

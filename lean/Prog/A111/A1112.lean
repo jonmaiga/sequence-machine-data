@@ -117,6 +117,7 @@ import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.offset_window_closers_references
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
 import Tactics.Generated.window7_closers_references
 import Tactics.common_recurrence
@@ -5798,6 +5799,10 @@ namespace A111226
 def P13449104615373122745.Spec : Prop :=
   ∀ n, P13449104615373122745.a n = A111226 (n + 1)
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P13449104615373122745.correct : P13449104615373122745.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A111226] [A111226.P13449104615373122745.a, A111226.P271753479181290998.a] [A024914, A024914.P2903943263207869472.a, A111224, A111224.P6300920642258557312.a, A102342, A102342.P12936931481854029338.f1, A102342.P12936931481854029338.a]
+
 end A111226
 
 /-! ## A111226.P3152489234564868840
@@ -10772,6 +10777,10 @@ namespace A111255
 def P2119276727575183505.Spec : Prop :=
   ∀ n, P2119276727575183505.a n = A111255 (n + 1)
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P2119276727575183505.correct : P2119276727575183505.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A111255] [A111255.P2119276727575183505.f1, A111255.P2119276727575183505.a, A111255.P9134755311441869798.f1, A111255.P9134755311441869798.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A008864, A008864.P9177617808325052279.a]
+
 end A111255
 
 /-! ## A111255.P1207233201432696171
@@ -15150,6 +15159,10 @@ namespace A111290
 /-- `1+A008472(a(A023443(n)))+n` -/
 def P15119521992427690565.Spec : Prop :=
   ∀ n, P15119521992427690565.a n = A111290 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P15119521992427690565.correct : P15119521992427690565.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A111290] [A111290.P15119521992427690565.a, A111290.P9757641411941966186.a] [A008472, A008472.P6567490011312877583.f1, A008472.P6567490011312877583.a, A023443, A023443.P2966051066474347068.a, A074372, A074372.P4137528993984796168.a]
 
 end A111290
 

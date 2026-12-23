@@ -86,6 +86,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.offset_window_closers
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
 import Tactics.generating_function
 import Tactics.unfold_references
@@ -756,6 +757,10 @@ namespace A231711
 def P2026699308667737384.Spec : Prop :=
   ∀ n, (P2026699308667737384.a n : ℤ) = A231711 (n + 1)
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P2026699308667737384.correct : P2026699308667737384.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A231711] [A231711.P2026699308667737384.f1, A231711.P2026699308667737384.f3, A231711.P2026699308667737384.f2, A231711.P2026699308667737384.a, A231711.P16047213515376347188.f3, A231711.P16047213515376347188.f2, A231711.P16047213515376347188.f1, A231711.P16047213515376347188.f4, A231711.P16047213515376347188.a] [A001065, A001065.P4097147489331274860.a, A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a]
+
 end A231711
 
 /-! ## A231711.P8777966367988791225
@@ -1164,6 +1169,10 @@ namespace A231712
 def P3001866353964432977.Spec : Prop :=
   ∀ n, P3001866353964432977.a n = A231712 n
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P3001866353964432977.correct : P3001866353964432977.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A231712] [A231712.P3001866353964432977.a, A231712.P13940399897364563779.a] [A000312, A000312.P3932771318196185165.a]
+
 end A231712
 
 /-! ## A231712.P3381041641733376207
@@ -1186,6 +1195,10 @@ namespace A231712
 /-- `abs(2-(A014566(n)+n))` -/
 def P3381041641733376207.Spec : Prop :=
   ∀ n, P3381041641733376207.a n = A231712 n
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P3381041641733376207.correct : P3381041641733376207.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A231712] [A231712.P3381041641733376207.a, A231712.P13940399897364563779.a] [A014566, A014566.P17220125683731441908.a]
 
 end A231712
 

@@ -111,6 +111,7 @@ import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.offset_window_closers_references
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_norm_num
 import Tactics.Generated.window7_closers_references
 import Tactics.common_recurrence
@@ -3193,6 +3194,10 @@ namespace A100111
 def P12296078076632070792.Spec : Prop :=
   ∀ n, P12296078076632070792.a n = A100111 (n + 1)
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P12296078076632070792.correct : P12296078076632070792.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A100111] [A100111.P12296078076632070792.a, A100111.P2057885307952917356.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A006093, A006093.P2906174024863549003.a]
+
 end A100111
 
 /-! ## A100111.P3823713956331326316
@@ -3216,6 +3221,10 @@ namespace A100111
 def P3823713956331326316.Spec : Prop :=
   ∀ n, P3823713956331326316.a n = A100111 (n + 1)
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P3823713956331326316.correct : P3823713956331326316.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A100111] [A100111.P3823713956331326316.a, A100111.P2057885307952917356.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A008864, A008864.P9177617808325052279.a]
+
 end A100111
 
 /-! ## A100111.P7651947372742263729
@@ -3238,6 +3247,10 @@ namespace A100111
 /-- `a(n-4)+A014692(n+1)+n` -/
 def P7651947372742263729.Spec : Prop :=
   ∀ n, P7651947372742263729.a n = A100111 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P7651947372742263729.correct : P7651947372742263729.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A100111] [A100111.P7651947372742263729.a, A100111.P2057885307952917356.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A014692, A014692.P2004927767556050134.a]
 
 end A100111
 

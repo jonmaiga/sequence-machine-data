@@ -95,6 +95,7 @@ import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers_references
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
 import Tactics.generating_function
 import Tactics.recursion_induction
@@ -6910,6 +6911,10 @@ namespace A160949
 def P1953501783849047439.Spec : Prop :=
   ∀ n, P1953501783849047439.a n = (A160949 (n + 1) : ℚ)
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P1953501783849047439.correct : P1953501783849047439.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A160949] [A160949.P1953501783849047439.a, A160949.P6883797465281388832.a] [A007953, A007953.P17470406891730602483.f1, A007953.P17470406891730602483.a, A057147, A057147.P6552464879974957451.a]
+
 end A160949
 
 /-! ## A160949.P14558991075251003258
@@ -8313,7 +8318,7 @@ end A160966.P12848558489095431909
 /-!
 # A160967: Numbers of the form (4^k - 1)/3 or 2^k.
 
-The programs for A160967, the canonical program `A160967.P11809245442451189837` is in `Seq.B000.C027`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A160967 has offset 0).
+The programs for A160967, the canonical program `A160967.P11809245442451189837` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A160967 has offset 0).
 
 The definition of A160967 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -8322,7 +8327,7 @@ The definition of A160967 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((x+2x^2+4x^3-2x^5-4x^6)/(1-5x^3+4x^6))`
 
-The canonical program, it is in `Seq.B000.C027`.
+The canonical program, it is in `Seq.B000.C028`.
 -/
 
 namespace A160967

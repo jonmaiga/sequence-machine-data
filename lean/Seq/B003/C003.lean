@@ -77,36 +77,6 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
-/-! ## A162775.P15991706861221470785
-
-`A141042(n+2)/2`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A162775.P15991706861221470785
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A141042 (n + 2) : ℚ) / 2
-
-end
-
-end A162775.P15991706861221470785
-
-noncomputable section
-
-/-- A162775: a(n) = A141042(n+1)/2.
-
-Offset 1, canonical program `A162775.P15991706861221470785`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A162775 (n : ℕ) : ℤ :=
-  SequenceMachineLib.roundAway (A162775.P15991706861221470785.a (n - 1))
-
-end
-
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A162775.provenance : SequenceMachineLib.Provenance := .assumedProven
-
 /-! ## A162784.P6167208712163994257
 
 `A151712(n)/2`
@@ -30256,4 +30226,35 @@ end
 
 /-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A081290, A244160, whose definitions are only conditional or conjectured, so it is only correct if theirs are. -/
 def A244215.provenance : SequenceMachineLib.Provenance := .conditional
+
+/-! ## A244317.P16462041930066927993
+
+`fp[A294790(n)]`
+-/
+
+namespace A244317.P16462041930066927993
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A294790 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => (n : ℤ) < f1 j) 0
+
+end
+
+end A244317.P16462041930066927993
+
+noncomputable section
+
+/-- A244317: n occurs A014138(n) times.
+
+Offset 0, canonical program `A244317.P16462041930066927993`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+def A244317 (n : ℕ) : ℤ :=
+  (A244317.P16462041930066927993.a n : ℤ)
+
+end
+
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+def A244317.provenance : SequenceMachineLib.Provenance := .conjectured
 

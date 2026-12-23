@@ -102,6 +102,7 @@ import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_ring
 import Tactics.generating_function
 import Tactics.recursion_induction_closers
+import Tactics.unfold_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -6782,6 +6783,10 @@ namespace A103978
 /-- `A089849(n)*A108411(n+1)` -/
 def P17697247024084841790.Spec : Prop :=
   ∀ n, P17697247024084841790.a n = A103978 n
+
+/-- Found by the tactic `unfold_references`. -/
+theorem P17697247024084841790.correct : P17697247024084841790.Spec := by
+  sequence_tactic Tactics.unfold_references [A103978] [A103978.P17697247024084841790.a, A103978.P10574377061937498485.a] [A056449, A056449.P9006969413668558248.a, A089849, A089849.P12960725354984484050.f1, A089849.P12960725354984484050.a, A108411, A108411.P9799689297515495700.a, A000108, A000108.P17551949696095299361.a] {features := ["zpow", "choose"]}
 
 end A103978
 

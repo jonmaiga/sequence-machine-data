@@ -108,6 +108,7 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.unfold_grind_references
 import Tactics.generating_function
 import Tactics.unfold_references
 
@@ -2752,7 +2753,7 @@ end A334113.P1091810498194468812
 /-!
 # A334117: Odd numbers with abundancy >= 3/2; that is, numbers m such that sigma(m) >= 3m/2.
 
-The programs for A334117, the canonical program `A334117.P7213088979993363911` is in `Seq.B003.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A334117 has offset 1).
+The programs for A334117, the canonical program `A334117.P7213088979993363911` is in `Seq.B002.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A334117 has offset 1).
 
 The definition of A334117 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1444 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2761,7 +2762,7 @@ The definition of A334117 is `conjectured`: the Lean definition is a formula tha
 
 `eq[2, A082898(A093178(n))]`
 
-The canonical program, it is in `Seq.B003.C005`.
+The canonical program, it is in `Seq.B002.C007`.
 -/
 
 namespace A334117
@@ -4553,6 +4554,10 @@ namespace A334136
 def P14262796393553089864.Spec : Prop :=
   ∀ n, (P14262796393553089864.a n : ℤ) = A334136 (n + 1)
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P14262796393553089864.correct : P14262796393553089864.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A334136] [A334136.P14262796393553089864.f2, A334136.P14262796393553089864.f1, A334136.P14262796393553089864.a, A334136.P7970780228897706429.a] [A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a]
+
 end A334136
 
 /-! ## A334136.P2705911980005907574
@@ -4608,6 +4613,10 @@ namespace A334136
 /-- `n*∑{d}[2*n-(n-1), #]` -/
 def P11485784957713876294.Spec : Prop :=
   ∀ n, (P11485784957713876294.a n : ℤ) = A334136 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P11485784957713876294.correct : P11485784957713876294.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A334136] [A334136.P11485784957713876294.f1, A334136.P11485784957713876294.a, A334136.P7970780228897706429.a] [A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a]
 
 end A334136
 

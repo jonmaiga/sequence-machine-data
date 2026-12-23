@@ -98,6 +98,7 @@ import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.unfold_grind_references
 import Tactics.generating_function
 import Tactics.unfold_references
 
@@ -5026,6 +5027,10 @@ namespace A253885
 def P1997504212542073574.Spec : Prop :=
   ∀ n, P1997504212542073574.a n = (A253885 n : ℚ)
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P1997504212542073574.correct : P1997504212542073574.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A253885] [A253885.P1997504212542073574.a, A253885.P1125485714523403060.a] [A003961, A003961.P682539252440638896.f1, A003961.P682539252440638896.a, A191002, A191002.P17774142683052749299.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a]
+
 end A253885
 
 /-! ## A253885.P10314079695236280712
@@ -5941,7 +5946,7 @@ end A253888
 /-!
 # A253889: a(n) = A048673(floor(A064216(n)/2)).
 
-The programs for A253889, the canonical program `A253889.P17706713483087805503` is in `Seq.B005.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A253889 has offset 1).
+The programs for A253889, the canonical program `A253889.P17706713483087805503` is in `Seq.B005.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A253889 has offset 1).
 
 The definition of A253889 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -5950,7 +5955,7 @@ The definition of A253889 is `conjectured`: the Lean definition is a formula tha
 
 `A048673(floor(A064216(n+1)/A040000(n)))`
 
-The canonical program, it is in `Seq.B005.C002`.
+The canonical program, it is in `Seq.B005.C001`.
 -/
 
 namespace A253889

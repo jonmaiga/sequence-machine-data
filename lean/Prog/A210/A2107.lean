@@ -95,6 +95,7 @@ import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers_references
+import Tactics.Generated.unfold_grind
 import Tactics.Generated.unfold_ring
 import Tactics.generating_function
 import Tactics.unfold_references
@@ -7220,6 +7221,10 @@ namespace A210789
 def P16388966723858392646.Spec : Prop :=
   ∀ n, (P16388966723858392646.a n : ℤ) = A210789 (n + 1)
 
+/-- Found by the tactic `unfold_grind`. -/
+theorem P16388966723858392646.correct : P16388966723858392646.Spec := by
+  sequence_tactic Tactics.unfold_grind [A210789] [A210789.P16388966723858392646.a, A210789.P14858827717026280168.a] []
+
 end A210789
 
 /-! ## A210789.P14510118389242217969
@@ -7456,6 +7461,10 @@ namespace A210790
 /-- `T(row(n)-2, col(n)-2)+T(n-2,k-1)+T(n-2,k)+T(n-1,k-1)` -/
 def P3358854833249707067.Spec : Prop :=
   ∀ n, (P3358854833249707067.a n : ℤ) = A210790 (n + 1)
+
+/-- Found by the tactic `unfold_grind`. -/
+theorem P3358854833249707067.correct : P3358854833249707067.Spec := by
+  sequence_tactic Tactics.unfold_grind [A210790] [A210790.P3358854833249707067.a, A210790.P186242972899433425.a] []
 
 end A210790
 

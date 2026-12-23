@@ -110,6 +110,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.window7_closers_references
 import Tactics.unfold_references
 
@@ -382,6 +383,10 @@ namespace A314902
 /-- `abs(A314109(n)-9*n-n)` -/
 def P13168159272736756308.Spec : Prop :=
   ∀ n, P13168159272736756308.a n = A314902 n
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P13168159272736756308.correct : P13168159272736756308.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A314902] [A314902.P13168159272736756308.a, A314902.P13121381249915276676.a] [A008592, A008592.P4981059802862696142.a, A314109, A314109.P12936673462288876890.a, A004396, A004396.P17032557045289780609.a, A315746, A315746.P339001443445391414.a, A315730, A315730.P12339410108613406190.f1, A315730.P12339410108613406190.a, A011864, A011864.P3547417513882699266.a, A315682, A315682.P15234509743992815969.f1, A315682.P15234509743992815969.a]
 
 end A314902
 
@@ -10522,7 +10527,7 @@ end A314969
 /-!
 # A314970: Coordination sequence Gal.6.341.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
 
-The programs for A314970, the canonical program `A314970.P16762046121003014077` is in `Seq.B002.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A314970 has offset 0).
+The programs for A314970, the canonical program `A314970.P16762046121003014077` is in `Seq.B002.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A314970 has offset 0).
 
 The definition of A314970 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2308 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -10701,7 +10706,7 @@ end A314970
 
 `A004525(n)+A314903(n)-A004525(A004396(n))`
 
-The canonical program, it is in `Seq.B002.C007`.
+The canonical program, it is in `Seq.B002.C006`.
 -/
 
 namespace A314970

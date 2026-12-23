@@ -110,6 +110,7 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
 import Tactics.common_recurrence
 import Tactics.generating_function
@@ -1264,6 +1265,10 @@ namespace A171609
 /-- `a(floor(n/2))*A080513(n)` -/
 def P18315028059013700865.Spec : Prop :=
   ∀ n, P18315028059013700865.a n = A171609 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P18315028059013700865.correct : P18315028059013700865.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A171609] [A171609.P18315028059013700865.a, A171609.P13636503890441644865.a] [A080513, A080513.P8782509386496499244.a]
 
 end A171609
 
@@ -2644,6 +2649,10 @@ namespace A171616
 def P3364952977123443936.Spec : Prop :=
   ∀ n, P3364952977123443936.a n = A171616 n
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P3364952977123443936.correct : P3364952977123443936.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A171616] [A171616.P3364952977123443936.a, A171616.P3352174179481135705.a] [A000957, A000957.P17024256012114130201.a, A007318, A007318.P11755526479805562006.a]
+
 end A171616
 
 /-! ## A171616.P16146318823184711759
@@ -2689,6 +2698,10 @@ namespace A171616
 /-- `A000957(A025581(n)+1)*A007318(n)` -/
 def P7827593609706896150.Spec : Prop :=
   ∀ n, P7827593609706896150.a n = A171616 n
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P7827593609706896150.correct : P7827593609706896150.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A171616] [A171616.P7827593609706896150.a, A171616.P3352174179481135705.a] [A000957, A000957.P17024256012114130201.a, A007318, A007318.P11755526479805562006.a, A025581, A025581.P16112744757063613497.a]
 
 end A171616
 
@@ -8436,6 +8449,10 @@ namespace A171656
 /-- `abs(A011557(n)-A171718(n))` -/
 def P2094509630099897882.Spec : Prop :=
   ∀ n, P2094509630099897882.a n = A171656 n
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P2094509630099897882.correct : P2094509630099897882.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A171656] [A171656.P2094509630099897882.a, A171656.P9225583924852819724.a] [A011557, A011557.P11220211478167790856.a, A171718, A171718.P18357389985131940922.a]
 
 end A171656
 

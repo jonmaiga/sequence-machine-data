@@ -116,6 +116,7 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
 import Tactics.Generated.window7_closers_references
 import Tactics.common_recurrence
@@ -7985,6 +7986,10 @@ namespace A117366
 /-- `A119416(1+n)/(n+1)` -/
 def P6096381209173479507.Spec : Prop :=
   ∀ n, P6096381209173479507.a n = (A117366 (n + 1) : ℚ)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P6096381209173479507.correct : P6096381209173479507.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A117366] [A117366.P6096381209173479507.a, A117366.P12979558578758758009.a] [A006530, A006530.P7497384957521200611.a, A119416, A119416.P13607137128178787209.a, A151800, A151800.P4570031678714564115.a, A007918, A007918.P9623913995348804173.f2, A007918.P9623913995348804173.f1, A007918.P9623913995348804173.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A008864, A008864.P9177617808325052279.a]
 
 end A117366
 

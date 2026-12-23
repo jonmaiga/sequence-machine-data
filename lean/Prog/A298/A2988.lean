@@ -82,7 +82,6 @@ import Seq.B006.C001
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
-import Seq.B009.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
@@ -110,6 +109,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
 import Tactics.generating_function
 import Tactics.recursion_induction
@@ -1599,7 +1599,7 @@ end A298825
 /-!
 # A298826: a(n) = A298825(n)/n.
 
-The programs for A298826, the canonical program `A298826.P4631523949073290701` is in `Seq.B010.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A298826 has offset 1).
+The programs for A298826, the canonical program `A298826.P14723465860829538653` is in `Seq.B010.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A298826 has offset 1).
 
 The definition of A298826 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A298825, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -1608,14 +1608,28 @@ The definition of A298826 is `conditional`: the Lean definition is an OEIS formu
 
 `A298825(n+1)/(n+1)`
 
-The canonical program, it is in `Seq.B010.C000`.
+The name formula of the sequence (the formula in its OEIS name, parsed automatically).
 -/
+
+namespace A298826.P4631523949073290701
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A298825 (n + 1) : ℚ) / (n + 1 : ℚ)
+
+end
+
+end A298826.P4631523949073290701
 
 namespace A298826
 
 /-- `A298825(n+1)/(n+1)` -/
 def P4631523949073290701.Spec : Prop :=
   ∀ n, P4631523949073290701.a n = (A298826 (n + 1) : ℚ)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P4631523949073290701.correct : P4631523949073290701.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A298826] [A298826.P4631523949073290701.a, A298826.P14723465860829538653.f1, A298826.P14723465860829538653.a] [A000005, A000005.P16091521709108585461.a, A298825, A298825.P5635503052188880854.f1, A298825.P5635503052188880854.a, A306653, A306653.P1510461962168641782.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A060594, A060594.P8189622413044301589.f1, A060594.P8189622413044301589.a, A092673, A092673.P12157065487718693493.a, A051731, A051731.P11318043630102858095.a, A056832, A056832.P3449662837231089589.a, A092152, A092152.P12315494469493917720.a, A114643, A114643.P3385208476335884825.a, A000007, A000007.P6599383543502402472.a, A035263, A035263.P6825362395192920526.a, A048158, A048158.P1757030368331788429.a, A050361, A050361.P4609984906141832222.f1, A050361.P4609984906141832222.a, A063659, A063659.P17976112420004081821.a, A212793, A212793.P4153428830166235404.a, A359551, A359551.P4733184215772970261.f1, A359551.P4733184215772970261.a]
 
 end A298826
 
@@ -1700,26 +1714,19 @@ end A298826
 /-! ## A298826.P14723465860829538653
 
 `∑{d}[n+1, A000005(#)*A306653((n+1)/#)]`
+
+The canonical program, it is in `Seq.B010.C000`.
 -/
-
-namespace A298826.P14723465860829538653
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f1 n), A000005 d * A306653 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (d : ℚ))).toNat
-
-end
-
-end A298826.P14723465860829538653
 
 namespace A298826
 
 /-- `∑{d}[n+1, A000005(#)*A306653((n+1)/#)]` -/
 def P14723465860829538653.Spec : Prop :=
   ∀ n, P14723465860829538653.a n = A298826 (n + 1)
+
+theorem P14723465860829538653.correct : P14723465860829538653.Spec := by
+  intro n
+  simp only [A298826, Nat.add_sub_cancel]
 
 end A298826
 

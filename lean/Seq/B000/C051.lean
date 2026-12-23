@@ -7,6 +7,34 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A377315.P15279834304925887633
+
+`3*a(n-1)+3*a(n-2)+a(n-3)` with `a(0)=0, a(1)=1, a(2)=4`
+-/
+
+namespace A377315.P15279834304925887633
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [0, 1, 4] fun n a =>
+  3 * a (n - 1) + 3 * a (n - 2) + a (n - 3)
+
+end
+
+end A377315.P15279834304925887633
+
+noncomputable section
+
+/-- A377315: a(n) = coefficient of 2^(1/3) in the expansion of (1 + 2^(1/3) + 2^(2/3))^n.
+
+Offset 0, canonical program `A377315.P15279834304925887633`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A377315 (n : ℕ) : ℤ :=
+  (A377315.P15279834304925887633.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A377315.provenance : SequenceMachineLib.Provenance := .assumedProven
+
 /-! ## A377322.P371558904762661278
 
 `ogf((1+2x+4x^2+2x^3+x^4)/(1-2x-2x^3+x^4))`
@@ -30366,37 +30394,4 @@ end
 
 /-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `∑{#}[n, 3^#*C(n+2, #)*C(n+2, #+2)]` (program `A387339.P1083922620528065035`, by `A387339.P1083922620528065035.correct`). Lean does not check the parsing of the name. -/
 def A387339.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A387340.P18286900053417325063
-
-`∑{#}[n, 3^#*C(n+3, #)*C(n+3, #+3)]`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A387340.P18286900053417325063
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1), 3 ^ k * Nat.choose (n + 3) k * Nat.choose (n + 3) (k + 3)
-
-end
-
-end A387340.P18286900053417325063
-
-noncomputable section
-
-/-- A387340: a(n) = Sum_{k=0..n} 3^k * binomial(n+3,k) * binomial(n+3,k+3).
-
-Offset 0, canonical program `A387340.P18286900053417325063`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `∑{#}[n, 3^#*C(n+3, #)*C(n+3, #+3)]` (program `A387340.P18286900053417325063`, by `A387340.P18286900053417325063.correct`). Lean does not check the parsing of the name. -/
-def A387340 (n : ℕ) : ℤ :=
-  (A387340.P18286900053417325063.a n : ℤ)
-
-end
-
-/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `∑{#}[n, 3^#*C(n+3, #)*C(n+3, #+3)]` (program `A387340.P18286900053417325063`, by `A387340.P18286900053417325063.correct`). Lean does not check the parsing of the name. -/
-def A387340.provenance : SequenceMachineLib.Provenance := .verified
 

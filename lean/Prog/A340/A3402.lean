@@ -101,6 +101,7 @@ import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.window7_closers_references
 import Tactics.generating_function
 import Tactics.recursion_induction
@@ -1087,6 +1088,10 @@ namespace A340224
 /-- `a(n-A152947(a(n-1)+1))+1` -/
 def P3798759817739739002.Spec : Prop :=
   ∀ n, (P3798759817739739002.a n : ℤ) = A340224 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P3798759817739739002.correct : P3798759817739739002.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A340224] [A340224.P3798759817739739002.a, A340224.P13960037969082595013.a] [A152947, A152947.P16367813442806996368.a]
 
 end A340224
 
@@ -4074,6 +4079,10 @@ namespace A340265
 def P17591765680905606058.Spec : Prop :=
   ∀ n, P17591765680905606058.a n = A340265 (n + 1)
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P17591765680905606058.correct : P17591765680905606058.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A340265] [A340265.P17591765680905606058.a, A340265.P16762526161692690489.a] [A000010, A000010.P4673923239450215316.a, A109606, A109606.P2415810041766612210.a, A003557, A003557.P6364735403900941810.a, A173557, A173557.P308518469657070908.f1, A173557.P308518469657070908.a, A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a]
+
 end A340265
 
 /-! ## A340265.P5568459041839568175
@@ -4148,6 +4157,10 @@ namespace A340265
 /-- `2-a(A000010(n+1)-1)+n` -/
 def P4942175745323772055.Spec : Prop :=
   ∀ n, P4942175745323772055.a n = A340265 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P4942175745323772055.correct : P4942175745323772055.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A340265] [A340265.P4942175745323772055.a, A340265.P16762526161692690489.a] [A000010, A000010.P4673923239450215316.a, A003557, A003557.P6364735403900941810.a, A173557, A173557.P308518469657070908.f1, A173557.P308518469657070908.a, A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a]
 
 end A340265
 

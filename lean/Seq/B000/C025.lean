@@ -7,6 +7,37 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A141980.P3857999304278642684
+
+`p?[29*n+4]`
+-/
+
+namespace A141980.P3857999304278642684
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  29 * n + 4
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => (f1 j).Prime) n)
+
+end
+
+end A141980.P3857999304278642684
+
+noncomputable section
+
+/-- A141980: Primes congruent to 4 mod 29.
+
+Offset 1, canonical program `A141980.P3857999304278642684`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141980.anchor (n : ℕ) (hn : 1 ≤ n) : A141980 n = (Nat.nth (fun p => p.Prime ∧ p % 29 = 4) (n - 1) : ℤ)` in `Proof.A141.A141980`. -/
+def A141980 (n : ℕ) : ℤ :=
+  (A141980.P3857999304278642684.a (n - 1) : ℤ)
+
+end
+
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141980.anchor (n : ℕ) (hn : 1 ≤ n) : A141980 n = (Nat.nth (fun p => p.Prime ∧ p % 29 = 4) (n - 1) : ℤ)` in `Proof.A141.A141980`. -/
+def A141980.provenance : SequenceMachineLib.Provenance := .verified
+
 /-! ## A141981.P7676313301708460617
 
 `p?[5+29*n]`
@@ -30507,34 +30538,4 @@ end
 
 /-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `5*n*(5*n+1)/2` (program `A144312.P11090715000271250293`, by `A144312.P11090715000271250293.correct`). Lean does not check the parsing of the name. -/
 def A144312.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A144314.P8498779635623249334
-
-`3*n*(6*n+1)`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A144314.P8498779635623249334
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  3 * n * (6 * n + 1)
-
-end
-
-end A144314.P8498779635623249334
-
-noncomputable section
-
-/-- A144314: a(n) = 3*n*(6*n + 1).
-
-Offset 0, canonical program `A144314.P8498779635623249334`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `3*n*(6*n+1)` (program `A144314.P8498779635623249334`, by `A144314.P8498779635623249334.correct`). Lean does not check the parsing of the name. -/
-def A144314 (n : ℕ) : ℤ :=
-  (A144314.P8498779635623249334.a n : ℤ)
-
-end
-
-/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `3*n*(6*n+1)` (program `A144314.P8498779635623249334`, by `A144314.P8498779635623249334.correct`). Lean does not check the parsing of the name. -/
-def A144314.provenance : SequenceMachineLib.Provenance := .verified
 

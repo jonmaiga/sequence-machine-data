@@ -119,6 +119,7 @@ import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.offset_window_closers_references
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
 import Tactics.Generated.window7_closers_references
 import Tactics.common_recurrence
@@ -3272,6 +3273,10 @@ namespace A081008
 def P9311530839182601954.Spec : Prop :=
   ∀ n, P9311530839182601954.a n = A081008 n
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P9311530839182601954.correct : P9311530839182601954.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A081008] [A081008.P9311530839182601954.f1, A081008.P9311530839182601954.a, A081008.P1856652976216751182.a] [A000045, A000045.P11838749114346432762.a, A192068, A192068.P1473345249248209365.a]
+
 end A081008
 
 /-! ## A081008.P3293024377668656215
@@ -3730,6 +3735,10 @@ namespace A081009
 /-- `A027941(Δ[n²])` -/
 def P14812228662930909196.Spec : Prop :=
   ∀ n, P14812228662930909196.a n = A081009 n
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P14812228662930909196.correct : P14812228662930909196.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A081009] [A081009.P14812228662930909196.f1, A081009.P14812228662930909196.a, A081009.P10957458828562645324.a] [A000045, A000045.P11838749114346432762.a, A027941, A027941.P8226647174057246379.a]
 
 end A081009
 
@@ -4867,6 +4876,10 @@ namespace A081011
 def P8402190644911570469.Spec : Prop :=
   ∀ n, P8402190644911570469.a n = A081011 n
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P8402190644911570469.correct : P8402190644911570469.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A081011] [A081011.P8402190644911570469.f1, A081011.P8402190644911570469.a, A081011.P977357527093133046.a] [A000045, A000045.P11838749114346432762.a, A027941, A027941.P8226647174057246379.a]
+
 end A081011
 
 /-! ## A081011.P5856419308942072205
@@ -5828,6 +5841,10 @@ namespace A081013
 /-- `A027941(Δ[n²])-1` -/
 def P14657264112728958353.Spec : Prop :=
   ∀ n, P14657264112728958353.a n = A081013 n
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P14657264112728958353.correct : P14657264112728958353.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A081013] [A081013.P14657264112728958353.f1, A081013.P14657264112728958353.a, A081013.P9781929434269999911.a] [A000045, A000045.P11838749114346432762.a, A027941, A027941.P8226647174057246379.a]
 
 end A081013
 
@@ -23494,6 +23511,10 @@ namespace A081074
 def P1836086539040380188.Spec : Prop :=
   ∀ n, P1836086539040380188.a n = A081074 (n + 1)
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P1836086539040380188.correct : P1836086539040380188.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A081074] [A081074.P1836086539040380188.f1, A081074.P1836086539040380188.a, A081074.P15088496154499851221.a] [A000045, A000045.P11838749114346432762.a, A035508, A035508.P9420847389558792345.a]
+
 end A081074
 
 /-! ## A081074.P1911031332275041705
@@ -23589,6 +23610,10 @@ namespace A081074
 /-- `A192068(2*(n+1))-3` -/
 def P18292968765765495974.Spec : Prop :=
   ∀ n, P18292968765765495974.a n = A081074 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P18292968765765495974.correct : P18292968765765495974.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A081074] [A081074.P18292968765765495974.a, A081074.P15088496154499851221.a] [A000045, A000045.P11838749114346432762.a, A192068, A192068.P1473345249248209365.a]
 
 end A081074
 
@@ -24045,6 +24070,10 @@ namespace A081075
 /-- `A006327(2*(2*n+3))` -/
 def P1699741968560365523.Spec : Prop :=
   ∀ n, P1699741968560365523.a n = A081075 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P1699741968560365523.correct : P1699741968560365523.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A081075] [A081075.P1699741968560365523.a, A081075.P11709973402753641920.a] [A000045, A000045.P11838749114346432762.a, A006327, A006327.P16731944309453537489.a]
 
 end A081075
 

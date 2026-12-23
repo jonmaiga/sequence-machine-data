@@ -104,6 +104,7 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.offset_window_closers
+import Tactics.Generated.unfold_grind_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -32995,7 +32996,7 @@ end A141979
 /-!
 # A141980: Primes congruent to 4 mod 29.
 
-The programs for A141980, the canonical program `A141980.P3857999304278642684` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141980 has offset 1).
+The programs for A141980, the canonical program `A141980.P3857999304278642684` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141980 has offset 1).
 
 The definition of A141980 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141980.anchor (n : ℕ) (hn : 1 ≤ n) : A141980 n = (Nat.nth (fun p => p.Prime ∧ p % 29 = 4) (n - 1) : ℤ)` in `Proof.A141.A141980`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -33004,7 +33005,7 @@ The definition of A141980 is `verified`: an anchor theorem with a hand-written p
 
 `p?[29*n+4]`
 
-The canonical program, it is in `Seq.B000.C024`.
+The canonical program, it is in `Seq.B000.C025`.
 -/
 
 namespace A141980
@@ -33355,6 +33356,10 @@ namespace A141981
 /-- `A000027(p?[A139249(n+1)-(n+1)])` -/
 def P2488891778770471664.Spec : Prop :=
   ∀ n, P2488891778770471664.a n = A141981 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P2488891778770471664.correct : P2488891778770471664.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A141981] [A141981.P2488891778770471664.f1, A141981.P2488891778770471664.a, A141981.P7676313301708460617.f1, A141981.P7676313301708460617.a] [A000027, A000027.P10331202704469894836.a, A139249, A139249.P4650883977916051975.a]
 
 end A141981
 

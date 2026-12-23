@@ -7,6 +7,34 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A217515.P8000791462027129869
+
+`ogf((6+4x+3x^2)/(1-x^3))`
+-/
+
+namespace A217515.P8000791462027129869
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [6, 4, 3] [1, 0, 0, -1] n
+
+end
+
+end A217515.P8000791462027129869
+
+noncomputable section
+
+/-- A217515: Base-n state complexity of partitioned deterministic finite automaton (PDFA) for the periodic sequence (123)*.
+
+Offset 2, canonical program `A217515.P8000791462027129869`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A217515 (n : ℕ) : ℤ :=
+  A217515.P8000791462027129869.a (n - 2)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A217515.provenance : SequenceMachineLib.Provenance := .assumedProven
+
 /-! ## A217516.P5840667973600374337
 
 `ogf((7+8x+5x^2+4x^3+2x^4)/(1-x^4))`
@@ -28739,34 +28767,4 @@ end
 
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A226197.provenance : SequenceMachineLib.Provenance := .assumedProven
-
-/-! ## A226198.P14335989640108541051
-
-`floor(n!/(n+1))`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A226198.P14335989640108541051
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(Nat.factorial n : ℚ) / (n + 1 : ℚ)⌋
-
-end
-
-end A226198.P14335989640108541051
-
-noncomputable section
-
-/-- A226198: a(n) = floor((n-1)!/n).
-
-Offset 1, canonical program `A226198.P14335989640108541051`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `floor(n!/(n+1))` (program `A226198.P14335989640108541051`, by `A226198.P14335989640108541051.correct`). Lean does not check the parsing of the name. -/
-def A226198 (n : ℕ) : ℤ :=
-  A226198.P14335989640108541051.a (n - 1)
-
-end
-
-/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `floor(n!/(n+1))` (program `A226198.P14335989640108541051`, by `A226198.P14335989640108541051.correct`). Lean does not check the parsing of the name. -/
-def A226198.provenance : SequenceMachineLib.Provenance := .verified
 

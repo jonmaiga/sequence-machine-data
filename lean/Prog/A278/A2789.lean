@@ -101,6 +101,8 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.unfold_grind
+import Tactics.Generated.unfold_grind_references
 import Tactics.unfold_references
 
 set_option linter.unusedSimpArgs false
@@ -4343,6 +4345,10 @@ namespace A278972
 def P5424435208320982183.Spec : Prop :=
   ∀ n, P5424435208320982183.a n = A278972 (n + 1)
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P5424435208320982183.correct : P5424435208320982183.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A278972] [A278972.P5424435208320982183.a, A278972.P17854840441802126541.a] [A000027, A000027.P10331202704469894836.a, A001097, A001097.P4407188800978097637.a, A171821, A171821.P6124203405807324285.a, A077800, A077800.P16009445446139691322.a, A130706, A130706.P6943270999618007984.a, A096281, A096281.P9870488552655544131.a]
+
 end A278972
 
 /-! ## A278972.P5051103726143555372
@@ -4559,6 +4565,10 @@ namespace A278972
 /-- `A171821(n+2)+A001097(n+1)` -/
 def P9916998708433931431.Spec : Prop :=
   ∀ n, P9916998708433931431.a n = A278972 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P9916998708433931431.correct : P9916998708433931431.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A278972] [A278972.P9916998708433931431.a, A278972.P17854840441802126541.a] [A001097, A001097.P4407188800978097637.a, A171821, A171821.P6124203405807324285.a, A077800, A077800.P16009445446139691322.a, A130706, A130706.P6943270999618007984.a, A096281, A096281.P9870488552655544131.a, A008619, A008619.P16053834178911111118.a, A014574, A014574.P4587706211531852143.a]
 
 end A278972
 
@@ -5500,6 +5510,10 @@ namespace A278990
 /-- `a(n-2)-(1-2*n)*a(n-1)` -/
 def P16353386437746650748.Spec : Prop :=
   ∀ n, P16353386437746650748.a n = A278990 n
+
+/-- Found by the tactic `unfold_grind`. -/
+theorem P16353386437746650748.correct : P16353386437746650748.Spec := by
+  sequence_tactic Tactics.unfold_grind [A278990] [A278990.P16353386437746650748.a, A278990.P4126946243470232022.a] []
 
 end A278990
 

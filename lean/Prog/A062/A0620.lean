@@ -118,6 +118,7 @@ import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.unfold
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
 import Tactics.Generated.window7_closers_references
 import Tactics.generating_function
@@ -718,6 +719,10 @@ namespace A062004
 /-- `2/(n+1)*A334657(n+1)` -/
 def P15994722750569865293.Spec : Prop :=
   ∀ n, P15994722750569865293.a n = (A062004 (n + 1) : ℚ)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P15994722750569865293.correct : P15994722750569865293.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A062004] [A062004.P15994722750569865293.a, A062004.P15381032056684289952.a] [A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A334657, A334657.P15465611070505972424.a]
 
 end A062004
 
@@ -7784,6 +7789,10 @@ namespace A062042
 def P17903551837433745654.Spec : Prop :=
   ∀ n, P17903551837433745654.a n = A062042 (n + 1)
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P17903551837433745654.correct : P17903551837433745654.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A062042] [A062042.P17903551837433745654.a, A062042.P6136320871512992597.a] [A060264, A060264.P4854329161308632623.a, A151800, A151800.P4570031678714564115.a, A007918, A007918.P9623913995348804173.f2, A007918.P9623913995348804173.f1, A007918.P9623913995348804173.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A008864, A008864.P9177617808325052279.a]
+
 end A062042
 
 /-! ## A062042.P2249359133762060619
@@ -10300,6 +10309,10 @@ namespace A062051
 /-- `abs(a(A002264(n))+a(n-3))` -/
 def P16045575502697178692.Spec : Prop :=
   ∀ n, (P16045575502697178692.a n : ℤ) = A062051 n
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P16045575502697178692.correct : P16045575502697178692.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A062051] [A062051.P16045575502697178692.a, A062051.P18155135683284237354.a] [A002264, A002264.P5647656940077635922.a]
 
 end A062051
 

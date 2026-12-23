@@ -103,6 +103,7 @@ import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_norm_num
 import Tactics.Generated.unfold_ring
 import Tactics.Generated.window7_closers_references
@@ -10364,6 +10365,10 @@ namespace A058071
 def P9815466400969492658.Spec : Prop :=
   ∀ n, P9815466400969492658.a n = A058071 n
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P9815466400969492658.correct : P9815466400969492658.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A058071] [A058071.P9815466400969492658.a, A058071.P16199175726489099126.a] [A000045, A000045.P11838749114346432762.a]
+
 end A058071
 
 /-! ## A058071.P12520612335647907299
@@ -10388,6 +10393,10 @@ namespace A058071
 /-- `A000045(row(n)-col(n)+1)*A000045(col(n)+1)` -/
 def P12520612335647907299.Spec : Prop :=
   ∀ n, P12520612335647907299.a n = A058071 n
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P12520612335647907299.correct : P12520612335647907299.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A058071] [A058071.P12520612335647907299.a, A058071.P16199175726489099126.a] [A000045, A000045.P11838749114346432762.a]
 
 end A058071
 
@@ -12212,6 +12221,10 @@ namespace A058079
 /-- `A000040(2+A334906(n+1))` -/
 def P11647593523214193822.Spec : Prop :=
   ∀ n, P11647593523214193822.a n = A058079 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P11647593523214193822.correct : P11647593523214193822.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A058079] [A058079.P11647593523214193822.a, A058079.P18395184716263065273.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A215848, A215848.P17068717743202425727.a, A334906, A334906.P3282194429805016584.f1, A334906.P3282194429805016584.f2, A334906.P3282194429805016584.a, A058078, A058078.P7505527746908547517.a]
 
 end A058079
 

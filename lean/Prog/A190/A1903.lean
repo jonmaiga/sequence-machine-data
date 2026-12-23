@@ -109,6 +109,7 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
 import Tactics.generating_function
 import Tactics.recursion_induction_closers
@@ -443,7 +444,7 @@ end A190301.P14324185155058408104
 /-!
 # A190302: Smallest number h such that the decimal expansion of n*h starts with 1.
 
-The programs for A190302, the canonical program `A190302.P8878479900364276909` is in `Seq.B005.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A190302 has offset 1).
+The programs for A190302, the canonical program `A190302.P10528906919270152925` is in `Seq.B004.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A190302 has offset 1).
 
 The definition of A190302 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A187285, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -451,15 +452,27 @@ The definition of A190302 is `conditional`: the Lean definition is an OEIS formu
 /-! ## A190302.P8878479900364276909
 
 `A187285(n+1)/(n+1)`
-
-The canonical program, it is in `Seq.B005.C001`.
 -/
+
+namespace A190302.P8878479900364276909
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A187285 (n + 1) : ℚ) / (n + 1 : ℚ)
+
+end
+
+end A190302.P8878479900364276909
 
 namespace A190302
 
 /-- `A187285(n+1)/(n+1)` -/
 def P8878479900364276909.Spec : Prop :=
   ∀ n, P8878479900364276909.a n = (A190302 (n + 1) : ℚ)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P8878479900364276909.correct : P8878479900364276909.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A190302] [A190302.P8878479900364276909.a, A190302.P10528906919270152925.a] [A000030, A000030.P4990867543733972260.a, A097326, A097326.P10021405022841991495.a, A097327, A097327.P3677544989114888276.a, A187285, A187285.P11288562697878379650.a, A055642, A055642.P2478179801723442865.a, A196563, A196563.P12192156625480906411.a, A196564, A196564.P8945567313368503187.a]
 
 end A190302
 
@@ -489,23 +502,19 @@ end A190302
 /-! ## A190302.P10528906919270152925
 
 `A097327(n+1)%(A000030(n+1)*A097326(n+1))`
+
+The canonical program, it is in `Seq.B004.C002`.
 -/
-
-namespace A190302.P10528906919270152925
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A097327 (n + 1)) (A000030 (n + 1) * A097326 (n + 1))
-
-end
-
-end A190302.P10528906919270152925
 
 namespace A190302
 
 /-- `A097327(n+1)%(A000030(n+1)*A097326(n+1))` -/
 def P10528906919270152925.Spec : Prop :=
   ∀ n, P10528906919270152925.a n = A190302 (n + 1)
+
+theorem P10528906919270152925.correct : P10528906919270152925.Spec := by
+  intro n
+  simp only [A190302, Nat.add_sub_cancel]
 
 end A190302
 

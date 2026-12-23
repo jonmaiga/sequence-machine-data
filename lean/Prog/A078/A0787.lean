@@ -117,6 +117,7 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
+import Tactics.Generated.unfold_grind_references
 import Tactics.common_recurrence
 import Tactics.generating_function
 import Tactics.recursion_induction_closers
@@ -7806,6 +7807,10 @@ namespace A078733
 /-- `eq[A023416(n)²+n, A092391(n)]` -/
 def P7007994762217107862.Spec : Prop :=
   ∀ n, (P7007994762217107862.a n : ℤ) = A078733 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P7007994762217107862.correct : P7007994762217107862.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A078733] [A078733.P7007994762217107862.f1, A078733.P7007994762217107862.f2, A078733.P7007994762217107862.a, A078733.P15106340013089562125.f1, A078733.P15106340013089562125.f2, A078733.P15106340013089562125.a] [A000120, A000120.P2816527436160941581.a, A023416, A023416.P8124303482289229133.a, A092391, A092391.P1831081500129819331.a, A005187, A005187.P3874015513960485494.a, A070939, A070939.P14677302147902843740.a]
 
 end A078733
 

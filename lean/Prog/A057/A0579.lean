@@ -102,6 +102,7 @@ import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
 import Tactics.Generated.window7_closers_references
 import Tactics.generating_function
@@ -2672,6 +2673,10 @@ namespace A057918
 def P16103795747510507605.Spec : Prop :=
   ∀ n, P16103795747510507605.a n = (A057918 (n + 1) : ℚ)
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P16103795747510507605.correct : P16103795747510507605.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A057918] [A057918.P16103795747510507605.a, A057918.P8779601029509101892.a] [A000188, A000188.P18128357374562736993.f1, A000188.P18128357374562736993.a, A355264, A355264.P11732837253981206670.a]
+
 end A057918
 
 /-! ## A057918.P17450853834995679438
@@ -4802,6 +4807,10 @@ namespace A057936
 def P7058350343034474315.Spec : Prop :=
   ∀ n, P7058350343034474315.a n = A057936 (n + 1)
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P7058350343034474315.correct : P7058350343034474315.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A057936] [A057936.P7058350343034474315.a, A057936.P3593453616802084817.a] [A054992, A054992.P12592111826039149461.a, A057953, A057953.P15661035165603541200.a, A046051, A046051.P13542807281275416355.a, A001222, A001222.P667907507343207792.f1, A001222.P667907507343207792.a]
+
 end A057936
 
 /-! ## A057936.P4995954302893214448
@@ -5162,6 +5171,10 @@ namespace A057940
 /-- `A046051(4*(n+1))-A046051(2*(n+1))` -/
 def P7009611260736090095.Spec : Prop :=
   ∀ n, P7009611260736090095.a n = A057940 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P7009611260736090095.correct : P7009611260736090095.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A057940] [A057940.P7009611260736090095.a, A057940.P11439325196055229877.a] [A046051, A046051.P13542807281275416355.a, A054992, A054992.P12592111826039149461.a, A001222, A001222.P667907507343207792.f1, A001222.P667907507343207792.a]
 
 end A057940
 

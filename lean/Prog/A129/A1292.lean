@@ -107,6 +107,7 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.unfold_grind
 import Tactics.generating_function
 import Tactics.recursion_induction_references
 import Tactics.unfold_references
@@ -1972,6 +1973,10 @@ namespace A129229
 /-- `floor(n-(a(n-1)-n/ϕ))` -/
 def P10589998637721109827.Spec : Prop :=
   ∀ n, P10589998637721109827.a n = A129229 n
+
+/-- Found by the tactic `unfold_grind`. -/
+theorem P10589998637721109827.correct : P10589998637721109827.Spec := by
+  sequence_tactic Tactics.unfold_grind [A129229] [A129229.P10589998637721109827.a, A129229.P17202634793922370334.a] []
 
 end A129229
 
@@ -6135,6 +6140,10 @@ namespace A129267
 /-- `T(n-1,k)-(T(n-2,k-1)+T(n-2,k))+T(n-1,k-1)` -/
 def P5702908568667336726.Spec : Prop :=
   ∀ n, P5702908568667336726.a n = A129267 n
+
+/-- Found by the tactic `unfold_grind`. -/
+theorem P5702908568667336726.correct : P5702908568667336726.Spec := by
+  sequence_tactic Tactics.unfold_grind [A129267] [A129267.P5702908568667336726.a, A129267.P11766946197645384382.a] []
 
 end A129267
 

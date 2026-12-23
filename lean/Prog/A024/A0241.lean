@@ -93,6 +93,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.unfold_grind
 import Tactics.Generated.unfold_norm_num
 import Tactics.Generated.window7_closers_references
 import Tactics.common_recurrence
@@ -7197,6 +7198,10 @@ namespace A024167
 def P3479829745236582907.Spec : Prop :=
   ∀ n, (P3479829745236582907.a n : ℤ) = A024167 (n + 1)
 
+/-- Found by the tactic `unfold_grind`. -/
+theorem P3479829745236582907.correct : P3479829745236582907.Spec := by
+  sequence_tactic Tactics.unfold_grind [A024167] [A024167.P3479829745236582907.a, A024167.P6816668062951058336.a] []
+
 end A024167
 
 /-! ## A024167.P12745395663783106582
@@ -7394,6 +7399,10 @@ namespace A024168
 def P9036714024407565669.Spec : Prop :=
   ∀ n, P9036714024407565669.a n = A024168 n
 
+/-- Found by the tactic `unfold_grind`. -/
+theorem P9036714024407565669.correct : P9036714024407565669.Spec := by
+  sequence_tactic Tactics.unfold_grind [A024168] [A024168.P9036714024407565669.a, A024168.P6818589342891800532.a] []
+
 end A024168
 
 /-! ## A024168.P9008910252673066011
@@ -7446,6 +7455,10 @@ namespace A024168
 /-- `a(n-1)+(n-1)*(n-1)*a(n-2)` -/
 def P6098944336823493454.Spec : Prop :=
   ∀ n, P6098944336823493454.a n = A024168 n
+
+/-- Found by the tactic `unfold_grind`. -/
+theorem P6098944336823493454.correct : P6098944336823493454.Spec := by
+  sequence_tactic Tactics.unfold_grind [A024168] [A024168.P6098944336823493454.a, A024168.P6818589342891800532.a] []
 
 end A024168
 

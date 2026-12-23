@@ -109,6 +109,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.window7_closers_references
 import Tactics.generating_function
 import Tactics.unfold_references
@@ -1104,6 +1105,10 @@ namespace A066715
 def P3553323843927791691.Spec : Prop :=
   ∀ n, (P3553323843927791691.a n : ℤ) = A066715 n
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P3553323843927791691.correct : P3553323843927791691.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A066715] [A066715.P3553323843927791691.f1, A066715.P3553323843927791691.f3, A066715.P3553323843927791691.f2, A066715.P3553323843927791691.a, A066715.P15991651540595763635.a] [A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a]
+
 end A066715
 
 /-! ## A066715.P7213721033754454497
@@ -1372,6 +1377,10 @@ namespace A066715
 /-- `A009194(Δ[n²])` -/
 def P14585884204982198620.Spec : Prop :=
   ∀ n, P14585884204982198620.a n = A066715 n
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P14585884204982198620.correct : P14585884204982198620.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A066715] [A066715.P14585884204982198620.f1, A066715.P14585884204982198620.a, A066715.P15991651540595763635.a] [A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A009194, A009194.P14144043731484759061.a]
 
 end A066715
 
@@ -6483,6 +6492,10 @@ namespace A066768
 /-- `∑{d}[1+n, A000984(#-1)]` -/
 def P18272761670547458981.Spec : Prop :=
   ∀ n, P18272761670547458981.a n = A066768 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P18272761670547458981.correct : P18272761670547458981.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A066768] [A066768.P18272761670547458981.f1, A066768.P18272761670547458981.a, A066768.P11280418727970271614.f1, A066768.P11280418727970271614.a] [A000984, A000984.P7946844122574426130.a]
 
 end A066768
 

@@ -2080,7 +2080,7 @@ end A375325
 /-!
 # A375337: a(n) = binomial(prime(n), phi(prime(n) + 1)).
 
-The programs for A375337, the canonical program `A375337.P16252604061458685989` is in `Seq.B003.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A375337 has offset 1).
+The programs for A375337, the canonical program `A375337.P16252604061458685989` is in `Seq.B003.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A375337 has offset 1).
 
 The definition of A375337 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `C(A000040(n+1), A000010(A000040(n+1)+1))` (program `A375337.P16252604061458685989`, by `A375337.P16252604061458685989.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -2089,7 +2089,7 @@ The definition of A375337 is `verified`: the Lean definition is proven equivalen
 
 `C(A000040(n+1), A000010(A000040(n+1)+1))`
 
-The canonical program, it is in `Seq.B003.C006`.
+The canonical program, it is in `Seq.B003.C005`.
 -/
 
 namespace A375337

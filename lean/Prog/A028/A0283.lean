@@ -116,6 +116,8 @@ import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.unfold
+import Tactics.Generated.unfold_grind
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
 import Tactics.Generated.unfold_simp
 import Tactics.generating_function
@@ -5578,6 +5580,10 @@ namespace A028327
 def P12378506398040951865.Spec : Prop :=
   ∀ n, P12378506398040951865.a n = A028327 n
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P12378506398040951865.correct : P12378506398040951865.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A028327] [A028327.P12378506398040951865.a, A028327.P3923039218126808447.a] [A074909, A074909.P6402560185863182536.a, A135278, A135278.P15294612270063548765.a]
+
 end A028327
 
 /-!
@@ -8023,6 +8029,10 @@ namespace A028338
 /-- `T(n-1,k-1)-(1-2*row(n))*T(n-1,k)` -/
 def P1479480649047914038.Spec : Prop :=
   ∀ n, P1479480649047914038.a n = A028338 n
+
+/-- Found by the tactic `unfold_grind`. -/
+theorem P1479480649047914038.correct : P1479480649047914038.Spec := by
+  sequence_tactic Tactics.unfold_grind [A028338] [A028338.P1479480649047914038.a, A028338.P11589837853490017212.a] []
 
 end A028338
 

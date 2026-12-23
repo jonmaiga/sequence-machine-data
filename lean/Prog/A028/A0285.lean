@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -68,6 +69,11 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
+import Tactics.Generated.unfold_grind_references
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A028503: Numbers k such that k*(k+2) is a palindrome.
@@ -345,6 +351,10 @@ namespace A028505
 /-- `A038801(10*(n+1))` -/
 def P1274255068025847590.Spec : Prop :=
   ∀ n, P1274255068025847590.a n = A028505 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P1274255068025847590.correct : P1274255068025847590.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A028505] [A028505.P1274255068025847590.a, A028505.P17073343684297780336.a] [A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a, A038801, A038801.P398560500367969719.a]
 
 end A028505
 

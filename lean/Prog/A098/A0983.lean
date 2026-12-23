@@ -112,6 +112,7 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
 import Tactics.Generated.window7_closers_references
 import Tactics.generating_function
@@ -5863,6 +5864,10 @@ namespace A098351
 def P534689269924884953.Spec : Prop :=
   ∀ n, P534689269924884953.a n = A098351 (n + 1)
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P534689269924884953.correct : P534689269924884953.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A098351] [A098351.P534689269924884953.a, A098351.P12169775651702740969.a] [A002808, A002808.P568819275912777150.f1, A002808.P568819275912777150.f2, A002808.P568819275912777150.a, A003983, A003983.P7727487912887196060.a, A051125, A051125.P8878317143976606174.a, A000005, A000005.P16091521709108585461.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A051731, A051731.P11318043630102858095.a]
+
 end A098351
 
 /-! ## A098351.P7185551740000731521
@@ -9542,6 +9547,10 @@ namespace A098359
 def P15367959161916542118.Spec : Prop :=
   ∀ n, P15367959161916542118.a n = A098359 (n + 1)
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P15367959161916542118.correct : P15367959161916542118.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A098359] [A098359.P15367959161916542118.a, A098359.P2121101318940565508.a] [A003991, A003991.P6365127437582401781.a]
+
 end A098359
 
 /-! ## A098359.P5691483298606580381
@@ -9713,6 +9722,10 @@ namespace A098359
 /-- `A098360(n+1)/A003991(n+1)` -/
 def P1843767278868629809.Spec : Prop :=
   ∀ n, P1843767278868629809.a n = (A098359 (n + 1) : ℚ)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P1843767278868629809.correct : P1843767278868629809.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A098359] [A098359.P1843767278868629809.a, A098359.P2121101318940565508.a] [A003991, A003991.P6365127437582401781.a, A098360, A098360.P9364813063052634446.a]
 
 end A098359
 

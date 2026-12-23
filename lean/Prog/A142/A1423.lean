@@ -96,6 +96,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C023
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.unfold_grind
 import Tactics.unfold_references
 
 set_option linter.unusedSimpArgs false
@@ -22171,6 +22172,10 @@ namespace A142342
 /-- `2*5*A000040(2*n-(n-1))` -/
 def P841925851163430017.Spec : Prop :=
   ∀ n, P841925851163430017.a n = A142342 (n + 1)
+
+/-- Found by the tactic `unfold_grind`. -/
+theorem P841925851163430017.correct : P841925851163430017.Spec := by
+  sequence_tactic Tactics.unfold_grind [A142342] [A142342.P841925851163430017.a, A142342.P5141650117013135676.a] []
 
 end A142342
 

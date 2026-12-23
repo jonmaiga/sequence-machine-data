@@ -113,6 +113,7 @@ import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
 import Tactics.Generated.window7_closers_references
 import Tactics.common_recurrence
@@ -3299,6 +3300,10 @@ namespace A174123
 def P2046121819356039173.Spec : Prop :=
   ∀ n, (P2046121819356039173.a n : ℤ) = A174123 n
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P2046121819356039173.correct : P2046121819356039173.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A174123] [A174123.P2046121819356039173.f2, A174123.P2046121819356039173.f1, A174123.P2046121819356039173.a, A174123.P5694243228090191309.f1, A174123.P5694243228090191309.a] [A002893, A002893.P7915644095541255392.f1, A002893.P7915644095541255392.a]
+
 end A174123
 
 /-! ## A174123.P5694243228090191309
@@ -3373,6 +3378,10 @@ namespace A174123
 /-- `∑[∑{#}[n, A000984(#)*C(n, #)²]]` -/
 def P15942017635444973305.Spec : Prop :=
   ∀ n, P15942017635444973305.a n = A174123 n
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P15942017635444973305.correct : P15942017635444973305.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A174123] [A174123.P15942017635444973305.f2, A174123.P15942017635444973305.f1, A174123.P15942017635444973305.a, A174123.P5694243228090191309.f1, A174123.P5694243228090191309.a] [A000984, A000984.P7946844122574426130.a, A002893, A002893.P7915644095541255392.f1, A002893.P7915644095541255392.a]
 
 end A174123
 
@@ -4078,6 +4087,10 @@ namespace A174126
 /-- `A174127(n)/A155865(n)` -/
 def P7171492815180861554.Spec : Prop :=
   ∀ n, P7171492815180861554.a n = (A174126 n : ℚ)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P7171492815180861554.correct : P7171492815180861554.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A174126] [A174126.P7171492815180861554.a, A174126.P13474313142427055093.a] [A155865, A155865.P6741079026207357977.a, A174127, A174127.P6296285191855407287.a, A056943, A056943.P2657344456391598982.a, A134399, A134399.P11389715286082548429.a, A124927, A124927.P17604735258477923132.a, A128710, A128710.P2966919769106220333.a]
 
 end A174126
 

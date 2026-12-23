@@ -106,6 +106,7 @@ import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
 import Tactics.common_recurrence
 import Tactics.generating_function
@@ -1616,6 +1617,10 @@ namespace A123914
 /-- `A030078(n+1)/A000040(n+1)-A011757(n+1)` -/
 def P3143024986628186945.Spec : Prop :=
   ∀ n, P3143024986628186945.a n = (A123914 (n + 1) : ℚ)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P3143024986628186945.correct : P3143024986628186945.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A123914] [A123914.P3143024986628186945.a, A123914.P8916338796586414767.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A011757, A011757.P9513370563335708444.a, A030078, A030078.P13819432151207990454.a]
 
 end A123914
 
@@ -4259,7 +4264,7 @@ end A123937.P15155762404535356200
 /-!
 # A123941: The (1,2)-entry in the 3 X 3 matrix M^n, where M = {{2, 1, 1}, {1, 1, 0}, {1, 0, 0}}.
 
-The programs for A123941, the canonical program `A123941.P14233956720767662706` is in `Seq.B000.C021`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A123941 has offset 0).
+The programs for A123941, the canonical program `A123941.P14233956720767662706` is in `Seq.B000.C022`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A123941 has offset 0).
 
 The definition of A123941 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4295,7 +4300,7 @@ end A123941
 
 `3*a(n-1)-a(n-3)` with `a(0)=0, a(1)=1, a(2)=3`
 
-The canonical program, it is in `Seq.B000.C021`.
+The canonical program, it is in `Seq.B000.C022`.
 -/
 
 namespace A123941

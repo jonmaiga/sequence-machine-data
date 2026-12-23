@@ -7,6 +7,36 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A187891.P13631464360419839394
+
+`a(n-1)+a(n-2)-1` with `a(0)=0, a(1)=5`
+
+The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+-/
+
+namespace A187891.P13631464360419839394
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [0, 5] fun n a =>
+  a (n - 1) + a (n - 2) - 1
+
+end
+
+end A187891.P13631464360419839394
+
+noncomputable section
+
+/-- A187891: a(0)=0, a(1)=5, a(n)=a(n-1)+a(n-2)-1.
+
+Offset 0, canonical program `A187891.P13631464360419839394`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `a(n-1)+a(n-2)-1` (program `A187891.P13631464360419839394`, by `A187891.P13631464360419839394.correct`). Lean does not check the parsing of the name. -/
+def A187891 (n : ℕ) : ℤ :=
+  A187891.P13631464360419839394.a n
+
+end
+
+/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `a(n-1)+a(n-2)-1` (program `A187891.P13631464360419839394`, by `A187891.P13631464360419839394.correct`). Lean does not check the parsing of the name. -/
+def A187891.provenance : SequenceMachineLib.Provenance := .verified
+
 /-! ## A187892.P2790419022995706593
 
 `a(n-1)+a(n-2)-1` with `a(0)=0, a(1)=6`
@@ -28924,32 +28954,4 @@ end
 
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A193726.provenance : SequenceMachineLib.Provenance := .assumedProven
-
-/-! ## A193727.P13646280353157627052
-
-`2*T(n-1,k-1)+5*T(n-1,k)` with `a(0)=1, a(1)=2, a(2)=1`
--/
-
-namespace A193727.P13646280353157627052
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [1, 2, 1] fun n a =>
-  2 * SequenceMachineLib.triUpLeft a n + 5 * SequenceMachineLib.triUp a n
-
-end
-
-end A193727.P13646280353157627052
-
-noncomputable section
-
-/-- A193727: Mirror of the triangle A193726.
-
-Offset 0, canonical program `A193727.P13646280353157627052`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A193727 (n : ℕ) : ℤ :=
-  (A193727.P13646280353157627052.a n : ℤ)
-
-end
-
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A193727.provenance : SequenceMachineLib.Provenance := .assumedProven
 

@@ -91,6 +91,7 @@ import Seq.Opaque.C023
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers_references
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
 import Tactics.generating_function
 import Tactics.recursion_induction_closers
@@ -1766,6 +1767,10 @@ namespace A163037
 /-- `∑[∑[A034182(1+n)]]` -/
 def P12944061250131950509.Spec : Prop :=
   ∀ n, P12944061250131950509.a n = A163037 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P12944061250131950509.correct : P12944061250131950509.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A163037] [A163037.P12944061250131950509.f2, A163037.P12944061250131950509.f1, A163037.P12944061250131950509.a, A163037.P3510604340959540776.f2, A163037.P3510604340959540776.f1, A163037.P3510604340959540776.a] [A034182, A034182.P10462263895861616260.a]
 
 end A163037
 

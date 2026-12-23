@@ -5703,7 +5703,7 @@ end A110968.P6446453702236468905
 /-!
 # A110969: Length of the runs of ones in A014963.
 
-The programs for A110969, the canonical program `A110969.P16632424768012697550` is in `Seq.B002.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A110969 has offset 1).
+The programs for A110969, the canonical program `A110969.P16632424768012697550` is in `Seq.B002.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A110969 has offset 1).
 
 The definition of A110969 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 9689 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -5764,7 +5764,7 @@ end A110969
 
 `Δ[record[A008475(n+1)-A025528(n+1)]]`
 
-The canonical program, it is in `Seq.B002.C003`.
+The canonical program, it is in `Seq.B002.C002`.
 -/
 
 namespace A110969

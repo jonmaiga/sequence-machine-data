@@ -7,6 +7,34 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A246480.P12607907756377942609
+
+`ogf((2+4x+32x^2+12x^3+46x^4)/(1-3x+x^2+5x^3-5x^4-x^5+3x^6-x^7))`
+-/
+
+namespace A246480.P12607907756377942609
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [2, 4, 32, 12, 46] [1, -3, 1, 5, -5, -1, 3, -1] n
+
+end
+
+end A246480.P12607907756377942609
+
+noncomputable section
+
+/-- A246480: Number of length 1+3 0..n arrays with no pair in any consecutive four terms totalling exactly n.
+
+Offset 1, canonical program `A246480.P12607907756377942609`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+def A246480 (n : ℕ) : ℤ :=
+  A246480.P12607907756377942609.a (n - 1)
+
+end
+
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+def A246480.provenance : SequenceMachineLib.Provenance := .conjectured
+
 /-! ## A246481.P580075322005771961
 
 `ogf((2+8x+90x^2+104x^3+382x^4+144x^5+230x^6)/(1-3x+8x^3-6x^4-6x^5+8x^6-3x^8+x^9))`
@@ -28860,32 +28888,4 @@ end
 
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A255347.provenance : SequenceMachineLib.Provenance := .assumedProven
-
-/-! ## A255353.P5633215559590899181
-
-`8*a(n-3)-8*a(n-6)+a(n-9)` with `a(0)=2, a(1)=3, a(2)=6, a(3)=15, a(4)=24, a(5)=40, a(6)=104, a(7)=168, a(8)=273`
--/
-
-namespace A255353.P5633215559590899181
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [2, 3, 6, 15, 24, 40, 104, 168, 273] fun n a =>
-  8 * a (n - 3) - 8 * a (n - 6) + a (n - 9)
-
-end
-
-end A255353.P5633215559590899181
-
-noncomputable section
-
-/-- A255353: Denominators in an expansion of 3 - sqrt(5) as a sum of fractions +-1/d.
-
-Offset 1, canonical program `A255353.P5633215559590899181`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A255353 (n : ℕ) : ℤ :=
-  A255353.P5633215559590899181.a (n - 1)
-
-end
-
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A255353.provenance : SequenceMachineLib.Provenance := .assumedProven
 

@@ -116,6 +116,7 @@ import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.offset_window_closers_references
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
 import Tactics.Generated.window7_closers_references
 import Tactics.common_recurrence
@@ -11864,6 +11865,10 @@ namespace A061077
 def P3107930081986645240.Spec : Prop :=
   ∀ n, P3107930081986645240.a n = A061077 (n + 1)
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P3107930081986645240.correct : P3107930081986645240.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A061077] [A061077.P3107930081986645240.f1, A061077.P3107930081986645240.a, A061077.P13793356847409801314.f3, A061077.P13793356847409801314.f2, A061077.P13793356847409801314.f1, A061077.P13793356847409801314.a] [A007953, A007953.P17470406891730602483.f1, A007953.P17470406891730602483.a, A062329, A062329.P1617940940404348921.f1, A062329.P1617940940404348921.f2, A062329.P1617940940404348921.a]
+
 end A061077
 
 /-!
@@ -12283,7 +12288,7 @@ end A061079
 /-!
 # A061082: a(n) = A053061(n)/n.
 
-The programs for A061082, the canonical program `A061082.P12036528215142081119` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A061082 has offset 1).
+The programs for A061082, the canonical program `A061082.P136465671940555927` is in `Seq.B000.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A061082 has offset 1).
 
 The definition of A061082 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A053061, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -12292,8 +12297,18 @@ The definition of A061082 is `conditional`: the Lean definition is an OEIS formu
 
 `A053061(n+1)/(n+1)`
 
-The canonical program, it is in `Seq.B001.C002`.
+The name formula of the sequence (the formula in its OEIS name, parsed automatically).
 -/
+
+namespace A061082.P12036528215142081119
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A053061 (n + 1) : ℚ) / (n + 1 : ℚ)
+
+end
+
+end A061082.P12036528215142081119
 
 namespace A061082
 
@@ -12301,31 +12316,28 @@ namespace A061082
 def P12036528215142081119.Spec : Prop :=
   ∀ n, P12036528215142081119.a n = (A061082 (n + 1) : ℚ)
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P12036528215142081119.correct : P12036528215142081119.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A061082] [A061082.P12036528215142081119.a, A061082.P136465671940555927.f1, A061082.P136465671940555927.a] [A053061, A053061.P11538860489114276180.f1, A053061.P11538860489114276180.a]
+
 end A061082
 
 /-! ## A061082.P136465671940555927
 
 `∏{digits}[(n+1)², floor(#/10)+10]+1+n`
+
+The canonical program, it is in `Seq.B000.C012`.
 -/
-
-namespace A061082.P136465671940555927
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (n + 1) ^ 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((SequenceMachineLib.digits10 (f1 n)).map fun (x : ℕ) => ⌊(x : ℚ) / 10⌋ + 10).prod + 1 + (n : ℤ)
-
-end
-
-end A061082.P136465671940555927
 
 namespace A061082
 
 /-- `∏{digits}[(n+1)², floor(#/10)+10]+1+n` -/
 def P136465671940555927.Spec : Prop :=
   ∀ n, P136465671940555927.a n = A061082 (n + 1)
+
+theorem P136465671940555927.correct : P136465671940555927.Spec := by
+  intro n
+  simp only [A061082, Nat.add_sub_cancel]
 
 end A061082
 
@@ -13332,7 +13344,7 @@ end A061086
 /-!
 # A061087: a(n) = A061086(n) / n.
 
-The programs for A061087, the canonical program `A061087.P11015891265639331375` is in `Seq.B003.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A061087 has offset 1).
+The programs for A061087, the canonical program `A061087.P8352180885004747434` is in `Seq.B002.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A061087 has offset 1).
 
 The definition of A061087 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A061086, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -13341,8 +13353,18 @@ The definition of A061087 is `conditional`: the Lean definition is an OEIS formu
 
 `A061086(n+1)/(n+1)`
 
-The canonical program, it is in `Seq.B003.C001`.
+The name formula of the sequence (the formula in its OEIS name, parsed automatically).
 -/
+
+namespace A061087.P11015891265639331375
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A061086 (n + 1) : ℚ) / (n + 1 : ℚ)
+
+end
+
+end A061087.P11015891265639331375
 
 namespace A061087
 
@@ -13350,31 +13372,28 @@ namespace A061087
 def P11015891265639331375.Spec : Prop :=
   ∀ n, P11015891265639331375.a n = (A061087 (n + 1) : ℚ)
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P11015891265639331375.correct : P11015891265639331375.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A061087] [A061087.P11015891265639331375.a, A061087.P8352180885004747434.f1, A061087.P8352180885004747434.a] [A061086, A061086.P3784608715332944498.f1, A061086.P3784608715332944498.a, A239463, A239463.P10073182154703518715.a, A002283, A002283.P2252111154706607536.a, A111393, A111393.P7018722074075758089.f1, A111393.P7018722074075758089.a]
+
 end A061087
 
 /-! ## A061087.P8352180885004747434
 
 `A239463(1+n)+∑[2*n]`
+
+The canonical program, it is in `Seq.B002.C001`.
 -/
-
-namespace A061087.P8352180885004747434
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 * n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A239463 (1 + n) + ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ)
-
-end
-
-end A061087.P8352180885004747434
 
 namespace A061087
 
 /-- `A239463(1+n)+∑[2*n]` -/
 def P8352180885004747434.Spec : Prop :=
   ∀ n, P8352180885004747434.a n = A061087 (n + 1)
+
+theorem P8352180885004747434.correct : P8352180885004747434.Spec := by
+  intro n
+  simp only [A061087, Nat.add_sub_cancel]
 
 end A061087
 

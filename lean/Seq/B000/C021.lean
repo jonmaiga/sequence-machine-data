@@ -7,6 +7,36 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A117447.P12331368162387993213
+
+`ogf((1+2x+3x^2+x^3)/(1+x-x^3-x^4))`
+
+The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+-/
+
+namespace A117447.P12331368162387993213
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 2, 3, 1] [1, 1, 0, -1, -1] n
+
+end
+
+end A117447.P12331368162387993213
+
+noncomputable section
+
+/-- A117447: Expansion of g.f. (1 + 2*x + 3*x^2 + x^3)/(1 + x - x^3 - x^4).
+
+Offset 0, canonical program `A117447.P12331368162387993213`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ogf((1+2x+3x^2+x^3)/(1+x-x^3-x^4))` (program `A117447.P12331368162387993213`, by `A117447.P12331368162387993213.correct`). Lean does not check the parsing of the name. -/
+def A117447 (n : ℕ) : ℤ :=
+  A117447.P12331368162387993213.a n
+
+end
+
+/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ogf((1+2x+3x^2+x^3)/(1+x-x^3-x^4))` (program `A117447.P12331368162387993213`, by `A117447.P12331368162387993213.correct`). Lean does not check the parsing of the name. -/
+def A117447.provenance : SequenceMachineLib.Provenance := .verified
+
 /-! ## A117448.P5594489001857009874
 
 `floor(sqrt((n+1)%6))-a(n-1)` with `a(0)=1`
@@ -29398,32 +29428,4 @@ end
 
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
 def A123934.provenance : SequenceMachineLib.Provenance := .conjectured
-
-/-! ## A123941.P14233956720767662706
-
-`3*a(n-1)-a(n-3)` with `a(0)=0, a(1)=1, a(2)=3`
--/
-
-namespace A123941.P14233956720767662706
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0, 1, 3] fun n a =>
-  3 * a (n - 1) - a (n - 3)
-
-end
-
-end A123941.P14233956720767662706
-
-noncomputable section
-
-/-- A123941: The (1,2)-entry in the 3 X 3 matrix M^n, where M = {{2, 1, 1}, {1, 1, 0}, {1, 0, 0}}.
-
-Offset 0, canonical program `A123941.P14233956720767662706`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A123941 (n : ℕ) : ℤ :=
-  A123941.P14233956720767662706.a n
-
-end
-
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A123941.provenance : SequenceMachineLib.Provenance := .assumedProven
 

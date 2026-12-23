@@ -112,6 +112,7 @@ import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
+import Tactics.Generated.unfold_grind_references
 import Tactics.generating_function
 import Tactics.recursion_induction
 import Tactics.unfold_references
@@ -1447,6 +1448,10 @@ namespace A175213
 /-- `a(A053186(n))+ceil(sqrt(n))` -/
 def P12623843729876122923.Spec : Prop :=
   ∀ n, P12623843729876122923.a n = A175213 n
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P12623843729876122923.correct : P12623843729876122923.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A175213] [A175213.P12623843729876122923.a, A175213.P5615207341891619309.a] [A053186, A053186.P11336721340617541042.a, A135034, A135034.P11734383480113232451.a]
 
 end A175213
 

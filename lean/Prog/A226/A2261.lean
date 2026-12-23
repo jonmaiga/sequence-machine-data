@@ -109,6 +109,7 @@ import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.unfold_field_simp
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_simp
 import Tactics.Generated.window7_closers_references
 import Tactics.generating_function
@@ -9128,6 +9129,10 @@ namespace A226194
 def P3904740704641282180.Spec : Prop :=
   ∀ n, P3904740704641282180.a n = A226194 n
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P3904740704641282180.correct : P3904740704641282180.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A226194] [A226194.P3904740704641282180.a, A226194.P16380617872470380368.a] [A052343, A052343.P15911122501402458117.a, A053692, A053692.P15159050845030527958.f1, A053692.P15159050845030527958.a, A008441, A008441.P257068461411472066.a, A002654, A002654.P11574922253888480122.a, A001826, A001826.P1518250824516108745.a, A001842, A001842.P7159875081872045936.f1, A001842.P7159875081872045936.a]
+
 end A226194
 
 /-! ## A226194.P651513250397042889
@@ -9596,7 +9601,7 @@ end A226197
 /-!
 # A226198: a(n) = floor((n-1)!/n).
 
-The programs for A226198, the canonical program `A226198.P14335989640108541051` is in `Seq.B000.C036`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A226198 has offset 1).
+The programs for A226198, the canonical program `A226198.P14335989640108541051` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A226198 has offset 1).
 
 The definition of A226198 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `floor(n!/(n+1))` (program `A226198.P14335989640108541051`, by `A226198.P14335989640108541051.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -9605,7 +9610,7 @@ The definition of A226198 is `verified`: the Lean definition is proven equivalen
 
 `floor(n!/(n+1))`
 
-The canonical program, it is in `Seq.B000.C036`.
+The canonical program, it is in `Seq.B000.C037`.
 -/
 
 namespace A226198

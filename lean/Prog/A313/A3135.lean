@@ -105,6 +105,7 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
+import Tactics.Generated.unfold_grind_references
 import Tactics.unfold_references
 
 set_option linter.unusedSimpArgs false
@@ -1019,6 +1020,10 @@ namespace A313506
 /-- `abs(A313916(n)-A008592(n))` -/
 def P12149579421815545808.Spec : Prop :=
   ∀ n, P12149579421815545808.a n = A313506 n
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P12149579421815545808.correct : P12149579421815545808.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A313506] [A313506.P12149579421815545808.a, A313506.P8115017678468763868.a] [A008591, A008591.P8937864482545511630.a, A008592, A008592.P4981059802862696142.a, A312077, A312077.P5583150468324327588.a, A313916, A313916.P11453756357199401341.a, A004524, A004524.P8943215836771390324.a, A008574, A008574.P1300280032690682112.a, A081599, A081599.P12036139868710074620.a]
 
 end A313506
 

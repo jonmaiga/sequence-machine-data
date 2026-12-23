@@ -106,6 +106,7 @@ import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
+import Tactics.Generated.unfold_grind_references
 import Tactics.generating_function
 import Tactics.unfold_references
 
@@ -7987,6 +7988,10 @@ namespace A345069
 def P2385897774581200277.Spec : Prop :=
   ∀ n, P2385897774581200277.a n = A345069 (n + 1)
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P2385897774581200277.correct : P2385897774581200277.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A345069] [A345069.P2385897774581200277.a, A345069.P14863870966218806747.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A031215, A031215.P2952175553723239727.a, A155750, A155750.P12905767560372955311.a, A031131, A031131.P2453725465626413076.a]
+
 end A345069
 
 /-! ## A345069.P16082578587800145028
@@ -8036,6 +8041,10 @@ namespace A345069
 /-- `A092390(n+1)+A092390(n+2)-A001043(n+1)` -/
 def P8480114909754109566.Spec : Prop :=
   ∀ n, P8480114909754109566.a n = A345069 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P8480114909754109566.correct : P8480114909754109566.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A345069] [A345069.P8480114909754109566.a, A345069.P14863870966218806747.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A001043, A001043.P18269783162673735460.a, A092390, A092390.P1796857975132051005.a]
 
 end A345069
 
@@ -8152,6 +8161,10 @@ namespace A345069
 def P12862053612740524053.Spec : Prop :=
   ∀ n, P12862053612740524053.a n = A345069 (n + 1)
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P12862053612740524053.correct : P12862053612740524053.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A345069] [A345069.P12862053612740524053.a, A345069.P14863870966218806747.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A001043, A001043.P18269783162673735460.a, A031165, A031165.P11271458498397254626.a]
+
 end A345069
 
 /-! ## A345069.P11059385117723073954
@@ -8221,6 +8234,10 @@ namespace A345069
 def P17593191016392623272.Spec : Prop :=
   ∀ n, P17593191016392623272.a n = A345069 (n + 1)
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P17593191016392623272.correct : P17593191016392623272.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A345069] [A345069.P17593191016392623272.a, A345069.P14863870966218806747.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A065091, A065091.P6971844946592549357.a, A093667, A093667.P4637239888588385054.a]
+
 end A345069
 
 /-! ## A345069.P9706731246353836215
@@ -8243,6 +8260,10 @@ namespace A345069
 /-- `A215848(2*(n+1))+A000040(2*(n+1))` -/
 def P9706731246353836215.Spec : Prop :=
   ∀ n, P9706731246353836215.a n = A345069 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P9706731246353836215.correct : P9706731246353836215.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A345069] [A345069.P9706731246353836215.a, A345069.P14863870966218806747.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A215848, A215848.P17068717743202425727.a]
 
 end A345069
 
@@ -8290,6 +8311,10 @@ namespace A345069
 def P12514584084600549463.Spec : Prop :=
   ∀ n, P12514584084600549463.a n = A345069 (n + 1)
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P12514584084600549463.correct : P12514584084600549463.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A345069] [A345069.P12514584084600549463.a, A345069.P14863870966218806747.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A065091, A065091.P6971844946592549357.a, A215848, A215848.P17068717743202425727.a]
+
 end A345069
 
 /-! ## A345069.P75395475317479294
@@ -8312,6 +8337,10 @@ namespace A345069
 /-- `A215848(2*n+1)+A093667(2*(n+1))` -/
 def P75395475317479294.Spec : Prop :=
   ∀ n, P75395475317479294.a n = A345069 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P75395475317479294.correct : P75395475317479294.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A345069] [A345069.P75395475317479294.a, A345069.P14863870966218806747.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A093667, A093667.P4637239888588385054.a, A215848, A215848.P17068717743202425727.a]
 
 end A345069
 
@@ -11093,7 +11122,7 @@ end A345090
 /-!
 # A345091: a(n) = Sum_{k=1..n} k^floor(1/gcd(n,k)).
 
-The programs for A345091, the canonical program `A345091.P2438573783744532277` is in `Seq.B000.C047`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A345091 has offset 1).
+The programs for A345091, the canonical program `A345091.P2438573783744532277` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A345091 has offset 1).
 
 The definition of A345091 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A345091.anchor (n : ℕ) : (A345091 (n + 1) : ℚ) = ∑ k ∈ Finset.range (n + 1), (k + 1 : ℚ) ^ (⌊1 / (Nat.gcd (n + 1) (k + 1) : ℚ)⌋ : ℤ)` in `Proof.A345.A345091`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -11102,7 +11131,7 @@ The definition of A345091 is `verified`: an anchor theorem with a hand-written p
 
 `∑{#}[n, (#+1)^floor(1/gcd(n+1, #+1))]`
 
-The canonical program, it is in `Seq.B000.C047`.
+The canonical program, it is in `Seq.B000.C048`.
 -/
 
 namespace A345091

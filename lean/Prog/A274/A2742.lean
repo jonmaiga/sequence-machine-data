@@ -105,6 +105,7 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_norm_num
 import Tactics.Generated.unfold_ring
 import Tactics.common_recurrence
@@ -7279,6 +7280,10 @@ namespace A274269
 /-- `abs((-A016897(n))^n)` -/
 def P3973951543777587447.Spec : Prop :=
   ∀ n, P3973951543777587447.a n = A274269 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P3973951543777587447.correct : P3973951543777587447.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A274269] [A274269.P3973951543777587447.a, A274269.P7971921253692867021.a] [A016897, A016897.P9287350145607759688.a]
 
 end A274269
 

@@ -98,6 +98,8 @@ import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.offset_window_closers_references
+import Tactics.Generated.unfold_grind
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
 import Tactics.common_recurrence
 import Tactics.generating_function
@@ -1508,6 +1510,10 @@ namespace A081114
 def P17656722922851524930.Spec : Prop :=
   ∀ n, P17656722922851524930.a n = A081114 n
 
+/-- Found by the tactic `unfold_grind`. -/
+theorem P17656722922851524930.correct : P17656722922851524930.Spec := by
+  sequence_tactic Tactics.unfold_grind [A081114] [A081114.P17656722922851524930.a, A081114.P7134338560427465069.a] []
+
 end A081114
 
 /-! ## A081114.P1753326430485106623
@@ -1696,6 +1702,10 @@ namespace A081115
 def P7175116095655967829.Spec : Prop :=
   ∀ n, P7175116095655967829.a n = A081115 (n + 3)
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P7175116095655967829.correct : P7175116095655967829.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A081115] [A081115.P7175116095655967829.a, A081115.P12324789555972598981.a] [A009056, A009056.P17290872681499510919.a, A024702, A024702.P4190128006520251285.a, A001248, A001248.P16278241061688229202.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a]
+
 end A081115
 
 /-! ## A081115.P2116396411347926541
@@ -1718,6 +1728,10 @@ namespace A081115
 /-- `A024702(A000027(n+3))+A024702(n+3)` -/
 def P2116396411347926541.Spec : Prop :=
   ∀ n, P2116396411347926541.a n = A081115 (n + 3)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P2116396411347926541.correct : P2116396411347926541.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A081115] [A081115.P2116396411347926541.a, A081115.P12324789555972598981.a] [A000027, A000027.P10331202704469894836.a, A024702, A024702.P4190128006520251285.a, A001248, A001248.P16278241061688229202.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a]
 
 end A081115
 

@@ -108,6 +108,7 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.unfold_grind
 import Tactics.common_recurrence
 import Tactics.generating_function
 import Tactics.unfold_references
@@ -2061,6 +2062,10 @@ namespace A091523
 def P4181687061770687501.Spec : Prop :=
   ∀ n, P4181687061770687501.a n = A091523 (n + 1)
 
+/-- Found by the tactic `unfold_grind`. -/
+theorem P4181687061770687501.correct : P4181687061770687501.Spec := by
+  sequence_tactic Tactics.unfold_grind [A091523] [A091523.P4181687061770687501.a, A091523.P9169834996209670357.a] []
+
 end A091523
 
 /-! ## A091523.P6712057434417855040
@@ -2415,7 +2420,7 @@ end A091526.P13058798286871128258
 /-!
 # A091527: a(n) = ((3*n)!/n!^2)*(Gamma(1+n/2)/Gamma(1+3n/2)).
 
-The programs for A091527, the canonical program `A091527.P16700300424327959789` is in `Seq.B000.C016`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A091527 has offset 0).
+The programs for A091527, the canonical program `A091527.P16700300424327959789` is in `Seq.B000.C017`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A091527 has offset 0).
 
 The definition of A091527 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2447,7 +2452,7 @@ end A091527
 
 `∑{#}[n, 2^#*(-1)^(n-#)*C(3*n, #)*C(2*n-#, n)]`
 
-The canonical program, it is in `Seq.B000.C016`.
+The canonical program, it is in `Seq.B000.C017`.
 -/
 
 namespace A091527
@@ -3073,6 +3078,10 @@ namespace A091533
 /-- `T(row(n)-2, col(n)-2)+T(n-2,k-1)+T(n-2,k)+T(n-1,k-1)+T(n-1,k)` -/
 def P3722972970219532059.Spec : Prop :=
   ∀ n, (P3722972970219532059.a n : ℤ) = A091533 n
+
+/-- Found by the tactic `unfold_grind`. -/
+theorem P3722972970219532059.correct : P3722972970219532059.Spec := by
+  sequence_tactic Tactics.unfold_grind [A091533] [A091533.P3722972970219532059.a, A091533.P6947284197636788157.a] []
 
 end A091533
 

@@ -102,6 +102,8 @@ import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
+import Tactics.Generated.unfold_grind
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.window7_closers_references
 import Tactics.common_recurrence
 import Tactics.generating_function
@@ -4740,7 +4742,7 @@ end A100441
 /-!
 # A100442: Binomial transform of A003418.
 
-The programs for A100442, the canonical program `A100442.P2002750041429877398` is in `Seq.B001.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A100442 has offset 1).
+The programs for A100442, the canonical program `A100442.P2002750041429877398` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A100442 has offset 1).
 
 The definition of A100442 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4749,7 +4751,7 @@ The definition of A100442 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{#}[n, C(n, #)*A003418(#)]`
 
-The canonical program, it is in `Seq.B001.C004`.
+The canonical program, it is in `Seq.B001.C005`.
 -/
 
 namespace A100442
@@ -10470,6 +10472,10 @@ namespace A100479
 def P6349449676713233918.Spec : Prop :=
   ∀ n, P6349449676713233918.a n = A100479 (n + 1)
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P6349449676713233918.correct : P6349449676713233918.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A100479] [A100479.P6349449676713233918.f1, A100479.P6349449676713233918.a, A100479.P2671842593850112912.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A092949, A092949.P1382492647621219255.a, A001043, A001043.P18269783162673735460.a]
+
 end A100479
 
 /-! ## A100479.P15411093595574850607
@@ -10573,6 +10579,10 @@ namespace A100479
 /-- `A031215(n+1)+A000040(Δ[n²])` -/
 def P10565450967567778497.Spec : Prop :=
   ∀ n, P10565450967567778497.a n = A100479 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P10565450967567778497.correct : P10565450967567778497.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A100479] [A100479.P10565450967567778497.f1, A100479.P10565450967567778497.a, A100479.P2671842593850112912.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A031215, A031215.P2952175553723239727.a]
 
 end A100479
 
@@ -11459,6 +11469,10 @@ namespace A100484
 /-- `4*A000040(2*n-(n-1))/2` -/
 def P15095812684403868062.Spec : Prop :=
   ∀ n, P15095812684403868062.a n = (A100484 (n + 1) : ℚ)
+
+/-- Found by the tactic `unfold_grind`. -/
+theorem P15095812684403868062.correct : P15095812684403868062.Spec := by
+  sequence_tactic Tactics.unfold_grind [A100484] [A100484.P15095812684403868062.a, A100484.P9678625670825099636.a] []
 
 end A100484
 

@@ -100,6 +100,7 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
+import Tactics.Generated.unfold_grind
 import Tactics.Generated.unfold_norm_num
 import Tactics.generating_function
 import Tactics.recursion_induction
@@ -2693,6 +2694,10 @@ namespace A332519
 /-- `C(2, n+3)+2*(n+3)*2*n` -/
 def P16951747029962193974.Spec : Prop :=
   ∀ n, (P16951747029962193974.a n : ℤ) = A332519 (n + 1)
+
+/-- Found by the tactic `unfold_grind`. -/
+theorem P16951747029962193974.correct : P16951747029962193974.Spec := by
+  sequence_tactic Tactics.unfold_grind [A332519] [A332519.P16951747029962193974.a, A332519.P9314449579044910661.a] []
 
 end A332519
 

@@ -7,6 +7,34 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A155485.P13165791325738127953
+
+`10*a(n-1)-29*a(n-2)+20*a(n-3)` with `a(0)=1, a(1)=4, a(2)=20`
+-/
+
+namespace A155485.P13165791325738127953
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 4, 20] fun n a =>
+  10 * a (n - 1) - 29 * a (n - 2) + 20 * a (n - 3)
+
+end
+
+end A155485.P13165791325738127953
+
+noncomputable section
+
+/-- A155485: a(n) = 5^n + (1 - 4^n)/3.
+
+Offset 0, canonical program `A155485.P13165791325738127953`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `5^n+(1-4^n)/3` (program `A155485.P14130377741631838043`, by `A155485.P14130377741631838043.correct`). Lean does not check the parsing of the name. -/
+def A155485 (n : ℕ) : ℤ :=
+  A155485.P13165791325738127953.a n
+
+end
+
+/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `5^n+(1-4^n)/3` (program `A155485.P14130377741631838043`, by `A155485.P14130377741631838043.correct`). Lean does not check the parsing of the name. -/
+def A155485.provenance : SequenceMachineLib.Provenance := .verified
+
 /-! ## A155495.P18062586001763959282
 
 `C(2*row(n), 2*col(n))*C(row(n), col(n))`
@@ -29411,32 +29439,4 @@ end
 
 /-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(9^(n+1)-(-7)^(n+1))/(9--7)` (program `A160958.P5970874530762025822`, by `A160958.P5970874530762025822.correct`). Lean does not check the parsing of the name. -/
 def A160958.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A160967.P11809245442451189837
-
-`ogf((x+2x^2+4x^3-2x^5-4x^6)/(1-5x^3+4x^6))`
--/
-
-namespace A160967.P11809245442451189837
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 1, 2, 4, 0, -2, -4] [1, 0, 0, -5, 0, 0, 4] n
-
-end
-
-end A160967.P11809245442451189837
-
-noncomputable section
-
-/-- A160967: Numbers of the form (4^k - 1)/3 or 2^k.
-
-Offset 0, canonical program `A160967.P11809245442451189837`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A160967 (n : ℕ) : ℤ :=
-  A160967.P11809245442451189837.a n
-
-end
-
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A160967.provenance : SequenceMachineLib.Provenance := .assumedProven
 

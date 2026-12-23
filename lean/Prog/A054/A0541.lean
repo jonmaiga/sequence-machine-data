@@ -113,6 +113,7 @@ import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
+import Tactics.Generated.unfold_grind
 import Tactics.Generated.unfold_ring
 import Tactics.Generated.window7_closers_references
 import Tactics.common_recurrence
@@ -6010,6 +6011,10 @@ namespace A054128
 /-- `a(n-1)+∑[∑[n+1]]+a(n-1)` -/
 def P1119902114724785452.Spec : Prop :=
   ∀ n, (P1119902114724785452.a n : ℤ) = A054128 (n + 2)
+
+/-- Found by the tactic `unfold_grind`. -/
+theorem P1119902114724785452.correct : P1119902114724785452.Spec := by
+  sequence_tactic Tactics.unfold_grind [A054128] [A054128.P1119902114724785452.f2, A054128.P1119902114724785452.f1, A054128.P1119902114724785452.a, A054128.P16084728482185443017.f2, A054128.P16084728482185443017.f1, A054128.P16084728482185443017.a] []
 
 end A054128
 
