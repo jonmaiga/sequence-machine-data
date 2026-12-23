@@ -1,4 +1,4 @@
-# Who contributed the hand-written proofs: file, GitHub login, GitHub user id, pull request (empty without one), date of the merge, the theorems it added. Written by scripts/proofintake.py.
+# Who contributed the hand-written proofs and tactics: file, GitHub login, GitHub user id, pull request (empty without one), date of the merge, the theorems it added. Written by scripts/proofintake.py.
 Proof/A000/A000002.lean	jonmaiga	54817785	6	2026-10-29	A000002.anchor
 Proof/A000/A000002/Facts.lean	jonmaiga	54817785	6	2026-10-29	
 Proof/A156/A156253.lean	jonmaiga	54817785	6	2026-10-29	A156253.anchor
@@ -4133,3 +4133,5 @@ Tactics/keepers_merged_references.tactic	McCune1	35783409	25	2026-12-17
 Tactics/window7_closers_references.tactic	McCune1	35783409	26	2026-12-18	
 Tactics/offset_window_closers_references.tactic	McCune1	35783409	26	2026-12-18	
 Tactics/offset_window_closers.tactic	McCune1	35783409	26	2026-12-18	
+Tactics/unfold_grind.tactic	McCune1	35783409	33	2026-12-22	
+Tactics/unfold_grind_references.tactic	McCune1	35783409	33	2026-12-22	
