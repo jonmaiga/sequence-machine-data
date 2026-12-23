@@ -156,7 +156,8 @@ Compiling a Lean file can run code, so a proof file may contain only these comma
 - `set_option maxHeartbeats <n> in` before a theorem that needs more than 400000.
 
 Nothing else is allowed, e.g. `sorry`, `axiom`, `native_decide` (plain `decide` is fine), a `def` that is not
-`private`, `instance`, `@[simp]`, `macro`, `variable`, `section` or `#eval`.
+`private`, `instance`, `@[simp]`, `macro`, `variable`, `section` or `#eval`. Nor is a search tactic, `exact?`,
+`apply?`, `rw?`, `rw_search` or `observe`: write the step that it prints, "Try this: ...".
 
 Indent the other lines of a command. A doc comment or an `open ... in` goes on its own line, above its theorem. The
 [text check](#before-you-open-a-pull-request) has a few more rules, and names the line and the problem.

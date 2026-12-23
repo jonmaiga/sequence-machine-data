@@ -100,6 +100,9 @@ RULES.update((word, rule) for rule, words in (
     ('No `axiom`', 'axiom'),
     ('No `native_decide` (plain `decide` is fine)',
      'native_decide native bv_decide ofReduceBool ofReduceNat trustCompiler'),
+    # They search Mathlib again in every build, slowly and with many threads, and can find another step after an
+    # upgrade. Not `hint`, a name of hypotheses (`hint : 0 < n`).
+    ('No search tactic: write the step it prints, "Try this: ..."', 'exact? apply? rw? rw_search observe observe?'),
     # The last four are the first part of a name, e.g. `IO.Process.run` or `open Lean`.
     (RUNS_CODE, 'run_cmd run_elab run_meta run_tac run_tacq run_conv by_elab by_elabq eval% include_str idbg trace '
                 'success_if_fail_with_msg mk_rpc_widget% with_panel_widgets plausible polyrith '

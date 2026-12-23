@@ -126,6 +126,10 @@ PASS = {
         private theorem t (l : List ℕ) (h : l.prefix = l) : Matrix.trace (1 : Matrix (Fin 1) (Fin 1) ℤ) = 1 := by
           simp [Matrix.trace]
         ''',
+    'hint as a name': '''
+        private theorem t (n : ℕ) (hint : 0 < n) : 0 < n := by
+          first | exact hint | omega
+        ''',
 }
 
 # name -> (path, text)
@@ -164,6 +168,11 @@ FAIL = {
     'sorry after a bullet': ('private theorem t : 1 = 2 := by\n  .sorry\n', ['No `sorry`']),
     'sorry after a number': ('private def c : ℕ := 1sorry\n', ['No `sorry`']),
     'sorry after a lambda': ('private theorem t : True := by\n  exact λsorry\n', ['No `sorry`']),
+    'exact? as a fallback': ('private theorem t : True := by\n  first | trivial | exact?\n', ['No search tactic']),
+    'apply?': ('private theorem t : True := by\n  apply?\n', ['No search tactic']),
+    'rw? after a bullet': ('private theorem t (n : ℕ) : n + 0 = n := by\n  .rw?\n', ['No search tactic']),
+    'rw_search': ('private theorem t (n : ℕ) : n + 0 = n := by\n  rw_search\n', ['No search tactic']),
+    'observe': ('private theorem t : True := by\n  observe h : True\n  exact h\n', ['No search tactic']),
     'by_elab': ('private theorem t : True := by_elab do\n  return x\n', ['Nothing that runs code']),
     'run_tac after a bullet': ('private theorem t : True := by\n  .run_tac (pure ())\n', ['Nothing that runs code']),
     'eval%': ('private def c : ℕ := eval% 1\n', ['Nothing that runs code']),
