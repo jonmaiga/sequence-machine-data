@@ -95,6 +95,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.window7_closers_references
 
 set_option linter.unusedSimpArgs false
@@ -5490,6 +5491,10 @@ namespace A009177
 /-- `lt[3, A256452(n+1)]+1` -/
 def P254942611300511507.Spec : Prop :=
   ∀ n, (P254942611300511507.a n : ℤ) = A009177 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P254942611300511507.correct : P254942611300511507.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A009177] [A009177.P254942611300511507.f1, A009177.P254942611300511507.f2, A009177.P254942611300511507.a, A009177.P7792570887173754101.f1, A009177.P7792570887173754101.f2, A009177.P7792570887173754101.a] [A046080, A046080.P16111352627053334427.a, A256452, A256452.P9976460767317744789.a, A063014, A063014.P2435970929241132637.a, A000161, A000161.P12733227588245460575.f1, A000161.P12733227588245460575.f2, A000161.P12733227588245460575.a, A063725, A063725.P16120519344882003695.a]
 
 end A009177
 

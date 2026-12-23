@@ -7,6 +7,40 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A072586.P1593351019713305712
+
+`∑[∏{e}[1+n, #%2]]-1`
+-/
+
+namespace A072586.P1593351019713305712
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  1 + n
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∏ p ∈ Nat.primeFactors (f2 n), Nat.factorization (f2 n) p % 2
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ) - 1
+
+end
+
+end A072586.P1593351019713305712
+
+noncomputable section
+
+/-- A072586: Number of numbers <= n having prime factors with odd exponents only.
+
+Offset 1, canonical program `A072586.P1593351019713305712`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+def A072586 (n : ℕ) : ℤ :=
+  A072586.P1593351019713305712.a (n - 1)
+
+end
+
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+def A072586.provenance : SequenceMachineLib.Provenance := .conjectured
+
 /-! ## A072590.P13918242876786338671
 
 `(col(n)+1)^(row(n)-col(n))*(row(n)-col(n)+1)^col(n)`
@@ -29439,32 +29473,4 @@ end
 
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A078919.provenance : SequenceMachineLib.Provenance := .assumedProven
-
-/-! ## A078921.P12951957102178765924
-
-`T(n-1,k-1)+(T(n-1,k-1)+row(n)*T(n-2,k-1)-T(n-1,k))*row(n)` with `a(0)=1`
--/
-
-namespace A078921.P12951957102178765924
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  SequenceMachineLib.triUpLeft a n + (SequenceMachineLib.triUpLeft a n + (SequenceMachineLib.triRow n : ℤ) * SequenceMachineLib.triUp2Left a n - SequenceMachineLib.triUp a n) * (SequenceMachineLib.triRow n : ℤ)
-
-end
-
-end A078921.P12951957102178765924
-
-noncomputable section
-
-/-- A078921: Signed variant of A077012.
-
-Offset 1, canonical program `A078921.P12951957102178765924`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2476 terms. -/
-def A078921 (n : ℕ) : ℤ :=
-  A078921.P12951957102178765924.a (n - 1)
-
-end
-
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2476 terms. -/
-def A078921.provenance : SequenceMachineLib.Provenance := .conjectured
 

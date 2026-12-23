@@ -43,6 +43,34 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A395585.P1910700753436105600
+
+`A080081(a(n-1)+a(n-2))` with `a(0)=0, a(1)=1`
+-/
+
+namespace A395585.P1910700753436105600
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [0, 1] fun n a =>
+  A080081 (a (n - 1) + a (n - 2)).toNat
+
+end
+
+end A395585.P1910700753436105600
+
+noncomputable section
+
+/-- A395585: a(n) = floor(r*(a(n-1) + a(n-2))), a(0) = 0, a(1) = 1 and r = (3 + sqrt(13))/2.
+
+Offset 0, canonical program `A395585.P1910700753436105600`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A395585 (n : ℕ) : ℤ :=
+  A395585.P1910700753436105600.a n
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A395585.provenance : SequenceMachineLib.Provenance := .assumedProven
+
 /-! ## A395586.P13069080438315574656
 
 `A004976(a(n-1)+a(n-2))` with `a(0)=0, a(1)=1`

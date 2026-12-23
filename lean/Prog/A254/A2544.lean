@@ -81,6 +81,7 @@ import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
 import Tactics.Generated.window7_closers_references
 import Tactics.common_recurrence
@@ -3853,6 +3854,10 @@ namespace A254463
 def P14648709611638023555.Spec : Prop :=
   ∀ n, P14648709611638023555.a n = A254463 n
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P14648709611638023555.correct : P14648709611638023555.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A254463] [A254463.P14648709611638023555.a, A254463.P7377881334045121171.a] [A254145, A254145.P1687355752389577353.a, A254464, A254464.P2241084014738837999.a, A001554, A001554.P2025650633643354615.a, A254144, A254144.P2458627174334544638.a]
+
 end A254463
 
 /-! ## A254463.P4301426277575976718
@@ -4061,6 +4066,10 @@ namespace A254465
 def P7061630936746122901.Spec : Prop :=
   ∀ n, P7061630936746122901.a n = A254465 n
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P7061630936746122901.correct : P7061630936746122901.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A254465] [A254465.P7061630936746122901.a, A254465.P2742439347687762003.a] [A254370, A254370.P3940876685834326084.a, A254467, A254467.P1536968296623787480.a]
+
 end A254465
 
 /-! ## A254465.P17615177584747119722
@@ -4083,6 +4092,10 @@ namespace A254465
 /-- `abs(A254464(n)-A254466(n))` -/
 def P17615177584747119722.Spec : Prop :=
   ∀ n, P17615177584747119722.a n = A254465 n
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P17615177584747119722.correct : P17615177584747119722.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A254465] [A254465.P17615177584747119722.a, A254465.P2742439347687762003.a] [A254464, A254464.P2241084014738837999.a, A254466, A254466.P1393730528840118816.a, A254145, A254145.P1687355752389577353.a, A254463, A254463.P7377881334045121171.a, A001554, A001554.P2025650633643354615.a, A254144, A254144.P2458627174334544638.a]
 
 end A254465
 

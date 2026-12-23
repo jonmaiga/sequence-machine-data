@@ -68,34 +68,6 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
-/-! ## A355820.P7793470395050703864
-
-`A010051(A355442(n+1)+1)`
--/
-
-namespace A355820.P7793470395050703864
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A010051 (A355442 (n + 1) + 1).toNat
-
-end
-
-end A355820.P7793470395050703864
-
-noncomputable section
-
-/-- A355820: a(n) = 1 if A003961(n) and A276086(n) are relatively prime, otherwise 0, where A003961 is fully multiplicative with a(p) = nextprime(p), and A276086 is primorial base exp-function.
-
-Offset 1, canonical program `A355820.P7793470395050703864`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
-def A355820 (n : ℕ) : ℤ :=
-  A355820.P7793470395050703864.a (n - 1)
-
-end
-
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
-def A355820.provenance : SequenceMachineLib.Provenance := .conjectured
-
 /-! ## A355941.P5058088448507230669
 
 `eq[1, A355940(n+1)]+1`

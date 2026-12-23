@@ -8342,7 +8342,7 @@ end A214083
 /-!
 # A214085: a(n) = n^2 * (n^4 - n^2 + n + 1) / 2.
 
-The programs for A214085, the canonical program `A214085.P17617720581655178654` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A214085 has offset 0).
+The programs for A214085, the canonical program `A214085.P17617720581655178654` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A214085 has offset 0).
 
 The definition of A214085 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `n²*(n^4-n²+n+1)/2` (program `A214085.P5899691546438209614`, by `A214085.P5899691546438209614.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -8403,7 +8403,7 @@ end A214085
 
 `n*A000217(n)*A100104(n)`
 
-The canonical program, it is in `Seq.B001.C009`.
+The canonical program, it is in `Seq.B001.C010`.
 -/
 
 namespace A214085

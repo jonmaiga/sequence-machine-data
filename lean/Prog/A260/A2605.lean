@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -87,6 +88,11 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.unfold_grind_references
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A260500: Number of (n+2)X(7+2) 0..1 arrays with each 3X3 subblock having clockwise perimeter pattern 00000001 00000011 or 00001011.
@@ -1387,6 +1393,10 @@ namespace A260516
 /-- `A052343(6*n+4)` -/
 def P14872646327761852610.Spec : Prop :=
   ∀ n, P14872646327761852610.a n = A260516 n
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P14872646327761852610.correct : P14872646327761852610.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A260516] [A260516.P14872646327761852610.a, A260516.P12748464856549383251.f1, A260516.P12748464856549383251.a] [A052343, A052343.P15911122501402458117.a, A121444, A121444.P10718778416213000801.a, A008441, A008441.P257068461411472066.a, A002654, A002654.P11574922253888480122.a, A001826, A001826.P1518250824516108745.a, A001842, A001842.P7159875081872045936.f1, A001842.P7159875081872045936.a]
 
 end A260516
 

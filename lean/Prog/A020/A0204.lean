@@ -83,6 +83,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.unfold_grind
 import Tactics.common_recurrence
 import Tactics.generating_function
 import Tactics.unfold_references
@@ -11457,6 +11458,10 @@ namespace A020474
 /-- `T(n-1,k-1)+T(n-2,k-1)+T(n,k-1)` -/
 def P4684345960564426687.Spec : Prop :=
   ∀ n, (P4684345960564426687.a n : ℤ) = A020474 (n + 2)
+
+/-- Found by the tactic `unfold_grind`. -/
+theorem P4684345960564426687.correct : P4684345960564426687.Spec := by
+  sequence_tactic Tactics.unfold_grind [A020474] [A020474.P4684345960564426687.a, A020474.P5085270409840467133.a] []
 
 end A020474
 

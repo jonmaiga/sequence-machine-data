@@ -2699,6 +2699,34 @@ end
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A082895.provenance : SequenceMachineLib.Provenance := .assumedProven
 
+/-! ## A082898.P2526395434830994409
+
+`floor((floor((n+1)/2)+A000203(n+1))/(n+1))`
+-/
+
+namespace A082898.P2526395434830994409
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ⌊(⌊(n + 1 : ℚ) / 2⌋ + A000203 (n + 1) : ℚ) / (n + 1 : ℚ)⌋
+
+end
+
+end A082898.P2526395434830994409
+
+noncomputable section
+
+/-- A082898: a(n) = A082895(n)/n, where A082895(n) is the closest number to sigma(n) which is divisible by n.
+
+Offset 1, canonical program `A082898.P2526395434830994409`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A082898 (n : ℕ) : ℤ :=
+  A082898.P2526395434830994409.a (n - 1)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A082898.provenance : SequenceMachineLib.Provenance := .assumedProven
+
 /-! ## A082900.P11596540829630664572
 
 `A082894(n+1)-A000079(n+1)`
@@ -29459,35 +29487,4 @@ end
 
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A100430.provenance : SequenceMachineLib.Provenance := .assumedProven
-
-/-! ## A100442.P2002750041429877398
-
-`∑{#}[n, C(n, #)*A003418(#)]`
--/
-
-namespace A100442.P2002750041429877398
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1), (Nat.choose n k : ℤ) * A003418 k
-
-end
-
-end A100442.P2002750041429877398
-
-noncomputable section
-
-/-- A100442: Binomial transform of A003418.
-
-Offset 1, canonical program `A100442.P2002750041429877398`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A100442 (n : ℕ) : ℤ :=
-  A100442.P2002750041429877398.a (n - 1)
-
-end
-
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A100442.provenance : SequenceMachineLib.Provenance := .assumedProven
 

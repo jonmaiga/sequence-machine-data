@@ -106,6 +106,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_norm_num
 import Tactics.Generated.unfold_ring
 import Tactics.generating_function
@@ -3630,6 +3631,10 @@ namespace A239937
 /-- `lt[Δ[∑{digits}[A000290(n), #]]+n, n]` -/
 def P5405944257159121676.Spec : Prop :=
   ∀ n, (P5405944257159121676.a n : ℤ) = A239937 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P5405944257159121676.correct : P5405944257159121676.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A239937] [A239937.P5405944257159121676.f3, A239937.P5405944257159121676.f2, A239937.P5405944257159121676.f1, A239937.P5405944257159121676.f4, A239937.P5405944257159121676.a, A239937.P16644113360716350106.f2, A239937.P16644113360716350106.f1, A239937.P16644113360716350106.f3, A239937.P16644113360716350106.a] [A000290, A000290.P12206242496348924484.a, A004159, A004159.P12894520007403696170.a, A007953, A007953.P17470406891730602483.f1, A007953.P17470406891730602483.a]
 
 end A239937
 

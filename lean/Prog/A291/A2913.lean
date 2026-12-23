@@ -96,6 +96,8 @@ import Seq.Opaque.C023
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers_references
+import Tactics.Generated.unfold_grind
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.window7_closers_references
 import Tactics.common_recurrence
 import Tactics.generating_function
@@ -417,6 +419,10 @@ namespace A291305
 /-- `2-gcd(5, n+2)+n` -/
 def P15283950032533278296.Spec : Prop :=
   ∀ n, P15283950032533278296.a n = A291305 (n + 2)
+
+/-- Found by the tactic `unfold_grind`. -/
+theorem P15283950032533278296.correct : P15283950032533278296.Spec := by
+  sequence_tactic Tactics.unfold_grind [A291305] [A291305.P15283950032533278296.a, A291305.P16910456210232867540.a] []
 
 end A291305
 
@@ -836,6 +842,10 @@ namespace A291306
 def P3390754133995630269.Spec : Prop :=
   ∀ n, P3390754133995630269.a n = A291306 (n + 2)
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P3390754133995630269.correct : P3390754133995630269.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A291306] [A291306.P3390754133995630269.a, A291306.P2030825225721977624.a] [A089128, A089128.P9470867573708518153.a]
+
 end A291306
 
 /-! ## A291306.P12609987801102458163
@@ -858,6 +868,10 @@ namespace A291306
 /-- `2-gcd(6, n+2)+n` -/
 def P12609987801102458163.Spec : Prop :=
   ∀ n, P12609987801102458163.a n = A291306 (n + 2)
+
+/-- Found by the tactic `unfold_grind`. -/
+theorem P12609987801102458163.correct : P12609987801102458163.Spec := by
+  sequence_tactic Tactics.unfold_grind [A291306] [A291306.P12609987801102458163.a, A291306.P2030825225721977624.a] []
 
 end A291306
 
@@ -3118,6 +3132,10 @@ namespace A291330
 /-- `2-gcd(4, n+2)+n` -/
 def P980018341329662973.Spec : Prop :=
   ∀ n, P980018341329662973.a n = A291330 (n + 2)
+
+/-- Found by the tactic `unfold_grind`. -/
+theorem P980018341329662973.correct : P980018341329662973.Spec := by
+  sequence_tactic Tactics.unfold_grind [A291330] [A291330.P980018341329662973.a, A291330.P8581692806595276126.a] []
 
 end A291330
 

@@ -3264,6 +3264,37 @@ end
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A061079.provenance : SequenceMachineLib.Provenance := .assumedProven
 
+/-! ## A061082.P136465671940555927
+
+`∏{digits}[(n+1)², floor(#/10)+10]+1+n`
+-/
+
+namespace A061082.P136465671940555927
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  (n + 1) ^ 2
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ((SequenceMachineLib.digits10 (f1 n)).map fun (x : ℕ) => ⌊(x : ℚ) / 10⌋ + 10).prod + 1 + (n : ℤ)
+
+end
+
+end A061082.P136465671940555927
+
+noncomputable section
+
+/-- A061082: a(n) = A053061(n)/n.
+
+Offset 1, canonical program `A061082.P136465671940555927`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A053061, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A061082 (n : ℕ) : ℤ :=
+  A061082.P136465671940555927.a (n - 1)
+
+end
+
+/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A053061, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A061082.provenance : SequenceMachineLib.Provenance := .conditional
+
 /-! ## A061084.P3983370791363787033
 
 `a(n-2)-a(n-1)` with `a(0)=1, a(1)=2`
@@ -28932,35 +28963,4 @@ end
 
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A066107.provenance : SequenceMachineLib.Provenance := .assumedProven
-
-/-! ## A066108.P9774578590225607741
-
-`∑{d}[n+1, (n+1)^#]`
--/
-
-namespace A066108.P9774578590225607741
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f1 n), (n + 1) ^ d
-
-end
-
-end A066108.P9774578590225607741
-
-noncomputable section
-
-/-- A066108: Sum n^d over all divisors of n.
-
-Offset 1, canonical program `A066108.P9774578590225607741`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A066108 (n : ℕ) : ℤ :=
-  (A066108.P9774578590225607741.a (n - 1) : ℤ)
-
-end
-
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A066108.provenance : SequenceMachineLib.Provenance := .assumedProven
 

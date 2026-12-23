@@ -60,6 +60,34 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A287132.P3849054294059386704
+
+`and(A287193(n), A288763(n))`
+-/
+
+namespace A287132.P3849054294059386704
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A287193 n) (A288763 n)
+
+end
+
+end A287132.P3849054294059386704
+
+noncomputable section
+
+/-- A287132: Decimal representation of the diagonal from the origin to the corner of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 245", based on the 5-celled von Neumann neighborhood.
+
+Offset 0, canonical program `A287132.P3849054294059386704`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 332 terms. -/
+def A287132 (n : ℕ) : ℤ :=
+  A287132.P3849054294059386704.a n
+
+end
+
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 332 terms. -/
+def A287132.provenance : SequenceMachineLib.Provenance := .conjectured
+
 /-! ## A287190.P14141146628365090120
 
 `A094026(and(A267352(n), A287192(n)))`
@@ -29319,35 +29347,4 @@ end
 
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A322185.provenance : SequenceMachineLib.Provenance := .assumedProven
-
-/-! ## A322187.P1965569117878174367
-
-`∑{d}[n+1, A001700(#-1)*A193356((n+1)/#)]`
--/
-
-namespace A322187.P1965569117878174367
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f1 n), A001700 (d - 1) * A193356 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (d : ℚ))).toNat
-
-end
-
-end A322187.P1965569117878174367
-
-noncomputable section
-
-/-- A322187: a(n) is the coefficient of x^n*y^n/n in log( Product_{n>=1} 1/(1 - x^(2*n-1) - y^(2*n-1)) ), for n >= 1.
-
-Offset 1, canonical program `A322187.P1965569117878174367`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 168 terms. -/
-def A322187 (n : ℕ) : ℤ :=
-  A322187.P1965569117878174367.a (n - 1)
-
-end
-
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 168 terms. -/
-def A322187.provenance : SequenceMachineLib.Provenance := .conjectured
 

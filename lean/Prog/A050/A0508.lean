@@ -83,6 +83,8 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.unfold_grind
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
 import Tactics.unfold_references
 
@@ -3164,6 +3166,10 @@ namespace A050827
 def P18051223747697535034.Spec : Prop :=
   ∀ n, P18051223747697535034.a n = A050827 (n + 1)
 
+/-- Found by the tactic `unfold_grind`. -/
+theorem P18051223747697535034.correct : P18051223747697535034.Spec := by
+  sequence_tactic Tactics.unfold_grind [A050827] [A050827.P18051223747697535034.f1, A050827.P18051223747697535034.a, A050827.P13246253680963142184.a] []
+
 end A050827
 
 /-! ## A050827.P4793341862018968316
@@ -5306,6 +5312,10 @@ namespace A050874
 /-- `eq[6, A144078(n+1)]+1` -/
 def P6873372817023310212.Spec : Prop :=
   ∀ n, (P6873372817023310212.a n : ℤ) = A050874 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P6873372817023310212.correct : P6873372817023310212.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A050874] [A050874.P6873372817023310212.f1, A050874.P6873372817023310212.f2, A050874.P6873372817023310212.a, A050874.P14166334163977989316.f1, A050874.P14166334163977989316.f2, A050874.P14166334163977989316.a] [A037888, A037888.P3332479234474473082.a, A144078, A144078.P1958573956395147550.a, A000120, A000120.P2816527436160941581.a, A370427, A370427.P3544381458467413037.a, A005187, A005187.P3874015513960485494.a, A175298, A175298.P14996771315134995194.a, A055945, A055945.P5963763732554067333.a]
 
 end A050874
 

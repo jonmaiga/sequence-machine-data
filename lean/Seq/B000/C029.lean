@@ -7,6 +7,34 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A166568.P16558801445426639928
+
+`ogf((1+x-x^12-x^13)/(1-13x+90x^12-78x^13))`
+-/
+
+namespace A166568.P16558801445426639928
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1] [1, -13, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 90, -78] n
+
+end
+
+end A166568.P16558801445426639928
+
+noncomputable section
+
+/-- A166568: Number of reduced words of length n in Coxeter group on 14 generators S_i with relations (S_i)^2 = (S_i S_j)^12 = I.
+
+Offset 0, canonical program `A166568.P16558801445426639928`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A166568 (n : ℕ) : ℤ :=
+  A166568.P16558801445426639928.a n
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A166568.provenance : SequenceMachineLib.Provenance := .assumedProven
+
 /-! ## A166577.P9230009597429344105
 
 `ogf((1+6x+3x^2)/(1+2x))`
@@ -29275,32 +29303,4 @@ end
 
 /-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(10^(n+1)+11)/3` (program `A173766.P15425256230258195441`, by `A173766.P15425256230258195441.correct`). Lean does not check the parsing of the name. -/
 def A173766.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A173768.P6210835657355494694
-
-`10*a(n-1)+31` with `a(0)=1`
--/
-
-namespace A173768.P6210835657355494694
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
-  10 * a (n - 1) + 31
-
-end
-
-end A173768.P6210835657355494694
-
-noncomputable section
-
-/-- A173768: a(n) = (4*10^n - 31)/9.
-
-Offset 1, canonical program `A173768.P6210835657355494694`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(4*10^(n+1)-31)/9` (program `A173768.P471560561994814089`, by `A173768.P471560561994814089.correct`). Lean does not check the parsing of the name. -/
-def A173768 (n : ℕ) : ℤ :=
-  (A173768.P6210835657355494694.a (n - 1) : ℤ)
-
-end
-
-/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(4*10^(n+1)-31)/9` (program `A173768.P471560561994814089`, by `A173768.P471560561994814089.correct`). Lean does not check the parsing of the name. -/
-def A173768.provenance : SequenceMachineLib.Provenance := .verified
 

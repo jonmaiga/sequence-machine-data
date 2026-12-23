@@ -96,6 +96,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.unfold_grind_references
 import Tactics.common_recurrence
 import Tactics.generating_function
 import Tactics.generating_function_floor
@@ -13625,6 +13626,10 @@ namespace A008668
 /-- `∑[A161680(A008651(n)+1)]` -/
 def P673537457628509494.Spec : Prop :=
   ∀ n, P673537457628509494.a n = A008668 n
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P673537457628509494.correct : P673537457628509494.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A008668] [A008668.P673537457628509494.f1, A008668.P673537457628509494.a, A008668.P6497470992841632482.f1, A008668.P6497470992841632482.a] [A000217, A000217.P10269402890581615239.a, A008651, A008651.P9233125498369644846.a, A161680, A161680.P17206074215489759881.a]
 
 end A008668
 

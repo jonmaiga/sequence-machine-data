@@ -7,6 +7,34 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A173768.P6210835657355494694
+
+`10*a(n-1)+31` with `a(0)=1`
+-/
+
+namespace A173768.P6210835657355494694
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  10 * a (n - 1) + 31
+
+end
+
+end A173768.P6210835657355494694
+
+noncomputable section
+
+/-- A173768: a(n) = (4*10^n - 31)/9.
+
+Offset 1, canonical program `A173768.P6210835657355494694`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(4*10^(n+1)-31)/9` (program `A173768.P471560561994814089`, by `A173768.P471560561994814089.correct`). Lean does not check the parsing of the name. -/
+def A173768 (n : ℕ) : ℤ :=
+  (A173768.P6210835657355494694.a (n - 1) : ℤ)
+
+end
+
+/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(4*10^(n+1)-31)/9` (program `A173768.P471560561994814089`, by `A173768.P471560561994814089.correct`). Lean does not check the parsing of the name. -/
+def A173768.provenance : SequenceMachineLib.Provenance := .verified
+
 /-! ## A173770.P4367014816041693148
 
 `10*a(n-1)+13` with `a(0)=3`
@@ -29102,32 +29130,4 @@ end
 
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 167 terms. -/
 def A181278.provenance : SequenceMachineLib.Provenance := .conjectured
-
-/-! ## A181281.P10334692078892070540
-
-`(a(n-1)+4)%(n+1)+1` with `a(0)=1`
--/
-
-namespace A181281.P10334692078892070540
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
-  (a (n - 1) + 4) % (n + 1) + 1
-
-end
-
-end A181281.P10334692078892070540
-
-noncomputable section
-
-/-- A181281: A version of Josephus problem: a(n) is the surviving integer under the following elimination process. Arrange 1,2,3,...,n in a circle, increasing clockwise. Starting with i=1, delete the integer 4 places clockwise from i. Repeat, counting 4 places from the next undeleted integer, until only one integer remains.
-
-Offset 1, canonical program `A181281.P10334692078892070540`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A181281 (n : ℕ) : ℤ :=
-  (A181281.P10334692078892070540.a (n - 1) : ℤ)
-
-end
-
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A181281.provenance : SequenceMachineLib.Provenance := .assumedProven
 

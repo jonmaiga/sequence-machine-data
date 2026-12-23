@@ -1828,7 +1828,7 @@ end A368236
 /-!
 # A368237: Expansion of e.g.f. 1/(exp(-x) - 3*x).
 
-The programs for A368237, the canonical program `A368237.P13438900816003139407` is in `Seq.B000.C049`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A368237 has offset 0).
+The programs for A368237, the canonical program `A368237.P13438900816003139407` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A368237 has offset 0).
 
 The definition of A368237 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1837,7 +1837,7 @@ The definition of A368237 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `n!*∑{#}[n, 3^(n-#)*(n-#+1)^#/#!]`
 
-The canonical program, it is in `Seq.B000.C049`.
+The canonical program, it is in `Seq.B000.C050`.
 -/
 
 namespace A368237

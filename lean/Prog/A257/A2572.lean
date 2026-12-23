@@ -1354,7 +1354,7 @@ end A257212
 /-!
 # A257213: Least d>0 such that floor(n/d) = floor(n/(d+1)).
 
-The programs for A257213, the canonical program `A257213.P15189177021721227426` is in `Seq.B002.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A257213 has offset 0).
+The programs for A257213, the canonical program `A257213.P15189177021721227426` is in `Seq.B002.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A257213 has offset 0).
 
 The definition of A257213 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A232091, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -1363,7 +1363,7 @@ The definition of A257213 is `conditional`: the Lean definition is an OEIS formu
 
 `A259361(n)+1+floor(sqrt(A232091(n+1)-1-n+A079813(n+1))+A079813(n+1)/2)`
 
-The canonical program, it is in `Seq.B002.C006`.
+The canonical program, it is in `Seq.B002.C005`.
 -/
 
 namespace A257213

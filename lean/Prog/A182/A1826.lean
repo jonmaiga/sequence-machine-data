@@ -98,6 +98,7 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.offset_window_closers
+import Tactics.Generated.unfold_grind
 import Tactics.unfold_references
 
 set_option linter.unusedSimpArgs false
@@ -3839,6 +3840,10 @@ namespace A182640
 def P15062265537738588086.Spec : Prop :=
   ∀ n, P15062265537738588086.a n = A182640 n
 
+/-- Found by the tactic `unfold_grind`. -/
+theorem P15062265537738588086.correct : P15062265537738588086.Spec := by
+  sequence_tactic Tactics.unfold_grind [A182640] [A182640.P15062265537738588086.a, A182640.P2114174624957267665.a] []
+
 end A182640
 
 /-! ## A182640.P5743346419137976425
@@ -3861,6 +3866,10 @@ namespace A182640
 /-- `floor(n-a(n-1)/(1-ϕ))` -/
 def P5743346419137976425.Spec : Prop :=
   ∀ n, P5743346419137976425.a n = A182640 n
+
+/-- Found by the tactic `unfold_grind`. -/
+theorem P5743346419137976425.correct : P5743346419137976425.Spec := by
+  sequence_tactic Tactics.unfold_grind [A182640] [A182640.P5743346419137976425.a, A182640.P2114174624957267665.a] []
 
 end A182640
 
@@ -3907,6 +3916,10 @@ namespace A182640
 /-- `floor(2*n-(n-ϕ*a(n-1)))` -/
 def P13354851357639650752.Spec : Prop :=
   ∀ n, P13354851357639650752.a n = A182640 n
+
+/-- Found by the tactic `unfold_grind`. -/
+theorem P13354851357639650752.correct : P13354851357639650752.Spec := by
+  sequence_tactic Tactics.unfold_grind [A182640] [A182640.P13354851357639650752.a, A182640.P2114174624957267665.a] []
 
 end A182640
 

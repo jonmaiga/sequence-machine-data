@@ -101,6 +101,7 @@ import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.offset_window_closers_references
+import Tactics.Generated.unfold_grind_references
 import Tactics.generating_function
 import Tactics.recursion_induction
 import Tactics.unfold_references
@@ -3788,6 +3789,10 @@ namespace A155461
 def P3455939767149245119.Spec : Prop :=
   ∀ n, P3455939767149245119.a n = A155461 n
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P3455939767149245119.correct : P3455939767149245119.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A155461] [A155461.P3455939767149245119.a, A155461.P14304040504857833106.a] [A005563, A005563.P13300161655551567421.a, A020710, A020710.P12161966585787702209.a, A053742, A053742.P14573697314274550349.a]
+
 end A155461
 
 /-!
@@ -6437,7 +6442,7 @@ end A155483
 /-!
 # A155485: a(n) = 5^n + (1 - 4^n)/3.
 
-The programs for A155485, the canonical program `A155485.P13165791325738127953` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A155485 has offset 0).
+The programs for A155485, the canonical program `A155485.P13165791325738127953` is in `Seq.B000.C027`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A155485 has offset 0).
 
 The definition of A155485 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `5^n+(1-4^n)/3` (program `A155485.P14130377741631838043`, by `A155485.P14130377741631838043.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -6502,7 +6507,7 @@ end A155485
 
 `10*a(n-1)-29*a(n-2)+20*a(n-3)` with `a(0)=1, a(1)=4, a(2)=20`
 
-The canonical program, it is in `Seq.B000.C026`.
+The canonical program, it is in `Seq.B000.C027`.
 -/
 
 namespace A155485
@@ -9118,6 +9123,10 @@ namespace A155499
 /-- `abs(1-A322406(1+n))` -/
 def P8884837913624356620.Spec : Prop :=
   ∀ n, P8884837913624356620.a n = A155499 n
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P8884837913624356620.correct : P8884837913624356620.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A155499] [A155499.P8884837913624356620.a, A155499.P9547186083274687914.a] [A322406, A322406.P3130492305728550951.a]
 
 end A155499
 

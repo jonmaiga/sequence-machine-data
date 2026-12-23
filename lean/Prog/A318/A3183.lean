@@ -95,6 +95,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.unfold_grind_references
 import Tactics.generating_function
 import Tactics.unfold_references
 
@@ -8124,6 +8125,10 @@ namespace A318397
 /-- `A007318(n)*A117852(n)` -/
 def P214394410800916410.Spec : Prop :=
   ∀ n, P214394410800916410.a n = A318397 n
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P214394410800916410.correct : P214394410800916410.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A318397] [A318397.P214394410800916410.a, A318397.P14949350863624515228.a] [A007318, A007318.P11755526479805562006.a, A117852, A117852.P6678556264584360042.a, A000984, A000984.P7946844122574426130.a]
 
 end A318397
 

@@ -102,6 +102,7 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.window7_closers_references
 import Tactics.common_recurrence
 import Tactics.generating_function
@@ -2219,7 +2220,7 @@ end A074132
 /-!
 # A074133: Average of the n-th group, if positive integers are rearranged in groups of k=1,2,3,... numbers whose sum is a multiple of k.
 
-The programs for A074133, the canonical program `A074133.P15112670593807680285` is in `Seq.B002.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A074133 has offset 1).
+The programs for A074133, the canonical program `A074133.P12937287342913901643` is in `Seq.B001.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A074133 has offset 1).
 
 The definition of A074133 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A074132, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -2227,9 +2228,17 @@ The definition of A074133 is `conditional`: the Lean definition is an OEIS formu
 /-! ## A074133.P15112670593807680285
 
 `A074132(n+1)/(n+1)`
-
-The canonical program, it is in `Seq.B002.C001`.
 -/
+
+namespace A074133.P15112670593807680285
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A074132 (n + 1) : ℚ) / (n + 1 : ℚ)
+
+end
+
+end A074133.P15112670593807680285
 
 namespace A074133
 
@@ -2237,31 +2246,28 @@ namespace A074133
 def P15112670593807680285.Spec : Prop :=
   ∀ n, P15112670593807680285.a n = (A074133 (n + 1) : ℚ)
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P15112670593807680285.correct : P15112670593807680285.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A074133] [A074133.P15112670593807680285.a, A074133.P12937287342913901643.f1, A074133.P12937287342913901643.a] [A003188, A003188.P10544524695508875182.a, A074132, A074132.P6295191419457740670.f1, A074132.P6295191419457740670.a, A171960, A171960.P12186868564183238185.a]
+
 end A074133
 
 /-! ## A074133.P12937287342913901643
 
 `∑[n+A003188(A171960(n))%2]`
+
+The canonical program, it is in `Seq.B001.C003`.
 -/
-
-namespace A074133.P12937287342913901643
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n : ℤ) + Int.tmod (A003188 (A171960 n).toNat) 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A074133.P12937287342913901643
 
 namespace A074133
 
 /-- `∑[n+A003188(A171960(n))%2]` -/
 def P12937287342913901643.Spec : Prop :=
   ∀ n, P12937287342913901643.a n = A074133 (n + 1)
+
+theorem P12937287342913901643.correct : P12937287342913901643.Spec := by
+  intro n
+  simp only [A074133, Nat.add_sub_cancel]
 
 end A074133
 

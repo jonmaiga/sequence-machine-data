@@ -101,6 +101,8 @@ import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.unfold_grind
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
 import Tactics.generating_function
 import Tactics.recursion_induction
@@ -4827,6 +4829,10 @@ namespace A104859
 def P10596354480537995732.Spec : Prop :=
   ∀ n, P10596354480537995732.a n = (A104859 n : ℚ)
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P10596354480537995732.correct : P10596354480537995732.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A104859] [A104859.P10596354480537995732.f1, A104859.P10596354480537995732.a, A104859.P6965904932722830606.f1, A104859.P6965904932722830606.a] [A001764, A001764.P3774870437871613604.a, A174687, A174687.P9780258777249550525.a]
+
 end A104859
 
 /-! ## A104859.P1104685494403221264
@@ -6561,6 +6567,10 @@ namespace A104881
 /-- `1-(col(n)-row(n))*T(n-1,k-1)` -/
 def P2216448690233327539.Spec : Prop :=
   ∀ n, P2216448690233327539.a n = A104881 n
+
+/-- Found by the tactic `unfold_grind`. -/
+theorem P2216448690233327539.correct : P2216448690233327539.Spec := by
+  sequence_tactic Tactics.unfold_grind [A104881] [A104881.P2216448690233327539.a, A104881.P4226123150950224695.a] []
 
 end A104881
 

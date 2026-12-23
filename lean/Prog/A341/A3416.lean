@@ -113,6 +113,7 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.unfold_grind_references
 import Tactics.generating_function
 import Tactics.unfold_references
 
@@ -4326,7 +4327,7 @@ end A341618.P8811217030941265745
 /-!
 # A341619: Characteristic function of primitive nondeficient numbers (A006039): a(n) = 1 if proper multiples of n are all abundant, and proper divisors of n are all deficient, 0 otherwise.
 
-The programs for A341619, the canonical program `A341619.P17909477736440970559` is in `Seq.B004.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A341619 has offset 1).
+The programs for A341619, the canonical program `A341619.P17909477736440970559` is in `Seq.B004.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A341619 has offset 1).
 
 The definition of A341619 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -4424,7 +4425,7 @@ end A341619
 
 `A063524(A341620(1+n))`
 
-The canonical program, it is in `Seq.B004.C003`.
+The canonical program, it is in `Seq.B004.C004`.
 -/
 
 namespace A341619
@@ -6701,6 +6702,10 @@ namespace A341635
 /-- `∑{d}[n+1, A008683((n+1)/#)*A097945(#)]` -/
 def P1497864799097778259.Spec : Prop :=
   ∀ n, P1497864799097778259.a n = A341635 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P1497864799097778259.correct : P1497864799097778259.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A341635] [A341635.P1497864799097778259.f1, A341635.P1497864799097778259.a, A341635.P14743427826372901441.f1, A341635.P14743427826372901441.a] [A000010, A000010.P4673923239450215316.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A097945, A097945.P17891307065150780827.a, A003557, A003557.P6364735403900941810.a, A173557, A173557.P308518469657070908.f1, A173557.P308518469657070908.a, A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a]
 
 end A341635
 

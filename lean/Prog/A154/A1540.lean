@@ -42,6 +42,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
+import Tactics.Generated.unfold_grind_references
 import Tactics.common_recurrence
 import Tactics.generating_function
 
@@ -1059,6 +1060,10 @@ namespace A154028
 /-- `A057979(n)!*A000217(A057979(n+1))` -/
 def P6365049454219447431.Spec : Prop :=
   ∀ n, P6365049454219447431.a n = A154028 n
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P6365049454219447431.correct : P6365049454219447431.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A154028] [A154028.P6365049454219447431.a, A154028.P7192645698628401841.a] [A000217, A000217.P10269402890581615239.a, A057979, A057979.P16537735927241777837.a]
 
 end A154028
 

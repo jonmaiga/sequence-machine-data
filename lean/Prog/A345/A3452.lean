@@ -109,6 +109,7 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.unfold_grind_references
 import Tactics.unfold_references
 
 set_option linter.unusedSimpArgs false
@@ -5730,6 +5731,10 @@ namespace A345277
 def P17726045613671393718.Spec : Prop :=
   ∀ n, P17726045613671393718.a n = A345277 (n + 1)
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P17726045613671393718.correct : P17726045613671393718.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A345277] [A345277.P17726045613671393718.a, A345277.P15438253572757756747.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A031215, A031215.P2952175553723239727.a, A345069, A345069.P14863870966218806747.a]
+
 end A345277
 
 /-! ## A345277.P9601575515169030327
@@ -5776,6 +5781,10 @@ namespace A345277
 def P3877712825071096239.Spec : Prop :=
   ∀ n, P3877712825071096239.a n = A345277 (n + 1)
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P3877712825071096239.correct : P3877712825071096239.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A345277] [A345277.P3877712825071096239.a, A345277.P15438253572757756747.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A345069, A345069.P14863870966218806747.a]
+
 end A345277
 
 /-! ## A345277.P4126988922625076923
@@ -5821,6 +5830,10 @@ namespace A345277
 /-- `A034961(2*(n+1))+A031165(2*n+3)` -/
 def P14906771523707898286.Spec : Prop :=
   ∀ n, P14906771523707898286.a n = A345277 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P14906771523707898286.correct : P14906771523707898286.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A345277] [A345277.P14906771523707898286.a, A345277.P15438253572757756747.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A031165, A031165.P11271458498397254626.a, A034961, A034961.P9480249767911558173.a, A001043, A001043.P18269783162673735460.a]
 
 end A345277
 

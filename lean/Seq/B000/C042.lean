@@ -7,6 +7,34 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A273312.P7603145436069608143
+
+`a(n-1)+a(n-2)-a(n-3)` with `a(0)=3, a(1)=13, a(2)=23, a(3)=33, a(4)=39`
+-/
+
+namespace A273312.P7603145436069608143
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [3, 13, 23, 33, 39] fun n a =>
+  a (n - 1) + a (n - 2) - a (n - 3)
+
+end
+
+end A273312.P7603145436069608143
+
+noncomputable section
+
+/-- A273312: First differences of number of active (ON, black) cells in n-th stage of growth of two-dimensional cellular automaton defined by "Rule 641", based on the 5-celled von Neumann neighborhood.
+
+Offset 0, canonical program `A273312.P7603145436069608143`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2748 terms. -/
+def A273312 (n : ℕ) : ℤ :=
+  A273312.P7603145436069608143.a n
+
+end
+
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2748 terms. -/
+def A273312.provenance : SequenceMachineLib.Provenance := .conjectured
+
 /-! ## A273313.P15542650037905279331
 
 `7*a(n-1)-14*a(n-2)+8*a(n-3)` with `a(0)=1, a(1)=5, a(2)=41, a(3)=217, a(4)=953`
@@ -28978,32 +29006,4 @@ end
 
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
 def A282050.provenance : SequenceMachineLib.Provenance := .conjectured
-
-/-! ## A282051.P15460662354380910423
-
-`ogf((2-2x+x^2-14x^3+8x^4)/(1-8x+11x^2-20x^3+24x^4-8x^5))`
--/
-
-namespace A282051.P15460662354380910423
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [2, -2, 1, -14, 8] [1, -8, 11, -20, 24, -8] n
-
-end
-
-end A282051.P15460662354380910423
-
-noncomputable section
-
-/-- A282051: Number of n X 2 0..2 arrays with no element unequal to more than four of its king-move neighbors and with new values introduced in order 0 sequentially upwards.
-
-Offset 1, canonical program `A282051.P15460662354380910423`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 121 terms. -/
-def A282051 (n : ℕ) : ℤ :=
-  A282051.P15460662354380910423.a (n - 1)
-
-end
-
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 121 terms. -/
-def A282051.provenance : SequenceMachineLib.Provenance := .conjectured
 

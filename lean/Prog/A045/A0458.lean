@@ -102,6 +102,7 @@ import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
 import Tactics.Generated.window7_closers_references
 import Tactics.common_recurrence
@@ -2150,6 +2151,10 @@ namespace A045819
 def P531252171438011242.Spec : Prop :=
   ∀ n, (P531252171438011242.a n : ℤ) = A045819 n
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P531252171438011242.correct : P531252171438011242.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A045819] [A045819.P531252171438011242.f2, A045819.P531252171438011242.f1, A045819.P531252171438011242.a, A045819.P6609454256046327521.a] [A045823, A045823.P3227652217665239969.a, A001158, A001158.P5142498491642488153.f1, A001158.P5142498491642488153.a]
+
 end A045819
 
 /-! ## A045819.P13479093190433972015
@@ -2210,6 +2215,10 @@ namespace A045819
 /-- `∑{d}[Δ[n²], #^3]+∑{d}[Δ[n²], #^3]` -/
 def P1959080237438414794.Spec : Prop :=
   ∀ n, (P1959080237438414794.a n : ℤ) = A045819 n
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P1959080237438414794.correct : P1959080237438414794.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A045819] [A045819.P1959080237438414794.f2, A045819.P1959080237438414794.f1, A045819.P1959080237438414794.f4, A045819.P1959080237438414794.f3, A045819.P1959080237438414794.a, A045819.P6609454256046327521.a] [A045823, A045823.P3227652217665239969.a, A001158, A001158.P5142498491642488153.f1, A001158.P5142498491642488153.a]
 
 end A045819
 
@@ -3130,6 +3139,10 @@ namespace A045823
 /-- `∑{d}[Δ[n²], #^3]` -/
 def P1738146074447716157.Spec : Prop :=
   ∀ n, (P1738146074447716157.a n : ℤ) = A045823 n
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P1738146074447716157.correct : P1738146074447716157.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A045823] [A045823.P1738146074447716157.f2, A045823.P1738146074447716157.f1, A045823.P1738146074447716157.a, A045823.P3227652217665239969.a] [A001158, A001158.P5142498491642488153.f1, A001158.P5142498491642488153.a]
 
 end A045823
 

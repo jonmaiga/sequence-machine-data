@@ -102,6 +102,7 @@ import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
+import Tactics.Generated.unfold_grind_references
 import Tactics.unfold_references
 
 set_option linter.unusedSimpArgs false
@@ -4977,6 +4978,10 @@ namespace A139354
 def P6540426157660213630.Spec : Prop :=
   ∀ n, P6540426157660213630.a n = A139354 n
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P6540426157660213630.correct : P6540426157660213630.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A139354] [A139354.P6540426157660213630.a, A139354.P15724179341795859527.a] [A065359, A065359.P2716114422933254065.a, A139351, A139351.P13370593459202110274.a, A139352, A139352.P2034447244462371406.a, A139355, A139355.P7700815023446075002.a, A000120, A000120.P2816527436160941581.a, A053737, A053737.P2884229603739038868.a, A005187, A005187.P3874015513960485494.a, A054893, A054893.P4971289715501713883.a]
+
 end A139354
 
 /-! ## A139354.P4486549390620528795
@@ -5243,6 +5248,10 @@ namespace A139355
 /-- `A139354(n)+abs(A065359(n))` -/
 def P2805452016670825997.Spec : Prop :=
   ∀ n, P2805452016670825997.a n = A139355 n
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P2805452016670825997.correct : P2805452016670825997.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A139355] [A139355.P2805452016670825997.a, A139355.P7700815023446075002.a] [A065359, A065359.P2716114422933254065.a, A139351, A139351.P13370593459202110274.a, A139352, A139352.P2034447244462371406.a, A139354, A139354.P15724179341795859527.a, A000120, A000120.P2816527436160941581.a, A053737, A053737.P2884229603739038868.a, A005187, A005187.P3874015513960485494.a, A054893, A054893.P4971289715501713883.a]
 
 end A139355
 
@@ -8275,7 +8284,7 @@ end A139373
 /-!
 # A139374: Digit sum of Lucas numbers.
 
-The programs for A139374, the canonical program `A139374.P15184791697190815955` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139374 has offset 0).
+The programs for A139374, the canonical program `A139374.P15184791697190815955` is in `Seq.B001.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139374 has offset 0).
 
 The definition of A139374 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -8284,7 +8293,7 @@ The definition of A139374 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A007953(A000032(n))`
 
-The canonical program, it is in `Seq.B001.C006`.
+The canonical program, it is in `Seq.B001.C007`.
 -/
 
 namespace A139374

@@ -103,6 +103,7 @@ import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
 import Tactics.common_recurrence
 import Tactics.generating_function
@@ -11959,6 +11960,10 @@ namespace A005492
 /-- `abs(A135859(n+1)-A304162(n+1))` -/
 def P7050809058364768736.Spec : Prop :=
   ∀ n, P7050809058364768736.a n = A005492 (n + 4)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P7050809058364768736.correct : P7050809058364768736.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A005492] [A005492.P7050809058364768736.a, A005492.P8751182643272297130.a] [A135859, A135859.P3843104523707469963.a, A304162, A304162.P17674494425025660569.a]
 
 end A005492
 

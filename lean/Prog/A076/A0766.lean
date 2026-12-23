@@ -113,6 +113,7 @@ import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_omega
 import Tactics.Generated.unfold_ring
 import Tactics.generating_function
@@ -2946,6 +2947,10 @@ namespace A076618
 /-- `A064549(n+1)/(n+1)+1` -/
 def P1881235705369343568.Spec : Prop :=
   ∀ n, P1881235705369343568.a n = (A076618 (n + 1) : ℚ)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P1881235705369343568.correct : P1881235705369343568.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A076618] [A076618.P1881235705369343568.a, A076618.P8099091245670450071.a] [A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a, A064549, A064549.P18019400484953624932.a]
 
 end A076618
 
@@ -11455,6 +11460,10 @@ namespace A076690
 def P14427382132306015926.Spec : Prop :=
   ∀ n, P14427382132306015926.a n = A076690 (n + 2)
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P14427382132306015926.correct : P14427382132306015926.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A076690] [A076690.P14427382132306015926.a, A076690.P5626342900876540281.a] [A006530, A006530.P7497384957521200611.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a, A074320, A074320.P9286289642036818430.a]
+
 end A076690
 
 /-! ## A076690.P12500810889020658826
@@ -11857,6 +11866,10 @@ namespace A076694
 /-- `1-(∑{p}[n-Δ[n²], #]-n)` -/
 def P16987891379507101359.Spec : Prop :=
   ∀ n, P16987891379507101359.a n = A076694 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P16987891379507101359.correct : P16987891379507101359.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A076694] [A076694.P16987891379507101359.f2, A076694.P16987891379507101359.f1, A076694.P16987891379507101359.a, A076694.P8693598391704263352.a] [A008472, A008472.P6567490011312877583.f1, A008472.P6567490011312877583.a]
 
 end A076694
 

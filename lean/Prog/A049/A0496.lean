@@ -109,6 +109,8 @@ import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.offset_window_closers_references
+import Tactics.Generated.unfold_grind
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
 import Tactics.Generated.window7_closers_references
 import Tactics.common_recurrence
@@ -3718,6 +3720,10 @@ namespace A049613
 def P9458033502836474194.Spec : Prop :=
   ∀ n, P9458033502836474194.a n = A049613 (n + 3)
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P9458033502836474194.correct : P9458033502836474194.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A049613] [A049613.P9458033502836474194.a, A049613.P15357711757852427852.a] [A049653, A049653.P4496289417384089352.a, A308050, A308050.P14878634318245272155.a, A151799, A151799.P1836476777957611455.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a]
+
 end A049613
 
 /-! ## A049613.P12464495827956889203
@@ -6552,6 +6558,10 @@ namespace A049626
 /-- `5-(and(1, a(n-1))-a(n-2))` -/
 def P10502147836747523985.Spec : Prop :=
   ∀ n, P10502147836747523985.a n = A049626 n
+
+/-- Found by the tactic `unfold_grind`. -/
+theorem P10502147836747523985.correct : P10502147836747523985.Spec := by
+  sequence_tactic Tactics.unfold_grind [A049626] [A049626.P10502147836747523985.a, A049626.P8816477011414561251.a] []
 
 end A049626
 
@@ -26624,6 +26634,10 @@ namespace A049690
 /-- `A002088(2*n+1)-A099957(n+1)` -/
 def P18230820686187015716.Spec : Prop :=
   ∀ n, P18230820686187015716.a n = A049690 n
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P18230820686187015716.correct : P18230820686187015716.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A049690] [A049690.P18230820686187015716.a, A049690.P5802976432463203985.a] [A002088, A002088.P11293466613211840242.a, A099957, A099957.P9340861453525677397.a, A000010, A000010.P4673923239450215316.a, A003557, A003557.P6364735403900941810.a, A173557, A173557.P308518469657070908.f1, A173557.P308518469657070908.a, A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a]
 
 end A049690
 

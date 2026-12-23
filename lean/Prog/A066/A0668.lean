@@ -33,6 +33,7 @@ import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C033
 import Seq.B000.C034
+import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C040
@@ -115,6 +116,7 @@ import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.window7_closers_references
 import Tactics.generating_function
 import Tactics.recursion_induction
@@ -2486,6 +2488,10 @@ namespace A066819
 /-- `∑[A156592(n+1)/A005385(n+1)]` -/
 def P16219368244969408593.Spec : Prop :=
   ∀ n, P16219368244969408593.a n = (A066819 (n + 1) : ℚ)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P16219368244969408593.correct : P16219368244969408593.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A066819] [A066819.P16219368244969408593.f1, A066819.P16219368244969408593.a, A066819.P7654898550931030217.f1, A066819.P7654898550931030217.a] [A005384, A005384.P4537023799186511760.f1, A005384.P4537023799186511760.a, A005385, A005385.P12850744102754472242.a, A156592, A156592.P11546580422876167646.a, A348511, A348511.P16032306020572469586.f1, A348511.P16032306020572469586.f2, A348511.P16032306020572469586.a, A246277, A246277.P3450750564944014413.a, A348717, A348717.P703712104273003584.a]
 
 end A066819
 
@@ -7983,6 +7989,10 @@ namespace A066859
 /-- `A064987(n+1)/(n+1)*A024816(n+1)` -/
 def P11567042849315916429.Spec : Prop :=
   ∀ n, P11567042849315916429.a n = (A066859 (n + 1) : ℚ)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P11567042849315916429.correct : P11567042849315916429.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A066859] [A066859.P11567042849315916429.a, A066859.P18175774334382217177.a] [A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A024816, A024816.P7425508905437877161.f1, A024816.P7425508905437877161.f2, A024816.P7425508905437877161.a, A064987, A064987.P14181610018234257040.a]
 
 end A066859
 

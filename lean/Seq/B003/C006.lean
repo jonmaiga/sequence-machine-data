@@ -34,7 +34,6 @@ import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
-import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C014
@@ -54,64 +53,6 @@ import SequenceMachineLib.Triangle
 
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
-
-/-! ## A375184.P6361993029201309949
-
-`A375183(A165199(n))`
--/
-
-namespace A375184.P6361993029201309949
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A375183 (A165199 n).toNat
-
-end
-
-end A375184.P6361993029201309949
-
-noncomputable section
-
-/-- A375184: In the binary expansion of n, complement bits at even positions and to the right of a 0 (the most significant bit corresponding to position 1).
-
-Offset 0, canonical program `A375184.P6361993029201309949`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1024 terms. -/
-def A375184 (n : ℕ) : ℤ :=
-  A375184.P6361993029201309949.a n
-
-end
-
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1024 terms. -/
-def A375184.provenance : SequenceMachineLib.Provenance := .conjectured
-
-/-! ## A375337.P16252604061458685989
-
-`C(A000040(n+1), A000010(A000040(n+1)+1))`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A375337.P16252604061458685989
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.choose (A000040 (n + 1)).toNat (A000010 (A000040 (n + 1) + 1).toNat).toNat
-
-end
-
-end A375337.P16252604061458685989
-
-noncomputable section
-
-/-- A375337: a(n) = binomial(prime(n), phi(prime(n) + 1)).
-
-Offset 1, canonical program `A375337.P16252604061458685989`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `C(A000040(n+1), A000010(A000040(n+1)+1))` (program `A375337.P16252604061458685989`, by `A375337.P16252604061458685989.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. -/
-def A375337 (n : ℕ) : ℤ :=
-  (A375337.P16252604061458685989.a (n - 1) : ℤ)
-
-end
-
-/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `C(A000040(n+1), A000010(A000040(n+1)+1))` (program `A375337.P16252604061458685989`, by `A375337.P16252604061458685989.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. -/
-def A375337.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A375349.P12087631011185153804
 

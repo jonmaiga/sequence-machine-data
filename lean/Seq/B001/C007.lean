@@ -57,6 +57,34 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A139374.P15184791697190815955
+
+`A007953(A000032(n))`
+-/
+
+namespace A139374.P15184791697190815955
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007953 (A000032 n).toNat
+
+end
+
+end A139374.P15184791697190815955
+
+noncomputable section
+
+/-- A139374: Digit sum of Lucas numbers.
+
+Offset 0, canonical program `A139374.P15184791697190815955`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A139374 (n : ℕ) : ℤ :=
+  A139374.P15184791697190815955.a n
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A139374.provenance : SequenceMachineLib.Provenance := .assumedProven
+
 /-! ## A139379.P15890021872242137643
 
 `A014318(n-1)-a(n-1)` with `a(0)=0, a(1)=1`
@@ -29833,34 +29861,4 @@ end
 
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 9999 terms. -/
 def A163933.provenance : SequenceMachineLib.Provenance := .conjectured
-
-/-! ## A163979.P9843439997033090403
-
-`n*(n-1)+A144437(n+3)`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A163979.P9843439997033090403
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n : ℤ) * ((n : ℤ) - 1) + A144437 (n + 3)
-
-end
-
-end A163979.P9843439997033090403
-
-noncomputable section
-
-/-- A163979: a(n) = n*(n-1) + A144437(n+2).
-
-Offset 0, canonical program `A163979.P9843439997033090403`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `n*(n-1)+A144437(n+3)` (program `A163979.P9843439997033090403`, by `A163979.P9843439997033090403.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. -/
-def A163979 (n : ℕ) : ℤ :=
-  A163979.P9843439997033090403.a n
-
-end
-
-/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `n*(n-1)+A144437(n+3)` (program `A163979.P9843439997033090403`, by `A163979.P9843439997033090403.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. -/
-def A163979.provenance : SequenceMachineLib.Provenance := .verified
 

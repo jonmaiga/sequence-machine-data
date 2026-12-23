@@ -7,6 +7,34 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A160967.P11809245442451189837
+
+`ogf((x+2x^2+4x^3-2x^5-4x^6)/(1-5x^3+4x^6))`
+-/
+
+namespace A160967.P11809245442451189837
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [0, 1, 2, 4, 0, -2, -4] [1, 0, 0, -5, 0, 0, 4] n
+
+end
+
+end A160967.P11809245442451189837
+
+noncomputable section
+
+/-- A160967: Numbers of the form (4^k - 1)/3 or 2^k.
+
+Offset 0, canonical program `A160967.P11809245442451189837`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A160967 (n : ℕ) : ℤ :=
+  A160967.P11809245442451189837.a n
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A160967.provenance : SequenceMachineLib.Provenance := .assumedProven
+
 /-! ## A160970.P1257266663402153816
 
 `34*a(n-2)-a(n-4)` with `a(0)=0, a(1)=1, a(2)=10, a(3)=44, a(4)=341`
@@ -28833,32 +28861,4 @@ end
 
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A166558.provenance : SequenceMachineLib.Provenance := .assumedProven
-
-/-! ## A166568.P16558801445426639928
-
-`ogf((1+x-x^12-x^13)/(1-13x+90x^12-78x^13))`
--/
-
-namespace A166568.P16558801445426639928
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1] [1, -13, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 90, -78] n
-
-end
-
-end A166568.P16558801445426639928
-
-noncomputable section
-
-/-- A166568: Number of reduced words of length n in Coxeter group on 14 generators S_i with relations (S_i)^2 = (S_i S_j)^12 = I.
-
-Offset 0, canonical program `A166568.P16558801445426639928`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A166568 (n : ℕ) : ℤ :=
-  A166568.P16558801445426639928.a n
-
-end
-
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A166568.provenance : SequenceMachineLib.Provenance := .assumedProven
 

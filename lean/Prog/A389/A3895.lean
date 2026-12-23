@@ -60,6 +60,7 @@ import Seq.B004.C002
 import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
+import Seq.B005.C002
 import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C002
@@ -93,6 +94,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.unfold_grind
 import Tactics.common_recurrence
 import Tactics.generating_function
 import Tactics.generating_function_floor
@@ -3815,6 +3817,10 @@ namespace A389570
 /-- `T(n-1,k)-(T(n-1,k)-T(n-1,k-1))*col(n)` -/
 def P10969468229429811216.Spec : Prop :=
   ∀ n, P10969468229429811216.a n = A389570 n
+
+/-- Found by the tactic `unfold_grind`. -/
+theorem P10969468229429811216.correct : P10969468229429811216.Spec := by
+  sequence_tactic Tactics.unfold_grind [A389570] [A389570.P10969468229429811216.a, A389570.P10481558435597607578.a] []
 
 end A389570
 

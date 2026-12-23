@@ -114,6 +114,7 @@ import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.unfold_field_simp
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
 import Tactics.Generated.window7_closers_references
 import Tactics.generating_function
@@ -1592,7 +1593,7 @@ end A066107
 /-!
 # A066108: Sum n^d over all divisors of n.
 
-The programs for A066108, the canonical program `A066108.P9774578590225607741` is in `Seq.B000.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A066108 has offset 1).
+The programs for A066108, the canonical program `A066108.P9774578590225607741` is in `Seq.B000.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A066108 has offset 1).
 
 The definition of A066108 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1601,7 +1602,7 @@ The definition of A066108 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{d}[n+1, (n+1)^#]`
 
-The canonical program, it is in `Seq.B000.C012`.
+The canonical program, it is in `Seq.B000.C013`.
 -/
 
 namespace A066108
@@ -2238,6 +2239,10 @@ namespace A066116
 def P14382693699433611198.Spec : Prop :=
   ∀ n, P14382693699433611198.a n = (A066116 (n + 3) : ℚ)
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P14382693699433611198.correct : P14382693699433611198.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A066116] [A066116.P14382693699433611198.a, A066116.P11816805237793030790.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A090076, A090076.P13758090141823920472.a, A258155, A258155.P7697194881725591398.a, A046301, A046301.P12836911336240507577.a]
+
 end A066116
 
 /-! ## A066116.P13075146848502550012
@@ -2287,6 +2292,10 @@ namespace A066116
 /-- `A046301(n+1)²/A090076(n+1)` -/
 def P17814618999632469954.Spec : Prop :=
   ∀ n, P17814618999632469954.a n = (A066116 (n + 3) : ℚ)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P17814618999632469954.correct : P17814618999632469954.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A066116] [A066116.P17814618999632469954.a, A066116.P11816805237793030790.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A046301, A046301.P12836911336240507577.a, A090076, A090076.P13758090141823920472.a]
 
 end A066116
 
@@ -2391,6 +2400,10 @@ namespace A066116
 /-- `A006094(n+1)/A000040(n+1)*A046301(n+1)` -/
 def P1531814350256507180.Spec : Prop :=
   ∀ n, P1531814350256507180.a n = (A066116 (n + 3) : ℚ)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P1531814350256507180.correct : P1531814350256507180.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A066116] [A066116.P1531814350256507180.a, A066116.P11816805237793030790.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A006094, A006094.P10257567645245129766.a, A046301, A046301.P12836911336240507577.a]
 
 end A066116
 
@@ -2653,6 +2666,10 @@ namespace A066116
 def P12139640494229415063.Spec : Prop :=
   ∀ n, P12139640494229415063.a n = (A066116 (n + 3) : ℚ)
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P12139640494229415063.correct : P12139640494229415063.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A066116] [A066116.P12139640494229415063.a, A066116.P11816805237793030790.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A069486, A069486.P4196932283638993766.a, A166329, A166329.P12394964810192710211.a, A006094, A006094.P10257567645245129766.a]
+
 end A066116
 
 /-! ## A066116.P5786020596181648472
@@ -2675,6 +2692,10 @@ namespace A066116
 /-- `A030514(n+1)/A030078(n+1)*A251720(n+2)` -/
 def P5786020596181648472.Spec : Prop :=
   ∀ n, P5786020596181648472.a n = (A066116 (n + 3) : ℚ)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P5786020596181648472.correct : P5786020596181648472.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A066116] [A066116.P5786020596181648472.a, A066116.P11816805237793030790.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A030078, A030078.P13819432151207990454.a, A030514, A030514.P11974636125371552077.a, A251720, A251720.P7553802040136073168.a, A006094, A006094.P10257567645245129766.a]
 
 end A066116
 
@@ -4998,6 +5019,10 @@ namespace A066141
 /-- `abs(A001478(n+1)-A124923(n+1))` -/
 def P10007720889839535628.Spec : Prop :=
   ∀ n, P10007720889839535628.a n = A066141 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P10007720889839535628.correct : P10007720889839535628.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A066141] [A066141.P10007720889839535628.a, A066141.P2047095135149275920.a] [A001478, A001478.P11279598861711037921.a, A124923, A124923.P1144730250958155545.a]
 
 end A066141
 

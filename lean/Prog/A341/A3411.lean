@@ -93,6 +93,7 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers_references
+import Tactics.Generated.unfold_grind
 import Tactics.unfold_references
 
 set_option linter.unusedSimpArgs false
@@ -197,6 +198,10 @@ namespace A341101
 /-- `2*T(n-1,k-1)-(1-row(n))*(T(n-1,k)-T(n-2,k-1))` -/
 def P8687517043270360977.Spec : Prop :=
   ∀ n, P8687517043270360977.a n = A341101 n
+
+/-- Found by the tactic `unfold_grind`. -/
+theorem P8687517043270360977.correct : P8687517043270360977.Spec := by
+  sequence_tactic Tactics.unfold_grind [A341101] [A341101.P8687517043270360977.a, A341101.P14257624349854955161.a] []
 
 end A341101
 

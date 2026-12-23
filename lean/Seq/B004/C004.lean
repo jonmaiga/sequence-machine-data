@@ -69,6 +69,34 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A341619.P17909477736440970559
+
+`A063524(A341620(1+n))`
+-/
+
+namespace A341619.P17909477736440970559
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A063524 (A341620 (1 + n)).toNat
+
+end
+
+end A341619.P17909477736440970559
+
+noncomputable section
+
+/-- A341619: Characteristic function of primitive nondeficient numbers (A006039): a(n) = 1 if proper multiples of n are all abundant, and proper divisors of n are all deficient, 0 otherwise.
+
+Offset 1, canonical program `A341619.P17909477736440970559`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+def A341619 (n : ℕ) : ℤ :=
+  A341619.P17909477736440970559.a (n - 1)
+
+end
+
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+def A341619.provenance : SequenceMachineLib.Provenance := .conjectured
+
 /-! ## A341636.P16268835266605445739
 
 `∑{d}[n+1, A000010(#)*A000005(#)*A000005((n+1)/#)]`

@@ -103,6 +103,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.unfold_grind
 import Tactics.recursion_induction
 
 set_option linter.unusedSimpArgs false
@@ -1643,6 +1644,10 @@ namespace A156919
 def P2263206282050895868.Spec : Prop :=
   ∀ n, P2263206282050895868.a n = A156919 n
 
+/-- Found by the tactic `unfold_grind`. -/
+theorem P2263206282050895868.correct : P2263206282050895868.Spec := by
+  sequence_tactic Tactics.unfold_grind [A156919] [A156919.P2263206282050895868.a, A156919.P696697638274007708.a] []
+
 end A156919
 
 /-! ## A156919.P2948026287015522725
@@ -1906,6 +1911,10 @@ namespace A156920
 /-- `(2*row(n)+1-2*col(n))*T(n-1,k-1)+(col(n)+1)*T(n-1,k)` -/
 def P984583533102778648.Spec : Prop :=
   ∀ n, P984583533102778648.a n = A156920 n
+
+/-- Found by the tactic `unfold_grind`. -/
+theorem P984583533102778648.correct : P984583533102778648.Spec := by
+  sequence_tactic Tactics.unfold_grind [A156920] [A156920.P984583533102778648.a, A156920.P7529200383207209712.a] []
 
 end A156920
 

@@ -112,6 +112,7 @@ import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
 import Tactics.Generated.window7_closers_references
 import Tactics.generating_function
@@ -4479,6 +4480,10 @@ namespace A097327
 def P17629397586468430711.Spec : Prop :=
   ∀ n, P17629397586468430711.a n = (A097327 (n + 1) : ℚ)
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P17629397586468430711.correct : P17629397586468430711.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A097327] [A097327.P17629397586468430711.a, A097327.P3677544989114888276.a] [A097326, A097326.P10021405022841991495.a, A377565, A377565.P6887549586258778470.a, A055642, A055642.P2478179801723442865.a, A196563, A196563.P12192156625480906411.a, A196564, A196564.P8945567313368503187.a]
+
 end A097327
 
 /-! ## A097327.P1926763629397778358
@@ -4501,6 +4506,10 @@ namespace A097327
 /-- `A109940(n+1)/(n+1)+1` -/
 def P1926763629397778358.Spec : Prop :=
   ∀ n, P1926763629397778358.a n = (A097327 (n + 1) : ℚ)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P1926763629397778358.correct : P1926763629397778358.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A097327] [A097327.P1926763629397778358.a, A097327.P3677544989114888276.a] [A097326, A097326.P10021405022841991495.a, A109940, A109940.P11561411005126974692.a, A055642, A055642.P2478179801723442865.a, A196563, A196563.P12192156625480906411.a, A196564, A196564.P8945567313368503187.a]
 
 end A097327
 
@@ -9095,6 +9104,10 @@ namespace A097361
 /-- `p?[A100484(n+2)+A100484(n+1)-1]` -/
 def P5866889162208950074.Spec : Prop :=
   ∀ n, P5866889162208950074.a n = A097361 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P5866889162208950074.correct : P5866889162208950074.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A097361] [A097361.P5866889162208950074.f1, A097361.P5866889162208950074.a, A097361.P14403592286291128386.f1, A097361.P14403592286291128386.a] [A001043, A001043.P18269783162673735460.a, A100484, A100484.P9678625670825099636.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a]
 
 end A097361
 

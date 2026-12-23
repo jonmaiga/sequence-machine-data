@@ -112,6 +112,7 @@ import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_norm_num
 import Tactics.Generated.unfold_ring
 import Tactics.generating_function
@@ -3800,6 +3801,10 @@ namespace A268228
 def P982387782578785613.Spec : Prop :=
   ∀ n, P982387782578785613.a n = A268228 n
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P982387782578785613.correct : P982387782578785613.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A268228] [A268228.P982387782578785613.f1, A268228.P982387782578785613.a, A268228.P13943223951008201596.a] [A004159, A004159.P12894520007403696170.a, A007953, A007953.P17470406891730602483.f1, A007953.P17470406891730602483.a]
+
 end A268228
 
 /-! ## A268228.P8119474210283764188
@@ -5929,6 +5934,10 @@ namespace A268234
 /-- `∑[(T(n-1,k)+T(n-1,k-1))%2]` -/
 def P2914339380623070018.Spec : Prop :=
   ∀ n, (P2914339380623070018.a n : ℤ) = A268234 n
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P2914339380623070018.correct : P2914339380623070018.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A268234] [A268234.P2914339380623070018.f1, A268234.P2914339380623070018.a, A268234.P1711840315614425267.f1, A268234.P1711840315614425267.a] [A047999, A047999.P9599044945855648779.a]
 
 end A268234
 
@@ -10714,6 +10723,10 @@ namespace A268289
 /-- `a(n-1)+A000120(n)-A023416(n)` -/
 def P1009003632661584926.Spec : Prop :=
   ∀ n, P1009003632661584926.a n = A268289 n
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P1009003632661584926.correct : P1009003632661584926.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A268289] [A268289.P1009003632661584926.a, A268289.P17910930367041413554.a] [A000120, A000120.P2816527436160941581.a, A023416, A023416.P8124303482289229133.a, A037861, A037861.P603769739827553154.a, A005187, A005187.P3874015513960485494.a, A070939, A070939.P14677302147902843740.a]
 
 end A268289
 

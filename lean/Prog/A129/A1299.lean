@@ -34,7 +34,6 @@ import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C035
-import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
@@ -117,6 +116,7 @@ import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.offset_window_closers_references
 import Tactics.Generated.unfold
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.window7_closers_references
 import Tactics.common_recurrence
 import Tactics.generating_function
@@ -12445,6 +12445,10 @@ namespace A129979
 def P10897226302640725176.Spec : Prop :=
   ∀ n, P10897226302640725176.a n = (A129979 (n + 1) : ℚ)
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P10897226302640725176.correct : P10897226302640725176.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A129979] [A129979.P10897226302640725176.a, A129979.P5213750874207387056.a] [A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A055615, A055615.P8993130195977213181.a]
+
 end A129979
 
 /-! ## A129979.P8647342290165826004
@@ -12958,6 +12962,10 @@ namespace A129981
 def P9502982738335496128.Spec : Prop :=
   ∀ n, P9502982738335496128.a n = A129981 n
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P9502982738335496128.correct : P9502982738335496128.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A129981] [A129981.P9502982738335496128.f1, A129981.P9502982738335496128.a, A129981.P16358219389991813447.f1, A129981.P16358219389991813447.a] [A006882, A006882.P4505634677935663530.a]
+
 end A129981
 
 /-! ## A129981.P17583753051152534942
@@ -12983,6 +12991,10 @@ namespace A129981
 /-- `∑[A128882(n)+1]` -/
 def P17583753051152534942.Spec : Prop :=
   ∀ n, P17583753051152534942.a n = A129981 n
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P17583753051152534942.correct : P17583753051152534942.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A129981] [A129981.P17583753051152534942.f1, A129981.P17583753051152534942.a, A129981.P16358219389991813447.f1, A129981.P16358219389991813447.a] [A128882, A128882.P10026494431697835336.a, A006882, A006882.P4505634677935663530.a]
 
 end A129981
 

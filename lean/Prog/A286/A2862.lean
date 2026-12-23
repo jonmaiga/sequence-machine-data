@@ -59,6 +59,7 @@ import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
 import Seq.B004.C003
+import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
@@ -95,6 +96,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
 import Tactics.generating_function_floor
 import Tactics.unfold_references
@@ -4893,6 +4895,10 @@ namespace A286271
 /-- `∑[A031367(n+1)/(n+1)]` -/
 def P1338327300195029223.Spec : Prop :=
   ∀ n, P1338327300195029223.a n = (A286271 n : ℚ)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P1338327300195029223.correct : P1338327300195029223.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A286271] [A286271.P1338327300195029223.f1, A286271.P1338327300195029223.a, A286271.P8059379983051154256.f1, A286271.P8059379983051154256.a] [A031367, A031367.P15709645054624701543.a, A060280, A060280.P432054768348529022.f1, A060280.P432054768348529022.a, A001350, A001350.P9806914175357381787.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a]
 
 end A286271
 

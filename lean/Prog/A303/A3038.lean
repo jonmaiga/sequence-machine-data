@@ -101,6 +101,8 @@ import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.unfold_grind
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
 import Tactics.Generated.window7_closers_references
 import Tactics.common_recurrence
@@ -6592,6 +6594,10 @@ namespace A303872
 def P7595625413162695239.Spec : Prop :=
   ∀ n, P7595625413162695239.a n = A303872 n
 
+/-- Found by the tactic `unfold_grind`. -/
+theorem P7595625413162695239.correct : P7595625413162695239.Spec := by
+  sequence_tactic Tactics.unfold_grind [A303872] [A303872.P7595625413162695239.a, A303872.P13558864032436476191.a] []
+
 end A303872
 
 /-! ## A303872.P9145411722579942078
@@ -6615,6 +6621,10 @@ namespace A303872
 def P9145411722579942078.Spec : Prop :=
   ∀ n, P9145411722579942078.a n = A303872 n
 
+/-- Found by the tactic `unfold_grind`. -/
+theorem P9145411722579942078.correct : P9145411722579942078.Spec := by
+  sequence_tactic Tactics.unfold_grind [A303872] [A303872.P9145411722579942078.a, A303872.P13558864032436476191.a] []
+
 end A303872
 
 /-! ## A303872.P17567402321137599579
@@ -6637,6 +6647,10 @@ namespace A303872
 /-- `T(n-1,k-1)-(T(n-1,k)-T(n-1,k-1))` -/
 def P17567402321137599579.Spec : Prop :=
   ∀ n, P17567402321137599579.a n = A303872 n
+
+/-- Found by the tactic `unfold_grind`. -/
+theorem P17567402321137599579.correct : P17567402321137599579.Spec := by
+  sequence_tactic Tactics.unfold_grind [A303872] [A303872.P17567402321137599579.a, A303872.P13558864032436476191.a] []
 
 end A303872
 
@@ -6930,6 +6944,10 @@ namespace A303873
 /-- `A303972(1+n)/(n+1)` -/
 def P13943830014342295658.Spec : Prop :=
   ∀ n, P13943830014342295658.a n = (A303873 (n + 1) : ℚ)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P13943830014342295658.correct : P13943830014342295658.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A303873] [A303873.P13943830014342295658.a, A303873.P11708283508415631705.f1, A303873.P11708283508415631705.a] [A303972, A303972.P11388176725645930891.a]
 
 end A303873
 

@@ -113,6 +113,8 @@ import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers_references
+import Tactics.Generated.unfold_grind
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
 import Tactics.Generated.window7_closers_references
 import Tactics.generating_function
@@ -381,6 +383,10 @@ namespace A108204
 def P11814639959779015827.Spec : Prop :=
   ∀ n, P11814639959779015827.a n = A108204 n
 
+/-- Found by the tactic `unfold_grind`. -/
+theorem P11814639959779015827.correct : P11814639959779015827.Spec := by
+  sequence_tactic Tactics.unfold_grind [A108204] [A108204.P11814639959779015827.a, A108204.P7955510046656429427.a] []
+
 end A108204
 
 /-! ## A108204.P409574386996560483
@@ -403,6 +409,10 @@ namespace A108204
 /-- `(2*a(n-1)-a(n-2))*A023443(n)` -/
 def P409574386996560483.Spec : Prop :=
   ∀ n, P409574386996560483.a n = A108204 n
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P409574386996560483.correct : P409574386996560483.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A108204] [A108204.P409574386996560483.a, A108204.P7955510046656429427.a] [A023443, A023443.P2966051066474347068.a]
 
 end A108204
 
@@ -585,6 +595,10 @@ namespace A108206
 def P1689341033819768467.Spec : Prop :=
   ∀ n, P1689341033819768467.a n = A108206 n
 
+/-- Found by the tactic `unfold_grind`. -/
+theorem P1689341033819768467.correct : P1689341033819768467.Spec := by
+  sequence_tactic Tactics.unfold_grind [A108206] [A108206.P1689341033819768467.a, A108206.P7120017766962471610.a] []
+
 end A108206
 
 /-!
@@ -634,6 +648,10 @@ namespace A108207
 /-- `(5*a(n-1)-a(n-2))*(n-1)` -/
 def P15905820096483566281.Spec : Prop :=
   ∀ n, P15905820096483566281.a n = A108207 n
+
+/-- Found by the tactic `unfold_grind`. -/
+theorem P15905820096483566281.correct : P15905820096483566281.Spec := by
+  sequence_tactic Tactics.unfold_grind [A108207] [A108207.P15905820096483566281.a, A108207.P815893530879546544.a] []
 
 end A108207
 

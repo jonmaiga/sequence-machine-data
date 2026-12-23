@@ -102,6 +102,7 @@ import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.offset_window_closers
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.window7_closers_references
 import Tactics.common_recurrence
 import Tactics.generating_function
@@ -1079,6 +1080,10 @@ namespace A243502
 /-- `2*A064989(Δ[n²])` -/
 def P16777868673012855355.Spec : Prop :=
   ∀ n, P16777868673012855355.a n = A243502 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P16777868673012855355.correct : P16777868673012855355.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A243502] [A243502.P16777868673012855355.f1, A243502.P16777868673012855355.a, A243502.P11791647281875328885.a] [A064216, A064216.P5935432423843156478.a, A064989, A064989.P2068368621474667966.f1, A064989.P2068368621474667966.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a, A008578, A008578.P3639467937083264764.a, A158611, A158611.P9275629407611603775.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a]
 
 end A243502
 
@@ -9097,6 +9102,10 @@ namespace A243578
 def P17549086516920712534.Spec : Prop :=
   ∀ n, P17549086516920712534.a n = A243578 (n + 1)
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P17549086516920712534.correct : P17549086516920712534.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A243578] [A243578.P17549086516920712534.a, A243578.P876948209256566826.a] [A004770, A004770.P3348596714663788795.a, A027694, A027694.P2269874103153134715.a]
+
 end A243578
 
 /-!
@@ -9354,6 +9363,10 @@ namespace A243580
 /-- `A004771(n+A017089((n+1)²))` -/
 def P17803260282338917143.Spec : Prop :=
   ∀ n, P17803260282338917143.a n = A243580 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P17803260282338917143.correct : P17803260282338917143.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A243580] [A243580.P17803260282338917143.a, A243580.P7694028110304130430.a] [A004771, A004771.P15562682025386998074.a, A017089, A017089.P13709942329986306669.a]
 
 end A243580
 

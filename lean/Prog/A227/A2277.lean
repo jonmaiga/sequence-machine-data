@@ -115,6 +115,7 @@ import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.offset_window_closers_references
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_norm_num
 import Tactics.Generated.unfold_ring
 import Tactics.common_recurrence
@@ -317,6 +318,10 @@ namespace A227703
 /-- `abs(A046092(n+2)-Δ[(n+2)²²])-1` -/
 def P4580142357789068165.Spec : Prop :=
   ∀ n, P4580142357789068165.a n = A227703 (n + 2)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P4580142357789068165.correct : P4580142357789068165.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A227703] [A227703.P4580142357789068165.f1, A227703.P4580142357789068165.a, A227703.P9864661244176835042.a] [A046092, A046092.P16411658895297056450.a]
 
 end A227703
 

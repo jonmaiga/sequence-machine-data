@@ -7,6 +7,37 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A066108.P9774578590225607741
+
+`∑{d}[n+1, (n+1)^#]`
+-/
+
+namespace A066108.P9774578590225607741
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ d ∈ Nat.divisors (f1 n), (n + 1) ^ d
+
+end
+
+end A066108.P9774578590225607741
+
+noncomputable section
+
+/-- A066108: Sum n^d over all divisors of n.
+
+Offset 1, canonical program `A066108.P9774578590225607741`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A066108 (n : ℕ) : ℤ :=
+  (A066108.P9774578590225607741.a (n - 1) : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A066108.provenance : SequenceMachineLib.Provenance := .assumedProven
+
 /-! ## A066118.P10208422893267154933
 
 `(n+1)!*(3*(n+1)-1)/2`
@@ -29561,38 +29592,4 @@ end
 
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A072574.provenance : SequenceMachineLib.Provenance := .assumedProven
-
-/-! ## A072586.P1593351019713305712
-
-`∑[∏{e}[1+n, #%2]]-1`
--/
-
-namespace A072586.P1593351019713305712
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1 + n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∏ p ∈ Nat.primeFactors (f2 n), Nat.factorization (f2 n) p % 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ) - 1
-
-end
-
-end A072586.P1593351019713305712
-
-noncomputable section
-
-/-- A072586: Number of numbers <= n having prime factors with odd exponents only.
-
-Offset 1, canonical program `A072586.P1593351019713305712`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
-def A072586 (n : ℕ) : ℤ :=
-  A072586.P1593351019713305712.a (n - 1)
-
-end
-
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
-def A072586.provenance : SequenceMachineLib.Provenance := .conjectured
 

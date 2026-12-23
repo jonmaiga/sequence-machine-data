@@ -96,6 +96,7 @@ import SequenceMachineLib.Triangle
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_norm_num
 import Tactics.generating_function
 import Tactics.generating_function_floor
@@ -10462,6 +10463,10 @@ namespace A004541
 def P4311963014039330939.Spec : Prop :=
   ∀ n, P4311963014039330939.a n = A004541 (n + 1)
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P4311963014039330939.correct : P4311963014039330939.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A004541] [A004541.P4311963014039330939.a, A004541.P13526906007645996510.a] [A016813, A016813.P15626904835145642280.a, A017910, A017910.P15542471758442603211.a, A084188, A084188.P10075373482138290167.a]
+
 end A004541
 
 /-! ## A004541.P7845459564597682226
@@ -10799,6 +10804,10 @@ namespace A004545
 /-- `and(7, A017910(A016921(n)))` -/
 def P8794406580792755423.Spec : Prop :=
   ∀ n, P8794406580792755423.a n = A004545 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P8794406580792755423.correct : P8794406580792755423.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A004545] [A004545.P8794406580792755423.a, A004545.P12399132687633140930.a] [A016921, A016921.P18318603358862595186.a, A017910, A017910.P15542471758442603211.a, A084188, A084188.P10075373482138290167.a]
 
 end A004545
 
@@ -12141,6 +12150,10 @@ namespace A004561
 /-- `A293331(3*n)%8` -/
 def P11812087398823802680.Spec : Prop :=
   ∀ n, P11812087398823802680.a n = A004561 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P11812087398823802680.correct : P11812087398823802680.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A004561] [A004561.P11812087398823802680.a, A004561.P2140334228168708990.a] [A008588, A008588.P12386450284809463491.a, A221942, A221942.P1193016154368823900.a, A293331, A293331.P14628135211363865377.a]
 
 end A004561
 

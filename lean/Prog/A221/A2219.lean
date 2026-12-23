@@ -112,6 +112,7 @@ import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.offset_window_closers_references
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
 import Tactics.generating_function
 import Tactics.recursion_induction
@@ -695,6 +696,10 @@ namespace A221904
 def P13407668939385905112.Spec : Prop :=
   ∀ n, P13407668939385905112.a n = A221904 n
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P13407668939385905112.correct : P13407668939385905112.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A221904] [A221904.P13407668939385905112.a, A221904.P15507213717070487276.a] [A001555, A001555.P13748076003785863365.a, A001557, A001557.P6866617434651115240.a, A001018, A001018.P5588564631493008987.a, A001554, A001554.P2025650633643354615.a, A001556, A001556.P2048726826330034795.a, A011557, A011557.P11220211478167790856.a, A001019, A001019.P4632907595368420400.a]
+
 end A221904
 
 /-! ## A221904.P216180519530866705
@@ -1231,6 +1236,10 @@ namespace A221905
 /-- `abs(n-(A024023(n)+1)-4*n)` -/
 def P16450432747734486276.Spec : Prop :=
   ∀ n, P16450432747734486276.a n = A221905 n
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P16450432747734486276.correct : P16450432747734486276.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A221905] [A221905.P16450432747734486276.a, A221905.P3969717268633884912.a] [A024023, A024023.P3457506902639293536.a]
 
 end A221905
 
@@ -1950,6 +1959,10 @@ namespace A221907
 def P6421723128227245640.Spec : Prop :=
   ∀ n, P6421723128227245640.a n = A221907 n
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P6421723128227245640.correct : P6421723128227245640.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A221907] [A221907.P6421723128227245640.a, A221907.P10682136879725288040.a] [A220511, A220511.P13200549903290938804.a]
+
 end A221907
 
 /-!
@@ -2053,6 +2066,10 @@ namespace A221908
 /-- `abs(n-7*n-A000400(n))` -/
 def P12294522048364435001.Spec : Prop :=
   ∀ n, P12294522048364435001.a n = A221908 n
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P12294522048364435001.correct : P12294522048364435001.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A221908] [A221908.P12294522048364435001.a, A221908.P6493891443446120969.a] [A000400, A000400.P10889281521385558416.a]
 
 end A221908
 
@@ -2158,6 +2175,10 @@ namespace A221909
 def P12648454219353951084.Spec : Prop :=
   ∀ n, P12648454219353951084.a n = A221909 n
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P12648454219353951084.correct : P12648454219353951084.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A221909] [A221909.P12648454219353951084.a, A221909.P4452540716785545212.a] [A001015, A001015.P16876498052081657174.a, A220528, A220528.P12186572332892748278.a]
+
 end A221909
 
 /-! ## A221909.P14616747650160598057
@@ -2184,6 +2205,10 @@ namespace A221909
 def P14616747650160598057.Spec : Prop :=
   ∀ n, P14616747650160598057.a n = A221909 n
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P14616747650160598057.correct : P14616747650160598057.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A221909] [A221909.P14616747650160598057.f1, A221909.P14616747650160598057.a, A221909.P4452540716785545212.a] [A000420, A000420.P3695589171832359676.a, A000567, A000567.P17850767079432249295.a]
+
 end A221909
 
 /-! ## A221909.P15370309183202757734
@@ -2206,6 +2231,10 @@ namespace A221909
 /-- `abs(A208704(n+1)-A193577(n)-A008589(n))` -/
 def P15370309183202757734.Spec : Prop :=
   ∀ n, P15370309183202757734.a n = A221909 n
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P15370309183202757734.correct : P15370309183202757734.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A221909] [A221909.P15370309183202757734.a, A221909.P4452540716785545212.a] [A008589, A008589.P8963889148823201939.a, A193577, A193577.P11660969655800786122.a, A208704, A208704.P8210822804906090689.a]
 
 end A221909
 

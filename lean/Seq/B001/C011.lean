@@ -59,6 +59,43 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A255181.P14353804197790131909
+
+`Δ[Δ[Δ[A289207(n)^7]]]`
+-/
+
+namespace A255181.P14353804197790131909
+noncomputable section
+
+def f3 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A289207 n ^ 7
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f3 (n + 1) - f3 n
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f2 (n + 1) - f2 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (n + 1) - f1 n
+
+end
+
+end A255181.P14353804197790131909
+
+noncomputable section
+
+/-- A255181: Third differences of seventh powers (A001015).
+
+Offset 0, canonical program `A255181.P14353804197790131909`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 9997 terms. -/
+def A255181 (n : ℕ) : ℤ :=
+  A255181.P14353804197790131909.a n
+
+end
+
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 9997 terms. -/
+def A255181.provenance : SequenceMachineLib.Provenance := .conjectured
+
 /-! ## A255182.P7714813183367637456
 
 `Δ[Δ[Δ[A289207(n)^8]]]`
@@ -29424,32 +29461,4 @@ end
 
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 101 terms. -/
 def A287129.provenance : SequenceMachineLib.Provenance := .conjectured
-
-/-! ## A287132.P3849054294059386704
-
-`and(A287193(n), A288763(n))`
--/
-
-namespace A287132.P3849054294059386704
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.land (A287193 n) (A288763 n)
-
-end
-
-end A287132.P3849054294059386704
-
-noncomputable section
-
-/-- A287132: Decimal representation of the diagonal from the origin to the corner of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 245", based on the 5-celled von Neumann neighborhood.
-
-Offset 0, canonical program `A287132.P3849054294059386704`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 332 terms. -/
-def A287132 (n : ℕ) : ℤ :=
-  A287132.P3849054294059386704.a n
-
-end
-
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 332 terms. -/
-def A287132.provenance : SequenceMachineLib.Provenance := .conjectured
 

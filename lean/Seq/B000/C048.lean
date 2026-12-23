@@ -7,6 +7,39 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A345091.P2438573783744532277
+
+`∑{#}[n, (#+1)^floor(1/gcd(n+1, #+1))]`
+
+The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+-/
+
+namespace A345091.P2438573783744532277
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  ∑ k ∈ Finset.range (f1 n + 1), (k + 1 : ℚ) ^ (⌊1 / (Nat.gcd (n + 1) (k + 1) : ℚ)⌋ : ℤ)
+
+end
+
+end A345091.P2438573783744532277
+
+noncomputable section
+
+/-- A345091: a(n) = Sum_{k=1..n} k^floor(1/gcd(n,k)).
+
+Offset 1, canonical program `A345091.P2438573783744532277`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A345091.anchor (n : ℕ) : (A345091 (n + 1) : ℚ) = ∑ k ∈ Finset.range (n + 1), (k + 1 : ℚ) ^ (⌊1 / (Nat.gcd (n + 1) (k + 1) : ℚ)⌋ : ℤ)` in `Proof.A345.A345091`. -/
+def A345091 (n : ℕ) : ℤ :=
+  SequenceMachineLib.roundAway (A345091.P2438573783744532277.a (n - 1))
+
+end
+
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A345091.anchor (n : ℕ) : (A345091 (n + 1) : ℚ) = ∑ k ∈ Finset.range (n + 1), (k + 1 : ℚ) ^ (⌊1 / (Nat.gcd (n + 1) (k + 1) : ℚ)⌋ : ℤ)` in `Proof.A345.A345091`. -/
+def A345091.provenance : SequenceMachineLib.Provenance := .verified
+
 /-! ## A345094.P16261318296480325167
 
 `∑{#}[n, floor((n+1)/(#+1))^(floor((n+1)/(#+1))-1)]`
@@ -30287,37 +30320,4 @@ end
 
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A358655.provenance : SequenceMachineLib.Provenance := .assumedProven
-
-/-! ## A358660.P161615907466715485
-
-`∑{d}[n+1, #*((n+1)/#)^(n+1-#)]`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A358660.P161615907466715485
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f1 n), (d : ℚ) * ((n + 1 : ℚ) / (d : ℚ)) ^ ((n + 1 : ℤ) - (d : ℤ) : ℤ)
-
-end
-
-end A358660.P161615907466715485
-
-noncomputable section
-
-/-- A358660: a(n) = Sum_{d|n} d * (n/d)^(n-d).
-
-Offset 1, canonical program `A358660.P161615907466715485`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A358660.anchor (n : ℕ) : (A358660 (n + 1) : ℚ) = ∑ d ∈ Nat.divisors (n + 1 : ℕ), (d : ℚ) * ((n + 1 : ℚ) / (d : ℚ)) ^ ((n + 1 : ℤ) - (d : ℤ) : ℤ)` in `Proof.A358.A358660`. -/
-def A358660 (n : ℕ) : ℤ :=
-  SequenceMachineLib.roundAway (A358660.P161615907466715485.a (n - 1))
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A358660.anchor (n : ℕ) : (A358660 (n + 1) : ℚ) = ∑ d ∈ Nat.divisors (n + 1 : ℕ), (d : ℚ) * ((n + 1 : ℚ) / (d : ℚ)) ^ ((n + 1 : ℤ) - (d : ℤ) : ℤ)` in `Proof.A358.A358660`. -/
-def A358660.provenance : SequenceMachineLib.Provenance := .verified
 

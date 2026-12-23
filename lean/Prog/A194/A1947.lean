@@ -87,6 +87,7 @@ import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
 import Tactics.generating_function
 import Tactics.recursion_induction
@@ -4773,6 +4774,10 @@ namespace A194738
 def P5245190016289725753.Spec : Prop :=
   ∀ n, P5245190016289725753.a n = A194738 (n + 1)
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P5245190016289725753.correct : P5245190016289725753.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A194738] [A194738.P5245190016289725753.a, A194738.P10040233235958943936.f1, A194738.P10040233235958943936.a] [A194739, A194739.P10591677436197513058.a, A198081, A198081.P4251584572868697765.a]
+
 end A194738
 
 /-! ## A194738.P7348170805581668304
@@ -5079,6 +5084,10 @@ namespace A194739
 /-- `1-(n-2*n)-A194738(1-(n-2*n))` -/
 def P10257014016701177347.Spec : Prop :=
   ∀ n, P10257014016701177347.a n = A194739 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P10257014016701177347.correct : P10257014016701177347.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A194739] [A194739.P10257014016701177347.a, A194739.P10591677436197513058.a] [A194738, A194738.P10040233235958943936.f1, A194738.P10040233235958943936.a, A198081, A198081.P4251584572868697765.a]
 
 end A194739
 
@@ -7206,6 +7215,10 @@ namespace A194745
 /-- `1-(n-2*n)-A194744(1-(n-2*n))` -/
 def P12061098270083230656.Spec : Prop :=
   ∀ n, P12061098270083230656.a n = A194745 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P12061098270083230656.correct : P12061098270083230656.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A194745] [A194745.P12061098270083230656.a, A194745.P2315130115269163568.a] [A194742, A194742.P14049241962855359563.a, A194744, A194744.P16047105675157849746.a, A194110, A194110.P13658607004694971356.f1, A194110.P13658607004694971356.f2, A194110.P13658607004694971356.a, A194743, A194743.P1897400284486521454.a, A001961, A001961.P2282338956416030795.a, A005206, A005206.P7910201692454662432.a]
 
 end A194745
 

@@ -124,6 +124,8 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.unfold_grind
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
 import Tactics.Generated.window7_closers_references
 import Tactics.common_recurrence
@@ -2214,6 +2216,10 @@ namespace A130208
 /-- `∑{d}[Δ[A002260(n+1)]-1, #]` -/
 def P14735000108138505157.Spec : Prop :=
   ∀ n, (P14735000108138505157.a n : ℤ) = A130208 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P14735000108138505157.correct : P14735000108138505157.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A130208] [A130208.P14735000108138505157.f2, A130208.P14735000108138505157.f1, A130208.P14735000108138505157.a, A130208.P15493622475398037908.f1, A130208.P15493622475398037908.a] [A002260, A002260.P9170571874073898642.a, A127648, A127648.P8874098324867951016.f1, A127648.P8874098324867951016.a]
 
 end A130208
 
@@ -7455,6 +7461,10 @@ namespace A130235
 /-- `A130236(n+1)-(n+1)` -/
 def P17107315062989854082.Spec : Prop :=
   ∀ n, P17107315062989854082.a n = A130235 n
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P17107315062989854082.correct : P17107315062989854082.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A130235] [A130235.P17107315062989854082.a, A130235.P2048728621119098997.a] [A000045, A000045.P11838749114346432762.a, A130233, A130233.P4547566433330299438.a, A130236, A130236.P12552456539001729811.a, A130234, A130234.P5793971662761517347.a]
 
 end A130235
 
@@ -21277,6 +21287,10 @@ namespace A130290
 /-- `floor(1/2*A000040(2*n-(n-1)))` -/
 def P2842773630388840721.Spec : Prop :=
   ∀ n, P2842773630388840721.a n = A130290 (n + 1)
+
+/-- Found by the tactic `unfold_grind`. -/
+theorem P2842773630388840721.correct : P2842773630388840721.Spec := by
+  sequence_tactic Tactics.unfold_grind [A130290] [A130290.P2842773630388840721.a, A130290.P12006832031725450867.a] []
 
 end A130290
 

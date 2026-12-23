@@ -121,6 +121,7 @@ import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.offset_window_closers_references
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
 import Tactics.Generated.window7_closers_references
 import Tactics.common_recurrence
@@ -23759,7 +23760,7 @@ end A048797.P16476852025060664774
 
 The programs for A048798, the canonical program `A048798.P11871248388947828360` is in `Seq.B005.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A048798 has offset 1).
 
-The definition of A048798 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A048798 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A053149, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
 
 /-! ## A048798.P2939578966237469771
@@ -23782,6 +23783,10 @@ namespace A048798
 /-- `A053149(n+1)/(n+1)` -/
 def P2939578966237469771.Spec : Prop :=
   ∀ n, P2939578966237469771.a n = (A048798 (n + 1) : ℚ)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P2939578966237469771.correct : P2939578966237469771.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A048798] [A048798.P2939578966237469771.a, A048798.P11871248388947828360.a] [A011262, A011262.P4477044997236671341.a, A050985, A050985.P12411912326700818488.f1, A050985.P12411912326700818488.a, A053149, A053149.P4125189005957149122.a, A003557, A003557.P6364735403900941810.a, A007913, A007913.P8131970495124731496.a, A073185, A073185.P13146702220439815820.a, A210826, A210826.P14118798819261351682.f1, A210826.P14118798819261351682.a, A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a, A007948, A007948.P9205423498154585874.a, A071773, A071773.P10551485978970375506.a]
 
 end A048798
 

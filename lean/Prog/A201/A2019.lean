@@ -66,6 +66,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
+import Tactics.Generated.unfold_grind
 import Tactics.generating_function
 
 set_option linter.unusedSimpArgs false
@@ -648,6 +649,10 @@ namespace A201947
 /-- `T(n-1,k)-T(row(n)-2, col(n)-2)+T(n-1,k-1)+T(n-2,k)` -/
 def P12418370542544561771.Spec : Prop :=
   ∀ n, P12418370542544561771.a n = A201947 n
+
+/-- Found by the tactic `unfold_grind`. -/
+theorem P12418370542544561771.correct : P12418370542544561771.Spec := by
+  sequence_tactic Tactics.unfold_grind [A201947] [A201947.P12418370542544561771.a, A201947.P8136634979926277470.a] []
 
 end A201947
 
@@ -1989,6 +1994,10 @@ namespace A201972
 /-- `T(n-2,k)+2*(T(n-1,k-1)+T(n-1,k))-T(row(n)-2, col(n)-2)` -/
 def P16711113333194300333.Spec : Prop :=
   ∀ n, P16711113333194300333.a n = A201972 n
+
+/-- Found by the tactic `unfold_grind`. -/
+theorem P16711113333194300333.correct : P16711113333194300333.Spec := by
+  sequence_tactic Tactics.unfold_grind [A201972] [A201972.P16711113333194300333.a, A201972.P6895138778956808264.a] []
 
 end A201972
 

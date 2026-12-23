@@ -120,6 +120,7 @@ import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
+import Tactics.Generated.unfold_grind
 import Tactics.Generated.unfold_norm_num
 import Tactics.Generated.window7_closers_references
 import Tactics.common_recurrence
@@ -3191,6 +3192,10 @@ namespace A005907
 /-- `floor(a(n-1)+a(n-2)/(ϕ-1))` -/
 def P1080593064257771485.Spec : Prop :=
   ∀ n, P1080593064257771485.a n = A005907 n
+
+/-- Found by the tactic `unfold_grind`. -/
+theorem P1080593064257771485.correct : P1080593064257771485.Spec := by
+  sequence_tactic Tactics.unfold_grind [A005907] [A005907.P1080593064257771485.a, A005907.P14260330339582156658.a] []
 
 end A005907
 

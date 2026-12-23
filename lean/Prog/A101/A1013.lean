@@ -119,6 +119,8 @@ import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.offset_window_closers_references
+import Tactics.Generated.unfold_grind
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
 import Tactics.Generated.window7_closers_references
 import Tactics.common_recurrence
@@ -1834,6 +1836,10 @@ namespace A101306
 /-- `∑[A010879(A110923(n+1))]` -/
 def P17991986912192299199.Spec : Prop :=
   ∀ n, P17991986912192299199.a n = A101306 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P17991986912192299199.correct : P17991986912192299199.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A101306] [A101306.P17991986912192299199.f1, A101306.P17991986912192299199.a, A101306.P16946006981524181189.f1, A101306.P16946006981524181189.a] [A007652, A007652.P8278837090424156821.a, A010879, A010879.P10561743211919002802.a, A110923, A110923.P1372603751271317505.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a]
 
 end A101306
 
@@ -9932,6 +9938,10 @@ namespace A101362
 def P9439984266117666398.Spec : Prop :=
   ∀ n, (P9439984266117666398.a n : ℤ) = A101362 n
 
+/-- Found by the tactic `unfold_grind`. -/
+theorem P9439984266117666398.correct : P9439984266117666398.Spec := by
+  sequence_tactic Tactics.unfold_grind [A101362] [A101362.P9439984266117666398.a, A101362.P467268516433551878.a] []
+
 end A101362
 
 /-! ## A101362.P3486886433129031427
@@ -10122,6 +10132,10 @@ namespace A101362
 /-- `A011379(n)²/(n+1)` -/
 def P12320578389768124029.Spec : Prop :=
   ∀ n, P12320578389768124029.a n = (A101362 n : ℚ)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P12320578389768124029.correct : P12320578389768124029.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A101362] [A101362.P12320578389768124029.a, A101362.P467268516433551878.a] [A011379, A011379.P13170028565952122956.a]
 
 end A101362
 

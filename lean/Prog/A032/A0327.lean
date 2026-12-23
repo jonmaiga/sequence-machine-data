@@ -97,6 +97,7 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
+import Tactics.Generated.unfold_grind
 import Tactics.generating_function
 import Tactics.generating_function_floor
 import Tactics.unfold_references
@@ -3061,6 +3062,10 @@ namespace A032765
 /-- `floor(n*(n+1)*(n+2)/(n+n+1+n+2))` -/
 def P17282844330467886967.Spec : Prop :=
   ∀ n, P17282844330467886967.a n = A032765 n
+
+/-- Found by the tactic `unfold_grind`. -/
+theorem P17282844330467886967.correct : P17282844330467886967.Spec := by
+  sequence_tactic Tactics.unfold_grind [A032765] [A032765.P17282844330467886967.a, A032765.P11160371011652700691.a] []
 
 end A032765
 

@@ -100,6 +100,7 @@ import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.unfold_grind_references
 import Tactics.common_recurrence
 import Tactics.generating_function
 import Tactics.recursion_induction
@@ -156,6 +157,10 @@ namespace A178601
 /-- `A091818(A173455(2+n))/2` -/
 def P6652051264024505741.Spec : Prop :=
   ∀ n, P6652051264024505741.a n = (A178601 (n + 2) : ℚ)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P6652051264024505741.correct : P6652051264024505741.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A178601] [A178601.P6652051264024505741.a, A178601.P12753285223020669852.a] [A001065, A001065.P4097147489331274860.a, A091818, A091818.P1536144604709334989.a, A173455, A173455.P15831782476436382019.a, A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a]
 
 end A178601
 

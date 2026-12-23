@@ -101,6 +101,8 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.unfold_grind
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_norm_num
 import Tactics.Generated.unfold_ring
 import Tactics.common_recurrence
@@ -4065,6 +4067,10 @@ namespace A180444
 def P6486069387440875071.Spec : Prop :=
   ∀ n, P6486069387440875071.a n = A180444 n
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P6486069387440875071.correct : P6486069387440875071.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A180444] [A180444.P6486069387440875071.a, A180444.P789406692991955832.a] [A000010, A000010.P4673923239450215316.a, A053158, A053158.P11533641159092355549.a, A003557, A003557.P6364735403900941810.a, A173557, A173557.P308518469657070908.f1, A173557.P308518469657070908.a, A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a]
+
 end A180444
 
 /-! ## A180444.P13963690095615599525
@@ -4165,6 +4171,10 @@ namespace A180444
 /-- `2-(A000010(2*n-(n-2))-2*n)` -/
 def P11777623243293916008.Spec : Prop :=
   ∀ n, P11777623243293916008.a n = A180444 n
+
+/-- Found by the tactic `unfold_grind`. -/
+theorem P11777623243293916008.correct : P11777623243293916008.Spec := by
+  sequence_tactic Tactics.unfold_grind [A180444] [A180444.P11777623243293916008.a, A180444.P789406692991955832.a] []
 
 end A180444
 
@@ -4427,6 +4437,10 @@ namespace A180444
 /-- `A051953(2+n)+n` -/
 def P1007174078141691125.Spec : Prop :=
   ∀ n, P1007174078141691125.a n = A180444 n
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P1007174078141691125.correct : P1007174078141691125.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A180444] [A180444.P1007174078141691125.a, A180444.P789406692991955832.a] [A000010, A000010.P4673923239450215316.a, A051953, A051953.P11179276897610979764.a, A003557, A003557.P6364735403900941810.a, A173557, A173557.P308518469657070908.f1, A173557.P308518469657070908.a, A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a]
 
 end A180444
 

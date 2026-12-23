@@ -95,6 +95,7 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.offset_window_closers_references
+import Tactics.Generated.unfold_grind_references
 import Tactics.unfold_references
 
 set_option linter.unusedSimpArgs false
@@ -5739,6 +5740,10 @@ namespace A342279
 /-- `floor(ϕ*(2*n+1))+C(2, n+3)` -/
 def P7698578900253617295.Spec : Prop :=
   ∀ n, P7698578900253617295.a n = A342279 n
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P7698578900253617295.correct : P7698578900253617295.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A342279] [A342279.P7698578900253617295.a, A342279.P4434841639031500385.a] [A000201, A000201.P2935798382643029248.a]
 
 end A342279
 

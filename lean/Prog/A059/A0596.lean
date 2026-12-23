@@ -108,6 +108,7 @@ import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
+import Tactics.Generated.unfold_grind
 import Tactics.Generated.unfold_ring
 import Tactics.common_recurrence
 import Tactics.generating_function
@@ -10327,6 +10328,10 @@ namespace A059674
 /-- `C(max(row(n)-col(n), col(n)), min(row(n)-col(n), col(n)))` -/
 def P14435726256138573146.Spec : Prop :=
   ∀ n, (P14435726256138573146.a n : ℤ) = A059674 n
+
+/-- Found by the tactic `unfold_grind`. -/
+theorem P14435726256138573146.correct : P14435726256138573146.Spec := by
+  sequence_tactic Tactics.unfold_grind [A059674] [A059674.P14435726256138573146.a, A059674.P5486454070923178078.a] []
 
 end A059674
 

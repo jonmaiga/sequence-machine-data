@@ -110,6 +110,7 @@ import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.offset_window_closers_references
+import Tactics.Generated.unfold_grind_references
 import Tactics.generating_function
 import Tactics.unfold_references
 
@@ -8577,6 +8578,10 @@ namespace A289682
 /-- `(A028329(n)/(2*(n+1)))%16` -/
 def P1917448112877189303.Spec : Prop :=
   ∀ n, P1917448112877189303.a n = A289682 n
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P1917448112877189303.correct : P1917448112877189303.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A289682] [A289682.P1917448112877189303.a, A289682.P3596696072148913468.a] [A028329, A028329.P2723209719397665586.a, A000984, A000984.P7946844122574426130.a]
 
 end A289682
 

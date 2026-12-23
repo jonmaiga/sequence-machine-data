@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -83,6 +84,11 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.unfold_grind_references
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A237000: Number of (n+1) X (1+1) 0..3 arrays with the upper median plus the lower median of every 2 X 2 subblock equal.
@@ -3124,6 +3130,10 @@ namespace A237046
 /-- `lt[A000203(n+1), 2*n+1]+1` -/
 def P11186973934535800106.Spec : Prop :=
   ∀ n, (P11186973934535800106.a n : ℤ) = A237046 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P11186973934535800106.correct : P11186973934535800106.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A237046] [A237046.P11186973934535800106.f1, A237046.P11186973934535800106.f2, A237046.P11186973934535800106.a, A237046.P269552547195927255.f1, A237046.P269552547195927255.f2, A237046.P269552547195927255.a] [A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A033879, A033879.P5965131822542929609.a]
 
 end A237046
 

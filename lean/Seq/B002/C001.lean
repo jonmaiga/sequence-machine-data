@@ -14345,6 +14345,37 @@ end
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
 def A061086.provenance : SequenceMachineLib.Provenance := .conjectured
 
+/-! ## A061087.P8352180885004747434
+
+`A239463(1+n)+∑[2*n]`
+-/
+
+namespace A061087.P8352180885004747434
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  2 * n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A239463 (1 + n) + ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ)
+
+end
+
+end A061087.P8352180885004747434
+
+noncomputable section
+
+/-- A061087: a(n) = A061086(n) / n.
+
+Offset 1, canonical program `A061087.P8352180885004747434`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A061086, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A061087 (n : ℕ) : ℤ :=
+  A061087.P8352180885004747434.a (n - 1)
+
+end
+
+/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A061086, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A061087.provenance : SequenceMachineLib.Provenance := .conditional
+
 /-! ## A061104.P7332019098736278192
 
 `A051885(n²)`
@@ -28705,34 +28736,6 @@ end
 
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
 def A074039.provenance : SequenceMachineLib.Provenance := .conjectured
-
-/-! ## A074133.P15112670593807680285
-
-`A074132(n+1)/(n+1)`
--/
-
-namespace A074133.P15112670593807680285
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A074132 (n + 1) : ℚ) / (n + 1 : ℚ)
-
-end
-
-end A074133.P15112670593807680285
-
-noncomputable section
-
-/-- A074133: Average of the n-th group, if positive integers are rearranged in groups of k=1,2,3,... numbers whose sum is a multiple of k.
-
-Offset 1, canonical program `A074133.P15112670593807680285`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A074132, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A074133 (n : ℕ) : ℤ :=
-  SequenceMachineLib.roundAway (A074133.P15112670593807680285.a (n - 1))
-
-end
-
-/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A074132, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A074133.provenance : SequenceMachineLib.Provenance := .conditional
 
 /-! ## A074215.P17773777392216354699
 

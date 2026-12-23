@@ -66,7 +66,6 @@ import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C004
 import Seq.B003.C005
-import Seq.B003.C006
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
@@ -110,6 +109,7 @@ import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
+import Tactics.Generated.unfold_grind_references
 import Tactics.generating_function
 import Tactics.recursion_induction
 import Tactics.unfold_references
@@ -3831,6 +3831,10 @@ namespace A245448
 /-- `A064989(A243502(n+1)-1)` -/
 def P4671863723730994338.Spec : Prop :=
   ∀ n, P4671863723730994338.a n = A245448 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P4671863723730994338.correct : P4671863723730994338.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A245448] [A245448.P4671863723730994338.a, A245448.P1418358535149914740.a] [A064216, A064216.P5935432423843156478.a, A064989, A064989.P2068368621474667966.f1, A064989.P2068368621474667966.a, A243502, A243502.P11791647281875328885.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a, A008578, A008578.P3639467937083264764.a, A158611, A158611.P9275629407611603775.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a]
 
 end A245448
 

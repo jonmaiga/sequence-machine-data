@@ -84,6 +84,7 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.unfold_grind_references
 import Tactics.common_recurrence
 import Tactics.generating_function
 import Tactics.recursion_induction
@@ -3178,6 +3179,10 @@ namespace A377673
 /-- `∑{d}[(1+n)^(1+n)+1+n, #]` -/
 def P5010173988895091756.Spec : Prop :=
   ∀ n, (P5010173988895091756.a n : ℤ) = A377673 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P5010173988895091756.correct : P5010173988895091756.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A377673] [A377673.P5010173988895091756.f1, A377673.P5010173988895091756.a, A377673.P11159805995646321326.a] [A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a]
 
 end A377673
 

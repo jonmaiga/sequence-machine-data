@@ -78,6 +78,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C023
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.unfold_grind_references
 import Tactics.common_recurrence
 import Tactics.generating_function
 
@@ -1585,6 +1586,10 @@ namespace A203150
 /-- `A016116(n)+(n%2+1)*a(n-1)` -/
 def P6263794406025788411.Spec : Prop :=
   ∀ n, P6263794406025788411.a n = A203150 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P6263794406025788411.correct : P6263794406025788411.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A203150] [A203150.P6263794406025788411.a, A203150.P12141885695883165690.a] [A000034, A000034.P10773112074177680709.a, A016116, A016116.P6211292814120846871.a]
 
 end A203150
 

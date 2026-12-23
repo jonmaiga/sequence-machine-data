@@ -7,6 +7,34 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A130505.P10593945286097140961
+
+`18*a(n-2)` with `a(0)=1, a(1)=3`
+-/
+
+namespace A130505.P10593945286097140961
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1, 3] fun n a =>
+  18 * a (n - 2)
+
+end
+
+end A130505.P10593945286097140961
+
+noncomputable section
+
+/-- A130505: a(n) = 3*a(n-1) if n is odd, otherwise 6*a(n-1).
+
+Offset 0, canonical program `A130505.P10593945286097140961`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A130505 (n : ℕ) : ℤ :=
+  (A130505.P10593945286097140961.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A130505.provenance : SequenceMachineLib.Provenance := .assumedProven
+
 /-! ## A130507.P17706666904205426329
 
 `ogf((x^2+x^3+x^4+x^5+x^6)/(1+x+x^2+x^3-x^4-x^5-x^6-x^7))`
@@ -29023,32 +29051,4 @@ end
 
 /-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `3*a(n-1)-3*a(n-2)+2*a(n-3)` (program `A135446.P16126988604253035854`, by `A135446.P16126988604253035854.correct`). Lean does not check the parsing of the name. -/
 def A135446.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A135447.P7666175994631057679
-
-`a(n-1)-a(n-2)+a(n-3)-a(n-4)` with `a(0)=1, a(1)=2, a(2)=4, a(3)=8`
--/
-
-namespace A135447.P7666175994631057679
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2, 4, 8] fun n a =>
-  a (n - 1) - a (n - 2) + a (n - 3) - a (n - 4)
-
-end
-
-end A135447.P7666175994631057679
-
-noncomputable section
-
-/-- A135447: Period 10: repeat [1, 2, 4, 8, 5, -1, -2, -4, -8, -5].
-
-Offset 0, canonical program `A135447.P7666175994631057679`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A135447.anchor (n : ℕ) : A135447 n = [1, 2, 4, 8, 5, -1, -2, -4, -8, -5].getD (n % 10) 0` in `Proof.A135.A135447`. -/
-def A135447 (n : ℕ) : ℤ :=
-  A135447.P7666175994631057679.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A135447.anchor (n : ℕ) : A135447 n = [1, 2, 4, 8, 5, -1, -2, -4, -8, -5].getD (n % 10) 0` in `Proof.A135.A135447`. -/
-def A135447.provenance : SequenceMachineLib.Provenance := .verified
 

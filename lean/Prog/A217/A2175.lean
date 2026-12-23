@@ -108,6 +108,7 @@ import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
+import Tactics.Generated.unfold_grind
 import Tactics.generating_function
 import Tactics.generating_function_floor
 import Tactics.recursion_induction
@@ -939,7 +940,7 @@ end A217514.P232699144494762193
 /-!
 # A217515: Base-n state complexity of partitioned deterministic finite automaton (PDFA) for the periodic sequence (123)*.
 
-The programs for A217515, the canonical program `A217515.P8000791462027129869` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A217515 has offset 2).
+The programs for A217515, the canonical program `A217515.P8000791462027129869` is in `Seq.B000.C036`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A217515 has offset 2).
 
 The definition of A217515 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -948,7 +949,7 @@ The definition of A217515 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((6+4x+3x^2)/(1-x^3))`
 
-The canonical program, it is in `Seq.B000.C035`.
+The canonical program, it is in `Seq.B000.C036`.
 -/
 
 namespace A217515
@@ -2403,6 +2404,10 @@ namespace A217537
 /-- `T(n-1,k-1)+T(n-1,k+1)+(T(n-1,k)+T(n-1,k+1))*col(n)` -/
 def P7660102627121053241.Spec : Prop :=
   ∀ n, (P7660102627121053241.a n : ℤ) = A217537 (n + 1)
+
+/-- Found by the tactic `unfold_grind`. -/
+theorem P7660102627121053241.correct : P7660102627121053241.Spec := by
+  sequence_tactic Tactics.unfold_grind [A217537] [A217537.P7660102627121053241.a, A217537.P17023200838506849090.a] []
 
 end A217537
 

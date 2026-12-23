@@ -109,6 +109,7 @@ import SequenceMachineLib.Triangle
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
 import Tactics.generating_function
 import Tactics.recursion_induction
@@ -4609,6 +4610,10 @@ namespace A389947
 /-- `A392564(n+1)/A332785(n+1)` -/
 def P15776076283138913590.Spec : Prop :=
   ∀ n, P15776076283138913590.a n = (A389947 (n + 1) : ℚ)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P15776076283138913590.correct : P15776076283138913590.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A389947] [A389947.P15776076283138913590.a, A389947.P487126535237801923.a] [A332785, A332785.P15938896357927830426.f1, A332785.P15938896357927830426.f2, A332785.P15938896357927830426.a, A392564, A392564.P9319350472348829098.a, A326186, A326186.P460460233906349811.a, A057521, A057521.P7284310941140114823.a, A003557, A003557.P6364735403900941810.a, A064549, A064549.P18019400484953624932.a]
 
 end A389947
 

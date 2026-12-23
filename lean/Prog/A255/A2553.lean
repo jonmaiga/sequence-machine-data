@@ -96,6 +96,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
 import Tactics.Generated.window7_closers_references
 import Tactics.generating_function
@@ -2327,6 +2328,10 @@ namespace A255317
 def P10897330364961370683.Spec : Prop :=
   ∀ n, P10897330364961370683.a n = A255317 n
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P10897330364961370683.correct : P10897330364961370683.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A255317] [A255317.P10897330364961370683.a, A255317.P6958608050734046552.a] [A027414, A027414.P10695984215047308030.f1, A027414.P10695984215047308030.a, A033761, A033761.P11731263425258369509.a, A350051, A350051.P14041846798359851300.a, A002265, A002265.P2157561802369677908.a, A128834, A128834.P4430347604004376390.a]
+
 end A255317
 
 /-!
@@ -2468,6 +2473,10 @@ namespace A255318
 /-- `A027414(A348845(n))` -/
 def P10167861399425567470.Spec : Prop :=
   ∀ n, P10167861399425567470.a n = A255318 n
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P10167861399425567470.correct : P10167861399425567470.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A255318] [A255318.P10167861399425567470.a, A255318.P12774755962708544704.a] [A027414, A027414.P10695984215047308030.f1, A027414.P10695984215047308030.a, A033761, A033761.P11731263425258369509.a, A348845, A348845.P252903479349709988.a, A002265, A002265.P2157561802369677908.a, A128834, A128834.P4430347604004376390.a]
 
 end A255318
 
@@ -6495,7 +6504,7 @@ end A255351.P3316801808820450021
 /-!
 # A255353: Denominators in an expansion of 3 - sqrt(5) as a sum of fractions +-1/d.
 
-The programs for A255353, the canonical program `A255353.P5633215559590899181` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A255353 has offset 1).
+The programs for A255353, the canonical program `A255353.P5633215559590899181` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A255353 has offset 1).
 
 The definition of A255353 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -6504,7 +6513,7 @@ The definition of A255353 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `8*a(n-3)-8*a(n-6)+a(n-9)` with `a(0)=2, a(1)=3, a(2)=6, a(3)=15, a(4)=24, a(5)=40, a(6)=104, a(7)=168, a(8)=273`
 
-The canonical program, it is in `Seq.B000.C039`.
+The canonical program, it is in `Seq.B000.C040`.
 -/
 
 namespace A255353

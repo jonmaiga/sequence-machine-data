@@ -105,6 +105,7 @@ import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.offset_window_closers_references
+import Tactics.Generated.unfold_grind
 import Tactics.Generated.unfold_ring
 import Tactics.Generated.window7_closers_references
 import Tactics.common_recurrence
@@ -9546,6 +9547,10 @@ namespace A075181
 /-- `(1-col(n))*T(n-1,k)+(T(n-1,k-1)+T(n-1,k))*row(n)` -/
 def P12610613154483625330.Spec : Prop :=
   ∀ n, P12610613154483625330.a n = A075181 (n + 1)
+
+/-- Found by the tactic `unfold_grind`. -/
+theorem P12610613154483625330.correct : P12610613154483625330.Spec := by
+  sequence_tactic Tactics.unfold_grind [A075181] [A075181.P12610613154483625330.a, A075181.P13585736953137198215.a] []
 
 end A075181
 

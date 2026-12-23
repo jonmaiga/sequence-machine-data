@@ -113,6 +113,7 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.unfold_grind
 import Tactics.Generated.unfold_ring
 import Tactics.Generated.window7_closers_references
 import Tactics.common_recurrence
@@ -12239,7 +12240,7 @@ end A001952
 
 The programs for A001953, the canonical program `A001953.P2047094880503061030` is in `Seq.B000.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A001953 has offset 0).
 
-The definition of A001953 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A001953 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `floor((n+1/2)*sqrt(2))` (program `A001953.P10388478555328930541`, by `A001953.P10388478555328930541.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A001953.P2047094880503061030
@@ -12283,6 +12284,10 @@ namespace A001953
 /-- `floor((n+1/2)*sqrt(2))` -/
 def P10388478555328930541.Spec : Prop :=
   ∀ n, P10388478555328930541.a n = A001953 n
+
+/-- Found by the tactic `unfold_grind`. -/
+theorem P10388478555328930541.correct : P10388478555328930541.Spec := by
+  sequence_tactic Tactics.unfold_grind [A001953] [A001953.P10388478555328930541.a, A001953.P2047094880503061030.a] []
 
 end A001953
 

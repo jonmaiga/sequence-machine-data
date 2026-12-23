@@ -114,6 +114,7 @@ import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
+import Tactics.Generated.unfold_grind
 import Tactics.Generated.unfold_ring
 import Tactics.Generated.window7_closers_references
 import Tactics.common_recurrence
@@ -10622,6 +10623,10 @@ namespace A033877
 /-- `T(n-1,k)+T(n,k-1)+T(n-1,k-1)` -/
 def P12260060726165558476.Spec : Prop :=
   ∀ n, (P12260060726165558476.a n : ℤ) = A033877 (n + 1)
+
+/-- Found by the tactic `unfold_grind`. -/
+theorem P12260060726165558476.correct : P12260060726165558476.Spec := by
+  sequence_tactic Tactics.unfold_grind [A033877] [A033877.P12260060726165558476.a, A033877.P10303511514391474514.a] []
 
 end A033877
 

@@ -118,6 +118,7 @@ import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
 import Tactics.Generated.window7_closers_references
 import Tactics.generating_function
@@ -417,6 +418,10 @@ namespace A073702
 /-- `A073145(2*n-n)^2` -/
 def P17004162101554381561.Spec : Prop :=
   ∀ n, P17004162101554381561.a n = A073702 n
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P17004162101554381561.correct : P17004162101554381561.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A073702] [A073702.P17004162101554381561.a, A073702.P17056224288813557959.a] [A073145, A073145.P7278044824331297720.a]
 
 end A073702
 
@@ -6370,6 +6375,10 @@ namespace A073738
 /-- `a(n-2)+A006093(n)+1` -/
 def P15753481363549284458.Spec : Prop :=
   ∀ n, P15753481363549284458.a n = A073738 n
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P15753481363549284458.correct : P15753481363549284458.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A073738] [A073738.P15753481363549284458.a, A073738.P1826327166112306494.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A006093, A006093.P2906174024863549003.a]
 
 end A073738
 

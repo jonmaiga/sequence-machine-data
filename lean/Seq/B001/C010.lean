@@ -57,6 +57,34 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A214085.P17617720581655178654
+
+`n*A000217(n)*A100104(n)`
+-/
+
+namespace A214085.P17617720581655178654
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (n : ℤ) * A000217 n * A100104 n
+
+end
+
+end A214085.P17617720581655178654
+
+noncomputable section
+
+/-- A214085: a(n) = n^2 * (n^4 - n^2 + n + 1) / 2.
+
+Offset 0, canonical program `A214085.P17617720581655178654`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `n²*(n^4-n²+n+1)/2` (program `A214085.P5899691546438209614`, by `A214085.P5899691546438209614.correct`). Lean does not check the parsing of the name. -/
+def A214085 (n : ℕ) : ℤ :=
+  A214085.P17617720581655178654.a n
+
+end
+
+/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `n²*(n^4-n²+n+1)/2` (program `A214085.P5899691546438209614`, by `A214085.P5899691546438209614.correct`). Lean does not check the parsing of the name. -/
+def A214085.provenance : SequenceMachineLib.Provenance := .verified
+
 /-! ## A214167.P16007822320014085442
 
 `A056272(n+1)-a(n-1)` with `a(0)=1`
@@ -29600,41 +29628,4 @@ end
 
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 7071 terms. -/
 def A255179.provenance : SequenceMachineLib.Provenance := .conjectured
-
-/-! ## A255181.P14353804197790131909
-
-`Δ[Δ[Δ[A289207(n)^7]]]`
--/
-
-namespace A255181.P14353804197790131909
-noncomputable section
-
-def f3 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A289207 n ^ 7
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f3 (n + 1) - f3 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (n + 1) - f2 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A255181.P14353804197790131909
-
-noncomputable section
-
-/-- A255181: Third differences of seventh powers (A001015).
-
-Offset 0, canonical program `A255181.P14353804197790131909`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 9997 terms. -/
-def A255181 (n : ℕ) : ℤ :=
-  A255181.P14353804197790131909.a n
-
-end
-
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 9997 terms. -/
-def A255181.provenance : SequenceMachineLib.Provenance := .conjectured
 

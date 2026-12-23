@@ -112,6 +112,7 @@ import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold
+import Tactics.Generated.unfold_grind
 import Tactics.Generated.unfold_ring
 import Tactics.Generated.unfold_simp
 import Tactics.common_recurrence
@@ -11067,6 +11068,10 @@ namespace A134374
 /-- `Δ[n²]!^2` -/
 def P6782288078636270515.Spec : Prop :=
   ∀ n, (P6782288078636270515.a n : ℤ) = A134374 n
+
+/-- Found by the tactic `unfold_grind`. -/
+theorem P6782288078636270515.correct : P6782288078636270515.Spec := by
+  sequence_tactic Tactics.unfold_grind [A134374] [A134374.P6782288078636270515.f1, A134374.P6782288078636270515.a, A134374.P24652467108535103.a] []
 
 end A134374
 

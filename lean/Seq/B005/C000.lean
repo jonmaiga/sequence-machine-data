@@ -12274,14 +12274,14 @@ noncomputable section
 
 /-- A048798: Smallest k > 0 such that n*k is a perfect cube.
 
-Offset 1, canonical program `A048798.P11871248388947828360`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+Offset 1, canonical program `A048798.P11871248388947828360`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A053149, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
 def A048798 (n : ℕ) : ℤ :=
   A048798.P11871248388947828360.a (n - 1)
 
 end
 
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
-def A048798.provenance : SequenceMachineLib.Provenance := .conjectured
+/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A053149, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A048798.provenance : SequenceMachineLib.Provenance := .conditional
 
 /-! ## A048864.P16915682539637834600
 

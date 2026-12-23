@@ -26,7 +26,6 @@ import Seq.B000.C030
 import Seq.B000.C033
 import Seq.B000.C036
 import Seq.B000.C038
-import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C049
@@ -96,6 +95,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.window7_closers_references
 import Tactics.generating_function
 import Tactics.unfold_references
@@ -1796,6 +1796,10 @@ namespace A367417
 /-- `A367406(n+1)/A268335(n+1)` -/
 def P5836980340301555308.Spec : Prop :=
   ∀ n, P5836980340301555308.a n = (A367417 (n + 1) : ℚ)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P5836980340301555308.correct : P5836980340301555308.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A367417] [A367417.P5836980340301555308.a, A367417.P18277504886847390025.a] [A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a, A268335, A268335.P4274380777141590488.f1, A268335.P4274380777141590488.f2, A268335.P4274380777141590488.a, A367406, A367406.P6026648702494217252.a, A295316, A295316.P1217032388411146580.a, A005361, A005361.P7238185687981551187.a, A000005, A000005.P16091521709108585461.a]
 
 end A367417
 

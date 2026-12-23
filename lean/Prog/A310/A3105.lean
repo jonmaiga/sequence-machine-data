@@ -103,6 +103,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.window7_closers_references
 import Tactics.common_recurrence
 import Tactics.generating_function
@@ -3618,6 +3619,10 @@ namespace A310513
 /-- `abs(A315194(n)-A008592(n))` -/
 def P9115278741335073842.Spec : Prop :=
   ∀ n, P9115278741335073842.a n = A310513 n
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P9115278741335073842.correct : P9115278741335073842.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A310513] [A310513.P9115278741335073842.a, A310513.P8943145076043643259.a] [A008592, A008592.P4981059802862696142.a, A315194, A315194.P6551727248572470144.a, A311523, A311523.P10353843342915218177.a, A314720, A314720.P2366857365604543786.a, A314210, A314210.P1704120020659904217.a, A315743, A315743.P14010390675010090140.f1, A315743.P14010390675010090140.a, A008458, A008458.P7339383310184415644.a, A011864, A011864.P3547417513882699266.a, A310496, A310496.P10218133312535367939.a, A315695, A315695.P671725202491789356.a]
 
 end A310513
 

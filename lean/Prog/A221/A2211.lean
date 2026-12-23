@@ -95,6 +95,7 @@ import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
+import Tactics.Generated.unfold_grind
 import Tactics.Generated.unfold_norm_num
 import Tactics.Generated.unfold_ring
 import Tactics.generating_function
@@ -1853,6 +1854,10 @@ namespace A221132
 /-- `lcm(n*(n+3)+3, a(n-1))` -/
 def P7621875675509502606.Spec : Prop :=
   ∀ n, (P7621875675509502606.a n : ℤ) = A221132 (n + 1)
+
+/-- Found by the tactic `unfold_grind`. -/
+theorem P7621875675509502606.correct : P7621875675509502606.Spec := by
+  sequence_tactic Tactics.unfold_grind [A221132] [A221132.P7621875675509502606.a, A221132.P1712224865971377433.a] []
 
 end A221132
 

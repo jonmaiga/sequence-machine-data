@@ -114,6 +114,7 @@ import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
 import Tactics.Generated.window7_closers_references
 import Tactics.common_recurrence
@@ -17007,7 +17008,7 @@ end A166567.P4068840752326535520
 /-!
 # A166568: Number of reduced words of length n in Coxeter group on 14 generators S_i with relations (S_i)^2 = (S_i S_j)^12 = I.
 
-The programs for A166568, the canonical program `A166568.P16558801445426639928` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166568 has offset 0).
+The programs for A166568, the canonical program `A166568.P16558801445426639928` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166568 has offset 0).
 
 The definition of A166568 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -17016,7 +17017,7 @@ The definition of A166568 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+x-x^12-x^13)/(1-13x+90x^12-78x^13))`
 
-The canonical program, it is in `Seq.B000.C028`.
+The canonical program, it is in `Seq.B000.C029`.
 -/
 
 namespace A166568
@@ -22708,6 +22709,10 @@ namespace A166589
 /-- `A167341(1+n)/(n+1)` -/
 def P8506660768296083920.Spec : Prop :=
   ∀ n, P8506660768296083920.a n = (A166589 (n + 1) : ℚ)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P8506660768296083920.correct : P8506660768296083920.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A166589] [A166589.P8506660768296083920.a, A166589.P16013335982350753029.f1, A166589.P16013335982350753029.a] [A007432, A007432.P16663120023730915232.f1, A007432.P16663120023730915232.a, A014963, A014963.P5975177236000282614.a, A167341, A167341.P9615713007832461623.a, A007428, A007428.P12532017655611739201.f1, A007428.P12532017655611739201.a, A166140, A166140.P17649384582351937107.f1, A166140.P17649384582351937107.a, A166142, A166142.P2815951119682625865.f1, A166142.P2815951119682625865.a, A080304, A080304.P9910366703239988167.a, A247343, A247343.P16054937885260863727.f1, A247343.P16054937885260863727.a, A007427, A007427.P16363569186413612215.f1, A007427.P16363569186413612215.a, A055615, A055615.P8993130195977213181.a]
 
 end A166589
 

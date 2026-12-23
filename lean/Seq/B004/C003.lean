@@ -80,6 +80,36 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A256446.P17907843069056531532
+
+`A250477(n+2)-A250477(n+1)`
+
+The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+-/
+
+namespace A256446.P17907843069056531532
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A250477 (n + 2) - A250477 (n + 1)
+
+end
+
+end A256446.P17907843069056531532
+
+noncomputable section
+
+/-- A256446: First differences of A250477: a(n) = A250477(n+1) - A250477(n).
+
+Offset 1, canonical program `A256446.P17907843069056531532`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A250477, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A256446 (n : ℕ) : ℤ :=
+  A256446.P17907843069056531532.a (n - 1)
+
+end
+
+/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A250477, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A256446.provenance : SequenceMachineLib.Provenance := .conditional
+
 /-! ## A256688.P14184862013859514796
 
 `∏{e}[1+n, A004117(#)]`
@@ -29653,32 +29683,4 @@ end
 
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
 def A341615.provenance : SequenceMachineLib.Provenance := .conjectured
-
-/-! ## A341619.P17909477736440970559
-
-`A063524(A341620(1+n))`
--/
-
-namespace A341619.P17909477736440970559
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A063524 (A341620 (1 + n)).toNat
-
-end
-
-end A341619.P17909477736440970559
-
-noncomputable section
-
-/-- A341619: Characteristic function of primitive nondeficient numbers (A006039): a(n) = 1 if proper multiples of n are all abundant, and proper divisors of n are all deficient, 0 otherwise.
-
-Offset 1, canonical program `A341619.P17909477736440970559`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
-def A341619 (n : ℕ) : ℤ :=
-  A341619.P17909477736440970559.a (n - 1)
-
-end
-
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
-def A341619.provenance : SequenceMachineLib.Provenance := .conjectured
 
