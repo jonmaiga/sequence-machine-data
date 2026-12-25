@@ -255,5 +255,7 @@ A broken proof does not stop the release. Its file stays, and it counts again on
 
 ## License
 
-By opening a pull request you agree that your contribution is licensed under
-[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), the license of this repository ([`LICENSE`](LICENSE)).
+Proofs and tactics are under the [Apache License 2.0](LICENSE-APACHE), as Mathlib. By opening a pull request you agree
+that your contribution is licensed under it, and confirm that you have the right to do so, also for what tools or models
+wrote. Text of the OEIS that you quote, e.g. the name of a sequence in a comment, stays under CC BY-SA 4.0. The
+[README](README.md#license) says which license the other files have.

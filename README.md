@@ -18,4 +18,10 @@ proofs found so far, see its [README](lean/README.md). More proofs are welcome, 
 
 ## License
 
-[CC BY-SA 4.0](LICENSE), as the OEIS.
+- **[Apache 2.0](LICENSE-APACHE)**, as Mathlib: the proofs, the tactics and the other code in
+  [`lean/Proof/`](lean/Proof/), [`lean/Tactics/`](lean/Tactics/), `lean/SequenceMachineLib/`,
+  `lean/SequenceMachineLib.lean` and `.github/`.
+- **[CC BY-SA 4.0](LICENSE)**, as the OEIS: everything else, i.e. the sequences and formulas in `oeis/`, and the files
+  in `lean/` that are generated from them, e.g. in `Seq/` and `Prog/`.
+
+Text of the OEIS in the Apache-licensed files, e.g. the name of a sequence in a comment, stays under CC BY-SA 4.0.
