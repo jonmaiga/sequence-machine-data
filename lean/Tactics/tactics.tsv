@@ -23,3 +23,5 @@
 18	offset_window_closers
 19	unfold_grind_references
 20	unfold_grind
+21	floor_residues_references
+22	floor_residues
