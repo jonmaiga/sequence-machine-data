@@ -3,11 +3,11 @@ anchors	6066
 assumedProven	33563
 conditional	5698
 conjectured	34535
-handWrittenProofs	18
+handWrittenProofs	1578
 nameFormulas	29425
 nameFormulasProven	21729
 programs	1841235
-proofAttempts	9643271
+proofAttempts	9626212
 sequences	99578
 tacticProofs	177118
 tacticProofs.common_recurrence	8402
