@@ -8936,6 +8936,8 @@ namespace A119583
 def P3557396115464346190.Spec : Prop :=
   ∀ n, P3557396115464346190.a n = A119583 (n + 1)
 
+/-! `P3557396115464346190.correct` is a hand-written proof in `Proof.A119.A119583.P3557396115464346190`. -/
+
 end A119583
 
 /-!
