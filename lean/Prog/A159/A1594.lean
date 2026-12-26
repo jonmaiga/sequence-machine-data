@@ -66,6 +66,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C021
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.floor_residues_references
 import Tactics.generating_function
 import Tactics.unfold_references
 
@@ -1371,6 +1372,10 @@ namespace A159469
 def P4450081262622964546.Spec : Prop :=
   ∀ n, P4450081262622964546.a n = (A159469 (n + 3) : ℚ)
 
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P4450081262622964546.correct : P4450081262622964546.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A159469] [A159469.P4450081262622964546.a, A159469.P13189640171723573862.a] [A050187, A050187.P14012477484479988174.a]
+
 end A159469
 
 /-! ## A159469.P11261821115261371582
@@ -1481,6 +1486,10 @@ namespace A159469
 /-- `(gcd(2, n)+n)*(n+3)` -/
 def P7120028007400145946.Spec : Prop :=
   ∀ n, (P7120028007400145946.a n : ℤ) = A159469 (n + 3)
+
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P7120028007400145946.correct : P7120028007400145946.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A159469] [A159469.P7120028007400145946.a, A159469.P13189640171723573862.a] [A050187, A050187.P14012477484479988174.a]
 
 end A159469
 
@@ -1661,6 +1670,10 @@ namespace A159469
 def P13389446121405753447.Spec : Prop :=
   ∀ n, P13389446121405753447.a n = A159469 (n + 3)
 
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P13389446121405753447.correct : P13389446121405753447.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A159469] [A159469.P13389446121405753447.a, A159469.P13189640171723573862.a] [A050187, A050187.P14012477484479988174.a]
+
 end A159469
 
 /-! ## A159469.P2789553068254496460
@@ -1735,6 +1748,10 @@ namespace A159469
 /-- `(n+1+(n+1)%2)*(n+3)` -/
 def P12809500599707280301.Spec : Prop :=
   ∀ n, (P12809500599707280301.a n : ℤ) = A159469 (n + 3)
+
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P12809500599707280301.correct : P12809500599707280301.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A159469] [A159469.P12809500599707280301.a, A159469.P13189640171723573862.a] [A050187, A050187.P14012477484479988174.a]
 
 end A159469
 

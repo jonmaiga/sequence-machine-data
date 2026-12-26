@@ -69,6 +69,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import SequenceMachineLib.Triangle
+import Tactics.Generated.floor_residues_references
 import Tactics.Generated.offset_window_closers
 
 set_option linter.unusedSimpArgs false
@@ -3182,6 +3183,10 @@ namespace A195279
 def P12333631502012831423.Spec : Prop :=
   ∀ n, P12333631502012831423.a n = A195279 (n + 1)
 
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P12333631502012831423.correct : P12333631502012831423.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A195279] [A195279.P12333631502012831423.a, A195279.P4298696130975354631.a] [A063496, A063496.P13021448913619668162.a, A272125, A272125.P5472917139588958984.a]
+
 end A195279
 
 /-! ## A195279.P13218698251560731751
@@ -3302,6 +3307,10 @@ namespace A195279
 /-- `A271535(2*n+3)-A271535(2*(n+1))` -/
 def P4644129919819780288.Spec : Prop :=
   ∀ n, P4644129919819780288.a n = A195279 (n + 1)
+
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P4644129919819780288.correct : P4644129919819780288.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A195279] [A195279.P4644129919819780288.a, A195279.P4298696130975354631.a] [A063496, A063496.P13021448913619668162.a, A271535, A271535.P3846666067483833786.a]
 
 end A195279
 

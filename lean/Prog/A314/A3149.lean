@@ -10527,7 +10527,7 @@ end A314969
 /-!
 # A314970: Coordination sequence Gal.6.341.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
 
-The programs for A314970, the canonical program `A314970.P16762046121003014077` is in `Seq.B002.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A314970 has offset 0).
+The programs for A314970, the canonical program `A314970.P16762046121003014077` is in `Seq.B002.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A314970 has offset 0).
 
 The definition of A314970 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2308 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -10706,7 +10706,7 @@ end A314970
 
 `A004525(n)+A314903(n)-A004525(A004396(n))`
 
-The canonical program, it is in `Seq.B002.C006`.
+The canonical program, it is in `Seq.B002.C007`.
 -/
 
 namespace A314970

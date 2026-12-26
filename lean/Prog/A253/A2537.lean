@@ -91,6 +91,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C023
 import Seq.Opaque.C024
+import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
@@ -865,7 +866,7 @@ end A253708
 /-!
 # A253709: Integer squares c^2 that are equal to the sums of M (A253707) consecutive cubed integers equaling a squared integer, b^3 + (b+1)^3 + ... + (b+M-1)^3 = c^2, for a first term b(n) being an odd squared integer (A016754).
 
-The programs for A253709, the canonical program `A253709.P10111727888160554995` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A253709 has offset 1).
+The programs for A253709, the canonical program `A253709.P5524743468519961237` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A253709 has offset 1).
 
 The definition of A253709 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -873,15 +874,27 @@ The definition of A253709 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A253709.P10111727888160554995
 
 `((n+1)*(n+2)/2*(4*(2*(n+1)+1)^4-1))²`
-
-The canonical program, it is in `Seq.B000.C039`.
 -/
+
+namespace A253709.P10111727888160554995
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (((n + 1) * (n + 2) : ℚ) / 2 * ((4 * (2 * (n + 1) + 1) ^ 4 : ℤ) - 1 : ℚ)) ^ 2
+
+end
+
+end A253709.P10111727888160554995
 
 namespace A253709
 
 /-- `((n+1)*(n+2)/2*(4*(2*(n+1)+1)^4-1))²` -/
 def P10111727888160554995.Spec : Prop :=
   ∀ n, P10111727888160554995.a n = (A253709 (n + 1) : ℚ)
+
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P10111727888160554995.correct : P10111727888160554995.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A253709] [A253709.P10111727888160554995.a, A253709.P5524743468519961237.a] [A253708, A253708.P12401933209442263964.a]
 
 end A253709
 
@@ -911,23 +924,19 @@ end A253709
 /-! ## A253709.P5524743468519961237
 
 `A253708(n+1)*A253708(n+1)`
+
+The canonical program, it is in `Seq.B001.C010`.
 -/
-
-namespace A253709.P5524743468519961237
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A253708 (n + 1) * A253708 (n + 1)
-
-end
-
-end A253709.P5524743468519961237
 
 namespace A253709
 
 /-- `A253708(n+1)*A253708(n+1)` -/
 def P5524743468519961237.Spec : Prop :=
   ∀ n, P5524743468519961237.a n = A253709 (n + 1)
+
+theorem P5524743468519961237.correct : P5524743468519961237.Spec := by
+  intro n
+  simp only [A253709, Nat.add_sub_cancel]
 
 end A253709
 

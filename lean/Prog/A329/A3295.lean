@@ -104,6 +104,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -2947,6 +2948,10 @@ namespace A329533
 def P13780746880671146980.Spec : Prop :=
   ∀ n, P13780746880671146980.a n = A329533 n
 
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P13780746880671146980.correct : P13780746880671146980.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A329533] [A329533.P13780746880671146980.f2, A329533.P13780746880671146980.f1, A329533.P13780746880671146980.a, A329533.P8658402688666727699.a] [A000984, A000984.P7946844122574426130.a, A001405, A001405.P5205018418992951678.a]
+
 end A329533
 
 /-! ## A329533.P14702865400964209498
@@ -2976,6 +2981,10 @@ namespace A329533
 def P14702865400964209498.Spec : Prop :=
   ∀ n, P14702865400964209498.a n = A329533 n
 
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P14702865400964209498.correct : P14702865400964209498.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A329533] [A329533.P14702865400964209498.f2, A329533.P14702865400964209498.f1, A329533.P14702865400964209498.a, A329533.P8658402688666727699.a] [A000984, A000984.P7946844122574426130.a, A014495, A014495.P8648755420632744383.a, A001405, A001405.P5205018418992951678.a]
+
 end A329533
 
 /-! ## A329533.P3443105359805462240
@@ -3004,6 +3013,10 @@ namespace A329533
 /-- `Δ[Δ[A051920(2*n)]]` -/
 def P3443105359805462240.Spec : Prop :=
   ∀ n, P3443105359805462240.a n = A329533 n
+
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P3443105359805462240.correct : P3443105359805462240.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A329533] [A329533.P3443105359805462240.f2, A329533.P3443105359805462240.f1, A329533.P3443105359805462240.a, A329533.P8658402688666727699.a] [A000984, A000984.P7946844122574426130.a, A051920, A051920.P2707849764288868979.a]
 
 end A329533
 

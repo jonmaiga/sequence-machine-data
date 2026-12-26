@@ -105,6 +105,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.unfold_ring
@@ -3052,6 +3053,10 @@ namespace A275329
 def P7115568111884997460.Spec : Prop :=
   ∀ n, P7115568111884997460.a n = A275329 n
 
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P7115568111884997460.correct : P7115568111884997460.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A275329] [A275329.P7115568111884997460.a, A275329.P1318522631389672065.a] [A008619, A008619.P16053834178911111118.a, A057977, A057977.P14807751039632147938.a, A001405, A001405.P5205018418992951678.a]
+
 end A275329
 
 /-! ## A275329.P13610364458634905665
@@ -3097,6 +3102,10 @@ namespace A275329
 /-- `A057977(n)*A080513(n+1)` -/
 def P17553043033934071707.Spec : Prop :=
   ∀ n, P17553043033934071707.a n = A275329 n
+
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P17553043033934071707.correct : P17553043033934071707.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A275329] [A275329.P17553043033934071707.a, A275329.P1318522631389672065.a] [A008619, A008619.P16053834178911111118.a, A057977, A057977.P14807751039632147938.a, A080513, A080513.P8782509386496499244.a, A001405, A001405.P5205018418992951678.a]
 
 end A275329
 
@@ -3166,6 +3175,10 @@ namespace A275329
 /-- `A057977(n)*A110654(n+3)` -/
 def P11594874808885872036.Spec : Prop :=
   ∀ n, P11594874808885872036.a n = A275329 n
+
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P11594874808885872036.correct : P11594874808885872036.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A275329] [A275329.P11594874808885872036.a, A275329.P1318522631389672065.a] [A008619, A008619.P16053834178911111118.a, A057977, A057977.P14807751039632147938.a, A110654, A110654.P360289776162656549.a, A001405, A001405.P5205018418992951678.a]
 
 end A275329
 

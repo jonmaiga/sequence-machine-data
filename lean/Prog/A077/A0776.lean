@@ -102,6 +102,8 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.floor_residues
+import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_simp
 import Tactics.unfold_references
@@ -1401,7 +1403,7 @@ end A077610.P14615815274204721132
 /-!
 # A077611: Number of adjacent pairs of form (odd,odd) among all permutations of {1,2,...,n}.
 
-The programs for A077611, the canonical program `A077611.P2806159523373815368` is in `Seq.B000.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A077611 has offset 1).
+The programs for A077611, the canonical program `A077611.P15566061187408906248` is in `Seq.B000.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A077611 has offset 1).
 
 The definition of A077611 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1409,15 +1411,27 @@ The definition of A077611 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A077611.P2806159523373815368
 
 `n!*(2*(n+1)*n-(2*(n+1)-1)*(-1)^(n+1)-1)/8`
-
-The canonical program, it is in `Seq.B000.C014`.
 -/
+
+namespace A077611.P2806159523373815368
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  ((Nat.factorial n : ℤ) * ((2 * (n + 1) * n : ℤ) - ((2 * (n + 1) : ℤ) - 1) * (-1) ^ (n + 1) - 1) : ℚ) / 8
+
+end
+
+end A077611.P2806159523373815368
 
 namespace A077611
 
 /-- `n!*(2*(n+1)*n-(2*(n+1)-1)*(-1)^(n+1)-1)/8` -/
 def P2806159523373815368.Spec : Prop :=
   ∀ n, P2806159523373815368.a n = (A077611 (n + 1) : ℚ)
+
+/-- Found by the tactic `floor_residues`. -/
+theorem P2806159523373815368.correct : P2806159523373815368.Spec := by
+  sequence_tactic Tactics.floor_residues [A077611] [A077611.P2806159523373815368.a, A077611.P15566061187408906248.a] []
 
 end A077611
 
@@ -1554,23 +1568,19 @@ end A077611
 /-! ## A077611.P15566061187408906248
 
 `(floor(n/2)+1)*n!*floor(n/2)`
+
+The canonical program, it is in `Seq.B000.C014`.
 -/
-
-namespace A077611.P15566061187408906248
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (⌊(n : ℚ) / 2⌋ + 1) * (Nat.factorial n : ℤ) * ⌊(n : ℚ) / 2⌋
-
-end
-
-end A077611.P15566061187408906248
 
 namespace A077611
 
 /-- `(floor(n/2)+1)*n!*floor(n/2)` -/
 def P15566061187408906248.Spec : Prop :=
   ∀ n, P15566061187408906248.a n = A077611 (n + 1)
+
+theorem P15566061187408906248.correct : P15566061187408906248.Spec := by
+  intro n
+  simp only [A077611, Nat.add_sub_cancel]
 
 end A077611
 
@@ -1865,6 +1875,10 @@ namespace A077613
 /-- `A002620(n+1)*A000142(n)` -/
 def P16281650100835847728.Spec : Prop :=
   ∀ n, P16281650100835847728.a n = A077613 (n + 1)
+
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P16281650100835847728.correct : P16281650100835847728.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A077613] [A077613.P16281650100835847728.a, A077613.P2581561867133347700.a] [A000142, A000142.P3272619076580183195.a, A002620, A002620.P9002536657626793813.a]
 
 end A077613
 

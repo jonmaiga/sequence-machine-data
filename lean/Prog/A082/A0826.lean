@@ -107,6 +107,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_ring
@@ -3213,6 +3214,10 @@ namespace A082643
 def P5934246988954062451.Spec : Prop :=
   ∀ n, P5934246988954062451.a n = A082643 n
 
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P5934246988954062451.correct : P5934246988954062451.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A082643] [A082643.P5934246988954062451.a, A082643.P6144076900692633061.a] [A082644, A082644.P3516748515867807006.a]
+
 end A082643
 
 /-! ## A082643.P15003499806321768139
@@ -3261,6 +3266,10 @@ namespace A082643
 /-- `A038707(n+1)-n` -/
 def P3644981668740710908.Spec : Prop :=
   ∀ n, P3644981668740710908.a n = A082643 n
+
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P3644981668740710908.correct : P3644981668740710908.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A082643] [A082643.P3644981668740710908.a, A082643.P6144076900692633061.a] [A038707, A038707.P10340700461919097071.a]
 
 end A082643
 
@@ -3766,6 +3775,10 @@ namespace A082644
 def P79583073256504015.Spec : Prop :=
   ∀ n, P79583073256504015.a n = A082644 n
 
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P79583073256504015.correct : P79583073256504015.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A082644] [A082644.P79583073256504015.a, A082644.P3516748515867807006.a] [A082643, A082643.P6144076900692633061.a]
+
 end A082644
 
 /-! ## A082644.P15553470466249352359
@@ -4090,6 +4103,10 @@ namespace A082645
 /-- `A038707(n)-1` -/
 def P11244378455637663313.Spec : Prop :=
   ∀ n, P11244378455637663313.a n = A082645 n
+
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P11244378455637663313.correct : P11244378455637663313.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A082645] [A082645.P11244378455637663313.a, A082645.P17061328105596836684.a] [A038707, A038707.P10340700461919097071.a]
 
 end A082645
 

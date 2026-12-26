@@ -96,6 +96,8 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.floor_residues
+import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind_references
@@ -4525,6 +4527,10 @@ namespace A173657
 def P12820915035761213109.Spec : Prop :=
   ∀ n, P12820915035761213109.a n = A173657 n
 
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P12820915035761213109.correct : P12820915035761213109.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A173657] [A173657.P12820915035761213109.a, A173657.P5542724409868621389.a] [A002783, A002783.P13135652513880479999.a, A048578, A048578.P13686089786535013419.a]
+
 end A173657
 
 /-! ## A173657.P298817128756395991
@@ -6659,6 +6665,10 @@ namespace A173674
 /-- `A003269(n)-floor(A003269(n)/2)` -/
 def P1568620305156540028.Spec : Prop :=
   ∀ n, P1568620305156540028.a n = A173674 n
+
+/-- Found by the tactic `floor_residues`. -/
+theorem P1568620305156540028.correct : P1568620305156540028.Spec := by
+  sequence_tactic Tactics.floor_residues [A173674] [A173674.P1568620305156540028.a, A173674.P1173747933919963172.a] []
 
 end A173674
 
@@ -8909,6 +8919,10 @@ namespace A173693
 def P12570525300371256620.Spec : Prop :=
   ∀ n, P12570525300371256620.a n = A173693 n
 
+/-- Found by the tactic `floor_residues`. -/
+theorem P12570525300371256620.correct : P12570525300371256620.Spec := by
+  sequence_tactic Tactics.floor_residues [A173693] [A173693.P12570525300371256620.a, A173693.P15640502224323147865.a] []
+
 end A173693
 
 /-! ## A173693.P17241087358990120154
@@ -9265,6 +9279,10 @@ namespace A173696
 /-- `A117791(n)-floor(A117791(n)/2)` -/
 def P4646017028227187973.Spec : Prop :=
   ∀ n, P4646017028227187973.a n = A173696 n
+
+/-- Found by the tactic `floor_residues`. -/
+theorem P4646017028227187973.correct : P4646017028227187973.Spec := by
+  sequence_tactic Tactics.floor_residues [A173696] [A173696.P4646017028227187973.a, A173696.P16704578198849924230.a] []
 
 end A173696
 

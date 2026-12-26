@@ -101,6 +101,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged_references
 import Tactics.generating_function
 import Tactics.unfold_references
@@ -2872,6 +2873,10 @@ namespace A029925
 def P2594111153844921083.Spec : Prop :=
   ∀ n, P2594111153844921083.a n = A029925 n
 
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P2594111153844921083.correct : P2594111153844921083.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A029925] [A029925.P2594111153844921083.a, A029925.P17451106736802147785.a] [A090223, A090223.P2855277065153629950.a]
+
 end A029925
 
 /-! ## A029925.P2703755360583768259
@@ -2894,6 +2899,10 @@ namespace A029925
 /-- `A187318(n+18)` -/
 def P2703755360583768259.Spec : Prop :=
   ∀ n, P2703755360583768259.a n = A029925 n
+
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P2703755360583768259.correct : P2703755360583768259.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A029925] [A029925.P2703755360583768259.a, A029925.P17451106736802147785.a] [A187318, A187318.P17701048511137673825.a]
 
 end A029925
 
@@ -2918,6 +2927,10 @@ namespace A029925
 def P6301660356852416354.Spec : Prop :=
   ∀ n, P6301660356852416354.a n = A029925 n
 
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P6301660356852416354.correct : P6301660356852416354.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A029925] [A029925.P6301660356852416354.a, A029925.P17451106736802147785.a] [A047367, A047367.P229363764808022562.a]
+
 end A029925
 
 /-! ## A029925.P9404821976893635193
@@ -2940,6 +2953,10 @@ namespace A029925
 /-- `A057355(3*n+4)+30` -/
 def P9404821976893635193.Spec : Prop :=
   ∀ n, P9404821976893635193.a n = A029925 n
+
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P9404821976893635193.correct : P9404821976893635193.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A029925] [A029925.P9404821976893635193.a, A029925.P17451106736802147785.a] [A057355, A057355.P1128706552498708083.a]
 
 end A029925
 

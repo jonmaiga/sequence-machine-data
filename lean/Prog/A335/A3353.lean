@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -102,6 +103,11 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.floor_residues_references
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A335300: a(n) is the least k such that A335299(k) = n, or -1 if no such k exists.
@@ -2824,6 +2830,10 @@ namespace A335338
 /-- `A160737(2*n+1)/4` -/
 def P7346964566485661466.Spec : Prop :=
   ∀ n, P7346964566485661466.a n = (A335338 n : ℚ)
+
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P7346964566485661466.correct : P7346964566485661466.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A335338] [A335338.P7346964566485661466.a, A335338.P10098281563502059336.a] [A160737, A160737.P1513511003193026920.a]
 
 end A335338
 

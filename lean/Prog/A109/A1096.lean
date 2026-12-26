@@ -95,6 +95,8 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.floor_residues
+import Tactics.Generated.floor_residues_references
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -2069,6 +2071,10 @@ namespace A109613
 def P5429275054359382161.Spec : Prop :=
   ∀ n, P5429275054359382161.a n = A109613 n
 
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P5429275054359382161.correct : P5429275054359382161.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A109613] [A109613.P5429275054359382161.a, A109613.P11033607296544520888.a] [A004526, A004526.P10084182425416171735.a, A005408, A005408.P17437947328870227736.a]
+
 end A109613
 
 /-! ## A109613.P1924120808088652786
@@ -2190,6 +2196,10 @@ namespace A109613
 def P7474274722920810252.Spec : Prop :=
   ∀ n, P7474274722920810252.a n = (A109613 n : ℝ)
 
+/-- Found by the tactic `floor_residues`. -/
+theorem P7474274722920810252.correct : P7474274722920810252.Spec := by
+  sequence_tactic Tactics.floor_residues [A109613] [A109613.P7474274722920810252.a, A109613.P11033607296544520888.a] []
+
 end A109613
 
 /-! ## A109613.P12097753759494687949
@@ -2266,6 +2276,10 @@ namespace A109613
 def P12061088467372421477.Spec : Prop :=
   ∀ n, (P12061088467372421477.a n : ℤ) = A109613 n
 
+/-- Found by the tactic `floor_residues`. -/
+theorem P12061088467372421477.correct : P12061088467372421477.Spec := by
+  sequence_tactic Tactics.floor_residues [A109613] [A109613.P12061088467372421477.a, A109613.P11033607296544520888.a] []
+
 end A109613
 
 /-! ## A109613.P15708620281035258631
@@ -2288,6 +2302,10 @@ namespace A109613
 /-- `1-(and(1, n)-n)` -/
 def P15708620281035258631.Spec : Prop :=
   ∀ n, P15708620281035258631.a n = A109613 n
+
+/-- Found by the tactic `floor_residues`. -/
+theorem P15708620281035258631.correct : P15708620281035258631.Spec := by
+  sequence_tactic Tactics.floor_residues [A109613] [A109613.P15708620281035258631.a, A109613.P11033607296544520888.a] []
 
 end A109613
 

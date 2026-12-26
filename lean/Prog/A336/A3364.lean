@@ -29,6 +29,7 @@ import Seq.B000.C028
 import Seq.B000.C032
 import Seq.B000.C037
 import Seq.B000.C038
+import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
@@ -103,6 +104,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.unfold_grind_references
@@ -9127,6 +9129,10 @@ namespace A336483
 def P14833185796155087829.Spec : Prop :=
   ∀ n, P14833185796155087829.a n = A336483 n
 
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P14833185796155087829.correct : P14833185796155087829.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A336483] [A336483.P14833185796155087829.a, A336483.P4992370987707363295.a] [A008589, A008589.P8963889148823201939.a, A081502, A081502.P9246117090769244022.a]
+
 end A336483
 
 /-! ## A336483.P11332119480284061499
@@ -9393,6 +9399,10 @@ namespace A336483
 def P13233707632976471973.Spec : Prop :=
   ∀ n, P13233707632976471973.a n = A336483 n
 
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P13233707632976471973.correct : P13233707632976471973.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A336483] [A336483.P13233707632976471973.a, A336483.P4992370987707363295.a] [A059995, A059995.P135539884652528526.a, A076311, A076311.P10743509908486781721.a, A076313, A076313.P303993799641302673.a]
+
 end A336483
 
 /-! ## A336483.P9738564082644760277
@@ -9415,6 +9425,10 @@ namespace A336483
 /-- `A076310(n)-A076313(A076313(n)-A076309(n))` -/
 def P9738564082644760277.Spec : Prop :=
   ∀ n, P9738564082644760277.a n = A336483 n
+
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P9738564082644760277.correct : P9738564082644760277.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A336483] [A336483.P9738564082644760277.a, A336483.P4992370987707363295.a] [A076309, A076309.P10223295066147021451.a, A076310, A076310.P5458350930544758694.a, A076313, A076313.P303993799641302673.a]
 
 end A336483
 

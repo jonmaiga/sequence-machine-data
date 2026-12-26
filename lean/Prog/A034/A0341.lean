@@ -91,6 +91,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.floor_residues_references
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -1841,6 +1842,10 @@ namespace A034106
 def P13251170585366214217.Spec : Prop :=
   ∀ n, P13251170585366214217.a n = A034106 (n + 1)
 
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P13251170585366214217.correct : P13251170585366214217.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A034106] [A034106.P13251170585366214217.a, A034106.P9103252289858305536.a] [A033638, A033638.P14460038369392948833.a, A002620, A002620.P9002536657626793813.a]
+
 end A034106
 
 /-! ## A034106.P10616623628866655810
@@ -2011,6 +2016,10 @@ namespace A034107
 /-- `A034112(n+1)+3+n` -/
 def P12935968500167966441.Spec : Prop :=
   ∀ n, P12935968500167966441.a n = A034107 (n + 1)
+
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P12935968500167966441.correct : P12935968500167966441.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A034107] [A034107.P12935968500167966441.a, A034107.P10897991379751370644.a] [A034112, A034112.P10496871866684969466.a]
 
 end A034107
 
@@ -2427,6 +2436,10 @@ namespace A034109
 def P10180814544964485819.Spec : Prop :=
   ∀ n, P10180814544964485819.a n = A034109 (n + 1)
 
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P10180814544964485819.correct : P10180814544964485819.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A034109] [A034109.P10180814544964485819.a, A034109.P8926590697814807842.a] [A034114, A034114.P16735787600543166370.a]
+
 end A034109
 
 /-! ## A034109.P17924845338056401773
@@ -2821,6 +2834,10 @@ namespace A034110
 def P17066857685598055374.Spec : Prop :=
   ∀ n, P17066857685598055374.a n = A034110 (n + 1)
 
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P17066857685598055374.correct : P17066857685598055374.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A034110] [A034110.P17066857685598055374.a, A034110.P3181133878637248306.a] [A002266, A002266.P12055520221930490546.a]
+
 end A034110
 
 /-! ## A034110.P18188260251363964272
@@ -2893,6 +2910,10 @@ namespace A034110
 def P6716503594491510261.Spec : Prop :=
   ∀ n, P6716503594491510261.a n = A034110 (n + 1)
 
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P6716503594491510261.correct : P6716503594491510261.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A034110] [A034110.P6716503594491510261.a, A034110.P3181133878637248306.a] [A047253, A047253.P308557480160559524.a]
+
 end A034110
 
 /-! ## A034110.P7341960102429863657
@@ -2915,6 +2936,10 @@ namespace A034110
 /-- `A028387(n)+1-A002266(n)` -/
 def P7341960102429863657.Spec : Prop :=
   ∀ n, P7341960102429863657.a n = A034110 (n + 1)
+
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P7341960102429863657.correct : P7341960102429863657.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A034110] [A034110.P7341960102429863657.a, A034110.P3181133878637248306.a] [A002266, A002266.P12055520221930490546.a, A028387, A028387.P5954590561330899546.a]
 
 end A034110
 
@@ -3390,6 +3415,10 @@ namespace A034111
 def P10799631678380792316.Spec : Prop :=
   ∀ n, P10799631678380792316.a n = A034111 (n + 1)
 
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P10799631678380792316.correct : P10799631678380792316.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A034111] [A034111.P10799631678380792316.a, A034111.P12627641465690712598.a] [A020742, A020742.P7099883194858047647.a]
+
 end A034111
 
 /-! ## A034111.P18104040024806817652
@@ -3695,6 +3724,10 @@ namespace A034112
 /-- `A034107(1+n)-(n+3)` -/
 def P10505872626714436452.Spec : Prop :=
   ∀ n, P10505872626714436452.a n = A034112 (n + 1)
+
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P10505872626714436452.correct : P10505872626714436452.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A034112] [A034112.P10505872626714436452.a, A034112.P10496871866684969466.a] [A034107, A034107.P10897991379751370644.a]
 
 end A034112
 
@@ -4209,6 +4242,10 @@ namespace A034114
 def P1772202920771709952.Spec : Prop :=
   ∀ n, P1772202920771709952.a n = A034114 (n + 1)
 
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P1772202920771709952.correct : P1772202920771709952.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A034114] [A034114.P1772202920771709952.a, A034114.P16735787600543166370.a] [A057354, A057354.P3759514669842217521.a]
+
 end A034114
 
 /-! ## A034114.P890986614600838300
@@ -4231,6 +4268,10 @@ namespace A034114
 /-- `(n+3)²-A288156(n+2)` -/
 def P890986614600838300.Spec : Prop :=
   ∀ n, P890986614600838300.a n = A034114 (n + 1)
+
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P890986614600838300.correct : P890986614600838300.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A034114] [A034114.P890986614600838300.a, A034114.P16735787600543166370.a] [A288156, A288156.P14430110331718974449.a]
 
 end A034114
 
@@ -4307,6 +4348,10 @@ namespace A034114
 def P7835422465294372705.Spec : Prop :=
   ∀ n, P7835422465294372705.a n = A034114 (n + 1)
 
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P7835422465294372705.correct : P7835422465294372705.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A034114] [A034114.P7835422465294372705.a, A034114.P16735787600543166370.a] [A005563, A005563.P13300161655551567421.a, A057354, A057354.P3759514669842217521.a]
+
 end A034114
 
 /-! ## A034114.P12710678829536442219
@@ -4329,6 +4374,10 @@ namespace A034114
 /-- `A034109(n+1)-(n+3)` -/
 def P12710678829536442219.Spec : Prop :=
   ∀ n, P12710678829536442219.a n = A034114 (n + 1)
+
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P12710678829536442219.correct : P12710678829536442219.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A034114] [A034114.P12710678829536442219.a, A034114.P16735787600543166370.a] [A034109, A034109.P8926590697814807842.a]
 
 end A034114
 
@@ -7156,6 +7205,10 @@ namespace A034131
 def P3674131590012672066.Spec : Prop :=
   ∀ n, P3674131590012672066.a n = A034131 (n + 1)
 
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P3674131590012672066.correct : P3674131590012672066.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A034131] [A034131.P3674131590012672066.a, A034131.P1861838187104884455.a] [A219085, A219085.P6433585508193960974.a]
+
 end A034131
 
 /-! ## A034131.P10685679801641088846
@@ -7303,6 +7356,10 @@ namespace A034131
 def P16630888987086721721.Spec : Prop :=
   ∀ n, P16630888987086721721.a n = A034131 (n + 1)
 
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P16630888987086721721.correct : P16630888987086721721.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A034131] [A034131.P16630888987086721721.a, A034131.P1861838187104884455.a] [A027444, A027444.P13486811862535796769.a, A082644, A082644.P3516748515867807006.a]
+
 end A034131
 
 /-! ## A034131.P15755524450245517525
@@ -7325,6 +7382,10 @@ namespace A034131
 /-- `A081276(2*n+3)+1` -/
 def P15755524450245517525.Spec : Prop :=
   ∀ n, P15755524450245517525.a n = A034131 (n + 1)
+
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P15755524450245517525.correct : P15755524450245517525.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A034131] [A034131.P15755524450245517525.a, A034131.P1861838187104884455.a] [A081276, A081276.P13758596102974014564.a]
 
 end A034131
 

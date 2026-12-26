@@ -83,6 +83,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
+import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
@@ -1715,6 +1716,10 @@ namespace A008130
 def P10589130784552293411.Spec : Prop :=
   ∀ n, P10589130784552293411.a n = A008130 n
 
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P10589130784552293411.correct : P10589130784552293411.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A008130] [A008130.P10589130784552293411.a, A008130.P6850248859462288160.a] [A000212, A000212.P16185420776839342687.a, A008133, A008133.P12500075711576031672.a]
+
 end A008130
 
 /-! ## A008130.P14751111712568073723
@@ -1737,6 +1742,10 @@ namespace A008130
 /-- `A006446(n+2)-(n+2)` -/
 def P14751111712568073723.Spec : Prop :=
   ∀ n, P14751111712568073723.a n = A008130 n
+
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P14751111712568073723.correct : P14751111712568073723.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A008130] [A008130.P14751111712568073723.a, A008130.P6850248859462288160.a] [A006446, A006446.P8207881238257435495.a]
 
 end A008130
 
@@ -2416,6 +2425,10 @@ namespace A008133
 /-- `A008620(n)*A008620(n+1)-A004396(n+1)` -/
 def P11797768882855738392.Spec : Prop :=
   ∀ n, P11797768882855738392.a n = A008133 n
+
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P11797768882855738392.correct : P11797768882855738392.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A008133] [A008133.P11797768882855738392.a, A008133.P12500075711576031672.a] [A004396, A004396.P17032557045289780609.a, A008620, A008620.P16090772857505074278.a]
 
 end A008133
 

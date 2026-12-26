@@ -105,6 +105,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.floor_residues_references
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -4895,6 +4896,10 @@ namespace A187243
 def P7841829231187292490.Spec : Prop :=
   ∀ n, P7841829231187292490.a n = A187243 n
 
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P7841829231187292490.correct : P7841829231187292490.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A187243] [A187243.P7841829231187292490.a, A187243.P7543391389539788555.a] [A002266, A002266.P12055520221930490546.a, A002620, A002620.P9002536657626793813.a]
+
 end A187243
 
 /-! ## A187243.P14905443844967695789
@@ -4917,6 +4922,10 @@ namespace A187243
 /-- `A002620(floor(n/5)+2)` -/
 def P14905443844967695789.Spec : Prop :=
   ∀ n, P14905443844967695789.a n = A187243 n
+
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P14905443844967695789.correct : P14905443844967695789.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A187243] [A187243.P14905443844967695789.a, A187243.P7543391389539788555.a] [A002620, A002620.P9002536657626793813.a]
 
 end A187243
 
@@ -9846,6 +9855,10 @@ namespace A187285
 /-- `(1+n)*A190302(1+n)` -/
 def P16833327297892531397.Spec : Prop :=
   ∀ n, P16833327297892531397.a n = A187285 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P16833327297892531397.correct : P16833327297892531397.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A187285] [A187285.P16833327297892531397.a, A187285.P11288562697878379650.a] [A000030, A000030.P4990867543733972260.a, A097326, A097326.P10021405022841991495.a, A097327, A097327.P3677544989114888276.a, A190302, A190302.P10528906919270152925.a, A055642, A055642.P2478179801723442865.a, A196563, A196563.P12192156625480906411.a, A196564, A196564.P8945567313368503187.a]
 
 end A187285
 

@@ -106,6 +106,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -5868,6 +5869,10 @@ namespace A235367
 def P8000624089760802566.Spec : Prop :=
   ∀ n, P8000624089760802566.a n = A235367 (n + 1)
 
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P8000624089760802566.correct : P8000624089760802566.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A235367] [A235367.P8000624089760802566.a, A235367.P13030772834267686239.a] [A080335, A080335.P7609378743764880717.a, A110660, A110660.P9226895399142348914.a]
+
 end A235367
 
 /-! ## A235367.P16750333065290855394
@@ -5918,6 +5923,10 @@ namespace A235367
 def P4180590378258444399.Spec : Prop :=
   ∀ n, P4180590378258444399.a n = A235367 (n + 1)
 
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P4180590378258444399.correct : P4180590378258444399.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A235367] [A235367.P4180590378258444399.a, A235367.P13030772834267686239.a] [A002620, A002620.P9002536657626793813.a, A080335, A080335.P7609378743764880717.a, A110660, A110660.P9226895399142348914.a]
+
 end A235367
 
 /-! ## A235367.P12534559184347880577
@@ -5940,6 +5949,10 @@ namespace A235367
 /-- `(A000982(n)+n)*A080827(n+1)` -/
 def P12534559184347880577.Spec : Prop :=
   ∀ n, P12534559184347880577.a n = A235367 (n + 1)
+
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P12534559184347880577.correct : P12534559184347880577.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A235367] [A235367.P12534559184347880577.a, A235367.P13030772834267686239.a] [A000982, A000982.P7286196366017051516.a, A080827, A080827.P6240030565834132494.a, A110660, A110660.P9226895399142348914.a]
 
 end A235367
 
@@ -5964,6 +5977,10 @@ namespace A235367
 def P6864869966954824333.Spec : Prop :=
   ∀ n, P6864869966954824333.a n = A235367 (n + 1)
 
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P6864869966954824333.correct : P6864869966954824333.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A235367] [A235367.P6864869966954824333.a, A235367.P13030772834267686239.a] [A099392, A099392.P17557999123462405866.a, A110660, A110660.P9226895399142348914.a]
+
 end A235367
 
 /-! ## A235367.P5071739523144091014
@@ -5986,6 +6003,10 @@ namespace A235367
 /-- `2*(A212892(n+1)+A002620(n+1))` -/
 def P5071739523144091014.Spec : Prop :=
   ∀ n, P5071739523144091014.a n = A235367 (n + 1)
+
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P5071739523144091014.correct : P5071739523144091014.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A235367] [A235367.P5071739523144091014.a, A235367.P13030772834267686239.a] [A002620, A002620.P9002536657626793813.a, A110660, A110660.P9226895399142348914.a, A212892, A212892.P6581713301442477666.a]
 
 end A235367
 
@@ -6033,6 +6054,10 @@ namespace A235367
 def P1587377386616062943.Spec : Prop :=
   ∀ n, P1587377386616062943.a n = A235367 (n + 1)
 
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P1587377386616062943.correct : P1587377386616062943.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A235367] [A235367.P1587377386616062943.a, A235367.P13030772834267686239.a] [A002620, A002620.P9002536657626793813.a, A080827, A080827.P6240030565834132494.a, A110660, A110660.P9226895399142348914.a]
+
 end A235367
 
 /-! ## A235367.P936601624151845343
@@ -6055,6 +6080,10 @@ namespace A235367
 /-- `A080827(n+1)*A080827(n+1)-A099392(n+2)` -/
 def P936601624151845343.Spec : Prop :=
   ∀ n, P936601624151845343.a n = A235367 (n + 1)
+
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P936601624151845343.correct : P936601624151845343.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A235367] [A235367.P936601624151845343.a, A235367.P13030772834267686239.a] [A080827, A080827.P6240030565834132494.a, A099392, A099392.P17557999123462405866.a, A110660, A110660.P9226895399142348914.a]
 
 end A235367
 

@@ -19286,28 +19286,28 @@ end
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
 def A077606.provenance : SequenceMachineLib.Provenance := .conjectured
 
-/-! ## A077611.P2806159523373815368
+/-! ## A077611.P15566061187408906248
 
-`n!*(2*(n+1)*n-(2*(n+1)-1)*(-1)^(n+1)-1)/8`
+`(floor(n/2)+1)*n!*floor(n/2)`
 -/
 
-namespace A077611.P2806159523373815368
+namespace A077611.P15566061187408906248
 noncomputable section
 
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ((Nat.factorial n : ℤ) * ((2 * (n + 1) * n : ℤ) - ((2 * (n + 1) : ℤ) - 1) * (-1) ^ (n + 1) - 1) : ℚ) / 8
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (⌊(n : ℚ) / 2⌋ + 1) * (Nat.factorial n : ℤ) * ⌊(n : ℚ) / 2⌋
 
 end
 
-end A077611.P2806159523373815368
+end A077611.P15566061187408906248
 
 noncomputable section
 
 /-- A077611: Number of adjacent pairs of form (odd,odd) among all permutations of {1,2,...,n}.
 
-Offset 1, canonical program `A077611.P2806159523373815368`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A077611.P15566061187408906248`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A077611 (n : ℕ) : ℤ :=
-  SequenceMachineLib.roundAway (A077611.P2806159523373815368.a (n - 1))
+  A077611.P15566061187408906248.a (n - 1)
 
 end
 

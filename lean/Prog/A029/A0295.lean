@@ -68,6 +68,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Tactics.Generated.floor_residues
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.common_recurrence
@@ -2841,6 +2842,10 @@ namespace A029578
 def P13131023865296405355.Spec : Prop :=
   ∀ n, P13131023865296405355.a n = (A029578 n : ℚ)
 
+/-- Found by the tactic `floor_residues`. -/
+theorem P13131023865296405355.correct : P13131023865296405355.Spec := by
+  sequence_tactic Tactics.floor_residues [A029578] [A029578.P13131023865296405355.a, A029578.P13296947064408646033.a] []
+
 end A029578
 
 /-! ## A029578.P2960575888648867242
@@ -2863,6 +2868,10 @@ namespace A029578
 /-- `(n-n%2)/(2-n%2)` -/
 def P2960575888648867242.Spec : Prop :=
   ∀ n, P2960575888648867242.a n = (A029578 n : ℚ)
+
+/-- Found by the tactic `floor_residues`. -/
+theorem P2960575888648867242.correct : P2960575888648867242.Spec := by
+  sequence_tactic Tactics.floor_residues [A029578] [A029578.P2960575888648867242.a, A029578.P13296947064408646033.a] []
 
 end A029578
 
@@ -2909,6 +2918,10 @@ namespace A029578
 /-- `(3*n-2-(-1)^n*(n-2))/4` -/
 def P12722898622835582819.Spec : Prop :=
   ∀ n, P12722898622835582819.a n = (A029578 n : ℚ)
+
+/-- Found by the tactic `floor_residues`. -/
+theorem P12722898622835582819.correct : P12722898622835582819.Spec := by
+  sequence_tactic Tactics.floor_residues [A029578] [A029578.P12722898622835582819.a, A029578.P13296947064408646033.a] []
 
 end A029578
 
@@ -3097,6 +3110,10 @@ namespace A029578
 def P17137313701760522315.Spec : Prop :=
   ∀ n, P17137313701760522315.a n = (A029578 n : ℚ)
 
+/-- Found by the tactic `floor_residues`. -/
+theorem P17137313701760522315.correct : P17137313701760522315.Spec := by
+  sequence_tactic Tactics.floor_residues [A029578] [A029578.P17137313701760522315.a, A029578.P13296947064408646033.a] []
+
 end A029578
 
 /-! ## A029578.P2985187733082023482
@@ -3119,6 +3136,10 @@ namespace A029578
 /-- `1-(n-2)/(and(1, n)-2)` -/
 def P2985187733082023482.Spec : Prop :=
   ∀ n, P2985187733082023482.a n = (A029578 n : ℚ)
+
+/-- Found by the tactic `floor_residues`. -/
+theorem P2985187733082023482.correct : P2985187733082023482.Spec := by
+  sequence_tactic Tactics.floor_residues [A029578] [A029578.P2985187733082023482.a, A029578.P13296947064408646033.a] []
 
 end A029578
 

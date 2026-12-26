@@ -80,6 +80,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.floor_residues_references
 import Tactics.Generated.offset_window_closers
 
 set_option linter.unusedSimpArgs false
@@ -3006,6 +3007,10 @@ namespace A201555
 /-- `A001405(2*n²)` -/
 def P1741656088992649491.Spec : Prop :=
   ∀ n, P1741656088992649491.a n = A201555 n
+
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P1741656088992649491.correct : P1741656088992649491.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A201555] [A201555.P1741656088992649491.a, A201555.P7616371346376601089.a] [A000984, A000984.P7946844122574426130.a, A001405, A001405.P5205018418992951678.a]
 
 end A201555
 

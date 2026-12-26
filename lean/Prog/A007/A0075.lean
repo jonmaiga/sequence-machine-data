@@ -118,6 +118,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.floor_residues_references
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -16954,6 +16955,10 @@ namespace A007588
 def P13845925670079124290.Spec : Prop :=
   ∀ n, P13845925670079124290.a n = A007588 n
 
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P13845925670079124290.correct : P13845925670079124290.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A007588] [A007588.P13845925670079124290.a, A007588.P13302891266756921093.a] [A004188, A004188.P8942303732563770834.a, A135503, A135503.P8692192585046001.a]
+
 end A007588
 
 /-! ## A007588.P9684066113714179008
@@ -17588,6 +17593,10 @@ namespace A007590
 def P17672352743667108125.Spec : Prop :=
   ∀ n, P17672352743667108125.a n = A007590 n
 
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P17672352743667108125.correct : P17672352743667108125.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A007590] [A007590.P17672352743667108125.a, A007590.P9530274664467440414.a] [A002620, A002620.P9002536657626793813.a]
+
 end A007590
 
 /-! ## A007590.P8017373456918358705
@@ -17611,6 +17620,10 @@ namespace A007590
 def P8017373456918358705.Spec : Prop :=
   ∀ n, P8017373456918358705.a n = A007590 n
 
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P8017373456918358705.correct : P8017373456918358705.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A007590] [A007590.P8017373456918358705.a, A007590.P9530274664467440414.a] [A000982, A000982.P7286196366017051516.a]
+
 end A007590
 
 /-! ## A007590.P13692089855647752313
@@ -17633,6 +17646,10 @@ namespace A007590
 /-- `A099392(n+1)-1` -/
 def P13692089855647752313.Spec : Prop :=
   ∀ n, P13692089855647752313.a n = A007590 n
+
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P13692089855647752313.correct : P13692089855647752313.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A007590] [A007590.P13692089855647752313.a, A007590.P9530274664467440414.a] [A099392, A099392.P17557999123462405866.a]
 
 end A007590
 

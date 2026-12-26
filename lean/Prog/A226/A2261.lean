@@ -9601,7 +9601,7 @@ end A226197
 /-!
 # A226198: a(n) = floor((n-1)!/n).
 
-The programs for A226198, the canonical program `A226198.P14335989640108541051` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A226198 has offset 1).
+The programs for A226198, the canonical program `A226198.P14335989640108541051` is in `Seq.B000.C036`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A226198 has offset 1).
 
 The definition of A226198 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `floor(n!/(n+1))` (program `A226198.P14335989640108541051`, by `A226198.P14335989640108541051.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -9610,7 +9610,7 @@ The definition of A226198 is `verified`: the Lean definition is proven equivalen
 
 `floor(n!/(n+1))`
 
-The canonical program, it is in `Seq.B000.C037`.
+The canonical program, it is in `Seq.B000.C036`.
 -/
 
 namespace A226198
@@ -9796,7 +9796,7 @@ end A226198
 /-!
 # A226199: a(n) = 7^n + n.
 
-The programs for A226199, the canonical program `A226199.P3513308682891619503` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A226199 has offset 0).
+The programs for A226199, the canonical program `A226199.P3513308682891619503` is in `Seq.B000.C036`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A226199 has offset 0).
 
 The definition of A226199 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `7^n+n` (program `A226199.P3513308682891619503`, by `A226199.P3513308682891619503.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -9805,7 +9805,7 @@ The definition of A226199 is `verified`: the Lean definition is proven equivalen
 
 `7^n+n`
 
-The canonical program, it is in `Seq.B000.C037`.
+The canonical program, it is in `Seq.B000.C036`.
 -/
 
 namespace A226199

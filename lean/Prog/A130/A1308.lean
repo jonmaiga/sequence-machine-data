@@ -97,6 +97,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.floor_residues
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -5158,6 +5159,10 @@ namespace A130823
 /-- `floor((gcd(3, n)+n+n)/3)` -/
 def P10776114038895147882.Spec : Prop :=
   ∀ n, P10776114038895147882.a n = A130823 (n + 1)
+
+/-- Found by the tactic `floor_residues`. -/
+theorem P10776114038895147882.correct : P10776114038895147882.Spec := by
+  sequence_tactic Tactics.floor_residues [A130823] [A130823.P10776114038895147882.a, A130823.P3363031834676237035.a] []
 
 end A130823
 

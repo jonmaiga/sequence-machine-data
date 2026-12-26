@@ -22943,28 +22943,28 @@ end
 /-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `n*floor(n/2)²` (program `A122656.P10622000444416850362`, by `A122656.P10622000444416850362.correct`). Lean does not check the parsing of the name. -/
 def A122656.provenance : SequenceMachineLib.Provenance := .verified
 
-/-! ## A122657.P9503992828502050266
+/-! ## A122657.P9055797769713852855
 
-`(n^5-n%2*n^3)/4`
+`floor((n/2)²)*n^3`
 -/
 
-namespace A122657.P9503992828502050266
+namespace A122657.P9055797769713852855
 noncomputable section
 
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ((n ^ 5 : ℤ) - ((n % 2 * n ^ 3 : ℕ) : ℤ) : ℚ) / 4
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ⌊((n : ℚ) / 2) ^ 2⌋ * (n ^ 3 : ℤ)
 
 end
 
-end A122657.P9503992828502050266
+end A122657.P9055797769713852855
 
 noncomputable section
 
 /-- A122657: a(n) = if n mod 2 = 1 then (n^2-1)*n^3/4 else n^5/4.
 
-Offset 0, canonical program `A122657.P9503992828502050266`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A122657.P9055797769713852855`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A122657 (n : ℕ) : ℤ :=
-  SequenceMachineLib.roundAway (A122657.P9503992828502050266.a n)
+  A122657.P9055797769713852855.a n
 
 end
 

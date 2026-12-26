@@ -97,6 +97,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.floor_residues
 import Tactics.unfold_references
 
 set_option linter.unusedSimpArgs false
@@ -6129,6 +6130,10 @@ namespace A368582
 /-- `ceil(A000203(n+1)/2)` -/
 def P6334606471469388228.Spec : Prop :=
   ∀ n, P6334606471469388228.a n = A368582 (n + 1)
+
+/-- Found by the tactic `floor_residues`. -/
+theorem P6334606471469388228.correct : P6334606471469388228.Spec := by
+  sequence_tactic Tactics.floor_residues [A368582] [A368582.P6334606471469388228.a, A368582.P18390459089219903053.a] []
 
 end A368582
 

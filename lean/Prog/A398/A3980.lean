@@ -36,6 +36,7 @@ import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C049
+import Seq.B000.C051
 import Seq.B000.C052
 import Seq.B000.C053
 import Seq.B001.C000
@@ -84,6 +85,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.common_recurrence
@@ -1972,6 +1974,10 @@ namespace A398047
 /-- `A389318(n+1)+n²` -/
 def P14557187210542688708.Spec : Prop :=
   ∀ n, P14557187210542688708.a n = A398047 n
+
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P14557187210542688708.correct : P14557187210542688708.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A398047] [A398047.P14557187210542688708.a, A398047.P589683845263453085.a] [A389318, A389318.P10323438831737550613.a]
 
 end A398047
 

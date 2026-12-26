@@ -87,6 +87,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -5399,6 +5400,10 @@ namespace A279169
 def P16558186335731911530.Spec : Prop :=
   ∀ n, P16558186335731911530.a n = A279169 n
 
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P16558186335731911530.correct : P16558186335731911530.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A279169] [A279169.P16558186335731911530.a, A279169.P11329106078503727627.a] [A036404, A036404.P18266115002161593795.a]
+
 end A279169
 
 /-! ## A279169.P12275724677579517599
@@ -5494,6 +5499,10 @@ namespace A279169
 def P240489065808544026.Spec : Prop :=
   ∀ n, P240489065808544026.a n = A279169 n
 
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P240489065808544026.correct : P240489065808544026.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A279169] [A279169.P240489065808544026.a, A279169.P11329106078503727627.a] [A008738, A008738.P66942315527363512.a, A033437, A033437.P12589064537367004141.a]
+
 end A279169
 
 /-! ## A279169.P18069307589837085318
@@ -5563,6 +5572,10 @@ namespace A279169
 def P2728201006047505932.Spec : Prop :=
   ∀ n, P2728201006047505932.a n = A279169 n
 
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P2728201006047505932.correct : P2728201006047505932.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A279169] [A279169.P2728201006047505932.a, A279169.P11329106078503727627.a] [A011858, A011858.P16234308487928340219.a, A288156, A288156.P14430110331718974449.a]
+
 end A279169
 
 /-! ## A279169.P1496122439737515684
@@ -5585,6 +5598,10 @@ namespace A279169
 /-- `A036404(2*n)-A011558(n)` -/
 def P1496122439737515684.Spec : Prop :=
   ∀ n, P1496122439737515684.a n = A279169 n
+
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P1496122439737515684.correct : P1496122439737515684.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A279169] [A279169.P1496122439737515684.a, A279169.P11329106078503727627.a] [A011558, A011558.P14291727921269463220.a, A036404, A036404.P18266115002161593795.a]
 
 end A279169
 

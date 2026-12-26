@@ -86,6 +86,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged_references
 import Tactics.generating_function
 import Tactics.unfold_references
@@ -6462,6 +6463,10 @@ namespace A235269
 def P3276844816505524469.Spec : Prop :=
   ∀ n, P3276844816505524469.a n = A235269 (n + 1)
 
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P3276844816505524469.correct : P3276844816505524469.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A235269] [A235269.P3276844816505524469.a, A235269.P6337577745942419446.a] [A000212, A000212.P16185420776839342687.a, A004396, A004396.P17032557045289780609.a, A004523, A004523.P10612776629676351712.a]
+
 end A235269
 
 /-! ## A235269.P7926009171686403189
@@ -7355,7 +7360,7 @@ end A235282
 /-!
 # A235283: Number of (n+1) X (2+1) 0..3 arrays with every 2 X 2 subblock having its diagonal sum differing from its antidiagonal sum by 4 (constant-stress 1 X 1 tilings).
 
-The programs for A235283, the canonical program `A235283.P13491122564006078046` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A235283 has offset 1).
+The programs for A235283, the canonical program `A235283.P13491122564006078046` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A235283 has offset 1).
 
 The definition of A235283 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 328 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -7364,7 +7369,7 @@ The definition of A235283 is `conjectured`: the Lean definition is a formula tha
 
 `ogf((40-52x-220x^2+272x^3+288x^4-336x^5)/(1-3x-3x^2+15x^3-4x^4-18x^5+12x^6))`
 
-The canonical program, it is in `Seq.B000.C038`.
+The canonical program, it is in `Seq.B000.C037`.
 -/
 
 namespace A235283
@@ -7730,7 +7735,7 @@ end A235290.P9033642803876097701
 /-!
 # A235291: Number of (n+1) X (1+1) 0..3 arrays with every 2 X 2 subblock having its diagonal sum differing from its antidiagonal sum by 3 (constant-stress 1 X 1 tilings).
 
-The programs for A235291, the canonical program `A235291.P14290486763489408850` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A235291 has offset 1).
+The programs for A235291, the canonical program `A235291.P14290486763489408850` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A235291 has offset 1).
 
 The definition of A235291 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 219 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -7739,7 +7744,7 @@ The definition of A235291 is `conjectured`: the Lean definition is a formula tha
 
 `14*a(n-2)-48*a(n-4)` with `a(0)=40, a(1)=108, a(2)=272, a(3)=744`
 
-The canonical program, it is in `Seq.B000.C038`.
+The canonical program, it is in `Seq.B000.C037`.
 -/
 
 namespace A235291

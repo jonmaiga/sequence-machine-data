@@ -7,66 +7,6 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
-/-! ## A226198.P14335989640108541051
-
-`floor(n!/(n+1))`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A226198.P14335989640108541051
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(Nat.factorial n : ℚ) / (n + 1 : ℚ)⌋
-
-end
-
-end A226198.P14335989640108541051
-
-noncomputable section
-
-/-- A226198: a(n) = floor((n-1)!/n).
-
-Offset 1, canonical program `A226198.P14335989640108541051`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `floor(n!/(n+1))` (program `A226198.P14335989640108541051`, by `A226198.P14335989640108541051.correct`). Lean does not check the parsing of the name. -/
-def A226198 (n : ℕ) : ℤ :=
-  A226198.P14335989640108541051.a (n - 1)
-
-end
-
-/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `floor(n!/(n+1))` (program `A226198.P14335989640108541051`, by `A226198.P14335989640108541051.correct`). Lean does not check the parsing of the name. -/
-def A226198.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A226199.P3513308682891619503
-
-`7^n+n`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A226199.P3513308682891619503
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  7 ^ n + n
-
-end
-
-end A226199.P3513308682891619503
-
-noncomputable section
-
-/-- A226199: a(n) = 7^n + n.
-
-Offset 0, canonical program `A226199.P3513308682891619503`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `7^n+n` (program `A226199.P3513308682891619503`, by `A226199.P3513308682891619503.correct`). Lean does not check the parsing of the name. -/
-def A226199 (n : ℕ) : ℤ :=
-  (A226199.P3513308682891619503.a n : ℤ)
-
-end
-
-/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `7^n+n` (program `A226199.P3513308682891619503`, by `A226199.P3513308682891619503.correct`). Lean does not check the parsing of the name. -/
-def A226199.provenance : SequenceMachineLib.Provenance := .verified
-
 /-! ## A226200.P13457757580693642881
 
 `6^n+n`
@@ -28903,4 +28843,60 @@ end
 
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 253 terms. -/
 def A235271.provenance : SequenceMachineLib.Provenance := .conjectured
+
+/-! ## A235283.P13491122564006078046
+
+`ogf((40-52x-220x^2+272x^3+288x^4-336x^5)/(1-3x-3x^2+15x^3-4x^4-18x^5+12x^6))`
+-/
+
+namespace A235283.P13491122564006078046
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [40, -52, -220, 272, 288, -336] [1, -3, -3, 15, -4, -18, 12] n
+
+end
+
+end A235283.P13491122564006078046
+
+noncomputable section
+
+/-- A235283: Number of (n+1) X (2+1) 0..3 arrays with every 2 X 2 subblock having its diagonal sum differing from its antidiagonal sum by 4 (constant-stress 1 X 1 tilings).
+
+Offset 1, canonical program `A235283.P13491122564006078046`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 328 terms. -/
+def A235283 (n : ℕ) : ℤ :=
+  A235283.P13491122564006078046.a (n - 1)
+
+end
+
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 328 terms. -/
+def A235283.provenance : SequenceMachineLib.Provenance := .conjectured
+
+/-! ## A235291.P14290486763489408850
+
+`14*a(n-2)-48*a(n-4)` with `a(0)=40, a(1)=108, a(2)=272, a(3)=744`
+-/
+
+namespace A235291.P14290486763489408850
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [40, 108, 272, 744] fun n a =>
+  14 * a (n - 2) - 48 * a (n - 4)
+
+end
+
+end A235291.P14290486763489408850
+
+noncomputable section
+
+/-- A235291: Number of (n+1) X (1+1) 0..3 arrays with every 2 X 2 subblock having its diagonal sum differing from its antidiagonal sum by 3 (constant-stress 1 X 1 tilings).
+
+Offset 1, canonical program `A235291.P14290486763489408850`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 219 terms. -/
+def A235291 (n : ℕ) : ℤ :=
+  A235291.P14290486763489408850.a (n - 1)
+
+end
+
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 219 terms. -/
+def A235291.provenance : SequenceMachineLib.Provenance := .conjectured
 

@@ -7,62 +7,6 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
-/-! ## A235283.P13491122564006078046
-
-`ogf((40-52x-220x^2+272x^3+288x^4-336x^5)/(1-3x-3x^2+15x^3-4x^4-18x^5+12x^6))`
--/
-
-namespace A235283.P13491122564006078046
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [40, -52, -220, 272, 288, -336] [1, -3, -3, 15, -4, -18, 12] n
-
-end
-
-end A235283.P13491122564006078046
-
-noncomputable section
-
-/-- A235283: Number of (n+1) X (2+1) 0..3 arrays with every 2 X 2 subblock having its diagonal sum differing from its antidiagonal sum by 4 (constant-stress 1 X 1 tilings).
-
-Offset 1, canonical program `A235283.P13491122564006078046`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 328 terms. -/
-def A235283 (n : ℕ) : ℤ :=
-  A235283.P13491122564006078046.a (n - 1)
-
-end
-
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 328 terms. -/
-def A235283.provenance : SequenceMachineLib.Provenance := .conjectured
-
-/-! ## A235291.P14290486763489408850
-
-`14*a(n-2)-48*a(n-4)` with `a(0)=40, a(1)=108, a(2)=272, a(3)=744`
--/
-
-namespace A235291.P14290486763489408850
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [40, 108, 272, 744] fun n a =>
-  14 * a (n - 2) - 48 * a (n - 4)
-
-end
-
-end A235291.P14290486763489408850
-
-noncomputable section
-
-/-- A235291: Number of (n+1) X (1+1) 0..3 arrays with every 2 X 2 subblock having its diagonal sum differing from its antidiagonal sum by 3 (constant-stress 1 X 1 tilings).
-
-Offset 1, canonical program `A235291.P14290486763489408850`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 219 terms. -/
-def A235291 (n : ℕ) : ℤ :=
-  A235291.P14290486763489408850.a (n - 1)
-
-end
-
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 219 terms. -/
-def A235291.provenance : SequenceMachineLib.Provenance := .conjectured
-
 /-! ## A235332.P10814585876559626195
 
 `n*(9*n+25)/2+6`
@@ -29047,4 +28991,60 @@ end
 
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 170 terms. -/
 def A246476.provenance : SequenceMachineLib.Provenance := .conjectured
+
+/-! ## A246480.P12607907756377942609
+
+`ogf((2+4x+32x^2+12x^3+46x^4)/(1-3x+x^2+5x^3-5x^4-x^5+3x^6-x^7))`
+-/
+
+namespace A246480.P12607907756377942609
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [2, 4, 32, 12, 46] [1, -3, 1, 5, -5, -1, 3, -1] n
+
+end
+
+end A246480.P12607907756377942609
+
+noncomputable section
+
+/-- A246480: Number of length 1+3 0..n arrays with no pair in any consecutive four terms totalling exactly n.
+
+Offset 1, canonical program `A246480.P12607907756377942609`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+def A246480 (n : ℕ) : ℤ :=
+  A246480.P12607907756377942609.a (n - 1)
+
+end
+
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+def A246480.provenance : SequenceMachineLib.Provenance := .conjectured
+
+/-! ## A246481.P580075322005771961
+
+`ogf((2+8x+90x^2+104x^3+382x^4+144x^5+230x^6)/(1-3x+8x^3-6x^4-6x^5+8x^6-3x^8+x^9))`
+-/
+
+namespace A246481.P580075322005771961
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [2, 8, 90, 104, 382, 144, 230] [1, -3, 0, 8, -6, -6, 8, 0, -3, 1] n
+
+end
+
+end A246481.P580075322005771961
+
+noncomputable section
+
+/-- A246481: Number of length 2+3 0..n arrays with no pair in any consecutive four terms totalling exactly n.
+
+Offset 1, canonical program `A246481.P580075322005771961`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+def A246481 (n : ℕ) : ℤ :=
+  A246481.P580075322005771961.a (n - 1)
+
+end
+
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+def A246481.provenance : SequenceMachineLib.Provenance := .conjectured
 

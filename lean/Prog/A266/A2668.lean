@@ -88,6 +88,8 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
+import Tactics.Generated.floor_residues
+import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged_references
 import Tactics.generating_function
 import Tactics.recursion_induction
@@ -5939,6 +5941,10 @@ namespace A266883
 def P18277798178254349411.Spec : Prop :=
   ∀ n, P18277798178254349411.a n = (A266883 n : ℚ)
 
+/-- Found by the tactic `floor_residues`. -/
+theorem P18277798178254349411.correct : P18277798178254349411.Spec := by
+  sequence_tactic Tactics.floor_residues [A266883] [A266883.P18277798178254349411.a, A266883.P170625457814458120.a] []
+
 end A266883
 
 /-! ## A266883.P13534002533006425874
@@ -6036,6 +6042,10 @@ namespace A266883
 /-- `(A193867(n+1)+1)/2` -/
 def P10234608338243661023.Spec : Prop :=
   ∀ n, P10234608338243661023.a n = (A266883 n : ℚ)
+
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P10234608338243661023.correct : P10234608338243661023.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A266883] [A266883.P10234608338243661023.a, A266883.P170625457814458120.a] [A193867, A193867.P15975463476327367108.a, A014494, A014494.P4970245120649333827.a]
 
 end A266883
 

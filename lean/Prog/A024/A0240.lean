@@ -31,6 +31,7 @@ import Seq.B001.C005
 import Seq.B001.C007
 import Seq.B001.C009
 import Seq.B005.C000
+import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.window7_closers_references
@@ -1448,6 +1449,10 @@ namespace A024015
 def P7122029358434599174.Spec : Prop :=
   ∀ n, P7122029358434599174.a n = A024015 n
 
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P7122029358434599174.correct : P7122029358434599174.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A024015] [A024015.P7122029358434599174.f1, A024015.P7122029358434599174.a, A024015.P6793099841329249991.a] [A000051, A000051.P14067217022188782580.a, A263689, A263689.P11228605254382763147.a]
+
 end A024015
 
 /-! ## A024015.P9264476741694661643
@@ -1474,6 +1479,10 @@ namespace A024015
 def P9264476741694661643.Spec : Prop :=
   ∀ n, P9264476741694661643.a n = A024015 n
 
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P9264476741694661643.correct : P9264476741694661643.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A024015] [A024015.P9264476741694661643.f1, A024015.P9264476741694661643.a, A024015.P6793099841329249991.a] [A000079, A000079.P10855139691139572931.a, A263689, A263689.P11228605254382763147.a]
+
 end A024015
 
 /-! ## A024015.P14692130518371947363
@@ -1499,6 +1508,10 @@ namespace A024015
 /-- `Δ[A000225(n)-A263689(n)]` -/
 def P14692130518371947363.Spec : Prop :=
   ∀ n, P14692130518371947363.a n = A024015 n
+
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P14692130518371947363.correct : P14692130518371947363.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A024015] [A024015.P14692130518371947363.f1, A024015.P14692130518371947363.a, A024015.P6793099841329249991.a] [A000225, A000225.P6535533121115206393.a, A263689, A263689.P11228605254382763147.a]
 
 end A024015
 
@@ -1654,6 +1667,10 @@ namespace A024016
 /-- `(A001014(n)-A011782(n+1))*(1-4/2)` -/
 def P8534062943940399553.Spec : Prop :=
   ∀ n, P8534062943940399553.a n = (A024016 n : ℚ)
+
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P8534062943940399553.correct : P8534062943940399553.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A024016] [A024016.P8534062943940399553.a, A024016.P7013909999497740285.a] [A001014, A001014.P10270364271630987481.a, A011782, A011782.P7461078519819856082.a]
 
 end A024016
 

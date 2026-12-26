@@ -12602,6 +12602,34 @@ end
 /-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A154690(C(row(n)+1, 2)+col(n))-A154690(C(row(n)+1, 2)+0)+1` (program `A174669.P9640936401914929384`, by `A174669.P9640936401914929384.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. -/
 def A174669.provenance : SequenceMachineLib.Provenance := .verified
 
+/-! ## A174686.P9542716613959026459
+
+`(n+2)*A006011((n+2)²)`
+-/
+
+namespace A174686.P9542716613959026459
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (n + 2 : ℤ) * A006011 ((n + 2) ^ 2)
+
+end
+
+end A174686.P9542716613959026459
+
+noncomputable section
+
+/-- A174686: Number of equivalence classes of 3 X 3 matrices filled with n colors so that no two rotations are identical.
+
+Offset 2, canonical program `A174686.P9542716613959026459`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A174686 (n : ℕ) : ℤ :=
+  A174686.P9542716613959026459.a (n - 2)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A174686.provenance : SequenceMachineLib.Provenance := .assumedProven
+
 /-! ## A174687.P9780258777249550525
 
 `(n+1)*A001764(n)`
@@ -29695,32 +29723,4 @@ end
 
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
 def A188087.provenance : SequenceMachineLib.Provenance := .conjectured
-
-/-! ## A188089.P18310189432462336947
-
-`4*A003512(n+1)-(n+1)`
--/
-
-namespace A188089.P18310189432462336947
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  4 * A003512 (n + 1) - (n + 1 : ℤ)
-
-end
-
-end A188089.P18310189432462336947
-
-noncomputable section
-
-/-- A188089: Positions of 0 in the zero-one sequence [nr+4r]-[nr]-[4r], where r=sqrt(3), n>=1.
-
-Offset 1, canonical program `A188089.P18310189432462336947`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
-def A188089 (n : ℕ) : ℤ :=
-  A188089.P18310189432462336947.a (n - 1)
-
-end
-
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
-def A188089.provenance : SequenceMachineLib.Provenance := .conjectured
 

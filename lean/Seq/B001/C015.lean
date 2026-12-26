@@ -43,6 +43,62 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A395582.P2622982355169417460
+
+`A080081(a(n-1))+A080081(a(n-2))` with `a(0)=0, a(1)=1, a(2)=3`
+-/
+
+namespace A395582.P2622982355169417460
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [0, 1, 3] fun n a =>
+  A080081 (a (n - 1)).toNat + A080081 (a (n - 2)).toNat
+
+end
+
+end A395582.P2622982355169417460
+
+noncomputable section
+
+/-- A395582: a(n) = floor(r*a(n-1)) + floor(r*a(n-2)), a(0) = 0, a(1) = 1 and r = (3 + sqrt(13))/2.
+
+Offset 0, canonical program `A395582.P2622982355169417460`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A395582 (n : ℕ) : ℤ :=
+  A395582.P2622982355169417460.a n
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A395582.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A395583.P8867304325575678550
+
+`A004976(a(n-1))+A004976(a(n-2))` with `a(0)=0, a(1)=1`
+-/
+
+namespace A395583.P8867304325575678550
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [0, 1] fun n a =>
+  A004976 (a (n - 1)).toNat + A004976 (a (n - 2)).toNat
+
+end
+
+end A395583.P8867304325575678550
+
+noncomputable section
+
+/-- A395583: a(n) = floor(r*a(n-1)) + floor(r*a(n-2)), a(0) = 0, a(1) = 1 and r = 2 + sqrt(5).
+
+Offset 0, canonical program `A395583.P8867304325575678550`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A395583 (n : ℕ) : ℤ :=
+  A395583.P8867304325575678550.a n
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A395583.provenance : SequenceMachineLib.Provenance := .assumedProven
+
 /-! ## A395585.P1910700753436105600
 
 `A080081(a(n-1)+a(n-2))` with `a(0)=0, a(1)=1`

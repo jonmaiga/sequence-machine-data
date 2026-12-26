@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -104,6 +105,11 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.floor_residues_references
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A391500: a(n) is the number of ways to decompose A152242(n) into primes.
@@ -2422,6 +2428,10 @@ namespace A391537
 /-- `(A373584(n+3)-7)/6` -/
 def P4029865133283795562.Spec : Prop :=
   ∀ n, P4029865133283795562.a n = (A391537 (n + 1) : ℚ)
+
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P4029865133283795562.correct : P4029865133283795562.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A391537] [A391537.P4029865133283795562.a, A391537.P6365406852932535841.a] [A373584, A373584.P1325323079314799769.a]
 
 end A391537
 

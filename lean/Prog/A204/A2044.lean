@@ -90,6 +90,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.unfold_grind
@@ -9734,6 +9735,10 @@ namespace A204454
 def P4227375833654625026.Spec : Prop :=
   ∀ n, P4227375833654625026.a n = A204454 (n + 1)
 
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P4227375833654625026.correct : P4227375833654625026.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A204454] [A204454.P4227375833654625026.a, A204454.P16109309667546923153.a] [A047253, A047253.P308557480160559524.a, A109613, A109613.P11033607296544520888.a]
+
 end A204454
 
 /-! ## A204454.P13988548925244088932
@@ -12309,6 +12314,10 @@ namespace A204467
 /-- `A000982(3*n+1)` -/
 def P3366683800565595563.Spec : Prop :=
   ∀ n, P3366683800565595563.a n = A204467 n
+
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P3366683800565595563.correct : P3366683800565595563.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A204467] [A204467.P3366683800565595563.a, A204467.P10719625214843246429.a] [A000982, A000982.P7286196366017051516.a]
 
 end A204467
 

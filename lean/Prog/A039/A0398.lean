@@ -106,6 +106,8 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Tactics.Generated.floor_residues
+import Tactics.Generated.floor_residues_references
 import Tactics.generating_function
 import Tactics.generating_function_floor
 
@@ -1069,6 +1071,10 @@ namespace A039823
 def P1926056752125903950.Spec : Prop :=
   ∀ n, P1926056752125903950.a n = A039823 (n + 1)
 
+/-- Found by the tactic `floor_residues`. -/
+theorem P1926056752125903950.correct : P1926056752125903950.Spec := by
+  sequence_tactic Tactics.floor_residues [A039823] [A039823.P1926056752125903950.a, A039823.P1817490879723501900.a] []
+
 end A039823
 
 /-! ## A039823.P1817490879723501900
@@ -1681,6 +1687,10 @@ namespace A039825
 /-- `A039823(n+1)+1` -/
 def P14162282482312462149.Spec : Prop :=
   ∀ n, P14162282482312462149.a n = A039825 (n + 1)
+
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P14162282482312462149.correct : P14162282482312462149.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A039825] [A039825.P14162282482312462149.a, A039825.P5401419556523718908.a] [A039823, A039823.P1817490879723501900.a]
 
 end A039825
 

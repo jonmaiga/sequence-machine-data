@@ -92,6 +92,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.window7_closers_references
@@ -812,6 +813,10 @@ namespace A070106
 /-- `ceil(A183138(n+1)-(n+1)/4)` -/
 def P3631836413867244560.Spec : Prop :=
   ∀ n, P3631836413867244560.a n = A070106 (n + 1)
+
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P3631836413867244560.correct : P3631836413867244560.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A070106] [A070106.P3631836413867244560.a, A070106.P12550544921749035355.a] [A059169, A059169.P12427980580684764790.a, A070098, A070098.P16295403860867353621.a, A183138, A183138.P3528231843107441536.a, A004526, A004526.P10084182425416171735.a]
 
 end A070106
 

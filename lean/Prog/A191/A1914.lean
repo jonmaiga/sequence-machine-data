@@ -110,6 +110,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind_references
@@ -11230,7 +11231,7 @@ end A191495
 /-!
 # A191496: Number of compositions of even numbers into 9 parts <= n.
 
-The programs for A191496, the canonical program `A191496.P10985773843000287230` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A191496 has offset 0).
+The programs for A191496, the canonical program `A191496.P9491658011978494250` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A191496 has offset 0).
 
 The definition of A191496 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -11238,15 +11239,27 @@ The definition of A191496 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A191496.P10985773843000287230
 
 `((n+1)^9+(1+(-1)^n)/2)/2`
-
-The canonical program, it is in `Seq.B000.C032`.
 -/
+
+namespace A191496.P10985773843000287230
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (((n + 1) ^ 9 : ℚ) + (1 + (-1) ^ n : ℚ) / 2) / 2
+
+end
+
+end A191496.P10985773843000287230
 
 namespace A191496
 
 /-- `((n+1)^9+(1+(-1)^n)/2)/2` -/
 def P10985773843000287230.Spec : Prop :=
   ∀ n, P10985773843000287230.a n = (A191496 n : ℚ)
+
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P10985773843000287230.correct : P10985773843000287230.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A191496] [A191496.P10985773843000287230.a, A191496.P9491658011978494250.a] [A258810, A258810.P14322939412107731444.a]
 
 end A191496
 
@@ -11276,23 +11289,19 @@ end A191496
 /-! ## A191496.P9491658011978494250
 
 `floor(A258810(n+1)/2)+1`
+
+The canonical program, it is in `Seq.B001.C009`.
 -/
-
-namespace A191496.P9491658011978494250
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(A258810 (n + 1) : ℚ) / 2⌋ + 1
-
-end
-
-end A191496.P9491658011978494250
 
 namespace A191496
 
 /-- `floor(A258810(n+1)/2)+1` -/
 def P9491658011978494250.Spec : Prop :=
   ∀ n, P9491658011978494250.a n = A191496 n
+
+theorem P9491658011978494250.correct : P9491658011978494250.Spec := by
+  intro n
+  simp only [A191496]
 
 end A191496
 

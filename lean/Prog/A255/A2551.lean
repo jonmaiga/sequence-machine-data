@@ -6853,7 +6853,7 @@ end A255174
 /-!
 # A255175: Expansion of phi(-x) / (1 - x)^2 in powers of x where phi() is a Ramanujan theta function.
 
-The programs for A255175, the canonical program `A255175.P5498492901961726310` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A255175 has offset 0).
+The programs for A255175, the canonical program `A255175.P5498492901961726310` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A255175 has offset 0).
 
 The definition of A255175 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -7000,7 +7000,7 @@ end A255175
 
 `(A196199(n)+1)*A339265(n)`
 
-The canonical program, it is in `Seq.B001.C010`.
+The canonical program, it is in `Seq.B001.C011`.
 -/
 
 namespace A255175
@@ -7367,7 +7367,7 @@ end A255176
 /-!
 # A255177: Second differences of seventh powers (A001015).
 
-The programs for A255177, the canonical program `A255177.P6164696374415755256` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A255177 has offset 0).
+The programs for A255177, the canonical program `A255177.P6164696374415755256` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A255177 has offset 0).
 
 The definition of A255177 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 9998 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -7509,7 +7509,7 @@ end A255177
 
 `Δ[Δ[A001015(n-A057427(n))]]`
 
-The canonical program, it is in `Seq.B001.C010`.
+The canonical program, it is in `Seq.B001.C011`.
 -/
 
 namespace A255177
@@ -7824,7 +7824,7 @@ end A255178
 /-!
 # A255179: Second differences of ninth powers (A001017).
 
-The programs for A255179, the canonical program `A255179.P5015956987194778166` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A255179 has offset 0).
+The programs for A255179, the canonical program `A255179.P5015956987194778166` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A255179 has offset 0).
 
 The definition of A255179 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 7071 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -7934,7 +7934,7 @@ end A255179
 
 `Δ[record[Δ[A049472(n)^9]]]`
 
-The canonical program, it is in `Seq.B001.C010`.
+The canonical program, it is in `Seq.B001.C011`.
 -/
 
 namespace A255179

@@ -113,6 +113,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.floor_residues_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.window7_closers_references
 import Tactics.generating_function
@@ -2578,7 +2579,7 @@ end A313911.P4632779130717402558
 /-!
 # A313912: Coordination sequence Gal.6.207.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
 
-The programs for A313912, the canonical program `A313912.P11585610153775498165` is in `Seq.B000.C046`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A313912 has offset 0).
+The programs for A313912, the canonical program `A313912.P11585610153775498165` is in `Seq.B000.C045`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A313912 has offset 0).
 
 The definition of A313912 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2320 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2587,7 +2588,7 @@ The definition of A313912 is `conjectured`: the Lean definition is a formula tha
 
 `ogf((1+3x+2x^2+4x^3+2x^4+3x^5+x^6+3x^7+2x^8+4x^9+2x^10+3x^11+x^12)/(1-2x+2x^2-2x^3+2x^4-2x^5+2x^6-2x^7+2x^8-2x^9+2x^10-2x^11+x^12))`
 
-The canonical program, it is in `Seq.B000.C046`.
+The canonical program, it is in `Seq.B000.C045`.
 -/
 
 namespace A313912
@@ -7009,6 +7010,10 @@ namespace A313927
 def P344405881609662949.Spec : Prop :=
   ∀ n, P344405881609662949.a n = A313927 n
 
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P344405881609662949.correct : P344405881609662949.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A313927] [A313927.P344405881609662949.a, A313927.P15646847580110018084.a] [A004396, A004396.P17032557045289780609.a, A004525, A004525.P4158271949796742323.a, A004773, A004773.P4600344600828530214.a, A313125, A313125.P8596607718569848778.a, A008592, A008592.P4981059802862696142.a, A315463, A315463.P16900864329988193490.a, A315256, A315256.P12326446692328451720.a, A314828, A314828.P12558538320936083635.a]
+
 end A313927
 
 /-! ## A313927.P11251585220646920211
@@ -9971,7 +9976,7 @@ end A313939
 /-!
 # A313940: Coordination sequence Gal.4.138.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
 
-The programs for A313940, the canonical program `A313940.P13342380628911445373` is in `Seq.B000.C046`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A313940 has offset 0).
+The programs for A313940, the canonical program `A313940.P13342380628911445373` is in `Seq.B000.C045`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A313940 has offset 0).
 
 The definition of A313940 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2235 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -9980,7 +9985,7 @@ The definition of A313940 is `conjectured`: the Lean definition is a formula tha
 
 `ogf((1+4x+5x^2+7x^3+11x^4+10x^5+8x^6+10x^7+11x^8+7x^9+5x^10+4x^11+x^12)/(1-x+x^3-x^4-x^5+2x^6-x^7-x^8+x^9-x^11+x^12))`
 
-The canonical program, it is in `Seq.B000.C046`.
+The canonical program, it is in `Seq.B000.C045`.
 -/
 
 namespace A313940
@@ -13191,7 +13196,7 @@ end A313964.P3480509924886295971
 /-!
 # A313965: Coordination sequence Gal.5.284.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
 
-The programs for A313965, the canonical program `A313965.P2547958436291562881` is in `Seq.B000.C046`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A313965 has offset 0).
+The programs for A313965, the canonical program `A313965.P2547958436291562881` is in `Seq.B000.C045`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A313965 has offset 0).
 
 The definition of A313965 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2303 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -13200,7 +13205,7 @@ The definition of A313965 is `conjectured`: the Lean definition is a formula tha
 
 `ogf((1+6x+15x^2+28x^3+44x^4+61x^5+74x^6+76x^7+74x^8+61x^9+44x^10+28x^11+15x^12+6x^13+x^14)/(1+x+x^3+x^4-2x^5-2x^6-2x^8-2x^9+x^10+x^11+x^13+x^14))`
 
-The canonical program, it is in `Seq.B000.C046`.
+The canonical program, it is in `Seq.B000.C045`.
 -/
 
 namespace A313965
