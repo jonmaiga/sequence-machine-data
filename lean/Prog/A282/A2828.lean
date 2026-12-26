@@ -98,6 +98,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C024
+import Tactics.Generated.floor_residues
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -4795,6 +4796,10 @@ namespace A282848
 /-- `4*(n+1-floor((n+1)/4))-n` -/
 def P1545570144111537716.Spec : Prop :=
   ∀ n, P1545570144111537716.a n = A282848 (n + 1)
+
+/-- Found by the tactic `floor_residues`. -/
+theorem P1545570144111537716.correct : P1545570144111537716.Spec := by
+  sequence_tactic Tactics.floor_residues [A282848] [A282848.P1545570144111537716.a, A282848.P13763061232083351135.a] []
 
 end A282848
 

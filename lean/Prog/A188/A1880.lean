@@ -114,6 +114,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.window7_closers_references
@@ -15909,6 +15910,10 @@ namespace A188045
 def P13815799541350142029.Spec : Prop :=
   ∀ n, P13815799541350142029.a n = A188045 (n + 1)
 
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P13815799541350142029.correct : P13815799541350142029.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A188045] [A188045.P13815799541350142029.a, A188045.P18393744390427798970.a] [A004526, A004526.P10084182425416171735.a, A005408, A005408.P17437947328870227736.a, A008619, A008619.P16053834178911111118.a, A188298, A188298.P9941952907407986934.a, A001951, A001951.P3206377842744091648.a, A000196, A000196.P15434771586934192083.a]
+
 end A188045
 
 /-! ## A188045.P10765882537480117599
@@ -15954,6 +15959,10 @@ namespace A188045
 /-- `A005843(A188298(n+1)-A004526(n))+A004526(n)` -/
 def P5865485944582825715.Spec : Prop :=
   ∀ n, P5865485944582825715.a n = A188045 (n + 1)
+
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P5865485944582825715.correct : P5865485944582825715.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A188045] [A188045.P5865485944582825715.a, A188045.P18393744390427798970.a] [A004526, A004526.P10084182425416171735.a, A005843, A005843.P3167286115683555970.a, A188298, A188298.P9941952907407986934.a, A001951, A001951.P3206377842744091648.a, A000196, A000196.P15434771586934192083.a]
 
 end A188045
 
@@ -21374,6 +21383,10 @@ namespace A188072
 /-- `A172475(A005843(A004526(n)))+n+1` -/
 def P4205712859623140485.Spec : Prop :=
   ∀ n, P4205712859623140485.a n = A188072 (n + 1)
+
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P4205712859623140485.correct : P4205712859623140485.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A188072] [A188072.P4205712859623140485.a, A188072.P9285876619016988220.a] [A004526, A004526.P10084182425416171735.a, A005843, A005843.P3167286115683555970.a, A052928, A052928.P15665125645728880594.a, A172475, A172475.P1801869792581245901.a]
 
 end A188072
 
@@ -27149,7 +27162,7 @@ end A188088
 /-!
 # A188089: Positions of 0 in the zero-one sequence [nr+4r]-[nr]-[4r], where r=sqrt(3), n>=1.
 
-The programs for A188089, the canonical program `A188089.P18310189432462336947` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188089 has offset 1).
+The programs for A188089, the canonical program `A188089.P18310189432462336947` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188089 has offset 1).
 
 The definition of A188089 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -27233,7 +27246,7 @@ end A188089
 
 `4*A003512(n+1)-(n+1)`
 
-The canonical program, it is in `Seq.B001.C008`.
+The canonical program, it is in `Seq.B001.C009`.
 -/
 
 namespace A188089

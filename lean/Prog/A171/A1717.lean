@@ -105,6 +105,8 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
+import Tactics.Generated.floor_residues
+import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_ring
 import Tactics.common_recurrence
@@ -1471,6 +1473,10 @@ namespace A171714
 def P10030537745245914092.Spec : Prop :=
   ∀ n, P10030537745245914092.a n = (A171714 n : ℚ)
 
+/-- Found by the tactic `floor_residues`. -/
+theorem P10030537745245914092.correct : P10030537745245914092.Spec := by
+  sequence_tactic Tactics.floor_residues [A171714] [A171714.P10030537745245914092.a, A171714.P14344141333699193977.a] []
+
 end A171714
 
 /-! ## A171714.P7421368902001462994
@@ -1493,6 +1499,10 @@ namespace A171714
 /-- `(and(1, n+1)+(n+1)²²)/2` -/
 def P7421368902001462994.Spec : Prop :=
   ∀ n, P7421368902001462994.a n = (A171714 n : ℚ)
+
+/-- Found by the tactic `floor_residues`. -/
+theorem P7421368902001462994.correct : P7421368902001462994.Spec := by
+  sequence_tactic Tactics.floor_residues [A171714] [A171714.P7421368902001462994.a, A171714.P14344141333699193977.a] []
 
 end A171714
 
@@ -1594,6 +1604,10 @@ namespace A171714
 def P4557647350694241029.Spec : Prop :=
   ∀ n, P4557647350694241029.a n = A171714 n
 
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P4557647350694241029.correct : P4557647350694241029.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A171714] [A171714.P4557647350694241029.a, A171714.P14344141333699193977.a] [A191903, A191903.P5998615871764801794.a]
+
 end A171714
 
 /-! ## A171714.P14506297395967514719
@@ -1639,6 +1653,10 @@ namespace A171714
 /-- `A191903(n)+A059841(n)` -/
 def P12041168845448184578.Spec : Prop :=
   ∀ n, P12041168845448184578.a n = A171714 n
+
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P12041168845448184578.correct : P12041168845448184578.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A171714] [A171714.P12041168845448184578.a, A171714.P14344141333699193977.a] [A059841, A059841.P7264174615531153985.a, A191903, A191903.P5998615871764801794.a]
 
 end A171714
 

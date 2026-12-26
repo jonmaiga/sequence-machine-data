@@ -84,6 +84,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C023
 import Seq.Opaque.C024
+import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged_references
 import Tactics.common_recurrence
 import Tactics.generating_function
@@ -2398,6 +2399,10 @@ namespace A224520
 def P11554226798522487275.Spec : Prop :=
   ∀ n, P11554226798522487275.a n = A224520 n
 
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P11554226798522487275.correct : P11554226798522487275.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A224520] [A224520.P11554226798522487275.a, A224520.P18365774479045530183.a] [A000225, A000225.P6535533121115206393.a]
+
 end A224520
 
 /-! ## A224520.P7521153318024825891
@@ -2546,6 +2551,10 @@ namespace A224521
 def P1653695739973499545.Spec : Prop :=
   ∀ n, P1653695739973499545.a n = A224521 n
 
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P1653695739973499545.correct : P1653695739973499545.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A224521] [A224521.P1653695739973499545.a, A224521.P1292483461684483283.a] [A000225, A000225.P6535533121115206393.a]
+
 end A224521
 
 /-! ## A224521.P10665516309580642060
@@ -2568,6 +2577,10 @@ namespace A224521
 /-- `A000079(n)-ceil(A000079(n)/33)` -/
 def P10665516309580642060.Spec : Prop :=
   ∀ n, P10665516309580642060.a n = A224521 n
+
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P10665516309580642060.correct : P10665516309580642060.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A224521] [A224521.P10665516309580642060.a, A224521.P1292483461684483283.a] [A000079, A000079.P10855139691139572931.a]
 
 end A224521
 

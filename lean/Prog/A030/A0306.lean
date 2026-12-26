@@ -101,6 +101,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
+import Tactics.Generated.floor_residues_references
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -8230,6 +8231,10 @@ namespace A030653
 /-- `Δ[A123350(n+1)-(n+3)²]` -/
 def P4123666225339187179.Spec : Prop :=
   ∀ n, P4123666225339187179.a n = A030653 (n + 1)
+
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P4123666225339187179.correct : P4123666225339187179.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A030653] [A030653.P4123666225339187179.f1, A030653.P4123666225339187179.a, A030653.P17752569690597270032.a] [A123350, A123350.P5472875879182369184.a]
 
 end A030653
 

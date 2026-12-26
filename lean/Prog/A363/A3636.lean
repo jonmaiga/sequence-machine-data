@@ -258,7 +258,7 @@ end A363603
 /-!
 # A363604: Expansion of Sum_{k>0} x^(2*k)/(1-x^k)^4.
 
-The programs for A363604, the canonical program `A363604.P1742819399348317644` is in `Seq.B002.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A363604 has offset 1).
+The programs for A363604, the canonical program `A363604.P1742819399348317644` is in `Seq.B002.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A363604 has offset 1).
 
 The definition of A363604 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -267,7 +267,7 @@ The definition of A363604 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A092348(n+1)/6`
 
-The canonical program, it is in `Seq.B002.C007`.
+The canonical program, it is in `Seq.B002.C008`.
 -/
 
 namespace A363604

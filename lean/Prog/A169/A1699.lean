@@ -98,6 +98,8 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Tactics.Generated.floor_residues
+import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -2392,6 +2394,10 @@ namespace A169932
 def P7865628004992295810.Spec : Prop :=
   ∀ n, P7865628004992295810.a n = A169932 n
 
+/-- Found by the tactic `floor_residues`. -/
+theorem P7865628004992295810.correct : P7865628004992295810.Spec := by
+  sequence_tactic Tactics.floor_residues [A169932] [A169932.P7865628004992295810.a, A169932.P13000639427075025417.a] []
+
 end A169932
 
 /-! ## A169932.P17041028178037370471
@@ -2523,6 +2529,10 @@ namespace A169932
 /-- `A008592(floor(n/10))` -/
 def P12342646579387939539.Spec : Prop :=
   ∀ n, P12342646579387939539.a n = A169932 n
+
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P12342646579387939539.correct : P12342646579387939539.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A169932] [A169932.P12342646579387939539.a, A169932.P13000639427075025417.a] [A008592, A008592.P4981059802862696142.a]
 
 end A169932
 

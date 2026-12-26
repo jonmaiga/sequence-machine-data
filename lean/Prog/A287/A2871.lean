@@ -450,7 +450,7 @@ end A287104
 /-!
 # A287105: Positions of 0 in A287104.
 
-The programs for A287105, the canonical program `A287105.P13514528984223767201` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A287105 has offset 1).
+The programs for A287105, the canonical program `A287105.P13514528984223767201` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A287105 has offset 1).
 
 The definition of A287105 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -486,7 +486,7 @@ end A287105
 
 `∑[4-A287104(n+1)]`
 
-The canonical program, it is in `Seq.B001.C011`.
+The canonical program, it is in `Seq.B001.C012`.
 -/
 
 namespace A287105
@@ -3774,7 +3774,7 @@ end A287128
 /-!
 # A287129: Binary representation of the diagonal from the corner to the origin of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 245", based on the 5-celled von Neumann neighborhood.
 
-The programs for A287129, the canonical program `A287129.P5117317650301329965` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A287129 has offset 0).
+The programs for A287129, the canonical program `A287129.P5117317650301329965` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A287129 has offset 0).
 
 The definition of A287129 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 101 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3810,7 +3810,7 @@ end A287129
 
 `A266678(n)*A288020(n)`
 
-The canonical program, it is in `Seq.B001.C011`.
+The canonical program, it is in `Seq.B001.C012`.
 -/
 
 namespace A287129

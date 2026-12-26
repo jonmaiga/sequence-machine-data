@@ -6362,7 +6362,7 @@ end A214073.P3013173996023017981
 /-!
 # A214074: Least m>0 such that 2^n-m and 3^n-m are relatively prime.
 
-The programs for A214074, the canonical program `A214074.P668889954879905502` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A214074 has offset 1).
+The programs for A214074, the canonical program `A214074.P668889954879905502` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A214074 has offset 1).
 
 The definition of A214074 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 118 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -6417,7 +6417,7 @@ end A214074
 
 `ceil(root(A086892(n+1), A086902(n)))`
 
-The canonical program, it is in `Seq.B001.C009`.
+The canonical program, it is in `Seq.B001.C010`.
 -/
 
 namespace A214074
@@ -7807,7 +7807,7 @@ end A214080
 /-!
 # A214081: a(n) = floor( n^(1/3) )!.
 
-The programs for A214081, the canonical program `A214081.P11361497169394466987` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A214081 has offset 0).
+The programs for A214081, the canonical program `A214081.P11361497169394466987` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A214081 has offset 0).
 
 The definition of A214081 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -7841,7 +7841,7 @@ end A214081
 
 `A000142(A048766(n))`
 
-The canonical program, it is in `Seq.B001.C009`.
+The canonical program, it is in `Seq.B001.C010`.
 -/
 
 namespace A214081

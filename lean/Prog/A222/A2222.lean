@@ -67,6 +67,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Tactics.Generated.floor_residues
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.generating_function
@@ -5278,6 +5279,10 @@ namespace A222256
 def P6514962899928482590.Spec : Prop :=
   ∀ n, P6514962899928482590.a n = A222256 n
 
+/-- Found by the tactic `floor_residues`. -/
+theorem P6514962899928482590.correct : P6514962899928482590.Spec := by
+  sequence_tactic Tactics.floor_residues [A222256] [A222256.P6514962899928482590.f1, A222256.P6514962899928482590.a, A222256.P15888438300221709581.a] []
+
 end A222256
 
 /-! ## A222256.P16675303214130329175
@@ -5766,6 +5771,10 @@ namespace A222257
 /-- `(n-1)^Δ[floor(n/3)]+n` -/
 def P2170333627733634982.Spec : Prop :=
   ∀ n, P2170333627733634982.a n = (A222257 n : ℚ)
+
+/-- Found by the tactic `floor_residues`. -/
+theorem P2170333627733634982.correct : P2170333627733634982.Spec := by
+  sequence_tactic Tactics.floor_residues [A222257] [A222257.P2170333627733634982.f1, A222257.P2170333627733634982.a, A222257.P837831485803070787.a] []
 
 end A222257
 

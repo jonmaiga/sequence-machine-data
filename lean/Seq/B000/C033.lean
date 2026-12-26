@@ -7,62 +7,6 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
-/-! ## A193727.P13646280353157627052
-
-`2*T(n-1,k-1)+5*T(n-1,k)` with `a(0)=1, a(1)=2, a(2)=1`
--/
-
-namespace A193727.P13646280353157627052
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [1, 2, 1] fun n a =>
-  2 * SequenceMachineLib.triUpLeft a n + 5 * SequenceMachineLib.triUp a n
-
-end
-
-end A193727.P13646280353157627052
-
-noncomputable section
-
-/-- A193727: Mirror of the triangle A193726.
-
-Offset 0, canonical program `A193727.P13646280353157627052`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A193727 (n : ℕ) : ℤ :=
-  (A193727.P13646280353157627052.a n : ℤ)
-
-end
-
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A193727.provenance : SequenceMachineLib.Provenance := .assumedProven
-
-/-! ## A193728.P10760343288366630317
-
-`3*T(n-1,k-1)+4*T(n-1,k)` with `a(0)=1, a(1)=2, a(2)=1`
--/
-
-namespace A193728.P10760343288366630317
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [1, 2, 1] fun n a =>
-  3 * SequenceMachineLib.triUpLeft a n + 4 * SequenceMachineLib.triUp a n
-
-end
-
-end A193728.P10760343288366630317
-
-noncomputable section
-
-/-- A193728: Triangular array: the fusion of polynomial sequences P and Q given by p(n,x) = (x+2)^n and q(n,x) = (2*x+1)^n.
-
-Offset 0, canonical program `A193728.P10760343288366630317`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A193728 (n : ℕ) : ℤ :=
-  (A193728.P10760343288366630317.a n : ℤ)
-
-end
-
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A193728.provenance : SequenceMachineLib.Provenance := .assumedProven
-
 /-! ## A193729.P10474708994189197345
 
 `4*T(n-1,k-1)+3*T(n-1,k)` with `a(0)=1, a(1)=1, a(2)=2`
@@ -29019,4 +28963,63 @@ end
 
 /-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `6*n²+10*n+5` (program `A201279.P16312239377750251695`, by `A201279.P16312239377750251695.correct`). Lean does not check the parsing of the name. -/
 def A201279.provenance : SequenceMachineLib.Provenance := .verified
+
+/-! ## A201314.P3485459216833196286
+
+`p?[n²-17]`
+-/
+
+namespace A201314.P3485459216833196286
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (n ^ 2 : ℤ) - 17
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
+
+end
+
+end A201314.P3485459216833196286
+
+noncomputable section
+
+/-- A201314: Primes of the form n^2 - 17.
+
+Offset 1, canonical program `A201314.P3485459216833196286`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 207 terms. -/
+def A201314 (n : ℕ) : ℤ :=
+  A201314.P3485459216833196286.a (n - 1)
+
+end
+
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 207 terms. -/
+def A201314.provenance : SequenceMachineLib.Provenance := .conjectured
+
+/-! ## A201347.P18419925043797542016
+
+`4*a(n-1)-6*a(n-2)+4*a(n-3)-a(n-4)` with `a(0)=2, a(1)=4, a(2)=8, a(3)=14, a(4)=23`
+-/
+
+namespace A201347.P18419925043797542016
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [2, 4, 8, 14, 23] fun n a =>
+  4 * a (n - 1) - 6 * a (n - 2) + 4 * a (n - 3) - a (n - 4)
+
+end
+
+end A201347.P18419925043797542016
+
+noncomputable section
+
+/-- A201347: Number of n X 2 0..1 arrays with rows and columns lexicographically nondecreasing and every element equal to at least one horizontal or vertical neighbor.
+
+Offset 1, canonical program `A201347.P18419925043797542016`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+def A201347 (n : ℕ) : ℤ :=
+  A201347.P18419925043797542016.a (n - 1)
+
+end
+
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+def A201347.provenance : SequenceMachineLib.Provenance := .conjectured
 

@@ -109,6 +109,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
+import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_norm_num
@@ -5898,6 +5899,10 @@ namespace A173960
 /-- `Δ[A177342(n+2)-n²]` -/
 def P2974018575486567404.Spec : Prop :=
   ∀ n, P2974018575486567404.a n = A173960 (n + 1)
+
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P2974018575486567404.correct : P2974018575486567404.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A173960] [A173960.P2974018575486567404.f1, A173960.P2974018575486567404.a, A173960.P13449104019235701913.a] [A177342, A177342.P11458382800740035729.a]
 
 end A173960
 

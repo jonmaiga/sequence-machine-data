@@ -3826,34 +3826,6 @@ end
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A174680.provenance : SequenceMachineLib.Provenance := .assumedProven
 
-/-! ## A174686.P8004641840269709808
-
-`((n+2)^9-(n+2)^5)/4`
--/
-
-namespace A174686.P8004641840269709808
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (((n + 2) ^ 9 : ℤ) - ((n + 2) ^ 5 : ℤ) : ℚ) / 4
-
-end
-
-end A174686.P8004641840269709808
-
-noncomputable section
-
-/-- A174686: Number of equivalence classes of 3 X 3 matrices filled with n colors so that no two rotations are identical.
-
-Offset 2, canonical program `A174686.P8004641840269709808`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A174686 (n : ℕ) : ℤ :=
-  SequenceMachineLib.roundAway (A174686.P8004641840269709808.a (n - 2))
-
-end
-
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A174686.provenance : SequenceMachineLib.Provenance := .assumedProven
-
 /-! ## A174689.P3386502235824571891
 
 `row(n)!*C(row(n), col(n))²-row(n)!+1`
@@ -29130,4 +29102,32 @@ end
 
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 167 terms. -/
 def A181278.provenance : SequenceMachineLib.Provenance := .conjectured
+
+/-! ## A181281.P10334692078892070540
+
+`(a(n-1)+4)%(n+1)+1` with `a(0)=1`
+-/
+
+namespace A181281.P10334692078892070540
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  (a (n - 1) + 4) % (n + 1) + 1
+
+end
+
+end A181281.P10334692078892070540
+
+noncomputable section
+
+/-- A181281: A version of Josephus problem: a(n) is the surviving integer under the following elimination process. Arrange 1,2,3,...,n in a circle, increasing clockwise. Starting with i=1, delete the integer 4 places clockwise from i. Repeat, counting 4 places from the next undeleted integer, until only one integer remains.
+
+Offset 1, canonical program `A181281.P10334692078892070540`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A181281 (n : ℕ) : ℤ :=
+  (A181281.P10334692078892070540.a (n - 1) : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A181281.provenance : SequenceMachineLib.Provenance := .assumedProven
 

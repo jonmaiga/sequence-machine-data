@@ -96,6 +96,8 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.floor_residues
+import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind_references
@@ -5395,6 +5397,10 @@ namespace A122656
 def P1691788500436865535.Spec : Prop :=
   ∀ n, P1691788500436865535.a n = (A122656 n : ℚ)
 
+/-- Found by the tactic `floor_residues`. -/
+theorem P1691788500436865535.correct : P1691788500436865535.Spec := by
+  sequence_tactic Tactics.floor_residues [A122656] [A122656.P1691788500436865535.a, A122656.P10622000444416850362.a] []
+
 end A122656
 
 /-! ## A122656.P10614216425132408047
@@ -5417,6 +5423,10 @@ namespace A122656
 /-- `(n-and(1, n))²*n/4` -/
 def P10614216425132408047.Spec : Prop :=
   ∀ n, P10614216425132408047.a n = (A122656 n : ℚ)
+
+/-- Found by the tactic `floor_residues`. -/
+theorem P10614216425132408047.correct : P10614216425132408047.Spec := by
+  sequence_tactic Tactics.floor_residues [A122656] [A122656.P10614216425132408047.a, A122656.P10622000444416850362.a] []
 
 end A122656
 
@@ -5637,6 +5647,10 @@ namespace A122656
 def P5848604353572030063.Spec : Prop :=
   ∀ n, P5848604353572030063.a n = A122656 n
 
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P5848604353572030063.correct : P5848604353572030063.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A122656] [A122656.P5848604353572030063.a, A122656.P10622000444416850362.a] [A001489, A001489.P15233530513763566776.a, A008217, A008217.P7965013478255752615.a]
+
 end A122656
 
 /-! ## A122656.P14092204208044218397
@@ -5743,7 +5757,7 @@ end A122656
 /-!
 # A122657: a(n) = if n mod 2 = 1 then (n^2-1)*n^3/4 else n^5/4.
 
-The programs for A122657, the canonical program `A122657.P9503992828502050266` is in `Seq.B000.C021`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A122657 has offset 0).
+The programs for A122657, the canonical program `A122657.P9055797769713852855` is in `Seq.B000.C021`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A122657 has offset 0).
 
 The definition of A122657 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -5751,15 +5765,27 @@ The definition of A122657 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A122657.P9503992828502050266
 
 `(n^5-n%2*n^3)/4`
-
-The canonical program, it is in `Seq.B000.C021`.
 -/
+
+namespace A122657.P9503992828502050266
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  ((n ^ 5 : ℤ) - ((n % 2 * n ^ 3 : ℕ) : ℤ) : ℚ) / 4
+
+end
+
+end A122657.P9503992828502050266
 
 namespace A122657
 
 /-- `(n^5-n%2*n^3)/4` -/
 def P9503992828502050266.Spec : Prop :=
   ∀ n, P9503992828502050266.a n = (A122657 n : ℚ)
+
+/-- Found by the tactic `floor_residues`. -/
+theorem P9503992828502050266.correct : P9503992828502050266.Spec := by
+  sequence_tactic Tactics.floor_residues [A122657] [A122657.P9503992828502050266.a, A122657.P9055797769713852855.a] []
 
 end A122657
 
@@ -5789,23 +5815,19 @@ end A122657
 /-! ## A122657.P9055797769713852855
 
 `floor((n/2)²)*n^3`
+
+The canonical program, it is in `Seq.B000.C021`.
 -/
-
-namespace A122657.P9055797769713852855
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊((n : ℚ) / 2) ^ 2⌋ * (n ^ 3 : ℤ)
-
-end
-
-end A122657.P9055797769713852855
 
 namespace A122657
 
 /-- `floor((n/2)²)*n^3` -/
 def P9055797769713852855.Spec : Prop :=
   ∀ n, P9055797769713852855.a n = A122657 n
+
+theorem P9055797769713852855.correct : P9055797769713852855.Spec := by
+  intro n
+  simp only [A122657]
 
 end A122657
 

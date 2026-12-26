@@ -97,6 +97,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -6073,17 +6074,25 @@ end A131526.P557383023526334574
 /-!
 # A131528: a(n) = (n^1 + 1!)*(n^2 + 2!)*(n^3 + 3!)*(n^4 + 4!)/2!.
 
-The programs for A131528, the canonical program `A131528.P2058890092935058443` is in `Seq.B000.C023`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A131528 has offset 0).
+The programs for A131528, the canonical program `A131528.P18170660430909250051` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A131528 has offset 0).
 
-The definition of A131528 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A131528 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(n^1+1!)*(n²+2!)*(n^3+3!)*(n^4+4!)/2` (program `A131528.P18258742047471139963`, by `A131528.P18258742047471139963.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A131528.P2058890092935058443
 
 `(n+1)*(n²+2)*(n^3+6)*(n^4+24)/2`
-
-The canonical program, it is in `Seq.B000.C023`.
 -/
+
+namespace A131528.P2058890092935058443
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  ((n + 1) * (n ^ 2 + 2) * (n ^ 3 + 6) * (n ^ 4 + 24) : ℚ) / 2
+
+end
+
+end A131528.P2058890092935058443
 
 namespace A131528
 
@@ -6116,6 +6125,10 @@ namespace A131528
 def P18258742047471139963.Spec : Prop :=
   ∀ n, P18258742047471139963.a n = (A131528 n : ℚ)
 
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P18258742047471139963.correct : P18258742047471139963.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A131528] [A131528.P18258742047471139963.a, A131528.P18170660430909250051.a] [A131683, A131683.P6941666482806603844.a]
+
 end A131528
 
 /-! ## A131528.P17555496995343639026
@@ -6141,28 +6154,28 @@ namespace A131528
 def P17555496995343639026.Spec : Prop :=
   ∀ n, P17555496995343639026.a n = (A131528 n : ℚ)
 
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P17555496995343639026.correct : P17555496995343639026.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A131528] [A131528.P17555496995343639026.a, A131528.P18170660430909250051.a] [A131683, A131683.P6941666482806603844.a]
+
 end A131528
 
 /-! ## A131528.P18170660430909250051
 
 `3*A131683(n)`
+
+The canonical program, it is in `Seq.B001.C006`.
 -/
-
-namespace A131528.P18170660430909250051
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  3 * A131683 n
-
-end
-
-end A131528.P18170660430909250051
 
 namespace A131528
 
 /-- `3*A131683(n)` -/
 def P18170660430909250051.Spec : Prop :=
   ∀ n, P18170660430909250051.a n = A131528 n
+
+theorem P18170660430909250051.correct : P18170660430909250051.Spec := by
+  intro n
+  simp only [A131528]
 
 end A131528
 

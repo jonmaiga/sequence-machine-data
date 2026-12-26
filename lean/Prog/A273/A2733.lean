@@ -98,6 +98,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
+import Tactics.Generated.floor_residues_references
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -2914,7 +2915,7 @@ end A273311
 /-!
 # A273312: First differences of number of active (ON, black) cells in n-th stage of growth of two-dimensional cellular automaton defined by "Rule 641", based on the 5-celled von Neumann neighborhood.
 
-The programs for A273312, the canonical program `A273312.P7603145436069608143` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A273312 has offset 0).
+The programs for A273312, the canonical program `A273312.P7603145436069608143` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A273312 has offset 0).
 
 The definition of A273312 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2748 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2950,7 +2951,7 @@ end A273312
 
 `a(n-1)+a(n-2)-a(n-3)` with `a(0)=3, a(1)=13, a(2)=23, a(3)=33, a(4)=39`
 
-The canonical program, it is in `Seq.B000.C042`.
+The canonical program, it is in `Seq.B000.C041`.
 -/
 
 namespace A273312
@@ -3293,7 +3294,7 @@ end A273312
 /-!
 # A273313: Number of active (ON, black) cells at stage 2^n-1 of the two-dimensional cellular automaton defined by "Rule 643", based on the 5-celled von Neumann neighborhood.
 
-The programs for A273313, the canonical program `A273313.P15542650037905279331` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A273313 has offset 0).
+The programs for A273313, the canonical program `A273313.P15542650037905279331` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A273313 has offset 0).
 
 The definition of A273313 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 165 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3329,7 +3330,7 @@ end A273313
 
 `7*a(n-1)-14*a(n-2)+8*a(n-3)` with `a(0)=1, a(1)=5, a(2)=41, a(3)=217, a(4)=953`
 
-The canonical program, it is in `Seq.B000.C042`.
+The canonical program, it is in `Seq.B000.C041`.
 -/
 
 namespace A273313
@@ -3720,7 +3721,7 @@ end A273313
 /-!
 # A273314: Partial sums of the number of active (ON, black) cells in n-th stage of growth of two-dimensional cellular automaton defined by "Rule 643", based on the 5-celled von Neumann neighborhood.
 
-The programs for A273314, the canonical program `A273314.P3518847398812258515` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A273314 has offset 0).
+The programs for A273314, the canonical program `A273314.P3518847398812258515` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A273314 has offset 0).
 
 The definition of A273314 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3756,7 +3757,7 @@ end A273314
 
 `4*a(n-1)-6*a(n-2)+4*a(n-3)-a(n-4)` with `a(0)=1, a(1)=6, a(2)=23, a(3)=64, a(4)=137`
 
-The canonical program, it is in `Seq.B000.C042`.
+The canonical program, it is in `Seq.B000.C041`.
 -/
 
 namespace A273314
@@ -12446,6 +12447,10 @@ namespace A273374
 def P12679671616451953981.Spec : Prop :=
   ∀ n, P12679671616451953981.a n = A273374 (n + 1)
 
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P12679671616451953981.correct : P12679671616451953981.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A273374] [A273374.P12679671616451953981.a, A273374.P17226260759646083903.a] [A063226, A063226.P10617879665855353397.a]
+
 end A273374
 
 /-! ## A273374.P2202386541941844762
@@ -12468,6 +12473,10 @@ namespace A273374
 /-- `6+(50*n*(n+1)-5*(2*(n+1)-1)*(-1)^(n+1)+1)/2` -/
 def P2202386541941844762.Spec : Prop :=
   ∀ n, P2202386541941844762.a n = (A273374 (n + 1) : ℚ)
+
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P2202386541941844762.correct : P2202386541941844762.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A273374] [A273374.P2202386541941844762.a, A273374.P17226260759646083903.a] [A063226, A063226.P10617879665855353397.a]
 
 end A273374
 
@@ -12694,6 +12703,10 @@ namespace A273374
 def P5491154341072138486.Spec : Prop :=
   ∀ n, P5491154341072138486.a n = A273374 (n + 1)
 
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P5491154341072138486.correct : P5491154341072138486.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A273374] [A273374.P5491154341072138486.a, A273374.P17226260759646083903.a] [A063226, A063226.P10617879665855353397.a, A146763, A146763.P7672107579147738351.a]
+
 end A273374
 
 /-! ## A273374.P8050030697397222038
@@ -12837,6 +12850,10 @@ namespace A273374
 /-- `(A047398(n+1)+n)²` -/
 def P5990162985761232244.Spec : Prop :=
   ∀ n, P5990162985761232244.a n = A273374 (n + 1)
+
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P5990162985761232244.correct : P5990162985761232244.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A273374] [A273374.P5990162985761232244.a, A273374.P17226260759646083903.a] [A047398, A047398.P3880250006736175098.a, A063226, A063226.P10617879665855353397.a]
 
 end A273374
 

@@ -93,6 +93,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -4798,7 +4799,7 @@ end A277349.P12084321224032887176
 /-!
 # A277351: Value of (n+1,n) concatenated in binary representation.
 
-The programs for A277351, the canonical program `A277351.P13613904926195031193` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A277351 has offset 1).
+The programs for A277351, the canonical program `A277351.P1908281764521584213` is in `Seq.B002.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A277351 has offset 1).
 
 The definition of A277351 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4824,14 +4825,26 @@ namespace A277351
 def P725776138600022718.Spec : Prop :=
   ∀ n, P725776138600022718.a n = (A277351 (n + 1) : ℚ)
 
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P725776138600022718.correct : P725776138600022718.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A277351] [A277351.P725776138600022718.a, A277351.P1908281764521584213.a] [A000523, A000523.P3314682526375882520.a, A253608, A253608.P18297123108967360748.a]
+
 end A277351
 
 /-! ## A277351.P13613904926195031193
 
 `(n+2)*2^A070939(n+1)+n+1`
-
-The canonical program, it is in `Seq.B001.C011`.
 -/
+
+namespace A277351.P13613904926195031193
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (n + 2 : ℚ) * (2 : ℚ) ^ (A070939 (n + 1) : ℤ) + (n + 1 : ℚ)
+
+end
+
+end A277351.P13613904926195031193
 
 namespace A277351
 
@@ -4893,23 +4906,19 @@ end A277351
 /-! ## A277351.P1908281764521584213
 
 `A253608(n+1)+2*n+3`
+
+The canonical program, it is in `Seq.B002.C006`.
 -/
-
-namespace A277351.P1908281764521584213
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A253608 (n + 1) + (2 * n + 3 : ℤ)
-
-end
-
-end A277351.P1908281764521584213
 
 namespace A277351
 
 /-- `A253608(n+1)+2*n+3` -/
 def P1908281764521584213.Spec : Prop :=
   ∀ n, P1908281764521584213.a n = A277351 (n + 1)
+
+theorem P1908281764521584213.correct : P1908281764521584213.Spec := by
+  intro n
+  simp only [A277351, Nat.add_sub_cancel]
 
 end A277351
 

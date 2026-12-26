@@ -101,6 +101,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.unfold
@@ -8677,7 +8678,7 @@ end A134762
 /-!
 # A134763: a(n) = (1/2)*( (1+(-1)^n)*A134762(n/2) + 2*(1-(-1)^n) ).
 
-The programs for A134763, the canonical program `A134763.P864080189301353738` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A134763 has offset 0).
+The programs for A134763, the canonical program `A134763.P2077045844905162510` is in `Seq.B000.C023`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A134763 has offset 0).
 
 The definition of A134763 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -8685,9 +8686,17 @@ The definition of A134763 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A134763.P864080189301353738
 
 `3/2*(1+(-1)^n)*A001405(n)-2*(-1)^n`
-
-The canonical program, it is in `Seq.B001.C006`.
 -/
+
+namespace A134763.P864080189301353738
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (3 : ℚ) / 2 * (1 + (-1) ^ n : ℚ) * (A001405 n : ℚ) - (2 * (-1) ^ n : ℚ)
+
+end
+
+end A134763.P864080189301353738
 
 namespace A134763
 
@@ -8695,28 +8704,28 @@ namespace A134763
 def P864080189301353738.Spec : Prop :=
   ∀ n, P864080189301353738.a n = (A134763 n : ℚ)
 
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P864080189301353738.correct : P864080189301353738.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A134763] [A134763.P864080189301353738.a, A134763.P2077045844905162510.a] [A001405, A001405.P5205018418992951678.a]
+
 end A134763
 
 /-! ## A134763.P2077045844905162510
 
 `3*(n+1)%2*C(n, floor(n/2))-2*(-1)^n`
+
+The canonical program, it is in `Seq.B000.C023`.
 -/
-
-namespace A134763.P2077045844905162510
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((3 * ((n + 1) % 2) * Nat.choose n ⌊(n : ℚ) / 2⌋.toNat : ℕ) : ℤ) - 2 * (-1) ^ n
-
-end
-
-end A134763.P2077045844905162510
 
 namespace A134763
 
 /-- `3*(n+1)%2*C(n, floor(n/2))-2*(-1)^n` -/
 def P2077045844905162510.Spec : Prop :=
   ∀ n, P2077045844905162510.a n = A134763 n
+
+theorem P2077045844905162510.correct : P2077045844905162510.Spec := by
+  intro n
+  simp only [A134763]
 
 end A134763
 

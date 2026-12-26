@@ -106,6 +106,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Tactics.Generated.floor_residues_references
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -6842,6 +6843,10 @@ namespace A157870
 def P18184215917860289478.Spec : Prop :=
   ∀ n, P18184215917860289478.a n = A157870 n
 
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P18184215917860289478.correct : P18184215917860289478.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A157870] [A157870.P18184215917860289478.a, A157870.P6469800247760931367.a] [A017101, A017101.P13562222580894225451.a]
+
 end A157870
 
 /-! ## A157870.P11321694623618188427
@@ -9472,6 +9477,10 @@ namespace A157889
 /-- `ceil(A158646(n+1)/3)` -/
 def P15716477417123868029.Spec : Prop :=
   ∀ n, P15716477417123868029.a n = A157889 (n + 1)
+
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P15716477417123868029.correct : P15716477417123868029.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A157889] [A157889.P15716477417123868029.a, A157889.P17648701603193564117.a] [A158646, A158646.P4612205236885990431.a]
 
 end A157889
 

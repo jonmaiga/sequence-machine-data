@@ -4640,7 +4640,7 @@ end A356555.P7821519156651012176
 /-!
 # A356556: Parity of A061418.
 
-The programs for A356556, the canonical program `A356556.P3747382039934214503` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A356556 has offset 1).
+The programs for A356556, the canonical program `A356556.P3747382039934214503` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A356556 has offset 1).
 
 The definition of A356556 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4649,7 +4649,7 @@ The definition of A356556 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A061418(n+1)%2`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A356556
@@ -5197,7 +5197,7 @@ end A356558.P9879510335434710524
 /-!
 # A356559: a(n) = exp(-1) * n! * Sum_{k>=0} Laguerre(n,k) / k!.
 
-The programs for A356559, the canonical program `A356559.P489325300893254484` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A356559 has offset 0).
+The programs for A356559, the canonical program `A356559.P489325300893254484` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A356559 has offset 0).
 
 The definition of A356559 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -5206,7 +5206,7 @@ The definition of A356559 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{#}[n, (-1)^(n-#)*C(n, #)²*#!*A000110(n-#)]`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A356559

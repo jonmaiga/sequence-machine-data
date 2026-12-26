@@ -120,6 +120,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.floor_residues
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -138,7 +139,7 @@ set_option linter.unreachableTactic false
 /-!
 # A006500: Restricted combinations.
 
-The programs for A006500, the canonical program `A006500.P1089599080171118876` is in `Seq.B001.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A006500 has offset 0).
+The programs for A006500, the canonical program `A006500.P9107659338905493176` is in `Seq.B001.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A006500 has offset 0).
 
 The definition of A006500 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -169,9 +170,17 @@ end A006500
 /-! ## A006500.P1089599080171118876
 
 `A000045(floor(n/3)+3)^(n%3)*A000045(floor(n/3)+2)^(3-n%3)`
-
-The canonical program, it is in `Seq.B001.C000`.
 -/
+
+namespace A006500.P1089599080171118876
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A000045 (⌊(n : ℚ) / 3⌋ + 3).toNat ^ (n % 3) : ℚ) * (A000045 (⌊(n : ℚ) / 3⌋ + 2).toNat : ℚ) ^ (3 - ((n % 3 : ℕ) : ℤ) : ℤ)
+
+end
+
+end A006500.P1089599080171118876
 
 namespace A006500
 
@@ -179,28 +188,28 @@ namespace A006500
 def P1089599080171118876.Spec : Prop :=
   ∀ n, P1089599080171118876.a n = (A006500 n : ℚ)
 
+/-- Found by the tactic `floor_residues`. -/
+theorem P1089599080171118876.correct : P1089599080171118876.Spec := by
+  sequence_tactic Tactics.floor_residues [A006500] [A006500.P1089599080171118876.a, A006500.P9107659338905493176.a] []
+
 end A006500
 
 /-! ## A006500.P9107659338905493176
 
 `A000045(floor(n/3)+2)*A000045(floor((n+1)/3)+2)*A000045(floor((n+2)/3)+2)`
+
+The canonical program, it is in `Seq.B001.C000`.
 -/
-
-namespace A006500.P9107659338905493176
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000045 (⌊(n : ℚ) / 3⌋ + 2).toNat * A000045 (⌊(n + 1 : ℚ) / 3⌋ + 2).toNat * A000045 (⌊(n + 2 : ℚ) / 3⌋ + 2).toNat
-
-end
-
-end A006500.P9107659338905493176
 
 namespace A006500
 
 /-- `A000045(floor(n/3)+2)*A000045(floor((n+1)/3)+2)*A000045(floor((n+2)/3)+2)` -/
 def P9107659338905493176.Spec : Prop :=
   ∀ n, P9107659338905493176.a n = A006500 n
+
+theorem P9107659338905493176.correct : P9107659338905493176.Spec := by
+  intro n
+  simp only [A006500]
 
 end A006500
 

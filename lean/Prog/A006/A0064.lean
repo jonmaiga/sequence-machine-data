@@ -105,6 +105,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -4955,6 +4956,10 @@ namespace A006446
 /-- `A008620(n)*A194960(n+1)` -/
 def P7884305462006997289.Spec : Prop :=
   ∀ n, P7884305462006997289.a n = A006446 (n + 1)
+
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P7884305462006997289.correct : P7884305462006997289.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A006446] [A006446.P7884305462006997289.a, A006446.P8207881238257435495.a] [A008620, A008620.P16090772857505074278.a, A194960, A194960.P13491412766380158050.a]
 
 end A006446
 

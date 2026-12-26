@@ -94,6 +94,8 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C024
+import Tactics.Generated.floor_residues
+import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind_references
@@ -4505,6 +4507,10 @@ namespace A008619
 /-- `(n+1+(n+1)%2)/2` -/
 def P16416364834746976897.Spec : Prop :=
   ∀ n, P16416364834746976897.a n = (A008619 n : ℚ)
+
+/-- Found by the tactic `floor_residues`. -/
+theorem P16416364834746976897.correct : P16416364834746976897.Spec := by
+  sequence_tactic Tactics.floor_residues [A008619] [A008619.P16416364834746976897.a, A008619.P16053834178911111118.a] []
 
 end A008619
 
@@ -11893,6 +11899,10 @@ namespace A008652
 /-- `A001972(floor(n/4))` -/
 def P10661642687782419412.Spec : Prop :=
   ∀ n, P10661642687782419412.a n = A008652 n
+
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P10661642687782419412.correct : P10661642687782419412.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A008652] [A008652.P10661642687782419412.a, A008652.P12912003826069172230.a] [A001972, A001972.P12474343448143324073.a]
 
 end A008652
 

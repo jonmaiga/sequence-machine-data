@@ -11354,28 +11354,28 @@ end
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 453 terms. -/
 def A006492.provenance : SequenceMachineLib.Provenance := .conjectured
 
-/-! ## A006500.P1089599080171118876
+/-! ## A006500.P9107659338905493176
 
-`A000045(floor(n/3)+3)^(n%3)*A000045(floor(n/3)+2)^(3-n%3)`
+`A000045(floor(n/3)+2)*A000045(floor((n+1)/3)+2)*A000045(floor((n+2)/3)+2)`
 -/
 
-namespace A006500.P1089599080171118876
+namespace A006500.P9107659338905493176
 noncomputable section
 
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A000045 (⌊(n : ℚ) / 3⌋ + 3).toNat ^ (n % 3) : ℚ) * (A000045 (⌊(n : ℚ) / 3⌋ + 2).toNat : ℚ) ^ (3 - ((n % 3 : ℕ) : ℤ) : ℤ)
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000045 (⌊(n : ℚ) / 3⌋ + 2).toNat * A000045 (⌊(n + 1 : ℚ) / 3⌋ + 2).toNat * A000045 (⌊(n + 2 : ℚ) / 3⌋ + 2).toNat
 
 end
 
-end A006500.P1089599080171118876
+end A006500.P9107659338905493176
 
 noncomputable section
 
 /-- A006500: Restricted combinations.
 
-Offset 0, canonical program `A006500.P1089599080171118876`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A006500.P9107659338905493176`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A006500 (n : ℕ) : ℤ :=
-  SequenceMachineLib.roundAway (A006500.P1089599080171118876.a n)
+  A006500.P9107659338905493176.a n
 
 end
 

@@ -108,6 +108,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind
 import Tactics.Generated.unfold_grind_references
@@ -8746,7 +8747,7 @@ end A174685.P10415500618617160964
 /-!
 # A174686: Number of equivalence classes of 3 X 3 matrices filled with n colors so that no two rotations are identical.
 
-The programs for A174686, the canonical program `A174686.P8004641840269709808` is in `Seq.B000.C030`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A174686 has offset 2).
+The programs for A174686, the canonical program `A174686.P9542716613959026459` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A174686 has offset 2).
 
 The definition of A174686 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -8754,15 +8755,27 @@ The definition of A174686 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A174686.P8004641840269709808
 
 `((n+2)^9-(n+2)^5)/4`
-
-The canonical program, it is in `Seq.B000.C030`.
 -/
+
+namespace A174686.P8004641840269709808
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (((n + 2) ^ 9 : ℤ) - ((n + 2) ^ 5 : ℤ) : ℚ) / 4
+
+end
+
+end A174686.P8004641840269709808
 
 namespace A174686
 
 /-- `((n+2)^9-(n+2)^5)/4` -/
 def P8004641840269709808.Spec : Prop :=
   ∀ n, P8004641840269709808.a n = (A174686 (n + 2) : ℚ)
+
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P8004641840269709808.correct : P8004641840269709808.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A174686] [A174686.P8004641840269709808.a, A174686.P9542716613959026459.a] [A006011, A006011.P10396861856287324852.a]
 
 end A174686
 
@@ -8861,23 +8874,19 @@ end A174686
 /-! ## A174686.P9542716613959026459
 
 `(n+2)*A006011((n+2)²)`
+
+The canonical program, it is in `Seq.B001.C008`.
 -/
-
-namespace A174686.P9542716613959026459
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n + 2 : ℤ) * A006011 ((n + 2) ^ 2)
-
-end
-
-end A174686.P9542716613959026459
 
 namespace A174686
 
 /-- `(n+2)*A006011((n+2)²)` -/
 def P9542716613959026459.Spec : Prop :=
   ∀ n, P9542716613959026459.a n = A174686 (n + 2)
+
+theorem P9542716613959026459.correct : P9542716613959026459.Spec := by
+  intro n
+  simp only [A174686, Nat.add_sub_cancel]
 
 end A174686
 

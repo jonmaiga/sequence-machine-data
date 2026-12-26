@@ -112,6 +112,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.floor_residues
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_ring
 import Tactics.common_recurrence
@@ -2164,6 +2165,10 @@ namespace A175018
 /-- `ceil(A005185(1+n)/2)` -/
 def P11332725451858934537.Spec : Prop :=
   ∀ n, P11332725451858934537.a n = A175018 (n + 1)
+
+/-- Found by the tactic `floor_residues`. -/
+theorem P11332725451858934537.correct : P11332725451858934537.Spec := by
+  sequence_tactic Tactics.floor_residues [A175018] [A175018.P11332725451858934537.a, A175018.P4424378011101672681.a] []
 
 end A175018
 

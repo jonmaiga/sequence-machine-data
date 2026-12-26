@@ -60,6 +60,34 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A363604.P1742819399348317644
+
+`A092348(n+1)/6`
+-/
+
+namespace A363604.P1742819399348317644
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A092348 (n + 1) : ℚ) / 6
+
+end
+
+end A363604.P1742819399348317644
+
+noncomputable section
+
+/-- A363604: Expansion of Sum_{k>0} x^(2*k)/(1-x^k)^4.
+
+Offset 1, canonical program `A363604.P1742819399348317644`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A363604 (n : ℕ) : ℤ :=
+  SequenceMachineLib.roundAway (A363604.P1742819399348317644.a (n - 1))
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A363604.provenance : SequenceMachineLib.Provenance := .assumedProven
+
 /-! ## A363690.P7555013278972641171
 
 `eq[2, A246600(n+1)]+1`
