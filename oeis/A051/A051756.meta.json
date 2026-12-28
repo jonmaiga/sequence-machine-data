@@ -1,5 +1,5 @@
 {
-  "description": "Consider the problem of placing N queens on an n X n board so that each queen attacks precisely 3 others. Sequence gives maximal number of queens.",
+  "description": "Consider the problem of placing N queens on an n X n board so that each queen attacks precisely 3 others. Sequence gives the maximum number of queens.",
   "id": "A051756",
   "mentions": [
     "A019654",

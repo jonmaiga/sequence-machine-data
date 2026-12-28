@@ -2,6 +2,7 @@
   "description": "The number of biconnected squaregraphs of perimeter 2*n.",
   "id": "A194090",
   "mentions": [
+    "A005700",
     "A194088",
     "A194089",
     "A194091",
@@ -9,13 +10,12 @@
     "A194093"
   ],
   "tags": [
-    "hard",
-    "more",
+    "formulas",
     "nonn"
   ],
   "terms": {
     "offset": 1,
-    "size": 10,
-    "source": "oeis-entry"
+    "size": 26,
+    "source": "oeis-bfile"
   }
 }

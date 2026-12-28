@@ -1,0 +1,25 @@
+{
+  "description": "Decimal expansion of Sum_{k>=2} floor(k/2) * (zeta(k) - 1).",
+  "id": "A403355",
+  "mentions": [
+    "A072691",
+    "A126561",
+    "A347341",
+    "A403352",
+    "A403353",
+    "A403354",
+    "A403356",
+    "A403357",
+    "A403358"
+  ],
+  "tags": [
+    "cons",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 106,
+    "source": "oeis-entry"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "description": "Gilbreath transform of A006094.",
+  "id": "A402904",
+  "mentions": [
+    "A006094",
+    "A036262",
+    "A036263",
+    "A069486"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 77,
+    "source": "oeis-bfile"
+  }
+}

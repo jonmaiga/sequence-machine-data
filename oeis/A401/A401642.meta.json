@@ -1,0 +1,19 @@
+{
+  "description": "Number of partitions of {1,...,n} in which every element belonging to a block of odd cardinality is smaller than every element belonging to a block of even cardinality.",
+  "id": "A401642",
+  "mentions": [
+    "A000110",
+    "A003724",
+    "A005046",
+    "A401532"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 29,
+    "source": "oeis-bfile"
+  }
+}

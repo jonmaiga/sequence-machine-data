@@ -1,0 +1,19 @@
+{
+  "description": "Number of ways to express n as a sum of terms of the form i*j + j*k + k*i, where 0 < i < j < k and the triples are pairwise disjoint.",
+  "id": "A403246",
+  "mentions": [
+    "A025058",
+    "A025060",
+    "A114640",
+    "A282249"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 98,
+    "source": "oeis-bfile"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "description": "Emirpimes: numbers n such that n and its reversal are distinct semiprimes.",
+  "description": "Emirpimes: numbers k such that k and its reversal are distinct semiprimes.",
   "id": "A097393",
   "mentions": [
     "A001358",

@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of possible moves at the n-th ply of a chess game.",
+  "description": "Maximum number of possible moves at the n-th ply of a chess game.",
   "id": "A278830",
   "mentions": [
     "A083276",

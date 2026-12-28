@@ -1,0 +1,19 @@
+{
+  "description": "Number of connected labeled Eulerian cactus graphs on 2n+1 vertices in which every cycle has odd length.",
+  "id": "A403525",
+  "mentions": [
+    "A035085",
+    "A035088",
+    "A398771",
+    "A401788"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 15,
+    "source": "joeis"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "description": "Lexicographically earliest increasing sequence of positive integers with a(1)=1, a(2)=2 such that no term equals -2*a(k) + 2*a(k+1) + 2*a(k+2) for any k >= 1.",
+  "id": "A403651",
+  "mentions": [
+    "A001651",
+    "A394576",
+    "A394676",
+    "A399049",
+    "A399801",
+    "A399866",
+    "A403652"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 76,
+    "source": "oeis-bfile"
+  }
+}

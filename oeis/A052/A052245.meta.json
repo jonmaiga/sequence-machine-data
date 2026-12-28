@@ -1,5 +1,5 @@
 {
-  "description": "Expansion of 10*x / ((1 - x) * (1 - 10*x)^2) in powers of x.",
+  "description": "Expansion of g.f. 10*x / ((1 - x) * (1 - 10*x)^2) in powers of x.",
   "id": "A052245",
   "mentions": [
     "A014925",

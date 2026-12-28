@@ -1,0 +1,18 @@
+{
+  "description": "Decimal expansion of the volume of the convex hull of the ten-charge Thomson configuration on the unit sphere.",
+  "id": "A400087",
+  "mentions": [
+    "A339262",
+    "A400086"
+  ],
+  "tags": [
+    "cons",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 87,
+    "source": "oeis-entry"
+  }
+}

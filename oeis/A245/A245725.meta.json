@@ -2,6 +2,7 @@
   "description": "Decimal expansion of z_tri, a constant related to the enumeration of spanning trees on the triangular lattice (this is different from A242968).",
   "id": "A245725",
   "mentions": [
+    "A086724",
     "A242967",
     "A242968",
     "A242969"

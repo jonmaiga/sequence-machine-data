@@ -1,0 +1,19 @@
+{
+  "description": "a(n) is the number of solutions to the equation r^2 + s^3 + t^4 = n^5 where r, s, t, n are pairwise distinct positive integers.",
+  "id": "A403133",
+  "mentions": [
+    "A386377",
+    "A400947",
+    "A401161",
+    "A402420"
+  ],
+  "tags": [
+    "nonn",
+    "unreviewed"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 80,
+    "source": "oeis-bfile"
+  }
+}

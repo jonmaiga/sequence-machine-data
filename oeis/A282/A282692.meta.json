@@ -1,5 +1,5 @@
 {
-  "description": "a(n) = maximal number of nonzero real roots of any of the 3^(n+1) polynomials c_0 + c_1*x + c_2*x^2 + ... + c_n*x^n where the coefficients c_i are -1, 0, or 1.",
+  "description": "a(n) = maximum number of nonzero real roots of any of the 3^(n+1) polynomials c_0 + c_1*x + c_2*x^2 + ... + c_n*x^n where the coefficients c_i are -1, 0, or 1.",
   "id": "A282692",
   "mentions": [
     "A282691",

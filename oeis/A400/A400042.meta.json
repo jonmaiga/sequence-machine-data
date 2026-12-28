@@ -1,0 +1,21 @@
+{
+  "description": "a(n) = f(pi(n)+1, n), where f(k,n) is the least r such that every k-subset of {1..n} contains more than r elements whose prime factors all lie in some set of r primes.",
+  "id": "A400042",
+  "mentions": [
+    "A000720",
+    "A001221",
+    "A036234",
+    "A056811",
+    "A227568"
+  ],
+  "tags": [
+    "more",
+    "nonn",
+    "unreviewed"
+  ],
+  "terms": {
+    "offset": 2,
+    "size": 27,
+    "source": "oeis-entry"
+  }
+}

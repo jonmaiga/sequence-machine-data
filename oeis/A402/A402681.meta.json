@@ -1,0 +1,28 @@
+{
+  "description": "Number of Brazilian representations of n having at least three digits (repdigits in bases b >= 2); denoted by beta\"(n).",
+  "id": "A402681",
+  "mentions": [
+    "A053696",
+    "A085104",
+    "A125134",
+    "A167782",
+    "A167783",
+    "A208242",
+    "A220136",
+    "A220627",
+    "A290969",
+    "A307745",
+    "A361914",
+    "A402680"
+  ],
+  "tags": [
+    "base",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 91,
+    "source": "joeis"
+  }
+}

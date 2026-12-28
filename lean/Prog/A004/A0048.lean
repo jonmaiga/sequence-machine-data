@@ -9,21 +9,20 @@ import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
-import Seq.B000.C013
+import Seq.B000.C014
 import Seq.B000.C018
 import Seq.B000.C019
-import Seq.B000.C023
-import Seq.B000.C026
+import Seq.B000.C024
+import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B000.C030
-import Seq.B000.C032
 import Seq.B000.C033
-import Seq.B000.C037
 import Seq.B000.C038
-import Seq.B000.C040
+import Seq.B000.C039
+import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C044
-import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B001.C000
 import Seq.B001.C002
 import Seq.B001.C003
@@ -32,10 +31,9 @@ import Seq.B001.C009
 import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C003
-import Seq.B002.C007
 import Seq.B003.C003
+import Seq.B004.C001
 import Seq.B008.C000
-import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -2213,27 +2211,6 @@ end
 
 end A004826.P17060981028867484547
 
-/-! ## A004826.P965871659077343311
-
-`eq[1, A222047(n^A015824(A173678(n)))]`
--/
-
-namespace A004826.P965871659077343311
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A222047 (SequenceMachineLib.roundAway ((n : ℚ) ^ (A015824 (A173678 n).toNat : ℤ))).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n
-
-end
-
-end A004826.P965871659077343311
-
 /-! ## A004826.P2297264130296990368
 
 `eq[0, A089807(17*A175368(n))]`
@@ -2703,23 +2680,20 @@ end A004829.P1431960024762583321
 The programs for A004830, there is no canonical definition to state claims against.
 -/
 
-/-! ## A004830.P5686328608778387361
+/-! ## A004830.P4954217759321466641
 
-`record[n%A328850(A328827(n+1))]`
+`A111852(A111850(n+2))+n`
 -/
 
-namespace A004830.P5686328608778387361
+namespace A004830.P4954217759321466641
 noncomputable section
 
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (n : ℤ) (A328850 (A328827 (n + 1)).toNat)
-
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+  A111852 (A111850 (n + 2)).toNat + (n : ℤ)
 
 end
 
-end A004830.P5686328608778387361
+end A004830.P4954217759321466641
 
 /-!
 # A004831: Numbers that are the sum of at most 2 nonzero 4th powers.
@@ -4484,6 +4458,27 @@ end
 
 end A004842.P11298216352026246782
 
+/-! ## A004842.P108208642973580764
+
+`eq[0, A351375(n)]`
+-/
+
+namespace A004842.P108208642973580764
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  0
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A351375 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n
+
+end
+
+end A004842.P108208642973580764
+
 /-!
 # A004843: Numbers that are the sum of at most 3 positive 5th powers.
 
@@ -4777,24 +4772,6 @@ end
 
 end A004845.P4156246883464591845
 
-/-! ## A004845.P16390249072502034359
-
-`∑[A326029(n²)^3]`
--/
-
-namespace A004845.P16390249072502034359
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A326029 (n ^ 2) ^ 3
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A004845.P16390249072502034359
-
 /-! ## A004845.P13236089995407872954
 
 `A385194(A195904(n+1))`
@@ -4809,6 +4786,28 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A004845.P13236089995407872954
+
+/-! ## A004845.P11855459813247847401
+
+`∩[A023764(n+1), A024636(n)]`
+-/
+
+namespace A004845.P11855459813247847401
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A023764 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A024636 n
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A004845.P11855459813247847401
 
 /-!
 # A004846: Numbers that are the sum of at most 6 positive 5th powers.
@@ -5012,6 +5011,21 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A004847.P16351720813808297088
+
+/-! ## A004847.P8859648025114467845
+
+`A245347(A024647(A024647(n)))`
+-/
+
+namespace A004847.P8859648025114467845
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A245347 (A024647 (A024647 n).toNat).toNat
+
+end
+
+end A004847.P8859648025114467845
 
 /-!
 # A004848: Numbers that are the sum of at most 8 positive 5th powers.
@@ -6741,6 +6755,21 @@ end
 
 end A004861.P2346070333379639057
 
+/-! ## A004861.P16948923396155382918
+
+`A057946(A055649(A055644(A055645(n))))`
+-/
+
+namespace A004861.P16948923396155382918
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057946 (A055649 (A055644 (A055645 n).toNat).toNat).toNat
+
+end
+
+end A004861.P16948923396155382918
+
 /-!
 # A004862: Numbers that are the sum of at most 11 nonzero 6th powers.
 
@@ -6837,23 +6866,20 @@ end
 
 end A004862.P4362447648074943314
 
-/-! ## A004862.P8246781247981255609
+/-! ## A004862.P2697041623317641604
 
-`∑[A128751(A320500(n+1))]-1`
+`A057946(A049872(A055644(A055645(n))))`
 -/
 
-namespace A004862.P8246781247981255609
+namespace A004862.P2697041623317641604
 noncomputable section
 
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A128751 (A320500 (n + 1)).toNat
-
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j - 1
+  A057946 (A049872 (A055644 (A055645 n).toNat).toNat).toNat
 
 end
 
-end A004862.P8246781247981255609
+end A004862.P2697041623317641604
 
 /-!
 # A004863: Numbers that are the sum of at most 12 nonzero 6th powers.
@@ -7483,20 +7509,20 @@ end
 
 end A004868.P10141724547306469539
 
-/-! ## A004868.P6906500354496766441
+/-! ## A004868.P10373147892619461846
 
-`A333223(A024648(n+1))`
+`A239455(A345166(A336102(n+1)))+n`
 -/
 
-namespace A004868.P6906500354496766441
+namespace A004868.P10373147892619461846
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A333223 (A024648 (n + 1)).toNat
+  A239455 (A345166 (A336102 (n + 1)).toNat).toNat + (n : ℤ)
 
 end
 
-end A004868.P6906500354496766441
+end A004868.P10373147892619461846
 
 /-!
 # A004869: Numbers that are the sum of at most 7 positive 7th powers.
@@ -7585,20 +7611,20 @@ end
 
 end A004869.P8765860877484282931
 
-/-! ## A004869.P2346413466416607778
+/-! ## A004869.P1960559720013027737
 
-`A333223(A024654(n+1))`
+`A115916(a(n-1))` with `a(0)=0, a(1)=1`
 -/
 
-namespace A004869.P2346413466416607778
+namespace A004869.P1960559720013027737
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A333223 (A024654 (n + 1)).toNat
+def a : ℕ → ℤ := SequenceMachineLib.rec [0, 1] fun n a =>
+  A115916 (a (n - 1)).toNat
 
 end
 
-end A004869.P2346413466416607778
+end A004869.P1960559720013027737
 
 /-!
 # A004870: Numbers that are the sum of at most 8 positive 7th powers.
@@ -7994,21 +8020,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A004873.P13297943485380722574
-
-/-! ## A004873.P2700154382324372141
-
-`A004874(A252474(n+1)%A265149(n+4))`
--/
-
-namespace A004873.P2700154382324372141
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A004874 (Int.tmod (A252474 (n + 1)) (A265149 (n + 4))).toNat
-
-end
-
-end A004873.P2700154382324372141
 
 /-!
 # A004874: Numbers that are the sum of at most 12 positive 7th powers.
@@ -9324,21 +9335,6 @@ end
 
 end A004885.P16430697809829827785
 
-/-! ## A004885.P13429086863648518018
-
-`A221528(A004863(n+1)-n)+A004863(n+1)`
--/
-
-namespace A004885.P13429086863648518018
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A221528 (A004863 (n + 1) - (n : ℤ)).toNat + A004863 (n + 1)
-
-end
-
-end A004885.P13429086863648518018
-
 /-! ## A004885.P7747867426532793773
 
 `record[∑{e}[A100851(n), A004879(#)]]`
@@ -9380,24 +9376,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A004885.P4909801650202718691
-
-/-! ## A004885.P7620609270480214467
-
-`A363128(Δ[A146905(n+1)])+n`
--/
-
-namespace A004885.P7620609270480214467
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A146905 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A363128 (f1 (n + 1) - f1 n).toNat + (n : ℤ)
-
-end
-
-end A004885.P7620609270480214467
 
 /-!
 # A004886: Numbers that are the sum of at most 2 positive 9th powers.

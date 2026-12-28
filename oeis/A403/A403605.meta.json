@@ -1,0 +1,17 @@
+{
+  "description": "Irregular triangle read by rows: T(n,m) is the maximum irregularity of a graph with n vertices and m edges, n >= 1, 0 <= m <= n*(n-1)/2.",
+  "id": "A403605",
+  "mentions": [
+    "A307559"
+  ],
+  "tags": [
+    "formulas",
+    "nonn",
+    "tabf"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 84,
+    "source": "joeis"
+  }
+}

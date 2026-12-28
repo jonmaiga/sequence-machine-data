@@ -4,6 +4,7 @@
   "mentions": [
     "A393711",
     "A393712",
+    "A394742",
     "A394746"
   ],
   "tags": [
@@ -11,7 +12,7 @@
   ],
   "terms": {
     "offset": 0,
-    "size": 86,
-    "source": "joeis"
+    "size": 106,
+    "source": "oeis-bfile"
   }
 }

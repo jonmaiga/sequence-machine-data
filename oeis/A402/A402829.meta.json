@@ -1,0 +1,22 @@
+{
+  "description": "Least number of consecutive integers that can contain the labels of a nonempty bag of tickets with equal counts in all residue classes modulo k for each k from 1 to n.",
+  "id": "A402829",
+  "mentions": [
+    "A002088",
+    "A002321",
+    "A003418",
+    "A092249",
+    "A156282",
+    "A402830"
+  ],
+  "tags": [
+    "formulas",
+    "nonn",
+    "unreviewed"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 58,
+    "source": "oeis-bfile"
+  }
+}

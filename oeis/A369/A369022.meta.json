@@ -1,5 +1,5 @@
 {
-  "description": "a(n) is the least start of a run of exactly n consecutive integers with the same maximal exponent in their prime factorization, or -1 if no such run exists.",
+  "description": "a(n) is the least start of a run of exactly n consecutive integers with the same maximum exponent in their prime factorization, or -1 if no such run exists.",
   "id": "A369022",
   "mentions": [
     "A051903",

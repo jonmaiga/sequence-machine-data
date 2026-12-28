@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of residue classes mod n such that no subset adds to 0.",
+  "description": "Maximum number of residue classes mod n such that no subset adds to 0.",
   "id": "A034463",
   "mentions": [
     "A117142"

@@ -1,5 +1,5 @@
 {
-  "description": "Minimal number of states required for a 2-symbol, 5-tuple Turing machine that takes n steps on an initially blank tape before halting.",
+  "description": "Minimum number of states required for a 2-symbol, 5-tuple Turing machine that takes n steps on an initially blank tape before halting.",
   "id": "A125269",
   "mentions": [
     "A052200",

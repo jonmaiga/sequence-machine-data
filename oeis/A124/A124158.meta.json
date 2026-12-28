@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of edges in a rectangle visibility graph with n nodes.",
+  "description": "Maximum number of edges in a rectangle visibility graph with n nodes.",
   "id": "A124158",
   "mentions": [],
   "tags": [

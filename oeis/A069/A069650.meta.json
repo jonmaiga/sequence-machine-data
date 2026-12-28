@@ -1,5 +1,5 @@
 {
-  "description": "Largest n-digit number with maximal number of divisors.",
+  "description": "Largest n-digit number with the maximum number of divisors.",
   "id": "A069650",
   "mentions": [
     "A066150",

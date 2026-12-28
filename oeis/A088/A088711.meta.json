@@ -1,5 +1,5 @@
 {
-  "description": "Numbers m that are a product of two primes j and k such that both m+j+k and m-j-k are primes.",
+  "description": "Numbers a(n) that are a product of two primes p and q such that both m+p+q and m-p-q are primes.",
   "id": "A088711",
   "mentions": [
     "A001358",

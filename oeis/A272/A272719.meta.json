@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of steps in a nontouching path on an n X n grid such that each step has a different length.",
+  "description": "Maximum number of steps in a nontouching path on an n X n grid such that each step has a different length.",
   "id": "A272719",
   "mentions": [
     "A226595"

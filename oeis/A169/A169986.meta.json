@@ -1,5 +1,5 @@
 {
-  "description": "Ceiling(phi^n) where phi = (1+sqrt(5))/2.",
+  "description": "a(n) = ceiling(phi^n) where phi = (1+sqrt(5))/2.",
   "id": "A169986",
   "mentions": [
     "A000032",
@@ -15,7 +15,7 @@
   ],
   "terms": {
     "offset": 0,
-    "size": 37,
+    "size": 40,
     "source": "oeis-bfile"
   }
 }

@@ -1,7 +1,10 @@
 {
-  "description": "Triangle read by rows: t(n,m)=(m*(m-n))!",
+  "description": "Triangle read by rows: T(n,m) = (m*(m-n))!.",
   "id": "A155794",
-  "mentions": [],
+  "mentions": [
+    "A000142",
+    "A299121"
+  ],
   "tags": [
     "nonn",
     "tabl"

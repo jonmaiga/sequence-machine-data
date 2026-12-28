@@ -24,22 +24,21 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C031
 import Seq.B000.C033
 import Seq.B000.C034
-import Seq.B000.C036
+import Seq.B000.C035
 import Seq.B000.C037
 import Seq.B000.C039
-import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C047
 import Seq.B000.C048
+import Seq.B000.C049
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
@@ -60,13 +59,11 @@ import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C003
 import Seq.B002.C004
-import Seq.B002.C005
 import Seq.B002.C006
 import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
-import Seq.B003.C003
 import Seq.B003.C004
 import Seq.B003.C005
 import Seq.B004.C000
@@ -498,6 +495,21 @@ end A289604.P10715560859950075116
 The programs for A289605, there is no canonical definition to state claims against.
 -/
 
+/-! ## A289605.P2076736815945455559
+
+`A087855(A092429(n))`
+-/
+
+namespace A289605.P2076736815945455559
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A087855 (A092429 n).toNat
+
+end
+
+end A289605.P2076736815945455559
+
 /-! ## A289605.P16128712698288816471
 
 `A162229(A148892(n))`
@@ -527,21 +539,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A289605.P11512177319020165658
-
-/-! ## A289605.P15426065570252001790
-
-`A227911(A148936(n))`
--/
-
-namespace A289605.P15426065570252001790
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A227911 (A148936 n).toNat
-
-end
-
-end A289605.P15426065570252001790
 
 /-!
 # A289606: a(n) is the number of permutations of length n that avoid the pattern 321 and the mesh pattern (12, 275) or the same sequence for the mesh patterns (12, 281), (12, 305), (12, 401).
@@ -1371,21 +1368,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A289613.P10509149370669118099
-
-/-! ## A289613.P773323397237940530
-
-`A277192(A219756(n+1))`
--/
-
-namespace A289613.P773323397237940530
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A277192 (A219756 (n + 1)).toNat
-
-end
-
-end A289613.P773323397237940530
 
 /-!
 # A289614: a(n) is the number of permutations of length n that avoid the pattern 321 and the mesh pattern (12, 283) or the same sequence for the mesh pattern (12, 433).
@@ -7366,24 +7348,6 @@ end A289673.P15324488604496906035
 The programs for A289675, there is no canonical definition to state claims against.
 -/
 
-/-! ## A289675.P9808871630271548426
-
-`record[A106371(A333948(n+1)+1)]`
--/
-
-namespace A289675.P9808871630271548426
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A106371 (A333948 (n + 1) + 1).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A289675.P9808871630271548426
-
 /-! ## A289675.P7561641107656220031
 
 `A007931(∑[A003557(2^(n+5)-17)])`
@@ -7431,6 +7395,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A289675.P13054510150595492586
+
+/-! ## A289675.P15933492775261665581
+
+`eq[A182287(n), A353824(n)]`
+-/
+
+namespace A289675.P15933492775261665581
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A182287 n
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A353824 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
+
+end
+
+end A289675.P15933492775261665581
 
 /-!
 # A289676: a(n) = A289670(n)/2^f(n), where f(n) = 2*floor((n-1)/3) + ((n+2) mod 3).

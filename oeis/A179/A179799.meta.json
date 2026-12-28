@@ -1,5 +1,5 @@
 {
-  "description": "Values x for records of minima of the positive distance d between an 11th power of a positive integer x and a square of an integer y such that d = x^13 - y^2 (x<>k^2 and y<>k^13).",
+  "description": "Values x for records of minima of the positive distance d between a 13th power of a positive integer x and a square of an integer y such that d = x^13 - y^2 (x<>k^2 and y<>k^13).",
   "id": "A179799",
   "mentions": [
     "A179107",

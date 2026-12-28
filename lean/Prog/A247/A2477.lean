@@ -13,6 +13,7 @@ import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
+import Seq.B000.C013
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
@@ -22,7 +23,7 @@ import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
-import Seq.B000.C025
+import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C029
@@ -30,13 +31,13 @@ import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C033
 import Seq.B000.C034
-import Seq.B000.C035
 import Seq.B000.C036
+import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
+import Seq.B000.C041
 import Seq.B000.C043
-import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C049
 import Seq.B001.C000
@@ -61,7 +62,6 @@ import Seq.B002.C007
 import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C001
-import Seq.B003.C004
 import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C001
@@ -85,6 +85,7 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
+import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -1949,23 +1950,20 @@ end
 
 end A247746.P12490138223073675028
 
-/-! ## A247746.P6503907602963414670
+/-! ## A247746.P8001163492269074758
 
-`∑[A130348(A052571(n))]`
+`A382102(A229580(n+1))`
 -/
 
-namespace A247746.P6503907602963414670
+namespace A247746.P8001163492269074758
 noncomputable section
 
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A130348 (A052571 n).toNat
-
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
+  A382102 (A229580 (n + 1)).toNat
 
 end
 
-end A247746.P6503907602963414670
+end A247746.P8001163492269074758
 
 /-!
 # A247748: Total area below all lattice paths from (0,0) to (n,0) that do not go below the x-axis or above the diagonal x=y and consist of steps u=(1,1), U=(1,3), H=(1,0), d=(1,-1) and D=(1,-3).
@@ -2564,27 +2562,6 @@ end
 
 end A247757.P2983310628261913456
 
-/-! ## A247757.P9093759690929044474
-
-`lt[A017197(A089858(2*(n+1))), A045125(n+1)]`
--/
-
-namespace A247757.P9093759690929044474
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A017197 (A089858 (2 * (n + 1))).toNat
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A045125 (n + 1)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
-
-end
-
-end A247757.P9093759690929044474
-
 /-!
 # A247758: Numbers in decimal representation, such that in Latin their digits are in alphabetic order.
 
@@ -2801,27 +2778,6 @@ end A247759.P16165899078657628225
 The programs for A247762, there is no canonical definition to state claims against.
 -/
 
-/-! ## A247762.P8400841417089470645
-
-`lt[A207918(n+1), A352268(A227543(2*n+1))]`
--/
-
-namespace A247762.P8400841417089470645
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A207918 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A352268 (A227543 (2 * n + 1)).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
-
-end
-
-end A247762.P8400841417089470645
-
 /-! ## A247762.P16866463141723550133
 
 `lt[A332638(n+2), A033880(A363169(2*n+3))]`
@@ -2906,6 +2862,21 @@ end
 
 end A247763.P96445156052094929
 
+/-! ## A247763.P14093773050164872195
+
+`and(A155441(n+5), A237053(A155478(n+1)))`
+-/
+
+namespace A247763.P14093773050164872195
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A155441 (n + 5)) (A237053 (A155478 (n + 1)).toNat)
+
+end
+
+end A247763.P14093773050164872195
+
 /-! ## A247763.P15459972238215329795
 
 `and(A010077(A229892(3*n+2)), A119269(n+1))`
@@ -2936,21 +2907,6 @@ end
 
 end A247763.P15281309104867844967
 
-/-! ## A247763.P14093773050164872195
-
-`and(A155441(n+5), A237053(A155478(n+1)))`
--/
-
-namespace A247763.P14093773050164872195
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.land (A155441 (n + 5)) (A237053 (A155478 (n + 1)).toNat)
-
-end
-
-end A247763.P14093773050164872195
-
 /-! ## A247763.P15578425465944753923
 
 `and(A065941(n+1), A304111(A006456(2*n+1)))`
@@ -2971,27 +2927,6 @@ end A247763.P15578425465944753923
 
 The programs for A247764, there is no canonical definition to state claims against.
 -/
-
-/-! ## A247764.P14914261301855889434
-
-`lt[A122445(A347578(2*(n+1))), 5]`
--/
-
-namespace A247764.P14914261301855889434
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A122445 (A347578 (2 * (n + 1))).toNat
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  5
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < (f2 j : ℤ)) n
-
-end
-
-end A247764.P14914261301855889434
 
 /-! ## A247764.P12925832838801552385
 
@@ -6588,24 +6523,6 @@ end A247798.P17516242149811122831
 The programs for A247799, there is no canonical definition to state claims against.
 -/
 
-/-! ## A247799.P15212103563202789764
-
-`∑[n]-A347739(A208355(n))`
--/
-
-namespace A247799.P15212103563202789764
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ) - A347739 (A208355 n).toNat
-
-end
-
-end A247799.P15212103563202789764
-
 /-! ## A247799.P3226944849405347126
 
 `A177754(n+1)-A236859(A000085(n))`
@@ -6671,4 +6588,19 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A247799.P17542296868233915870
+
+/-! ## A247799.P597168681466646692
+
+`A213259(A067989(n))`
+-/
+
+namespace A247799.P597168681466646692
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A213259 (A067989 n).toNat
+
+end
+
+end A247799.P597168681466646692
 

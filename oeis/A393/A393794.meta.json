@@ -1,5 +1,5 @@
 {
-  "description": "Fixed points of the 1089-trick map T(n) = |n - reverse(n)| + reverse(|n - reverse(n)|).",
+  "description": "a(n) = 110*(10^(n+1) - 1).",
   "id": "A393794",
   "mentions": [
     "A001232",

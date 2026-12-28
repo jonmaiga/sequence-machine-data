@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that n divides the (left) concatenation of all numbers <= n written in base 19 (most significant digit on right and removing all least significant zeros before concatenation).",
+  "description": "Numbers k such that k divides the (left) concatenation of all numbers <= k written in base 19 (most significant digit on right and removing all least significant zeros before concatenation).",
   "id": "A029536",
   "mentions": [
     "A029447",
@@ -14,16 +14,16 @@
     "A061954",
     "A061955",
     "A061972",
-    "A061978"
+    "A061978",
+    "A987654"
   ],
   "tags": [
     "base",
-    "more",
     "nonn"
   ],
   "terms": {
     "offset": 1,
-    "size": 34,
-    "source": "oeis-entry"
+    "size": 40,
+    "source": "oeis-bfile"
   }
 }

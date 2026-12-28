@@ -1,0 +1,19 @@
+{
+  "description": "Number of reduced 9 X n Latin rectangles.",
+  "id": "A400320",
+  "mentions": [
+    "A000315",
+    "A001009",
+    "A402999"
+  ],
+  "tags": [
+    "hard",
+    "nonn",
+    "unreviewed"
+  ],
+  "terms": {
+    "offset": 9,
+    "size": 5,
+    "source": "oeis-entry"
+  }
+}

@@ -1,19 +1,17 @@
 {
-  "description": "A triangle of coefficients formed by adding Chebyshev T(x,n) to x*U(x,n): p(x,n)=ChebyshevT[n, x] + x*ChebyshevU[n, x].",
+  "description": "Triangle V(n,k) read by rows: V(0,0)=1, V(n,k) = [x^k] (T(n-1) + x*U(n-1)) where T(n) and U(n) are the n-th Chebyshev polynomials of the first and second forms, respectively.",
   "id": "A143576",
   "mentions": [
     "A053120"
   ],
   "tags": [
-    "formulas",
     "less",
     "sign",
-    "tabl",
-    "uned"
+    "tabl"
   ],
   "terms": {
     "offset": 0,
     "size": 78,
-    "source": "oeis-entry"
+    "source": "joeis"
   }
 }

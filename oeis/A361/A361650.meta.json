@@ -12,12 +12,13 @@
     "A361633"
   ],
   "tags": [
+    "look",
     "nonn",
     "tabf"
   ],
   "terms": {
     "offset": 2,
     "size": 80,
-    "source": "oeis-entry"
+    "source": "oeis-bfile"
   }
 }

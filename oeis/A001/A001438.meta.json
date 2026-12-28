@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of mutually orthogonal Latin squares (or MOLS) of order n.",
+  "description": "Maximum number of mutually orthogonal Latin squares (or MOLS) of order n.",
   "id": "A001438",
   "mentions": [
     "A107431",

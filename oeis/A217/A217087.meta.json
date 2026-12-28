@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that (n^83-1)/(n-1) is prime.",
+  "description": "Numbers k such that (k^83-1)/(k-1) is prime.",
   "id": "A217087",
   "mentions": [
     "A002384",

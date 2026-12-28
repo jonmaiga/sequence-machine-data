@@ -11,13 +11,12 @@
   ],
   "tags": [
     "hard",
-    "more",
     "nonn",
     "tabf"
   ],
   "terms": {
     "offset": 4,
-    "size": 54,
-    "source": "oeis-entry"
+    "size": 65,
+    "source": "oeis-bfile"
   }
 }

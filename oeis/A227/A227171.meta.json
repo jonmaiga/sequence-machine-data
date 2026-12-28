@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that (18^n + 17^n)/35 is prime.",
+  "description": "Numbers k such that (18^k + 17^k)/35 is prime.",
   "id": "A227171",
   "mentions": [
     "A000978",

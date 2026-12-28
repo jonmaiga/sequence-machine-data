@@ -1,0 +1,18 @@
+{
+  "description": "a(n) is the number of loopless digraphs on [n] such that i.) if there is an edge from x to y then the minimum element of the strongly connected component (SCC) containing x is less than or equal to the minimum element of the SCC containing y. and ii.) either x is the minimum vertex in the SCC that contains it or x-1 is in the same SCC as x.",
+  "id": "A403820",
+  "mentions": [
+    "A003030",
+    "A403697"
+  ],
+  "tags": [
+    "formulas",
+    "nonn",
+    "unreviewed"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 14,
+    "source": "oeis-entry"
+  }
+}

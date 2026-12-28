@@ -1,5 +1,5 @@
 {
-  "description": "Maximal base 3 run length is 4.",
+  "description": "Numbers whose maximum base-3 run length is 4.",
   "id": "A037975",
   "mentions": [
     "A043277"
@@ -10,7 +10,7 @@
   ],
   "terms": {
     "offset": 1,
-    "size": 46,
-    "source": "joeis"
+    "size": 53,
+    "source": "oeis-bfile"
   }
 }

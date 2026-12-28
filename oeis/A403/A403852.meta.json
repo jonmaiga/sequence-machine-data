@@ -1,0 +1,19 @@
+{
+  "description": "Number of coreful 4-perfect numbers (A403850) not exceeding 10^n.",
+  "id": "A403852",
+  "mentions": [
+    "A008683",
+    "A027687",
+    "A064549",
+    "A403850"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 7,
+    "size": 22,
+    "source": "oeis-entry"
+  }
+}

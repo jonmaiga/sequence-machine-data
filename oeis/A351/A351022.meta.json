@@ -1,8 +1,9 @@
 {
-  "description": "Maximal permanent of an n X n symmetric Toeplitz matrix using the first n prime numbers.",
+  "description": "Maximum permanent of an n X n symmetric Toeplitz matrix using the first n prime numbers.",
   "id": "A351022",
   "mentions": [
     "A350940",
+    "A350953",
     "A350956",
     "A351021"
   ],
@@ -13,7 +14,7 @@
   ],
   "terms": {
     "offset": 0,
-    "size": 11,
+    "size": 14,
     "source": "oeis-entry"
   }
 }

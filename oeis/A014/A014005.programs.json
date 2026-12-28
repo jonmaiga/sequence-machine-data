@@ -2,7 +2,7 @@
   "oi": 14005,
   "ps": [
     {
-      "a": "Simon Plouffe",
+      "a": "Paolo Xausa",
       "d": "2025-04-20",
       "ix": "floor(a(n-1)²/a(n-2)+1/2)",
       "mt": 154,

@@ -10,7 +10,9 @@ import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
-import Seq.B000.C014
+import Seq.B000.C015
+import Seq.B000.C016
+import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
@@ -21,8 +23,11 @@ import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
+import Seq.B000.C030
+import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C038
+import Seq.B000.C045
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -30,18 +35,14 @@ import Seq.B001.C004
 import Seq.B001.C007
 import Seq.B002.C003
 import Seq.B002.C006
-import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C002
-import Seq.B003.C004
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C003
 import Seq.B005.C000
 import Seq.B005.C002
-import Seq.B006.C001
 import Seq.B008.C000
-import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -153,20 +154,80 @@ end A031702.P3903434314470240885
 The programs for A031704, there is no canonical definition to state claims against.
 -/
 
-/-! ## A031704.P10719034682905707946
+/-! ## A031704.P10948212689791767777
 
-`(n+1)*A158221(A355249(3*(n+1)))`
+`A008595(A152742(n+1))+n+1`
 -/
 
-namespace A031704.P10719034682905707946
+namespace A031704.P10948212689791767777
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n + 1 : ℤ) * A158221 (A355249 (3 * (n + 1))).toNat
+  A008595 (A152742 (n + 1)).toNat + (n + 1 : ℤ)
 
 end
 
-end A031704.P10719034682905707946
+end A031704.P10948212689791767777
+
+/-! ## A031704.P15951938126692508925
+
+`A008595(A008595((n+1)²))+n+1`
+-/
+
+namespace A031704.P15951938126692508925
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A008595 (A008595 ((n + 1) ^ 2)).toNat + (n + 1 : ℤ)
+
+end
+
+end A031704.P15951938126692508925
+
+/-! ## A031704.P7741625821406614511
+
+`A173275(n+1)%A213301(n)`
+-/
+
+namespace A031704.P7741625821406614511
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A173275 (n + 1)) (A213301 n)
+
+end
+
+end A031704.P7741625821406614511
+
+/-! ## A031704.P16709175093616152770
+
+`A052410(A173275(n+1))`
+-/
+
+namespace A031704.P16709175093616152770
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A052410 (A173275 (n + 1)).toNat
+
+end
+
+end A031704.P16709175093616152770
+
+/-! ## A031704.P3633442787097076109
+
+`A173275(A187829(n+1))`
+-/
+
+namespace A031704.P3633442787097076109
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A173275 (A187829 (n + 1)).toNat
+
+end
+
+end A031704.P3633442787097076109
 
 /-!
 # A031706: Numbers k such that the least term in the periodic part of the continued fraction for sqrt(k) is 28.
@@ -228,6 +289,21 @@ end
 
 end A031706.P9710050002692241317
 
+/-! ## A031706.P17256478424488466386
+
+`A008596(A008596((n+1)²))+n+1`
+-/
+
+namespace A031706.P17256478424488466386
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A008596 (A008596 ((n + 1) ^ 2)).toNat + (n + 1 : ℤ)
+
+end
+
+end A031706.P17256478424488466386
+
 /-!
 # A031710: Numbers k such that the least term in the periodic part of the continued fraction for sqrt(k) is 32.
 
@@ -278,6 +354,36 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A031710.P8101206186293246177
+
+/-! ## A031710.P5968387497459779985
+
+`A008598(A016802(n+1))+n+1`
+-/
+
+namespace A031710.P5968387497459779985
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A008598 (A016802 (n + 1)).toNat + (n + 1 : ℤ)
+
+end
+
+end A031710.P5968387497459779985
+
+/-! ## A031710.P14566499291425612646
+
+`A008598(A008598((n+1)²))+n+1`
+-/
+
+namespace A031710.P14566499291425612646
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A008598 (A008598 ((n + 1) ^ 2)).toNat + (n + 1 : ℤ)
+
+end
+
+end A031710.P14566499291425612646
 
 /-!
 # A031711: Numbers k such that the least term in the periodic part of the continued fraction for sqrt(k) is 33.
@@ -516,21 +622,6 @@ end A031713.P11976876964697973384
 The programs for A031714, there is no canonical definition to state claims against.
 -/
 
-/-! ## A031714.P11216443612232229310
-
-`A158271(n+1)-(n+1)%A316855(n+1)`
--/
-
-namespace A031714.P11216443612232229310
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A158271 (n + 1) - Int.tmod (n + 1 : ℤ) (A316855 (n + 1))
-
-end
-
-end A031714.P11216443612232229310
-
 /-! ## A031714.P17710064633821592539
 
 `A158271(n+1)-A289508(A001248(n+1))`
@@ -591,26 +682,26 @@ end
 
 end A031714.P9732541791432966058
 
+/-! ## A031714.P7045847606328362779
+
+`(n+1)*A097062(A008600(A008600(n+1)))`
+-/
+
+namespace A031714.P7045847606328362779
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (n + 1 : ℤ) * A097062 (A008600 (A008600 (n + 1)).toNat).toNat
+
+end
+
+end A031714.P7045847606328362779
+
 /-!
 # A031715: Numbers k such that the least term in the periodic part of the continued fraction for sqrt(k) is 37.
 
 The programs for A031715, there is no canonical definition to state claims against.
 -/
-
-/-! ## A031715.P3798660555096532644
-
-`A143052(A143051(2*(n+1)))+(37*(n+1))²`
--/
-
-namespace A031715.P3798660555096532644
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A143052 (A143051 (2 * (n + 1))).toNat + ((37 * (n + 1)) ^ 2 : ℤ)
-
-end
-
-end A031715.P3798660555096532644
 
 /-! ## A031715.P2555859045545572084
 
@@ -738,6 +829,21 @@ end
 
 end A031716.P14071014994469933020
 
+/-! ## A031716.P2855409084997849064
+
+`A008601(A008601((n+1)²))+n+1`
+-/
+
+namespace A031716.P2855409084997849064
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A008601 (A008601 ((n + 1) ^ 2)).toNat + (n + 1 : ℤ)
+
+end
+
+end A031716.P2855409084997849064
+
 /-!
 # A031717: Numbers k such that the least term in the periodic part of the continued fraction for sqrt(k) is 39.
 
@@ -861,6 +967,21 @@ end
 
 end A031718.P6841275370224176966
 
+/-! ## A031718.P2240667025901253718
+
+`A008602(A008602((n+1)²))+n+1`
+-/
+
+namespace A031718.P2240667025901253718
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A008602 (A008602 ((n + 1) ^ 2)).toNat + (n + 1 : ℤ)
+
+end
+
+end A031718.P2240667025901253718
+
 /-!
 # A031719: Numbers k such that the least term in the periodic part of the continued fraction for sqrt(k) is 41.
 
@@ -933,21 +1054,6 @@ end A031719.P10404951365102818591
 The programs for A031720, there is no canonical definition to state claims against.
 -/
 
-/-! ## A031720.P10760453680130475539
-
-`A158322(n+1)*A183534(A001844(n))`
--/
-
-namespace A031720.P10760453680130475539
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A158322 (n + 1) * A183534 (A001844 n).toNat
-
-end
-
-end A031720.P10760453680130475539
-
 /-! ## A031720.P1009232563766938439
 
 `A158321(n+1)-(n+1)%A238445(n+1)`
@@ -977,6 +1083,36 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A031720.P5736011293867735530
+
+/-! ## A031720.P4128729767622392372
+
+`A008603(A064762(n+1))+n+1`
+-/
+
+namespace A031720.P4128729767622392372
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A008603 (A064762 (n + 1)).toNat + (n + 1 : ℤ)
+
+end
+
+end A031720.P4128729767622392372
+
+/-! ## A031720.P3987238130846694146
+
+`A008603(A008603((n+1)²))+n+1`
+-/
+
+namespace A031720.P3987238130846694146
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A008603 (A008603 ((n + 1) ^ 2)).toNat + (n + 1 : ℤ)
+
+end
+
+end A031720.P3987238130846694146
 
 /-!
 # A031721: Numbers k such that the least term in the periodic part of the continued fraction for sqrt(k) is 43.
@@ -1134,6 +1270,21 @@ end
 
 end A031722.P3706816282553665723
 
+/-! ## A031722.P17143548382491429595
+
+`A161709(A195323(n+1))+n`
+-/
+
+namespace A031722.P17143548382491429595
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A161709 (A195323 (n + 1)).toNat + (n : ℤ)
+
+end
+
+end A031722.P17143548382491429595
+
 /-!
 # A031723: Numbers k such that the least term in the periodic part of the continued fraction for sqrt(k) is 45.
 
@@ -1154,51 +1305,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A031723.P7350473496326559223
-
-/-! ## A031723.P7722909562814326917
-
-`A102569(A102568(n+1))+A031768(n+1)`
--/
-
-namespace A031723.P7722909562814326917
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A102569 (A102568 (n + 1)).toNat + A031768 (n + 1)
-
-end
-
-end A031723.P7722909562814326917
-
-/-! ## A031723.P9848176275911195682
-
-`A156856(n+1)+A102569(A102568(n+1))`
--/
-
-namespace A031723.P9848176275911195682
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A156856 (n + 1) + A102569 (A102568 (n + 1)).toNat
-
-end
-
-end A031723.P9848176275911195682
-
-/-! ## A031723.P9984193599338889987
-
-`A102569(A102568(n+1))+A156855(n+1)+2*(n+1)`
--/
-
-namespace A031723.P9984193599338889987
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A102569 (A102568 (n + 1)).toNat + (A156855 (n + 1) + (2 * (n + 1) : ℤ))
-
-end
-
-end A031723.P9984193599338889987
 
 /-! ## A031723.P14075506626116593481
 
@@ -1620,6 +1726,21 @@ end
 
 end A031728.P2976268414022243211
 
+/-! ## A031728.P10329958610781831856
+
+`A008607(A016850(n+1))+n+1`
+-/
+
+namespace A031728.P10329958610781831856
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A008607 (A016850 (n + 1)).toNat + (n + 1 : ℤ)
+
+end
+
+end A031728.P10329958610781831856
+
 /-!
 # A031729: Numbers k such that the least term in the periodic part of the continued fraction for sqrt(k) is 51.
 
@@ -1869,36 +1990,6 @@ end A031731.P3435204970861883595
 The programs for A031732, there is no canonical definition to state claims against.
 -/
 
-/-! ## A031732.P18348982974746510407
-
-`A158396(n+1)-A194104(A194105(n+1))`
--/
-
-namespace A031732.P18348982974746510407
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A158396 (n + 1) - A194104 (A194105 (n + 1)).toNat
-
-end
-
-end A031732.P18348982974746510407
-
-/-! ## A031732.P16512810101606360998
-
-`A158397(n+1)*A194104(A194105(n+1))`
--/
-
-namespace A031732.P16512810101606360998
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A158397 (n + 1) * A194104 (A194105 (n + 1)).toNat
-
-end
-
-end A031732.P16512810101606360998
-
 /-! ## A031732.P940352676479231639
 
 `A158396(n+1)-A257735(A257736(n+1))`
@@ -1944,35 +2035,35 @@ end
 
 end A031732.P1272668058349923701
 
-/-! ## A031732.P6299185002681802465
+/-! ## A031732.P3361587278772303859
 
-`A158396(n+1)-A253551(A253552(n+1))`
+`A305548(A244634(n+1))+n+1`
 -/
 
-namespace A031732.P6299185002681802465
+namespace A031732.P3361587278772303859
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A158396 (n + 1) - A253551 (A253552 (n + 1)).toNat
+  A305548 (A244634 (n + 1)).toNat + (n + 1 : ℤ)
 
 end
 
-end A031732.P6299185002681802465
+end A031732.P3361587278772303859
 
-/-! ## A031732.P4891119609983917471
+/-! ## A031732.P8396731919157477556
 
-`A158397(n+1)*A253551(A253552(n+1))`
+`A305548(A305548((n+1)²))+n+1`
 -/
 
-namespace A031732.P4891119609983917471
+namespace A031732.P8396731919157477556
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A158397 (n + 1) * A253551 (A253552 (n + 1)).toNat
+  A305548 (A305548 ((n + 1) ^ 2)).toNat + (n + 1 : ℤ)
 
 end
 
-end A031732.P4891119609983917471
+end A031732.P8396731919157477556
 
 /-!
 # A031733: Numbers k such that the least term in the periodic part of the continued fraction for sqrt(k) is 55.
@@ -2123,6 +2214,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A031734.P1955275210662927405
+
+/-! ## A031734.P9513068458972438691
+
+`A135628(A135628((n+1)²))+n+1`
+-/
+
+namespace A031734.P9513068458972438691
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A135628 (A135628 ((n + 1) ^ 2)).toNat + (n + 1 : ℤ)
+
+end
+
+end A031734.P9513068458972438691
 
 /-!
 # A031735: Numbers k such that the least term in the periodic part of the continued fraction for sqrt(k) is 57.
@@ -2433,21 +2539,6 @@ end A031739.P15340229393317138310
 The programs for A031740, there is no canonical definition to state claims against.
 -/
 
-/-! ## A031740.P2778748104747648587
-
-`A158413(n+1)-A122348(A122347(n+1))`
--/
-
-namespace A031740.P2778748104747648587
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A158413 (n + 1) - A122348 (A122347 (n + 1)).toNat
-
-end
-
-end A031740.P2778748104747648587
-
 /-! ## A031740.P2892778647199753929
 
 `A158413(n+1)-A125980(A125980(n+1))`
@@ -2477,21 +2568,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A031740.P2951877518453225832
-
-/-! ## A031740.P8573162187642893840
-
-`A122348(A122347(n+1))*A158414(n+1)`
--/
-
-namespace A031740.P8573162187642893840
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A122348 (A122347 (n + 1)).toNat * A158414 (n + 1)
-
-end
-
-end A031740.P8573162187642893840
 
 /-! ## A031740.P5809055085359726137
 
@@ -2523,41 +2599,26 @@ end
 
 end A031740.P4801276640161943265
 
+/-! ## A031740.P9235963055368262393
+
+`A135631(A135631((n+1)²))+n+1`
+-/
+
+namespace A031740.P9235963055368262393
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A135631 (A135631 ((n + 1) ^ 2)).toNat + (n + 1 : ℤ)
+
+end
+
+end A031740.P9235963055368262393
+
 /-!
 # A031742: Numbers k such that the least term in the periodic part of the continued fraction for sqrt(k) is 64.
 
 The programs for A031742, there is no canonical definition to state claims against.
 -/
-
-/-! ## A031742.P1366913576110417013
-
-`A290103(A330225(n+1))+A047393(A017077(n+1))²`
--/
-
-namespace A031742.P1366913576110417013
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A290103 (A330225 (n + 1)).toNat + A047393 (A017077 (n + 1)).toNat ^ 2
-
-end
-
-end A031742.P1366913576110417013
-
-/-! ## A031742.P13208712777917526885
-
-`A194104(A194105(n+1))+(32*(n+1))²`
--/
-
-namespace A031742.P13208712777917526885
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A194104 (A194105 (n + 1)).toNat + ((32 * (n + 1)) ^ 2 : ℤ)
-
-end
-
-end A031742.P13208712777917526885
 
 /-! ## A031742.P12827823542592917388
 
@@ -2573,6 +2634,66 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A031742.P12827823542592917388
+
+/-! ## A031742.P3784968395219992158
+
+`(n+1)*A016813(A008598(A008598(n+1)))`
+-/
+
+namespace A031742.P3784968395219992158
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (n + 1 : ℤ) * A016813 (A008598 (A008598 (n + 1)).toNat).toNat
+
+end
+
+end A031742.P3784968395219992158
+
+/-! ## A031742.P17619533361471766878
+
+`A157951(A008590((n+1)²))+n`
+-/
+
+namespace A031742.P17619533361471766878
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A157951 (A008590 ((n + 1) ^ 2)).toNat + (n : ℤ)
+
+end
+
+end A031742.P17619533361471766878
+
+/-! ## A031742.P12361838281343270714
+
+`A152691(A016802(n+1))+n+1`
+-/
+
+namespace A031742.P12361838281343270714
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A152691 (A016802 (n + 1)).toNat + (n + 1 : ℤ)
+
+end
+
+end A031742.P12361838281343270714
+
+/-! ## A031742.P2618461178686301241
+
+`A174312(A244082(n+1))+n+1`
+-/
+
+namespace A031742.P2618461178686301241
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A174312 (A244082 (n + 1)).toNat + (n + 1 : ℤ)
+
+end
+
+end A031742.P2618461178686301241
 
 /-!
 # A031743: Numbers k such that the least term in the periodic part of the continued fraction for sqrt(k) is 65.
@@ -2636,21 +2757,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A031744.P16542578284029359172
-
-/-! ## A031744.P5395411404159127500
-
-`A239086(A239086(n+1))+A017390(3*n+3)`
--/
-
-namespace A031744.P5395411404159127500
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A239086 (A239086 (n + 1)).toNat + A017390 (3 * n + 3)
-
-end
-
-end A031744.P5395411404159127500
 
 /-! ## A031744.P3888650348472962510
 
@@ -2813,21 +2919,6 @@ end A031747.P9050974880029550464
 
 The programs for A031748, there is no canonical definition to state claims against.
 -/
-
-/-! ## A031748.P15028698350829106052
-
-`(35*(n+1))²+A054977(2*A350634(n+1))+n`
--/
-
-namespace A031748.P15028698350829106052
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((35 * (n + 1)) ^ 2 : ℤ) + (A054977 (2 * A350634 (n + 1)).toNat + (n : ℤ))
-
-end
-
-end A031748.P15028698350829106052
 
 /-! ## A031748.P8781607199563466881
 
@@ -3036,20 +3127,20 @@ end
 
 end A031752.P8310462354464428546
 
-/-! ## A031752.P16111171780002622263
+/-! ## A031752.P4125194366858627907
 
-`A143053(A143054(n+1))+(37*(n+1))²`
+`A085959(A085959((n+1)²))+n+1`
 -/
 
-namespace A031752.P16111171780002622263
+namespace A031752.P4125194366858627907
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A143053 (A143054 (n + 1)).toNat + ((37 * (n + 1)) ^ 2 : ℤ)
+  A085959 (A085959 ((n + 1) ^ 2)).toNat + (n + 1 : ℤ)
 
 end
 
-end A031752.P16111171780002622263
+end A031752.P4125194366858627907
 
 /-!
 # A031753: Numbers k such that the least term in the periodic part of the continued fraction for sqrt(k) is 75.
@@ -3494,21 +3585,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A031760.P2844666978553386628
-
-/-! ## A031760.P2767841681305503463
-
-`A239086(A239086(n+1))+(41*(n+1))²`
--/
-
-namespace A031760.P2767841681305503463
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A239086 (A239086 (n + 1)).toNat + ((41 * (n + 1)) ^ 2 : ℤ)
-
-end
-
-end A031760.P2767841681305503463
 
 /-! ## A031760.P1178350530898476364
 

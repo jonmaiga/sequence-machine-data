@@ -1,0 +1,26 @@
+{
+  "description": "a(n) = Product_{k=2..n} (prime(k)^2 - 1).",
+  "id": "A402565",
+  "mentions": [
+    "A002110",
+    "A005867",
+    "A007434",
+    "A013661",
+    "A054640",
+    "A061742",
+    "A070826",
+    "A084920",
+    "A111003",
+    "A318766"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 15,
+    "source": "oeis-bfile"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "description": "a(n) = n for 1 <= n <= 3. For n >= 4, a(n) is the number of subsets S of {1, ..., n-1} for which the sum of a(k) over k in S equals n.",
+  "id": "A400093",
+  "mentions": [
+    "A000009",
+    "A229362",
+    "A291693"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 59,
+    "source": "joeis"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "description": "Primes p such that adding the location of p on the Ulam spiral increases the minimum number of straight lines needed to cover the prime locations up through p.",
+  "id": "A402172",
+  "mentions": [
+    "A000040",
+    "A393445",
+    "A399941"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 49,
+    "source": "oeis-bfile"
+  }
+}

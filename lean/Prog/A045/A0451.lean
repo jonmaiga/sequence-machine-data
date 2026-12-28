@@ -19,15 +19,15 @@ import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C026
-import Seq.B000.C027
+import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
-import Seq.B000.C032
-import Seq.B000.C034
+import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C037
-import Seq.B000.C039
+import Seq.B000.C040
 import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
@@ -44,10 +44,10 @@ import Seq.B002.C003
 import Seq.B002.C006
 import Seq.B003.C000
 import Seq.B003.C002
-import Seq.B003.C003
 import Seq.B003.C004
 import Seq.B004.C000
 import Seq.B004.C003
+import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B006.C000
@@ -64,7 +64,6 @@ import Seq.Opaque.C005
 import Seq.Opaque.C007
 import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C015
@@ -73,7 +72,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 
 /-!
 # A045100: Numbers whose base-4 representation contains exactly three 1's and no 2's.
@@ -1775,7 +1773,7 @@ end A045110
 /-!
 # A045111: Numbers whose base-4 representation contains no 1's and exactly two 3's.
 
-The programs for A045111, the canonical program `A045111.P17883204334826938828` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045111 has offset 1).
+The programs for A045111, the canonical program `A045111.P17883204334826938828` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045111 has offset 1).
 
 The definition of A045111 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2880 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1784,7 +1782,7 @@ The definition of A045111 is `conjectured`: the Lean definition is a formula tha
 
 `A023709(A023700(n+1)+1)`
 
-The canonical program, it is in `Seq.B001.C002`.
+The canonical program, it is in `Seq.B001.C001`.
 -/
 
 namespace A045111
@@ -3552,7 +3550,7 @@ end A045118.P7119137702708541539
 /-!
 # A045119: Numbers whose base-4 representation contains exactly two 1's and no 3's.
 
-The programs for A045119, the canonical program `A045119.P3835401677471220149` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045119 has offset 1).
+The programs for A045119, the canonical program `A045119.P3835401677471220149` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045119 has offset 1).
 
 The definition of A045119 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2304 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3561,7 +3559,7 @@ The definition of A045119 is `conjectured`: the Lean definition is a formula tha
 
 `A023717(A023693(1+n))`
 
-The canonical program, it is in `Seq.B001.C002`.
+The canonical program, it is in `Seq.B001.C001`.
 -/
 
 namespace A045119
@@ -5601,7 +5599,7 @@ end A045133.P6147975032379407213
 /-!
 # A045134: Numbers whose base-4 representation contains no 2's and exactly one 3.
 
-The programs for A045134, the canonical program `A045134.P3283556967636376471` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045134 has offset 1).
+The programs for A045134, the canonical program `A045134.P3283556967636376471` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045134 has offset 1).
 
 The definition of A045134 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1837 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -5610,7 +5608,7 @@ The definition of A045134 is `conjectured`: the Lean definition is a formula tha
 
 `A023713(A023699(n+1)+1)`
 
-The canonical program, it is in `Seq.B001.C002`.
+The canonical program, it is in `Seq.B001.C001`.
 -/
 
 namespace A045134
@@ -6697,7 +6695,7 @@ end A045137.P16894176343615766641
 /-!
 # A045138: Numbers whose base-4 representation contains exactly one 2 and no 3's.
 
-The programs for A045138, the canonical program `A045138.P11566974219406336834` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045138 has offset 1).
+The programs for A045138, the canonical program `A045138.P11566974219406336834` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045138 has offset 1).
 
 The definition of A045138 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1838 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -6706,7 +6704,7 @@ The definition of A045138 is `conjectured`: the Lean definition is a formula tha
 
 `A023717(A023699(1+n))`
 
-The canonical program, it is in `Seq.B001.C002`.
+The canonical program, it is in `Seq.B001.C001`.
 -/
 
 namespace A045138
@@ -8125,7 +8123,7 @@ end A045142.P13776963080011947118
 /-!
 # A045143: Numbers whose base-4 representation contains exactly two 2's and no 3's.
 
-The programs for A045143, the canonical program `A045143.P5743766801478315363` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045143 has offset 1).
+The programs for A045143, the canonical program `A045143.P5743766801478315363` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045143 has offset 1).
 
 The definition of A045143 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2880 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -8134,7 +8132,7 @@ The definition of A045143 is `conjectured`: the Lean definition is a formula tha
 
 `A023717(A023700(1+n))`
 
-The canonical program, it is in `Seq.B001.C002`.
+The canonical program, it is in `Seq.B001.C001`.
 -/
 
 namespace A045143
@@ -10439,28 +10437,6 @@ end
 
 end A045159.P5600366583918424019
 
-/-! ## A045159.P6699158267335064684
-
-`∩[A023727(n+1), A206718(n+1)]`
--/
-
-namespace A045159.P6699158267335064684
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A023727 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A206718 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A045159.P6699158267335064684
-
 /-! ## A045159.P13477713011598907029
 
 `A023727(n+3)%A023731(A048694(n))`
@@ -10525,21 +10501,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A045160.P189800637339228857
-
-/-! ## A045160.P3361166222102850197
-
-`A023728(n+4)%A353399(4*n+10)`
--/
-
-namespace A045160.P3361166222102850197
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A023728 (n + 4)) (A353399 (4 * n + 10))
-
-end
-
-end A045160.P3361166222102850197
 
 /-! ## A045160.P2030002363036256443
 
@@ -11442,24 +11403,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A045176.P8027394859801102427
-
-/-! ## A045176.P9933516789285068583
-
-`record[A023722(A370820(n+1)+A070939(n))]`
--/
-
-namespace A045176.P9933516789285068583
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A023722 (A370820 (n + 1) + A070939 n).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A045176.P9933516789285068583
 
 /-! ## A045176.P12487749814059501252
 

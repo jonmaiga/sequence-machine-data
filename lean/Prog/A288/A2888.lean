@@ -9,7 +9,6 @@ import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C007
 import Seq.B000.C008
-import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
@@ -29,7 +28,6 @@ import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C030
-import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
@@ -41,7 +39,7 @@ import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C048
-import Seq.B000.C050
+import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -64,7 +62,6 @@ import Seq.B003.C003
 import Seq.B003.C004
 import Seq.B004.C000
 import Seq.B004.C001
-import Seq.B004.C002
 import Seq.B004.C003
 import Seq.B005.C000
 import Seq.B005.C001
@@ -89,6 +86,7 @@ import Seq.Opaque.C010
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
+import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
@@ -96,7 +94,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C024
+import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -2216,27 +2214,6 @@ end
 end A288813.P1428680960901905999
 
 /-!
-# A288814: a(n) is the smallest composite number whose prime divisors (with multiplicity) sum to n.
-
-The programs for A288814, there is no canonical definition to state claims against.
--/
-
-/-! ## A288814.P9459452639950095474
-
-`A280739(n+4)-A255061(A368000(n+1))`
--/
-
-namespace A288814.P9459452639950095474
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A280739 (n + 4) - A255061 (A368000 (n + 1)).toNat
-
-end
-
-end A288814.P9459452639950095474
-
-/-!
 # A288815: Paired Jacobsthal function applied to the product of the first n primes.
 
 The programs for A288815, there is no canonical definition to state claims against.
@@ -3649,21 +3626,6 @@ end A288830.P1100483435099781407
 The programs for A288831, there is no canonical definition to state claims against.
 -/
 
-/-! ## A288831.P1262155101729929075
-
-`or(A122746(n), A341793(A010049(n)))`
--/
-
-namespace A288831.P1262155101729929075
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (A122746 n) (A341793 ((A010049 n).toNat + 10))
-
-end
-
-end A288831.P1262155101729929075
-
 /-! ## A288831.P1922937977098878950
 
 `or(A077267(A184510(n)), A288901(n))`
@@ -3693,21 +3655,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A288831.P2189979189762787873
-
-/-! ## A288831.P8010480599532643677
-
-`or(A288901(n), A341793(A010049(n)))`
--/
-
-namespace A288831.P8010480599532643677
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (A288901 n) (A341793 ((A010049 n).toNat + 10))
-
-end
-
-end A288831.P8010480599532643677
 
 /-!
 # A288832: Decimal representation of the diagonal from the origin to the corner of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 517", based on the 5-celled von Neumann neighborhood.
@@ -6722,21 +6669,6 @@ end
 
 end A288861.P2070302667945050014
 
-/-! ## A288861.P12541751576098577705
-
-`A321694(or(A047208(n+1), A340678(n+1)))`
--/
-
-namespace A288861.P12541751576098577705
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A321694 (Int.lor (A047208 (n + 1)) (A340678 (n + 1))).toNat
-
-end
-
-end A288861.P12541751576098577705
-
 /-! ## A288861.P15452033080500738174
 
 `A188295(A312562(n)+A133684(n))`
@@ -6751,6 +6683,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A288861.P15452033080500738174
+
+/-! ## A288861.P3374991460691613175
+
+`A204435(A255684(n+1))`
+-/
+
+namespace A288861.P3374991460691613175
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A204435 (A255684 (n + 1)).toNat
+
+end
+
+end A288861.P3374991460691613175
 
 /-!
 # A288862: Positions of 0 in A288861; complement of A288863.

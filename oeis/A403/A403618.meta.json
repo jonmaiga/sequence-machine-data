@@ -1,0 +1,19 @@
+{
+  "description": "Expansion of e.g.f. 2*arctan(1-LambertW(-x)) - Pi/2.",
+  "id": "A403618",
+  "mentions": [
+    "A133297",
+    "A180064",
+    "A217260"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 21,
+    "source": "oeis-bfile"
+  }
+}

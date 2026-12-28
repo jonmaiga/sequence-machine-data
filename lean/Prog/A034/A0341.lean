@@ -18,11 +18,12 @@ import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
+import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
-import Seq.B000.C025
+import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
@@ -33,11 +34,12 @@ import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C036
-import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
+import Seq.B000.C041
 import Seq.B000.C043
+import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C048
@@ -88,7 +90,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.floor_residues_references
@@ -7912,30 +7913,6 @@ theorem P1667534979458831331.correct : P1667534979458831331.Spec := by
 end A034148
 
 /-!
-# A034149: Number of partitions of n into distinct parts from [1, 19].
-
-The programs for A034149, there is no canonical definition to state claims against.
--/
-
-/-! ## A034149.P12689219049815384579
-
-`A000009(n)-∑[A327104(A006983(n+1))]`
--/
-
-namespace A034149.P12689219049815384579
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A327104 (A006983 (n + 1)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000009 n - ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A034149.P12689219049815384579
-
-/-!
 # A034150: Number of partitions of n into distinct parts from [1, 20].
 
 The programs for A034150, the canonical program `A034150.P8526628700727481826` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A034150 has offset 0).
@@ -8305,21 +8282,6 @@ end
 
 end A034165.P17562511849074051105
 
-/-! ## A034165.P8630756927676562326
-
-`A359682(A025147(n²-C(n, 2)+1))`
--/
-
-namespace A034165.P8630756927676562326
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A359682 (A025147 ((n ^ 2 : ℤ) - (Nat.choose n 2 : ℤ) + 1).toNat).toNat
-
-end
-
-end A034165.P8630756927676562326
-
 /-!
 # A034166: Maximum length of 'zig-zag' self avoiding walk on an n X n lattice from a corner to opposite one.
 
@@ -8407,28 +8369,6 @@ end A034166.P18423556217026519570
 The programs for A034167, there is no canonical definition to state claims against.
 -/
 
-/-! ## A034167.P5874454800625476015
-
-`∩[A016993(A133184(n+1)), A329366(n+1)]`
--/
-
-namespace A034167.P5874454800625476015
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A016993 (A133184 (n + 1)).toNat
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A329366 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A034167.P5874454800625476015
-
 /-! ## A034167.P2329082649201956863
 
 `∩[7*n+1, A331912(n+1)]`
@@ -8450,46 +8390,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A034167.P2329082649201956863
-
-/-! ## A034167.P7956243174538912021
-
-`∩[7*n+1, A357861(n+1)]`
--/
-
-namespace A034167.P7956243174538912021
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  7 * n + 1
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A357861 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = x) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A034167.P7956243174538912021
-
-/-! ## A034167.P1626689232066942492
-
-`filter[A304497(3*n), A010055(#)]`
--/
-
-namespace A034167.P1626689232066942492
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A304497 (3 * n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => A010055 (f1 j).toNat = 1) n)
-
-end
-
-end A034167.P1626689232066942492
 
 /-!
 # A034168: Disjoint discriminants (one form per genus) of type 2 (doubled).

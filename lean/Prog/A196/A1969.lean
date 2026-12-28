@@ -8,7 +8,6 @@ import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C008
-import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C013
@@ -20,10 +19,10 @@ import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C038
-import Seq.B000.C040
 import Seq.B000.C041
+import Seq.B000.C042
 import Seq.B000.C044
-import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
@@ -38,6 +37,7 @@ import Seq.B002.C004
 import Seq.B003.C000
 import Seq.B004.C000
 import Seq.B004.C002
+import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B006.C001
@@ -47,6 +47,7 @@ import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
 import Seq.Opaque.C003
+import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
@@ -65,6 +66,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.generating_function
 
@@ -805,20 +807,20 @@ end A196921.P1106820458240295943
 The programs for A196922, there is no canonical definition to state claims against.
 -/
 
-/-! ## A196922.P10239724682728373087
+/-! ## A196922.P17164530248952564585
 
-`A341024(A196863(n+1))+A196863(n+1)`
+`A347520(A196863(n+1))`
 -/
 
-namespace A196922.P10239724682728373087
+namespace A196922.P17164530248952564585
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A341024 ((A196863 (n + 1)).toNat + 84) + A196863 (n + 1)
+  A347520 (A196863 (n + 1)).toNat
 
 end
 
-end A196922.P10239724682728373087
+end A196922.P17164530248952564585
 
 /-! ## A196922.P14254106603861377479
 
@@ -881,50 +883,6 @@ end
 
 end A196923.P18187822222618039641
 
-/-! ## A196923.P7485739114566734846
-
-`∩[A003644(n+1), A328335(n+1)]`
--/
-
-namespace A196923.P7485739114566734846
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003644 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A328335 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A196923.P7485739114566734846
-
-/-! ## A196923.P6826743106386950824
-
-`∩[A003644(n+1), A331682(n+1)]`
--/
-
-namespace A196923.P6826743106386950824
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003644 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A331682 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A196923.P6826743106386950824
-
 /-!
 # A196925: Number of n X n 0..4 arrays with each element x equal to the number of its horizontal and vertical neighbors equal to 1,4,3,2,0 for x=0,1,2,3,4.
 
@@ -970,20 +928,20 @@ end
 
 end A196926.P16904916968200249395
 
-/-! ## A196926.P3925165006326803924
+/-! ## A196926.P3062650999932001744
 
-`A260124(A291613(n+2))`
+`A400725(A149370(n))`
 -/
 
-namespace A196926.P3925165006326803924
+namespace A196926.P3062650999932001744
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A260124 (A291613 (n + 2)).toNat
+  A400725 (A149370 n).toNat
 
 end
 
-end A196926.P3925165006326803924
+end A196926.P3062650999932001744
 
 /-!
 # A196927: Number of nX6 0..4 arrays with each element x equal to the number its horizontal and vertical neighbors equal to 1,4,3,2,0 for x=0,1,2,3,4.
@@ -2582,6 +2540,21 @@ end
 
 end A196957.P13637934522750239615
 
+/-! ## A196957.P10919406953254055773
+
+`A072621(A295120(n+1))`
+-/
+
+namespace A196957.P10919406953254055773
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A072621 (A295120 (n + 1)).toNat
+
+end
+
+end A196957.P10919406953254055773
+
 /-! ## A196957.P6431381388994004947
 
 `A342591(A196436(n+1))`
@@ -3254,36 +3227,6 @@ end
 
 end A196974.P7599822525288802381
 
-/-! ## A196974.P11334677172739164524
-
-`A197561(n+1)-A124763(A099594(n))`
--/
-
-namespace A196974.P11334677172739164524
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A197561 (n + 1) - A124763 (A099594 n).toNat
-
-end
-
-end A196974.P11334677172739164524
-
-/-! ## A196974.P3189976709842231462
-
-`A197561(n+1)-A124763(A174545(n))`
--/
-
-namespace A196974.P3189976709842231462
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A197561 (n + 1) - A124763 (A174545 n).toNat
-
-end
-
-end A196974.P3189976709842231462
-
 /-! ## A196974.P12639045432349348377
 
 `A197561(n+1)-A163510(A157273(n))`
@@ -3298,6 +3241,36 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A196974.P12639045432349348377
+
+/-! ## A196974.P12137592530776384998
+
+`A338466(A197561(n+1))`
+-/
+
+namespace A196974.P12137592530776384998
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A338466 (A197561 (n + 1)).toNat
+
+end
+
+end A196974.P12137592530776384998
+
+/-! ## A196974.P17572774366952449681
+
+`A226537(A197307(n+1))`
+-/
+
+namespace A196974.P17572774366952449681
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A226537 (A197307 (n + 1)).toNat
+
+end
+
+end A196974.P17572774366952449681
 
 /-!
 # A196975: Number of n X n 0..4 arrays with each element x equal to the number of its horizontal and vertical neighbors equal to 3,2,1,0,4 for x=0,1,2,3,4.
@@ -3644,20 +3617,20 @@ end
 
 end A196982.P6103433266270432162
 
-/-! ## A196982.P12807539546103107581
+/-! ## A196982.P11696257695591553584
 
-`A197167(n+1)-A212619(A046937(n))`
+`A193551(A197167(n+1))`
 -/
 
-namespace A196982.P12807539546103107581
+namespace A196982.P11696257695591553584
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A197167 (n + 1) - A212619 (A046937 n).toNat
+  A193551 (A197167 (n + 1)).toNat
 
 end
 
-end A196982.P12807539546103107581
+end A196982.P11696257695591553584
 
 /-!
 # A196983: Number of n X n 0..4 arrays with each element x equal to the number of its horizontal and vertical neighbors equal to 2,3,4,1,0 for x=0,1,2,3,4.
@@ -3921,21 +3894,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A196989.P6064624704129800425
-
-/-! ## A196989.P1929611727646510793
-
-`A196493(n+1)+A124763(A099594(n))`
--/
-
-namespace A196989.P1929611727646510793
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A196493 (n + 1) + A124763 (A099594 n).toNat
-
-end
-
-end A196989.P1929611727646510793
 
 /-! ## A196989.P10653929469999728768
 
@@ -4226,21 +4184,6 @@ end
 
 end A196993.P9966513649851298465
 
-/-! ## A196993.P2269824231296345426
-
-`A191838(A123916(n+1))+A123916(n+4)`
--/
-
-namespace A196993.P2269824231296345426
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A191838 (A123916 (n + 1)).toNat + A123916 (n + 4)
-
-end
-
-end A196993.P2269824231296345426
-
 /-! ## A196993.P1876464943088788655
 
 `A046693(A295691(n+4))+A016116(2*(n+1))`
@@ -4255,4 +4198,19 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A196993.P1876464943088788655
+
+/-! ## A196993.P17700052852123900473
+
+`A111653(A150714(n+1))`
+-/
+
+namespace A196993.P17700052852123900473
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A111653 (A150714 (n + 1)).toNat
+
+end
+
+end A196993.P17700052852123900473
 

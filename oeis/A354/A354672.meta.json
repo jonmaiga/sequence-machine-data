@@ -2,6 +2,7 @@
   "description": "Numbers x with property that x is not the smallest possible value in the Pellian equation x^2 - D*y^2 = 1 with D = squarefree part of (x^2 - 1).",
   "id": "A354672",
   "mentions": [
+    "A007913",
     "A033314",
     "A068310"
   ],

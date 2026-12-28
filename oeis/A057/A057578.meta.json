@@ -1,5 +1,5 @@
 {
-  "description": "Maximal numbers of codewords in ternary code of length n with Hamming distance 3.",
+  "description": "Maximum number of codewords in a ternary code of length n with Hamming distance 3.",
   "id": "A057578",
   "mentions": [
     "A050142",

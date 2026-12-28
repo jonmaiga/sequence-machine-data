@@ -2,6 +2,7 @@
   "description": "Period 2: repeat (2,5).",
   "id": "A010695",
   "mentions": [
+    "A000035",
     "A010674",
     "A010691",
     "A010702",

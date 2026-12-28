@@ -1,0 +1,20 @@
+{
+  "description": "a(n) is the number of positive integers m, such that n == sigma(n) (mod m).",
+  "id": "A402283",
+  "mentions": [
+    "A000005",
+    "A000203",
+    "A001065",
+    "A173455"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 86,
+    "source": "oeis-bfile"
+  }
+}

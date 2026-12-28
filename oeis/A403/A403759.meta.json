@@ -1,0 +1,20 @@
+{
+  "description": "Number of connected self-dual unlabeled topologies on n points.",
+  "id": "A403759",
+  "mentions": [
+    "A000798",
+    "A001930",
+    "A133983",
+    "A400626"
+  ],
+  "tags": [
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 12,
+    "source": "oeis-entry"
+  }
+}

@@ -2,9 +2,15 @@
   "description": "Values x + y, where the ordered pairs (x,y) are sorted first by maximal coordinate and then lexicographically.",
   "id": "A322832",
   "mentions": [
+    "A000196",
     "A001477",
     "A004526",
     "A008619",
+    "A055086",
+    "A055087",
+    "A138099",
+    "A206224",
+    "A216607",
     "A260617"
   ],
   "tags": [

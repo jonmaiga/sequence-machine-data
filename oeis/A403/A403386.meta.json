@@ -1,0 +1,17 @@
+{
+  "description": "Number of 2n-step walks on the square lattice that return a cube, rolled along the walk, to its starting square in its starting orientation.",
+  "id": "A403386",
+  "mentions": [
+    "A002894"
+  ],
+  "tags": [
+    "formulas",
+    "nonn",
+    "walk"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 21,
+    "source": "joeis"
+  }
+}

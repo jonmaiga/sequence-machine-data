@@ -2,8 +2,15 @@
   "description": "Decimal expansion of arctan(1/7).",
   "id": "A105533",
   "mentions": [
+    "A003881",
     "A073000",
-    "A105531"
+    "A105531",
+    "A105532",
+    "A195727",
+    "A195774",
+    "A195782",
+    "A195786",
+    "A195790"
   ],
   "tags": [
     "cons",

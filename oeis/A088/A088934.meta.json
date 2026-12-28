@@ -1,5 +1,5 @@
 {
-  "description": "Maximum prime required for the representation of n by a signed sum of squares of distinct primes that has the minimal number of terms A088910(n).",
+  "description": "Maximum prime required for the representation of n by a signed sum of squares of distinct primes that has the minimum number of terms A088910(n).",
   "id": "A088934",
   "mentions": [
     "A088910",

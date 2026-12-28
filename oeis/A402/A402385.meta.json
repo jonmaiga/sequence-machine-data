@@ -1,0 +1,22 @@
+{
+  "description": "Number of connected loop-graphical partitions of 2n.",
+  "id": "A402385",
+  "mentions": [
+    "A000041",
+    "A000070",
+    "A000569",
+    "A147878",
+    "A320921",
+    "A339655",
+    "A339656"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 37,
+    "source": "joeis"
+  }
+}

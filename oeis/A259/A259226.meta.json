@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that A157480(n) = A259232(n).",
+  "description": "Numbers k such that A157480(k) = A259232(k).",
   "id": "A259226",
   "mentions": [
     "A000040",
@@ -7,13 +7,11 @@
     "A259232"
   ],
   "tags": [
-    "fini",
-    "full",
     "nonn"
   ],
   "terms": {
     "offset": 1,
-    "size": 99,
-    "source": "oeis-entry"
+    "size": 67,
+    "source": "oeis-bfile"
   }
 }

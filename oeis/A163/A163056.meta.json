@@ -2,6 +2,7 @@
   "description": "Number of 4 X 4 X 4 magic cubes composed of nonnegative integers with the magic sum n.",
   "id": "A163056",
   "mentions": [
+    "A070302",
     "A093199"
   ],
   "tags": [
@@ -11,7 +12,7 @@
   ],
   "terms": {
     "offset": 0,
-    "size": 4,
+    "size": 6,
     "source": "oeis-entry"
   }
 }

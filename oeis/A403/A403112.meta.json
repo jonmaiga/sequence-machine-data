@@ -1,0 +1,19 @@
+{
+  "description": "Least positive integer m that has exactly n two-digit Brazilian representations of the form aa_b, with 1 < a < b < m-1.",
+  "id": "A403112",
+  "mentions": [
+    "A125134",
+    "A220570",
+    "A402680",
+    "A402681"
+  ],
+  "tags": [
+    "base",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 45,
+    "source": "oeis-entry"
+  }
+}

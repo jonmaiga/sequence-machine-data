@@ -17,14 +17,14 @@ import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
-import Seq.B000.C023
+import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
-import Seq.B000.C032
-import Seq.B000.C037
+import Seq.B000.C033
+import Seq.B000.C038
 import Seq.B000.C047
-import Seq.B000.C052
+import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -40,6 +40,8 @@ import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C004
+import Seq.B003.C005
+import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B005.C000
 import Seq.B005.C001
@@ -1851,20 +1853,20 @@ end
 
 end A078242.P265255044683306677
 
-/-! ## A078242.P11121686441609313695
+/-! ## A078242.P11103008651475616596
 
-`(n+1)*A096688(3*(n+1))`
+`A004290(n+1)*A096685(n+1)/A096681(n+1)`
 -/
 
-namespace A078242.P11121686441609313695
+namespace A078242.P11103008651475616596
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n + 1 : ℤ) * A096688 (3 * (n + 1))
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A004290 (n + 1) * A096685 (n + 1) : ℚ) / (A096681 (n + 1) : ℚ)
 
 end
 
-end A078242.P11121686441609313695
+end A078242.P11103008651475616596
 
 /-!
 # A078243: Smallest multiple of n using only digits 0 and 4.

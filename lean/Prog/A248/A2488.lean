@@ -21,15 +21,13 @@ import Seq.B000.C017
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
-import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C030
 import Seq.B000.C031
-import Seq.B000.C034
+import Seq.B000.C032
 import Seq.B000.C035
-import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
@@ -740,7 +738,7 @@ end A248802.P6642693175956365940
 /-!
 # A248805: The difference A156257(n)-A074292(n).
 
-The programs for A248805, the canonical program `A248805.P1988173767871098279` is in `Seq.B005.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A248805 has offset 1).
+The programs for A248805, the canonical program `A248805.P1988173767871098279` is in `Seq.B005.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A248805 has offset 1).
 
 The definition of A248805 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A156257, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -749,7 +747,7 @@ The definition of A248805 is `conditional`: the Lean definition is an OEIS formu
 
 `A156257(n+1)-A074292(n+1)`
 
-The canonical program, it is in `Seq.B005.C001`.
+The canonical program, it is in `Seq.B005.C002`.
 -/
 
 namespace A248805
@@ -1757,7 +1755,7 @@ end A248807.P8103532585864680691
 
 The programs for A248808, the canonical program `A248808.P11257078540313990282` is in `Seq.B003.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A248808 has offset 1).
 
-The definition of A248808 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2550 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A248808 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A248808.P11257078540313990282
@@ -1926,7 +1924,7 @@ end A248808
 
 The programs for A248809, the canonical program `A248809.P5752934422087097532` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A248809 has offset 0).
 
-The definition of A248809 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 5151 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A248809 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 6794 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A248809.P5752934422087097532
@@ -2974,21 +2972,6 @@ end A248822.P5627000105476001863
 The programs for A248823, there is no canonical definition to state claims against.
 -/
 
-/-! ## A248823.P5644687745940004625
-
-`A000009(n)*A334299(A241470(n+1))`
--/
-
-namespace A248823.P5644687745940004625
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000009 n * A334299 (A241470 (n + 1)).toNat
-
-end
-
-end A248823.P5644687745940004625
-
 /-! ## A248823.P3554555266924310294
 
 `∏{e}[A155118(∑[ceil(2^n/3)]), #]`
@@ -3046,36 +3029,6 @@ end A248823.P3244735714588034031
 The programs for A248824, there is no canonical definition to state claims against.
 -/
 
-/-! ## A248824.P7948544225022066976
-
-`A102453(A002992(n))`
--/
-
-namespace A248824.P7948544225022066976
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A102453 (A002992 n).toNat
-
-end
-
-end A248824.P7948544225022066976
-
-/-! ## A248824.P283897758611494036
-
-`A210955(A342763(n))`
--/
-
-namespace A248824.P283897758611494036
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A210955 (A342763 n).toNat
-
-end
-
-end A248824.P283897758611494036
-
 /-! ## A248824.P6917155103478658999
 
 `A347933(A395687(n+1))`
@@ -3090,21 +3043,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A248824.P6917155103478658999
-
-/-! ## A248824.P13200834241383675671
-
-`A122305(A145793(n+2))`
--/
-
-namespace A248824.P13200834241383675671
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A122305 (A145793 (n + 2)).toNat
-
-end
-
-end A248824.P13200834241383675671
 
 /-! ## A248824.P16300952882737998965
 
@@ -3631,7 +3569,9 @@ end A248825
 /-!
 # A248826: Triangle read by rows: T(n,k) is the coefficient A_k in the transformation of 1 + x + x^2 + ... + x^n to the polynomial A_k*(x+k)^k for 0 <= k <= n.
 
-The programs for A248826, there is no canonical definition to state claims against.
+The programs for A248826, the canonical program `A248826.P17405584763898643914` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A248826 has offset 0).
+
+The definition of A248826 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 3344 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A248826.P2547909170624505038
@@ -3648,6 +3588,14 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A248826.P2547909170624505038
+
+namespace A248826
+
+/-- `A089962(n)+T(n-1,k)` -/
+def P2547909170624505038.Spec : Prop :=
+  ∀ n, P2547909170624505038.a n = A248826 n
+
+end A248826
 
 /-! ## A248826.P5254291834868752688
 
@@ -3671,6 +3619,14 @@ end
 
 end A248826.P5254291834868752688
 
+namespace A248826
+
+/-- `A004248(n)*A091917(comp[∑[n]])` -/
+def P5254291834868752688.Spec : Prop :=
+  ∀ n, P5254291834868752688.a n = A248826 n
+
+end A248826
+
 /-! ## A248826.P9702515018482628748
 
 `A004248(n)*A130595(comp[∑[n]])`
@@ -3693,6 +3649,33 @@ end
 
 end A248826.P9702515018482628748
 
+namespace A248826
+
+/-- `A004248(n)*A130595(comp[∑[n]])` -/
+def P9702515018482628748.Spec : Prop :=
+  ∀ n, P9702515018482628748.a n = A248826 n
+
+end A248826
+
+/-! ## A248826.P17405584763898643914
+
+`A003992(A061579(n))*A130595(A014132(n+1))`
+
+The canonical program, it is in `Seq.B001.C010`.
+-/
+
+namespace A248826
+
+/-- `A003992(A061579(n))*A130595(A014132(n+1))` -/
+def P17405584763898643914.Spec : Prop :=
+  ∀ n, P17405584763898643914.a n = A248826 n
+
+theorem P17405584763898643914.correct : P17405584763898643914.Spec := by
+  intro n
+  simp only [A248826]
+
+end A248826
+
 /-! ## A248826.P17574064958499513861
 
 `A216255(A038722(n+1))/A140756(n+1)`
@@ -3708,20 +3691,13 @@ end
 
 end A248826.P17574064958499513861
 
-/-! ## A248826.P17405584763898643914
+namespace A248826
 
-`A003992(A061579(n))*A130595(A014132(n+1))`
--/
+/-- `A216255(A038722(n+1))/A140756(n+1)` -/
+def P17574064958499513861.Spec : Prop :=
+  ∀ n, P17574064958499513861.a n = (A248826 n : ℚ)
 
-namespace A248826.P17405584763898643914
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003992 (A061579 n).toNat * A130595 (A014132 (n + 1)).toNat
-
-end
-
-end A248826.P17405584763898643914
+end A248826
 
 /-!
 # A248827: Row sums of A187783 and A089759.
@@ -6147,7 +6123,7 @@ def P15732394591390863370.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P15732394591390863370.correct : P15732394591390863370.Spec := by
-  sequence_tactic Tactics.unfold_references [A248873] [A248873.P15732394591390863370.a, A248873.P14227927793474159212.a] [A000045, A000045.P11838749114346432762.a, A110958, A110958.P5187335418469919818.a] {features := []}
+  sequence_tactic Tactics.unfold_references [A248873] [A248873.P15732394591390863370.a, A248873.P14227927793474159212.a] [A000045, A000045.P1633355882836688186.a, A110958, A110958.P5187335418469919818.a] {features := []}
 
 end A248873
 
@@ -6197,7 +6173,7 @@ def P3631057340860168399.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P3631057340860168399.correct : P3631057340860168399.Spec := by
-  sequence_tactic Tactics.unfold_references [A248873] [A248873.P3631057340860168399.a, A248873.P14227927793474159212.a] [A001611, A001611.P16593652898942925329.a, A110958, A110958.P5187335418469919818.a, A000045, A000045.P11838749114346432762.a] {features := []}
+  sequence_tactic Tactics.unfold_references [A248873] [A248873.P3631057340860168399.a, A248873.P14227927793474159212.a] [A001611, A001611.P16593652898942925329.a, A110958, A110958.P5187335418469919818.a, A000045, A000045.P1633355882836688186.a] {features := []}
 
 end A248873
 
@@ -6224,7 +6200,7 @@ def P10947371615883190254.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P10947371615883190254.correct : P10947371615883190254.Spec := by
-  sequence_tactic Tactics.unfold_references [A248873] [A248873.P10947371615883190254.a, A248873.P14227927793474159212.a] [A110958, A110958.P5187335418469919818.a, A157725, A157725.P13486500630838488650.a, A000045, A000045.P11838749114346432762.a] {features := []}
+  sequence_tactic Tactics.unfold_references [A248873] [A248873.P10947371615883190254.a, A248873.P14227927793474159212.a] [A110958, A110958.P5187335418469919818.a, A157725, A157725.P13486500630838488650.a, A000045, A000045.P1633355882836688186.a] {features := []}
 
 end A248873
 
@@ -7324,21 +7300,6 @@ end
 
 end A248889.P6493886289235959379
 
-/-! ## A248889.P14736737768672852571
-
-`A098124(A035042(n))+n`
--/
-
-namespace A248889.P14736737768672852571
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A098124 (A035042 n).toNat + (n : ℤ)
-
-end
-
-end A248889.P14736737768672852571
-
 /-! ## A248889.P9810811399510118020
 
 `or(n, A001045(A185293(n)))`
@@ -7383,6 +7344,28 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A248889.P10472355100757066422
+
+/-! ## A248889.P9612875502868138912
+
+`∩[A305669(n), A343524(n+1)]`
+-/
+
+namespace A248889.P9612875502868138912
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A305669 n
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A343524 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A248889.P9612875502868138912
 
 /-!
 # A248890: Number of rooted trees with n nodes such that for each inner node no more than k subtrees corresponding to its children have exactly k nodes.
@@ -7435,21 +7418,6 @@ end
 
 end A248890.P7688914474710924124
 
-/-! ## A248890.P14155029465123161865
-
-`A352831(2*a(n-2)-(n+1)%2)` with `a(0)=0, a(1)=1, a(2)=1, a(3)=1, a(4)=2`
--/
-
-namespace A248890.P14155029465123161865
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0, 1, 1, 1, 2] fun n a =>
-  A352831 (2 * a (n - 2) - (((n + 1) % 2 : ℕ) : ℤ)).toNat
-
-end
-
-end A248890.P14155029465123161865
-
 /-! ## A248890.P9939109253830763623
 
 `A000194(A087949(n))%(2^n)`
@@ -7464,6 +7432,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A248890.P9939109253830763623
+
+/-! ## A248890.P16373753016749722772
+
+`A113220(A006196(n))`
+-/
+
+namespace A248890.P16373753016749722772
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A113220 (A006196 n).toNat
+
+end
+
+end A248890.P16373753016749722772
 
 /-!
 # A248893: a(0)=0; for n>0, choose a(n) to be the smallest number > a(n-1) such that the condition a(n) > Sum_{k=0..n} (number of 1's in binary expansion of n a(k)) holds.

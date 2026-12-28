@@ -1,5 +1,5 @@
 {
-  "description": "Sorting numbers: maximal number of comparisons for sorting n elements by binary insertion.",
+  "description": "Sorting numbers: maximum number of comparisons for sorting n elements by binary insertion.",
   "id": "A001855",
   "mentions": [
     "A000337",

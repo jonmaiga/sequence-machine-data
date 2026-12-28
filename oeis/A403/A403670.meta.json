@@ -1,0 +1,21 @@
+{
+  "description": "Carmichael numbers k such that k > 2*phi(k), where phi the Euler totient function (A000010).",
+  "id": "A403670",
+  "mentions": [
+    "A000010",
+    "A002997",
+    "A054741",
+    "A091495",
+    "A119434",
+    "A329460",
+    "A403669"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 15,
+    "source": "oeis-bfile"
+  }
+}

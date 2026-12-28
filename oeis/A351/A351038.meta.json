@@ -1,5 +1,5 @@
 {
-  "description": "Numbers whose maximal digit in their primorial base expansion is not larger than the maximal exponent in their prime factorization.",
+  "description": "Numbers whose maximum digit in their primorial base expansion is not larger than the maximum exponent in their prime factorization.",
   "id": "A351038",
   "mentions": [
     "A051903",

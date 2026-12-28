@@ -1,9 +1,10 @@
 {
-  "description": "a(n) is the minimal determinant of an n X n symmetric Toeplitz matrix having 0 on the main diagonal and all the integers 1, 2, ..., n-1 off-diagonal.",
+  "description": "a(n) is the minimum determinant of an n X n symmetric Toeplitz matrix having 0 on the main diagonal and all the integers 1, 2, ..., n-1 off-diagonal.",
   "id": "A374279",
   "mentions": [
     "A085750",
     "A085807",
+    "A350953",
     "A358323",
     "A374280",
     "A374281",
@@ -17,7 +18,7 @@
   ],
   "terms": {
     "offset": 0,
-    "size": 12,
+    "size": 17,
     "source": "oeis-entry"
   }
 }

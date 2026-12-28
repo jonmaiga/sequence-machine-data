@@ -9,7 +9,6 @@ import Seq.B000.C007
 import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
-import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
@@ -18,16 +17,16 @@ import Seq.B000.C018
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C023
-import Seq.B000.C026
+import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
+import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C037
 import Seq.B000.C038
-import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
@@ -42,7 +41,6 @@ import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
-import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C010
 import Seq.B001.C011
@@ -84,7 +82,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -2871,6 +2868,21 @@ end
 
 end A231014.P12661215451466024248
 
+/-! ## A231014.P7958663825702729691
+
+`A231009(A055644(n+1))`
+-/
+
+namespace A231014.P7958663825702729691
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A231009 (A055644 (n + 1)).toNat
+
+end
+
+end A231014.P7958663825702729691
+
 /-!
 # A231016: Numbers m with non-unique solution to m = +- 1^2 +- 2^2 +- ... +- k^2 with minimal k giving at least one solution.
 
@@ -3753,21 +3765,6 @@ end
 
 end A231031.P886537387126750187
 
-/-! ## A231031.P6823310101455177500
-
-`A160230(A168551(n))`
--/
-
-namespace A231031.P6823310101455177500
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A160230 (A168551 n).toNat
-
-end
-
-end A231031.P6823310101455177500
-
 /-! ## A231031.P8879695319312690991
 
 `A334045(A038719(n))`
@@ -3782,6 +3779,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A231031.P8879695319312690991
+
+/-! ## A231031.P15865640506927676511
+
+`A232114(A146990(n))`
+-/
+
+namespace A231031.P15865640506927676511
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A232114 (A146990 n).toNat
+
+end
+
+end A231031.P15865640506927676511
 
 /-!
 # A231032: Number of n X 3 0..2 arrays x(i,j) with each element horizontally, diagonally or antidiagonally next to at least one element with value (x(i,j)+1) mod 3 and at least one element with value (x(i,j)-1) mod 3, and upper left element zero.
@@ -4494,21 +4506,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A231049.P12226506504553495020
-
-/-! ## A231049.P6750435105002967426
-
-`and(A156521(A156562(n+1)), A231080(n+1))`
--/
-
-namespace A231049.P6750435105002967426
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.land (A156521 (A156562 (n + 1)).toNat) (A231080 (n + 1))
-
-end
-
-end A231049.P6750435105002967426
 
 /-!
 # A231050: Number of 2 X n 0..3 arrays x(i,j) with each element horizontally, diagonally or antidiagonally next to at least one element with value (x(i,j)+1) mod 4 and at least one element with value (x(i,j)-1) mod 4, no adjacent elements equal, and upper left element zero.
@@ -6626,20 +6623,20 @@ end
 
 end A231085.P14329173444057031843
 
-/-! ## A231085.P12556416485763634525
+/-! ## A231085.P17010727355176994555
 
-`A325234(a(n-1))` with `a(0)=1, a(1)=1, a(2)=1, a(3)=1, a(4)=2`
+`A076707(A010748(n))`
 -/
 
-namespace A231085.P12556416485763634525
+namespace A231085.P17010727355176994555
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1, 1, 1, 2] fun n a =>
-  A325234 (a (n - 1)).toNat
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A076707 (A010748 n).toNat
 
 end
 
-end A231085.P12556416485763634525
+end A231085.P17010727355176994555
 
 /-!
 # A231086: Initial members of abundant twins, i.e., values of k such that (k, k+2) are both abundant numbers.

@@ -25,6 +25,7 @@ import Seq.B000.C021
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
+import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
@@ -33,11 +34,9 @@ import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C039
-import Seq.B000.C040
 import Seq.B000.C041
-import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C048
-import Seq.B000.C049
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C003
@@ -57,7 +56,7 @@ import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C003
 import Seq.B004.C000
-import Seq.B004.C002
+import Seq.B004.C003
 import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B006.C000
@@ -74,6 +73,7 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
+import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C018
 import Seq.Opaque.C019
@@ -1262,21 +1262,6 @@ end A185516.P15519247663778890090
 The programs for A185517, there is no canonical definition to state claims against.
 -/
 
-/-! ## A185517.P4453429226805595911
-
-`A185521(A167499(n+3))`
--/
-
-namespace A185517.P4453429226805595911
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A185521 (A167499 (n + 3)).toNat
-
-end
-
-end A185517.P4453429226805595911
-
 /-! ## A185517.P10336733062654277579
 
 `A185521(A374005(n+1))`
@@ -1298,21 +1283,6 @@ end A185517.P10336733062654277579
 The programs for A185518, there is no canonical definition to state claims against.
 -/
 
-/-! ## A185518.P17384650794357039411
-
-`A185521(A167499(n+4)+1)`
--/
-
-namespace A185518.P17384650794357039411
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A185521 (A167499 (n + 4) + 1).toNat
-
-end
-
-end A185518.P17384650794357039411
-
 /-! ## A185518.P15290586989270915385
 
 `A185521(A374007(n+1))`
@@ -1333,21 +1303,6 @@ end A185518.P15290586989270915385
 
 The programs for A185519, there is no canonical definition to state claims against.
 -/
-
-/-! ## A185519.P6237442973547684211
-
-`A185521(A167487(n+5))`
--/
-
-namespace A185519.P6237442973547684211
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A185521 (A167487 (n + 5)).toNat
-
-end
-
-end A185519.P6237442973547684211
 
 /-! ## A185519.P12790338801059742239
 
@@ -2038,6 +1993,21 @@ end A185537.P6517179447165078371
 
 The programs for A185538, there is no canonical definition to state claims against.
 -/
+
+/-! ## A185538.P16594555103046474271
+
+`A185540(A374005(n+1))`
+-/
+
+namespace A185538.P16594555103046474271
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A185540 (A374005 (n + 1)).toNat
+
+end
+
+end A185538.P16594555103046474271
 
 /-! ## A185538.P16166982021823336392
 

@@ -1,0 +1,22 @@
+{
+  "description": "The smallest number k > 1 such that k^k contains k as a substring, where k^k and k are written in all bases 2 to n.",
+  "id": "A403616",
+  "mentions": [
+    "A000312",
+    "A007088",
+    "A007089",
+    "A343594",
+    "A403615"
+  ],
+  "tags": [
+    "base",
+    "formulas",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 2,
+    "size": 31,
+    "source": "oeis-entry"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "description": "Number of compositions (ordered partitions) of n such that (greatest part) - (least part) >= 3.",
+  "id": "A400073",
+  "mentions": [
+    "A011782",
+    "A323120",
+    "A349094",
+    "A400071"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 36,
+    "source": "joeis"
+  }
+}

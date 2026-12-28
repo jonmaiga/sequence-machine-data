@@ -15,7 +15,6 @@ import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
-import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C023
@@ -23,11 +22,13 @@ import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
+import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C044
@@ -42,6 +43,7 @@ import Seq.B001.C007
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -58,6 +60,7 @@ import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C003
+import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
@@ -81,6 +84,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -2094,24 +2098,6 @@ end
 
 end A043317.P3864270300800359399
 
-/-! ## A043317.P2797915647047355127
-
-`(n+1)^A354614(∑[n])`
--/
-
-namespace A043317.P2797915647047355127
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (n + 1 : ℚ) ^ (A354614 (∑ j ∈ Finset.range (n + 1), f1 j) : ℤ)
-
-end
-
-end A043317.P2797915647047355127
-
 /-! ## A043317.P6904452809802649337
 
 `(n+1)^2^A036427(n)`
@@ -2126,6 +2112,21 @@ def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
 end
 
 end A043317.P6904452809802649337
+
+/-! ## A043317.P7548858674646525091
+
+`(n+1)^2^A036601(n)`
+-/
+
+namespace A043317.P7548858674646525091
+noncomputable section
+
+def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
+  (n + 1 : ℝ) ^ ((2 : ℚ) ^ (A036601 n : ℤ) : ℝ)
+
+end
+
+end A043317.P7548858674646525091
 
 /-!
 # A043318: a(n)=A033012(n)/15.
@@ -7450,35 +7451,6 @@ def P614627623222873359.Spec : Prop :=
 
 end A043386
 
-/-! ## A043386.P8042779777735361083
-
-`eq[A193955(A268237(n)), A268238(n)]`
--/
-
-namespace A043386.P8042779777735361083
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A193955 (A268237 n).toNat
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A268238 n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
-
-end
-
-end A043386.P8042779777735361083
-
-namespace A043386
-
-/-- `eq[A193955(A268237(n)), A268238(n)]` -/
-def P8042779777735361083.Spec : Prop :=
-  ∀ n, (P8042779777735361083.a n : ℤ) = A043386 (n + 1)
-
-end A043386
-
 /-!
 # A043387: Numbers having three 4's in base 6.
 
@@ -8324,7 +8296,7 @@ end A043397
 /-!
 # A043398: Numbers whose base-7 representation contains exactly two 1's.
 
-The programs for A043398, the canonical program `A043398.P15921891173828809090` is in `Seq.B002.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A043398 has offset 1).
+The programs for A043398, the canonical program `A043398.P15921891173828809090` is in `Seq.B002.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A043398 has offset 1).
 
 The definition of A043398 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 216 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -8449,7 +8421,7 @@ end A043398
 
 `eq[2, A268643(A307913(n+1))]`
 
-The canonical program, it is in `Seq.B002.C001`.
+The canonical program, it is in `Seq.B002.C000`.
 -/
 
 namespace A043398

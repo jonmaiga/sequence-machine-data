@@ -2,6 +2,7 @@
   "description": "a(n) is the position of the first occurrence of n in A401379.",
   "id": "A401384",
   "mentions": [
+    "A002110",
     "A057588",
     "A401379"
   ],
@@ -12,7 +13,7 @@
   ],
   "terms": {
     "offset": 0,
-    "size": 11,
+    "size": 18,
     "source": "oeis-entry"
   }
 }

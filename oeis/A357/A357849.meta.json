@@ -9,11 +9,12 @@
     "A358102"
   ],
   "tags": [
+    "formulas",
     "nonn"
   ],
   "terms": {
     "offset": 0,
     "size": 87,
-    "source": "oeis-entry"
+    "source": "joeis"
   }
 }

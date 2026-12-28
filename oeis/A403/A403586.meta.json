@@ -1,0 +1,20 @@
+{
+  "description": "Number of undirected Hamiltonian cycles in the graph on {0, ..., n-1} in which i and j are adjacent if and only if |i - j| is a triangular number.",
+  "id": "A403586",
+  "mentions": [
+    "A000217",
+    "A116980",
+    "A228626",
+    "A229543",
+    "A242519"
+  ],
+  "tags": [
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 3,
+    "size": 27,
+    "source": "oeis-entry"
+  }
+}

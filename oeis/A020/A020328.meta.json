@@ -1,14 +1,17 @@
 {
   "description": "Number of partitions of 1/n into 5 reciprocals of positive integers.",
   "id": "A020328",
-  "mentions": [],
+  "mentions": [
+    "A004194",
+    "A020327"
+  ],
   "tags": [
     "more",
     "nonn"
   ],
   "terms": {
     "offset": 1,
-    "size": 12,
+    "size": 20,
     "source": "oeis-entry"
   }
 }

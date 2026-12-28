@@ -5,12 +5,13 @@
     "A277862"
   ],
   "tags": [
+    "formulas",
     "more",
     "nonn"
   ],
   "terms": {
-    "offset": 0,
-    "size": 15,
-    "source": "oeis-entry"
+    "offset": 1,
+    "size": 20,
+    "source": "oeis-bfile"
   }
 }

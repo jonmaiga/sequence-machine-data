@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that (13^n - 2^n)/11 is prime.",
+  "description": "Numbers k such that (13^k - 2^k)/11 is prime.",
   "id": "A217320",
   "mentions": [
     "A016054",

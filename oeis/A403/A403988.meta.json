@@ -1,0 +1,18 @@
+{
+  "description": "Number of integer partitions of n in which the sum of each part and its multiplicity is a perfect square.",
+  "id": "A403988",
+  "mentions": [
+    "A000041",
+    "A000196",
+    "A403985"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 76,
+    "source": "oeis-entry"
+  }
+}

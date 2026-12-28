@@ -2,6 +2,7 @@
   "description": "Number of ways to partition the prime indices of n into constant blocks with a common sum.",
   "id": "A381995",
   "mentions": [
+    "A000005",
     "A000688",
     "A000720",
     "A000961",
@@ -46,6 +47,6 @@
   "terms": {
     "offset": 1,
     "size": 87,
-    "source": "oeis-entry"
+    "source": "joeis"
   }
 }

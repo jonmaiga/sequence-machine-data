@@ -1,0 +1,21 @@
+{
+  "description": "Triangle read by rows: T(n,k) is the number of ways to hang out n pairs of socks on a washing line with exactly k pairs matching (the two socks of the same pair are side by side).",
+  "id": "A402279",
+  "mentions": [
+    "A000142",
+    "A000680",
+    "A001804",
+    "A114938",
+    "A209036"
+  ],
+  "tags": [
+    "formulas",
+    "nonn",
+    "tabl"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 45,
+    "source": "oeis-bfile"
+  }
+}

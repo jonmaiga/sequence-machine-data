@@ -1,0 +1,36 @@
+{
+  "description": "Sum of the integers k from 1 to n such that gcd(n, k) is an exponentially odd number.",
+  "id": "A402781",
+  "mentions": [
+    "A000961",
+    "A023896",
+    "A119790",
+    "A246655",
+    "A268335",
+    "A295316",
+    "A384041",
+    "A390800",
+    "A390801",
+    "A390802",
+    "A390803",
+    "A390804",
+    "A390805",
+    "A390806",
+    "A390807",
+    "A390808",
+    "A390809",
+    "A402778",
+    "A402779",
+    "A402780"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 55,
+    "source": "oeis-bfile"
+  }
+}

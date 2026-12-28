@@ -2,10 +2,12 @@
   "description": "Binomial transform of A012245 (characteristic function of factorial numbers).",
   "id": "A143963",
   "mentions": [
+    "A000142",
     "A007318",
     "A012245"
   ],
   "tags": [
+    "easy",
     "formulas",
     "nonn"
   ],

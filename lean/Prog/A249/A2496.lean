@@ -13,12 +13,12 @@ import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
+import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
-import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C023
@@ -43,7 +43,6 @@ import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
-import Seq.B001.C005
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C010
@@ -614,19 +613,19 @@ end
 
 end A249605.P5429990009336067223
 
-/-! ## A249605.P16122070919085196172
+/-! ## A249605.P5399057595498949224
 
-`∩[A131418(n+1), A382912(n+1)]`
+`∩[A108690(n+1), A131418(n+1)]`
 -/
 
-namespace A249605.P16122070919085196172
+namespace A249605.P5399057595498949224
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A131418 (n + 1)
+  A108690 (n + 1)
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A382912 (n + 1)
+  A131418 (n + 1)
 
 open Classical in
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
@@ -634,7 +633,7 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A249605.P16122070919085196172
+end A249605.P5399057595498949224
 
 /-!
 # A249606: Primes of the form 2k^2 + k + 2.
@@ -1072,27 +1071,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A249612.P16344799043777438715
-
-/-! ## A249612.P17651767970514813574
-
-`lt[A338392(n+1), A301784(A022544(n+1))]`
--/
-
-namespace A249612.P17651767970514813574
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A338392 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A301784 (A022544 (n + 1)).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
-
-end
-
-end A249612.P17651767970514813574
 
 /-!
 # A249613: Integers that reach the (1023, 512) cycle described in A234534, after iterations of numerator(sigma(n)/n) = A017665(n).
@@ -1963,27 +1941,6 @@ end
 
 end A249630.P6685742633580491066
 
-/-! ## A249630.P15585993531955425229
-
-`A110654(eq[A323761(n+1), A334466(n+1)])`
--/
-
-namespace A249630.P15585993531955425229
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A323761 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A334466 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A110654 (SequenceMachineLib.nth (fun j => f1 j = f2 j) n)
-
-end
-
-end A249630.P15585993531955425229
-
 /-!
 # A249632: Triangular array read by rows. T(n,k) is the number of labeled trees with black and white nodes having exactly k black nodes, n>=0, 0<=k<=n.
 
@@ -2197,21 +2154,6 @@ end A249636.P6205943927053133000
 The programs for A249637, there is no canonical definition to state claims against.
 -/
 
-/-! ## A249637.P2029695625009342701
-
-`A358196(a(n-1))+2` with `a(0)=1, a(1)=1`
--/
-
-namespace A249637.P2029695625009342701
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1] fun n a =>
-  A358196 (a (n - 1)).toNat + 2
-
-end
-
-end A249637.P2029695625009342701
-
 /-! ## A249637.P1668386112123972110
 
 `A001462(A168562(n))`
@@ -2226,6 +2168,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A249637.P1668386112123972110
+
+/-! ## A249637.P2516625034564642851
+
+`A357769(A396565(n))`
+-/
+
+namespace A249637.P2516625034564642851
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A357769 (A396565 n).toNat
+
+end
+
+end A249637.P2516625034564642851
 
 /-!
 # A249638: Number of strings of length n over a 5-letter alphabet that begin with a nontrivial palindrome.
@@ -2782,6 +2739,28 @@ end
 
 end A249647.P3280165083101821394
 
+/-! ## A249647.P7875153017238535179
+
+`∩[A084020(n+1), A135210(n+1)]`
+-/
+
+namespace A249647.P7875153017238535179
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A084020 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A135210 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A249647.P7875153017238535179
+
 /-! ## A249647.P14541795570375923269
 
 `∩[A134336(n+1), A174813(n+1)]`
@@ -2803,28 +2782,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A249647.P14541795570375923269
-
-/-! ## A249647.P17768812495523258284
-
-`∩[A174813(n+1), A252490(n+1)]`
--/
-
-namespace A249647.P17768812495523258284
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A174813 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A252490 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A249647.P17768812495523258284
 
 /-!
 # A249648: Positions of terms in A249626, having a zero in their decimal representation.
@@ -2873,21 +2830,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A249648.P6384096204952983636
-
-/-! ## A249648.P12579134405157996814
-
-`A119789(A045944(2*n+1)+2*n)`
--/
-
-namespace A249648.P12579134405157996814
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A119789 (A045944 (2 * n + 1) + (2 * n : ℤ)).toNat
-
-end
-
-end A249648.P12579134405157996814
 
 /-!
 # A249653: Number of length n+4 0..5 arrays with every five consecutive terms having four times some element equal to the sum of the remaining four.
@@ -5651,27 +5593,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A249685.P664446111763404042
-
-/-! ## A249685.P15097913749521221177
-
-`eq[1, A347578(A278233(n+1))]`
--/
-
-namespace A249685.P15097913749521221177
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A347578 (A278233 (n + 1)).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n
-
-end
-
-end A249685.P15097913749521221177
 
 /-!
 # A249686: After A084937(n) has been computed, let m = largest term so far in A084937. Then a(n) = number of positive integers < m that are missing from A084937 at this point.

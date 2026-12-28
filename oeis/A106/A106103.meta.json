@@ -1,14 +1,19 @@
 {
-  "description": "Primes with minimal digit = 3.",
+  "description": "Primes with minimum digit = 3.",
   "id": "A106103",
-  "mentions": [],
+  "mentions": [
+    "A106101",
+    "A106114",
+    "A106115",
+    "A212525"
+  ],
   "tags": [
     "base",
     "nonn"
   ],
   "terms": {
     "offset": 1,
-    "size": 38,
-    "source": "joeis"
+    "size": 55,
+    "source": "oeis-bfile"
   }
 }

@@ -12,11 +12,12 @@ import Seq.B000.C008
 import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
+import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
-import Seq.B000.C018
+import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
@@ -25,13 +26,12 @@ import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C028
-import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
-import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C042
 import Seq.B000.C043
@@ -47,8 +47,10 @@ import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
+import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
+import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -96,7 +98,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
@@ -1047,21 +1048,6 @@ end A294519.P1250523401724927520
 The programs for A294522, there is no canonical definition to state claims against.
 -/
 
-/-! ## A294522.P11561105006488406153
-
-`A354469(A326474(n))`
--/
-
-namespace A294522.P11561105006488406153
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A354469 (A326474 n).toNat
-
-end
-
-end A294522.P11561105006488406153
-
 /-! ## A294522.P2433310229806725086
 
 `A070772(A326474(n)²)`
@@ -1737,6 +1723,21 @@ end
 
 end A294536.P1475038636232461640
 
+/-! ## A294536.P10276606310734606094
+
+`A046155(A222115(n+1))`
+-/
+
+namespace A294536.P10276606310734606094
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A046155 (A222115 (n + 1)).toNat
+
+end
+
+end A294536.P10276606310734606094
+
 /-! ## A294536.P795626828782398998
 
 `A033183(35*A000712(n))`
@@ -1802,36 +1803,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A294537.P12177876130783323724
-
-/-! ## A294537.P12837152836567109155
-
-`A294543(n)+A065220(n)-C(n, A340930(n+1))`
--/
-
-namespace A294537.P12837152836567109155
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A294543 n + A065220 n - (Nat.choose n (A340930 (n + 1)).toNat : ℤ)
-
-end
-
-end A294537.P12837152836567109155
-
-/-! ## A294537.P5179919355486137202
-
-`A294543(n)+A065220(n)%A316983(n)`
--/
-
-namespace A294537.P5179919355486137202
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A294543 n + Int.tmod (A065220 n) (A316983 n)
-
-end
-
-end A294537.P5179919355486137202
 
 /-!
 # A294538: Solution of the complementary equation a(n) = a(n-1) + a(n-2) + b(n-2) + 2n, where a(0) = 1, a(1) = 2, b(0) = 3.
@@ -3178,21 +3149,6 @@ end A294555.P9196875031462259912
 The programs for A294556, there is no canonical definition to state claims against.
 -/
 
-/-! ## A294556.P2940223930027704518
-
-`A294559(n)-A307598(A078495(n))`
--/
-
-namespace A294556.P2940223930027704518
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A294559 n - A307598 (A078495 n).toNat
-
-end
-
-end A294556.P2940223930027704518
-
 /-! ## A294556.P1305566833837669354
 
 `A004526(A294558(n)+A294554(n))`
@@ -3252,6 +3208,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A294556.P10691129006197377117
+
+/-! ## A294556.P18030223875698529486
+
+`A154470(A294559(n))`
+-/
+
+namespace A294556.P18030223875698529486
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A154470 (A294559 n).toNat
+
+end
+
+end A294556.P18030223875698529486
 
 /-!
 # A294557: Solution of the complementary equation a(n) = a(n-1) + a(n-2) + b(n-1) + b(n-2) + n - 1, where a(0) = 1, a(1) = 2, b(0) = 3, and (a(n)) and (b(n)) are increasing complementary sequences.
@@ -3339,36 +3310,6 @@ end A294557.P18125854159785723203
 
 The programs for A294559, there is no canonical definition to state claims against.
 -/
-
-/-! ## A294559.P13880488664809422549
-
-`A307598(A078495(n))+A294556(n)`
--/
-
-namespace A294559.P13880488664809422549
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A307598 (A078495 n).toNat + A294556 n
-
-end
-
-end A294559.P13880488664809422549
-
-/-! ## A294559.P16536089401389688973
-
-`or(A124761(A000217(n)), A294556(n))`
--/
-
-namespace A294559.P16536089401389688973
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (A124761 (A000217 n).toNat) (A294556 n)
-
-end
-
-end A294559.P16536089401389688973
 
 /-! ## A294559.P8020133404592770576
 
@@ -3735,21 +3676,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A294564.P5039866299987293882
-
-/-! ## A294564.P1893793401845438885
-
-`A333382(A333375(n))+A294541(n)`
--/
-
-namespace A294564.P1893793401845438885
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A333382 (A333375 n).toNat + A294541 n
-
-end
-
-end A294564.P1893793401845438885
 
 /-!
 # A294565: Solution of the complementary equation a(n) = a(n-1) + a(n-2) + 2*b(n-1) - b(n-2) - 2, where a(0) = 1, a(1) = 2, b(0) = 3, and (a(n)) and (b(n)) are increasing complementary sequences.
@@ -5270,21 +5196,6 @@ end
 
 end A294579.P8897935400135906333
 
-/-! ## A294579.P1819366924765690606
-
-`A319278(A043318(n+1))`
--/
-
-namespace A294579.P1819366924765690606
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A319278 (A043318 (n + 1)).toNat
-
-end
-
-end A294579.P1819366924765690606
-
 /-!
 # A294580: Square array A(n,k), n>=0, k>=0, read by antidiagonals, where column k is the expansion of Product_{j>=1} (1 - j^k*x^j)^j.
 
@@ -5939,20 +5850,20 @@ end A294591.P18428042759790921821
 The programs for A294592, there is no canonical definition to state claims against.
 -/
 
-/-! ## A294592.P563553682969510779
+/-! ## A294592.P4228563919874200548
 
-`A100631(2*(n+1)²)`
+`A289522(A062725(n))`
 -/
 
-namespace A294592.P563553682969510779
+namespace A294592.P4228563919874200548
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A100631 (2 * (n + 1) ^ 2)
+  A289522 (A062725 n).toNat
 
 end
 
-end A294592.P563553682969510779
+end A294592.P4228563919874200548
 
 /-!
 # A294593: Number of natural disjoint covering systems of cardinality n, with gcd of the moduli equal to 2.

@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of linearly independent smooth nowhere-zero vector fields on a (2n+1)-sphere.",
+  "description": "Maximum number of linearly independent smooth nowhere-zero vector fields on a (2n+1)-sphere.",
   "id": "A053381",
   "mentions": [
     "A001676",

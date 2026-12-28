@@ -3,15 +3,16 @@
   "id": "A401289",
   "mentions": [
     "A001055",
-    "A028422"
+    "A028422",
+    "A045782",
+    "A045783"
   ],
   "tags": [
-    "more",
     "nonn"
   ],
   "terms": {
     "offset": 1,
-    "size": 28,
+    "size": 37,
     "source": "oeis-entry"
   }
 }

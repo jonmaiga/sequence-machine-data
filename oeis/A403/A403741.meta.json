@@ -1,0 +1,19 @@
+{
+  "description": "Number of nonisomorphic asymmetric properly 2-colored trees on n vertices.",
+  "id": "A403741",
+  "mentions": [
+    "A000220",
+    "A004111",
+    "A038078",
+    "A122086"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 39,
+    "source": "joeis"
+  }
+}

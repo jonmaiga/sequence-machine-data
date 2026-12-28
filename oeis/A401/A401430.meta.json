@@ -1,0 +1,26 @@
+{
+  "description": "Expansion of g.f. Phi^8, where Phi = g.f. for A028930.",
+  "id": "A401430",
+  "mentions": [
+    "A028930",
+    "A028959",
+    "A328527",
+    "A328528",
+    "A328529",
+    "A328530",
+    "A328531",
+    "A328532",
+    "A328533",
+    "A328534",
+    "A328535",
+    "A328536"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 33,
+    "source": "joeis"
+  }
+}

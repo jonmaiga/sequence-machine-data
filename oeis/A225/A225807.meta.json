@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that (17^n - 2^n)/15 is prime.",
+  "description": "Numbers k such that (17^k - 2^k)/15 is prime.",
   "id": "A225807",
   "mentions": [
     "A006034",

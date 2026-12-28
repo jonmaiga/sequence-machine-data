@@ -1,5 +1,5 @@
 {
-  "description": "Maximal exponent in the prime factorization of A276156(n).",
+  "description": "Maximum exponent in the prime factorization of A276156(n).",
   "id": "A351073",
   "mentions": [
     "A002110",

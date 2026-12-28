@@ -1,7 +1,9 @@
 {
   "description": "Smallest number k such that the decimal representations of k^2 and (k+n)^2 are anagrams.",
   "id": "A206348",
-  "mentions": [],
+  "mentions": [
+    "A261749"
+  ],
   "tags": [
     "base",
     "nonn"
@@ -9,6 +11,6 @@
   "terms": {
     "offset": 1,
     "size": 50,
-    "source": "oeis-entry"
+    "source": "oeis-bfile"
   }
 }

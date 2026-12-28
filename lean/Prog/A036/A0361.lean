@@ -13,7 +13,7 @@ import Seq.B006.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C003
-import Seq.Opaque.C010
+import Seq.Opaque.C009
 import Seq.Opaque.C016
 import Seq.Opaque.C019
 
@@ -286,6 +286,35 @@ def P16563146032593476002.Spec : Prop :=
 
 end A036116
 
+/-! ## A036116.P1480434199901096142
+
+`eq[1, A087802(n+1)%3]+1`
+-/
+
+namespace A036116.P1480434199901096142
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  1
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A087802 (n + 1)) 3
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n + 1
+
+end
+
+end A036116.P1480434199901096142
+
+namespace A036116
+
+/-- `eq[1, A087802(n+1)%3]+1` -/
+def P1480434199901096142.Spec : Prop :=
+  ∀ n, (P1480434199901096142.a n : ℤ) = A036116 (n + 1)
+
+end A036116
+
 /-! ## A036116.P13787802411359530110
 
 `record[(n+1)^val(A083399(n+1)+1, 3)]`
@@ -419,35 +448,6 @@ namespace A036116
 /-- `record[A008683(A259936(n+1))*A008619(2*n)]` -/
 def P13469585641528452866.Spec : Prop :=
   ∀ n, P13469585641528452866.a n = A036116 (n + 1)
-
-end A036116
-
-/-! ## A036116.P1480434199901096142
-
-`eq[1, A087802(n+1)%3]+1`
--/
-
-namespace A036116.P1480434199901096142
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A087802 (n + 1)) 3
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n + 1
-
-end
-
-end A036116.P1480434199901096142
-
-namespace A036116
-
-/-- `eq[1, A087802(n+1)%3]+1` -/
-def P1480434199901096142.Spec : Prop :=
-  ∀ n, (P1480434199901096142.a n : ℤ) = A036116 (n + 1)
 
 end A036116
 

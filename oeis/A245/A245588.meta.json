@@ -1,5 +1,5 @@
 {
-  "description": "The minimal number of coins needed to make change for n units in a currency system with coins of value 1,2,5,13,34,89,...,Fibonacci(2k-1).",
+  "description": "The minimum number of coins needed to make change for n units in a currency system with coins of value 1,2,5,13,34,89,...,Fibonacci(2k-1).",
   "id": "A245588",
   "mentions": [
     "A000045",

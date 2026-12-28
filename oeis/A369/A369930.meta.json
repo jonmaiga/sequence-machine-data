@@ -2,9 +2,12 @@
   "description": "Number of achiral noncrossing partitions composed of n blocks of size 4.",
   "id": "A369930",
   "mentions": [
+    "A002293",
+    "A069271",
     "A369929"
   ],
   "tags": [
+    "formulas",
     "nonn"
   ],
   "terms": {

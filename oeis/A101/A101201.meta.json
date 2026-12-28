@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of kings in the toroidal king's graph on an n X n board such that each king is attacking no more than four other kings.",
+  "description": "Maximum number of kings in the toroidal king's graph on an n X n board such that each king is attacking no more than four other kings.",
   "id": "A101201",
   "mentions": [
     "A103139",
@@ -12,7 +12,7 @@
   ],
   "terms": {
     "offset": 1,
-    "size": 12,
+    "size": 13,
     "source": "oeis-entry"
   }
 }

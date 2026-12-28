@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of binary vectors of length n such that the unions (or bitwise ORs) of any 2 distinct vectors are all distinct.",
+  "description": "Maximum number of binary vectors of length n such that the unions (or bitwise ORs) of any 2 distinct vectors are all distinct.",
   "id": "A054961",
   "mentions": [
     "A054962",

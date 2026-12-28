@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that all numbers between the largest prime preceding n! and the smallest prime following n! + n are composite.",
+  "description": "Numbers k such that all numbers between the largest prime preceding k! and the smallest prime following k! + k are composite.",
   "id": "A088331",
   "mentions": [],
   "tags": [

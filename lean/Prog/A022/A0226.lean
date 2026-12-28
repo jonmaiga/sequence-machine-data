@@ -14,7 +14,7 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C022
 import Seq.B000.C023
-import Seq.B000.C026
+import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B001.C000
 import Seq.B001.C002
@@ -26,11 +26,11 @@ import Seq.B003.C000
 import Seq.B003.C001
 import Seq.Opaque.C000
 import Seq.Opaque.C001
+import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C006
 import Seq.Opaque.C007
-import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C012
 import Seq.Opaque.C015
@@ -2131,27 +2131,6 @@ end
 
 end A022638.P2763394649888131405
 
-/-! ## A022638.P14643164308932446582
-
-`record[A297321(∑[A057717(n)])]`
--/
-
-namespace A022638.P14643164308932446582
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A057717 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A297321 (∑ j ∈ Finset.range (n + 1), f2 j).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A022638.P14643164308932446582
-
 /-!
 # A022639: Expansion of Product_{m>=1} (1 + m*q^m)^11.
 
@@ -2806,6 +2785,24 @@ end A022660.P6683615486701707200
 The programs for A022661, there is no canonical definition to state claims against.
 -/
 
+/-! ## A022661.P16720376625800374010
+
+`A297323(∑[n+1]+n)`
+-/
+
+namespace A022661.P16720376625800374010
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A297323 (∑ j ∈ Finset.range (n + 1), f1 j + n)
+
+end
+
+end A022661.P16720376625800374010
+
 /-! ## A022661.P96840479758716734
 
 `A292166(∑[n+2]-1)`
@@ -3330,6 +3327,24 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A022693.P2605974367957315791
+
+/-! ## A022693.P3863914316050059856
+
+`A292068(∑[n+1]+n)`
+-/
+
+namespace A022693.P3863914316050059856
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A292068 (∑ j ∈ Finset.range (n + 1), f1 j + n)
+
+end
+
+end A022693.P3863914316050059856
 
 /-!
 # A022694: Expansion of Product_{m>=1} (1 + m*q^m)^-2.

@@ -1,0 +1,20 @@
+{
+  "description": "Sum of all positive integers m for which the sum of the decimal digits of m^n equals m + n.",
+  "id": "A402744",
+  "mentions": [
+    "A007953",
+    "A046471",
+    "A353159",
+    "A399791",
+    "A402743"
+  ],
+  "tags": [
+    "base",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 68,
+    "source": "joeis"
+  }
+}

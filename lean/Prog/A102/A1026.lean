@@ -17,6 +17,7 @@ import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C018
+import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C022
 import Seq.B000.C023
@@ -30,6 +31,7 @@ import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C038
+import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C046
@@ -208,7 +210,7 @@ end A102601.P9071603704690249131
 /-!
 # A102603: a(n) = 24*n + 21.
 
-The programs for A102603, the canonical program `A102603.P3247987965860974134` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102603 has offset 0).
+The programs for A102603, the canonical program `A102603.P3247987965860974134` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102603 has offset 0).
 
 The definition of A102603 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `24*n+21` (program `A102603.P3247987965860974134`, by `A102603.P3247987965860974134.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -217,7 +219,7 @@ The definition of A102603 is `verified`: the Lean definition is proven equivalen
 
 `24*n+21`
 
-The canonical program, it is in `Seq.B000.C018`.
+The canonical program, it is in `Seq.B000.C019`.
 -/
 
 namespace A102603
@@ -276,28 +278,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A102604.P3610831563967574617
-
-/-! ## A102604.P15359447126500246063
-
-`∪[A265776(n+1), A265761(A265736(n+2))]`
--/
-
-namespace A102604.P15359447126500246063
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A265776 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A265761 (A265736 (n + 2)).toNat
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A102604.P15359447126500246063
 
 /-!
 # A102605: Number of ways of writing 2n+1 as p+q+r where p,q,r are primes with p < q < r, offset=0.
@@ -397,6 +377,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A102605.P13208956664971624820
+
+/-! ## A102605.P17873997350526896833
+
+`A223893(2*n+1)-A347552(2*n+1)`
+-/
+
+namespace A102605.P17873997350526896833
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A223893 (2 * n + 1) - A347552 (2 * n + 1)
+
+end
+
+end A102605.P17873997350526896833
 
 /-! ## A102605.P13665905632391021808
 
@@ -871,7 +866,7 @@ end A102611
 /-!
 # A102613: Numerators of the reduced fractions of the ratios of the number of primes less than n over the number of composites less than n.
 
-The programs for A102613, the canonical program `A102613.P5960266731755341342` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102613 has offset 1).
+The programs for A102613, the canonical program `A102613.P5960266731755341342` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102613 has offset 1).
 
 The definition of A102613 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -880,7 +875,7 @@ The definition of A102613 is `conjectured`: the Lean definition is a formula tha
 
 `lcm(n+1, ∑[C(n, ∏{e}[n+1, n*#])])/(n+1)`
 
-The canonical program, it is in `Seq.B000.C018`.
+The canonical program, it is in `Seq.B000.C019`.
 -/
 
 namespace A102613
@@ -2221,7 +2216,7 @@ end A102619.P10062759159709410128
 /-!
 # A102620: Number of legal Go positions on a 1 X n board (for which 3^n is a trivial upper bound).
 
-The programs for A102620, the canonical program `A102620.P7657028880195894792` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102620 has offset 1).
+The programs for A102620, the canonical program `A102620.P7657028880195894792` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102620 has offset 1).
 
 The definition of A102620 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2257,7 +2252,7 @@ end A102620
 
 `3*a(n-1)-a(n-2)+a(n-3)` with `a(0)=1, a(1)=5, a(2)=15`
 
-The canonical program, it is in `Seq.B000.C018`.
+The canonical program, it is in `Seq.B000.C019`.
 -/
 
 namespace A102620
@@ -2878,7 +2873,7 @@ end A102624
 /-!
 # A102625: Triangle read by rows: T(n,k) is the sum of the weights of all vertices labeled k at depth n in the Catalan tree (1 <= k <= n+1, n >= 0).
 
-The programs for A102625, the canonical program `A102625.P7375229500006825034` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102625 has offset 0).
+The programs for A102625, the canonical program `A102625.P7375229500006825034` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102625 has offset 0).
 
 The definition of A102625 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2887,7 +2882,7 @@ The definition of A102625 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(col(n)+1)*T(n-1,k-1)+(2*row(n)-(col(n)+1))*T(n-1,k)` with `a(0)=1`
 
-The canonical program, it is in `Seq.B000.C018`.
+The canonical program, it is in `Seq.B000.C019`.
 -/
 
 namespace A102625
@@ -3782,21 +3777,6 @@ end A102631
 The programs for A102632, there is no canonical definition to state claims against.
 -/
 
-/-! ## A102632.P7713913898399525072
-
-`A000196(A089856(A094076(n+1)²))`
--/
-
-namespace A102632.P7713913898399525072
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000196 (A089856 (A094076 (n + 1) ^ 2).toNat).toNat
-
-end
-
-end A102632.P7713913898399525072
-
 /-! ## A102632.P4055136162886148892
 
 `A005599(A094076(n+1)%A360104(2*n+1))`
@@ -4072,21 +4052,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A102640.P3805054847537922532
-
-/-! ## A102640.P8192378830301504047
-
-`A049076(A333379(3*n+5)+A261422(2*n))+1`
--/
-
-namespace A102640.P8192378830301504047
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A049076 (A333379 (3 * n + 5) + A261422 (2 * n)).toNat + 1
-
-end
-
-end A102640.P8192378830301504047
 
 /-!
 # A102641: Compute the greatest prime factors (GPFs, A006530()) of -j + 2^n for j = 0, 1, ..., L. a(n) is the maximal length L of such a sequence in which the greatest prime factors are increasing with decreasing j.
@@ -4474,7 +4439,7 @@ end
 end A102647.P1829119789598044758
 
 /-!
-# A102649: Numbers n such that 11*n^2 + 11*n + 3 is prime.
+# A102649: Numbers k such that 11*k^2 + 11*k + 3 is prime.
 
 The programs for A102649, there is no canonical definition to state claims against.
 -/
@@ -4587,7 +4552,7 @@ end A102649.P1500751995971129917
 /-!
 # A102650: a(n) = 4 * floor(28*2^n/15).
 
-The programs for A102650, the canonical program `A102650.P3182014706462239335` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102650 has offset 0).
+The programs for A102650, the canonical program `A102650.P3182014706462239335` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102650 has offset 0).
 
 The definition of A102650 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `4*floor(28*2^n/15)` (program `A102650.P3182014706462239335`, by `A102650.P3182014706462239335.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -4619,7 +4584,7 @@ end A102650
 
 `4*floor(28*2^n/15)`
 
-The canonical program, it is in `Seq.B000.C018`.
+The canonical program, it is in `Seq.B000.C019`.
 -/
 
 namespace A102650
@@ -4755,7 +4720,7 @@ end A102650
 /-!
 # A102651: a(n) = 4 * floor(23*2^n/15).
 
-The programs for A102651, the canonical program `A102651.P9888959084197147771` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102651 has offset 0).
+The programs for A102651, the canonical program `A102651.P9888959084197147771` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102651 has offset 0).
 
 The definition of A102651 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `4*floor(23*2^n/15)` (program `A102651.P9888959084197147771`, by `A102651.P9888959084197147771.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -4787,7 +4752,7 @@ end A102651
 
 `4*floor(23*2^n/15)`
 
-The canonical program, it is in `Seq.B000.C018`.
+The canonical program, it is in `Seq.B000.C019`.
 -/
 
 namespace A102651
@@ -5035,7 +5000,7 @@ end A102651
 /-!
 # A102652: a(n) = 4 * floor(24*2^n/15) = 4*A077854(n).
 
-The programs for A102652, the canonical program `A102652.P660520306303841404` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102652 has offset 0).
+The programs for A102652, the canonical program `A102652.P660520306303841404` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102652 has offset 0).
 
 The definition of A102652 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `4*floor(24*2^n/15)` (program `A102652.P660520306303841404`, by `A102652.P660520306303841404.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -5092,7 +5057,7 @@ end A102652
 
 `4*floor(24*2^n/15)`
 
-The canonical program, it is in `Seq.B000.C018`.
+The canonical program, it is in `Seq.B000.C019`.
 -/
 
 namespace A102652
@@ -5397,7 +5362,7 @@ end A102652
 /-!
 # A102653: a(n) = 4 * floor(9*2^n/5).
 
-The programs for A102653, the canonical program `A102653.P8175031074044504269` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102653 has offset 0).
+The programs for A102653, the canonical program `A102653.P8175031074044504269` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102653 has offset 0).
 
 The definition of A102653 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `4*floor(9*2^n/5)` (program `A102653.P8175031074044504269`, by `A102653.P8175031074044504269.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -5406,7 +5371,7 @@ The definition of A102653 is `verified`: the Lean definition is proven equivalen
 
 `4*floor(9*2^n/5)`
 
-The canonical program, it is in `Seq.B000.C018`.
+The canonical program, it is in `Seq.B000.C019`.
 -/
 
 namespace A102653
@@ -6963,6 +6928,29 @@ theorem P16133366254252136939.correct : P16133366254252136939.Spec := by
 
 end A102661
 
+/-! ## A102661.P10748054760546014125
+
+`A359107(A014132(n+1))`
+-/
+
+namespace A102661.P10748054760546014125
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A359107 (A014132 (n + 1)).toNat
+
+end
+
+end A102661.P10748054760546014125
+
+namespace A102661
+
+/-- `A359107(A014132(n+1))` -/
+def P10748054760546014125.Spec : Prop :=
+  ∀ n, P10748054760546014125.a n = A102661 (n + 1)
+
+end A102661
+
 /-! ## A102661.P11887858299158688113
 
 `A011971(n)+∑[A008277(n+1)-A095149(n)]`
@@ -7009,6 +6997,29 @@ namespace A102661
 /-- `A137855(A245300(n)+A004736(n+1))` -/
 def P17059647747494455892.Spec : Prop :=
   ∀ n, P17059647747494455892.a n = A102661 (n + 1)
+
+end A102661
+
+/-! ## A102661.P9059794399256934300
+
+`A278984(A245300(n)+1)`
+-/
+
+namespace A102661.P9059794399256934300
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A278984 (A245300 n + 1).toNat
+
+end
+
+end A102661.P9059794399256934300
+
+namespace A102661
+
+/-- `A278984(A245300(n)+1)` -/
+def P9059794399256934300.Spec : Prop :=
+  ∀ n, P9059794399256934300.a n = A102661 (n + 1)
 
 end A102661
 
@@ -7104,33 +7115,10 @@ def P3589996918979354128.Spec : Prop :=
 
 end A102661
 
-/-! ## A102661.P9059794399256934300
-
-`A278984(A245300(n)+1)`
--/
-
-namespace A102661.P9059794399256934300
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A278984 (A245300 n + 1).toNat
-
-end
-
-end A102661.P9059794399256934300
-
-namespace A102661
-
-/-- `A278984(A245300(n)+1)` -/
-def P9059794399256934300.Spec : Prop :=
-  ∀ n, P9059794399256934300.a n = A102661 (n + 1)
-
-end A102661
-
 /-!
 # A102662: Triangle read by rows: T(1,1)=1,T(2,1)=1,T(2,2)=3, T(k-1,r-1)+T(k-1,r)+T(k-2,r-1).
 
-The programs for A102662, the canonical program `A102662.P11364822778883341117` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102662 has offset 1).
+The programs for A102662, the canonical program `A102662.P11364822778883341117` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102662 has offset 1).
 
 The definition of A102662 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -7139,7 +7127,7 @@ The definition of A102662 is `conjectured`: the Lean definition is a formula tha
 
 `T(n-1,k)+T(n-1,k-1)+T(n-2,k-1)` with `a(0)=1, a(1)=1, a(2)=3`
 
-The canonical program, it is in `Seq.B000.C018`.
+The canonical program, it is in `Seq.B000.C019`.
 -/
 
 namespace A102662
@@ -7492,7 +7480,7 @@ end A102668.P15222309488699059474
 /-!
 # A102669: Number of digits >= 2 in decimal representation of n.
 
-The programs for A102669, the canonical program `A102669.P5830126414193983171` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102669 has offset 0).
+The programs for A102669, the canonical program `A102669.P5830126414193983171` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102669 has offset 0).
 
 The definition of A102669 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -7631,7 +7619,7 @@ end A102669
 
 `∑{digits}[n, gcd(2, #!)-1]`
 
-The canonical program, it is in `Seq.B000.C018`.
+The canonical program, it is in `Seq.B000.C019`.
 -/
 
 namespace A102669
@@ -7989,7 +7977,7 @@ end A102669
 /-!
 # A102670: Number of digits >= 2 in the decimal representations of all integers from 0 to n.
 
-The programs for A102670, the canonical program `A102670.P6841008716975873602` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102670 has offset 0).
+The programs for A102670, the canonical program `A102670.P6841008716975873602` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102670 has offset 0).
 
 The definition of A102670 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -8056,7 +8044,7 @@ end A102670
 
 `∑[∑{digits}[n, 1-C(#, #²)]]`
 
-The canonical program, it is in `Seq.B000.C018`.
+The canonical program, it is in `Seq.B000.C019`.
 -/
 
 namespace A102670
@@ -8256,7 +8244,7 @@ end A102670
 /-!
 # A102671: Number of digits >= 3 in decimal representation of n.
 
-The programs for A102671, the canonical program `A102671.P7490517839970818167` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102671 has offset 0).
+The programs for A102671, the canonical program `A102671.P7490517839970818167` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102671 has offset 0).
 
 The definition of A102671 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -8317,7 +8305,7 @@ end A102671
 
 `∑{digits}[n, round(#/(#+3))]`
 
-The canonical program, it is in `Seq.B000.C018`.
+The canonical program, it is in `Seq.B000.C019`.
 -/
 
 namespace A102671
@@ -8574,7 +8562,7 @@ end A102671
 /-!
 # A102672: Number of digits >= 3 in the decimal representations of all integers from 0 to n.
 
-The programs for A102672, the canonical program `A102672.P4958325122262897204` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102672 has offset 0).
+The programs for A102672, the canonical program `A102672.P4958325122262897204` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102672 has offset 0).
 
 The definition of A102672 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -8612,7 +8600,7 @@ end A102672
 
 `∑[∑{digits}[n, round(#/(#+3))]]`
 
-The canonical program, it is in `Seq.B000.C018`.
+The canonical program, it is in `Seq.B000.C019`.
 -/
 
 namespace A102672
@@ -8894,7 +8882,7 @@ end A102672
 /-!
 # A102673: Number of digits >= 4 in decimal representation of n.
 
-The programs for A102673, the canonical program `A102673.P6409883008678884231` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102673 has offset 0).
+The programs for A102673, the canonical program `A102673.P6409883008678884231` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102673 has offset 0).
 
 The definition of A102673 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -8903,7 +8891,7 @@ The definition of A102673 is `conjectured`: the Lean definition is a formula tha
 
 `∑{digits}[n, round(#/7)]`
 
-The canonical program, it is in `Seq.B000.C018`.
+The canonical program, it is in `Seq.B000.C019`.
 -/
 
 namespace A102673
@@ -9189,7 +9177,7 @@ end A102673
 /-!
 # A102674: Number of digits >= 4 in the decimal representations of all integers from 0 to n.
 
-The programs for A102674, the canonical program `A102674.P3292213634126461413` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102674 has offset 0).
+The programs for A102674, the canonical program `A102674.P3292213634126461413` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102674 has offset 0).
 
 The definition of A102674 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -9198,7 +9186,7 @@ The definition of A102674 is `conjectured`: the Lean definition is a formula tha
 
 `∑[∑{digits}[n, round(#/7)]]`
 
-The canonical program, it is in `Seq.B000.C018`.
+The canonical program, it is in `Seq.B000.C019`.
 -/
 
 namespace A102674
@@ -9431,7 +9419,7 @@ end A102674
 /-!
 # A102675: Number of digits >= 5 in decimal representation of n.
 
-The programs for A102675, the canonical program `A102675.P8109729123285045221` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102675 has offset 0).
+The programs for A102675, the canonical program `A102675.P8109729123285045221` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102675 has offset 0).
 
 The definition of A102675 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -9440,7 +9428,7 @@ The definition of A102675 is `conjectured`: the Lean definition is a formula tha
 
 `∑{digits}[n, floor(#/5)]`
 
-The canonical program, it is in `Seq.B000.C018`.
+The canonical program, it is in `Seq.B000.C019`.
 -/
 
 namespace A102675
@@ -9838,7 +9826,7 @@ end A102675
 /-!
 # A102676: Number of digits >= 5 in the decimal representations of all integers from 0 to n.
 
-The programs for A102676, the canonical program `A102676.P17554380705502626904` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102676 has offset 0).
+The programs for A102676, the canonical program `A102676.P17554380705502626904` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102676 has offset 0).
 
 The definition of A102676 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -9847,7 +9835,7 @@ The definition of A102676 is `conjectured`: the Lean definition is a formula tha
 
 `∑[∑{digits}[n, floor(#/5)]]`
 
-The canonical program, it is in `Seq.B000.C018`.
+The canonical program, it is in `Seq.B000.C019`.
 -/
 
 namespace A102676
@@ -9973,6 +9961,32 @@ def P16921146800331056148.Spec : Prop :=
 
 end A102676
 
+/-! ## A102676.P13217145133501144711
+
+`∑[dr(A196564(A169910(n)))]`
+-/
+
+namespace A102676.P13217145133501144711
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.digitalRoot (A196564 (A169910 n).toNat)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A102676.P13217145133501144711
+
+namespace A102676
+
+/-- `∑[dr(A196564(A169910(n)))]` -/
+def P13217145133501144711.Spec : Prop :=
+  ∀ n, (P13217145133501144711.a n : ℤ) = A102676 n
+
+end A102676
+
 /-! ## A102676.P3642829667070250008
 
 `∑[A196564(2*n)]`
@@ -10074,36 +10088,10 @@ def P7147120170934991352.Spec : Prop :=
 
 end A102676
 
-/-! ## A102676.P13217145133501144711
-
-`∑[dr(A196564(A169910(n)))]`
--/
-
-namespace A102676.P13217145133501144711
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.digitalRoot (A196564 (A169910 n).toNat)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A102676.P13217145133501144711
-
-namespace A102676
-
-/-- `∑[dr(A196564(A169910(n)))]` -/
-def P13217145133501144711.Spec : Prop :=
-  ∀ n, (P13217145133501144711.a n : ℤ) = A102676 n
-
-end A102676
-
 /-!
 # A102677: Number of digits >= 6 in decimal representation of n.
 
-The programs for A102677, the canonical program `A102677.P13177228487956605855` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102677 has offset 0).
+The programs for A102677, the canonical program `A102677.P13177228487956605855` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102677 has offset 0).
 
 The definition of A102677 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -10112,7 +10100,7 @@ The definition of A102677 is `conjectured`: the Lean definition is a formula tha
 
 `∑{digits}[n, floor(#/6)]`
 
-The canonical program, it is in `Seq.B000.C018`.
+The canonical program, it is in `Seq.B000.C019`.
 -/
 
 namespace A102677
@@ -10412,7 +10400,7 @@ end A102677
 /-!
 # A102678: Number of digits >= 6 in the decimal representations of all integers from 0 to n.
 
-The programs for A102678, the canonical program `A102678.P2719229082847808635` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102678 has offset 0).
+The programs for A102678, the canonical program `A102678.P2719229082847808635` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102678 has offset 0).
 
 The definition of A102678 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -10421,7 +10409,7 @@ The definition of A102678 is `conjectured`: the Lean definition is a formula tha
 
 `∑[∑{digits}[n, floor(#/6)]]`
 
-The canonical program, it is in `Seq.B000.C018`.
+The canonical program, it is in `Seq.B000.C019`.
 -/
 
 namespace A102678
@@ -10602,7 +10590,7 @@ end A102678
 /-!
 # A102679: Number of digits >= 7 in decimal representation of n.
 
-The programs for A102679, the canonical program `A102679.P8464242945239361624` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102679 has offset 0).
+The programs for A102679, the canonical program `A102679.P8464242945239361624` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102679 has offset 0).
 
 The definition of A102679 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -10611,7 +10599,7 @@ The definition of A102679 is `conjectured`: the Lean definition is a formula tha
 
 `∑{digits}[n, floor(#/7)]`
 
-The canonical program, it is in `Seq.B000.C018`.
+The canonical program, it is in `Seq.B000.C019`.
 -/
 
 namespace A102679
@@ -10851,7 +10839,7 @@ end A102679
 /-!
 # A102680: Number of digits >= 7 in the decimal representations of all integers from 0 to n.
 
-The programs for A102680, the canonical program `A102680.P16579414949965377652` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102680 has offset 0).
+The programs for A102680, the canonical program `A102680.P16579414949965377652` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102680 has offset 0).
 
 The definition of A102680 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -10889,7 +10877,7 @@ end A102680
 
 `∑[val(∏{digits}[n, #!], 7)]`
 
-The canonical program, it is in `Seq.B000.C018`.
+The canonical program, it is in `Seq.B000.C019`.
 -/
 
 namespace A102680
@@ -11041,7 +11029,7 @@ end A102680
 /-!
 # A102681: Number of digits >= 8 in decimal representation of n.
 
-The programs for A102681, the canonical program `A102681.P12754123710607123299` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102681 has offset 0).
+The programs for A102681, the canonical program `A102681.P12754123710607123299` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102681 has offset 0).
 
 The definition of A102681 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -11050,7 +11038,7 @@ The definition of A102681 is `conjectured`: the Lean definition is a formula tha
 
 `∑{digits}[n, floor(#/8)]`
 
-The canonical program, it is in `Seq.B000.C018`.
+The canonical program, it is in `Seq.B000.C019`.
 -/
 
 namespace A102681
@@ -11359,7 +11347,7 @@ end A102681
 /-!
 # A102682: Number of digits >= 8 in the decimal representations of all integers from 0 to n.
 
-The programs for A102682, the canonical program `A102682.P17016938138029390495` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102682 has offset 0).
+The programs for A102682, the canonical program `A102682.P17016938138029390495` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102682 has offset 0).
 
 The definition of A102682 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -11368,7 +11356,7 @@ The definition of A102682 is `conjectured`: the Lean definition is a formula tha
 
 `∑[∑{digits}[n, floor(#/8)]]`
 
-The canonical program, it is in `Seq.B000.C018`.
+The canonical program, it is in `Seq.B000.C019`.
 -/
 
 namespace A102682
@@ -11636,7 +11624,7 @@ end A102682
 /-!
 # A102683: Number of digits 9 in decimal representation of n.
 
-The programs for A102683, the canonical program `A102683.P15481255346739621049` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102683 has offset 0).
+The programs for A102683, the canonical program `A102683.P15481255346739621049` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102683 has offset 0).
 
 The definition of A102683 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -11645,7 +11633,7 @@ The definition of A102683 is `conjectured`: the Lean definition is a formula tha
 
 `∑{digits}[n, C(#, 9)]`
 
-The canonical program, it is in `Seq.B000.C018`.
+The canonical program, it is in `Seq.B000.C019`.
 -/
 
 namespace A102683
@@ -12079,7 +12067,7 @@ end A102683
 /-!
 # A102684: Number of times the digit 9 appears in the decimal representations of all integers from 0 to n.
 
-The programs for A102684, the canonical program `A102684.P13654992812489336575` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102684 has offset 0).
+The programs for A102684, the canonical program `A102684.P13654992812489336575` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102684 has offset 0).
 
 The definition of A102684 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -12088,7 +12076,7 @@ The definition of A102684 is `conjectured`: the Lean definition is a formula tha
 
 `∑[∑{digits}[n, C(#, 9)]]`
 
-The canonical program, it is in `Seq.B000.C018`.
+The canonical program, it is in `Seq.B000.C019`.
 -/
 
 namespace A102684
@@ -12462,7 +12450,7 @@ end A102684
 /-!
 # A102685: Partial sums of A055640.
 
-The programs for A102685, the canonical program `A102685.P16479452265008472786` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102685 has offset 0).
+The programs for A102685, the canonical program `A102685.P16479452265008472786` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102685 has offset 0).
 
 The definition of A102685 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -12558,7 +12546,7 @@ end A102685
 
 `∑[∑{digits}[n, ceil(#/9)]]`
 
-The canonical program, it is in `Seq.B000.C018`.
+The canonical program, it is in `Seq.B000.C019`.
 -/
 
 namespace A102685
@@ -12865,7 +12853,7 @@ end A102685
 /-!
 # A102686: Numbers k such that 11*k + 3 is prime, k >= 0.
 
-The programs for A102686, the canonical program `A102686.P3139443971602561214` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102686 has offset 1).
+The programs for A102686, the canonical program `A102686.P3139443971602561214` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102686 has offset 1).
 
 The definition of A102686 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 7814 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -12920,7 +12908,7 @@ end A102686
 
 `floor(p?[a(n-1)+11]/11)` with `a(0)=3`
 
-The canonical program, it is in `Seq.B000.C018`.
+The canonical program, it is in `Seq.B000.C019`.
 -/
 
 namespace A102686
@@ -14076,21 +14064,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A102694.P5286420783952609231
-
-/-! ## A102694.P8699249179537699818
-
-`lcm(A240555(A121939(n+1)), A351699(n+1))`
--/
-
-namespace A102694.P8699249179537699818
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.lcm (A240555 (A121939 (n + 1)).toNat) (A351699 (n + 1))
-
-end
-
-end A102694.P8699249179537699818
 
 /-!
 # A102695: Making the absolute difference between the last two digits of a(n) gives the n-th digit of the sequence; a(n) < a(n+1).

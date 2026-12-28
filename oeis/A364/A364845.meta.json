@@ -1,5 +1,5 @@
 {
-  "description": "a(n) is the denominator of the fraction h/k with h and k coprime palindrome positive integers at which abs(h/k-Pi) is minimal, with the numerator h of n digits.",
+  "description": "a(n) is the denominator of the fraction h/k with h and k coprime palindrome positive integers at which abs(h/k-Pi) is minimum, with the numerator h of n digits.",
   "id": "A364845",
   "mentions": [
     "A000796",

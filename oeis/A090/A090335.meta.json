@@ -1,5 +1,5 @@
 {
-  "description": "Smallest number with exactly n distinct prime factors such that in binary representation the divisors >1 form a prefix code.",
+  "description": "Smallest number with exactly n distinct prime factors such that in binary representation the divisors > 1 form a prefix code.",
   "id": "A090335",
   "mentions": [
     "A001221",

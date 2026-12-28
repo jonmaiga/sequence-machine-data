@@ -1,0 +1,19 @@
+{
+  "description": "3-rank of the odd-order subgroup of the D_4-invariant part of the sandpile group of the wired 2n X 2n square grid.",
+  "id": "A403052",
+  "mentions": [
+    "A004003",
+    "A065072",
+    "A256043",
+    "A391052"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 87,
+    "source": "joeis"
+  }
+}

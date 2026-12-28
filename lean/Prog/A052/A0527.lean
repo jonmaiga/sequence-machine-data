@@ -31,7 +31,6 @@ import Seq.B000.C031
 import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C036
-import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
@@ -48,11 +47,10 @@ import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C005
 import Seq.B001.C006
-import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
-import Seq.B001.C012
+import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -69,6 +67,7 @@ import Seq.B004.C002
 import Seq.B005.C003
 import Seq.B006.C001
 import Seq.B008.C000
+import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -89,7 +88,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -598,6 +596,29 @@ namespace A052701
 /-- `(A115125(n)-A000007(n))/2` -/
 def P10540419365012292824.Spec : Prop :=
   ∀ n, P10540419365012292824.a n = (A052701 n : ℚ)
+
+end A052701
+
+/-! ## A052701.P412667631103398344
+
+`(A011782(n+1)-A011782(n))*A120588(n)`
+-/
+
+namespace A052701.P412667631103398344
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (A011782 (n + 1) - A011782 n) * A120588 n
+
+end
+
+end A052701.P412667631103398344
+
+namespace A052701
+
+/-- `(A011782(n+1)-A011782(n))*A120588(n)` -/
+def P412667631103398344.Spec : Prop :=
+  ∀ n, P412667631103398344.a n = A052701 n
 
 end A052701
 
@@ -4880,6 +4901,21 @@ end
 
 end A052739.P15094706549309511802
 
+/-! ## A052739.P8059630931270001190
+
+`A052727(n)-A105868(A000124(n))`
+-/
+
+namespace A052739.P8059630931270001190
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A052727 n - A105868 (A000124 n).toNat
+
+end
+
+end A052739.P8059630931270001190
+
 /-! ## A052739.P15251381980050808897
 
 `A052727(n)-A105700(A002378(n))`
@@ -4894,6 +4930,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A052739.P15251381980050808897
+
+/-! ## A052739.P7359619404485945788
+
+`n!*A025227(n)-A105868(A000124(n))`
+-/
+
+namespace A052739.P7359619404485945788
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (Nat.factorial n : ℤ) * A025227 n - A105868 (A000124 n).toNat
+
+end
+
+end A052739.P7359619404485945788
 
 /-! ## A052739.P17182379342634414270
 
@@ -4924,36 +4975,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A052739.P17159493738164168802
-
-/-! ## A052739.P8059630931270001190
-
-`A052727(n)-A105868(A000124(n))`
--/
-
-namespace A052739.P8059630931270001190
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A052727 n - A105868 (A000124 n).toNat
-
-end
-
-end A052739.P8059630931270001190
-
-/-! ## A052739.P7359619404485945788
-
-`n!*A025227(n)-A105868(A000124(n))`
--/
-
-namespace A052739.P7359619404485945788
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (Nat.factorial n : ℤ) * A025227 n - A105868 (A000124 n).toNat
-
-end
-
-end A052739.P7359619404485945788
 
 /-!
 # A052740: A simple context-free grammar in a labeled universe: labeled version of A049140.
@@ -9131,21 +9152,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A052775.P7387173349974276470
-
-/-! ## A052775.P9094652240919664020
-
-`A213231(n)+A089858(A153008(n))`
--/
-
-namespace A052775.P9094652240919664020
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A213231 n + A089858 (A153008 n).toNat
-
-end
-
-end A052775.P9094652240919664020
 
 /-!
 # A052776: a(n) = 4!*n*Stirling2(n-1,4).

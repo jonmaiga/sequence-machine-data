@@ -37,10 +37,13 @@ import Seq.B000.C035
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
+import Seq.B000.C040
 import Seq.B000.C041
+import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C045
 import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C003
@@ -50,7 +53,7 @@ import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C012
-import Seq.B001.C014
+import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -62,7 +65,6 @@ import Seq.B003.C001
 import Seq.B003.C003
 import Seq.B004.C001
 import Seq.B005.C001
-import Seq.B008.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -2687,7 +2689,7 @@ def P12039071179355311092.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P12039071179355311092.correct : P12039071179355311092.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A018910] [A018910.P12039071179355311092.a, A018910.P6801859677616987351.a] [A157725, A157725.P13486500630838488650.a, A000045, A000045.P11838749114346432762.a]
+  sequence_tactic Tactics.keepers_merged_references [A018910] [A018910.P12039071179355311092.a, A018910.P6801859677616987351.a] [A157725, A157725.P13486500630838488650.a, A000045, A000045.P1633355882836688186.a]
 
 end A018910
 
@@ -2714,7 +2716,7 @@ def P9834270586554845524.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P9834270586554845524.correct : P9834270586554845524.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A018910] [A018910.P9834270586554845524.a, A018910.P6801859677616987351.a] [A000045, A000045.P11838749114346432762.a]
+  sequence_tactic Tactics.keepers_merged_references [A018910] [A018910.P9834270586554845524.a, A018910.P6801859677616987351.a] [A000045, A000045.P1633355882836688186.a]
 
 end A018910
 
@@ -2990,7 +2992,7 @@ def P12831909447758250306.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P12831909447758250306.correct : P12831909447758250306.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A018910] [A018910.P12831909447758250306.a, A018910.P6801859677616987351.a] [A001911, A001911.P2299546665043418976.a, A000045, A000045.P11838749114346432762.a]
+  sequence_tactic Tactics.keepers_merged_references [A018910] [A018910.P12831909447758250306.a, A018910.P6801859677616987351.a] [A001911, A001911.P2299546665043418976.a, A000045, A000045.P1633355882836688186.a]
 
 end A018910
 
@@ -3017,7 +3019,7 @@ def P15005094823023661442.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P15005094823023661442.correct : P15005094823023661442.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A018910] [A018910.P15005094823023661442.a, A018910.P6801859677616987351.a] [A169622, A169622.P3758201145390346648.a, A000045, A000045.P11838749114346432762.a]
+  sequence_tactic Tactics.keepers_merged_references [A018910] [A018910.P15005094823023661442.a, A018910.P6801859677616987351.a] [A169622, A169622.P3758201145390346648.a, A000045, A000045.P1633355882836688186.a]
 
 end A018910
 
@@ -3044,7 +3046,7 @@ def P3863448532510699316.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P3863448532510699316.correct : P3863448532510699316.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A018910] [A018910.P3863448532510699316.a, A018910.P6801859677616987351.a] [A001611, A001611.P16593652898942925329.a, A000045, A000045.P11838749114346432762.a]
+  sequence_tactic Tactics.keepers_merged_references [A018910] [A018910.P3863448532510699316.a, A018910.P6801859677616987351.a] [A001611, A001611.P16593652898942925329.a, A000045, A000045.P1633355882836688186.a]
 
 end A018910
 
@@ -3071,7 +3073,7 @@ def P3850298437283958045.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P3850298437283958045.correct : P3850298437283958045.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A018910] [A018910.P3850298437283958045.a, A018910.P6801859677616987351.a] [A157726, A157726.P7037374530455403318.a, A000045, A000045.P11838749114346432762.a]
+  sequence_tactic Tactics.keepers_merged_references [A018910] [A018910.P3850298437283958045.a, A018910.P6801859677616987351.a] [A157726, A157726.P7037374530455403318.a, A000045, A000045.P1633355882836688186.a]
 
 end A018910
 
@@ -3098,7 +3100,7 @@ def P7732335682595266208.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P7732335682595266208.correct : P7732335682595266208.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A018910] [A018910.P7732335682595266208.a, A018910.P6801859677616987351.a] [A000071, A000071.P17543778731970887199.a, A000045, A000045.P11838749114346432762.a]
+  sequence_tactic Tactics.keepers_merged_references [A018910] [A018910.P7732335682595266208.a, A018910.P6801859677616987351.a] [A000071, A000071.P17543778731970887199.a, A000045, A000045.P1633355882836688186.a]
 
 end A018910
 
@@ -3125,7 +3127,7 @@ def P16285990576358928697.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P16285990576358928697.correct : P16285990576358928697.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A018910] [A018910.P16285990576358928697.a, A018910.P6801859677616987351.a] [A157727, A157727.P751779701380853510.a, A000045, A000045.P11838749114346432762.a]
+  sequence_tactic Tactics.keepers_merged_references [A018910] [A018910.P16285990576358928697.a, A018910.P6801859677616987351.a] [A157727, A157727.P751779701380853510.a, A000045, A000045.P1633355882836688186.a]
 
 end A018910
 
@@ -3152,7 +3154,7 @@ def P5675802768043105257.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P5675802768043105257.correct : P5675802768043105257.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A018910] [A018910.P5675802768043105257.a, A018910.P6801859677616987351.a] [A157729, A157729.P2013707109334832467.a, A000045, A000045.P11838749114346432762.a]
+  sequence_tactic Tactics.keepers_merged_references [A018910] [A018910.P5675802768043105257.a, A018910.P6801859677616987351.a] [A157729, A157729.P2013707109334832467.a, A000045, A000045.P1633355882836688186.a]
 
 end A018910
 
@@ -3919,6 +3921,29 @@ namespace A018915
 /-- `floor(a(n-1)²/a(n-2))` -/
 def P3659648361634399398.Spec : Prop :=
   ∀ n, P3659648361634399398.a n = A018915 n
+
+end A018915
+
+/-! ## A018915.P4480774946235275307
+
+`A269165(A019487(n))`
+-/
+
+namespace A018915.P4480774946235275307
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A269165 (A019487 n).toNat
+
+end
+
+end A018915.P4480774946235275307
+
+namespace A018915
+
+/-- `A269165(A019487(n))` -/
+def P4480774946235275307.Spec : Prop :=
+  ∀ n, P4480774946235275307.a n = A018915 n
 
 end A018915
 
@@ -7280,6 +7305,27 @@ end
 
 end A018932.P797813582414363352
 
+/-! ## A018932.P13107041575712106463
+
+`record[Δ[A257505(A022856(n+1))]]`
+-/
+
+namespace A018932.P13107041575712106463
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A257505 (A022856 (n + 1)).toNat
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f2 (n + 1) - f2 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+
+end
+
+end A018932.P13107041575712106463
+
 /-! ## A018932.P11535183842630560873
 
 `Δ[A001563(n)-A254667(n)!]`
@@ -7315,27 +7361,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A018932.P17519464035649521097
-
-/-! ## A018932.P13107041575712106463
-
-`record[Δ[A257505(A022856(n+1))]]`
--/
-
-namespace A018932.P13107041575712106463
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A257505 (A022856 (n + 1)).toNat
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (n + 1) - f2 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A018932.P13107041575712106463
 
 /-!
 # A018934: From the game of Mousetrap.
@@ -7872,27 +7897,6 @@ end
 end A018960.P3380396479374236210
 
 /-!
-# A018962: Cycle class sequence c(2n) (the number of true cycles of length 2n in which a certain node is included) for zeolite AFR = SAPO-40 [Si7Al29P28O128].4TPA.OH starting with a T3 atom.
-
-The programs for A018962, there is no canonical definition to state claims against.
--/
-
-/-! ## A018962.P2941042004053825036
-
-`A364670(A236950(n+3))+n`
--/
-
-namespace A018962.P2941042004053825036
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A364670 (A236950 (n + 3)).toNat + (n : ℤ)
-
-end
-
-end A018962.P2941042004053825036
-
-/-!
 # A018963: Cycle class sequence c(2n) (the number of true cycles of length 2n in which a certain node is included) for zeolite AFR = SAPO-40 [Si7Al29P28O128].4TPA.OH starting with a T4 atom.
 
 The programs for A018963, there is no canonical definition to state claims against.
@@ -8196,27 +8200,6 @@ end
 end A018977.P13055719704227468414
 
 /-!
-# A018978: Cycle class sequence c(2n) (the number of true cycles of length 2n in which a certain node is included) for zeolite APC = AlPO4-C [Al16P16O64 ](1,2) starting from a T1 atom.
-
-The programs for A018978, there is no canonical definition to state claims against.
--/
-
-/-! ## A018978.P12582877238789495461
-
-`A214787(A214761(n))+A004987(n)`
--/
-
-namespace A018978.P12582877238789495461
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A214787 (A214761 n).toNat + A004987 n
-
-end
-
-end A018978.P12582877238789495461
-
-/-!
 # A018980: Cycle class sequence c(2n) (the number of true cycles of length 2n in which a certain node is included) for zeolite APD = AlPO4-D [Al16P16O64] starting from a T1 atom.
 
 The programs for A018980, there is no canonical definition to state claims against.
@@ -8341,27 +8324,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A018986.P13007609069832540896
-
-/-!
-# A018988: Cycle class sequence c(2n) (the number of true cycles of length 2n in which a certain node is included) for zeolite ATT = AlPO4-12-TAMU [Al12P12O48].4R starting with a T2 atom.
-
-The programs for A018988, there is no canonical definition to state claims against.
--/
-
-/-! ## A018988.P10132452534030466527
-
-`A124758(n)+A091202(A125788(n))`
--/
-
-namespace A018988.P10132452534030466527
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A124758 n + A091202 (A125788 n).toNat
-
-end
-
-end A018988.P10132452534030466527
 
 /-!
 # A018989: Cycle class sequence c(2n) (the number of true cycles of length 2n in which a certain node is included) for zeolite ATT = AlPO4-12-TAMU [Al12P12O48].4R starting with a T1 atom.

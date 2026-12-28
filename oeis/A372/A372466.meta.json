@@ -1,5 +1,5 @@
 {
-  "description": "The maximal exponent in the prime factorization of the numbers whose number of divisors is a power of 2 (A036537).",
+  "description": "The maximum exponent in the prime factorization of the numbers whose number of divisors is a power of 2 (A036537).",
   "id": "A372466",
   "mentions": [
     "A000225",

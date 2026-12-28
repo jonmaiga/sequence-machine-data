@@ -1,0 +1,17 @@
+{
+  "description": "Decimal expansion of (1/3) * Product_{p prime >= 5} (1 - 2/p^2 + 1/p^3).",
+  "id": "A402535",
+  "mentions": [
+    "A065464"
+  ],
+  "tags": [
+    "cons",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 105,
+    "source": "joeis"
+  }
+}

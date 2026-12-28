@@ -18,6 +18,7 @@ import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
+import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
@@ -46,11 +47,12 @@ import Seq.B001.C005
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C010
-import Seq.B001.C013
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C007
+import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C003
@@ -87,7 +89,6 @@ import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C019
 import Seq.Opaque.C020
-import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Tactics.Generated.keepers_merged
@@ -1698,6 +1699,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A020863.P6082263653877912120
+
+/-! ## A020863.P13978991623992127380
+
+`A155693(n)+A028508(n)-A028232(n+1)`
+-/
+
+namespace A020863.P13978991623992127380
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A155693 (n + 1) + A028508 n - A028232 (n + 1)
+
+end
+
+end A020863.P13978991623992127380
 
 /-! ## A020863.P17692337712034015846
 
@@ -4537,7 +4553,7 @@ def P1939418992232220455.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P1939418992232220455.correct : P1939418992232220455.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A020878] [A020878.P1939418992232220455.a, A020878.P2717610554730428774.a] [A001350, A001350.P9806914175357381787.a, A001611, A001611.P16593652898942925329.a, A066983, A066983.P9158293881669286122.a, A000045, A000045.P11838749114346432762.a]
+  sequence_tactic Tactics.keepers_merged_references [A020878] [A020878.P1939418992232220455.a, A020878.P2717610554730428774.a] [A001350, A001350.P9806914175357381787.a, A001611, A001611.P16593652898942925329.a, A066983, A066983.P9158293881669286122.a, A000045, A000045.P1633355882836688186.a]
 
 end A020878
 
@@ -4985,26 +5001,41 @@ end
 
 end A020883.P5634946015496745264
 
+/-! ## A020883.P17321008127328867352
+
+`lcm(A024354(n+1), A103754(n+1))`
+-/
+
+namespace A020883.P17321008127328867352
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm (A024354 (n + 1)) (A103754 (n + 1))
+
+end
+
+end A020883.P17321008127328867352
+
+/-! ## A020883.P8741214606410081737
+
+`A024354(n+1)%A002764(n)`
+-/
+
+namespace A020883.P8741214606410081737
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A024354 (n + 1)) (A002764 n)
+
+end
+
+end A020883.P8741214606410081737
+
 /-!
 # A020884: Ordered short legs of primitive Pythagorean triangles.
 
 The programs for A020884, there is no canonical definition to state claims against.
 -/
-
-/-! ## A020884.P15326553734660782791
-
-`A263728(1+3*n)`
--/
-
-namespace A020884.P15326553734660782791
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A263728 (1 + 3 * n)
-
-end
-
-end A020884.P15326553734660782791
 
 /-! ## A020884.P5369004448947186468
 
@@ -5035,6 +5066,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A020884.P18347938841986548342
+
+/-! ## A020884.P15326553734660782791
+
+`A263728(1+3*n)`
+-/
+
+namespace A020884.P15326553734660782791
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A263728 (1 + 3 * n)
+
+end
+
+end A020884.P15326553734660782791
 
 /-!
 # A020885: Ordered areas (divided by 6) of primitive Pythagorean triangles (with multiple entries).

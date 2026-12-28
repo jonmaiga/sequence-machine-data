@@ -1,0 +1,20 @@
+{
+  "description": "Expansion of 4/(125*E_6(q)^2 - 121*E_4(q)^3).",
+  "id": "A403418",
+  "mentions": [
+    "A000594",
+    "A004009",
+    "A013973",
+    "A403419",
+    "A403420"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 10,
+    "source": "oeis-bfile"
+  }
+}

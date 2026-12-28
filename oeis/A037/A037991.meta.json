@@ -1,14 +1,16 @@
 {
-  "description": "Maximal base 7 run length is 4.",
+  "description": "Numbers whose maximum base-7 run length is 4.",
   "id": "A037991",
-  "mentions": [],
+  "mentions": [
+    "A043281"
+  ],
   "tags": [
     "base",
     "nonn"
   ],
   "terms": {
     "offset": 1,
-    "size": 37,
-    "source": "joeis"
+    "size": 43,
+    "source": "oeis-bfile"
   }
 }

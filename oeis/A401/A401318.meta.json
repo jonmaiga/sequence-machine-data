@@ -1,0 +1,19 @@
+{
+  "description": "Odd integers b >= 5 coprime to 6 such that the odd-greedy Egyptian fraction expansion of 6/b has a record number of terms.",
+  "id": "A401318",
+  "mentions": [
+    "A030541",
+    "A030544",
+    "A030546",
+    "A031285"
+  ],
+  "tags": [
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 10,
+    "source": "oeis-entry"
+  }
+}

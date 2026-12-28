@@ -1,5 +1,5 @@
 {
-  "description": "Duplication root: the maximal number of distinct squarefree words that a word of length n can be reduced to by iterated application of string-rewriting rules uu->u.",
+  "description": "Duplication root: the maximum number of distinct squarefree words that a word of length n can be reduced to by iterated application of string-rewriting rules uu->u.",
   "id": "A160675",
   "mentions": [],
   "tags": [

@@ -2,6 +2,8 @@
   "description": "Positive numbers that can be written in exactly one way as i*j*k with i < j < 2*i.",
   "id": "A302296",
   "mentions": [
+    "A005279",
+    "A098714",
     "A301989",
     "A302022"
   ],

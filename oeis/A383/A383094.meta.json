@@ -2,8 +2,11 @@
   "description": "Number of integer partitions of n having exactly one permutation with all equal run-lengths.",
   "id": "A383094",
   "mentions": [
+    "A000005",
     "A000009",
     "A000041",
+    "A000203",
+    "A007425",
     "A008284",
     "A008289",
     "A047966",
@@ -14,6 +17,7 @@
     "A100881",
     "A100882",
     "A100883",
+    "A133700",
     "A239455",
     "A304442",
     "A329738",
@@ -48,11 +52,12 @@
     "A383112"
   ],
   "tags": [
+    "formulas",
     "nonn"
   ],
   "terms": {
     "offset": 0,
     "size": 69,
-    "source": "oeis-entry"
+    "source": "joeis"
   }
 }

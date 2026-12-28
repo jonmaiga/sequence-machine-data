@@ -1,5 +1,5 @@
 {
-  "description": "The minimal exponent in the prime factorization of the powerful numbers.",
+  "description": "The minimum exponent in the prime factorization of the powerful numbers.",
   "id": "A368925",
   "mentions": [
     "A001694",

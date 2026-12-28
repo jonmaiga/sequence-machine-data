@@ -1,0 +1,20 @@
+{
+  "description": "Symmetric array read by antidiagonals: A(n,m) is the distinguishing number of the action of the Cartesian product of two symmetric groups S_n × S_m on [n] × [m].",
+  "id": "A403728",
+  "mentions": [
+    "A000027",
+    "A003059",
+    "A040000",
+    "A403729"
+  ],
+  "tags": [
+    "formulas",
+    "nonn",
+    "tabl"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 91,
+    "source": "oeis-entry"
+  }
+}

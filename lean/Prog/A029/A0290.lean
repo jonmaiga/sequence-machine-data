@@ -16,17 +16,15 @@ import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
-import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C023
 import Seq.B000.C026
-import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
-import Seq.B000.C031
+import Seq.B000.C032
 import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
@@ -2711,32 +2709,6 @@ def P15478377303969299542.Spec : Prop :=
 
 end A029006
 
-/-! ## A029006.P9311551495314029026
-
-`∑[A244306(A025796(n)+1)]`
--/
-
-namespace A029006.P9311551495314029026
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A244306 (A025796 n + 1).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A029006.P9311551495314029026
-
-namespace A029006
-
-/-- `∑[A244306(A025796(n)+1)]` -/
-def P9311551495314029026.Spec : Prop :=
-  ∀ n, P9311551495314029026.a n = A029006 n
-
-end A029006
-
 /-! ## A029006.P549796185996506450
 
 `∑[A344646(A025796(n))]`
@@ -2760,6 +2732,32 @@ namespace A029006
 /-- `∑[A344646(A025796(n))]` -/
 def P549796185996506450.Spec : Prop :=
   ∀ n, P549796185996506450.a n = A029006 n
+
+end A029006
+
+/-! ## A029006.P9311551495314029026
+
+`∑[A244306(A025796(n)+1)]`
+-/
+
+namespace A029006.P9311551495314029026
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A244306 (A025796 n + 1).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A029006.P9311551495314029026
+
+namespace A029006
+
+/-- `∑[A244306(A025796(n)+1)]` -/
+def P9311551495314029026.Spec : Prop :=
+  ∀ n, P9311551495314029026.a n = A029006 n
 
 end A029006
 

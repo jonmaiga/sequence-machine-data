@@ -5,28 +5,29 @@ import Seq.B000.C002
 import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
-import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
+import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C019
 import Seq.B000.C020
-import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C032
 import Seq.B000.C033
+import Seq.B000.C034
 import Seq.B000.C035
-import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B000.C046
 import Seq.B000.C047
-import Seq.B000.C049
+import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C006
+import Seq.B001.C008
 import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C003
@@ -34,7 +35,6 @@ import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B004.C000
 import Seq.B004.C001
-import Seq.B004.C002
 import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B009.C000
@@ -52,6 +52,7 @@ import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C020
+import Seq.Opaque.C023
 
 /-!
 # A049900: a(n) = a(1) + a(2) + ... + a(n-1) - a(m) for n >= 4, where m = 2*n - 3 - 2^(p+1) and p is the unique integer such that 2^p < n - 1 <= 2^(p+1), starting with a(1) = 1, a(2) = 2, and a(3) = 1.
@@ -10610,6 +10611,21 @@ end
 
 end A049982.P3950323545271423623
 
+/-! ## A049982.P7305044000734238653
+
+`A389811(n+1)+A175342(n+1)-A000041(n+1)`
+-/
+
+namespace A049982.P7305044000734238653
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A389811 (n + 1) + A175342 (n + 1) - A000041 (n + 1)
+
+end
+
+end A049982.P7305044000734238653
+
 /-! ## A049982.P5225029531348854430
 
 `A023443(A049980(n+1))`
@@ -10726,21 +10742,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A049982.P12036090285744077928
-
-/-! ## A049982.P13524757470469267923
-
-`A049990(n+1)+A378216(n+1)-1`
--/
-
-namespace A049982.P13524757470469267923
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A049990 (n + 1) + (A378216 (n + 1) - 1)
-
-end
-
-end A049982.P13524757470469267923
 
 /-!
 # A049983: a(n) is the number of arithmetic progressions of 2 or more positive integers, strictly increasing with sum <= n.
@@ -11414,6 +11415,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A049988.P15066560007864853716
+
+/-! ## A049988.P9798310286383964839
+
+`A000041(n)-A389811(n)`
+-/
+
+namespace A049988.P9798310286383964839
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000041 n - A389811 n
+
+end
+
+end A049988.P9798310286383964839
 
 /-! ## A049988.P11687371798129389677
 

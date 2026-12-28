@@ -1,0 +1,24 @@
+{
+  "description": "Numbers k such that A062977(k) divides k.",
+  "id": "A402932",
+  "mentions": [
+    "A000961",
+    "A002808",
+    "A024619",
+    "A051903",
+    "A051904",
+    "A059404",
+    "A062977",
+    "A072774",
+    "A336063",
+    "A336064"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 61,
+    "source": "oeis-entry"
+  }
+}

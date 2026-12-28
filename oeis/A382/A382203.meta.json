@@ -39,12 +39,11 @@
     "A382429"
   ],
   "tags": [
-    "more",
     "nonn"
   ],
   "terms": {
     "offset": 0,
-    "size": 27,
+    "size": 41,
     "source": "oeis-entry"
   }
 }

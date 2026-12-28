@@ -38,7 +38,6 @@ import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C006
 import Seq.B001.C008
-import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
@@ -69,6 +68,7 @@ import Seq.Opaque.C001
 import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
+import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C010
@@ -76,9 +76,7 @@ import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
-import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.window7_closers_references
@@ -1438,6 +1436,29 @@ theorem P5326903351242616596.correct : P5326903351242616596.Spec := by
 
 end A056308
 
+/-! ## A056308.P7172979269556535887
+
+`A277504(A000096(n+6)-6)`
+-/
+
+namespace A056308.P7172979269556535887
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A277504 (A000096 (n + 6) - 6).toNat
+
+end
+
+end A056308.P7172979269556535887
+
+namespace A056308
+
+/-- `A277504(A000096(n+6)-6)` -/
+def P7172979269556535887.Spec : Prop :=
+  ∀ n, P7172979269556535887.a n = A056308 n
+
+end A056308
+
 /-! ## A056308.P4896816618856407663
 
 `A284979(∑[n+4]+12)`
@@ -1461,29 +1482,6 @@ namespace A056308
 /-- `A284979(∑[n+4]+12)` -/
 def P4896816618856407663.Spec : Prop :=
   ∀ n, P4896816618856407663.a n = A056308 n
-
-end A056308
-
-/-! ## A056308.P7172979269556535887
-
-`A277504(A000096(n+6)-6)`
--/
-
-namespace A056308.P7172979269556535887
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A277504 (A000096 (n + 6) - 6).toNat
-
-end
-
-end A056308.P7172979269556535887
-
-namespace A056308
-
-/-- `A277504(A000096(n+6)-6)` -/
-def P7172979269556535887.Spec : Prop :=
-  ∀ n, P7172979269556535887.a n = A056308 n
 
 end A056308
 
@@ -3104,32 +3102,6 @@ def P10987569585989631847.Spec : Prop :=
 theorem P10987569585989631847.correct : P10987569585989631847.Spec := by
   intro n
   simp only [A056322, Nat.add_sub_cancel]
-
-end A056322
-
-/-! ## A056322.P5065311169595433239
-
-`∑{d}[n+1, A056313(#)*A352953((n+1)/#)]`
--/
-
-namespace A056322.P5065311169595433239
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f1 n), A056313 d * A352953 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (d : ℚ))).toNat
-
-end
-
-end A056322.P5065311169595433239
-
-namespace A056322
-
-/-- `∑{d}[n+1, A056313(#)*A352953((n+1)/#)]` -/
-def P5065311169595433239.Spec : Prop :=
-  ∀ n, P5065311169595433239.a n = A056322 (n + 1)
 
 end A056322
 
@@ -8630,32 +8602,6 @@ def P16921783472467199475.Spec : Prop :=
 
 end A056352
 
-/-! ## A056352.P1839241167292267145
-
-`∑{d}[n+1, A056346(#)*A352953((n+1)/#)]`
--/
-
-namespace A056352.P1839241167292267145
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f1 n), A056346 d * A352953 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (d : ℚ))).toNat
-
-end
-
-end A056352.P1839241167292267145
-
-namespace A056352
-
-/-- `∑{d}[n+1, A056346(#)*A352953((n+1)/#)]` -/
-def P1839241167292267145.Spec : Prop :=
-  ∀ n, P1839241167292267145.a n = A056352 (n + 1)
-
-end A056352
-
 /-!
 # A056353: Number of bracelet structures using a maximum of three different colored beads.
 
@@ -11276,6 +11222,21 @@ end
 
 end A056378.P7629073015341437978
 
+/-! ## A056378.P11999556248159854691
+
+`A003815(A056388(n+1))`
+-/
+
+namespace A056378.P11999556248159854691
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A003815 (A056388 (n + 1)).toNat
+
+end
+
+end A056378.P11999556248159854691
+
 /-!
 # A056379: Number of step shifted (decimated) sequences using exactly five different symbols.
 
@@ -11377,6 +11338,24 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A056380.P9167220921287850478
+
+/-! ## A056380.P6465972033572762783
+
+`Δ[A084342(n!)]`
+-/
+
+namespace A056380.P6465972033572762783
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A084342 (Nat.factorial n)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (n + 1) - f1 n
+
+end
+
+end A056380.P6465972033572762783
 
 /-!
 # A056381: Number of primitive (aperiodic) step shifted (decimated) sequences using a maximum of two different symbols.
@@ -12109,24 +12088,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A056390.P14755052852501166828
-
-/-! ## A056390.P6370207374839633300
-
-`∑{d}[n+1, A056380(#)*A352953((n+1)/#)]`
--/
-
-namespace A056390.P6370207374839633300
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f1 n), A056380 d * A352953 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (d : ℚ))).toNat
-
-end
-
-end A056390.P6370207374839633300
 
 /-!
 # A056391: Number of step shifted (decimated) sequence structures using a maximum of two different symbols.

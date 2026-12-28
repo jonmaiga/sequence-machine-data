@@ -12,6 +12,7 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
+import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
@@ -23,20 +24,18 @@ import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C029
-import Seq.B000.C034
+import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
-import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C047
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
-import Seq.B001.C003
 import Seq.B001.C006
 import Seq.B001.C008
 import Seq.B001.C009
@@ -63,6 +62,7 @@ import Seq.Opaque.C005
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C017
+import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C022
 import Seq.Opaque.C023
@@ -7794,7 +7794,7 @@ end A063363
 /-!
 # A063364: Dimension of the space of weight n cuspidal newforms for Gamma_1( 91 ).
 
-The programs for A063364, the canonical program `A063364.P1042879225699115212` is in `Seq.B001.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A063364 has offset 2).
+The programs for A063364, the canonical program `A063364.P1042879225699115212` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A063364 has offset 2).
 
 The definition of A063364 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -7803,7 +7803,7 @@ The definition of A063364 is `conjectured`: the Lean definition is a formula tha
 
 `A063328(n+2)+A063346(n+2)-A063290(n+2)`
 
-The canonical program, it is in `Seq.B001.C003`.
+The canonical program, it is in `Seq.B001.C002`.
 -/
 
 namespace A063364
@@ -8241,7 +8241,7 @@ end A063373
 /-!
 # A063374: a(n) = Fibonacci(n!).
 
-The programs for A063374, the canonical program `A063374.P8639264865164997725` is in `Seq.B001.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A063374 has offset 0).
+The programs for A063374, the canonical program `A063374.P8639264865164997725` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A063374 has offset 0).
 
 The definition of A063374 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A000045(n!)` (program `A063374.P8639264865164997725`, by `A063374.P8639264865164997725.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -8250,7 +8250,7 @@ The definition of A063374 is `verified`: the Lean definition is proven equivalen
 
 `A000045(n!)`
 
-The canonical program, it is in `Seq.B001.C003`.
+The canonical program, it is in `Seq.B001.C002`.
 -/
 
 namespace A063374
@@ -8361,7 +8361,7 @@ def P8304553800239780839.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P8304553800239780839.correct : P8304553800239780839.Spec := by
-  sequence_tactic Tactics.unfold_references [A063375] [A063375.P8304553800239780839.a, A063375.P4586247262053786237.a] [A000005, A000005.P16091521709108585461.a, A000045, A000045.P11838749114346432762.a, A193291, A193291.P12186419772948378566.a, A193292, A193292.P537191371568892433.a, A001227, A001227.P17291574635237243988.f1, A001227.P17291574635237243988.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A183063, A183063.P14549643650991336837.a, A051731, A051731.P11318043630102858095.a, A062011, A062011.P17525320077853469406.a, A099777, A099777.P11792433152824821401.a, A000007, A000007.P6599383543502402472.a, A048158, A048158.P1757030368331788429.a] {features := ["choose"]}
+  sequence_tactic Tactics.unfold_references [A063375] [A063375.P8304553800239780839.a, A063375.P4586247262053786237.a] [A000005, A000005.P16091521709108585461.a, A000045, A000045.P1633355882836688186.a, A193291, A193291.P12186419772948378566.a, A193292, A193292.P537191371568892433.a, A001227, A001227.P17291574635237243988.f1, A001227.P17291574635237243988.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A183063, A183063.P14549643650991336837.a, A051731, A051731.P11318043630102858095.a, A062011, A062011.P17525320077853469406.a, A099777, A099777.P11792433152824821401.a, A000007, A000007.P6599383543502402472.a, A048158, A048158.P1757030368331788429.a] {features := ["choose"]}
 
 end A063375
 
@@ -9477,6 +9477,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A063394.P205553828682504196
+
+/-! ## A063394.P4346500831080491590
+
+`A321901(A046802(n))`
+-/
+
+namespace A063394.P4346500831080491590
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A321901 (A046802 n).toNat
+
+end
+
+end A063394.P4346500831080491590
 
 /-!
 # A063395: T(2n,n) with T(n,m) as in A063394.

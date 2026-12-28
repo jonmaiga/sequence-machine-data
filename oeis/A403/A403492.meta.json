@@ -1,0 +1,22 @@
+{
+  "description": "Exponent of the highest power of 3 dividing A077939(n-1).",
+  "id": "A403492",
+  "mentions": [
+    "A007949",
+    "A077939",
+    "A227835",
+    "A403488",
+    "A403489",
+    "A403491"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 88,
+    "source": "oeis-bfile"
+  }
+}

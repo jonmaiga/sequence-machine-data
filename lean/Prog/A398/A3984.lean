@@ -8,10 +8,12 @@ import Seq.B000.C017
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
+import Seq.B000.C027
 import Seq.B000.C030
 import Seq.B000.C032
+import Seq.B000.C033
 import Seq.B000.C037
-import Seq.B000.C040
+import Seq.B000.C041
 import Seq.B000.C043
 import Seq.B000.C045
 import Seq.B000.C046
@@ -21,6 +23,7 @@ import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
+import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C009
 import Seq.B001.C010
@@ -880,21 +883,6 @@ end A398425.P45018688066866205
 The programs for A398428, there is no canonical definition to state claims against.
 -/
 
-/-! ## A398428.P11466887266798888379
-
-`A371170(A000032(n))-A263142(n)`
--/
-
-namespace A398428.P11466887266798888379
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A371170 (A000032 n).toNat - A263142 n
-
-end
-
-end A398428.P11466887266798888379
-
 /-! ## A398428.P18145897853667618139
 
 `A003056(A085829(n+1))-A007053(n)`
@@ -1041,21 +1029,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A398434.P13634759616586646568
-
-/-! ## A398434.P10978615708417197739
-
-`A397433(A348717(n+1)%A340604(2*n+5))`
--/
-
-namespace A398434.P10978615708417197739
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A397433 (Int.tmod (A348717 (n + 1)) (A340604 (2 * n + 5))).toNat
-
-end
-
-end A398434.P10978615708417197739
 
 /-! ## A398434.P8406247751233021937
 
@@ -1730,6 +1703,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A398447.P5190489636582786257
+
+/-!
+# A398450: Composite numbers k such that phi(k) divides sigma(k) - tau(k).
+
+The programs for A398450, there is no canonical definition to state claims against.
+-/
+
+/-! ## A398450.P13257417865571782963
+
+`A329512(A005510(n+2))`
+-/
+
+namespace A398450.P13257417865571782963
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A329512 (A005510 (n + 2)).toNat
+
+end
+
+end A398450.P13257417865571782963
 
 /-!
 # A398451: Records in A398183.
@@ -2564,35 +2558,6 @@ namespace A398471
 /-- `∑[∑[A001511(A082662(1+n))]]` -/
 def P11390970262056083002.Spec : Prop :=
   ∀ n, P11390970262056083002.a n = A398471 (n + 1)
-
-end A398471
-
-/-! ## A398471.P3371962607506749814
-
-`∑[∑[A374706(A116882(n+2))]]`
--/
-
-namespace A398471.P3371962607506749814
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A374706 (A116882 (n + 2)).toNat
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A398471.P3371962607506749814
-
-namespace A398471
-
-/-- `∑[∑[A374706(A116882(n+2))]]` -/
-def P3371962607506749814.Spec : Prop :=
-  ∀ n, P3371962607506749814.a n = A398471 (n + 1)
 
 end A398471
 
@@ -3466,21 +3431,6 @@ end
 
 end A398489.P15140310727387898770
 
-/-! ## A398489.P17122402988338748593
-
-`A241916(A178099(n+1))%A376305(n+5)`
--/
-
-namespace A398489.P17122402988338748593
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A241916 (A178099 (n + 1)).toNat) (A376305 (n + 5))
-
-end
-
-end A398489.P17122402988338748593
-
 /-! ## A398489.P18300455545389703354
 
 `val(∑[A327918(n+1)], 2)`
@@ -3498,6 +3448,21 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A398489.P18300455545389703354
+
+/-! ## A398489.P6469745205841526004
+
+`A370884(A158732(n))`
+-/
+
+namespace A398489.P6469745205841526004
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A370884 (A158732 n).toNat
+
+end
+
+end A398489.P6469745205841526004
 
 /-!
 # A398490: a(n) is the maximum number of sides of a simple polygon with positive integer side lengths inscribed in a circle of radius n.
@@ -3519,21 +3484,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A398490.P2813075705210623467
-
-/-! ## A398490.P4543557518351929152
-
-`A006881(gcd(A304327(n+1), A320893(n+1)))`
--/
-
-namespace A398490.P4543557518351929152
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A006881 (Int.gcd (A304327 (n + 1)) (A320893 (n + 1)))
-
-end
-
-end A398490.P4543557518351929152
 
 /-! ## A398490.P14159161736737144665
 

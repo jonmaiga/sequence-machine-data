@@ -1,15 +1,20 @@
 {
   "description": "Triangle read by rows: T(n,k) = binomial(n,k)*6^(n-k)*6^k, 0<=k<=n.",
   "id": "A038260",
-  "mentions": [],
+  "mentions": [
+    "A000400",
+    "A001021",
+    "A007318"
+  ],
   "tags": [
     "easy",
+    "formulas",
     "nonn",
     "tabl"
   ],
   "terms": {
     "offset": 0,
-    "size": 37,
+    "size": 45,
     "source": "joeis"
   }
 }

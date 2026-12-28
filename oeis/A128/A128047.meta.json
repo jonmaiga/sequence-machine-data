@@ -1,7 +1,8 @@
 {
-  "description": "Binomial transform of A128046.",
+  "description": "Triangle read by rows: product of the lower triangular Pascal matrix A007318 and A128046, in that order.",
   "id": "A128047",
   "mentions": [
+    "A007318",
     "A128046"
   ],
   "tags": [
@@ -11,8 +12,8 @@
     "tabl"
   ],
   "terms": {
-    "offset": 1,
-    "size": 27,
-    "source": "oeis-entry"
+    "offset": 0,
+    "size": 55,
+    "source": "joeis"
   }
 }

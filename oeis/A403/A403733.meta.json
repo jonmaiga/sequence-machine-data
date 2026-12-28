@@ -1,0 +1,16 @@
+{
+  "description": "Number of integers whose sum of divisors is a square (A006532) that are not exceeding 10^n.",
+  "id": "A403733",
+  "mentions": [
+    "A006532"
+  ],
+  "tags": [
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 14,
+    "source": "oeis-entry"
+  }
+}

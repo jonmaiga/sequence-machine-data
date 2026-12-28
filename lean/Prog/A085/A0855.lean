@@ -24,21 +24,19 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C026
+import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C030
 import Seq.B000.C031
-import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C036
-import Seq.B000.C037
 import Seq.B000.C038
-import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
+import Seq.B000.C052
 import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
@@ -51,7 +49,7 @@ import Seq.B001.C009
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
-import Seq.B001.C014
+import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -753,30 +751,30 @@ theorem P17588778584526545093.correct : P17588778584526545093.Spec := by
 
 end A085502
 
-/-! ## A085502.P14889963915367624521
+/-! ## A085502.P2113560279576435086
 
-`(n+1)*(80*n^4+310*n^3+362*n²+121*n+6)/6`
+`(n+1)*(n*(2*n*(5*n*(8*n+31)+181)+121)/6+1)`
 -/
 
-namespace A085502.P14889963915367624521
+namespace A085502.P2113560279576435086
 noncomputable section
 
 def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ((n + 1) * (80 * n ^ 4 + 310 * n ^ 3 + 362 * n ^ 2 + 121 * n + 6) : ℚ) / 6
+  (n + 1 : ℚ) * ((n * (2 * n * (5 * n * (8 * n + 31) + 181) + 121) : ℚ) / 6 + 1)
 
 end
 
-end A085502.P14889963915367624521
+end A085502.P2113560279576435086
 
 namespace A085502
 
-/-- `(n+1)*(80*n^4+310*n^3+362*n²+121*n+6)/6` -/
-def P14889963915367624521.Spec : Prop :=
-  ∀ n, P14889963915367624521.a n = (A085502 n : ℚ)
+/-- `(n+1)*(n*(2*n*(5*n*(8*n+31)+181)+121)/6+1)` -/
+def P2113560279576435086.Spec : Prop :=
+  ∀ n, P2113560279576435086.a n = (A085502 n : ℚ)
 
 /-- Found by the tactic `generating_function`. -/
-theorem P14889963915367624521.correct : P14889963915367624521.Spec := by
-  sequence_tactic Tactics.generating_function [A085502] [A085502.P14889963915367624521.a, A085502.P17588778584526545093.a] [] {numerator := [1, 287, 985, 325, 2], denominator := [1, -6, 15, -20, 15, -6, 1], expansion := "canonical", features := []}
+theorem P2113560279576435086.correct : P2113560279576435086.Spec := by
+  sequence_tactic Tactics.generating_function [A085502] [A085502.P2113560279576435086.a, A085502.P17588778584526545093.a] [] {numerator := [1, 287, 985, 325, 2], denominator := [1, -6, 15, -20, 15, -6, 1], expansion := "canonical", features := []}
 
 end A085502
 
@@ -8338,27 +8336,6 @@ end
 
 end A085575.P3083375267731024508
 
-/-! ## A085575.P2921106072234395429
-
-`lt[ceil((n-3)/4), A355534(3*n+4)]²`
--/
-
-namespace A085575.P2921106072234395429
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈((n : ℤ) - 3 : ℚ) / 4⌉
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A355534 (3 * n + 4)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n ^ 2
-
-end
-
-end A085575.P2921106072234395429
-
 /-! ## A085575.P8548164640943476103
 
 `A064097(∑[A081557(n)])²`
@@ -8467,21 +8444,6 @@ end
 
 end A085576.P13404166027933421358
 
-/-! ## A085576.P5289229535470315616
-
-`A008621(ceil(log(A263337(n+1))))`
--/
-
-namespace A085576.P5289229535470315616
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008621 ⌈Real.log (A263337 (n + 1) : ℝ)⌉.toNat
-
-end
-
-end A085576.P5289229535470315616
-
 /-! ## A085576.P910683515521928956
 
 `round(sqrt(log(A216760(n+1))+1))`
@@ -8496,6 +8458,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A085576.P910683515521928956
+
+/-! ## A085576.P11709886519406837932
+
+`A390764(A219156(n+1))`
+-/
+
+namespace A085576.P11709886519406837932
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A390764 (A219156 (n + 1)).toNat
+
+end
+
+end A085576.P11709886519406837932
 
 /-!
 # A085577: Size of largest subset of the n^2 cells in an n X n grid such that there are at least 3 edges between any pair of chosen cells.
@@ -9749,6 +9726,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A085587.P5346542197593739034
+
+/-! ## A085587.P7420768796816459482
+
+`A396572(n+1)-A060818(n+1)/A060818(n)`
+-/
+
+namespace A085587.P7420768796816459482
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A396572 (n + 1) : ℚ) - (A060818 (n + 1) : ℚ) / (A060818 n : ℚ)
+
+end
+
+end A085587.P7420768796816459482
 
 /-!
 # A085588: Eventual period of a single cell in rule 150 cellular automaton in a cyclic universe of width n.

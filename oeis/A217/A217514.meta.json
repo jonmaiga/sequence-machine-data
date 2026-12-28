@@ -7,11 +7,12 @@
     "A217512"
   ],
   "tags": [
+    "formulas",
     "nonn"
   ],
   "terms": {
     "offset": 0,
     "size": 50,
-    "source": "joeis"
+    "source": "oeis-bfile"
   }
 }

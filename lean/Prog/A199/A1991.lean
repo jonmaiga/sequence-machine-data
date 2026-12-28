@@ -12,14 +12,15 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C013
 import Seq.B000.C015
-import Seq.B000.C018
+import Seq.B000.C016
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
-import Seq.B000.C023
 import Seq.B000.C024
+import Seq.B000.C025
 import Seq.B000.C026
+import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
@@ -31,15 +32,16 @@ import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
-import Seq.B000.C039
 import Seq.B000.C040
-import Seq.B000.C042
-import Seq.B000.C046
+import Seq.B000.C041
+import Seq.B000.C043
+import Seq.B000.C047
 import Seq.B000.C050
 import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
+import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C009
 import Seq.B001.C010
@@ -64,17 +66,16 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
+import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
-import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -5133,21 +5134,6 @@ end
 
 end A199118.P15435843915989618598
 
-/-! ## A199118.P7911166337230040979
-
-`A280451(n)+A010060(A326256(3*(n+1)))`
--/
-
-namespace A199118.P7911166337230040979
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A280451 n + A010060 (A326256 (3 * (n + 1))).toNat
-
-end
-
-end A199118.P7911166337230040979
-
 /-!
 # A199122: Number of partitions of n into terms of (2,3)-Ulam sequence, cf. A001857.
 
@@ -6110,30 +6096,6 @@ end
 end A199135.P7396133070413916094
 
 /-!
-# A199136: Number of irreducible assembly words with n rigid vertices.
-
-The programs for A199136, there is no canonical definition to state claims against.
--/
-
-/-! ## A199136.P6707271966675245248
-
-`A364062(∑[4*n]+1)`
--/
-
-namespace A199136.P6707271966675245248
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  4 * n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A364062 (∑ j ∈ Finset.range (n + 1), f1 j + 1)
-
-end
-
-end A199136.P6707271966675245248
-
-/-!
 # A199137: G.f. satisfies: A(x) = exp( Sum_{n>=1} C(2*n,n)/2 * A(x^n) * x^n/n ).
 
 The programs for A199137, there is no canonical definition to state claims against.
@@ -6677,6 +6639,21 @@ end
 
 end A199149.P15686064171854960560
 
+/-! ## A199149.P12584312408708281382
+
+`A198669(A043320(n+1))`
+-/
+
+namespace A199149.P12584312408708281382
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A198669 (A043320 (n + 1)).toNat
+
+end
+
+end A199149.P12584312408708281382
+
 /-!
 # A199163: E.g.f.: Product_{n>=1} 1/(1 - x^n/n!)^(2^n).
 
@@ -6733,21 +6710,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A199164.P16726699850780304338
-
-/-! ## A199164.P119024757841781022
-
-`n*a(n-1)-A196055(a(n-1))` with `a(0)=1`
--/
-
-namespace A199164.P119024757841781022
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  (n : ℤ) * a (n - 1) - A196055 (a (n - 1)).toNat
-
-end
-
-end A199164.P119024757841781022
 
 /-!
 # A199166: Smallest number with all identical digits having n prime factors with multiplicity.

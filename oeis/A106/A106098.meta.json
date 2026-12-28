@@ -1,14 +1,18 @@
 {
-  "description": "Primes with maximal digit = 4.",
+  "description": "Primes with maximum digit = 4.",
   "id": "A106098",
   "mentions": [
+    "A036956",
     "A106093",
     "A106094",
     "A106095",
     "A106096",
     "A106097",
     "A106099",
-    "A106100"
+    "A106100",
+    "A106120",
+    "A106121",
+    "A284290"
   ],
   "tags": [
     "base",

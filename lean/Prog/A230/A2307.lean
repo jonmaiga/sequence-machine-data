@@ -18,6 +18,7 @@ import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
+import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
@@ -31,11 +32,12 @@ import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C032
 import Seq.B000.C033
+import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C037
 import Seq.B000.C040
 import Seq.B000.C041
-import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C050
 import Seq.B001.C000
@@ -47,7 +49,6 @@ import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C009
 import Seq.B001.C010
-import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B001.C014
 import Seq.B002.C000
@@ -56,6 +57,7 @@ import Seq.B002.C002
 import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C005
+import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
@@ -3063,20 +3065,20 @@ end A230736.P17686292393533160944
 The programs for A230737, there is no canonical definition to state claims against.
 -/
 
-/-! ## A230737.P9468652125157581717
+/-! ## A230737.P4510194738828705483
 
-`A230739(A141214(n)+7)`
+`A230739(A374004(n+1))`
 -/
 
-namespace A230737.P9468652125157581717
+namespace A230737.P4510194738828705483
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A230739 (A141214 n + 7).toNat
+  A230739 (A374004 (n + 1)).toNat
 
 end
 
-end A230737.P9468652125157581717
+end A230737.P4510194738828705483
 
 /-! ## A230737.P13265507850702991370
 
@@ -3098,21 +3100,6 @@ end A230737.P13265507850702991370
 
 The programs for A230738, there is no canonical definition to state claims against.
 -/
-
-/-! ## A230738.P11746478996552660995
-
-`A230739(A167499(n+4)+1)`
--/
-
-namespace A230738.P11746478996552660995
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A230739 (A167499 (n + 4) + 1).toNat
-
-end
-
-end A230738.P11746478996552660995
 
 /-! ## A230738.P8136143321727531381
 
@@ -3236,21 +3223,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A230741.P11489188720266151100
-
-/-! ## A230741.P1305880634732572035
-
-`A167707(n*a(n-1))` with `a(0)=1, a(1)=1, a(2)=4`
--/
-
-namespace A230741.P1305880634732572035
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1, 4] fun n a =>
-  A167707 ((n : ℤ) * a (n - 1)).toNat
-
-end
-
-end A230741.P1305880634732572035
 
 /-!
 # A230745: Odious Loeschian numbers.
@@ -3874,21 +3846,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A230747.P16083076552786917454
-
-/-! ## A230747.P11521565759252256753
-
-`A018252(A106444(4*n+2))%A106491(4*n+3)`
--/
-
-namespace A230747.P11521565759252256753
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A018252 (A106444 (4 * n + 2)).toNat) (A106491 (4 * n + 3))
-
-end
-
-end A230747.P11521565759252256753
 
 /-!
 # A230749: Number of (n+3)X(n+3) 0..2 arrays x(i,j) with each element diagonally or antidiagonally next to at least one element with value (x(i,j)+1) mod 3, and upper left element zero.
@@ -6246,20 +6203,50 @@ end
 
 end A230777.P12504836147104875994
 
-/-! ## A230777.P14856744771875438435
+/-! ## A230777.P7963517640683069441
 
-`A000720(A230778(n+1))`
+`A344582(A043315(n+1))`
 -/
 
-namespace A230777.P14856744771875438435
+namespace A230777.P7963517640683069441
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000720 (A230778 (n + 1)).toNat
+  A344582 (A043315 (n + 1)).toNat
 
 end
 
-end A230777.P14856744771875438435
+end A230777.P7963517640683069441
+
+/-! ## A230777.P17540486590680411207
+
+`A327626(A344582(n+1))`
+-/
+
+namespace A230777.P17540486590680411207
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A327626 (A344582 (n + 1)).toNat
+
+end
+
+end A230777.P17540486590680411207
+
+/-! ## A230777.P1328221173649238008
+
+`A344582(A082743(n))`
+-/
+
+namespace A230777.P1328221173649238008
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A344582 (A082743 n).toNat
+
+end
+
+end A230777.P1328221173649238008
 
 /-!
 # A230778: Record prime numbers for A228098.
@@ -6296,6 +6283,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A230778.P7677013211312633039
+
+/-! ## A230778.P16523830530677002953
+
+`A063884(A344582(n+1))`
+-/
+
+namespace A230778.P16523830530677002953
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A063884 (A344582 (n + 1)).toNat
+
+end
+
+end A230778.P16523830530677002953
 
 /-! ## A230778.P2352520905359398009
 
@@ -8473,23 +8475,23 @@ end
 
 end A230789.P6112481203922735008
 
-/-! ## A230789.P4858215691227018611
+/-! ## A230789.P972887949656570760
 
-`A230796(∑[n]+1)`
+`(2*A230949(∑[n+1]))²`
 -/
 
-namespace A230789.P4858215691227018611
+namespace A230789.P972887949656570760
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
+  n + 1
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A230796 (∑ j ∈ Finset.range (n + 1), f1 j + 1)
+  (2 * A230949 (∑ j ∈ Finset.range (n + 1), f1 j)) ^ 2
 
 end
 
-end A230789.P4858215691227018611
+end A230789.P972887949656570760
 
 /-!
 # A230790: Number of (n+3)X(2+3) 0..3 arrays x(i,j) with each element diagonally or antidiagonally next to at least one element with value (x(i,j)+1) mod 4, and upper left element zero.

@@ -1,0 +1,18 @@
+{
+  "description": "Number of integer partitions of n in which the sum of each part and its multiplicity is a prime number.",
+  "id": "A403989",
+  "mentions": [
+    "A000040",
+    "A000041",
+    "A403988"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 64,
+    "source": "oeis-entry"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "description": "Decimal expansion of (1701*zeta(3) - 1966)/(81*Pi^4).",
+  "id": "A403667",
+  "mentions": [
+    "A002117",
+    "A092425",
+    "A403668"
+  ],
+  "tags": [
+    "cons",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 102,
+    "source": "joeis"
+  }
+}

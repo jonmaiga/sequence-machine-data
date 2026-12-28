@@ -1,7 +1,9 @@
 {
   "description": "Decimal expansion of 3^(1/Pi).",
   "id": "A205296",
-  "mentions": [],
+  "mentions": [
+    "A000796"
+  ],
   "tags": [
     "cons",
     "nonn"

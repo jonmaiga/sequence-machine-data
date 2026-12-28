@@ -1,14 +1,17 @@
 {
   "description": "Number of prime graphs on n vertices. (G is prime iff G has no module. Modules are also called homogeneous sets.)",
   "id": "A079473",
-  "mentions": [],
+  "mentions": [
+    "A004115",
+    "A328261",
+    "A339645"
+  ],
   "tags": [
-    "more",
     "nonn"
   ],
   "terms": {
     "offset": 1,
-    "size": 11,
-    "source": "oeis-entry"
+    "size": 20,
+    "source": "oeis-bfile"
   }
 }

@@ -34,18 +34,21 @@ import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C036
 import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
+import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C045
 import Seq.B000.C047
 import Seq.B000.C049
-import Seq.B000.C051
+import Seq.B000.C052
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
+import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
@@ -1133,21 +1136,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A288511.P5708000386142719180
-
-/-! ## A288511.P7241731346440599977
-
-`A033810(A337746(n+1)+A045623(n))`
--/
-
-namespace A288511.P7241731346440599977
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A033810 (A337746 (n + 1) + A045623 n).toNat
-
-end
-
-end A288511.P7241731346440599977
 
 /-! ## A288511.P4966402679711686228
 
@@ -5256,36 +5244,6 @@ end A288536.P6097797694581530388
 The programs for A288537, there is no canonical definition to state claims against.
 -/
 
-/-! ## A288537.P7427472479235890767
-
-`A329508(A180663(n)+4)`
--/
-
-namespace A288537.P7427472479235890767
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A329508 (A180663 n + 4).toNat
-
-end
-
-end A288537.P7427472479235890767
-
-/-! ## A288537.P11094137613345268112
-
-`A259177(lcm(3, A103217(n)))`
--/
-
-namespace A288537.P11094137613345268112
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A259177 (Int.lcm 3 (A103217 n))
-
-end
-
-end A288537.P11094137613345268112
-
 /-! ## A288537.P10525447363563063647
 
 `A000005(A260732(A140303(n)))`
@@ -5331,6 +5289,36 @@ end
 
 end A288537.P11481423571018881024
 
+/-! ## A288537.P17576286572644479683
+
+`A106686(A095893(n+1))`
+-/
+
+namespace A288537.P17576286572644479683
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A106686 (A095893 (n + 1)).toNat
+
+end
+
+end A288537.P17576286572644479683
+
+/-! ## A288537.P2356520759495049105
+
+`A086375(A158753(n+2))`
+-/
+
+namespace A288537.P2356520759495049105
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A086375 (A158753 (n + 2)).toNat
+
+end
+
+end A288537.P2356520759495049105
+
 /-!
 # A288539: Number of Dyck paths of semilength n such that at least one positive level has no peaks.
 
@@ -5371,7 +5359,7 @@ end
 end A288539.P17194691092936195059
 
 /-!
-# A288540: Number of Dyck paths of semilength n such that the minimal number of peaks over all positive levels equals one.
+# A288540: Number of Dyck paths of semilength n such that the minimum number of peaks over all positive levels equals one.
 
 The programs for A288540, there is no canonical definition to state claims against.
 -/
@@ -5410,7 +5398,7 @@ end
 end A288540.P18106817836128152037
 
 /-!
-# A288541: Number of Dyck paths of semilength n such that the minimal number of peaks over all positive levels equals two.
+# A288541: Number of Dyck paths of semilength n such that the minimum number of peaks over all positive levels equals two.
 
 The programs for A288541, there is no canonical definition to state claims against.
 -/
@@ -5498,7 +5486,7 @@ end
 end A288541.P18446243719926670256
 
 /-!
-# A288542: Number of Dyck paths of semilength n such that the minimal number of peaks over all positive levels equals three.
+# A288542: Number of Dyck paths of semilength n such that the minimum number of peaks over all positive levels equals three.
 
 The programs for A288542, there is no canonical definition to state claims against.
 -/
@@ -5534,7 +5522,7 @@ end
 end A288542.P8400852347342638043
 
 /-!
-# A288543: Number of Dyck paths of semilength n such that the minimal number of peaks over all positive levels equals four.
+# A288543: Number of Dyck paths of semilength n such that the minimum number of peaks over all positive levels equals four.
 
 The programs for A288543, there is no canonical definition to state claims against.
 -/
@@ -5555,7 +5543,7 @@ end
 end A288543.P3854437934099285701
 
 /-!
-# A288544: Number of Dyck paths of semilength n such that the minimal number of peaks over all positive levels equals five.
+# A288544: Number of Dyck paths of semilength n such that the minimum number of peaks over all positive levels equals five.
 
 The programs for A288544, there is no canonical definition to state claims against.
 -/
@@ -5576,7 +5564,7 @@ end
 end A288544.P6865829221689002989
 
 /-!
-# A288545: Number of Dyck paths of semilength n such that the minimal number of peaks over all positive levels equals six.
+# A288545: Number of Dyck paths of semilength n such that the minimum number of peaks over all positive levels equals six.
 
 The programs for A288545, there is no canonical definition to state claims against.
 -/
@@ -5597,7 +5585,7 @@ end
 end A288545.P15476116257883914987
 
 /-!
-# A288546: Number of Dyck paths of semilength n such that the minimal number of peaks over all positive levels equals seven.
+# A288546: Number of Dyck paths of semilength n such that the minimum number of peaks over all positive levels equals seven.
 
 The programs for A288546, there is no canonical definition to state claims against.
 -/
@@ -5618,7 +5606,7 @@ end
 end A288546.P13382244204483074383
 
 /-!
-# A288547: Number of Dyck paths of semilength n such that the minimal number of peaks over all positive levels equals eight.
+# A288547: Number of Dyck paths of semilength n such that the minimum number of peaks over all positive levels equals eight.
 
 The programs for A288547, there is no canonical definition to state claims against.
 -/
@@ -5639,7 +5627,7 @@ end
 end A288547.P13374301125861858577
 
 /-!
-# A288548: Number of Dyck paths of semilength n such that the minimal number of peaks over all positive levels equals nine.
+# A288548: Number of Dyck paths of semilength n such that the minimum number of peaks over all positive levels equals nine.
 
 The programs for A288548, there is no canonical definition to state claims against.
 -/
@@ -5660,7 +5648,7 @@ end
 end A288548.P17688111461550622445
 
 /-!
-# A288549: Number of Dyck paths of semilength n such that the minimal number of peaks over all positive levels equals ten.
+# A288549: Number of Dyck paths of semilength n such that the minimum number of peaks over all positive levels equals ten.
 
 The programs for A288549, there is no canonical definition to state claims against.
 -/
@@ -6538,20 +6526,20 @@ end A288553.P16306242595501789106
 The programs for A288554, there is no canonical definition to state claims against.
 -/
 
-/-! ## A288554.P3550600043924442433
+/-! ## A288554.P5465918444377469943
 
-`A288562(n)-A273922(n+1)`
+`A261070(A004006(n))`
 -/
 
-namespace A288554.P3550600043924442433
+namespace A288554.P5465918444377469943
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A288562 n - A273922 (n + 1)
+  A261070 (A004006 n).toNat
 
 end
 
-end A288554.P3550600043924442433
+end A288554.P5465918444377469943
 
 /-!
 # A288555: Number of one-sided arrangements of n circles in the affine plane.
@@ -6676,27 +6664,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A288560.P6380034354452353977
-
-/-!
-# A288561: Number of connected arrangements of n pseudo-circles in the affine plane, in the sense that the union of the boundaries of the pseudo-circles is a connected set.
-
-The programs for A288561, there is no canonical definition to state claims against.
--/
-
-/-! ## A288561.P10689100577145727800
-
-`A258177(n)+A084938(A000698(n))`
--/
-
-namespace A288561.P10689100577145727800
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A258177 n + A084938 (A000698 n).toNat
-
-end
-
-end A288561.P10689100577145727800
 
 /-!
 # A288562: Number of arrangements of n pseudo-circles in the affine plane with the property that every pseudo-circle intersects all the other circles.
@@ -7338,42 +7305,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A288567.P13615161674832240791
-
-/-!
-# A288568: Number of non-isomorphic connected arrangements of n pseudo-circles on a sphere, in the sense that the union of the pseudo-circles is a connected set, reduced for mirror symmetry.
-
-The programs for A288568, there is no canonical definition to state claims against.
--/
-
-/-! ## A288568.P16305115869675649793
-
-`A193968(A291484(n))`
--/
-
-namespace A288568.P16305115869675649793
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A193968 (A291484 n).toNat
-
-end
-
-end A288568.P16305115869675649793
-
-/-! ## A288568.P15697063865607205760
-
-`A193967(A229665(n+1))`
--/
-
-namespace A288568.P15697063865607205760
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A193967 (A229665 (n + 1)).toNat
-
-end
-
-end A288568.P15697063865607205760
 
 /-!
 # A288569: Start with n and repeatedly apply the map x -> A087207(x) until we reach 0; a(n) is the number of steps needed, or -1 if 0 is never reached.
@@ -9411,6 +9342,24 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A288579.P6477457881476319126
+
+/-! ## A288579.P15826474495905242956
+
+`filter[A182714(2*n+1), A225183(#)]`
+-/
+
+namespace A288579.P15826474495905242956
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A182714 (2 * n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => A225183 (f1 j).toNat = 1) n)
+
+end
+
+end A288579.P15826474495905242956
 
 /-!
 # A288581: a(0)=1, a(1)=0; thereafter a(n) = 2^Fibonacci(n-1)*a(n-1) + a(n-2).

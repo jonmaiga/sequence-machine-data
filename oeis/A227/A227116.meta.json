@@ -1,5 +1,5 @@
 {
-  "description": "Given an equilateral triangular grid with side n, containing n(n+1)/2 points, a(n) is the minimal number of points to be removed from the grid, so that, if 3 of the remaining points are chosen, they do not form an equilateral triangle with sides parallel to the grid.",
+  "description": "Given an equilateral triangular grid with side n, containing n(n+1)/2 points, a(n) is the minimum number of points to be removed from the grid, so that, if 3 of the remaining points are chosen, they do not form an equilateral triangle with sides parallel to the grid.",
   "id": "A227116",
   "mentions": [
     "A152125",

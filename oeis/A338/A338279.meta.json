@@ -1,14 +1,16 @@
 {
   "description": "Number of 3-uniform 2-regular hypergraphs on 3n unlabeled nodes.",
   "id": "A338279",
-  "mentions": [],
+  "mentions": [
+    "A000421"
+  ],
   "tags": [
-    "more",
+    "formulas",
     "nonn"
   ],
   "terms": {
     "offset": 1,
-    "size": 6,
+    "size": 22,
     "source": "oeis-entry"
   }
 }

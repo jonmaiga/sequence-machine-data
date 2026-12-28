@@ -1,5 +1,5 @@
 {
-  "description": "Minimal number of arcs whose reversal yields a transitive tournament.",
+  "description": "Minimum number of arcs whose reversal yields a transitive tournament.",
   "id": "A003141",
   "mentions": [
     "A001225",

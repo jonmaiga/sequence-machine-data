@@ -2,7 +2,8 @@
   "description": "Decimal expansion of Pi^3/48 + Pi*log(2)^2/4.",
   "id": "A318741",
   "mentions": [
-    "A196877"
+    "A196877",
+    "A399647"
   ],
   "tags": [
     "cons",

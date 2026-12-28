@@ -9,7 +9,6 @@ import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C007
 import Seq.B000.C008
-import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
@@ -23,16 +22,15 @@ import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
-import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C036
-import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C040
+import Seq.B000.C041
 import Seq.B000.C045
 import Seq.B000.C048
 import Seq.B000.C050
@@ -41,7 +39,6 @@ import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C004
 import Seq.B001.C005
-import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
@@ -78,6 +75,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -1250,23 +1248,20 @@ end A202628
 The programs for A202631, there is no canonical definition to state claims against.
 -/
 
-/-! ## A202631.P9739968952401904930
+/-! ## A202631.P2302033511114527513
 
-`A202651(∑[n+3]+1)`
+`A202636((n+1)²+n²)`
 -/
 
-namespace A202631.P9739968952401904930
+namespace A202631.P2302033511114527513
 noncomputable section
 
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 3
-
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A202651 (∑ j ∈ Finset.range (n + 1), f1 j + 1)
+  A202636 ((n + 1) ^ 2 + n ^ 2)
 
 end
 
-end A202631.P9739968952401904930
+end A202631.P2302033511114527513
 
 /-!
 # A202632: Number of nX2 0..3 arrays with adjacent row and column sums unequal.
@@ -1310,24 +1305,6 @@ end
 
 end A202632.P18077653967789013824
 
-/-! ## A202632.P14268392897459782055
-
-`record[gcd(A163351(n), A202636(n+2))]`
--/
-
-namespace A202632.P14268392897459782055
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (A163351 n) (A202636 (n + 2))
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A202632.P14268392897459782055
-
 /-! ## A202632.P13064606418026067895
 
 `record[A202636(C(A326031(n)+1, 2)+2)]`
@@ -1345,24 +1322,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A202632.P13064606418026067895
-
-/-! ## A202632.P16169042335209177909
-
-`record[A202636(n+3)/A075498(n+1)]`
--/
-
-namespace A202632.P16169042335209177909
-noncomputable section
-
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A202636 (n + 3) : ℚ) / (A075498 (n + 1) : ℚ)
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A202632.P16169042335209177909
 
 /-!
 # A202633: Number of nX3 0..3 arrays with adjacent row and column sums unequal.
@@ -1408,21 +1367,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A202634.P8550634754086514637
-
-/-! ## A202634.P362656991441223361
-
-`A202636(A020752(n+1))`
--/
-
-namespace A202634.P362656991441223361
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A202636 (A020752 (n + 1)).toNat
-
-end
-
-end A202634.P362656991441223361
 
 /-!
 # A202635: Number of n X 5 0..3 arrays with adjacent row and column sums unequal.
@@ -2634,23 +2578,20 @@ end A202648.P8638793104262589508
 The programs for A202649, there is no canonical definition to state claims against.
 -/
 
-/-! ## A202649.P15821288638422798479
+/-! ## A202649.P16813530727318406095
 
-`A202651(∑[n+2])`
+`A202931(A001844(n))`
 -/
 
-namespace A202649.P15821288638422798479
+namespace A202649.P16813530727318406095
 noncomputable section
 
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 2
-
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A202651 (∑ j ∈ Finset.range (n + 1), f1 j)
+  A202931 (A001844 n).toNat
 
 end
 
-end A202649.P15821288638422798479
+end A202649.P16813530727318406095
 
 /-!
 # A202651: Table read by downward antidiagonals: T(n,k) is the number of n X n 0..k arrays with no row or column sum equal to the previous one.
@@ -2873,20 +2814,23 @@ end A202654
 The programs for A202655, there is no canonical definition to state claims against.
 -/
 
-/-! ## A202655.P7445929158229853441
+/-! ## A202655.P16204305277612816079
 
-`A356874(C(n!, 3))`
+`∑[A400627(n!)]`
 -/
 
-namespace A202655.P7445929158229853441
+namespace A202655.P16204305277612816079
 noncomputable section
 
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A400627 (Nat.factorial n)
+
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A356874 (Nat.choose (Nat.factorial n) 3)
+  ∑ j ∈ Finset.range (n + 1), f1 j
 
 end
 
-end A202655.P7445929158229853441
+end A202655.P16204305277612816079
 
 /-!
 # A202656: Number of ways to place 5 nonattacking semi-queens on an n X n board.
@@ -3900,24 +3844,6 @@ end
 
 end A202681.P5683819939726060898
 
-/-! ## A202681.P12449252305262880717
-
-`record[A202686(n+4)/A107873(n)]`
--/
-
-namespace A202681.P12449252305262880717
-noncomputable section
-
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A202686 (n + 4) : ℚ) / (A107873 n : ℚ)
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A202681.P12449252305262880717
-
 /-!
 # A202682: Number of nX4 0..3 arrays with row sums equal and column sums equal.
 
@@ -4017,20 +3943,20 @@ end A202684.P13023860521183508367
 The programs for A202685, there is no canonical definition to state claims against.
 -/
 
-/-! ## A202685.P10077237617351263845
+/-! ## A202685.P9988142133796477095
 
-`2*(1+A172737(n+1))`
+`A202686(A374008(n+1))`
 -/
 
-namespace A202685.P10077237617351263845
+namespace A202685.P9988142133796477095
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  2 * (1 + A172737 (n + 1))
+  A202686 (A374008 (n + 1)).toNat
 
 end
 
-end A202685.P10077237617351263845
+end A202685.P9988142133796477095
 
 /-!
 # A202686: T(n,k)=Number of nXk 0..3 arrays with row sums equal and column sums equal.
@@ -4118,51 +4044,6 @@ end A202686.P10194636204851825914
 
 The programs for A202687, there is no canonical definition to state claims against.
 -/
-
-/-! ## A202687.P1056666084786511286
-
-`A028326(n)/2*A327105(A233543(n+1))`
--/
-
-namespace A202687.P1056666084786511286
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A028326 n : ℚ) / 2 * (A327105 (A233543 (n + 1)).toNat : ℚ)
-
-end
-
-end A202687.P1056666084786511286
-
-/-! ## A202687.P15837321169432920427
-
-`ceil(A124927(n)/2)*A327105(A233543(n+1))`
--/
-
-namespace A202687.P15837321169432920427
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈(A124927 n : ℚ) / 2⌉ * A327105 (A233543 (n + 1)).toNat
-
-end
-
-end A202687.P15837321169432920427
-
-/-! ## A202687.P16984075626830349559
-
-`ceil(A134058(n)/2)*A327105(A233543(n+1))`
--/
-
-namespace A202687.P16984075626830349559
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈(A134058 n : ℚ) / 2⌉ * A327105 (A233543 (n + 1)).toNat
-
-end
-
-end A202687.P16984075626830349559
 
 /-! ## A202687.P13375928526925446922
 

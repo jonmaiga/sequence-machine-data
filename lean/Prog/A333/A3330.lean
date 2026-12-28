@@ -21,12 +21,9 @@ import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C024
 import Seq.B000.C025
-import Seq.B000.C028
 import Seq.B000.C029
-import Seq.B000.C033
 import Seq.B000.C034
-import Seq.B000.C037
-import Seq.B000.C040
+import Seq.B000.C038
 import Seq.B000.C041
 import Seq.B000.C043
 import Seq.B000.C046
@@ -41,11 +38,13 @@ import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
+import Seq.B001.C008
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C001
+import Seq.B002.C003
 import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C001
@@ -57,7 +56,6 @@ import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
-import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B006.C002
@@ -228,21 +226,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A333001.P8506644015309001877
-
-/-! ## A333001.P12633855127598308540
-
-`A125005(A115569(n+2))+A073934(n+1)`
--/
-
-namespace A333001.P12633855127598308540
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A125005 (A115569 (n + 2)).toNat + A073934 (n + 1)
-
-end
-
-end A333001.P12633855127598308540
 
 /-! ## A333001.P2920218842189163391
 
@@ -574,6 +557,21 @@ end
 
 end A333008.P17893261936232926459
 
+/-! ## A333008.P5520950350993669405
+
+`A018851(A333007(n+1))`
+-/
+
+namespace A333008.P5520950350993669405
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A018851 (A333007 (n + 1)).toNat
+
+end
+
+end A333008.P5520950350993669405
+
 /-!
 # A333009: Successive differences of A333008 (square roots of perfect squares that are the sum of two nonzero pentagonal numbers).
 
@@ -670,24 +668,6 @@ end A333009.P8658191886754848740
 The programs for A333012, there is no canonical definition to state claims against.
 -/
 
-/-! ## A333012.P13338413898553797222
-
-`filter[A064826(n+1), A179775(#)]`
--/
-
-namespace A333012.P13338413898553797222
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A064826 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => A179775 (f1 j).toNat = 1) n)
-
-end
-
-end A333012.P13338413898553797222
-
 /-! ## A333012.P7948558422814349801
 
 `A064826(A120450(n+1)+A082217(n+1))`
@@ -702,6 +682,24 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A333012.P7948558422814349801
+
+/-! ## A333012.P11080791027351683871
+
+`filter[A064826(n+1), A141474(#)]`
+-/
+
+namespace A333012.P11080791027351683871
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A064826 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => A141474 (f1 j).toNat = 1) n)
+
+end
+
+end A333012.P11080791027351683871
 
 /-!
 # A333016: Smallest palindromic number >= 2^n.
@@ -1517,48 +1515,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A333029.P15857898637754856976
-
-/-!
-# A333031: Number of vertices in an equilateral triangle "frame" of size n (see Comments in A328526 for definition).
-
-The programs for A333031, there is no canonical definition to state claims against.
--/
-
-/-! ## A333031.P5141068731359219983
-
-`lcm(A320843(n), A335126(A054556(n+1)))`
--/
-
-namespace A333031.P5141068731359219983
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.lcm (A320843 n) (A335126 (A054556 (n + 1)).toNat)
-
-end
-
-end A333031.P5141068731359219983
-
-/-!
-# A333032: Number of triangular regions in an equilateral triangular "frame" of size n (see Comments in A328526 for definition).
-
-The programs for A333032, there is no canonical definition to state claims against.
--/
-
-/-! ## A333032.P13734936900273451685
-
-`A341257(A285738(n+1))`
--/
-
-namespace A333032.P13734936900273451685
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A341257 (A285738 (n + 1)).toNat
-
-end
-
-end A333032.P13734936900273451685
 
 /-!
 # A333033: Number of quadrilateral regions in an equilateral triangular "frame" of size n (see Comments in A328526 for definition).
@@ -3004,24 +2960,6 @@ end A333047.P16530762755183878149
 The programs for A333048, there is no canonical definition to state claims against.
 -/
 
-/-! ## A333048.P6255846341535878115
-
-`∑{d}[A154122(A181950(n+1)), #]`
--/
-
-namespace A333048.P6255846341535878115
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A154122 (A181950 (n + 1)).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f1 n).natAbs, d
-
-end
-
-end A333048.P6255846341535878115
-
 /-! ## A333048.P58067458434788884
 
 `A132468(A132467(n))+A132371(n+1)`
@@ -4233,6 +4171,21 @@ end
 
 end A333069.P13720020796889209186
 
+/-! ## A333069.P14660546816446937033
+
+`A033862(A249561(n))`
+-/
+
+namespace A333069.P14660546816446937033
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A033862 (A249561 n).toNat
+
+end
+
+end A333069.P14660546816446937033
+
 /-!
 # A333070: Total number of nodes summed over all lattice paths from (0,0) to (n,0) that do not go below the x-axis, and at (x,y) only allow steps (1,v) with v in {-1,0,1,...,y+1}.
 
@@ -4858,57 +4811,6 @@ end
 end A333082.P14631620121141376628
 
 /-!
-# A333083: Number of permutations sigma of [n] such that all values k * sigma(k) for 1 <= k <= n are pairwise distinct.
-
-The programs for A333083, there is no canonical definition to state claims against.
--/
-
-/-! ## A333083.P13878348128205379499
-
-`2*A358558(A077643(n))+1`
--/
-
-namespace A333083.P13878348128205379499
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  2 * A358558 (A077643 n).toNat + 1
-
-end
-
-end A333083.P13878348128205379499
-
-/-! ## A333083.P928553845017177112
-
-`2*A358558(A079580(n))+1`
--/
-
-namespace A333083.P928553845017177112
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  2 * A358558 (A079580 n).toNat + 1
-
-end
-
-end A333083.P928553845017177112
-
-/-! ## A333083.P414872161156531232
-
-`2*A358558(A097332(n))+1`
--/
-
-namespace A333083.P414872161156531232
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  2 * A358558 (A097332 n).toNat + 1
-
-end
-
-end A333083.P414872161156531232
-
-/-!
 # A333084: a(n) equals the smallest Sophie Germain prime q such that pi_(p,2p+1)(q,10,(1,3)) - pi_(p,2p+1)(q,10,(3,1)) = n, where pi_(p,2p+1)(q,10,(b,c)) equals the number of Sophie Germain primes A005384(i) such A005384(i) <= q and (A005384(i),A005384(i+1)) == (b,c) (mod 10).
 
 The programs for A333084, there is no canonical definition to state claims against.
@@ -5358,6 +5260,24 @@ end A333093.P18309793033733447501
 The programs for A333094, there is no canonical definition to state claims against.
 -/
 
+/-! ## A333094.P3456709344399568077
+
+`A122897(4*∑[n])`
+-/
+
+namespace A333094.P3456709344399568077
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A122897 (4 * (∑ j ∈ Finset.range (n + 1), f1 j))
+
+end
+
+end A333094.P3456709344399568077
+
 /-! ## A333094.P14610708804992350980
 
 `A091491(A062728(n))`
@@ -5504,6 +5424,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A333096.P6314853825648216709
+
+/-! ## A333096.P15039859786538585753
+
+`A122897(A062728(n))`
+-/
+
+namespace A333096.P15039859786538585753
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A122897 (A062728 n).toNat
+
+end
+
+end A333096.P15039859786538585753
 
 /-! ## A333096.P190853237512999582
 

@@ -1,0 +1,21 @@
+{
+  "description": "Number of subsets of {1..n} such that no nonempty subset has a product that is a perfect square.",
+  "id": "A403715",
+  "mentions": [
+    "A000720",
+    "A089887",
+    "A307984",
+    "A307998",
+    "A370582",
+    "A370583"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 46,
+    "source": "joeis"
+  }
+}

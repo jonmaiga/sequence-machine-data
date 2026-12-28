@@ -17,21 +17,21 @@ import Seq.B000.C016
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
-import Seq.B000.C022
+import Seq.B000.C023
 import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
+import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C037
 import Seq.B000.C038
-import Seq.B000.C040
 import Seq.B000.C041
-import Seq.B000.C042
+import Seq.B000.C043
 import Seq.B000.C045
-import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C050
 import Seq.B000.C051
 import Seq.B001.C000
@@ -61,6 +61,7 @@ import Seq.B005.C001
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B007.C000
+import Seq.B007.C001
 import Seq.B008.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
@@ -1135,27 +1136,6 @@ end
 
 end A197122.P12516740723588329155
 
-/-! ## A197122.P6146354911980290397
-
-`A035451(lt[A151813(n), A246815(n)])`
--/
-
-namespace A197122.P6146354911980290397
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A151813 n
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A246815 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A035451 (SequenceMachineLib.nth (fun j => f1 j < f2 j) n)
-
-end
-
-end A197122.P6146354911980290397
-
 /-! ## A197122.P5514844025844611024
 
 `A102572(A390944(n+4))+A097851(n)`
@@ -1248,6 +1228,29 @@ namespace A197125
 /-- `∩[A062726(n+1), A197039(n+1)]` -/
 def P2736420291288917030.Spec : Prop :=
   ∀ n, (P2736420291288917030.a n : ℤ) = A197125 (n + 1)
+
+end A197125
+
+/-! ## A197125.P12323710348379191304
+
+`A062279(A197129(n+1))`
+-/
+
+namespace A197125.P12323710348379191304
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A062279 (A197129 (n + 1)).toNat
+
+end
+
+end A197125.P12323710348379191304
+
+namespace A197125
+
+/-- `A062279(A197129(n+1))` -/
+def P12323710348379191304.Spec : Prop :=
+  ∀ n, P12323710348379191304.a n = A197125 (n + 1)
 
 end A197125
 
@@ -1687,21 +1690,6 @@ end
 
 end A197132.P14940276341990504905
 
-/-! ## A197132.P246106783750038838
-
-`A320237(n)+A108339(A000932(n))`
--/
-
-namespace A197132.P246106783750038838
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A320237 n + A108339 (A000932 n).toNat
-
-end
-
-end A197132.P246106783750038838
-
 /-!
 # A197156: Number of free poly-[3^3.4^2]-tiles (polyhouses) (holes allowed) with n cells.
 
@@ -2073,21 +2061,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A197167.P17542026512748546187
-
-/-! ## A197167.P4050198900976830591
-
-`A212619(A046937(n))+A196982(n+1)`
--/
-
-namespace A197167.P4050198900976830591
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A212619 (A046937 n).toNat + A196982 (n + 1)
-
-end
-
-end A197167.P4050198900976830591
 
 /-!
 # A197168: Number of 2 X 2 integer matrices with elements from {1,...,n} whose determinant is 2.
@@ -2946,28 +2919,6 @@ end A197186.P8478366490749218665
 The programs for A197187, there is no canonical definition to state claims against.
 -/
 
-/-! ## A197187.P18246675574917544849
-
-`∩[A177000(n+1), A368728(n+1)]`
--/
-
-namespace A197187.P18246675574917544849
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A177000 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A368728 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A197187.P18246675574917544849
-
 /-! ## A197187.P18365803760364319927
 
 `A000040(lt[A000700(n), A066086(2*n+1)])`
@@ -3048,6 +2999,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A197187.P6962165395927690175
+
+/-! ## A197187.P6032567751765122886
+
+`eq[A016376(n), A036997(n+1)]`
+-/
+
+namespace A197187.P6032567751765122886
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A016376 n
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A036997 (n + 1)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
+
+end
+
+end A197187.P6032567751765122886
 
 /-!
 # A197188: The Riemann primes of the psi type and index 4.
@@ -4397,24 +4369,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A197195.P3779286723592099667
-
-/-! ## A197195.P870746210278491814
-
-`∑{digits}[n, A197199(A001844(#))]`
--/
-
-namespace A197195.P870746210278491814
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((SequenceMachineLib.digits10 (f1 n)).map fun (x : ℕ) => A197199 (A001844 x).toNat).sum
-
-end
-
-end A197195.P870746210278491814
 
 /-! ## A197195.P9967351723246414328
 

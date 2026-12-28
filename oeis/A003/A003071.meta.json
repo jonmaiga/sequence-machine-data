@@ -1,5 +1,5 @@
 {
-  "description": "Sorting numbers: maximal number of comparisons for sorting n elements by list merging.",
+  "description": "Sorting numbers: maximum number of comparisons for sorting n elements by list merging.",
   "id": "A003071",
   "mentions": [
     "A000120",

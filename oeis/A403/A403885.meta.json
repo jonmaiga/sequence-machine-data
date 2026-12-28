@@ -1,0 +1,20 @@
+{
+  "description": "Expansion of G(x^2)*H(x^7), where G(x) = Product_{k>=0} 1/((1 - x^(5*k+1))*(1 - x^(5*k+4))) and H(x) = Product_{k>=0} 1/((1 - x^(5*k+2))*(1 - x^(5*k+3))) are the Rogers-Ramanujan functions.",
+  "id": "A403885",
+  "mentions": [
+    "A003106",
+    "A003114",
+    "A113297",
+    "A403884"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 71,
+    "source": "oeis-bfile"
+  }
+}

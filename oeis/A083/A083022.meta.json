@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that 4*n^2 - 3 is prime.",
+  "description": "Numbers k such that 4*k^2 - 3 is prime.",
   "id": "A083022",
   "mentions": [
     "A028873",

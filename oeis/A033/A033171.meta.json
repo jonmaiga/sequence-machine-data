@@ -1,7 +1,9 @@
 {
   "description": "Number of days in n years (n=4 is the first leap year).",
   "id": "A033171",
-  "mentions": [],
+  "mentions": [
+    "A033174"
+  ],
   "tags": [
     "easy",
     "formulas",
@@ -9,7 +11,7 @@
   ],
   "terms": {
     "offset": 1,
-    "size": 38,
-    "source": "joeis"
+    "size": 44,
+    "source": "oeis-bfile"
   }
 }

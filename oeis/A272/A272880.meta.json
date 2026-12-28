@@ -1,5 +1,5 @@
 {
-  "description": "Number of integers in [prime(n), 2*prime(n)] with maximal number of divisors.",
+  "description": "Number of integers in [prime(n), 2*prime(n)] with the maximum number of divisors.",
   "id": "A272880",
   "mentions": [
     "A272771",

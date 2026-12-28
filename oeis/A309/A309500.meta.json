@@ -1,5 +1,5 @@
 {
-  "description": "The minimal number of steps to return to the origin for a self-avoiding walk with step-length n on a 2D plane where at each step the walk must go to an unvisited point with integer coordinates as close as possible to the origin.",
+  "description": "The minimum number of steps to return to the origin for a self-avoiding walk with step-length n on a 2D plane where at each step the walk must go to an unvisited point with integer coordinates as close as possible to the origin.",
   "id": "A309500",
   "mentions": [
     "A009000",

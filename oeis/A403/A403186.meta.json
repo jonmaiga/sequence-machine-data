@@ -1,0 +1,22 @@
+{
+  "description": "Number of divisors of (5^n - 3^n)/2.",
+  "id": "A403186",
+  "mentions": [
+    "A000005",
+    "A005059",
+    "A398834",
+    "A402189",
+    "A403187",
+    "A403188",
+    "A403189"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 61,
+    "source": "joeis"
+  }
+}

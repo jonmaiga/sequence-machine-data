@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of points that can be placed on an n X n square grid so that no four of them are vertices of a square with any orientation.",
+  "description": "Maximum number of points that can be placed on an n X n square grid so that no four of them are vertices of a square with any orientation.",
   "id": "A240443",
   "mentions": [
     "A227133",

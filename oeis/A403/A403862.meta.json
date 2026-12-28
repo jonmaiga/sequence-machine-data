@@ -1,0 +1,22 @@
+{
+  "description": "a(n) = s(n) - rad(s(n)), where s = A001694 and rad = A007947.",
+  "id": "A403862",
+  "mentions": [
+    "A001221",
+    "A001694",
+    "A007947",
+    "A246547",
+    "A272619",
+    "A286708",
+    "A360543"
+  ],
+  "tags": [
+    "easy",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 56,
+    "source": "oeis-bfile"
+  }
+}

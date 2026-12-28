@@ -12,27 +12,29 @@ import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C017
-import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
-import Seq.B000.C022
 import Seq.B000.C023
-import Seq.B000.C027
+import Seq.B000.C028
 import Seq.B000.C029
+import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C035
+import Seq.B000.C036
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C043
 import Seq.B000.C047
+import Seq.B000.C048
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
+import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C009
 import Seq.B001.C010
@@ -44,7 +46,7 @@ import Seq.B002.C006
 import Seq.B003.C000
 import Seq.B003.C002
 import Seq.B003.C003
-import Seq.B003.C004
+import Seq.B003.C005
 import Seq.B004.C002
 import Seq.B005.C000
 import Seq.B007.C000
@@ -2371,21 +2373,6 @@ end A030844
 The programs for A030845, there is no canonical definition to state claims against.
 -/
 
-/-! ## A030845.P6439565181904481356
-
-`or(A030817(n+1), A319759(A008740(n)))`
--/
-
-namespace A030845.P6439565181904481356
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (A030817 (n + 1)) (A319759 (A008740 n).toNat)
-
-end
-
-end A030845.P6439565181904481356
-
 /-! ## A030845.P11903174819730292776
 
 `∑[A029922(Δ[n!*∑[1/n!]])]`
@@ -4308,6 +4295,29 @@ def P2216531701050462465.Spec : Prop :=
 theorem P2216531701050462465.correct : P2216531701050462465.Spec := by
   intro n
   simp only [A030888, Nat.add_sub_cancel]
+
+end A030888
+
+/-! ## A030888.P12582360832512340914
+
+`A222212((n+1)*a(n-1))` with `a(0)=2`
+-/
+
+namespace A030888.P12582360832512340914
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [2] fun n a =>
+  A222212 ((n + 1 : ℤ) * a (n - 1)).toNat
+
+end
+
+end A030888.P12582360832512340914
+
+namespace A030888
+
+/-- `A222212((n+1)*a(n-1))` -/
+def P12582360832512340914.Spec : Prop :=
+  ∀ n, P12582360832512340914.a n = A030888 (n + 1)
 
 end A030888
 

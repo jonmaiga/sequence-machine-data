@@ -1,5 +1,5 @@
 {
-  "description": "Triangle, read by rows, of the coefficients of [x^k] in G100224(x)^n such that the row sums are 2^n-1 for n>0, where G100224(x) is the g.f. of A100224.",
+  "description": "Triangle read by rows: T(n,k) = [x^k] F(x)^n for 0 <= k <= n, where F(x) is the g.f. of A100223. Row sums are 2^n-1 for n > 0.",
   "id": "A100224",
   "mentions": [
     "A001610",
@@ -17,6 +17,6 @@
   "terms": {
     "offset": 0,
     "size": 66,
-    "source": "oeis-entry"
+    "source": "joeis"
   }
 }

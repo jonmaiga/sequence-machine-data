@@ -1,0 +1,17 @@
+{
+  "description": "Number of permutations of [n] in which the smallest and largest elements of every cycle are at maximal cyclic distance from each other.",
+  "id": "A403179",
+  "mentions": [
+    "A000085",
+    "A255432"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 25,
+    "source": "oeis-entry"
+  }
+}

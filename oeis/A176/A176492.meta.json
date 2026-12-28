@@ -1,5 +1,5 @@
 {
-  "description": "Triangle T(n,k) = A176492(n,k) + A008292(n+1,k+1) - 1 read along rows 0<=k<=n.",
+  "description": "Triangle T(n,k) = A176491(n,k) + A008292(n+1,k+1) - 1 read along rows 0<=k<=n.",
   "id": "A176492",
   "mentions": [
     "A007318",
@@ -16,6 +16,6 @@
   "terms": {
     "offset": 0,
     "size": 49,
-    "source": "oeis-entry"
+    "source": "joeis"
   }
 }

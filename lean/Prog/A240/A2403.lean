@@ -11,18 +11,17 @@ import Seq.B000.C007
 import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
-import Seq.B000.C012
+import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C023
-import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C033
+import Seq.B000.C034
 import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C050
 import Seq.B001.C001
-import Seq.B001.C002
 import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C007
@@ -45,7 +44,6 @@ import Seq.B004.C001
 import Seq.B004.C002
 import Seq.B004.C003
 import Seq.B005.C000
-import Seq.B005.C002
 import Seq.B007.C000
 import Seq.B008.C000
 import Seq.B010.C000
@@ -59,6 +57,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -67,8 +66,8 @@ import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
+import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
@@ -429,6 +428,21 @@ end
 
 end A240305.P10194306485526324904
 
+/-! ## A240305.P9247348922429908158
+
+`A000041(n)-(A240309(n)+A239964(n))`
+-/
+
+namespace A240305.P9247348922429908158
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000041 n - (A240309 n + A239964 n)
+
+end
+
+end A240305.P9247348922429908158
+
 /-! ## A240305.P1895936287426458489
 
 `A000041(n)-A240308(n)`
@@ -443,21 +457,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A240305.P1895936287426458489
-
-/-! ## A240305.P6205689584154890554
-
-`A213598(n)-A240308(n)`
--/
-
-namespace A240305.P6205689584154890554
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A213598 n - A240308 n
-
-end
-
-end A240305.P6205689584154890554
 
 /-! ## A240305.P15210562966897558597
 
@@ -491,6 +490,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A240305.P15161110540516575858
+
+/-! ## A240305.P4785136319248853114
+
+`A240309(n)+A240306(n)-A240308(n)`
+-/
+
+namespace A240305.P4785136319248853114
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A240309 n + A240306 n - A240308 n
+
+end
+
+end A240305.P4785136319248853114
 
 /-!
 # A240306: Number of partitions p of n such that (maximal multiplicity of the parts of p) <= (number of distinct parts of p).
@@ -528,21 +542,6 @@ end
 
 end A240306.P17598838246687651467
 
-/-! ## A240306.P7095951075509993506
-
-`A213598(n)-A240309(n)`
--/
-
-namespace A240306.P7095951075509993506
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A213598 n - A240309 n
-
-end
-
-end A240306.P7095951075509993506
-
 /-! ## A240306.P9706797296141832704
 
 `sqrt(A001255(n))-A240309(n)`
@@ -575,6 +574,36 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A240306.P108597510844977124
+
+/-! ## A240306.P465019436084604477
+
+`A239964(n)+A000041(n)-A240308(n)`
+-/
+
+namespace A240306.P465019436084604477
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A239964 n + A000041 n - A240308 n
+
+end
+
+end A240306.P465019436084604477
+
+/-! ## A240306.P1737429741380487453
+
+`A240308(n)+A240305(n)-A240309(n)`
+-/
+
+namespace A240306.P1737429741380487453
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A240308 n + A240305 n - A240309 n
+
+end
+
+end A240306.P1737429741380487453
 
 /-!
 # A240308: Number of partitions p of n such that (maximal multiplicity of the parts of p) >= (number of distinct parts of p).
@@ -612,21 +641,6 @@ end
 
 end A240308.P5576121199396626355
 
-/-! ## A240308.P924672567080264587
-
-`A213598(n)-A240305(n)`
--/
-
-namespace A240308.P924672567080264587
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A213598 n - A240305 n
-
-end
-
-end A240308.P924672567080264587
-
 /-! ## A240308.P4622383221681575616
 
 `sqrt(A001255(n))-A240305(n)`
@@ -659,6 +673,36 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A240308.P2253278007081470856
+
+/-! ## A240308.P12042085005083470198
+
+`A239964(n)+A000041(n)-A240306(n)`
+-/
+
+namespace A240308.P12042085005083470198
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A239964 n + A000041 n - A240306 n
+
+end
+
+end A240308.P12042085005083470198
+
+/-! ## A240308.P12902495970310596434
+
+`A240309(n)+A240306(n)-A240305(n)`
+-/
+
+namespace A240308.P12902495970310596434
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A240309 n + A240306 n - A240305 n
+
+end
+
+end A240308.P12902495970310596434
 
 /-!
 # A240309: Number of partitions p of n such that (maximal multiplicity of the parts of p) > (number of distinct parts of p).
@@ -696,21 +740,6 @@ end
 
 end A240309.P9424821070617907220
 
-/-! ## A240309.P5720346144829579110
-
-`A213598(n)-A240306(n)`
--/
-
-namespace A240309.P5720346144829579110
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A213598 n - A240306 n
-
-end
-
-end A240309.P5720346144829579110
-
 /-! ## A240309.P13619524767102893647
 
 `sqrt(A001255(n))-A240306(n)`
@@ -743,6 +772,36 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A240309.P12592449517931892023
+
+/-! ## A240309.P10613231438647015803
+
+`A000041(n)-(A240305(n)+A239964(n))`
+-/
+
+namespace A240309.P10613231438647015803
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000041 n - (A240305 n + A239964 n)
+
+end
+
+end A240309.P10613231438647015803
+
+/-! ## A240309.P14650540317990086529
+
+`A240308(n)+A240305(n)-A240306(n)`
+-/
+
+namespace A240309.P14650540317990086529
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A240308 n + A240305 n - A240306 n
+
+end
+
+end A240309.P14650540317990086529
 
 /-!
 # A240310: Number of partitions p of n such that (maximal multiplicity of the parts of p) < (maximal part of p).
@@ -780,21 +839,6 @@ end
 
 end A240310.P9486686353167046524
 
-/-! ## A240310.P13591956872381442307
-
-`A213598(n)-A240313(n)`
--/
-
-namespace A240310.P13591956872381442307
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A213598 n - A240313 n
-
-end
-
-end A240310.P13591956872381442307
-
 /-! ## A240310.P13692396836939261684
 
 `sqrt(A001255(n))-A240313(n)`
@@ -827,6 +871,36 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A240310.P11975743515943425667
+
+/-! ## A240310.P11375012696724191372
+
+`A000041(n)-(A240314(n)+A240312(n))`
+-/
+
+namespace A240310.P11375012696724191372
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000041 n - (A240314 n + A240312 n)
+
+end
+
+end A240310.P11375012696724191372
+
+/-! ## A240310.P17125197264556888948
+
+`A240314(n)+A240311(n)-A240313(n)`
+-/
+
+namespace A240310.P17125197264556888948
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A240314 n + A240311 n - A240313 n
+
+end
+
+end A240310.P17125197264556888948
 
 /-!
 # A240311: Number of partitions p of n such that (maximal multiplicity of the parts of p) <= (maximal part of p).
@@ -864,21 +938,6 @@ end
 
 end A240311.P1157629462758906588
 
-/-! ## A240311.P2527114181724688464
-
-`A213598(n)-A240314(n)`
--/
-
-namespace A240311.P2527114181724688464
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A213598 n - A240314 n
-
-end
-
-end A240311.P2527114181724688464
-
 /-! ## A240311.P11218026873431003012
 
 `sqrt(A001255(n))-A240314(n)`
@@ -911,6 +970,36 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A240311.P1900925027986628668
+
+/-! ## A240311.P2386496697434623348
+
+`A240312(n)+A000041(n)-A240313(n)`
+-/
+
+namespace A240311.P2386496697434623348
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A240312 n + A000041 n - A240313 n
+
+end
+
+end A240311.P2386496697434623348
+
+/-! ## A240311.P1226739776141103761
+
+`A240313(n)+A240310(n)-A240314(n)`
+-/
+
+namespace A240311.P1226739776141103761
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A240313 n + A240310 n - A240314 n
+
+end
+
+end A240311.P1226739776141103761
 
 /-!
 # A240312: Number of partitions p of n such that (maximal multiplicity of the parts of p) = (maximal part of p).
@@ -1089,6 +1178,51 @@ end
 
 end A240313.P11595040124146391558
 
+/-! ## A240313.P6024713549708203831
+
+`A000041(n)-A240310(n)`
+-/
+
+namespace A240313.P6024713549708203831
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000041 n - A240310 n
+
+end
+
+end A240313.P6024713549708203831
+
+/-! ## A240313.P2984765802205659376
+
+`A240312(n)+A000041(n)-A240311(n)`
+-/
+
+namespace A240313.P2984765802205659376
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A240312 n + A000041 n - A240311 n
+
+end
+
+end A240313.P2984765802205659376
+
+/-! ## A240313.P12647379059937744647
+
+`A240314(n)+A240311(n)-A240310(n)`
+-/
+
+namespace A240313.P12647379059937744647
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A240314 n + A240311 n - A240310 n
+
+end
+
+end A240313.P12647379059937744647
+
 /-!
 # A240314: Number of partitions p of n such that (maximal multiplicity of the parts of p) > (maximal part of p).
 
@@ -1125,21 +1259,6 @@ end
 
 end A240314.P17477445067627268165
 
-/-! ## A240314.P5348882057722947284
-
-`A213598(n)-A240311(n)`
--/
-
-namespace A240314.P5348882057722947284
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A213598 n - A240311 n
-
-end
-
-end A240314.P5348882057722947284
-
 /-! ## A240314.P14031713676541436330
 
 `sqrt(A001255(n))-A240311(n)`
@@ -1172,6 +1291,36 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A240314.P12753293585864586424
+
+/-! ## A240314.P10903114715555214194
+
+`A000041(n)-(A240312(n)+A240310(n))`
+-/
+
+namespace A240314.P10903114715555214194
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000041 n - (A240312 n + A240310 n)
+
+end
+
+end A240314.P10903114715555214194
+
+/-! ## A240314.P17340019588771917954
+
+`A240313(n)+A240310(n)-A240311(n)`
+-/
+
+namespace A240314.P17340019588771917954
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A240313 n + A240310 n - A240311 n
+
+end
+
+end A240314.P17340019588771917954
 
 /-!
 # A240315: Triangular array read by rows: T(n,k) is the number of compositions of n into exactly k parts in which no part is unique (each part occurs at least twice).
@@ -1750,20 +1899,20 @@ end A240328.P15495143358016551497
 The programs for A240329, there is no canonical definition to state claims against.
 -/
 
-/-! ## A240329.P7610665275739001054
+/-! ## A240329.P1270231808765435710
 
-`A015342(A313803(3*(n+1))+A008590(2*n))`
+`A240352(A055644(n))`
 -/
 
-namespace A240329.P7610665275739001054
+namespace A240329.P1270231808765435710
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A015342 (A313803 (3 * (n + 1)) + A008590 (2 * n)).toNat
+  A240352 (A055644 n).toNat
 
 end
 
-end A240329.P7610665275739001054
+end A240329.P1270231808765435710
 
 /-!
 # A240330: Inverse of 43rd cyclotomic polynomial.
@@ -2903,24 +3052,6 @@ end
 
 end A240365.P16885320757294920655
 
-/-! ## A240365.P16742375026529641011
-
-`record[gcd(A053616(n), A240364(n+2))]`
--/
-
-namespace A240365.P16742375026529641011
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (A053616 n) (A240364 (n + 2))
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A240365.P16742375026529641011
-
 /-! ## A240365.P10588323679976107432
 
 `record[A240364(n+2)/A286899(n+1)]`
@@ -3242,6 +3373,75 @@ namespace A240370
 /-- `eq[A035444(n)+A260728(n)², A260728(n)]` -/
 def P483910561641603605.Spec : Prop :=
   ∀ n, (P483910561641603605.a n : ℤ) = A240370 (n + 1)
+
+end A240370
+
+/-! ## A240370.P1852917997935087071
+
+`and(A086827(n+1), A193304(n+1))`
+-/
+
+namespace A240370.P1852917997935087071
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A086827 (n + 1)) (A193304 (n + 1))
+
+end
+
+end A240370.P1852917997935087071
+
+namespace A240370
+
+/-- `and(A086827(n+1), A193304(n+1))` -/
+def P1852917997935087071.Spec : Prop :=
+  ∀ n, P1852917997935087071.a n = A240370 (n + 1)
+
+end A240370
+
+/-! ## A240370.P9450226317718691572
+
+`and(A058000(n+1), A193304(n+1))`
+-/
+
+namespace A240370.P9450226317718691572
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A058000 (n + 1)) (A193304 (n + 1))
+
+end
+
+end A240370.P9450226317718691572
+
+namespace A240370
+
+/-- `and(A058000(n+1), A193304(n+1))` -/
+def P9450226317718691572.Spec : Prop :=
+  ∀ n, P9450226317718691572.a n = A240370 (n + 1)
+
+end A240370
+
+/-! ## A240370.P5275459448786889764
+
+`A193304(n+1)%A002189(n)`
+-/
+
+namespace A240370.P5275459448786889764
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A193304 (n + 1)) (A002189 n)
+
+end
+
+end A240370.P5275459448786889764
+
+namespace A240370
+
+/-- `A193304(n+1)%A002189(n)` -/
+def P5275459448786889764.Spec : Prop :=
+  ∀ n, P5275459448786889764.a n = A240370 (n + 1)
 
 end A240370
 
@@ -4408,27 +4608,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A240393.P10194505635760146677
-
-/-!
-# A240394: T(n,k)=Number of nXk 0..3 arrays with no element equal to zero plus the sum of elements to its left or one plus the sum of the elements above it or two plus the sum of the elements diagonally to its northwest, modulo 4.
-
-The programs for A240394, there is no canonical definition to state claims against.
--/
-
-/-! ## A240394.P5486154386290576514
-
-`A194914(A008949(n)*A013609(n))`
--/
-
-namespace A240394.P5486154386290576514
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A194914 (A008949 n * A013609 n).toNat
-
-end
-
-end A240394.P5486154386290576514
 
 /-!
 # A240395: Number of 3 X n 0..3 arrays with no element equal to zero plus the sum of elements to its left or one plus the sum of the elements above it or two plus the sum of the elements diagonally to its northwest, modulo 4.

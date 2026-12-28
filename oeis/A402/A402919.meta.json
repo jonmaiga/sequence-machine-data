@@ -1,0 +1,16 @@
+{
+  "description": "Delta sequence for a 2-close Gray code.",
+  "id": "A402919",
+  "mentions": [
+    "A007814",
+    "A217262"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 116,
+    "source": "oeis-bfile"
+  }
+}

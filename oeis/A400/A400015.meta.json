@@ -1,0 +1,18 @@
+{
+  "description": "The smallest term from palindrome chains of length 3 in base 4.",
+  "id": "A400015",
+  "mentions": [
+    "A030103",
+    "A055949",
+    "A173951"
+  ],
+  "tags": [
+    "base",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 29,
+    "source": "joeis"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "description": "Decimal expansion of x>0 satisfying 3*x^2-4*x*cos(x)=-4*sin(x).",
+  "description": "Decimal expansion of x>0 satisfying 3*x^2-4*x*cos(x) = 4*sin(x).",
   "id": "A199783",
   "mentions": [
     "A199597"

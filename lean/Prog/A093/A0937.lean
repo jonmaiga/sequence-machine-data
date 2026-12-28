@@ -24,10 +24,11 @@ import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C032
-import Seq.B000.C035
-import Seq.B000.C037
+import Seq.B000.C033
+import Seq.B000.C036
+import Seq.B000.C038
 import Seq.B000.C041
-import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C050
 import Seq.B001.C000
@@ -45,8 +46,8 @@ import Seq.B002.C001
 import Seq.B002.C003
 import Seq.B002.C006
 import Seq.B002.C007
-import Seq.B003.C000
 import Seq.B003.C001
+import Seq.B003.C002
 import Seq.B003.C004
 import Seq.B003.C005
 import Seq.B004.C000
@@ -54,6 +55,7 @@ import Seq.B004.C001
 import Seq.B004.C003
 import Seq.B005.C000
 import Seq.B005.C001
+import Seq.B005.C002
 import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
@@ -82,6 +84,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.unfold_simp
@@ -161,6 +164,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A093700.P3640283666024524371
+
+/-! ## A093700.P17643295514227746164
+
+`A056556(A025200(n+2))`
+-/
+
+namespace A093700.P17643295514227746164
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A056556 (A025200 (n + 2)).toNat
+
+end
+
+end A093700.P17643295514227746164
 
 /-!
 # A093701: a(n) = smallest m>a(n-1) such that 1+m*n is prime, a(1) = 1.
@@ -2925,46 +2943,25 @@ end
 end A093741.P16929309119161140170
 
 /-!
-# A093742: Number of prime pairs below 10^n having a difference of 14.
-
-The programs for A093742, there is no canonical definition to state claims against.
--/
-
-/-! ## A093742.P16395142646863639541
-
-`A124348(a(n-2))` with `a(0)=0, a(1)=0, a(2)=7, a(3)=54`
--/
-
-namespace A093742.P16395142646863639541
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0, 0, 7, 54] fun n a =>
-  A124348 (a (n - 2)).toNat
-
-end
-
-end A093742.P16395142646863639541
-
-/-!
 # A093743: Number of prime pairs below 10^n having a difference of 16.
 
 The programs for A093743, there is no canonical definition to state claims against.
 -/
 
-/-! ## A093743.P14844651575694337269
+/-! ## A093743.P346479441847359145
 
-`A172310(A191828(n)-A007843(n))`
+`A383187(A055007(n+1))`
 -/
 
-namespace A093743.P14844651575694337269
+namespace A093743.P346479441847359145
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A172310 (A191828 n - A007843 n).toNat
+  A383187 (A055007 (n + 1)).toNat
 
 end
 
-end A093743.P14844651575694337269
+end A093743.P346479441847359145
 
 /-!
 # A093745: Number of prime pairs below 10^n having a difference of 20.
@@ -3014,23 +3011,20 @@ end A093746.P9620300965815802909
 The programs for A093747, there is no canonical definition to state claims against.
 -/
 
-/-! ## A093747.P4289943619800667433
+/-! ## A093747.P9947127606953702739
 
-`∑[or(15, 5+A326977(a(n-1)+1))]` with `a(0)=0, a(1)=0, a(2)=0`
+`A403176(A026778(n))`
 -/
 
-namespace A093747.P4289943619800667433
+namespace A093747.P9947127606953702739
 noncomputable section
 
-def f1 : ℕ → ℤ := SequenceMachineLib.rec [0, 0, 0] fun n f1 =>
-  Int.lor 15 (5 + A326977 (f1 (n - 1) + 1).toNat)
-
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
+  A403176 (A026778 n).toNat
 
 end
 
-end A093747.P4289943619800667433
+end A093747.P9947127606953702739
 
 /-!
 # A093748: Number of prime pairs below 10^n having a difference of 26.
@@ -3204,42 +3198,6 @@ end
 end A093752.P1036435464035784438
 
 /-!
-# A093759: Denominators of Pi-independent part of even terms in the probability of obtaining an acute triangle by picking three independent uniform points in the unit n-ball.
-
-The programs for A093759, there is no canonical definition to state claims against.
--/
-
-/-! ## A093759.P11568413201452309988
-
-`A000079(n+1)²*A360457(A056336(n+3))`
--/
-
-namespace A093759.P11568413201452309988
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000079 (n + 1) ^ 2 * A360457 (A056336 (n + 3)).toNat
-
-end
-
-end A093759.P11568413201452309988
-
-/-! ## A093759.P13172206311746246908
-
-`A000079(2*(n+1))*A360457(A056336(n+3))`
--/
-
-namespace A093759.P13172206311746246908
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000079 (2 * (n + 1)) * A360457 (A056336 (n + 3)).toNat
-
-end
-
-end A093759.P13172206311746246908
-
-/-!
 # A093762: Numerators of 1-2*HarmonicNumber(n)/(n+1).
 
 The programs for A093762, there is no canonical definition to state claims against.
@@ -3353,21 +3311,6 @@ end
 
 end A093768.P18375671436660873666
 
-/-! ## A093768.P6081375683661097772
-
-`A375126(A226513(n))`
--/
-
-namespace A093768.P6081375683661097772
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A375126 (A226513 n).toNat
-
-end
-
-end A093768.P6081375683661097772
-
 /-!
 # A093769: Hook products of all partitions of 7.
 
@@ -3425,21 +3368,6 @@ end
 
 end A093770.P8164521302773125490
 
-/-! ## A093770.P1429627590902645206
-
-`lcm(A318360(A186769(n)), A394482(n+1))`
--/
-
-namespace A093770.P1429627590902645206
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.lcm (A318360 (A186769 n).toNat) (A394482 (n + 1))
-
-end
-
-end A093770.P1429627590902645206
-
 /-! ## A093770.P2029390037157421778
 
 `A394482(n+1)+A007814(A038547(n+1))`
@@ -3454,6 +3382,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A093770.P2029390037157421778
+
+/-! ## A093770.P4138468645903835354
+
+`A394482(A032555(n+1))`
+-/
+
+namespace A093770.P4138468645903835354
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A394482 (A032555 (n + 1)).toNat
+
+end
+
+end A093770.P4138468645903835354
 
 /-!
 # A093771: Perfect powers for which the exponent is a prime number: solutions to {A052409(x) is prime}.
@@ -4257,21 +4200,6 @@ end
 
 end A093783.P11592351348676508711
 
-/-! ## A093783.P12371557004913535756
-
-`A127391(A339087(2*n+3))+n+1`
--/
-
-namespace A093783.P12371557004913535756
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A127391 (A339087 (2 * n + 3)).toNat + (n + 1 : ℤ)
-
-end
-
-end A093783.P12371557004913535756
-
 /-! ## A093783.P8142138420063087176
 
 `gcd(3, A295665(C(n+1, 3)+n²+2))+n`
@@ -4286,6 +4214,24 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A093783.P8142138420063087176
+
+/-! ## A093783.P16550864708737319848
+
+`A133368(∑[n²])+n`
+-/
+
+namespace A093783.P16550864708737319848
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n ^ 2
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A133368 (∑ j ∈ Finset.range (n + 1), f1 j) + (n : ℤ)
+
+end
+
+end A093783.P16550864708737319848
 
 /-!
 # A093785: Numbers that are divisible by every digit in their Roman numeral representation.
@@ -4474,6 +4420,27 @@ end
 end A093789.P6188252360814525032
 
 /-!
+# A093790: Hook products of all partitions of 11.
+
+The programs for A093790, there is no canonical definition to state claims against.
+-/
+
+/-! ## A093790.P14501251735805342358
+
+`A276338(A402655(n+2))`
+-/
+
+namespace A093790.P14501251735805342358
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A276338 (A402655 (n + 2)).toNat
+
+end
+
+end A093790.P14501251735805342358
+
+/-!
 # A093792: Hook products of all partitions of 13.
 
 The programs for A093792, there is no canonical definition to state claims against.
@@ -4495,7 +4462,7 @@ end
 end A093792.P12673150594058060058
 
 /-!
-# A093793: Numbers n such that 5^n+4^(n-1) is prime.
+# A093793: Numbers k such that 5^k + 4^(k-1) is prime.
 
 The programs for A093793, there is no canonical definition to state claims against.
 -/
@@ -4516,7 +4483,7 @@ end
 end A093793.P5554079211203661340
 
 /-!
-# A093794: Numbers n such that 8^n+7^(n-1) is prime.
+# A093794: Numbers k such that 8^k + 7^(k-1) is prime.
 
 The programs for A093794, there is no canonical definition to state claims against.
 -/
@@ -4674,24 +4641,6 @@ end A093798.P1180592234899753727
 
 The programs for A093799, there is no canonical definition to state claims against.
 -/
-
-/-! ## A093799.P1553075870164821788
-
-`A105340(∑[A304720(4*n+5)]%A129603(3*n+4))`
--/
-
-namespace A093799.P1553075870164821788
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A304720 (4 * n + 5)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A105340 (Int.tmod (∑ j ∈ Finset.range (n + 1), f1 j) (A129603 (3 * n + 4))).toNat
-
-end
-
-end A093799.P1553075870164821788
 
 /-! ## A093799.P13126093792389845249
 

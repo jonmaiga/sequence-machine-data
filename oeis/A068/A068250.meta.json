@@ -1,5 +1,5 @@
 {
-  "description": "1/24 the number of colorings of a 3 X 3 octagonal array with n colors.",
+  "description": "a(n) = 1/24 the number of colorings of a 3 X 3 octagonal array with n colors.",
   "id": "A068250",
   "mentions": [
     "A000332",

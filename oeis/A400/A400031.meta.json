@@ -1,0 +1,21 @@
+{
+  "description": "a(n) = A331859(10^n).",
+  "id": "A400031",
+  "mentions": [
+    "A000796",
+    "A011545",
+    "A331859",
+    "A332045",
+    "A402448"
+  ],
+  "tags": [
+    "base",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 27,
+    "source": "oeis-entry"
+  }
+}

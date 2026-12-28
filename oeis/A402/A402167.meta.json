@@ -1,0 +1,16 @@
+{
+  "description": "Greedy minimal addition Venn diagram: a(n) is the least integer greater than a(n-1) such that all 2^n regions of the Venn diagram of the n questions \"Do one or more elements of the multiset sum to a(k)?\", 1 <= k <= n, can be filled by multisets of positive integers.",
+  "id": "A402167",
+  "mentions": [
+    "A401520"
+  ],
+  "tags": [
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 14,
+    "source": "oeis-entry"
+  }
+}

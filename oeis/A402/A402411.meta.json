@@ -1,0 +1,18 @@
+{
+  "description": "The Beeping Busy Beaver sequence BBB(n): The maximum number of steps that a special n-state Turing machine that has a \"beep state\" can make before its last beep.",
+  "id": "A402411",
+  "mentions": [
+    "A028444",
+    "A060843",
+    "A402412"
+  ],
+  "tags": [
+    "hard",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 4,
+    "source": "oeis-entry"
+  }
+}

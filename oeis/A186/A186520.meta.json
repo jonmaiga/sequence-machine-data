@@ -1,5 +1,5 @@
 {
-  "description": "Number of evaluation schemes for x^n achieving the minimal number of multiplications, and with the maximal number of squarings among the multiplications.",
+  "description": "Number of evaluation schemes for x^n achieving the minimum number of multiplications, and with the maximum number of squarings among the multiplications.",
   "id": "A186520",
   "mentions": [
     "A003313",

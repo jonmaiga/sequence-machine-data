@@ -1,0 +1,19 @@
+{
+  "description": "Number of 5-abundant numbers (A215264) not exceeding 10^n.",
+  "id": "A403732",
+  "mentions": [
+    "A215264",
+    "A302992",
+    "A403730",
+    "A403731"
+  ],
+  "tags": [
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 9,
+    "size": 8,
+    "source": "oeis-entry"
+  }
+}

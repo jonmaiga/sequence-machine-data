@@ -7,21 +7,23 @@ import Seq.B000.C003
 import Seq.B000.C004
 import Seq.B000.C006
 import Seq.B000.C007
-import Seq.B000.C009
+import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
+import Seq.B000.C016
 import Seq.B000.C017
-import Seq.B000.C018
 import Seq.B000.C019
+import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C026
+import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
@@ -30,15 +32,14 @@ import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C036
-import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C046
-import Seq.B000.C047
 import Seq.B001.C000
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
+import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
@@ -54,10 +55,9 @@ import Seq.B002.C005
 import Seq.B003.C000
 import Seq.B003.C002
 import Seq.B003.C004
-import Seq.B003.C005
+import Seq.B003.C006
 import Seq.B004.C000
 import Seq.B004.C001
-import Seq.B004.C002
 import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B006.C000
@@ -388,7 +388,7 @@ end A121102
 /-!
 # A121104: a(n) = Fibonacci(n - 1) modulo the n-th prime number.
 
-The programs for A121104, the canonical program `A121104.P13393922475853850666` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A121104 has offset 2).
+The programs for A121104, the canonical program `A121104.P13393922475853850666` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A121104 has offset 2).
 
 The definition of A121104 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -397,7 +397,7 @@ The definition of A121104 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A000045(n+1)%A000040(n+2)`
 
-The canonical program, it is in `Seq.B001.C006`.
+The canonical program, it is in `Seq.B001.C005`.
 -/
 
 namespace A121104
@@ -721,28 +721,6 @@ end A121116.P13449530483069936927
 The programs for A121117, there is no canonical definition to state claims against.
 -/
 
-/-! ## A121117.P3995456579382125704
-
-`A316399(2^n+C(comp[∑[n]]-n, 2)-n)`
--/
-
-namespace A121117.P3995456579382125704
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A316399 ((2 ^ n : ℤ) + ((Nat.choose ((SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n : ℤ) - (n : ℤ)).toNat 2 : ℤ) - (n : ℤ))).toNat
-
-end
-
-end A121117.P3995456579382125704
-
 /-! ## A121117.P4290251293451060607
 
 `A054899(C(A301627(n), 2))`
@@ -757,6 +735,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A121117.P4290251293451060607
+
+/-! ## A121117.P11346450982168254740
+
+`A046157(A082385(A000045(A000045(A036415(n+1)))))`
+-/
+
+namespace A121117.P11346450982168254740
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A046157 (A082385 (A000045 (A000045 (A036415 (n + 1)).toNat).toNat).toNat).toNat
+
+end
+
+end A121117.P11346450982168254740
 
 /-!
 # A121119: Related to enumeration of rooted catapolyoctagons (see Cyvin reference for precise definition).
@@ -2313,7 +2306,7 @@ end A121148.P667846022420962951
 /-!
 # A121149: Minimal number of vertices in a planar connected n-polyhex.
 
-The programs for A121149, the canonical program `A121149.P15386161520517748934` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A121149 has offset 0).
+The programs for A121149, the canonical program `A121149.P15386161520517748934` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A121149 has offset 0).
 
 The definition of A121149 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 101 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2349,7 +2342,7 @@ end A121149
 
 `∑[runs[n-A067628(n)]]`
 
-The canonical program, it is in `Seq.B001.C006`.
+The canonical program, it is in `Seq.B001.C005`.
 -/
 
 namespace A121149
@@ -2707,6 +2700,21 @@ end
 
 end A121153.P10342290208415989379
 
+/-! ## A121153.P4308647471026836715
+
+`A054591(A161953(n+1))`
+-/
+
+namespace A121153.P4308647471026836715
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A054591 (A161953 (n + 1)).toNat
+
+end
+
+end A121153.P4308647471026836715
+
 /-!
 # A121154: a(n) = the n-th divisor of r(n)^n, where r(n) = (10^n-1)/9 the repunits and the positive divisors of r(n)^n are written in order from smallest to largest.
 
@@ -2829,21 +2837,6 @@ end A121159.P15829365068799362639
 
 The programs for A121160, there is no canonical definition to state claims against.
 -/
-
-/-! ## A121160.P10336135492772658215
-
-`A052280(n)+A052281(2*(n+2))%2`
--/
-
-namespace A121160.P10336135492772658215
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A052280 n + Int.tmod (A052281 (2 * (n + 2))) 2
-
-end
-
-end A121160.P10336135492772658215
 
 /-! ## A121160.P7088196607766214798
 
@@ -3162,6 +3155,28 @@ end
 
 end A121166.P10901078245220634771
 
+/-! ## A121166.P4169281925323306416
+
+`∪[A100726(n+1), A120329(n+1)]`
+-/
+
+namespace A121166.P4169281925323306416
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A100726 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A120329 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A121166.P4169281925323306416
+
 /-! ## A121166.P15924319652746187927
 
 `∪[A116974(n+1), A120329(n+1)]`
@@ -3183,28 +3198,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A121166.P15924319652746187927
-
-/-! ## A121166.P15980913253581928064
-
-`∪[A120329(n+1), A175787(n+1)]`
--/
-
-namespace A121166.P15980913253581928064
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A120329 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A175787 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A121166.P15980913253581928064
 
 /-!
 # A121170: Largest prime divisor of Fibonacci(5n).
@@ -4371,27 +4364,6 @@ end
 end A121180.P8622486312629938537
 
 /-!
-# A121181: Alkane systems (see Cyvin reference for precise definition).
-
-The programs for A121181, there is no canonical definition to state claims against.
--/
-
-/-! ## A121181.P8820897950130322525
-
-`A165006(A332724(n)+A229992(n+2))`
--/
-
-namespace A121181.P8820897950130322525
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A165006 (A332724 n + A229992 (n + 2)).toNat
-
-end
-
-end A121181.P8820897950130322525
-
-/-!
 # A121182: Alkane systems (see Cyvin reference for precise definition).
 
 The programs for A121182, there is no canonical definition to state claims against.
@@ -4411,21 +4383,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A121182.P17223562070284454610
-
-/-! ## A121182.P10109353877815311006
-
-`A261034(A129922(n+1))`
--/
-
-namespace A121182.P10109353877815311006
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A261034 (A129922 (n + 1)).toNat
-
-end
-
-end A121182.P10109353877815311006
 
 /-!
 # A121183: Alkane systems (see Cyvin reference for precise definition).
@@ -4589,24 +4546,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A121186.P13994251751802970574
-
-/-! ## A121186.P1110170409014155555
-
-`A144972(A144962(∑[n+2]-1))`
--/
-
-namespace A121186.P1110170409014155555
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A144972 (A144962 (∑ j ∈ Finset.range (n + 1), f1 j - 1)).toNat
-
-end
-
-end A121186.P1110170409014155555
 
 /-! ## A121186.P13125091063905001394
 
@@ -4957,20 +4896,20 @@ end A121192.P17181906352102361188
 The programs for A121197, there is no canonical definition to state claims against.
 -/
 
-/-! ## A121197.P6843183168913999955
+/-! ## A121197.P18007507231105348888
 
-`A276888(A114296(n))+A007564(n)`
+`A192285(a(n-1))+1` with `a(0)=2, a(1)=2`
 -/
 
-namespace A121197.P6843183168913999955
+namespace A121197.P18007507231105348888
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A276888 (A114296 n).toNat + A007564 n
+def a : ℕ → ℤ := SequenceMachineLib.rec [2, 2] fun n a =>
+  A192285 (a (n - 1)).toNat + 1
 
 end
 
-end A121197.P6843183168913999955
+end A121197.P18007507231105348888
 
 /-!
 # A121198: Number of one-sided chessboard polyominoes with n cells (similar to but different from A001071).

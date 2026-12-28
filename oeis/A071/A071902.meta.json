@@ -1,5 +1,5 @@
 {
-  "description": "Sum_{k=0..n^2} (k^2 - n^2)/n.",
+  "description": "a(n) = Sum_{k=0..n^2} (k^2 - n^2)/n.",
   "id": "A071902",
   "mentions": [
     "A052459"
@@ -11,7 +11,7 @@
   ],
   "terms": {
     "offset": 1,
-    "size": 31,
-    "source": "joeis"
+    "size": 35,
+    "source": "oeis-bfile"
   }
 }

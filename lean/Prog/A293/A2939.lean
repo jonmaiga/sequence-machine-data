@@ -18,7 +18,6 @@ import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C019
-import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
@@ -27,12 +26,11 @@ import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B000.C033
-import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C044
-import Seq.B000.C047
+import Seq.B000.C048
 import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
@@ -59,10 +57,8 @@ import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
-import Seq.B003.C004
 import Seq.B003.C005
 import Seq.B004.C000
-import Seq.B004.C001
 import Seq.B004.C003
 import Seq.B005.C000
 import Seq.B005.C001
@@ -901,36 +897,6 @@ end A293908.P17458243395063368730
 The programs for A293909, there is no canonical definition to state claims against.
 -/
 
-/-! ## A293909.P10591109103336885938
-
-`A123108(A096139(n+1)+1)-A000009(A347744(2*n+1))`
--/
-
-namespace A293909.P10591109103336885938
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A123108 (A096139 (n + 1) + 1).toNat - A000009 (A347744 (2 * n + 1)).toNat
-
-end
-
-end A293909.P10591109103336885938
-
-/-! ## A293909.P9422111800648360660
-
-`A002265(2*(A096139(n+1)+1))-A000009(A347744(2*n+1))`
--/
-
-namespace A293909.P9422111800648360660
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A002265 (2 * (A096139 (n + 1) + 1)).toNat - A000009 (A347744 (2 * n + 1)).toNat
-
-end
-
-end A293909.P9422111800648360660
-
 /-! ## A293909.P1767517560282335924
 
 `A240712(n+1)-A189414(n+1)%A340101(n)`
@@ -960,21 +926,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A293909.P5794058117113006556
-
-/-! ## A293909.P1297482714156298920
-
-`A351014(A346193(n+2))`
--/
-
-namespace A293909.P1297482714156298920
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A351014 (A346193 (n + 2)).toNat
-
-end
-
-end A293909.P1297482714156298920
 
 /-!
 # A293914: Number of linear chord diagrams having n chords and minimal chord length one.
@@ -1422,21 +1373,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A293937.P4040041129879427321
-
-/-! ## A293937.P3492821168865056078
-
-`A191786(n)-A353849(A000045(n))`
--/
-
-namespace A293937.P3492821168865056078
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A191786 n - A353849 (A000045 n).toNat
-
-end
-
-end A293937.P3492821168865056078
 
 /-!
 # A293941: Poincaré series for invariant polynomial functions on the space of binary forms of degree 16.
@@ -5015,138 +4951,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A293991.P2472855125753240473
-
-/-!
-# A293993: Number of unlabeled multiset antichains of weight n.
-
-The programs for A293993, there is no canonical definition to state claims against.
--/
-
-/-! ## A293993.P11163972839013566120
-
-`A319779(A304867(n))+A319752(n)`
--/
-
-namespace A293993.P11163972839013566120
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A319779 (A304867 n).toNat + A319752 n
-
-end
-
-end A293993.P11163972839013566120
-
-/-! ## A293993.P11763297165696147510
-
-`A321412(A319629(n))+A319752(n)`
--/
-
-namespace A293993.P11763297165696147510
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A321412 (A319629 n).toNat + A319752 n
-
-end
-
-end A293993.P11763297165696147510
-
-/-! ## A293993.P2895376218084450499
-
-`A326033(A325864(n))+A319752(n)`
--/
-
-namespace A293993.P2895376218084450499
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A326033 (A325864 n).toNat + A319752 n
-
-end
-
-end A293993.P2895376218084450499
-
-/-!
-# A293994: Number of unlabeled multiset clutters of weight n.
-
-The programs for A293994, there is no canonical definition to state claims against.
--/
-
-/-! ## A293994.P4166095852665713711
-
-`A285879(A281438(n+1))`
--/
-
-namespace A293994.P4166095852665713711
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A285879 (A281438 (n + 1)).toNat
-
-end
-
-end A293994.P4166095852665713711
-
-/-! ## A293994.P18377116267494471798
-
-`ceil(A149505(n)/A052955(n))`
--/
-
-namespace A293994.P18377116267494471798
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈(A149505 n : ℚ) / (A052955 n : ℚ)⌉
-
-end
-
-end A293994.P18377116267494471798
-
-/-! ## A293994.P7426928459119987786
-
-`A040115(A005043(n))+A006840(n)`
--/
-
-namespace A293994.P7426928459119987786
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A040115 (A005043 n).toNat + A006840 n
-
-end
-
-end A293994.P7426928459119987786
-
-/-! ## A293994.P16760094656254170296
-
-`xor(A011867(n), A211858(A052952(n)))`
--/
-
-namespace A293994.P16760094656254170296
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.xor (A011867 n) (A211858 (A052952 n).toNat)
-
-end
-
-end A293994.P16760094656254170296
-
-/-! ## A293994.P15153936059089125952
-
-`A173659(n)+A023193(A063776(n+1))`
--/
-
-namespace A293994.P15153936059089125952
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A173659 n + A023193 (A063776 (n + 1)).toNat
-
-end
-
-end A293994.P15153936059089125952
 
 /-!
 # A293995: Number of linear chord diagrams having n chords and no chord length larger than three.

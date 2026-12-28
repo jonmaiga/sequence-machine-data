@@ -1,0 +1,19 @@
+{
+  "description": "Number of partitions of n in which the mapping from parts to their multiplicities is a permutation without fixed points.",
+  "id": "A401506",
+  "mentions": [
+    "A098859",
+    "A114640",
+    "A403230",
+    "A403231"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 79,
+    "source": "oeis-entry"
+  }
+}

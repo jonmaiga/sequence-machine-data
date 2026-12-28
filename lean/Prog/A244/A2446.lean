@@ -16,19 +16,18 @@ import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C018
 import Seq.B000.C019
+import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C023
-import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
-import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C037
 import Seq.B000.C038
-import Seq.B000.C039
+import Seq.B000.C040
 import Seq.B000.C042
 import Seq.B000.C044
 import Seq.B000.C046
@@ -163,6 +162,51 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A244603.P12300912897799546612
+
+/-! ## A244603.P5642480716334761812
+
+`A377163(n+1)+A005873(n)`
+-/
+
+namespace A244603.P5642480716334761812
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A377163 (n + 1) + A005873 n
+
+end
+
+end A244603.P5642480716334761812
+
+/-! ## A244603.P14304783142710632184
+
+`A377163(n+1)+A008857(n)`
+-/
+
+namespace A244603.P14304783142710632184
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A377163 (n + 1) + A008857 n
+
+end
+
+end A244603.P14304783142710632184
+
+/-! ## A244603.P3226677848368841798
+
+`A377163(n+1)+A009714(n)`
+-/
+
+namespace A244603.P3226677848368841798
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A377163 (n + 1) + A009714 n
+
+end
+
+end A244603.P3226677848368841798
 
 /-!
 # A244604: Least number k such that k^n contains the digit n n times.
@@ -3305,20 +3349,20 @@ end
 
 end A244657.P14671275354145257312
 
-/-! ## A244657.P2212030739070852669
+/-! ## A244657.P3904350778003876148
 
-`A124769(A294522(n+1))`
+`A333632(A355401(n))`
 -/
 
-namespace A244657.P2212030739070852669
+namespace A244657.P3904350778003876148
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A124769 (A294522 (n + 1)).toNat
+  A333632 (A355401 n).toNat
 
 end
 
-end A244657.P2212030739070852669
+end A244657.P3904350778003876148
 
 /-! ## A244657.P1917977107992229559
 

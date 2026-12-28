@@ -2,6 +2,7 @@
   "description": "One third of the number of edges in the metrically regular triangulation of the n-th approximation of the Koch snowflake fractal.",
   "id": "A282563",
   "mentions": [
+    "A133467",
     "A277491",
     "A277492"
   ],
@@ -12,7 +13,7 @@
   ],
   "terms": {
     "offset": 1,
-    "size": 20,
+    "size": 22,
     "source": "joeis"
   }
 }

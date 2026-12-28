@@ -1,0 +1,17 @@
+{
+  "description": "Composite numbers k such that k divides (Sum_{p prime, p|k} (k/p)^2) - 1.",
+  "id": "A403313",
+  "mentions": [
+    "A007850",
+    "A054377",
+    "A403312"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 38,
+    "source": "joeis"
+  }
+}

@@ -17,17 +17,16 @@ import Seq.B000.C016
 import Seq.B000.C020
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
-import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C040
 import Seq.B000.C041
+import Seq.B000.C042
 import Seq.B000.C045
 import Seq.B000.C049
 import Seq.B001.C000
@@ -39,7 +38,7 @@ import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
-import Seq.B001.C009
+import Seq.B001.C010
 import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B002.C000
@@ -48,6 +47,7 @@ import Seq.B002.C002
 import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C005
+import Seq.B002.C006
 import Seq.B002.C007
 import Seq.B002.C008
 import Seq.B003.C000
@@ -55,6 +55,7 @@ import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C004
+import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C002
 import Seq.B004.C003
@@ -650,6 +651,21 @@ end
 
 end A147925.P17819759431081591384
 
+/-! ## A147925.P11458184562090557539
+
+`A036465(A211965(n+1))`
+-/
+
+namespace A147925.P11458184562090557539
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A036465 (A211965 (n + 1)).toNat
+
+end
+
+end A147925.P11458184562090557539
+
 /-!
 # A147926: Number of permutations of floor(i*5/3), i=0..n-1, with all sums of two and three adjacent terms respectively unique.
 
@@ -775,21 +791,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A147929.P5784303461386194960
-
-/-! ## A147929.P190817511197014126
-
-`A236851(A147938(n+1))`
--/
-
-namespace A147929.P190817511197014126
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A236851 (A147938 (n + 1)).toNat
-
-end
-
-end A147929.P190817511197014126
 
 /-!
 # A147930: Number of permutations of floor(i*8/3), i=0..n-1, with all sums of two and three adjacent terms respectively unique.
@@ -1814,6 +1815,32 @@ namespace A147956
 /-- `filter[2*n+1, A054494(#)]` -/
 def P17814638883452085377.Spec : Prop :=
   ∀ n, (P17814638883452085377.a n : ℤ) = A147956 (n + 1)
+
+end A147956
+
+/-! ## A147956.P8186655027359375293
+
+`filter[2*n+1, A300895(#)]`
+-/
+
+namespace A147956.P8186655027359375293
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  2 * n + 1
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => A300895 (f1 j) = 1) n)
+
+end
+
+end A147956.P8186655027359375293
+
+namespace A147956
+
+/-- `filter[2*n+1, A300895(#)]` -/
+def P8186655027359375293.Spec : Prop :=
+  ∀ n, (P8186655027359375293.a n : ℤ) = A147956 (n + 1)
 
 end A147956
 
@@ -7504,6 +7531,21 @@ end
 
 end A147995.P12349143175392291730
 
+/-! ## A147995.P10936975896485711374
+
+`A247891(A163237(n))`
+-/
+
+namespace A147995.P10936975896485711374
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A247891 (A163237 n).toNat
+
+end
+
+end A147995.P10936975896485711374
+
 /-! ## A147995.P468416770206183439
 
 `fo[A163544(n)]`
@@ -7551,21 +7593,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A147995.P15639825101670481573
-
-/-! ## A147995.P10936975896485711374
-
-`A247891(A163237(n))`
--/
-
-namespace A147995.P10936975896485711374
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A247891 (A163237 n).toNat
-
-end
-
-end A147995.P10936975896485711374
 
 /-!
 # A147996: a(n) = 9^n-8^n-7^n-6^n-5^n-4^n-3^n-2^n-1.
@@ -7947,7 +7974,7 @@ def P1149751471783241974.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P1149751471783241974.correct : P1149751471783241974.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A147997] [A147997.P1149751471783241974.a, A147997.P4020817507240813686.a] [A000045, A000045.P11838749114346432762.a]
+  sequence_tactic Tactics.keepers_merged_references [A147997] [A147997.P1149751471783241974.a, A147997.P4020817507240813686.a] [A000045, A000045.P1633355882836688186.a]
 
 end A147997
 

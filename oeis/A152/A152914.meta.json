@@ -2,6 +2,7 @@
   "description": "Decimal expansion of log_5 (3).",
   "id": "A152914",
   "mentions": [
+    "A113209",
     "A152675",
     "A153101",
     "A153461",
@@ -26,6 +27,7 @@
   ],
   "tags": [
     "cons",
+    "formulas",
     "nonn"
   ],
   "terms": {

@@ -8,7 +8,6 @@ import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C007
-import Seq.B000.C008
 import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
@@ -32,14 +31,12 @@ import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C033
-import Seq.B000.C034
 import Seq.B000.C035
-import Seq.B000.C036
+import Seq.B000.C037
 import Seq.B000.C039
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
-import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B001.C000
 import Seq.B001.C001
@@ -54,6 +51,7 @@ import Seq.B001.C009
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C014
+import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -349,20 +347,20 @@ end
 
 end A080504.P2577905029553402991
 
-/-! ## A080504.P17989681732031903519
+/-! ## A080504.P14967154683313195281
 
-`A163911(6*a(n-2))` with `a(0)=1, a(1)=1, a(2)=9, a(3)=1, a(4)=2`
+`A132620(A331988(n+2))`
 -/
 
-namespace A080504.P17989681732031903519
+namespace A080504.P14967154683313195281
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1, 9, 1, 2] fun n a =>
-  A163911 (6 * a (n - 2)).toNat
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A132620 (A331988 (n + 2)).toNat
 
 end
 
-end A080504.P17989681732031903519
+end A080504.P14967154683313195281
 
 /-!
 # A080505: Last term in n-th row of A080504.
@@ -504,6 +502,51 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A080510.P16033955999140472173
+
+/-! ## A080510.P4618569474873812859
+
+`A097751(A378163(n+1))`
+-/
+
+namespace A080510.P4618569474873812859
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A097751 (A378163 (n + 1)).toNat
+
+end
+
+end A080510.P4618569474873812859
+
+/-! ## A080510.P2635421433905280516
+
+`A072088(A378163(n+1))`
+-/
+
+namespace A080510.P2635421433905280516
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A072088 (A378163 (n + 1)).toNat
+
+end
+
+end A080510.P2635421433905280516
+
+/-! ## A080510.P15632685882406221648
+
+`A378163(A043320(n+1))`
+-/
+
+namespace A080510.P15632685882406221648
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A378163 (A043320 (n + 1)).toNat
+
+end
+
+end A080510.P15632685882406221648
 
 /-!
 # A080511: Triangle whose n-th row contains the least set (ordered lexicographically) of n distinct positive integers whose arithmetic mean is an integer.
@@ -3453,36 +3496,6 @@ end A080526
 The programs for A080528, there is no canonical definition to state claims against.
 -/
 
-/-! ## A080528.P16410679539868682851
-
-`A341026(A038196(n))+A048816(n+1)`
--/
-
-namespace A080528.P16410679539868682851
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A341026 ((A038196 n).toNat + 165) + A048816 (n + 1)
-
-end
-
-end A080528.P16410679539868682851
-
-/-! ## A080528.P12415042194660252200
-
-`A124769(A174617(n+2))+A048816(n+1)`
--/
-
-namespace A080528.P12415042194660252200
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A124769 (A174617 (n + 2)).toNat + A048816 (n + 1)
-
-end
-
-end A080528.P12415042194660252200
-
 /-! ## A080528.P7566872755705406404
 
 `A245152(n+1)-A185284(ceil(n*sqrt(11)))`
@@ -4143,24 +4156,6 @@ end
 
 end A080537.P335995796288794774
 
-/-! ## A080537.P12286100907546681808
-
-`∑[gcd(A035026(n+1), A273586(2*(n+4)))]`
--/
-
-namespace A080537.P12286100907546681808
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (A035026 (n + 1)) (A273586 (2 * (n + 4)))
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A080537.P12286100907546681808
-
 /-!
 # A080538: Number of neutrons in longest known radioactive decay series ending with Lead 207 ("actinium series"), reversed.
 
@@ -4307,25 +4302,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A080539.P15186423134547965196
-
-/-! ## A080539.P6231911981705605411
-
-`126+comp[A342741(A228570(n))]`
--/
-
-namespace A080539.P6231911981705605411
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A342741 (A228570 n).toNat
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  126 + SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n
-
-end
-
-end A080539.P6231911981705605411
 
 /-!
 # A080540: Number of neutrons in longest known radioactive decay series ending with Lead 209, reversed.
@@ -5687,6 +5663,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A080546.P6406812227658854281
+
+/-! ## A080546.P10286804144060483852
+
+`A216455(A080554(n))`
+-/
+
+namespace A080546.P10286804144060483852
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A216455 (A080554 n).toNat
+
+end
+
+end A080546.P10286804144060483852
 
 /-!
 # A080554: Number of positions that are exactly n moves from the starting position in the Luminations Level 4 puzzle.
@@ -7159,7 +7150,7 @@ def P14893571526528949445.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P14893571526528949445.correct : P14893571526528949445.Spec := by
-  sequence_tactic Tactics.unfold_references [A080568] [A080568.P14893571526528949445.a, A080568.P15359011263165993740.a] [A000045, A000045.P11838749114346432762.a, A001611, A001611.P16593652898942925329.a] {features := []}
+  sequence_tactic Tactics.unfold_references [A080568] [A080568.P14893571526528949445.a, A080568.P15359011263165993740.a] [A000045, A000045.P1633355882836688186.a, A001611, A001611.P16593652898942925329.a] {features := []}
 
 end A080568
 
@@ -7186,7 +7177,7 @@ def P9275211628916598274.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P9275211628916598274.correct : P9275211628916598274.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A080568] [A080568.P9275211628916598274.a, A080568.P15359011263165993740.a] [A000045, A000045.P11838749114346432762.a, A103609, A103609.P15544429394990847361.a]
+  sequence_tactic Tactics.keepers_merged_references [A080568] [A080568.P9275211628916598274.a, A080568.P15359011263165993740.a] [A000045, A000045.P1633355882836688186.a, A103609, A103609.P15544429394990847361.a]
 
 end A080568
 
@@ -7240,7 +7231,7 @@ def P12514713575572575152.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P12514713575572575152.correct : P12514713575572575152.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A080568] [A080568.P12514713575572575152.a, A080568.P15359011263165993740.a] [A000045, A000045.P11838749114346432762.a, A133942, A133942.P740003747930035981.a]
+  sequence_tactic Tactics.keepers_merged_references [A080568] [A080568.P12514713575572575152.a, A080568.P15359011263165993740.a] [A000045, A000045.P1633355882836688186.a, A133942, A133942.P740003747930035981.a]
 
 end A080568
 
@@ -7279,6 +7270,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A080569.P12890082574612156362
+
+/-! ## A080569.P8303915629793081773
+
+`A375287(C(n+3, 2))`
+-/
+
+namespace A080569.P8303915629793081773
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A375287 (Nat.choose (n + 3) 2)
+
+end
+
+end A080569.P8303915629793081773
 
 /-!
 # A080570: Number of 1's in partition of n-th Ulam number into sum of two distinct Ulam numbers.
@@ -8199,21 +8205,6 @@ end
 
 end A080577.P13686057112253313047
 
-/-! ## A080577.P16472272986407828303
-
-`gcd(A151878(2*n), A330371(n+1))`
--/
-
-namespace A080577.P16472272986407828303
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (A151878 (2 * n)) (A330371 (n + 1))
-
-end
-
-end A080577.P16472272986407828303
-
 /-! ## A080577.P18350472350553202789
 
 `A330371(n+1)+C(2, A119877(n))`
@@ -8258,21 +8249,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A080577.P18106059530803292592
-
-/-! ## A080577.P11563507981673846939
-
-`A001222(A119570(n+1))*A330371(n+1)`
--/
-
-namespace A080577.P11563507981673846939
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001222 (A119570 (n + 1)).toNat * A330371 (n + 1)
-
-end
-
-end A080577.P11563507981673846939
 
 /-! ## A080577.P6651930132794721410
 

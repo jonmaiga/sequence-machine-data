@@ -1,5 +1,5 @@
 {
-  "description": "Decimal expansion of x > 0 satisfying x^2 + x*cos(x) = sin(x).",
+  "description": "Decimal expansion of x > 0 satisfying x^2 + x*cos(x) = 2*sin(x).",
   "id": "A199597",
   "mentions": [
     "A003957",

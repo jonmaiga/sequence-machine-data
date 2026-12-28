@@ -14,25 +14,27 @@ import Seq.B000.C014
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
-import Seq.B000.C021
-import Seq.B000.C022
-import Seq.B000.C023
+import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C028
+import Seq.B000.C029
 import Seq.B000.C031
-import Seq.B000.C033
+import Seq.B000.C034
 import Seq.B000.C039
+import Seq.B000.C040
 import Seq.B000.C052
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
+import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C013
 import Seq.B001.C014
+import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -45,6 +47,7 @@ import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
+import Seq.B003.C003
 import Seq.B003.C004
 import Seq.B003.C005
 import Seq.B003.C006
@@ -63,6 +66,7 @@ import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B009.C000
+import Seq.B010.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
 import Seq.Opaque.C003
@@ -86,7 +90,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -3559,21 +3562,6 @@ end A392138
 The programs for A392139, there is no canonical definition to state claims against.
 -/
 
-/-! ## A392139.P14057611781462098797
-
-`or(2*n, A362837(A129986(n)))`
--/
-
-namespace A392139.P14057611781462098797
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (2 * n : ℤ) (A362837 (A129986 n).toNat)
-
-end
-
-end A392139.P14057611781462098797
-
 /-! ## A392139.P14065179788547823592
 
 `∑[∑[A094544(A090912(n+1))]]`
@@ -5919,21 +5907,6 @@ end A392174
 The programs for A392175, there is no canonical definition to state claims against.
 -/
 
-/-! ## A392175.P5597400625084436646
-
-`A122105(n+1)%A334030(A333352(n+1))`
--/
-
-namespace A392175.P5597400625084436646
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A122105 (n + 1)) (A334030 (A333352 (n + 1)).toNat)
-
-end
-
-end A392175.P5597400625084436646
-
 /-! ## A392175.P10101194845555438204
 
 `A034878(5^∑{e}[1+n, #])%A206787(n+1)`
@@ -7075,46 +7048,25 @@ end
 end A392184.P3473167080047420966
 
 /-!
-# A392188: a(n) is the maximum permanent of an n X n circulant matrix whose rows are permutations of [1, 2, ..., n].
-
-The programs for A392188, there is no canonical definition to state claims against.
--/
-
-/-! ## A392188.P15284981768156216892
-
-`A130577(A035985(n²))`
--/
-
-namespace A392188.P15284981768156216892
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A130577 (A035985 (n ^ 2)).toNat
-
-end
-
-end A392188.P15284981768156216892
-
-/-!
 # A392192: a(n) is the maximum permanent of an n X n circulant matrix whose rows are permutations of [0, 1, 2, ..., n-1].
 
 The programs for A392192, there is no canonical definition to state claims against.
 -/
 
-/-! ## A392192.P15381319519169852042
+/-! ## A392192.P5498418351322429992
 
-`A358640(ceil(exp(n)))`
+`A171481((n-1)^(n+2))`
 -/
 
-namespace A392192.P15381319519169852042
+namespace A392192.P5498418351322429992
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A358640 ⌈Real.exp (n : ℝ)⌉.toNat
+  A171481 (((n : ℤ) - 1) ^ (n + 2)).toNat
 
 end
 
-end A392192.P15381319519169852042
+end A392192.P5498418351322429992
 
 /-!
 # A392193: a(n) is the minimum permanent of an n X n circulant matrix whose rows are permutations of [0, 1, 2, ..., n-1].

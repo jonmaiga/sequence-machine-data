@@ -1,0 +1,13 @@
+{
+  "description": "Maximum number of reflection axes of the square packing solutions with n squares, or -1 if the solution has only rotational symmetry.",
+  "id": "A402774",
+  "mentions": [],
+  "tags": [
+    "sign"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 86,
+    "source": "oeis-bfile"
+  }
+}

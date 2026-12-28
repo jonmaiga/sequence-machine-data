@@ -14,6 +14,7 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
+import Seq.B000.C014
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
@@ -27,7 +28,9 @@ import Seq.B000.C030
 import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
+import Seq.B000.C035
 import Seq.B000.C036
+import Seq.B000.C037
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C043
@@ -54,6 +57,7 @@ import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B002.C006
 import Seq.B002.C007
+import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
@@ -63,6 +67,7 @@ import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
+import Seq.B004.C003
 import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
@@ -89,7 +94,6 @@ import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
-import Seq.Opaque.C017
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
@@ -838,27 +842,6 @@ end
 
 end A268513.P13532309203992384489
 
-/-! ## A268513.P6124671214702188449
-
-`eq[A032741(n), A089407(A243828(n))]`
--/
-
-namespace A268513.P6124671214702188449
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A032741 n
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A089407 (A243828 n).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
-
-end
-
-end A268513.P6124671214702188449
-
 /-! ## A268513.P17296841288780137425
 
 `eq[A017005(A318584(n)), A326641(n)]`
@@ -879,28 +862,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A268513.P17296841288780137425
-
-/-! ## A268513.P12366107457799767966
-
-`∪[A291442(A001068(n+1+(n+1)^3)+1), A042988(n)]`
--/
-
-namespace A268513.P12366107457799767966
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A291442 (A001068 (n + 1 + (n + 1) ^ 3) + 1).toNat
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A042988 n
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A268513.P12366107457799767966
 
 /-!
 # A268514: a(0)=0; thereafter a(2n+1)=3*a(n)+1, a(2n)=2*a(n)+a(n-1)+1.
@@ -5892,24 +5853,6 @@ end
 
 end A268568.P17107406840087124297
 
-/-! ## A268568.P15246271664176813842
-
-`∑[A088931(A229167(n)-A007302(n))]`
--/
-
-namespace A268568.P15246271664176813842
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A088931 (A229167 n - A007302 n).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A268568.P15246271664176813842
-
 /-!
 # A268570: Number of immersions of oriented circle into unoriented sphere with n double points and no simple loop.
 
@@ -7668,27 +7611,6 @@ def P1827659928888494646.Spec : Prop :=
   ∀ n, P1827659928888494646.a n = A268588 (n + 1)
 
 end A268588
-
-/-!
-# A268591: Number of n-isohedral edge-to-edge "full colorings" of regular polygons.
-
-The programs for A268591, there is no canonical definition to state claims against.
--/
-
-/-! ## A268591.P18179074143293391413
-
-`A165045(A243103(n+1)+A003346(n+1))`
--/
-
-namespace A268591.P18179074143293391413
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A165045 (A243103 (n + 1) + A003346 (n + 1)).toNat
-
-end
-
-end A268591.P18179074143293391413
 
 /-!
 # A268592: a(n) = (6/n^3) * Sum_{d|n} moebius(n/d)*binomial(2*d,d).

@@ -1,0 +1,16 @@
+{
+  "description": "Board sizes k >= 5 for which Warnsdorff's knight's tour heuristic with the specified half-up variant of Roth's tie-breaking fails.",
+  "id": "A402495",
+  "mentions": [
+    "A001230",
+    "A165134"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 45,
+    "source": "oeis-bfile"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "description": "Numbers having only one representation as a sum of the minimal number of squares, A002828.",
+  "description": "Numbers having only one representation as a sum of the minimum number of squares, A002828.",
   "id": "A258266",
   "mentions": [
     "A002828",

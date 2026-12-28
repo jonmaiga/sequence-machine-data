@@ -1,0 +1,14 @@
+{
+  "description": "Number of connected unlabeled simple graphs on n vertices in which every block is a complete bipartite graph.",
+  "id": "A403806",
+  "mentions": [],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 30,
+    "source": "oeis-entry"
+  }
+}

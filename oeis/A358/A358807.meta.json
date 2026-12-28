@@ -1,5 +1,5 @@
 {
-  "description": "a(n) is the maximal determinant of an n X n symmetric matrix using all the integers from 0 to n*(n + 1)/2 - 1.",
+  "description": "a(n) is the maximum determinant of an n X n symmetric matrix using all the integers from 0 to n*(n + 1)/2 - 1.",
   "id": "A358807",
   "mentions": [
     "A000217",

@@ -1,0 +1,19 @@
+{
+  "description": "Number of binary relations on an n-element set at distance exactly 1 from the nearest symmetric relation, where distance is the number of ordered pairs in the symmetric difference.",
+  "id": "A403414",
+  "mentions": [
+    "A000217",
+    "A000666",
+    "A006125"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 16,
+    "source": "oeis-bfile"
+  }
+}

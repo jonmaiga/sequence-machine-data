@@ -1,0 +1,17 @@
+{
+  "description": "Order array, U, of the array W given by w(n, k) = k*(e+1)^n, for n >= 1, k >= 1, infinite square array array read by descending antidiagonals; see Comments.",
+  "id": "A402066",
+  "mentions": [
+    "A402065"
+  ],
+  "tags": [
+    "formulas",
+    "nonn",
+    "tabl"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 55,
+    "source": "joeis"
+  }
+}

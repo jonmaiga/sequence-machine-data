@@ -2,9 +2,13 @@
   "description": "a(n) = n - squarefree kernel of n, A007947.",
   "id": "A066503",
   "mentions": [
+    "A000010",
     "A005117",
     "A007947",
-    "A065463"
+    "A008683",
+    "A048105",
+    "A065463",
+    "A402957"
   ],
   "tags": [
     "easy",

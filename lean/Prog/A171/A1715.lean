@@ -22,7 +22,6 @@ import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
-import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C025
@@ -34,14 +33,12 @@ import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
-import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
-import Seq.B000.C042
 import Seq.B000.C043
-import Seq.B000.C044
+import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C048
@@ -58,7 +55,7 @@ import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
-import Seq.B001.C013
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -110,7 +107,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
@@ -3444,7 +3440,7 @@ def P17395465519781258710.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P17395465519781258710.correct : P17395465519781258710.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A171516] [A171516.P17395465519781258710.a, A171516.P3433251004724366765.a] [A000045, A000045.P11838749114346432762.a]
+  sequence_tactic Tactics.keepers_merged_references [A171516] [A171516.P17395465519781258710.a, A171516.P3433251004724366765.a] [A000045, A000045.P1633355882836688186.a]
 
 end A171516
 
@@ -3691,7 +3687,7 @@ def P15291702394627322782.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P15291702394627322782.correct : P15291702394627322782.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A171516] [A171516.P15291702394627322782.a, A171516.P3433251004724366765.a] [A001595, A001595.P7415644279485961533.a, A001911, A001911.P2299546665043418976.a, A000045, A000045.P11838749114346432762.a]
+  sequence_tactic Tactics.keepers_merged_references [A171516] [A171516.P15291702394627322782.a, A171516.P3433251004724366765.a] [A001595, A001595.P7415644279485961533.a, A001911, A001911.P2299546665043418976.a, A000045, A000045.P1633355882836688186.a]
 
 end A171516
 
@@ -3718,7 +3714,7 @@ def P12559941288281380593.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P12559941288281380593.correct : P12559941288281380593.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A171516] [A171516.P12559941288281380593.a, A171516.P3433251004724366765.a] [A000045, A000045.P11838749114346432762.a, A154691, A154691.P6142259610213504236.a]
+  sequence_tactic Tactics.keepers_merged_references [A171516] [A171516.P12559941288281380593.a, A171516.P3433251004724366765.a] [A000045, A000045.P1633355882836688186.a, A154691, A154691.P6142259610213504236.a]
 
 end A171516
 
@@ -3772,7 +3768,7 @@ def P16230361046059459887.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P16230361046059459887.correct : P16230361046059459887.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A171516] [A171516.P16230361046059459887.a, A171516.P3433251004724366765.a] [A000071, A000071.P17543778731970887199.a, A014739, A014739.P6366722670631811608.a, A000045, A000045.P11838749114346432762.a]
+  sequence_tactic Tactics.keepers_merged_references [A171516] [A171516.P16230361046059459887.a, A171516.P3433251004724366765.a] [A000071, A000071.P17543778731970887199.a, A014739, A014739.P6366722670631811608.a, A000045, A000045.P1633355882836688186.a]
 
 end A171516
 
@@ -3826,7 +3822,7 @@ def P16008873907058517773.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P16008873907058517773.correct : P16008873907058517773.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A171516] [A171516.P16008873907058517773.a, A171516.P3433251004724366765.a] [A000071, A000071.P17543778731970887199.a, A111314, A111314.P12517068158908780936.a, A000045, A000045.P11838749114346432762.a]
+  sequence_tactic Tactics.keepers_merged_references [A171516] [A171516.P16008873907058517773.a, A171516.P3433251004724366765.a] [A000071, A000071.P17543778731970887199.a, A111314, A111314.P12517068158908780936.a, A000045, A000045.P1633355882836688186.a]
 
 end A171516
 
@@ -3853,7 +3849,7 @@ def P12694389392388694771.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P12694389392388694771.correct : P12694389392388694771.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A171516] [A171516.P12694389392388694771.a, A171516.P3433251004724366765.a] [A000045, A000045.P11838749114346432762.a, A168193, A168193.P10033512296613066054.a]
+  sequence_tactic Tactics.keepers_merged_references [A171516] [A171516.P12694389392388694771.a, A171516.P3433251004724366765.a] [A000045, A000045.P1633355882836688186.a, A168193, A168193.P10033512296613066054.a]
 
 end A171516
 
@@ -7331,6 +7327,29 @@ def P7222695121361072854.Spec : Prop :=
 
 end A171525
 
+/-! ## A171525.P13951491807767358548
+
+`A340089(A087743(n+1))`
+-/
+
+namespace A171525.P13951491807767358548
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A340089 (A087743 (n + 1)).toNat
+
+end
+
+end A171525.P13951491807767358548
+
+namespace A171525
+
+/-- `A340089(A087743(n+1))` -/
+def P13951491807767358548.Spec : Prop :=
+  ∀ n, P13951491807767358548.a n = A171525 (n + 1)
+
+end A171525
+
 /-! ## A171525.P489157806374176038
 
 `A130008(A267873(n))`
@@ -7466,29 +7485,6 @@ namespace A171525
 /-- `A355944(A355944(A356164(A000040(n+1))))` -/
 def P5078341069550616538.Spec : Prop :=
   ∀ n, P5078341069550616538.a n = A171525 (n + 1)
-
-end A171525
-
-/-! ## A171525.P4937329414158691811
-
-`A356151(A356164(A356164(A065091(n+1))))`
--/
-
-namespace A171525.P4937329414158691811
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A356151 (A356164 (A356164 (A065091 (n + 1)).toNat).toNat).toNat
-
-end
-
-end A171525.P4937329414158691811
-
-namespace A171525
-
-/-- `A356151(A356164(A356164(A065091(n+1))))` -/
-def P4937329414158691811.Spec : Prop :=
-  ∀ n, P4937329414158691811.a n = A171525 (n + 1)
 
 end A171525
 
@@ -8526,48 +8522,6 @@ end A171539.P10574234042036812990
 The programs for A171551, there is no canonical definition to state claims against.
 -/
 
-/-! ## A171551.P18417253180114930505
-
-`lt[A049325(A373404(2*n+5)), A008528(3*n+2)]`
--/
-
-namespace A171551.P18417253180114930505
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A049325 (A373404 (2 * n + 5)).toNat
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008528 (3 * n + 2)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
-
-end
-
-end A171551.P18417253180114930505
-
-/-! ## A171551.P17087567196792587521
-
-`eq[1, A337565(A249013(n+1))]`
--/
-
-namespace A171551.P17087567196792587521
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A337565 (A249013 (n + 1)).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n
-
-end
-
-end A171551.P17087567196792587521
-
 /-! ## A171551.P16342548064409743280
 
 `eq[∏[A180466(n+1)], A337565(n)]`
@@ -8591,27 +8545,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A171551.P16342548064409743280
-
-/-! ## A171551.P7456863508465323650
-
-`eq[1, A337565(A034500(n+1)+n)]`
--/
-
-namespace A171551.P7456863508465323650
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A337565 (A034500 (n + 1) + (n : ℤ)).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n
-
-end
-
-end A171551.P7456863508465323650
 
 /-!
 # A171552: a(n) = 2^n*floor((5-2*n)/3).
@@ -9002,23 +8935,20 @@ end A171553
 The programs for A171554, there is no canonical definition to state claims against.
 -/
 
-/-! ## A171554.P3910912892316138955
+/-! ## A171554.P2560305636135149563
 
-`n!*∑[(n^and(1, n))²]-1`
+`A359209(A000645(n))`
 -/
 
-namespace A171554.P3910912892316138955
+namespace A171554.P2560305636135149563
 noncomputable section
 
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (n ^ Nat.land 1 n) ^ 2
-
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((Nat.factorial n * (∑ j ∈ Finset.range (n + 1), f1 j) : ℕ) : ℤ) - 1
+  A359209 (A000645 n).toNat
 
 end
 
-end A171554.P3910912892316138955
+end A171554.P2560305636135149563
 
 /-!
 # A171555: Integers of the form prime(k)*(prime(k)-1)/4.
@@ -11247,6 +11177,66 @@ end A171562.P16253629983856969218
 The programs for A171564, there is no canonical definition to state claims against.
 -/
 
+/-! ## A171564.P6328399455793958197
+
+`A171591(A037465(n))`
+-/
+
+namespace A171564.P6328399455793958197
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A171591 (A037465 n).toNat
+
+end
+
+end A171564.P6328399455793958197
+
+/-! ## A171564.P7439314262490369490
+
+`A171596(A037466(n))`
+-/
+
+namespace A171564.P7439314262490369490
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A171596 (A037466 n).toNat
+
+end
+
+end A171564.P7439314262490369490
+
+/-! ## A171564.P5489619148002764513
+
+`A171644(A037467(n))`
+-/
+
+namespace A171564.P5489619148002764513
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A171644 (A037467 n).toNat
+
+end
+
+end A171564.P5489619148002764513
+
+/-! ## A171564.P4752181430244983217
+
+`A171717(A037468(n))`
+-/
+
+namespace A171564.P4752181430244983217
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A171717 (A037468 n).toNat
+
+end
+
+end A171564.P4752181430244983217
+
 /-! ## A171564.P6135751639630112450
 
 `A087019(A007091(n))`
@@ -11276,65 +11266,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A171564.P17026567163461705353
-
-/-! ## A171564.P6328399455793958197
-
-`A171591(A037465(n))`
--/
-
-namespace A171564.P6328399455793958197
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A171591 (A037465 n).toNat
-
-end
-
-end A171564.P6328399455793958197
-
-/-! ## A171564.P936888278576097864
-
-`∩[A007091(n), A171591(n)]`
--/
-
-namespace A171564.P936888278576097864
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007091 n
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A171591 n
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A171564.P936888278576097864
-
-/-! ## A171564.P15338963098762727387
-
-`∩[A039146(n+1), A171591(n)]`
--/
-
-namespace A171564.P15338963098762727387
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A039146 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A171591 n
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A171564.P15338963098762727387
 
 /-!
 # A171565: Number of partitions of n into odd divisors of n.
@@ -12428,6 +12359,28 @@ end
 
 end A171570.P16554443363993954783
 
+/-! ## A171570.P13913961206482279148
+
+`∩[A014493(n+1), A238526(n+1)]`
+-/
+
+namespace A171570.P13913961206482279148
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A014493 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A238526 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A171570.P13913961206482279148
+
 /-!
 # A171571: A050278/9, where A050278 are the pandigital numbers.
 
@@ -12546,30 +12499,29 @@ end A171571.P5450870710670076277
 /-!
 # A171572: a(n) = 0+1+2+...+n in lunar arithmetic in base 5 written in base 10.
 
-The programs for A171572, there is no canonical definition to state claims against.
+The programs for A171572, the canonical program `A171572.P18244686036369256208` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A171572 has offset 0).
+
+The definition of A171572 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A171572.P18244686036369256208
 
 `A140730(∑[char[A140730(n)]])-1`
+
+The canonical program, it is in `Seq.B001.C008`.
 -/
 
-namespace A171572.P18244686036369256208
-noncomputable section
+namespace A171572
 
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A140730 n
+/-- `A140730(∑[char[A140730(n)]])-1` -/
+def P18244686036369256208.Spec : Prop :=
+  ∀ n, P18244686036369256208.a n = A171572 n
 
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  if ∃ j, f2 j = (n : ℤ) then 1 else 0
+theorem P18244686036369256208.correct : P18244686036369256208.Spec := by
+  intro n
+  simp only [A171572]
 
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A140730 (∑ j ∈ Finset.range (n + 1), f1 j) - 1
-
-end
-
-end A171572.P18244686036369256208
+end A171572
 
 /-! ## A171572.P13227556643474700647
 
@@ -12586,26 +12538,40 @@ end
 
 end A171572.P13227556643474700647
 
+namespace A171572
+
+/-- `A028900(A171573(n))` -/
+def P13227556643474700647.Spec : Prop :=
+  ∀ n, P13227556643474700647.a n = A171572 n
+
+end A171572
+
 /-!
 # A171573: a(n) = 0+1+2+...+n in lunar arithmetic in base 5 written in base 5.
 
-The programs for A171573, there is no canonical definition to state claims against.
+The programs for A171573, the canonical program `A171573.P13180870695644242875` is in `Seq.B002.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A171573 has offset 0).
+
+The definition of A171573 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 9375 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A171573.P13180870695644242875
 
 `A007091(A171572(n))`
+
+The canonical program, it is in `Seq.B002.C004`.
 -/
 
-namespace A171573.P13180870695644242875
-noncomputable section
+namespace A171573
 
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007091 (A171572 n).toNat
+/-- `A007091(A171572(n))` -/
+def P13180870695644242875.Spec : Prop :=
+  ∀ n, P13180870695644242875.a n = A171573 n
 
-end
+theorem P13180870695644242875.correct : P13180870695644242875.Spec := by
+  intro n
+  simp only [A171573]
 
-end A171573.P13180870695644242875
+end A171573
 
 /-! ## A171573.P14524698052525539660
 
@@ -12625,6 +12591,14 @@ end
 
 end A171573.P14524698052525539660
 
+namespace A171573
+
+/-- `A222244(A087052(record[A222244(n)]))` -/
+def P14524698052525539660.Spec : Prop :=
+  ∀ n, P14524698052525539660.a n = A171573 n
+
+end A171573
+
 /-! ## A171573.P10308342115708642462
 
 `A000196((A179085(n+1)+1)²)-2-A004271(n)`
@@ -12639,6 +12613,14 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A171573.P10308342115708642462
+
+namespace A171573
+
+/-- `A000196((A179085(n+1)+1)²)-2-A004271(n)` -/
+def P10308342115708642462.Spec : Prop :=
+  ∀ n, P10308342115708642462.a n = A171573 n
+
+end A171573
 
 /-!
 # A171574: Primes of the form floor(binomial(k,2)/4).
@@ -14805,16 +14787,16 @@ def P4065885617309611443.Spec : Prop :=
 
 end A171581
 
-/-! ## A171581.P10118419739984032956
+/-! ## A171581.P16007273190249371671
 
-`comp[A087243(n+2)]`
+`comp[A138306(n+1)]`
 -/
 
-namespace A171581.P10118419739984032956
+namespace A171581.P16007273190249371671
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A087243 (n + 2)
+  A138306 (n + 1)
 
 open Classical in
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
@@ -14822,13 +14804,13 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A171581.P10118419739984032956
+end A171581.P16007273190249371671
 
 namespace A171581
 
-/-- `comp[A087243(n+2)]` -/
-def P10118419739984032956.Spec : Prop :=
-  ∀ n, (P10118419739984032956.a n : ℤ) = A171581 (n + 1)
+/-- `comp[A138306(n+1)]` -/
+def P16007273190249371671.Spec : Prop :=
+  ∀ n, (P16007273190249371671.a n : ℤ) = A171581 (n + 1)
 
 end A171581
 
@@ -16549,6 +16531,51 @@ end A171590
 The programs for A171591, there is no canonical definition to state claims against.
 -/
 
+/-! ## A171591.P8509102159014067597
+
+`A171596(A020657(n+1))`
+-/
+
+namespace A171591.P8509102159014067597
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A171596 (A020657 (n + 1)).toNat
+
+end
+
+end A171591.P8509102159014067597
+
+/-! ## A171591.P17809713073553552944
+
+`A171644(A037471(n))`
+-/
+
+namespace A171591.P17809713073553552944
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A171644 (A037471 n).toNat
+
+end
+
+end A171591.P17809713073553552944
+
+/-! ## A171591.P4285397999852033835
+
+`A171717(A037472(n))`
+-/
+
+namespace A171591.P4285397999852033835
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A171717 (A037472 n).toNat
+
+end
+
+end A171591.P4285397999852033835
+
 /-! ## A171591.P17821695685709847643
 
 `A087019(A007092(n))`
@@ -16578,65 +16605,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A171591.P6087801293947581490
-
-/-! ## A171591.P8509102159014067597
-
-`A171596(A020657(n+1))`
--/
-
-namespace A171591.P8509102159014067597
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A171596 (A020657 (n + 1)).toNat
-
-end
-
-end A171591.P8509102159014067597
-
-/-! ## A171591.P14553932650758529236
-
-`∩[A007092(n), A171596(n)]`
--/
-
-namespace A171591.P14553932650758529236
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007092 n
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A171596 n
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A171591.P14553932650758529236
-
-/-! ## A171591.P12086040013734103190
-
-`∩[A039150(n+1), A171596(n)]`
--/
-
-namespace A171591.P12086040013734103190
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A039150 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A171596 n
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A171591.P12086040013734103190
 
 /-!
 # A171592: a(n) = 0+1+2+...+n in lunar arithmetic in base 6 written in base 10.
@@ -16733,21 +16701,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A171593.P3317814821983339227
-
-/-! ## A171593.P10553844764878652670
-
-`A171610(A171592(n)+1)-1`
--/
-
-namespace A171593.P10553844764878652670
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A171610 (A171592 n + 1).toNat - 1
-
-end
-
-end A171593.P10553844764878652670
 
 /-!
 # A171594: Squares in lunar arithmetic in base 7 written in base 10.
@@ -17092,6 +17045,36 @@ end A171595
 The programs for A171596, there is no canonical definition to state claims against.
 -/
 
+/-! ## A171596.P18319303868043208450
+
+`A171644(A037474(n))`
+-/
+
+namespace A171596.P18319303868043208450
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A171644 (A037474 n).toNat
+
+end
+
+end A171596.P18319303868043208450
+
+/-! ## A171596.P6685534454457702479
+
+`A171717(A037475(n))`
+-/
+
+namespace A171596.P6685534454457702479
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A171717 (A037475 n).toNat
+
+end
+
+end A171596.P6685534454457702479
+
 /-! ## A171596.P9818607986713211898
 
 `A087019(A007093(n))`
@@ -17122,88 +17105,32 @@ end
 
 end A171596.P9551752984679879210
 
-/-! ## A171596.P3759038719061026969
-
-`record[or(-A102679(n), A087019(n))]`
--/
-
-namespace A171596.P3759038719061026969
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (-A102679 n) (A087019 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A171596.P3759038719061026969
-
-/-! ## A171596.P18319303868043208450
-
-`A171644(A037474(n))`
--/
-
-namespace A171596.P18319303868043208450
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A171644 (A037474 n).toNat
-
-end
-
-end A171596.P18319303868043208450
-
-/-! ## A171596.P21325950802925390
-
-`∩[A007093(n), A171644(n)]`
--/
-
-namespace A171596.P21325950802925390
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007093 n
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A171644 n
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A171596.P21325950802925390
-
 /-!
 # A171597: a(n) = 0+1+2+...+n in lunar arithmetic in base 7 written in base 10.
 
-The programs for A171597, there is no canonical definition to state claims against.
+The programs for A171597, the canonical program `A171597.P10834793588013211361` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A171597 has offset 0).
+
+The definition of A171597 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A171597.P10834793588013211361
 
 `A181303(∑[char[A181303(n+1)+1]]+1)`
+
+The canonical program, it is in `Seq.B001.C008`.
 -/
 
-namespace A171597.P10834793588013211361
-noncomputable section
+namespace A171597
 
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A181303 (n + 1) + 1
+/-- `A181303(∑[char[A181303(n+1)+1]]+1)` -/
+def P10834793588013211361.Spec : Prop :=
+  ∀ n, P10834793588013211361.a n = A171597 n
 
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  if ∃ j, f2 j = (n : ℤ) then 1 else 0
+theorem P10834793588013211361.correct : P10834793588013211361.Spec := by
+  intro n
+  simp only [A171597]
 
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A181303 (∑ j ∈ Finset.range (n + 1), f1 j + 1)
-
-end
-
-end A171597.P10834793588013211361
+end A171597
 
 /-! ## A171597.P7790052819380827409
 
@@ -17219,6 +17146,14 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A171597.P7790052819380827409
+
+namespace A171597
+
+/-- `A028902(A171610(n))` -/
+def P7790052819380827409.Spec : Prop :=
+  ∀ n, P7790052819380827409.a n = A171597 n
+
+end A171597
 
 /-!
 # A171598: Record values of A175047.

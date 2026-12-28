@@ -1,5 +1,5 @@
 {
-  "description": "a(n) is the minimal number of additions needed to grow to radius n, in the two-dimensional abelian sandpile growth model with h=2.",
+  "description": "a(n) is the minimum number of additions needed to grow to radius n, in the two-dimensional abelian sandpile growth model with h=2.",
   "id": "A180230",
   "mentions": [
     "A056219"

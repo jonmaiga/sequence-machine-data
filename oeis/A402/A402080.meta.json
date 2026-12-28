@@ -1,0 +1,20 @@
+{
+  "description": "Numbers k of the form prime(i)*prime(i+1)^m, m >= 1.",
+  "id": "A402080",
+  "mentions": [
+    "A006094",
+    "A024619",
+    "A061395",
+    "A238690",
+    "A400844"
+  ],
+  "tags": [
+    "easy",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 47,
+    "source": "oeis-bfile"
+  }
+}

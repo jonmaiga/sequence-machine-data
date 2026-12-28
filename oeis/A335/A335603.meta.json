@@ -1,5 +1,5 @@
 {
-  "description": "a(n) = p*q where p is the sequential number (or PrimePi, A000720) of the largest prime divisor of n, and q is the maximal exponent in the canonical representation of n (A051903).",
+  "description": "a(n) = p*q where p is the prime index (PrimePi) of the greatest prime factor of n, and q is the maximum exponent in the prime factorization of n (A051903).",
   "id": "A335603",
   "mentions": [
     "A000720",

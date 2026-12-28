@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that (58*100^n - 157)/99 is prime.",
+  "description": "Numbers k such that (58*100^k - 157)/99 is prime.",
   "id": "A103110",
   "mentions": [
     "A069514",

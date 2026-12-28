@@ -1,5 +1,5 @@
 {
-  "description": "Square array read by antidiagonals: T(m,n) = maximal number of moves required for the m X n generalization of the sliding block 15-puzzle (or fifteen-puzzle).",
+  "description": "Square array read by antidiagonals: T(m,n) = maximum number of moves required for the m X n generalization of the sliding block 15-puzzle (or fifteen-puzzle).",
   "id": "A151944",
   "mentions": [
     "A087725",

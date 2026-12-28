@@ -14,6 +14,7 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
+import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
@@ -23,7 +24,6 @@ import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C023
 import Seq.B000.C026
-import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
@@ -37,7 +37,6 @@ import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C047
 import Seq.B000.C049
-import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -70,7 +69,7 @@ import Seq.B004.C002
 import Seq.B004.C003
 import Seq.B005.C000
 import Seq.B005.C001
-import Seq.B005.C002
+import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B007.C000
@@ -676,27 +675,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A246806.P8277914427482920772
-
-/-!
-# A246807: Number of n-bit numbers that can be written as the concatenation of 0 or more prime numbers (everything written in base 2).
-
-The programs for A246807, there is no canonical definition to state claims against.
--/
-
-/-! ## A246807.P4934904178862407811
-
-`A374249(A000032(n))-A091048(2*n+5)`
--/
-
-namespace A246807.P4934904178862407811
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A374249 (A000032 n).toNat - A091048 (2 * n + 5)
-
-end
-
-end A246807.P4934904178862407811
 
 /-!
 # A246810: a(n) is the smallest number m such that np(m) = n, where np(m) is number of primes p such that prime(m) < p < prime(m)^(1 + 1/m).
@@ -1705,7 +1683,7 @@ end A246816.P6540226554158467327
 
 The programs for A246817, the canonical program `A246817.P943938610923920722` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A246817 has offset 1).
 
-The definition of A246817 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A246817 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A246817.P4228948372916592283
@@ -2053,42 +2031,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A246824.P9199299722336194646
-
-/-!
-# A246826: Numbers n such that there is no prime of a prime twin pair between n^2 + n and n^2 + 3*n + 2.
-
-The programs for A246826, there is no canonical definition to state claims against.
--/
-
-/-! ## A246826.P9324216598180395044
-
-`A333220(A064599(n+1))%A387272(n)`
--/
-
-namespace A246826.P9324216598180395044
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A333220 (A064599 (n + 1)).toNat) (A387272 n)
-
-end
-
-end A246826.P9324216598180395044
-
-/-! ## A246826.P12385441806013477719
-
-`A333220(A064599(n+1)%A155587(3*n+2))`
--/
-
-namespace A246826.P12385441806013477719
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A333220 (Int.tmod (A064599 (n + 1)) (A155587 (3 * n + 2))).toNat
-
-end
-
-end A246826.P12385441806013477719
 
 /-!
 # A246829: The number of binary heaps on n elements whose breadth-first search reading word avoids 321.
@@ -2653,21 +2595,6 @@ end A246833.P8042976991218006183
 
 The programs for A246834, there is no canonical definition to state claims against.
 -/
-
-/-! ## A246834.P13814000451763403507
-
-`A085208(n)*A124766(A256116(n))`
--/
-
-namespace A246834.P13814000451763403507
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A085208 n * A124766 (A256116 n).toNat
-
-end
-
-end A246834.P13814000451763403507
 
 /-! ## A246834.P11968993456403638135
 
@@ -4876,21 +4803,6 @@ end
 
 end A246861.P10491157016356787958
 
-/-! ## A246861.P16722211527142980156
-
-`A193921(or(A006128(n), A087805(n)))`
--/
-
-namespace A246861.P16722211527142980156
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A193921 (Int.lor (A006128 n) (A087805 n)).toNat
-
-end
-
-end A246861.P16722211527142980156
-
 /-! ## A246861.P7147417919726987591
 
 `A173610(n)-A000120(A282618(n+1))`
@@ -6011,21 +5923,6 @@ end
 
 end A246866.P11365474100029099857
 
-/-! ## A246866.P17833823037407475374
-
-`A292681(2^n)-2*and(n, 2*n)`
--/
-
-namespace A246866.P17833823037407475374
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A292681 (2 ^ n) - (2 * Nat.land n (2 * n) : ℤ)
-
-end
-
-end A246866.P17833823037407475374
-
 /-!
 # A246867: Triangle T(n,k) in which n-th row lists in increasing order all partitions lambda of n into distinct parts encoded as Product_{i:lambda} prime(i); n>=0, 1<=k<=A000009(n).
 
@@ -6750,21 +6647,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A246883.P12339090205520096678
-
-/-! ## A246883.P15300179391723385039
-
-`abs(2-A117923(A025047(n)))`
--/
-
-namespace A246883.P15300179391723385039
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |2 - A117923 (A025047 n).toNat|
-
-end
-
-end A246883.P15300179391723385039
 
 /-! ## A246883.P7750593085289710659
 

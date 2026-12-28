@@ -5,13 +5,14 @@
     "A003022"
   ],
   "tags": [
+    "formulas",
     "hard",
     "more",
     "nonn"
   ],
   "terms": {
     "offset": 2,
-    "size": 25,
+    "size": 26,
     "source": "oeis-entry"
   }
 }

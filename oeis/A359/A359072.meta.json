@@ -1,5 +1,5 @@
 {
-  "description": "Denominators of the partial sums of the reciprocals of the maximal exponent in prime factorization of the positive integers (A051903).",
+  "description": "Denominators of the partial sums of the reciprocals of the maximum exponent in prime factorization of the positive integers (A051903).",
   "id": "A359072",
   "mentions": [
     "A051903",

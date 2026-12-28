@@ -12,6 +12,7 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
+import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C018
 import Seq.B000.C019
@@ -23,12 +24,12 @@ import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
+import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C039
-import Seq.B000.C040
+import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C046
-import Seq.B000.C049
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
@@ -50,8 +51,6 @@ import Seq.B008.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C003
-import Seq.Opaque.C005
-import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C010
@@ -60,7 +59,6 @@ import Seq.Opaque.C012
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C019
-import Seq.Opaque.C020
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -269,24 +267,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A183703.P14910058519217885562
-
-/-! ## A183703.P4746631712710041674
-
-`record[A183710(A198453(n+1))]`
--/
-
-namespace A183703.P4746631712710041674
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A183710 (A198453 (n + 1)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A183703.P4746631712710041674
 
 /-!
 # A183704: Number of (n+1)X4 0..3 arrays with every 2X2 subblock nonsingular.
@@ -2107,27 +2087,6 @@ end
 end A183755.P2599882563951844233
 
 /-!
-# A183757: Unlabeled super-Catalan numbers: patterns of nonintersecting chords joining unlabeled points on a circle.
-
-The programs for A183757, there is no canonical definition to state claims against.
--/
-
-/-! ## A183757.P12872814659191706537
-
-`A117268(A030762(n+2))`
--/
-
-namespace A183757.P12872814659191706537
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A117268 (A030762 (n + 2)).toNat
-
-end
-
-end A183757.P12872814659191706537
-
-/-!
 # A183758: Unlabeled super-Catalan numbers: patterns of nonintersecting chords joining unlabeled points on a flippable circle.
 
 The programs for A183758, there is no canonical definition to state claims against.
@@ -2162,21 +2121,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A183758.P4442181427951616795
-
-/-! ## A183758.P7202384197766005608
-
-`A089860(A007773(n+2))`
--/
-
-namespace A183758.P7202384197766005608
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A089860 (A007773 (n + 2)).toNat
-
-end
-
-end A183758.P7202384197766005608
 
 /-!
 # A183761: Number of 2 X 2 nonsingular 0..n matrices with rows in increasing order.
@@ -3113,21 +3057,6 @@ end A183771.P10689656160469096920
 The programs for A183773, there is no canonical definition to state claims against.
 -/
 
-/-! ## A183773.P4259655657628572524
-
-`A259289(n+1)/2`
--/
-
-namespace A183773.P4259655657628572524
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A259289 (n + 1) : ℚ) / 2
-
-end
-
-end A183773.P4259655657628572524
-
 /-! ## A183773.P10086471300017543912
 
 `A183782(1+∑[4*n])`
@@ -3146,21 +3075,6 @@ end
 
 end A183773.P10086471300017543912
 
-/-! ## A183773.P13615605581122454201
-
-`A259297(A001844(n))/2`
--/
-
-namespace A183773.P13615605581122454201
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A259297 (A001844 n).toNat : ℚ) / 2
-
-end
-
-end A183773.P13615605581122454201
-
 /-! ## A183773.P15811591406909812990
 
 `record[A003982(n)*A183782(n+1)]`
@@ -3178,6 +3092,36 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A183773.P15811591406909812990
+
+/-! ## A183773.P4259655657628572524
+
+`A259289(n+1)/2`
+-/
+
+namespace A183773.P4259655657628572524
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A259289 (n + 1) : ℚ) / 2
+
+end
+
+end A183773.P4259655657628572524
+
+/-! ## A183773.P13615605581122454201
+
+`A259297(A001844(n))/2`
+-/
+
+namespace A183773.P13615605581122454201
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A259297 (A001844 n).toNat : ℚ) / 2
+
+end
+
+end A183773.P13615605581122454201
 
 /-! ## A183773.P11100006914925371805
 

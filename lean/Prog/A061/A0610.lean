@@ -21,7 +21,6 @@ import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
-import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
@@ -33,18 +32,16 @@ import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
-import Seq.B000.C035
+import Seq.B000.C036
 import Seq.B000.C037
-import Seq.B000.C038
 import Seq.B000.C039
-import Seq.B000.C040
 import Seq.B000.C041
+import Seq.B000.C042
 import Seq.B000.C043
-import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C048
 import Seq.B000.C050
-import Seq.B000.C052
+import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -56,6 +53,7 @@ import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
+import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B001.C014
@@ -95,7 +93,6 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
-import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
@@ -115,7 +112,6 @@ import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
-import Tactics.Generated.offset_window_closers_references
 import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
 import Tactics.Generated.window7_closers_references
@@ -5846,21 +5842,6 @@ end
 
 end A061030.P15757944088641201032
 
-/-! ## A061030.P13970186835230257664
-
-`A334274(A390351(n))`
--/
-
-namespace A061030.P13970186835230257664
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A334274 (A390351 n).toNat
-
-end
-
-end A061030.P13970186835230257664
-
 /-!
 # A061031: Factorial splitting: write n! = x*y*z with x<y<z and x maximal and z is minimal; sequence gives value of y.
 
@@ -6003,7 +5984,7 @@ end
 end A061033.P1106850940990842436
 
 /-!
-# A061034: Maximal number of subgroups in an Abelian group with n elements.
+# A061034: Maximum number of subgroups in an Abelian group with n elements.
 
 The programs for A061034, there is no canonical definition to state claims against.
 -/
@@ -6180,6 +6161,36 @@ end
 
 end A061035.P3588837223503135126
 
+/-! ## A061035.P17636998821735860597
+
+`A243836(n)-A174190(n+1)`
+-/
+
+namespace A061035.P17636998821735860597
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A243836 n - A174190 (n + 1)
+
+end
+
+end A061035.P17636998821735860597
+
+/-! ## A061035.P16326404823427354669
+
+`A264668(n)-A174190(n+1)`
+-/
+
+namespace A061035.P16326404823427354669
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A264668 n - A174190 (n + 1)
+
+end
+
+end A061035.P16326404823427354669
+
 /-! ## A061035.P4464839546257260537
 
 `A057428(n)*A174190(n+1)`
@@ -6210,41 +6221,26 @@ end
 
 end A061035.P6792796093936718687
 
-/-! ## A061035.P11991416612301165599
-
-`A174190(n+1)*A260196(n)`
--/
-
-namespace A061035.P11991416612301165599
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A174190 (n + 1) * A260196 n
-
-end
-
-end A061035.P11991416612301165599
-
-/-! ## A061035.P10884459594169542447
-
-`A153881(n+1)*A174190(n+1)`
--/
-
-namespace A061035.P10884459594169542447
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A153881 (n + 1) * A174190 (n + 1)
-
-end
-
-end A061035.P10884459594169542447
-
 /-!
 # A061036: Triangle T(m,n) = denominator of 1/m^2 - 1/n^2, n >= 1, m=n,n-1,n-2,...,1.
 
 The programs for A061036, there is no canonical definition to state claims against.
 -/
+
+/-! ## A061036.P6353723173981993993
+
+`A165441(A286148(n+1))`
+-/
+
+namespace A061036.P6353723173981993993
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A165441 (A286148 (n + 1)).toNat
+
+end
+
+end A061036.P6353723173981993993
 
 /-! ## A061036.P4832020275337085801
 
@@ -6312,21 +6308,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A061036.P1622083502515355247
-
-/-! ## A061036.P6353723173981993993
-
-`A165441(A286148(n+1))`
--/
-
-namespace A061036.P6353723173981993993
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A165441 (A286148 (n + 1)).toNat
-
-end
-
-end A061036.P6353723173981993993
 
 /-!
 # A061037: Numerator of 1/4 - 1/n^2.
@@ -8076,29 +8057,6 @@ def P14829321483388974040.Spec : Prop :=
 
 end A061052
 
-/-! ## A061052.P10407933618536259171
-
-`A359276(A097557(n+2))`
--/
-
-namespace A061052.P10407933618536259171
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A359276 (A097557 (n + 2)).toNat
-
-end
-
-end A061052.P10407933618536259171
-
-namespace A061052
-
-/-- `A359276(A097557(n+2))` -/
-def P10407933618536259171.Spec : Prop :=
-  ∀ n, P10407933618536259171.a n = A061052 (n + 2)
-
-end A061052
-
 /-! ## A061052.P14015838940866039273
 
 `A004526(A004526(A237447(A074148(A074148(n+1)))))`
@@ -8142,6 +8100,29 @@ namespace A061052
 /-- `A034178(A272709(n+1))` -/
 def P8581637630976199838.Spec : Prop :=
   ∀ n, P8581637630976199838.a n = A061052 (n + 2)
+
+end A061052
+
+/-! ## A061052.P1272263512679810647
+
+`A339187(A112192(n+1))`
+-/
+
+namespace A061052.P1272263512679810647
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A339187 (A112192 (n + 1)).toNat
+
+end
+
+end A061052.P1272263512679810647
+
+namespace A061052
+
+/-- `A339187(A112192(n+1))` -/
+def P1272263512679810647.Spec : Prop :=
+  ∀ n, P1272263512679810647.a n = A061052 (n + 2)
 
 end A061052
 
@@ -8695,7 +8676,7 @@ end
 end A061060.P3926389096880962960
 
 /-!
-# A061061: Maximal number of 132 patterns in a permutation of 1,2,...,n.
+# A061061: Maximum number of 132 patterns in a permutation of 1,2,...,n.
 
 The programs for A061061, there is no canonical definition to state claims against.
 -/
@@ -8983,7 +8964,7 @@ def P8536318330697342675.Spec : Prop :=
 end A061063
 
 /-!
-# A061064: Maximal number of zeros in the character table of a group with n elements.
+# A061064: Maximum number of zeros in the character table of a group with n elements.
 
 The programs for A061064, there is no canonical definition to state claims against.
 -/
@@ -9850,6 +9831,28 @@ end
 
 end A061067.P6016626853597999600
 
+/-! ## A061067.P346825084504463045
+
+`∩[A077510(n+1), A240960(n+1)]`
+-/
+
+namespace A061067.P346825084504463045
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A077510 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A240960 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A061067.P346825084504463045
+
 /-! ## A061067.P8693578131693020639
 
 `∩[A077510(n+1), A251595(n+1)]`
@@ -9926,24 +9929,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A061067.P12003304526584276832
-
-/-! ## A061067.P1037714323689409390
-
-`filter[A077510(n+1), A080339(#)]`
--/
-
-namespace A061067.P1037714323689409390
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A077510 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => A080339 (f1 j).toNat = 1) n)
-
-end
-
-end A061067.P1037714323689409390
 
 /-!
 # A061068: Primes which are the sum of a prime and its subscript.
@@ -10979,24 +10964,6 @@ end
 
 end A061071.P16874696155115396633
 
-/-! ## A061071.P16879862997078399242
-
-`∑[A008683(A067004(n+1)²)]`
--/
-
-namespace A061071.P16879862997078399242
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008683 (A067004 (n + 1) ^ 2).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A061071.P16879862997078399242
-
 /-! ## A061071.P9912910288607267840
 
 `∑[and(1, Δ[A339514(n)])]`
@@ -11038,6 +11005,24 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A061071.P15316193049905985041
+
+/-! ## A061071.P16879862997078399242
+
+`∑[A008683(A067004(n+1)²)]`
+-/
+
+namespace A061071.P16879862997078399242
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A008683 (A067004 (n + 1) ^ 2).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A061071.P16879862997078399242
 
 /-!
 # A061072: Smallest integer with A002191(n) divisors, i.e., the number of divisors equals the sum of the divisors of a different number.
@@ -12694,7 +12679,7 @@ def P3482853419506106695.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P3482853419506106695.correct : P3482853419506106695.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A061084] [A061084.P3482853419506106695.a, A061084.P3983370791363787033.a] [A007492, A007492.P3468359899504453901.a, A033999, A033999.P17703899380244199787.a, A066983, A066983.P9158293881669286122.a, A000045, A000045.P11838749114346432762.a]
+  sequence_tactic Tactics.keepers_merged_references [A061084] [A061084.P3482853419506106695.a, A061084.P3983370791363787033.a] [A007492, A007492.P3468359899504453901.a, A033999, A033999.P17703899380244199787.a, A066983, A066983.P9158293881669286122.a, A000045, A000045.P1633355882836688186.a]
 
 end A061084
 
@@ -12718,10 +12703,6 @@ namespace A061084
 /-- `(A007492(n+2)-A066983(n+1))/A033999(n+1)` -/
 def P14194485672533696755.Spec : Prop :=
   ∀ n, P14194485672533696755.a n = (A061084 n : ℚ)
-
-/-- Found by the tactic `offset_window_closers_references`. -/
-theorem P14194485672533696755.correct : P14194485672533696755.Spec := by
-  sequence_tactic Tactics.offset_window_closers_references [A061084] [A061084.P14194485672533696755.a, A061084.P3983370791363787033.a] [A007492, A007492.P3468359899504453901.a, A033999, A033999.P17703899380244199787.a, A066983, A066983.P9158293881669286122.a, A000045, A000045.P11838749114346432762.a]
 
 end A061084
 
@@ -14466,21 +14447,6 @@ end A061097.P12893372984490318439
 
 The programs for A061098, there is no canonical definition to state claims against.
 -/
-
-/-! ## A061098.P10938181650569741748
-
-`(n+1)*A146772(A003422(n))`
--/
-
-namespace A061098.P10938181650569741748
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n + 1 : ℤ) * A146772 (A003422 n).toNat
-
-end
-
-end A061098.P10938181650569741748
 
 /-! ## A061098.P10379046030808491127
 

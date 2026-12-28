@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that arithmetic and harmonic means of a(n) and A005279(n) both integers.",
+  "description": "a(n) is the least positive integer k such that the arithmetic and harmonic means of k and A005279(n) are both integers.",
   "id": "A046793",
   "mentions": [
     "A005279"

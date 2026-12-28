@@ -1,5 +1,5 @@
 {
-  "description": "Powerful numbers k that are not prime powers, such that k has a primorial kernel but is not a product of primorials.",
+  "description": "Powerful numbers k such that k has a primorial kernel but is not a product of primorials.",
   "id": "A369420",
   "mentions": [
     "A001221",

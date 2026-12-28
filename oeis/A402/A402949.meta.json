@@ -1,0 +1,22 @@
+{
+  "description": "Hankel transform of the numbers of overpartitions (A015128).",
+  "id": "A402949",
+  "mentions": [
+    "A001906",
+    "A015128",
+    "A056223",
+    "A228624",
+    "A294499",
+    "A402924"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "sign"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 34,
+    "source": "oeis-bfile"
+  }
+}

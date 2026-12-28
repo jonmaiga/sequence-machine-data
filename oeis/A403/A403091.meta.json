@@ -1,0 +1,23 @@
+{
+  "description": "a(1) = 2; for n > 1, a(n) = a(n-1) + 1 if n is not already in the sequence, a(n) = a(n-1) + 2 if n is in the sequence but n-1 is not, and a(n) = a(n-1) + 3 if both n and n-1 are in the sequence.",
+  "id": "A403091",
+  "mentions": [
+    "A160389",
+    "A403086",
+    "A403087",
+    "A403088",
+    "A403089",
+    "A403090",
+    "A403092"
+  ],
+  "tags": [
+    "formulas",
+    "nonn",
+    "unreviewed"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 79,
+    "source": "joeis"
+  }
+}

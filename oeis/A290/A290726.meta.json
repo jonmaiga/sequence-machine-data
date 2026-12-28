@@ -1,5 +1,5 @@
 {
-  "description": "a(n) = maximal number of semicircles that pass through an intersection point in the configuration A290447(n).",
+  "description": "a(n) = maximum number of semicircles that pass through an intersection point in the configuration A290447(n).",
   "id": "A290726",
   "mentions": [
     "A290447"

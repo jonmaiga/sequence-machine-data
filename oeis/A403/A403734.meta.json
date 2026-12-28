@@ -1,0 +1,21 @@
+{
+  "description": "a(n) is the largest integer k such that every integer from 1 to k is a difference of two positive divisors of 2*n.",
+  "id": "A403734",
+  "mentions": [
+    "A003418",
+    "A027750",
+    "A057237",
+    "A060680",
+    "A060681",
+    "A129511",
+    "A193829"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 80,
+    "source": "joeis"
+  }
+}

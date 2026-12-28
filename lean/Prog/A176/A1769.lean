@@ -27,7 +27,6 @@ import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
-import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C039
 import Seq.B000.C040
@@ -36,7 +35,7 @@ import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C049
-import Seq.B000.C052
+import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -73,6 +72,7 @@ import Seq.B007.C000
 import Seq.B008.C000
 import Seq.B009.C000
 import Seq.B010.C000
+import Seq.B011.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -1200,6 +1200,28 @@ end
 
 end A176905.P9827740879900940242
 
+/-! ## A176905.P17892625180370966604
+
+`∩[A049329(n+1), A240960(n+1)]`
+-/
+
+namespace A176905.P17892625180370966604
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A049329 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A240960 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A176905.P17892625180370966604
+
 /-! ## A176905.P18252666961948845074
 
 `p?[(n+1)%(A236322(n+1)+n+1)]`
@@ -1307,28 +1329,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A176905.P10476239101345422877
-
-/-! ## A176905.P17892625180370966604
-
-`∩[A049329(n+1), A240960(n+1)]`
--/
-
-namespace A176905.P17892625180370966604
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A049329 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A240960 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A176905.P17892625180370966604
 
 /-!
 # A176911: Numbers that are the product of 3 distinct primes a,b and c, such that a+b+c, a^2+b^2+c^2 and a^3+b^3+c^3 are prime numbers.
@@ -5291,6 +5291,36 @@ end
 
 end A176970.P13497015107491105988
 
+/-! ## A176970.P15235089912144368816
+
+`A179707(A032555(n+2))`
+-/
+
+namespace A176970.P15235089912144368816
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A179707 (A032555 (n + 2)).toNat
+
+end
+
+end A176970.P15235089912144368816
+
+/-! ## A176970.P2128817040708005717
+
+`A401899(A179707(n+2))`
+-/
+
+namespace A176970.P2128817040708005717
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A401899 (A179707 (n + 2)).toNat
+
+end
+
+end A176970.P2128817040708005717
+
 /-! ## A176970.P13632096167008827693
 
 `filter[A368812(n+1), A353477(#)]`
@@ -5308,24 +5338,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A176970.P13632096167008827693
-
-/-! ## A176970.P3367891227904766637
-
-`filter[A368812(n+1), A353480(#)]`
--/
-
-namespace A176970.P3367891227904766637
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A368812 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => A353480 (f1 j).toNat = 1) n)
-
-end
-
-end A176970.P3367891227904766637
 
 /-!
 # A176971: Expansion of (1+x)/(1+x-x^3) in powers of x.
@@ -6797,24 +6809,6 @@ end
 
 end A176983.P13332601642577262116
 
-/-! ## A176983.P16068981784253451629
-
-`A145064(∑[A177828(n+1)]-A177828(n+1))`
--/
-
-namespace A176983.P16068981784253451629
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A177828 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A145064 (∑ j ∈ Finset.range (n + 1), f1 j - A177828 (n + 1)).toNat
-
-end
-
-end A176983.P16068981784253451629
-
 /-! ## A176983.P15302196215527178391
 
 `A151800(∑[A177828(n+1)]-A177828(n+1))`
@@ -6832,6 +6826,24 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A176983.P15302196215527178391
+
+/-! ## A176983.P16068981784253451629
+
+`A145064(∑[A177828(n+1)]-A177828(n+1))`
+-/
+
+namespace A176983.P16068981784253451629
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A177828 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A145064 (∑ j ∈ Finset.range (n + 1), f1 j - A177828 (n + 1)).toNat
+
+end
+
+end A176983.P16068981784253451629
 
 /-!
 # A176984: Numbers k such that the k-th average of twin prime pairs is a sum of two successive primes.
@@ -8032,6 +8044,21 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A176995.P17004029145603701121
+
+/-! ## A176995.P5078723195673020591
+
+`A225793(n+1)%A002189(n)`
+-/
+
+namespace A176995.P5078723195673020591
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A225793 (n + 1)) (A002189 n)
+
+end
+
+end A176995.P5078723195673020591
 
 /-!
 # A176997: Integers k such that 2^(k-1) == 1 (mod k).

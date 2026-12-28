@@ -1,0 +1,24 @@
+{
+  "description": "Primes p >= 5 for which the iteration of K_8(u) = (u^3 - 73*u)/72 on GF(p) collapses every element into {-1, 0, 1}.",
+  "id": "A403391",
+  "mentions": [
+    "A398745",
+    "A401173",
+    "A401667",
+    "A402938",
+    "A403335",
+    "A403336"
+  ],
+  "tags": [
+    "formulas",
+    "hard",
+    "more",
+    "nonn",
+    "unreviewed"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 22,
+    "source": "oeis-entry"
+  }
+}

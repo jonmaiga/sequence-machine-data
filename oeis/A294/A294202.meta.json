@@ -1,5 +1,5 @@
 {
-  "description": "The maximal number of partitions of {1..3n} that are invariant under a permutation consisting of n 3-cycles, and which have the same number of nonempty parts.",
+  "description": "The maximum number of partitions of {1..3n} that are invariant under a permutation consisting of n 3-cycles, and which have the same number of nonempty parts.",
   "id": "A294202",
   "mentions": [
     "A002873",

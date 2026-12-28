@@ -15,19 +15,19 @@ import Seq.B000.C011
 import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
-import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
+import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C038
-import Seq.B000.C040
 import Seq.B000.C041
+import Seq.B000.C050
 import Seq.B000.C052
 import Seq.B001.C000
 import Seq.B001.C001
@@ -47,11 +47,12 @@ import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B003.C000
 import Seq.B003.C001
-import Seq.B003.C003
+import Seq.B003.C004
 import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B005.C000
+import Seq.B005.C001
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B007.C000
@@ -72,7 +73,7 @@ import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
-import Seq.Opaque.C017
+import Seq.Opaque.C016
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
@@ -761,6 +762,21 @@ end
 
 end A201501.P16086183460471183330
 
+/-! ## A201501.P1785404673134066874
+
+`A201503(A374005(n+1))`
+-/
+
+namespace A201501.P1785404673134066874
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A201503 (A374005 (n + 1)).toNat
+
+end
+
+end A201501.P1785404673134066874
+
 /-! ## A201501.P15091878261338861351
 
 `A001975(n+1)*(A007814(n²+2)+1)`
@@ -977,6 +993,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A201502.P17879985432401127622
+
+/-! ## A201502.P12330948568613475742
+
+`A201503(A374008(n+1))`
+-/
+
+namespace A201502.P12330948568613475742
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A201503 (A374008 (n + 1)).toNat
+
+end
+
+end A201502.P12330948568613475742
 
 /-!
 # A201503: T(n,k)=Number of nXk 0..1 arrays with every row and column running average nondecreasing rightwards and downwards, and the number of instances of each value within one of each other.
@@ -1940,6 +1971,24 @@ end
 
 end A201541.P13163502094070560993
 
+/-! ## A201541.P18272311806493347649
+
+`record[A153196(n+1)-A014682(A153196(n+1))]`
+-/
+
+namespace A201541.P18272311806493347649
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A153196 (n + 1) - A014682 (A153196 (n + 1)).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+
+end
+
+end A201541.P18272311806493347649
+
 /-! ## A201541.P17792814104979367933
 
 `∩[A167055(n+1), A167056(n+1)]`
@@ -1997,24 +2046,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A201541.P13478947459934958210
-
-/-! ## A201541.P18272311806493347649
-
-`record[A153196(n+1)-A014682(A153196(n+1))]`
--/
-
-namespace A201541.P18272311806493347649
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A153196 (n + 1) - A014682 (A153196 (n + 1)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A201541.P18272311806493347649
 
 /-! ## A201541.P10255444230585089158
 
@@ -2286,20 +2317,20 @@ end
 
 end A201542.P17503997285688705806
 
-/-! ## A201542.P11224414638477749504
+/-! ## A201542.P18056231585014280533
 
-`A233268(n+1)+A145140(A346426(2*(n+1)))`
+`A033810(A180753(n+2))`
 -/
 
-namespace A201542.P11224414638477749504
+namespace A201542.P18056231585014280533
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A233268 (n + 1) + A145140 (A346426 (2 * (n + 1))).toNat
+  A033810 (A180753 (n + 2)).toNat
 
 end
 
-end A201542.P11224414638477749504
+end A201542.P18056231585014280533
 
 /-!
 # A201544: Odd numbers of the form x^2 + 2*y^2 with positive integers x and y.

@@ -1,0 +1,18 @@
+{
+  "description": "Number of integer lattice points (x,y) satisfying (2*x*(4*n + 1))^2 + (2*y*(4*n - 1))^2 <= ((4*n - 1)*(4*n + 1))^2.",
+  "id": "A402871",
+  "mentions": [
+    "A000328",
+    "A057655",
+    "A402873"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 42,
+    "source": "oeis-bfile"
+  }
+}

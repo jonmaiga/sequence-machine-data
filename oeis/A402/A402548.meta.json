@@ -1,0 +1,19 @@
+{
+  "description": "Triangle read by rows: T(n, k) is the number of unlabeled connected cubic simple graphs on 2*n vertices with burning number k, for n >= 2 and k >= 1.",
+  "id": "A402548",
+  "mentions": [
+    "A002851",
+    "A369278",
+    "A390945"
+  ],
+  "tags": [
+    "more",
+    "nonn",
+    "tabf"
+  ],
+  "terms": {
+    "offset": 2,
+    "size": 39,
+    "source": "oeis-entry"
+  }
+}

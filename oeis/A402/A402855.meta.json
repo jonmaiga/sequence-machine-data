@@ -1,0 +1,20 @@
+{
+  "description": "The smallest number k such that the digit reversals of k, when written in all bases 2 to n, are composite.",
+  "id": "A402855",
+  "mentions": [
+    "A002808",
+    "A004086",
+    "A030101",
+    "A075243",
+    "A397886"
+  ],
+  "tags": [
+    "base",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 2,
+    "size": 58,
+    "source": "oeis-bfile"
+  }
+}

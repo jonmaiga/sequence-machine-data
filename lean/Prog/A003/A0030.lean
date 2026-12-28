@@ -14,6 +14,7 @@ import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
+import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
@@ -23,18 +24,19 @@ import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C029
+import Seq.B000.C030
 import Seq.B000.C031
-import Seq.B000.C032
+import Seq.B000.C033
 import Seq.B000.C035
-import Seq.B000.C037
 import Seq.B000.C038
+import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
-import Seq.B000.C042
+import Seq.B000.C043
 import Seq.B000.C044
+import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
-import Seq.B000.C048
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C003
@@ -98,7 +100,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -631,6 +632,21 @@ end
 
 end A003003.P5628932908284501402
 
+/-! ## A003003.P1734434222238594151
+
+`gcd(A073771(n+1), A136746(n))`
+-/
+
+namespace A003003.P1734434222238594151
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A073771 (n + 1)) (A136746 n)
+
+end
+
+end A003003.P1734434222238594151
+
 /-!
 # A003004: Size of the largest subset of the numbers [1..n] which does not contain a 5-term arithmetic progression.
 
@@ -718,24 +734,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A003005.P1296388041258176942
-
-/-! ## A003005.P3350125219570494166
-
-`∑[A345009(n)^A089407(n)]`
--/
-
-namespace A003005.P3350125219570494166
-noncomputable section
-
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A345009 n : ℚ) ^ (A089407 n : ℤ)
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A003005.P3350125219570494166
 
 /-! ## A003005.P13631064779788463445
 
@@ -1124,24 +1122,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A003011.P468074818508639606
-
-/-! ## A003011.P3226844213218232161
-
-`record[A308292(n)/A278134(n+2)]`
--/
-
-namespace A003011.P3226844213218232161
-noncomputable section
-
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A308292 n : ℚ) / (A278134 (n + 2) : ℚ)
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A003011.P3226844213218232161
 
 /-!
 # A003012: Maximum number of cubes of side length 2 that can be packed into a 3-dimensional torus of side length 2*n+1.
@@ -1920,21 +1900,6 @@ end
 
 end A003018.P3986332909599230332
 
-/-! ## A003018.P2565280838913776069
-
-`A349014(n)+A341026(A003242(n))`
--/
-
-namespace A003018.P2565280838913776069
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A349014 n + A341026 ((A003242 n).toNat + 165)
-
-end
-
-end A003018.P2565280838913776069
-
 /-!
 # A003019: Number of distinct values taken by 4^4^...^4 (with n 4's and parentheses inserted in all possible ways).
 
@@ -2427,6 +2392,24 @@ end
 
 end A003024.P13955201294906104851
 
+/-! ## A003024.P14203867746569093818
+
+`A340798(∑[n+1]+n)`
+-/
+
+namespace A003024.P14203867746569093818
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A340798 (∑ j ∈ Finset.range (n + 1), f1 j + n)
+
+end
+
+end A003024.P14203867746569093818
+
 /-! ## A003024.P18293872539478349895
 
 `A033999(n)*A224069(∑[n])`
@@ -2444,24 +2427,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A003024.P18293872539478349895
-
-/-! ## A003024.P6702427151488013840
-
-`gcd(A000038(n), A224069(∑[n]))`
--/
-
-namespace A003024.P6702427151488013840
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (A000038 n) (A224069 (∑ j ∈ Finset.range (n + 1), f1 j))
-
-end
-
-end A003024.P6702427151488013840
 
 /-!
 # A003025: Number of n-node labeled acyclic digraphs with 1 out-point.
@@ -3076,7 +3041,7 @@ end
 end A003033.P8790279748957554218
 
 /-!
-# A003035: Maximal number of 3-tree rows in n-tree orchard problem.
+# A003035: Maximum number of 3-tree rows in n-tree orchard problem.
 
 The programs for A003035, there is no canonical definition to state claims against.
 -/
@@ -3167,42 +3132,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A003037.P7467523460094948096
-
-/-! ## A003037.P14673945135217722482
-
-`A114044(n)+record[A334032(n+1)]`
--/
-
-namespace A003037.P14673945135217722482
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A334032 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A114044 n + f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A003037.P14673945135217722482
-
-/-! ## A003037.P10226520352043500449
-
-`A351724(n)+record[A334032(n+1)]`
--/
-
-namespace A003037.P10226520352043500449
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A334032 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A351724 n + f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A003037.P10226520352043500449
 
 /-!
 # A003038: Dimensions of split simple Lie algebras over any field of characteristic zero.
@@ -7791,42 +7720,6 @@ end
 
 end A003067.P4971694342301194291
 
-/-! ## A003067.P13619409066695313051
-
-`∑[A070939(A325328(n+1)+A205558(n+2))]`
--/
-
-namespace A003067.P13619409066695313051
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A070939 (A325328 (n + 1) + A205558 (n + 2)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A003067.P13619409066695313051
-
-/-! ## A003067.P10194355150318310345
-
-`∑[A038605(A008706(A317709(n+1)))]`
--/
-
-namespace A003067.P10194355150318310345
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A038605 (A008706 (A317709 (n + 1)).toNat).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A003067.P10194355150318310345
-
 /-! ## A003067.P3874938727448072392
 
 `∑[A084558(A000124(A160512(n+1)))]`
@@ -7880,6 +7773,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A003067.P289386729079135812
+
+/-! ## A003067.P7679624866186033992
+
+`A083375(A086749(n+1))`
+-/
+
+namespace A003067.P7679624866186033992
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A083375 (A086749 (n + 1)).toNat
+
+end
+
+end A003067.P7679624866186033992
 
 /-!
 # A003068: Problimes (third definition).
@@ -8368,7 +8276,7 @@ def P11979887690663309583.Spec : Prop :=
 end A003070
 
 /-!
-# A003071: Sorting numbers: maximal number of comparisons for sorting n elements by list merging.
+# A003071: Sorting numbers: maximum number of comparisons for sorting n elements by list merging.
 
 The programs for A003071, the canonical program `A003071.P4419298609567822883` is in `Seq.B003.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A003071 has offset 1).
 
@@ -9165,7 +9073,7 @@ end
 end A003074.P4928795981389570570
 
 /-!
-# A003075: Minimal number of comparisons needed for n-element sorting network.
+# A003075: Minimum number of comparisons needed for n-element sorting network.
 
 The programs for A003075, there is no canonical definition to state claims against.
 -/
@@ -9454,6 +9362,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A003080.P15003065154837569401
+
+/-! ## A003080.P5585387143931818100
+
+`A023193(A024718(n))`
+-/
+
+namespace A003080.P5585387143931818100
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A023193 (A024718 n).toNat
+
+end
+
+end A003080.P5585387143931818100
 
 /-!
 # A003081: Number of triangular cacti with 2n+1 nodes (n triangles).
@@ -9956,20 +9879,23 @@ end A003087.P4021567908861775233
 The programs for A003088, there is no canonical definition to state claims against.
 -/
 
-/-! ## A003088.P16887528674973656174
+/-! ## A003088.P130421747393450059
 
-`A368415(floor(exp(n)))`
+`A057567(∏[n!])`
 -/
 
-namespace A003088.P16887528674973656174
+namespace A003088.P130421747393450059
 noncomputable section
 
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Nat.factorial n
+
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A368415 ⌊Real.exp (n : ℝ)⌋.toNat
+  A057567 (∏ j ∈ Finset.range (n + 1), f1 j)
 
 end
 
-end A003088.P16887528674973656174
+end A003088.P130421747393450059
 
 /-!
 # A003089: Number of connected line graphs with n nodes.
@@ -10615,21 +10541,6 @@ end A003096
 The programs for A003097, there is no canonical definition to state claims against.
 -/
 
-/-! ## A003097.P7297610147911095802
-
-`A383712(A135035(n))`
--/
-
-namespace A003097.P7297610147911095802
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A383712 (A135035 n).toNat
-
-end
-
-end A003097.P7297610147911095802
-
 /-! ## A003097.P3034998805695283683
 
 `Δ[A130446(A335456(n))]`
@@ -10647,6 +10558,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A003097.P3034998805695283683
+
+/-! ## A003097.P7056095819861222732
+
+`A247357(A151425(n+1))`
+-/
+
+namespace A003097.P7056095819861222732
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A247357 (A151425 (n + 1)).toNat
+
+end
+
+end A003097.P7056095819861222732
 
 /-!
 # A003098: Palindromic triangular numbers.

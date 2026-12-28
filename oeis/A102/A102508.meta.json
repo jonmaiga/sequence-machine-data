@@ -1,5 +1,5 @@
 {
-  "description": "Suppose there are equally spaced chairs around a round table. Then a(n) is the maximal number of chairs for which there exists a seating arrangement of n people around the table such that if a waiter puts two glasses (randomly) on the table in front of two (different) chairs, it is always possible to turn the table so that the two glasses end up in front of two seated persons.",
+  "description": "Suppose there are equally spaced chairs around a round table. Then a(n) is the maximum number of chairs for which there exists a seating arrangement of n people around the table such that if a waiter puts two glasses (randomly) on the table in front of two (different) chairs, it is always possible to turn the table so that the two glasses end up in front of two seated persons.",
   "id": "A102508",
   "mentions": [
     "A004137",

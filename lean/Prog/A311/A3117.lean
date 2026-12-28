@@ -16,7 +16,6 @@ import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
-import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
@@ -24,17 +23,16 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
+import Seq.B000.C025
 import Seq.B000.C026
-import Seq.B000.C027
+import Seq.B000.C028
 import Seq.B000.C030
 import Seq.B000.C031
-import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C038
 import Seq.B000.C039
-import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C043
 import Seq.B000.C044
@@ -73,6 +71,7 @@ import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C003
+import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C002
 import Seq.B005.C003
@@ -165,21 +164,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A311700.P405049465565947621
-
-/-! ## A311700.P9937702476667178866
-
-`A301301(n)+A124761(A096186(n+1))`
--/
-
-namespace A311700.P9937702476667178866
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A301301 n + A124761 (A096186 (n + 1)).toNat
-
-end
-
-end A311700.P9937702476667178866
 
 /-! ## A311700.P15556869708368538611
 
@@ -578,21 +562,6 @@ end
 
 end A311704.P15354997029728208588
 
-/-! ## A311704.P2812941762164339159
-
-`A213728(A008284(2*(n+2))+A001787(n))+A311234(n)`
--/
-
-namespace A311704.P2812941762164339159
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A213728 (A008284 (2 * (n + 2)) + A001787 n).toNat + A311234 n
-
-end
-
-end A311704.P2812941762164339159
-
 /-! ## A311704.P18171815566413928295
 
 `A311702(n)+A278216(A000108(n+1))`
@@ -700,29 +669,6 @@ def P12888065327904908501.Spec : Prop :=
 
 end A311705
 
-/-! ## A311705.P9835385509832225425
-
-`A097795(A284651(n+1))+A008574(n)`
--/
-
-namespace A311705.P9835385509832225425
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A097795 (A284651 (n + 1)).toNat + A008574 n
-
-end
-
-end A311705.P9835385509832225425
-
-namespace A311705
-
-/-- `A097795(A284651(n+1))+A008574(n)` -/
-def P9835385509832225425.Spec : Prop :=
-  ∀ n, P9835385509832225425.a n = A311705 n
-
-end A311705
-
 /-! ## A311705.P15183460303839171542
 
 `A084143(A175698(n+1))+4*n`
@@ -743,6 +689,29 @@ namespace A311705
 /-- `A084143(A175698(n+1))+4*n` -/
 def P15183460303839171542.Spec : Prop :=
   ∀ n, P15183460303839171542.a n = A311705 n
+
+end A311705
+
+/-! ## A311705.P13767831918785345335
+
+`A356018(A356019(A000069(2*n+1)))`
+-/
+
+namespace A311705.P13767831918785345335
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A356018 (A356019 (A000069 (2 * n + 1)).toNat).toNat
+
+end
+
+end A311705.P13767831918785345335
+
+namespace A311705
+
+/-- `A356018(A356019(A000069(2*n+1)))` -/
+def P13767831918785345335.Spec : Prop :=
+  ∀ n, P13767831918785345335.a n = A311705 n
 
 end A311705
 
@@ -1314,21 +1283,6 @@ end A311710
 The programs for A311711, there is no canonical definition to state claims against.
 -/
 
-/-! ## A311711.P14018729865832330312
-
-`A355524(A111592(n+1))+A301301(n)`
--/
-
-namespace A311711.P14018729865832330312
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A355524 (A111592 (n + 1)).toNat + A301301 n
-
-end
-
-end A311711.P14018729865832330312
-
 /-! ## A311711.P12092451678652434563
 
 `A301301(n)+A154957(A307758(2*(n+2)))`
@@ -1692,21 +1646,6 @@ end
 
 end A311715.P13606051648866436273
 
-/-! ## A311715.P11299764865939883444
-
-`A250120(n)-A333632(A231897(n))`
--/
-
-namespace A311715.P11299764865939883444
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A250120 n - A333632 (A231897 n).toNat
-
-end
-
-end A311715.P11299764865939883444
-
 /-! ## A311715.P13800750316310363303
 
 `∑[A211100(A097134(n)+A000225(n))]`
@@ -1757,6 +1696,28 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A311715.P16590210834633609034
+
+/-! ## A311715.P10478646825553584699
+
+`∩[A311714(n), A349294(n+1)]`
+-/
+
+namespace A311715.P10478646825553584699
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A311714 n
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A349294 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A311715.P10478646825553584699
 
 /-!
 # A311716: Coordination sequence Gal.6.302.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
@@ -2224,36 +2185,6 @@ end
 
 end A311721.P1005052749937164866
 
-/-! ## A311721.P8262249835619518434
-
-`A340999(A000043(n+1))+A311706(n)`
--/
-
-namespace A311721.P8262249835619518434
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A340999 ((A000043 (n + 1)).toNat + 204) + A311706 n
-
-end
-
-end A311721.P8262249835619518434
-
-/-! ## A311721.P17706877197533443597
-
-`A250120(n)-A124769(A180516(n+1))`
--/
-
-namespace A311721.P17706877197533443597
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A250120 n - A124769 (A180516 (n + 1)).toNat
-
-end
-
-end A311721.P17706877197533443597
-
 /-! ## A311721.P14107744133608992541
 
 `A311726(n)-A276791(A250527(n+1))`
@@ -2268,21 +2199,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A311721.P14107744133608992541
-
-/-! ## A311721.P2752258294190262730
-
-`A340999(A311755(2*n+3))+A311706(n)`
--/
-
-namespace A311721.P2752258294190262730
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A340999 ((A311755 (2 * n + 3)).toNat + 204) + A311706 n
-
-end
-
-end A311721.P2752258294190262730
 
 /-!
 # A311722: Coordination sequence Gal.6.162.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
@@ -2319,39 +2235,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A311722.P10726318081348534085
-
-/-! ## A311722.P13554941465223260956
-
-`record[A167973(A110662(n+1))]`
--/
-
-namespace A311722.P13554941465223260956
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A167973 (A110662 (n + 1)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A311722.P13554941465223260956
-
-/-! ## A311722.P14954591504818289829
-
-`A362422(A051336(n+1))+A008574(n)`
--/
-
-namespace A311722.P14954591504818289829
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A362422 (A051336 (n + 1)).toNat + A008574 n
-
-end
-
-end A311722.P14954591504818289829
 
 /-! ## A311722.P10767009487814055973
 
@@ -2599,24 +2482,6 @@ end
 
 end A311726.P1233826646701814478
 
-/-! ## A311726.P15625302585750324322
-
-`∑[A374684(A056000(n))]+1`
--/
-
-namespace A311726.P15625302585750324322
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A374684 (A056000 n).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j + 1
-
-end
-
-end A311726.P15625302585750324322
-
 /-! ## A311726.P6254574106605593933
 
 `A302242(A208927(n+1))+A008574(n)`
@@ -2682,21 +2547,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A311727.P2672096673094782867
-
-/-! ## A311727.P4133493386706245030
-
-`A332104(A188022(n))+A008574(n)`
--/
-
-namespace A311727.P4133493386706245030
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A332104 (A188022 n).toNat + A008574 n
-
-end
-
-end A311727.P4133493386706245030
 
 /-! ## A311727.P2466299622572501786
 
@@ -2882,21 +2732,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A311729.P3901000233325642416
-
-/-! ## A311729.P15693444224004533124
-
-`A353846(A000045(n))+A004976(n)`
--/
-
-namespace A311729.P15693444224004533124
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A353846 (A000045 n).toNat + A004976 n
-
-end
-
-end A311729.P15693444224004533124
 
 /-! ## A311729.P4920811082849482490
 
@@ -3538,21 +3373,6 @@ end
 
 end A311737.P6774387813731494647
 
-/-! ## A311737.P839403292453253774
-
-`A250120(n)-A353506(A116068(n+5))`
--/
-
-namespace A311737.P839403292453253774
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A250120 n - A353506 (A116068 (n + 5)).toNat
-
-end
-
-end A311737.P839403292453253774
-
 /-!
 # A311738: Coordination sequence Gal.5.147.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
 
@@ -3724,21 +3544,6 @@ end A311739.P16310266554390231591
 The programs for A311740, there is no canonical definition to state claims against.
 -/
 
-/-! ## A311740.P2970794765642776245
-
-`or(A301670(n), A341793(A082216(n)))`
--/
-
-namespace A311740.P2970794765642776245
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (A301670 n) (A341793 ((A082216 n).toNat + 10))
-
-end
-
-end A311740.P2970794765642776245
-
 /-! ## A311740.P6041240811968655516
 
 `A301670(n)+A026612(A003094(n))`
@@ -3804,21 +3609,6 @@ end A311740.P15869583656606125269
 
 The programs for A311741, there is no canonical definition to state claims against.
 -/
-
-/-! ## A311741.P13388515393057952814
-
-`A340999(A311732(2*(n+2)))+A311721(n)`
--/
-
-namespace A311741.P13388515393057952814
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A340999 ((A311732 (2 * (n + 2))).toNat + 204) + A311721 n
-
-end
-
-end A311741.P13388515393057952814
 
 /-! ## A311741.P14941533577348415305
 
@@ -3930,6 +3720,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A311742.P8748905544560774801
+
+/-! ## A311742.P2137380729383521773
+
+`A311743(A087051(n))`
+-/
+
+namespace A311742.P2137380729383521773
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A311743 (A087051 n).toNat
+
+end
+
+end A311742.P2137380729383521773
 
 /-!
 # A311743: Coordination sequence Gal.5.155.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
@@ -4267,21 +4072,6 @@ end
 
 end A311749.P6679562234644138715
 
-/-! ## A311749.P16653587851662996256
-
-`or(A008574(n), A248625(A256494(n+1)))`
--/
-
-namespace A311749.P16653587851662996256
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (A008574 n) (A248625 (A256494 (n + 1)).toNat)
-
-end
-
-end A311749.P16653587851662996256
-
 /-! ## A311749.P11801342658612580761
 
 `xor(A216960(A077739(n+1)), A312129(n))`
@@ -4389,39 +4179,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A311752.P16340364625142697072
-
-/-! ## A311752.P11881274869361818702
-
-`A311751(n)-A324692((n+1)^Δ[A185238(3*n)])`
--/
-
-namespace A311752.P11881274869361818702
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A185238 (3 * n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A311751 n - A324692 (SequenceMachineLib.roundAway ((n + 1 : ℚ) ^ (f1 (n + 1) - f1 n : ℤ))).toNat
-
-end
-
-end A311752.P11881274869361818702
-
-/-! ## A311752.P380970310570362053
-
-`A311751(n)-A324692(C(n, A145540(2*n+5))+1)`
--/
-
-namespace A311752.P380970310570362053
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A311751 n - A324692 (Nat.choose n (A145540 (2 * n + 5)).toNat + 1)
-
-end
-
-end A311752.P380970310570362053
 
 /-!
 # A311753: Coordination sequence Gal.6.395.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
@@ -4593,24 +4350,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A311755.P9759654687913013233
-
-/-! ## A311755.P14121864972077569092
-
-`A312324(n)-A021913(record[A194701(n+2)])`
--/
-
-namespace A311755.P14121864972077569092
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A194701 (n + 2)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A312324 n - A021913 (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)).toNat
-
-end
-
-end A311755.P14121864972077569092
 
 /-! ## A311755.P2483456134266959013
 
@@ -4809,6 +4548,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A311760.P16804828476091820785
+
+/-! ## A311760.P10143054916440600218
+
+`A311761(A062399(n))`
+-/
+
+namespace A311760.P10143054916440600218
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A311761 (A062399 n).toNat
+
+end
+
+end A311760.P10143054916440600218
 
 /-!
 # A311761: Coordination sequence Gal.6.394.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
@@ -5439,21 +5193,6 @@ end A311769.P3054558346410060234
 
 The programs for A311770, there is no canonical definition to state claims against.
 -/
-
-/-! ## A311770.P11726832395543679207
-
-`A323023(A347451(3*(n+1)))+A083031(n+1)`
--/
-
-namespace A311770.P11726832395543679207
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A323023 (A347451 (3 * (n + 1))).toNat + A083031 (n + 1)
-
-end
-
-end A311770.P11726832395543679207
 
 /-! ## A311770.P8660928700429454819
 
@@ -6310,6 +6049,21 @@ end
 
 end A311782.P4012804904300177806
 
+/-! ## A311782.P14986480823374574844
+
+`A311783(A062399(n))`
+-/
+
+namespace A311782.P14986480823374574844
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A311783 (A062399 n).toNat
+
+end
+
+end A311782.P14986480823374574844
+
 /-!
 # A311783: Coordination sequence Gal.6.171.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
 
@@ -6465,6 +6219,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A311785.P15349136480215305825
+
+/-! ## A311785.P3349476254822096389
+
+`A311786(A062399(n))`
+-/
+
+namespace A311785.P3349476254822096389
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A311786 (A062399 n).toNat
+
+end
+
+end A311785.P3349476254822096389
 
 /-!
 # A311786: Coordination sequence Gal.6.137.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
@@ -6703,21 +6472,6 @@ end
 
 end A311789.P13227778085522425887
 
-/-! ## A311789.P7334030755975762215
-
-`A311816(n)-A124764(A210209(A338246(n)))`
--/
-
-namespace A311789.P7334030755975762215
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A311816 n - A124764 (A210209 (A338246 n).toNat).toNat
-
-end
-
-end A311789.P7334030755975762215
-
 /-! ## A311789.P9133705464607119194
 
 `A311816(n)-A024692(A000051(n))`
@@ -6804,24 +6558,6 @@ end A311790.P14189677429765128611
 
 The programs for A311791, there is no canonical definition to state claims against.
 -/
-
-/-! ## A311791.P3015087749085732342
-
-`record[A311792(A106486(n))]`
--/
-
-namespace A311791.P3015087749085732342
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A311792 (A106486 n).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A311791.P3015087749085732342
 
 /-! ## A311791.P3912376749461934482
 
@@ -6989,21 +6725,6 @@ end
 
 end A311793.P7306559897630927962
 
-/-! ## A311793.P9364067500055182088
-
-`A301676(n)-A334032(A000055(n))`
--/
-
-namespace A311793.P9364067500055182088
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A301676 n - A334032 (A000055 n).toNat
-
-end
-
-end A311793.P9364067500055182088
-
 /-! ## A311793.P759967888606974792
 
 `A311149(n)+A248639(A301730(3*n))`
@@ -7033,6 +6754,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A311793.P5260216996398016581
+
+/-! ## A311793.P12595682101019450341
+
+`A085516(A312172(n))`
+-/
+
+namespace A311793.P12595682101019450341
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A085516 (A312172 n).toNat
+
+end
+
+end A311793.P12595682101019450341
 
 /-!
 # A311794: Coordination sequence Gal.6.23.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.

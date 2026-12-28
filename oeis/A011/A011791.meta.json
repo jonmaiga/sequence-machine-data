@@ -1,5 +1,5 @@
 {
-  "description": "Number of directed animals on a certain lattice.",
+  "description": "Number of directed animals of size n+1 with source (0,0) on the lattice L_4 (arcs from (i,j) to (i+k,j+1), k = 0..3) that lie in the half-plane 2*i <= 3*j.",
   "id": "A011791",
   "mentions": [
     "A011789",
@@ -8,13 +8,13 @@
     "A259757"
   ],
   "tags": [
+    "formulas",
     "more",
-    "nonn",
-    "obsc"
+    "nonn"
   ],
   "terms": {
     "offset": 0,
-    "size": 14,
+    "size": 16,
     "source": "oeis-entry"
   }
 }

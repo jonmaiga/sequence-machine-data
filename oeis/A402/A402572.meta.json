@@ -1,0 +1,18 @@
+{
+  "description": "Smallest positive integer m such that exactly n primes p satisfy p*(p+1) divides m.",
+  "id": "A402572",
+  "mentions": [
+    "A126798",
+    "A402540",
+    "A402577"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 20,
+    "source": "oeis-entry"
+  }
+}

@@ -2,6 +2,10 @@
   "description": "Smallest prime that divides k^2 + k + n for k = 0, 1, 2, ....",
   "id": "A060395",
   "mentions": [
+    "A007913",
+    "A014556",
+    "A014602",
+    "A020639",
     "A060380",
     "A060392",
     "A060396",
@@ -16,6 +20,6 @@
   "terms": {
     "offset": 0,
     "size": 102,
-    "source": "joeis"
+    "source": "oeis-bfile"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "description": "a(n) - 1 is the maximal number of integers for which the absolute value of a reducible polynomial with integral coefficients of degree n is a prime.",
+  "description": "a(n) - 1 is the maximum number of integers for which the absolute value of a reducible polynomial with integral coefficients of degree n is a prime.",
   "id": "A087176",
   "mentions": [],
   "tags": [

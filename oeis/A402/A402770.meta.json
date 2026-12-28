@@ -1,0 +1,26 @@
+{
+  "description": "Numbers k = p * q^m, where q = prime(i), i >= 1, m >= 0, for either p = 1 or p = prime(i-1) if i > 1.",
+  "id": "A402770",
+  "mentions": [
+    "A000040",
+    "A000961",
+    "A001221",
+    "A006094",
+    "A008578",
+    "A061395",
+    "A238690",
+    "A246547",
+    "A400040",
+    "A400844",
+    "A402080"
+  ],
+  "tags": [
+    "easy",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 63,
+    "source": "oeis-bfile"
+  }
+}

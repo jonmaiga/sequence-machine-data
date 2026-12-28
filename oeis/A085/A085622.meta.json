@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of segments (equivalently, corners) in a rook circuit of a 2n X 2n board.",
+  "description": "Maximum number of segments (equivalently, corners) in a rook circuit of a 2n X 2n board.",
   "id": "A085622",
   "mentions": [],
   "tags": [

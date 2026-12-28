@@ -1,5 +1,5 @@
 {
-  "description": "Positive numbers n such that n^2 - 2n + 2 is a prime.",
+  "description": "Positive numbers k such that k^2 - 2*k + 2 is prime.",
   "id": "A090693",
   "mentions": [
     "A001912",

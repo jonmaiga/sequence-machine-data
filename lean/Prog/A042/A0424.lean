@@ -19,9 +19,9 @@ import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C029
 import Seq.B000.C030
-import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B000.C043
-import Seq.B001.C000
+import Seq.B000.C049
 import Seq.B001.C001
 import Seq.B001.C005
 import Seq.B001.C007
@@ -34,7 +34,6 @@ import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
-import Seq.Opaque.C008
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
@@ -1411,30 +1410,6 @@ end
 end A042432.P3259112323290516162
 
 /-!
-# A042433: Denominators of continued fraction convergents to sqrt(744).
-
-The programs for A042433, there is no canonical definition to state claims against.
--/
-
-/-! ## A042433.P1544414505376709118
-
-`A193965(∑[(n+1)/10^val(n+1, 10)])`
--/
-
-namespace A042433.P1544414505376709118
-noncomputable section
-
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (n + 1 : ℚ) / (10 ^ SequenceMachineLib.valuation (n + 1) 10 : ℚ)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A193965 (SequenceMachineLib.roundAway (∑ j ∈ Finset.range (n + 1), f1 j)).toNat
-
-end
-
-end A042433.P1544414505376709118
-
-/-!
 # A042438: Numerators of continued fraction convergents to sqrt(747).
 
 The programs for A042438, the canonical program `A042438.P16411349185961827908` is in `Seq.B000.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A042438 has offset 0).
@@ -2182,26 +2157,41 @@ end A042457
 The programs for A042459, there is no canonical definition to state claims against.
 -/
 
-/-! ## A042459.P370578409208242845
+/-! ## A042459.P9745486026543132714
 
-`A151893(A038703(n+1)-A010054(n))`
+`A357849(A042458(n))`
 -/
 
-namespace A042459.P370578409208242845
+namespace A042459.P9745486026543132714
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A151893 (A038703 (n + 1) - A010054 n).toNat
+  A357849 (A042458 n).toNat
 
 end
 
-end A042459.P370578409208242845
+end A042459.P9745486026543132714
 
 /-!
 # A042465: Denominators of continued fraction convergents to sqrt(760).
 
 The programs for A042465, there is no canonical definition to state claims against.
 -/
+
+/-! ## A042465.P2753100655572116181
+
+`A357849(A042464(n))`
+-/
+
+namespace A042465.P2753100655572116181
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A357849 (A042464 n).toNat
+
+end
+
+end A042465.P2753100655572116181
 
 /-! ## A042465.P9309519346962423987
 

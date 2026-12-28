@@ -1,5 +1,5 @@
 {
-  "description": "Triangle T(n,k) read by rows, for 1 <= k <= n: minimal number of knights needed to cover a k X n board.",
+  "description": "Triangle T(n,k) read by rows, for 1 <= k <= n: minimum number of knights needed to cover a k X n board.",
   "id": "A098604",
   "mentions": [
     "A006075",

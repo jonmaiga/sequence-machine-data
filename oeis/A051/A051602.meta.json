@@ -1,5 +1,5 @@
 {
-  "description": "a(n) is the maximal number of squares that can be formed from n points in the plane.",
+  "description": "a(n) is the maximum number of squares that can be formed from n points in the plane.",
   "id": "A051602",
   "mentions": [
     "A002415",

@@ -1,0 +1,20 @@
+{
+  "description": "Trisection of Möbius transform of A064664, where A064664 is the inverse permutation of EKG-sequence: a(n) = A304526(3*n).",
+  "id": "A401933",
+  "mentions": [
+    "A000040",
+    "A064413",
+    "A064664",
+    "A304526",
+    "A327867"
+  ],
+  "tags": [
+    "formulas",
+    "sign"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 77,
+    "source": "oeis-bfile"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "description": "Number of permutations of 1,...,n with an even number of nonempty contiguous blocks (singletons included) whose smallest element is at one end of the block.",
+  "id": "A403049",
+  "mentions": [
+    "A063090",
+    "A098777",
+    "A235166",
+    "A288964"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 24,
+    "source": "oeis-bfile"
+  }
+}

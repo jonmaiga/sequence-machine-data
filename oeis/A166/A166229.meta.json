@@ -1,8 +1,9 @@
 {
-  "description": "Expansion of (1-2x-sqrt(1-8x+8x^2))/(2x).",
+  "description": "Expansion of (1 - 2*x - sqrt(1 - 8*x + 8*x^2))/(2*x).",
   "id": "A166229",
   "mentions": [
     "A006318",
+    "A086871",
     "A166228",
     "A166231",
     "A174347"

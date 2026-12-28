@@ -17,7 +17,7 @@ import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C019
 import Seq.B000.C021
-import Seq.B000.C025
+import Seq.B000.C026
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C038
@@ -38,6 +38,7 @@ import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C002
 import Seq.B002.C003
+import Seq.B002.C005
 import Seq.B003.C000
 import Seq.B003.C002
 import Seq.B004.C004
@@ -53,7 +54,6 @@ import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
-import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
@@ -63,8 +63,6 @@ import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C017
-import Seq.Opaque.C018
-import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C024
@@ -162,42 +160,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A009700.P4307128988158180808
-
-/-!
-# A009704: Expansion of tan(tan(x).exp(x)).
-
-The programs for A009704, there is no canonical definition to state claims against.
--/
-
-/-! ## A009704.P17266377530441364655
-
-`A325707(A091774(n+1))`
--/
-
-namespace A009704.P17266377530441364655
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A325707 (A091774 (n + 1)).toNat
-
-end
-
-end A009704.P17266377530441364655
-
-/-! ## A009704.P12966078233926964057
-
-`A326910(A143566(n))+n`
--/
-
-namespace A009704.P12966078233926964057
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A326910 (A143566 n).toNat + (n : ℤ)
-
-end
-
-end A009704.P12966078233926964057
 
 /-!
 # A009705: E.g.f. tan(tan(x)*sin(x)), even powers only.
@@ -516,6 +478,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A009714.P16873158751027478460
+
+/-! ## A009714.P11218567697386348055
+
+`A121289(A354600(n+1))`
+-/
+
+namespace A009714.P11218567697386348055
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A121289 (A354600 (n + 1)).toNat
+
+end
+
+end A009714.P11218567697386348055
 
 /-! ## A009714.P9531385061042662341
 
@@ -859,21 +836,6 @@ end
 
 end A009724.P4875593596121409374
 
-/-! ## A009724.P12541142760554943388
-
-`lcm(A046644(A000079(n+1)), A060055(n+1))`
--/
-
-namespace A009724.P12541142760554943388
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.lcm (A046644 (A000079 (n + 1)).toNat) (A060055 (n + 1))
-
-end
-
-end A009724.P12541142760554943388
-
 /-! ## A009724.P12802152929647341156
 
 `A060055(n+1)*A357181(A001317(n))`
@@ -888,6 +850,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A009724.P12802152929647341156
+
+/-! ## A009724.P12541142760554943388
+
+`lcm(A046644(A000079(n+1)), A060055(n+1))`
+-/
+
+namespace A009724.P12541142760554943388
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm (A046644 (A000079 (n + 1)).toNat) (A060055 (n + 1))
+
+end
+
+end A009724.P12541142760554943388
 
 /-!
 # A009725: Expansion of e.g.f.: tan(x)*(1+x).
@@ -3841,26 +3818,26 @@ def P7811484778744654783.Spec : Prop :=
 
 end A009766
 
-/-! ## A009766.P290483650965425750
+/-! ## A009766.P953416903900083239
 
-`A008315(A056537(n+1)-1)`
+`A008315(A194061(n+1))`
 -/
 
-namespace A009766.P290483650965425750
+namespace A009766.P953416903900083239
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008315 (A056537 (n + 1) - 1).toNat
+  A008315 (A194061 (n + 1)).toNat
 
 end
 
-end A009766.P290483650965425750
+end A009766.P953416903900083239
 
 namespace A009766
 
-/-- `A008315(A056537(n+1)-1)` -/
-def P290483650965425750.Spec : Prop :=
-  ∀ n, P290483650965425750.a n = A009766 n
+/-- `A008315(A194061(n+1))` -/
+def P953416903900083239.Spec : Prop :=
+  ∀ n, P953416903900083239.a n = A009766 n
 
 end A009766
 
@@ -4688,24 +4665,6 @@ end A009797.P1735399430244503316
 
 The programs for A009799, there is no canonical definition to state claims against.
 -/
-
-/-! ## A009799.P14130481687693631145
-
-`2^n-A325795(ceil(∑[3^(n-2)]))`
--/
-
-namespace A009799.P14130481687693631145
-noncomputable section
-
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (3 : ℚ) ^ ((n : ℤ) - 2 : ℤ)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (2 ^ n : ℤ) - A325795 ⌈∑ j ∈ Finset.range (n + 1), f1 j⌉.toNat
-
-end
-
-end A009799.P14130481687693631145
 
 /-! ## A009799.P6096489379177213356
 

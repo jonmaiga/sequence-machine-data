@@ -1,0 +1,23 @@
+{
+  "description": "Number of unlabeled rooted series-parallel (N-free) n-element posets with Hasse in-degree in {1,2} off the unique minimum and Hasse out-degree at most 2.",
+  "id": "A403136",
+  "mentions": [
+    "A000112",
+    "A001035",
+    "A003430",
+    "A007453",
+    "A202182",
+    "A403135",
+    "A403137"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 33,
+    "source": "joeis"
+  }
+}

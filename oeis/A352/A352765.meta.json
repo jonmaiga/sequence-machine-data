@@ -2,16 +2,21 @@
   "description": "Number of asymmetric n-node graphs with the smallest number (A352764(n)) of edges.",
   "id": "A352765",
   "mentions": [
+    "A000220",
     "A003400",
-    "A352764"
+    "A006545",
+    "A035056",
+    "A352764",
+    "A403745"
   ],
   "tags": [
-    "more",
+    "formulas",
+    "look",
     "nonn"
   ],
   "terms": {
     "offset": 1,
-    "size": 20,
-    "source": "oeis-entry"
+    "size": 62,
+    "source": "oeis-bfile"
   }
 }

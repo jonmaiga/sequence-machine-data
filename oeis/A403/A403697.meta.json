@@ -1,0 +1,19 @@
+{
+  "description": "a(n) is the number of loopless digraphs on [n] such that if there is an edge from x to y then the minimum element of the strongly connected component containing x is less than or equal to the minimum element of the strongly connected component containing y.",
+  "id": "A403697",
+  "mentions": [
+    "A003030",
+    "A053763",
+    "A403820"
+  ],
+  "tags": [
+    "formulas",
+    "nonn",
+    "unreviewed"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 14,
+    "source": "oeis-entry"
+  }
+}

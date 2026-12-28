@@ -1,0 +1,14 @@
+{
+  "description": "Number of ways to distribute n identical items into a row of n boxes so that adjacent boxes differ by at most 1 item.",
+  "id": "A402712",
+  "mentions": [],
+  "tags": [
+    "nonn",
+    "unreviewed"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 36,
+    "source": "oeis-entry"
+  }
+}

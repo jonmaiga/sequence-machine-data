@@ -1,0 +1,28 @@
+{
+  "description": "Square roots of the central entries in primitive 3 X 3 magic squares of nine distinct positive integers with exactly six square entries and two complete lines of squares through the center.",
+  "id": "A403641",
+  "mentions": [
+    "A002144",
+    "A004613",
+    "A221669",
+    "A400365",
+    "A401004",
+    "A401446",
+    "A401742",
+    "A402008",
+    "A402463",
+    "A402765",
+    "A403224",
+    "A403642",
+    "A403643"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 47,
+    "source": "oeis-bfile"
+  }
+}

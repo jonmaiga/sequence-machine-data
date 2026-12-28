@@ -1,0 +1,20 @@
+{
+  "description": "Number of integers k with 1 <= k <= 2*n-1 and k*(k-1) mod n = 0.",
+  "id": "A403211",
+  "mentions": [
+    "A001221",
+    "A007875",
+    "A034444",
+    "A309307"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 100,
+    "source": "oeis-bfile"
+  }
+}

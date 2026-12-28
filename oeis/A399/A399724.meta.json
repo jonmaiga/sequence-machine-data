@@ -1,0 +1,19 @@
+{
+  "description": "Multiples of 4 that are not the sum of four (not necessarily distinct) twin prime pairs.",
+  "id": "A399724",
+  "mentions": [
+    "A014574",
+    "A086169",
+    "A399960"
+  ],
+  "tags": [
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 18,
+    "source": "oeis-entry"
+  }
+}

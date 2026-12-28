@@ -2,9 +2,9 @@
   "description": "Smallest number whose product of digits equals n!.",
   "id": "A068184",
   "mentions": [
-    "A000142",
     "A001222",
     "A002473",
+    "A067106",
     "A067734",
     "A068183",
     "A068187",

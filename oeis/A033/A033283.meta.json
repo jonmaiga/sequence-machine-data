@@ -1,7 +1,11 @@
 {
-  "description": "Numbers whose maximal base-10 run length is 2.",
+  "description": "Numbers whose maximum base-10 run length is 2.",
   "id": "A033283",
-  "mentions": [],
+  "mentions": [
+    "A033284",
+    "A033285",
+    "A043284"
+  ],
   "tags": [
     "base",
     "nonn"

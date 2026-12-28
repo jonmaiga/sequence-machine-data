@@ -1,0 +1,19 @@
+{
+  "description": "Generalized hyperdodecahedral numbers: k*(261*k^3 - 504*k^2 + 283*k - 38)/2, k = 0, +-1, +-2, +-3, ...",
+  "id": "A401313",
+  "mentions": [
+    "A001057",
+    "A092183",
+    "A402225"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 34,
+    "source": "joeis"
+  }
+}

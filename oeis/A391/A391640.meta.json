@@ -1,5 +1,5 @@
 {
-  "description": "a(n) is the hafnian of the 2n X 2n Hankel matrix whose generic element is given by A000045(i+j-1) with i,j = 1, ..., n.",
+  "description": "a(n) is the hafnian of the 2n X 2n Hankel matrix whose generic element is given by A000045(i+j-1) with i,j = 1, ..., 2*n.",
   "id": "A391640",
   "mentions": [
     "A000045",

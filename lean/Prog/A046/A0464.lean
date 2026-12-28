@@ -6,23 +6,24 @@ import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C009
 import Seq.B000.C010
-import Seq.B000.C012
+import Seq.B000.C011
 import Seq.B000.C013
 import Seq.B000.C018
 import Seq.B000.C020
 import Seq.B000.C026
+import Seq.B000.C027
 import Seq.B000.C046
-import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
+import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
-import Seq.B001.C010
-import Seq.B001.C013
+import Seq.B001.C011
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C003
@@ -51,6 +52,7 @@ import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
+import Seq.B008.C001
 import Seq.B009.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
@@ -64,7 +66,6 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C012
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -75,7 +76,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 
 /-!
 # A046400: Numbers with exactly 2 distinct palindromic prime factors.
@@ -782,6 +782,28 @@ end
 
 end A046401.P14544011163123385679
 
+/-! ## A046401.P8917293355855230971
+
+`∩[A046369(n+1), A325264(n+1)]`
+-/
+
+namespace A046401.P8917293355855230971
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A046369 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A325264 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A046401.P8917293355855230971
+
 /-! ## A046401.P18286524817771347617
 
 `∩[A046369(n+1), A345382(n+1)]`
@@ -825,28 +847,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A046401.P4201925296751205003
-
-/-! ## A046401.P4521561356639460128
-
-`∩[A046369(n+1), A225228(n+1)]`
--/
-
-namespace A046401.P4521561356639460128
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A046369 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A225228 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A046401.P4521561356639460128
 
 /-!
 # A046402: Numbers with exactly 4 distinct palindromic prime factors.
@@ -1131,6 +1131,24 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A046403.P6205117822716796363
+
+/-! ## A046403.P11279237776296438291
+
+`filter[A046371(n+1), A252233(#)]`
+-/
+
+namespace A046403.P11279237776296438291
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A046371 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => A252233 (f1 j).toNat = 1) n)
+
+end
+
+end A046403.P11279237776296438291
 
 /-!
 # A046404: Odd numbers with exactly 2 distinct palindromic prime factors.
@@ -2990,6 +3008,28 @@ end
 
 end A046411.P3115293244025833882
 
+/-! ## A046411.P9455892829304343660
+
+`∩[A325265(n+1), A343027(n+1)]`
+-/
+
+namespace A046411.P9455892829304343660
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A325265 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A343027 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A046411.P9455892829304343660
+
 /-! ## A046411.P13053313429374666105
 
 `∩[A139118(n+1), A343027(n+1)]`
@@ -3034,6 +3074,28 @@ end
 
 end A046411.P7683507754039970764
 
+/-! ## A046411.P329993093518106590
+
+`∩[A343027(n+1), A348718(n+1)]`
+-/
+
+namespace A046411.P329993093518106590
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A343027 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A348718 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A046411.P329993093518106590
+
 /-! ## A046411.P1348932339325735719
 
 `∩[A080257(n+1), A343027(n+1)]`
@@ -3055,6 +3117,28 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A046411.P1348932339325735719
+
+/-! ## A046411.P1784364634138470086
+
+`∩[A111774(n+1), A343027(n+1)]`
+-/
+
+namespace A046411.P1784364634138470086
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A111774 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A343027 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A046411.P1784364634138470086
 
 /-! ## A046411.P16496538363102312901
 
@@ -3161,50 +3245,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A046411.P2308139178829102591
-
-/-! ## A046411.P329993093518106590
-
-`∩[A343027(n+1), A348718(n+1)]`
--/
-
-namespace A046411.P329993093518106590
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A343027 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A348718 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A046411.P329993093518106590
-
-/-! ## A046411.P1784364634138470086
-
-`∩[A111774(n+1), A343027(n+1)]`
--/
-
-namespace A046411.P1784364634138470086
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A111774 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A343027 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A046411.P1784364634138470086
 
 /-!
 # A046412: Lengths of nonsquarefree repunits.
@@ -4040,28 +4080,6 @@ end
 
 end A046420.P14255401272678442486
 
-/-! ## A046420.P3927967963237670521
-
-`char[7]+record[A249821(A218544(n))]`
--/
-
-namespace A046420.P3927967963237670521
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  7
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A249821 (A218544 n).toNat
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((if ∃ j, f1 j = n then 1 else 0 : ℕ) : ℤ) + f2 (SequenceMachineLib.nth (fun j => ∀ l < j, f2 l < f2 j) n)
-
-end
-
-end A046420.P3927967963237670521
-
 /-! ## A046420.P4248292175423008307
 
 `char[7]+∑[A000005(A146629(n+1))]`
@@ -4560,6 +4578,28 @@ end
 
 end A046440.P1282863544247427876
 
+/-! ## A046440.P17029576837711996543
+
+`∩[A046431(n), A090417(n+1)]`
+-/
+
+namespace A046440.P17029576837711996543
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A046431 n
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A090417 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A046440.P17029576837711996543
+
 /-! ## A046440.P13745976661727997530
 
 `∩[A116974(n+1), A046431(n)]`
@@ -4581,28 +4621,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A046440.P13745976661727997530
-
-/-! ## A046440.P12053869480860964247
-
-`∩[A138837(n+1), A046431(n)]`
--/
-
-namespace A046440.P12053869480860964247
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A138837 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A046431 n
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A046440.P12053869480860964247
 
 /-!
 # A046442: Semiprimes whose two prime factors are distinct in length.
@@ -5554,6 +5572,28 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A046451.P7432621334282198147
+
+/-! ## A046451.P6304173909418117946
+
+`∩[A046447(n+1), A366318(n+1)]`
+-/
+
+namespace A046451.P6304173909418117946
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A046447 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A366318 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A046451.P6304173909418117946
 
 /-!
 # A046452: Numbers that are the product of 3 prime factors whose concatenation is a palindrome.
@@ -9358,27 +9398,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A046497.P7781621709095940097
-
-/-!
-# A046498: Palindromes expressible as the sum of 3 consecutive palindromes.
-
-The programs for A046498, there is no canonical definition to state claims against.
--/
-
-/-! ## A046498.P4698981473997445983
-
-`3*A265569(A064497(n+1))`
--/
-
-namespace A046498.P4698981473997445983
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  3 * A265569 (A064497 (n + 1)).toNat
-
-end
-
-end A046498.P4698981473997445983
 
 /-!
 # A046499: Palindromes expressible as the sum of 4 consecutive palindromes.

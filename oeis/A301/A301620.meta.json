@@ -1,10 +1,13 @@
 {
-  "description": "a(n) is the total number of top arches with exactly one covering arch for semi-meanders with n top arches.",
+  "description": "Number of top arches with exactly one covering arch in all semi-meanders with n top arches.",
   "id": "A301620",
   "mentions": [
     "A000682",
     "A259689",
-    "A259702"
+    "A259702",
+    "A322507",
+    "A334615",
+    "A339179"
   ],
   "tags": [
     "formulas",

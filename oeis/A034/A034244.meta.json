@@ -5,12 +5,12 @@
     "A034188"
   ],
   "tags": [
-    "more",
+    "formulas",
     "nonn"
   ],
   "terms": {
     "offset": 1,
-    "size": 12,
+    "size": 16,
     "source": "oeis-entry"
   }
 }

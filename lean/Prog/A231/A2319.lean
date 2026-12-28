@@ -13,21 +13,19 @@ import Seq.B000.C016
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
-import Seq.B000.C022
+import Seq.B000.C021
 import Seq.B000.C023
 import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
-import Seq.B000.C028
 import Seq.B000.C029
-import Seq.B000.C032
-import Seq.B000.C034
+import Seq.B000.C033
+import Seq.B000.C035
 import Seq.B000.C037
 import Seq.B000.C039
-import Seq.B000.C040
+import Seq.B000.C041
 import Seq.B000.C044
-import Seq.B000.C047
-import Seq.B000.C049
+import Seq.B000.C048
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
@@ -278,21 +276,6 @@ end A231900.P9528961814986204082
 The programs for A231901, there is no canonical definition to state claims against.
 -/
 
-/-! ## A231901.P10716122907832887214
-
-`A087565(1+n)+1+n`
--/
-
-namespace A231901.P10716122907832887214
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A087565 (1 + n) + 1 + (n : ℤ)
-
-end
-
-end A231901.P10716122907832887214
-
 /-! ## A231901.P461672002757087005
 
 `A172133(1+n)+n`
@@ -307,6 +290,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A231901.P461672002757087005
+
+/-! ## A231901.P10716122907832887214
+
+`A087565(1+n)+1+n`
+-/
+
+namespace A231901.P10716122907832887214
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A087565 (1 + n) + 1 + (n : ℤ)
+
+end
+
+end A231901.P10716122907832887214
 
 /-! ## A231901.P6979635923179686617
 
@@ -726,42 +724,6 @@ end
 
 end A231920.P5160635505492288291
 
-/-! ## A231920.P7177500142032985058
-
-`A231924(or(n, A324090(n+1)))`
--/
-
-namespace A231920.P7177500142032985058
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A231924 (Int.lor (n : ℤ) (A324090 (n + 1))).toNat
-
-end
-
-end A231920.P7177500142032985058
-
-/-! ## A231920.P771436344469225125
-
-`A231926(lt[A236456(n+1), A160357(2*n+3)])`
--/
-
-namespace A231920.P771436344469225125
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A236456 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A160357 (2 * n + 3)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A231926 (SequenceMachineLib.nth (fun j => f1 j < f2 j) n)
-
-end
-
-end A231920.P771436344469225125
-
 /-!
 # A231921: Terms of A231920 written in base 10: the binary expansions of a(n) and a(n+1) taken together can be rearranged to form a palindrome.
 
@@ -945,36 +907,6 @@ end
 
 end A231928.P12324273829596257256
 
-/-! ## A231928.P1646462453865358005
-
-`A007094(A231931(n)+1)-1`
--/
-
-namespace A231928.P1646462453865358005
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007094 (A231931 n + 1).toNat - 1
-
-end
-
-end A231928.P1646462453865358005
-
-/-! ## A231928.P12490053979708256779
-
-`A052421(A231933(n)+2)-1`
--/
-
-namespace A231928.P12490053979708256779
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A052421 (A231933 n + 2).toNat - 1
-
-end
-
-end A231928.P12490053979708256779
-
 /-!
 # A231929: Terms of A231928 written in base 10: the binary expansions of a(n) and a(n+1) taken together can be rearranged to form a palindrome.
 
@@ -997,61 +929,46 @@ end
 end A231929.P12977970391015670013
 
 /-!
-# A231931: Terms of A231930 written in base 10: the binary expansions of a(n) and a(n+1) taken together can be rearranged to form a palindrome.
+# A231930: Working in base 8: a(0)=0, thereafter a(n+1) is the smallest number not already in the sequence such that the bits of a(n) and a(n+1) together can be rearranged to form a palindrome.
 
-The programs for A231931, there is no canonical definition to state claims against.
+The programs for A231930, there is no canonical definition to state claims against.
 -/
 
-/-! ## A231931.P8992528523954463408
+/-! ## A231930.P4150045194748964440
 
-`A028903(A228407(n))`
+`A007094(A231931(n))`
 -/
 
-namespace A231931.P8992528523954463408
+namespace A231930.P4150045194748964440
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A028903 (A228407 n).toNat
+  A007094 (A231931 n).toNat
 
 end
 
-end A231931.P8992528523954463408
+end A231930.P4150045194748964440
 
 /-!
-# A231933: Terms of A231932 written in base 10: the binary expansions of a(n) and a(n+1) taken together can be rearranged to form a palindrome.
+# A231932: Working in base 9: a(0)=0, thereafter a(n+1) is the smallest number not already in the sequence such that the bits of a(n) and a(n+1) together can be rearranged to form a palindrome.
 
-The programs for A231933, there is no canonical definition to state claims against.
+The programs for A231932, there is no canonical definition to state claims against.
 -/
 
-/-! ## A231933.P4952356148347956205
+/-! ## A231932.P3669276326938101180
 
-`A028904(A228407(n))`
+`A007095(A231933(n))`
 -/
 
-namespace A231933.P4952356148347956205
+namespace A231932.P3669276326938101180
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A028904 (A228407 n).toNat
+  A007095 (A231933 n).toNat
 
 end
 
-end A231933.P4952356148347956205
-
-/-! ## A231933.P2531905063445390194
-
-`A037477(A231931(n))`
--/
-
-namespace A231933.P2531905063445390194
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A037477 (A231931 n).toNat
-
-end
-
-end A231933.P2531905063445390194
+end A231932.P3669276326938101180
 
 /-!
 # A231934: G.f. A(x) satisfies: A'(x) = A(B(x)) where B'(x) = A(x) with B(0)=0 and A(0)=1.
@@ -2589,24 +2506,6 @@ end
 
 end A231958.P573444804323376309
 
-/-! ## A231958.P8989289851240130376
-
-`record[A086932(A273592(n+1)+n)]`
--/
-
-namespace A231958.P8989289851240130376
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A086932 (A273592 (n + 1) + (n : ℤ)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A231958.P8989289851240130376
-
 /-! ## A231958.P11424559130116364834
 
 `∩[A100417(n+1), A340111(n+1)]`
@@ -2628,6 +2527,28 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A231958.P11424559130116364834
+
+/-! ## A231958.P17575238454958751080
+
+`∩[A215459(n+1), A340111(n+1)]`
+-/
+
+namespace A231958.P17575238454958751080
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A215459 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A340111 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A231958.P17575238454958751080
 
 /-!
 # A231959: Numbers n dividing the Lucas sequence u(n) defined by u(i) = 3*u(i-1) - u(i-2) with initial conditions u(0)=0, u(1)=1.
@@ -2981,21 +2902,6 @@ end A231960
 The programs for A231961, there is no canonical definition to state claims against.
 -/
 
-/-! ## A231961.P17637563560546353808
-
-`A231948(3*n)`
--/
-
-namespace A231961.P17637563560546353808
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A231948 (3 * n)
-
-end
-
-end A231961.P17637563560546353808
-
 /-! ## A231961.P16163645093308288019
 
 `A231962(3*n)`
@@ -3011,11 +2917,41 @@ end
 
 end A231961.P16163645093308288019
 
+/-! ## A231961.P17637563560546353808
+
+`A231948(3*n)`
+-/
+
+namespace A231961.P17637563560546353808
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A231948 (3 * n)
+
+end
+
+end A231961.P17637563560546353808
+
 /-!
 # A231962: Expansion of b(q)^3 - (1/3)*c(q)^3 in powers of q where b(), c() are cubic AGM theta functions.
 
 The programs for A231962, there is no canonical definition to state claims against.
 -/
+
+/-! ## A231962.P14595162541469206351
+
+`2*A005129(n)-A008654(n)`
+-/
+
+namespace A231962.P14595162541469206351
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  2 * A005129 n - A008654 n
+
+end
+
+end A231962.P14595162541469206351
 
 /-! ## A231962.P17762521690549020981
 
@@ -3064,21 +3000,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A231962.P7838874968591103439
-
-/-! ## A231962.P14595162541469206351
-
-`2*A005129(n)-A008654(n)`
--/
-
-namespace A231962.P14595162541469206351
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  2 * A005129 n - A008654 n
-
-end
-
-end A231962.P14595162541469206351
 
 /-! ## A231962.P15836292144508131781
 

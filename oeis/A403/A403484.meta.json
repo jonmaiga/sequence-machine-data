@@ -1,0 +1,28 @@
+{
+  "description": "Exponent of the highest power of 2 dividing the n-th Perrin number A001608(n).",
+  "id": "A403484",
+  "mentions": [
+    "A001608",
+    "A007814",
+    "A090739",
+    "A090740",
+    "A227834",
+    "A248174",
+    "A337923",
+    "A403485",
+    "A403486",
+    "A403487",
+    "A403490",
+    "A403491"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 2,
+    "size": 88,
+    "source": "oeis-bfile"
+  }
+}

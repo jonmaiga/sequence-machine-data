@@ -5,13 +5,11 @@
     "A001622"
   ],
   "tags": [
-    "easy",
-    "formulas",
     "nonn"
   ],
   "terms": {
     "offset": 0,
     "size": 37,
-    "source": "joeis"
+    "source": "oeis-bfile"
   }
 }

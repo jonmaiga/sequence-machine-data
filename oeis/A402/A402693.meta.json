@@ -1,0 +1,21 @@
+{
+  "description": "Number of perfect matchings in the 2n X 2n cylindrical grid graph P_2n X C_2n with the diagonal edges from (i,j) to (i+1,j+1 mod 2n) added, i.e., on a 2n X 2n cylinder of the triangular lattice.",
+  "id": "A402693",
+  "mentions": [
+    "A002605",
+    "A247548",
+    "A399633",
+    "A401988",
+    "A402163",
+    "A402345"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 10,
+    "source": "oeis-bfile"
+  }
+}

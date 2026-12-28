@@ -2,9 +2,11 @@
   "description": "Use the cells of a hexagonal grid to represent the algebraic integers in the integer ring of Q(sqrt(-7)), as explained in the comments. Number the cells along the counterclockwise hexagonal spiral that starts with cells 0 and 1 representing integers 0 and 1. List the cells that represent 0 or a prime in the ring.",
   "id": "A346721",
   "mentions": [
+    "A002652",
     "A003173",
     "A003215",
     "A028896",
+    "A028951",
     "A090348",
     "A307011",
     "A307012",
@@ -26,6 +28,6 @@
   "terms": {
     "offset": 1,
     "size": 47,
-    "source": "oeis-entry"
+    "source": "joeis"
   }
 }

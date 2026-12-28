@@ -1,0 +1,21 @@
+{
+  "description": "Number of distinct values of x AND y AND z over all nonnegative integers x, y, z with x + y + z = n, where AND is the bitwise AND operator.",
+  "id": "A402388",
+  "mentions": [
+    "A000032",
+    "A000045",
+    "A002487",
+    "A006012",
+    "A328564"
+  ],
+  "tags": [
+    "base",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 80,
+    "source": "oeis-bfile"
+  }
+}

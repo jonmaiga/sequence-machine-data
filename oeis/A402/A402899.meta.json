@@ -1,0 +1,17 @@
+{
+  "description": "Numbers m such that m*(m+1) gives the concatenation of two numbers x and x+1 in binary.",
+  "id": "A402899",
+  "mentions": [
+    "A116294",
+    "A402898"
+  ],
+  "tags": [
+    "base",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 7,
+    "source": "oeis-bfile"
+  }
+}

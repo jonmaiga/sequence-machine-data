@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of squares among the n-1 numbers p_i + p_{i+1}, 1 <= i <= n-1, where (p_1, ..., p_n) is any permutation of (1, ..., n).",
+  "description": "Maximum number of squares among the n-1 numbers p_i + p_{i+1}, 1 <= i <= n-1, where (p_1, ..., p_n) is any permutation of (1, ..., n).",
   "id": "A064817",
   "mentions": [
     "A035106",

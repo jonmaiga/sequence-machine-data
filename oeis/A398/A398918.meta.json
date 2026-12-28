@@ -1,0 +1,23 @@
+{
+  "description": "Number of primes p <= 10^n having a Fibonacci primitive root.",
+  "id": "A398918",
+  "mentions": [
+    "A003147",
+    "A005596",
+    "A006880",
+    "A106535",
+    "A384490",
+    "A402373"
+  ],
+  "tags": [
+    "formulas",
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 10,
+    "source": "oeis-entry"
+  }
+}

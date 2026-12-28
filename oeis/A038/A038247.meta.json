@@ -1,9 +1,14 @@
 {
   "description": "Triangle whose (i,j)-th entry is binomial(i,j)*5^(i-j)*5^j.",
   "id": "A038247",
-  "mentions": [],
+  "mentions": [
+    "A000351",
+    "A007318",
+    "A011557"
+  ],
   "tags": [
     "easy",
+    "formulas",
     "nonn",
     "tabl"
   ],

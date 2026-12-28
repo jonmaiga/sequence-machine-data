@@ -14,12 +14,11 @@ import Seq.B001.C008
 import Seq.B001.C012
 import Seq.B002.C000
 import Seq.B002.C001
-import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B003.C004
 import Seq.B004.C000
-import Seq.B005.C002
+import Seq.B005.C003
 import Seq.B006.C001
 import Seq.B007.C000
 import Seq.B010.C000
@@ -29,6 +28,7 @@ import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C005
+import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
@@ -38,7 +38,6 @@ import Seq.Opaque.C015
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 
@@ -457,27 +456,6 @@ end
 end A012646.P12442670720539809583
 
 /-!
-# A012647: sin(arcsinh(x)*sinh(x))=2/2!*x^2-80/6!*x^6-1344/8!*x^8+14848/10!*x^10...
-
-The programs for A012647, there is no canonical definition to state claims against.
--/
-
-/-! ## A012647.P8391573003622546873
-
-`A139158(A139333(n+3))/2`
--/
-
-namespace A012647.P8391573003622546873
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A139158 (A139333 (n + 3)).toNat : ℚ) / 2
-
-end
-
-end A012647.P8391573003622546873
-
-/-!
 # A012648: exp(arcsinh(x)*arcsinh(x))=1+2/2!*x^2+4/4!*x^4+8/6!*x^6-240/8!*x^8...
 
 The programs for A012648, there is no canonical definition to state claims against.
@@ -736,21 +714,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A012652.P13660696987653735793
-
-/-! ## A012652.P3862751858586634854
-
-`(1-A178926(A300974(n)))*A012656(n)`
--/
-
-namespace A012652.P3862751858586634854
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (1 - A178926 (A300974 n).toNat) * A012656 n
-
-end
-
-end A012652.P3862751858586634854
 
 /-!
 # A012653: Expansion of e.g.f. arctan(tanh(x) * log(x+1)).
@@ -1377,24 +1340,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A012699.P402869661237076963
-
-/-! ## A012699.P17689389707470485002
-
-`A012703(n)*A159314(∑[n])`
--/
-
-namespace A012699.P17689389707470485002
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A012703 n * A159314 (∑ j ∈ Finset.range (n + 1), f1 j)
-
-end
-
-end A012699.P17689389707470485002
 
 /-! ## A012699.P107667550652663399
 

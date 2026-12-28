@@ -26,15 +26,15 @@ import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C028
+import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C035
-import Seq.B000.C037
+import Seq.B000.C036
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
-import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C046
@@ -49,6 +49,7 @@ import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
+import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B002.C000
 import Seq.B002.C001
@@ -106,10 +107,33 @@ set_option linter.unreachableTactic false
 /-!
 # A037900: a(n) = (greatest base 6 digit of n) - (least base 6 digit of n).
 
-The programs for A037900, the canonical program `A037900.P3791861485192376025` is in `Seq.B007.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A037900 has offset 0).
+The programs for A037900, the canonical program `A037900.P3791861485192376025` is in `Seq.B008.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A037900 has offset 0).
 
 The definition of A037900 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 5441 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
+
+/-! ## A037900.P7750901005977612968
+
+`A165052(n)%6`
+-/
+
+namespace A037900.P7750901005977612968
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A165052 n) 6
+
+end
+
+end A037900.P7750901005977612968
+
+namespace A037900
+
+/-- `A165052(n)%6` -/
+def P7750901005977612968.Spec : Prop :=
+  ∀ n, P7750901005977612968.a n = A037900 n
+
+end A037900
 
 /-! ## A037900.P10235453109098640251
 
@@ -134,11 +158,34 @@ def P10235453109098640251.Spec : Prop :=
 
 end A037900
 
+/-! ## A037900.P10608358927421091295
+
+`A010875(A165052(n))`
+-/
+
+namespace A037900.P10608358927421091295
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A010875 (A165052 n).toNat
+
+end
+
+end A037900.P10608358927421091295
+
+namespace A037900
+
+/-- `A010875(A165052(n))` -/
+def P10608358927421091295.Spec : Prop :=
+  ∀ n, P10608358927421091295.a n = A037900 n
+
+end A037900
+
 /-! ## A037900.P3791861485192376025
 
 `A037901(A020657(n+1))`
 
-The canonical program, it is in `Seq.B007.C000`.
+The canonical program, it is in `Seq.B008.C000`.
 -/
 
 namespace A037900
@@ -199,101 +246,13 @@ def P9176106605820169508.Spec : Prop :=
 
 end A037900
 
-/-! ## A037900.P7750901005977612968
-
-`A165052(n)%6`
--/
-
-namespace A037900.P7750901005977612968
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A165052 n) 6
-
-end
-
-end A037900.P7750901005977612968
-
-namespace A037900
-
-/-- `A165052(n)%6` -/
-def P7750901005977612968.Spec : Prop :=
-  ∀ n, P7750901005977612968.a n = A037900 n
-
-end A037900
-
-/-! ## A037900.P10608358927421091295
-
-`A010875(A165052(n))`
--/
-
-namespace A037900.P10608358927421091295
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A010875 (A165052 n).toNat
-
-end
-
-end A037900.P10608358927421091295
-
-namespace A037900
-
-/-- `A010875(A165052(n))` -/
-def P10608358927421091295.Spec : Prop :=
-  ∀ n, P10608358927421091295.a n = A037900 n
-
-end A037900
-
 /-!
 # A037901: a(n) = (greatest base 7 digit of n) - (least base 7 digit of n).
 
-The programs for A037901, the canonical program `A037901.P168157209653283931` is in `Seq.B006.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A037901 has offset 0).
+The programs for A037901, the canonical program `A037901.P11198363111230474260` is in `Seq.B007.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A037901 has offset 0).
 
-The definition of A037901 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 4097 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A037901 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 6042 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
-
-/-! ## A037901.P11198363111230474260
-
-`A037902(A037474(n))`
--/
-
-namespace A037901.P11198363111230474260
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A037902 (A037474 n).toNat
-
-end
-
-end A037901.P11198363111230474260
-
-namespace A037901
-
-/-- `A037902(A037474(n))` -/
-def P11198363111230474260.Spec : Prop :=
-  ∀ n, P11198363111230474260.a n = A037901 n
-
-end A037901
-
-/-! ## A037901.P168157209653283931
-
-`A037903(A037475(n))`
-
-The canonical program, it is in `Seq.B006.C000`.
--/
-
-namespace A037901
-
-/-- `A037903(A037475(n))` -/
-def P168157209653283931.Spec : Prop :=
-  ∀ n, P168157209653283931.a n = A037901 n
-
-theorem P168157209653283931.correct : P168157209653283931.Spec := by
-  intro n
-  simp only [A037901]
-
-end A037901
 
 /-! ## A037901.P5894979382764768462
 
@@ -338,6 +297,48 @@ namespace A037901
 /-- `A010876(A165072(n))` -/
 def P15361685790552072199.Spec : Prop :=
   ∀ n, P15361685790552072199.a n = A037901 n
+
+end A037901
+
+/-! ## A037901.P11198363111230474260
+
+`A037902(A037474(n))`
+
+The canonical program, it is in `Seq.B007.C000`.
+-/
+
+namespace A037901
+
+/-- `A037902(A037474(n))` -/
+def P11198363111230474260.Spec : Prop :=
+  ∀ n, P11198363111230474260.a n = A037901 n
+
+theorem P11198363111230474260.correct : P11198363111230474260.Spec := by
+  intro n
+  simp only [A037901]
+
+end A037901
+
+/-! ## A037901.P168157209653283931
+
+`A037903(A037475(n))`
+-/
+
+namespace A037901.P168157209653283931
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A037903 (A037475 n).toNat
+
+end
+
+end A037901.P168157209653283931
+
+namespace A037901
+
+/-- `A037903(A037475(n))` -/
+def P168157209653283931.Spec : Prop :=
+  ∀ n, P168157209653283931.a n = A037901 n
 
 end A037901
 
@@ -394,6 +395,29 @@ The programs for A037902, the canonical program `A037902.P1383739155493034329` i
 
 The definition of A037902 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 6562 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
+
+/-! ## A037902.P16543852702172879324
+
+`A165091(n)%8`
+-/
+
+namespace A037902.P16543852702172879324
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A165091 n) 8
+
+end
+
+end A037902.P16543852702172879324
+
+namespace A037902
+
+/-- `A165091(n)%8` -/
+def P16543852702172879324.Spec : Prop :=
+  ∀ n, P16543852702172879324.a n = A037902 n
+
+end A037902
 
 /-! ## A037902.P18314044765021126965
 
@@ -460,29 +484,6 @@ def P630115085873869340.Spec : Prop :=
 
 end A037902
 
-/-! ## A037902.P16543852702172879324
-
-`A165091(n)%8`
--/
-
-namespace A037902.P16543852702172879324
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A165091 n) 8
-
-end
-
-end A037902.P16543852702172879324
-
-namespace A037902
-
-/-- `A165091(n)%8` -/
-def P16543852702172879324.Spec : Prop :=
-  ∀ n, P16543852702172879324.a n = A037902 n
-
-end A037902
-
 /-! ## A037902.P3681347510055623102
 
 `A151950(A007094(n))%10`
@@ -506,26 +507,26 @@ def P3681347510055623102.Spec : Prop :=
 
 end A037902
 
-/-! ## A037902.P17302212013633956394
+/-! ## A037902.P5646724738430715266
 
-`and(A140633(A355529(n+1)), A165091(n))`
+`A064834(A171644(n))`
 -/
 
-namespace A037902.P17302212013633956394
+namespace A037902.P5646724738430715266
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.land (A140633 (A355529 (n + 1)).toNat) (A165091 n)
+  A064834 (A171644 n).toNat
 
 end
 
-end A037902.P17302212013633956394
+end A037902.P5646724738430715266
 
 namespace A037902
 
-/-- `and(A140633(A355529(n+1)), A165091(n))` -/
-def P17302212013633956394.Spec : Prop :=
-  ∀ n, P17302212013633956394.a n = A037902 n
+/-- `A064834(A171644(n))` -/
+def P5646724738430715266.Spec : Prop :=
+  ∀ n, P5646724738430715266.a n = A037902 n
 
 end A037902
 
@@ -536,29 +537,6 @@ The programs for A037903, the canonical program `A037903.P7439451824534172886` i
 
 The definition of A037903 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 6562 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
-
-/-! ## A037903.P5780862654837362619
-
-`dr(A165110(n)/8)`
--/
-
-namespace A037903.P5780862654837362619
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.digitalRoot (SequenceMachineLib.roundAway ((A165110 n : ℚ) / 8))
-
-end
-
-end A037903.P5780862654837362619
-
-namespace A037903
-
-/-- `dr(A165110(n)/8)` -/
-def P5780862654837362619.Spec : Prop :=
-  ∀ n, (P5780862654837362619.a n : ℤ) = A037903 n
-
-end A037903
 
 /-! ## A037903.P1630692336655101510
 
@@ -580,6 +558,29 @@ namespace A037903
 /-- `dr(A165111(n))` -/
 def P1630692336655101510.Spec : Prop :=
   ∀ n, (P1630692336655101510.a n : ℤ) = A037903 n
+
+end A037903
+
+/-! ## A037903.P5780862654837362619
+
+`dr(A165110(n)/8)`
+-/
+
+namespace A037903.P5780862654837362619
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.digitalRoot (SequenceMachineLib.roundAway ((A165110 n : ℚ) / 8))
+
+end
+
+end A037903.P5780862654837362619
+
+namespace A037903
+
+/-- `dr(A165110(n)/8)` -/
+def P5780862654837362619.Spec : Prop :=
+  ∀ n, (P5780862654837362619.a n : ℤ) = A037903 n
 
 end A037903
 
@@ -625,26 +626,26 @@ def P9373814346425985139.Spec : Prop :=
 
 end A037903
 
-/-! ## A037903.P11545097438581992326
+/-! ## A037903.P13673140994393814278
 
-`A265556(n)-A319726(n)`
+`A064834(A171717(n))`
 -/
 
-namespace A037903.P11545097438581992326
+namespace A037903.P13673140994393814278
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A265556 n - A319726 n
+  A064834 (A171717 n).toNat
 
 end
 
-end A037903.P11545097438581992326
+end A037903.P13673140994393814278
 
 namespace A037903
 
-/-- `A265556(n)-A319726(n)` -/
-def P11545097438581992326.Spec : Prop :=
-  ∀ n, P11545097438581992326.a n = A037903 n
+/-- `A064834(A171717(n))` -/
+def P13673140994393814278.Spec : Prop :=
+  ∀ n, P13673140994393814278.a n = A037903 n
 
 end A037903
 
@@ -1480,32 +1481,6 @@ namespace A037911
 /-- `A037913(A007094(1+n))` -/
 def P14827998098316545378.Spec : Prop :=
   ∀ n, P14827998098316545378.a n = A037911 (n + 1)
-
-end A037911
-
-/-! ## A037911.P6875859256064210251
-
-`val(∏{p}[A265367(A047289((n+1)²)), #], 3)`
--/
-
-namespace A037911.P6875859256064210251
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A265367 (A047289 ((n + 1) ^ 2)).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.valuation (∏ p ∈ Nat.primeFactors (f1 n).natAbs, p) 3
-
-end
-
-end A037911.P6875859256064210251
-
-namespace A037911
-
-/-- `val(∏{p}[A265367(A047289((n+1)²)), #], 3)` -/
-def P6875859256064210251.Spec : Prop :=
-  ∀ n, (P6875859256064210251.a n : ℤ) = A037911 (n + 1)
 
 end A037911
 
@@ -2836,36 +2811,6 @@ end
 
 end A037916.P18208803935918683164
 
-/-! ## A037916.P8195742866526384954
-
-`A056967(A334027(1+n))`
--/
-
-namespace A037916.P8195742866526384954
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A056967 (A334027 (1 + n)).toNat
-
-end
-
-end A037916.P8195742866526384954
-
-/-! ## A037916.P4745642937747114465
-
-`A261300(A334032(A348717(n+1)))`
--/
-
-namespace A037916.P4745642937747114465
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A261300 (A334032 (A348717 (n + 1)).toNat).toNat
-
-end
-
-end A037916.P4745642937747114465
-
 /-! ## A037916.P13638201123999924549
 
 `A261300(A334032(1+n))`
@@ -2895,6 +2840,36 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A037916.P6279194130531958644
+
+/-! ## A037916.P8195742866526384954
+
+`A056967(A334027(1+n))`
+-/
+
+namespace A037916.P8195742866526384954
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A056967 (A334027 (1 + n)).toNat
+
+end
+
+end A037916.P8195742866526384954
+
+/-! ## A037916.P123161518566171217
+
+`A320390(A072087(n+1))`
+-/
+
+namespace A037916.P123161518566171217
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A320390 (A072087 (n + 1)).toNat
+
+end
+
+end A037916.P123161518566171217
 
 /-!
 # A037917: Numbers n such that the Fibonacci number F(n) is divisible by a square.
@@ -9026,7 +9001,7 @@ end
 end A037968.P1212618744937295145
 
 /-!
-# A037969: Numbers whose maximal base-2 run length is 2.
+# A037969: Numbers whose maximum base-2 run length is 2.
 
 The programs for A037969, the canonical program `A037969.P17198563555680972844` is in `Seq.B007.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A037969 has offset 1).
 
@@ -9459,8 +9434,34 @@ def P15044426612814619109.Spec : Prop :=
 
 end A037969
 
+/-! ## A037969.P7429978740088908079
+
+`A297769(∑[n+1]+2)`
+-/
+
+namespace A037969.P7429978740088908079
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A297769 (∑ j ∈ Finset.range (n + 1), f1 j + 2)
+
+end
+
+end A037969.P7429978740088908079
+
+namespace A037969
+
+/-- `A297769(∑[n+1]+2)` -/
+def P7429978740088908079.Spec : Prop :=
+  ∀ n, P7429978740088908079.a n = A037969 (n + 1)
+
+end A037969
+
 /-!
-# A037970: Numbers whose maximal base-2 run length is 3.
+# A037970: Numbers whose maximum base-2 run length is 3.
 
 The programs for A037970, the canonical program `A037970.P12544811310622342787` is in `Seq.B009.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A037970 has offset 1).
 
@@ -9805,8 +9806,31 @@ def P15256605458320978501.Spec : Prop :=
 
 end A037970
 
+/-! ## A037970.P17145720506687839829
+
+`A297769(A167614(n+1))`
+-/
+
+namespace A037970.P17145720506687839829
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A297769 (A167614 (n + 1)).toNat
+
+end
+
+end A037970.P17145720506687839829
+
+namespace A037970
+
+/-- `A297769(A167614(n+1))` -/
+def P17145720506687839829.Spec : Prop :=
+  ∀ n, P17145720506687839829.a n = A037970 (n + 1)
+
+end A037970
+
 /-!
-# A037971: Numbers whose maximal base-2 run length is 4.
+# A037971: Numbers whose maximum base-2 run length is 4.
 
 The programs for A037971, the canonical program `A037971.P292331101411672502` is in `Seq.B006.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A037971 has offset 1).
 
@@ -10566,7 +10590,7 @@ def P1635476459514999815.Spec : Prop :=
 end A037972
 
 /-!
-# A037973: Numbers whose maximal base 3 run length is 2.
+# A037973: Numbers whose maximum base-3 run length is 2.
 
 The programs for A037973, the canonical program `A037973.P2718463856100557451` is in `Seq.B008.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A037973 has offset 1).
 
@@ -10825,7 +10849,7 @@ def P3882489112434936678.Spec : Prop :=
 end A037973
 
 /-!
-# A037974: Numbers whose maximal base-3 run length is 3.
+# A037974: Numbers whose maximum base-3 run length is 3.
 
 The programs for A037974, the canonical program `A037974.P4320292893126030488` is in `Seq.B008.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A037974 has offset 1).
 
@@ -10997,7 +11021,7 @@ def P15331179580709982452.Spec : Prop :=
 end A037974
 
 /-!
-# A037975: Maximal base 3 run length is 4.
+# A037975: Numbers whose maximum base-3 run length is 4.
 
 The programs for A037975, the canonical program `A037975.P15275550205582230109` is in `Seq.B008.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A037975 has offset 1).
 
@@ -11219,7 +11243,7 @@ def P7794967130404510175.Spec : Prop :=
 end A037976
 
 /-!
-# A037977: Numbers whose maximal base 4 run length is 2.
+# A037977: Numbers whose maximum base-4 run length is 2.
 
 The programs for A037977, there is no canonical definition to state claims against.
 -/
@@ -11393,7 +11417,7 @@ end
 end A037977.P3681822715560248786
 
 /-!
-# A037978: Numbers whose maximal base 4 run length is 3.
+# A037978: Numbers whose maximum base-4 run length is 3.
 
 The programs for A037978, there is no canonical definition to state claims against.
 -/
@@ -11525,7 +11549,7 @@ end
 end A037978.P7729069296231049660
 
 /-!
-# A037979: Numbers whose maximal base-4 run length is 4.
+# A037979: Numbers whose maximum base-4 run length is 4.
 
 The programs for A037979, there is no canonical definition to state claims against.
 -/
@@ -11661,7 +11685,7 @@ def P14441459405415080405.Spec : Prop :=
 end A037980
 
 /-!
-# A037981: Maximal base 5 run length is 2.
+# A037981: Numbers whose maximum base-5 run length is 2.
 
 The programs for A037981, the canonical program `A037981.P1092399387743726054` is in `Seq.B009.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A037981 has offset 1).
 
@@ -11920,7 +11944,7 @@ def P17950739834243129877.Spec : Prop :=
 end A037981
 
 /-!
-# A037982: Numbers whose maximal base 5 run length is 3.
+# A037982: Numbers whose maximum base-5 run length is 3.
 
 The programs for A037982, the canonical program `A037982.P17252086828544893324` is in `Seq.B009.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A037982 has offset 1).
 
@@ -12121,7 +12145,7 @@ def P7090194849210396115.Spec : Prop :=
 end A037982
 
 /-!
-# A037983: Maximal base 5 run length is 4.
+# A037983: Numbers whose maximum base-5 run length is 4.
 
 The programs for A037983, the canonical program `A037983.P3966973048164960492` is in `Seq.B009.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A037983 has offset 1).
 
@@ -12182,44 +12206,23 @@ end A037983
 The programs for A037984, there is no canonical definition to state claims against.
 -/
 
-/-! ## A037984.P7040694054098122328
+/-! ## A037984.P2297254552104391220
 
-`A276881(∑[∏{e}[n, #+1]]+2^n-1)`
+`A216256(A005778(n+1))`
 -/
 
-namespace A037984.P7040694054098122328
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∏ p ∈ Nat.primeFactors (f2 n), (Nat.factorization (f2 n) p + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A276881 (((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ) + ((2 ^ n : ℤ) - 1)).toNat
-
-end
-
-end A037984.P7040694054098122328
-
-/-! ## A037984.P18177433284253884459
-
-`A317709(A009867(n))`
--/
-
-namespace A037984.P18177433284253884459
+namespace A037984.P2297254552104391220
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A317709 (A009867 n).toNat
+  A216256 (A005778 (n + 1)).toNat
 
 end
 
-end A037984.P18177433284253884459
+end A037984.P2297254552104391220
 
 /-!
-# A037985: Numbers whose maximal base 6 run length is 2.
+# A037985: Numbers whose maximum base-6 run length is 2.
 
 The programs for A037985, the canonical program `A037985.P9970681674104556323` is in `Seq.B007.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A037985 has offset 1).
 
@@ -12449,7 +12452,7 @@ def P7735288387076766538.Spec : Prop :=
 end A037985
 
 /-!
-# A037986: Numbers whose maximal base 6 run length is 3.
+# A037986: Numbers whose maximum base-6 run length is 3.
 
 The programs for A037986, the canonical program `A037986.P14038763237978430914` is in `Seq.B007.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A037986 has offset 1).
 
@@ -12592,7 +12595,7 @@ def P299427469929763695.Spec : Prop :=
 end A037986
 
 /-!
-# A037987: Numbers whose maximal base-6 run length is 4.
+# A037987: Numbers whose maximum base-6 run length is 4.
 
 The programs for A037987, there is no canonical definition to state claims against.
 -/
@@ -12868,7 +12871,7 @@ end
 end A037988.P1279145920221772419
 
 /-!
-# A037989: Numbers whose maximal base-7 run length is 2.
+# A037989: Numbers whose maximum base-7 run length is 2.
 
 The programs for A037989, the canonical program `A037989.P17212813168095980197` is in `Seq.B005.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A037989 has offset 1).
 
@@ -13156,7 +13159,7 @@ def P16435451768433547915.Spec : Prop :=
 end A037989
 
 /-!
-# A037990: Numbers whose maximal base 7 run length is 3.
+# A037990: Numbers whose maximum base-7 run length is 3.
 
 The programs for A037990, the canonical program `A037990.P11351931847742958778` is in `Seq.B005.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A037990 has offset 1).
 
@@ -13409,7 +13412,7 @@ end
 end A037992.P713440791327440536
 
 /-!
-# A037993: Numbers whose maximal base-8 run length is 2.
+# A037993: Numbers whose maximum base-8 run length is 2.
 
 The programs for A037993, the canonical program `A037993.P5476900089345289950` is in `Seq.B005.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A037993 has offset 1).
 
@@ -13609,8 +13612,31 @@ def P3395389919091057586.Spec : Prop :=
 
 end A037993
 
+/-! ## A037993.P678612801084746801
+
+`A044849(n+1)%A002189(n)`
+-/
+
+namespace A037993.P678612801084746801
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A044849 (n + 1)) (A002189 n)
+
+end
+
+end A037993.P678612801084746801
+
+namespace A037993
+
+/-- `A044849(n+1)%A002189(n)` -/
+def P678612801084746801.Spec : Prop :=
+  ∀ n, P678612801084746801.a n = A037993 (n + 1)
+
+end A037993
+
 /-!
-# A037997: Numbers whose maximal base-9 run length is 2.
+# A037997: Numbers whose maximum base-9 run length is 2.
 
 The programs for A037997, the canonical program `A037997.P5303989114763957412` is in `Seq.B004.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A037997 has offset 1).
 
@@ -13752,8 +13778,31 @@ def P16145891612637142005.Spec : Prop :=
 
 end A037997
 
+/-! ## A037997.P7239902805927933361
+
+`A044850(n+1)%A002189(n)`
+-/
+
+namespace A037997.P7239902805927933361
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A044850 (n + 1)) (A002189 n)
+
+end
+
+end A037997.P7239902805927933361
+
+namespace A037997
+
+/-- `A044850(n+1)%A002189(n)` -/
+def P7239902805927933361.Spec : Prop :=
+  ∀ n, P7239902805927933361.a n = A037997 (n + 1)
+
+end A037997
+
 /-!
-# A037998: Numbers whose maximal base-9 run length is 3.
+# A037998: Numbers whose maximum base-9 run length is 3.
 
 The programs for A037998, the canonical program `A037998.P10736495446636954267` is in `Seq.B004.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A037998 has offset 1).
 

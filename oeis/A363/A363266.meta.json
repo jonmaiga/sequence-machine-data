@@ -7,11 +7,12 @@
     "A064502"
   ],
   "tags": [
+    "look",
     "sign"
   ],
   "terms": {
     "offset": 0,
     "size": 50,
-    "source": "oeis-entry"
+    "source": "oeis-bfile"
   }
 }

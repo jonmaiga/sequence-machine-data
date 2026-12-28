@@ -1,0 +1,16 @@
+{
+  "description": "Number of n-step self-avoiding walks on the square lattice that start with a step down and in which each later step either continues straight or turns 90 degrees counterclockwise.",
+  "id": "A401331",
+  "mentions": [
+    "A001411"
+  ],
+  "tags": [
+    "nonn",
+    "walk"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 42,
+    "source": "joeis"
+  }
+}

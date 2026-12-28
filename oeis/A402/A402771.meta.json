@@ -1,0 +1,17 @@
+{
+  "description": "Rightmost entry in the n-th row of A032531, read as a triangle.",
+  "id": "A402771",
+  "mentions": [
+    "A032531",
+    "A401242",
+    "A402609"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 87,
+    "source": "oeis-bfile"
+  }
+}

@@ -23,7 +23,7 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C025
+import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
@@ -32,13 +32,13 @@ import Seq.B000.C031
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
+import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C041
-import Seq.B000.C042
 import Seq.B000.C043
-import Seq.B000.C044
+import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C049
 import Seq.B000.C050
@@ -56,7 +56,7 @@ import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
-import Seq.B001.C014
+import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -669,48 +669,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A124105.P523224849690697756
-
-/-! ## A124105.P8620573464252575056
-
-`A103609(record[Δ[A182633(n)]])`
--/
-
-namespace A124105.P8620573464252575056
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A182633 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (n + 1) - f2 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A103609 (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)).toNat
-
-end
-
-end A124105.P8620573464252575056
-
-/-! ## A124105.P16186072028990171349
-
-`A117647(record[Δ[A182635(n)]])`
--/
-
-namespace A124105.P16186072028990171349
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A182635 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (n + 1) - f2 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A117647 (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)).toNat
-
-end
-
-end A124105.P16186072028990171349
 
 /-!
 # A124106: Octagonal numbers equal to S*(3S - 2) with 3S - 2 = k^2 and S semiprime.
@@ -4515,6 +4473,29 @@ def P2991500928076762745.Spec : Prop :=
 
 end A124137
 
+/-! ## A124137.P3459518702194773961
+
+`A202389(n)%A225750(n)`
+-/
+
+namespace A124137.P3459518702194773961
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A202389 n) (A225750 n)
+
+end
+
+end A124137.P3459518702194773961
+
+namespace A124137
+
+/-- `A202389(n)%A225750(n)` -/
+def P3459518702194773961.Spec : Prop :=
+  ∀ n, P3459518702194773961.a n = A124137 n
+
+end A124137
+
 /-! ## A124137.P6091933680641427287
 
 `A128174(n+1)*A202389(n)`
@@ -4627,29 +4608,6 @@ namespace A124137
 /-- `A000035(A004736(n+1))*A202389(n)` -/
 def P15613575253108993476.Spec : Prop :=
   ∀ n, P15613575253108993476.a n = A124137 n
-
-end A124137
-
-/-! ## A124137.P3459518702194773961
-
-`A202389(n)%A225750(n)`
--/
-
-namespace A124137.P3459518702194773961
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A202389 n) (A225750 n)
-
-end
-
-end A124137.P3459518702194773961
-
-namespace A124137
-
-/-- `A202389(n)%A225750(n)` -/
-def P3459518702194773961.Spec : Prop :=
-  ∀ n, P3459518702194773961.a n = A124137 n
 
 end A124137
 
@@ -6035,7 +5993,7 @@ end
 end A124153.P203998965667304957
 
 /-!
-# A124154: Numbers n such that 1 + n + n^3 + n^5 is prime.
+# A124154: Numbers k such that 1 + k + k^3 + k^5 is prime.
 
 The programs for A124154, there is no canonical definition to state claims against.
 -/
@@ -6255,7 +6213,7 @@ def P12077091949340599319.Spec : Prop :=
 end A124156
 
 /-!
-# A124157: Maximal number of edges in a doubly linear graph with n nodes.
+# A124157: Maximum number of edges in a doubly linear graph with n nodes.
 
 The programs for A124157, there is no canonical definition to state claims against.
 -/
@@ -6352,7 +6310,7 @@ end
 end A124157.P16586145297034770158
 
 /-!
-# A124158: Maximal number of edges in a rectangle visibility graph with n nodes.
+# A124158: Maximum number of edges in a rectangle visibility graph with n nodes.
 
 The programs for A124158, there is no canonical definition to state claims against.
 -/
@@ -6571,25 +6529,10 @@ end
 end A124162.P15271361113740153513
 
 /-!
-# A124164: Numbers n such that 1 + n + n^3 + n^5 + n^7 + n^9 + n^11 + n^13 is prime.
+# A124164: Numbers k such that 1 + k + k^3 + k^5 + k^7 + k^9 + k^11 + k^13 is prime.
 
 The programs for A124164, there is no canonical definition to state claims against.
 -/
-
-/-! ## A124164.P2924997132444243905
-
-`A325185(A122599(2*n+1)+1)`
--/
-
-namespace A124164.P2924997132444243905
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A325185 (A122599 (2 * n + 1) + 1).toNat
-
-end
-
-end A124164.P2924997132444243905
 
 /-! ## A124164.P12612286323837274201
 
@@ -8464,20 +8407,20 @@ end
 
 end A124180.P5121841329549539246
 
-/-! ## A124180.P8035928657337884798
+/-! ## A124180.P7427015993001531278
 
-`A216886(A345110(n+1))`
+`A100726(A345110(n+1))`
 -/
 
-namespace A124180.P8035928657337884798
+namespace A124180.P7427015993001531278
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A216886 (A345110 (n + 1)).toNat
+  A100726 (A345110 (n + 1)).toNat
 
 end
 
-end A124180.P8035928657337884798
+end A124180.P7427015993001531278
 
 /-! ## A124180.P10022933731449619796
 
@@ -8588,7 +8531,7 @@ end
 end A124180.P14275130059181345632
 
 /-!
-# A124181: Numbers n such that 1 + n + n^3 + n^5 + n^7 + n^9 + n^11 + n^13 + n^15 + n^17 + n^19 + n^21 + n^23 is prime.
+# A124181: Numbers k such that 1 + k + k^3 + k^5 + k^7 + k^9 + k^11 + k^13 + k^15 + k^17 + k^19 + k^21 + k^23 is prime.
 
 The programs for A124181, there is no canonical definition to state claims against.
 -/
@@ -8878,20 +8821,20 @@ end
 
 end A124188.P3390449076239461409
 
-/-! ## A124188.P8296207807868243184
+/-! ## A124188.P8145068838089752677
 
-`A339166(2^n)`
+`A036849(A018105(n))`
 -/
 
-namespace A124188.P8296207807868243184
+namespace A124188.P8145068838089752677
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A339166 (2 ^ n)
+  A036849 (A018105 n).toNat
 
 end
 
-end A124188.P8296207807868243184
+end A124188.P8145068838089752677
 
 /-!
 # A124190: a(n) is the largest prime < 4*a(n-1) for n > 1, with a(1) = 2.

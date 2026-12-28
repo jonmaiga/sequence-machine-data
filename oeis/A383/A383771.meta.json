@@ -1,5 +1,5 @@
 {
-  "description": "Number of noncrossing permutations of [n] avoiding 213 (and by symmetry 132, 213, or 312).",
+  "description": "Number of noncrossing permutations of [n] avoiding 213 (and by symmetry 132, 231, or 312).",
   "id": "A383771",
   "mentions": [
     "A383770"
@@ -11,6 +11,6 @@
   "terms": {
     "offset": 0,
     "size": 24,
-    "source": "joeis"
+    "source": "oeis-bfile"
   }
 }

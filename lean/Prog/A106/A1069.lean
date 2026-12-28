@@ -13,18 +13,17 @@ import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C016
-import Seq.B000.C017
+import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C021
 import Seq.B000.C024
-import Seq.B000.C027
+import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C034
 import Seq.B000.C038
 import Seq.B000.C040
-import Seq.B000.C041
 import Seq.B000.C042
-import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
@@ -37,12 +36,13 @@ import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C011
-import Seq.B001.C013
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C003
 import Seq.B002.C004
+import Seq.B002.C005
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
@@ -61,6 +61,7 @@ import Seq.B007.C000
 import Seq.B008.C000
 import Seq.B009.C000
 import Seq.B010.C000
+import Seq.B011.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -1289,21 +1290,6 @@ end A106909.P10949918970300293578
 The programs for A106910, there is no canonical definition to state claims against.
 -/
 
-/-! ## A106910.P15374572207567642050
-
-`A166159(or(n, A301199(n)))`
--/
-
-namespace A106910.P15374572207567642050
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A166159 (Int.lor (n : ℤ) (A301199 n)).toNat
-
-end
-
-end A106910.P15374572207567642050
-
 /-! ## A106910.P8902667905361378085
 
 `A244970(A276024(n+1))+1`
@@ -1792,19 +1778,19 @@ end
 
 end A106912.P16520238353257892270
 
-/-! ## A106912.P12075419563767355161
+/-! ## A106912.P5263523579454824682
 
-`∩[A106911(n+1), A191927(n+1)]`
+`∩[A106911(n+1), A216525(n+1)]`
 -/
 
-namespace A106912.P12075419563767355161
+namespace A106912.P5263523579454824682
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A106911 (n + 1)
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A191927 (n + 1)
+  A216525 (n + 1)
 
 open Classical in
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
@@ -1812,7 +1798,7 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A106912.P12075419563767355161
+end A106912.P5263523579454824682
 
 /-!
 # A106914: Primes of the form 3x^2+2xy+5y^2, with x and y nonnegative.
@@ -2960,21 +2946,6 @@ end
 
 end A106918.P14041632785315779615
 
-/-! ## A106918.P5887213868271848315
-
-`A316857(A053818(n+1)+A053798(n))`
--/
-
-namespace A106918.P5887213868271848315
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A316857 (A053818 (n + 1) + A053798 n).toNat
-
-end
-
-end A106918.P5887213868271848315
-
 /-!
 # A106919: Primes of the form 3x^2+xy+5y^2, with x and y any integer.
 
@@ -3131,49 +3102,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A106921.P10128473078112012385
-
-/-! ## A106921.P1356173210647144024
-
-`∩[A106922(n+1), A140549(n+1)]`
--/
-
-namespace A106921.P1356173210647144024
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A106922 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A140549 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A106921.P1356173210647144024
-
-/-!
-# A106922: Primes of the form x^2-xy+15y^2, with x and y nonnegative.
-
-The programs for A106922, there is no canonical definition to state claims against.
--/
-
-/-! ## A106922.P4740389648570325535
-
-`A353833(A088909(n+1)-A334028(n))`
--/
-
-namespace A106922.P4740389648570325535
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A353833 (A088909 (n + 1) - A334028 n).toNat
-
-end
-
-end A106922.P4740389648570325535
 
 /-!
 # A106923: Primes of the form 4x^2+xy+4y^2, with x and y nonnegative.
@@ -4527,24 +4455,6 @@ end
 
 end A106931.P2552274459193974365
 
-/-! ## A106931.P3676030622417359209
-
-`p?[A144451(2*n+1)+8*n+4]`
--/
-
-namespace A106931.P3676030622417359209
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A144451 (2 * n + 1) + (8 * n + 4 : ℤ)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
-
-end
-
-end A106931.P3676030622417359209
-
 /-! ## A106931.P4245646366926417154
 
 `∩[A039786(n+1), A098868(n+1)]`
@@ -4588,6 +4498,28 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A106931.P15705404741196043925
+
+/-! ## A106931.P449244744892032972
+
+`∩[A066651(n+1), A172000(n+1)]`
+-/
+
+namespace A106931.P449244744892032972
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A066651 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A172000 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A106931.P449244744892032972
 
 /-!
 # A106933: Primes of the form x^2-xy+17y^2, with x and y nonnegative.
@@ -6012,21 +5944,6 @@ end
 
 end A106946.P6609324742699028433
 
-/-! ## A106946.P5140254803741306907
-
-`A322394(A063422(2*n+3)+A062717(n+1))`
--/
-
-namespace A106946.P5140254803741306907
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A322394 (A063422 (2 * n + 3) + A062717 (n + 1)).toNat
-
-end
-
-end A106946.P5140254803741306907
-
 /-!
 # A106947: Primes of the form 2x^2-xy+9y^2, with x and y nonnegative.
 
@@ -7198,33 +7115,29 @@ def P8026237405779300252.Spec : Prop :=
 
 end A106950
 
-/-! ## A106950.P6546498932396815738
+/-! ## A106950.P3419132889015217479
 
-`∩[A007645(n+2), A155564(n+2)]`
+`p?[A155574(n+1)]`
 -/
 
-namespace A106950.P6546498932396815738
+namespace A106950.P3419132889015217479
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007645 (n + 2)
+  A155574 (n + 1)
 
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A155564 (n + 2)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
 
 end
 
-end A106950.P6546498932396815738
+end A106950.P3419132889015217479
 
 namespace A106950
 
-/-- `∩[A007645(n+2), A155564(n+2)]` -/
-def P6546498932396815738.Spec : Prop :=
-  ∀ n, (P6546498932396815738.a n : ℤ) = A106950 (n + 1)
+/-- `p?[A155574(n+1)]` -/
+def P3419132889015217479.Spec : Prop :=
+  ∀ n, P3419132889015217479.a n = A106950 (n + 1)
 
 end A106950
 
@@ -8292,34 +8205,6 @@ end
 end A106960.P12477252191000876487
 
 /-!
-# A106961: Primes of the form 2x^2-xy+10y^2, with x and y nonnegative.
-
-The programs for A106961, there is no canonical definition to state claims against.
--/
-
-/-! ## A106961.P4741962338953610346
-
-`∩[A093514(n+1), A106960(n+1)]`
--/
-
-namespace A106961.P4741962338953610346
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A093514 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A106960 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A106961.P4741962338953610346
-
-/-!
 # A106962: Primes of the form x^2+xy+20y^2, with x and y nonnegative.
 
 The programs for A106962, there is no canonical definition to state claims against.
@@ -8929,30 +8814,6 @@ end
 
 end A106967.P18432033133375770334
 
-/-! ## A106967.P6576886232902192819
-
-`p?[eq[A011600(n), A353741(n)]]`
--/
-
-namespace A106967.P6576886232902192819
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A011600 n
-
-def f3 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A353741 n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f2 j = f3 j) n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => (f1 j).Prime) n)
-
-end
-
-end A106967.P6576886232902192819
-
 /-! ## A106967.P12464669546967308695
 
 `p?[record[A160931(A196372(n+1))]]`
@@ -8995,6 +8856,28 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A106967.P11618654906472051204
+
+/-! ## A106967.P3778935184893126771
+
+`∩[A010444(n+1), A228424(n+1)]`
+-/
+
+namespace A106967.P3778935184893126771
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A010444 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A228424 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A106967.P3778935184893126771
 
 /-!
 # A106968: Primes of the form 3x^2-xy+7y^2, with x and y nonnegative.
@@ -9940,48 +9823,26 @@ end
 
 end A106978.P14388819888140581887
 
-/-! ## A106978.P26438306407953476
-
-`∩[A106979(n+1), A045319(A325389(n+1))]`
--/
-
-namespace A106978.P26438306407953476
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A106979 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A045319 (A325389 (n + 1)).toNat
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A106978.P26438306407953476
-
 /-!
 # A106979: Primes of the form 3x^2-3xy+8y^2, with x and y nonnegative.
 
 The programs for A106979, there is no canonical definition to state claims against.
 -/
 
-/-! ## A106979.P10458692498965011298
+/-! ## A106979.P14830659183163397337
 
-`A094480(A122756(n+1))`
+`A291282(A140113(n+1))`
 -/
 
-namespace A106979.P10458692498965011298
+namespace A106979.P14830659183163397337
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A094480 (A122756 (n + 1)).toNat
+  A291282 (A140113 (n + 1)).toNat
 
 end
 
-end A106979.P10458692498965011298
+end A106979.P14830659183163397337
 
 /-!
 # A106981: Primes of the form 2x^2+xy+11y^2, with x and y any integer.
@@ -10028,24 +9889,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A106981.P8860888299753181933
-
-/-! ## A106981.P16150106813578758891
-
-`p?[A206815(A206911(n+1)+A011655(n))]`
--/
-
-namespace A106981.P16150106813578758891
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A206815 (A206911 (n + 1) + A011655 n).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
-
-end
-
-end A106981.P16150106813578758891
 
 /-!
 # A106982: Primes of the form 2x^2-xy+11y^2, with x and y nonnegative.

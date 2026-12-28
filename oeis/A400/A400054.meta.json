@@ -1,0 +1,20 @@
+{
+  "description": "a(n) = Sum_{d|n} pi(d) * pi(n/d), where pi(n) is the number of primes <= n, A000720.",
+  "id": "A400054",
+  "mentions": [
+    "A000720",
+    "A062774",
+    "A369747"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "look",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 84,
+    "source": "oeis-bfile"
+  }
+}

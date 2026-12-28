@@ -1,9 +1,13 @@
 {
-  "description": "Constant congruence speed in the senary numeral system of the tetration base n, or -1 if n is a multiple of 6.",
+  "description": "Constant congruence speed in the senary numeral system of the tetration base n, or -1 if n is a positive multiple of 6.",
   "id": "A390598",
   "mentions": [
+    "A007814",
+    "A007949",
     "A317905",
     "A373387",
+    "A390535",
+    "A390576",
     "A390597"
   ],
   "tags": [

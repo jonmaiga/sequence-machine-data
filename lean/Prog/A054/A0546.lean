@@ -39,11 +39,15 @@ import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
+import Seq.B000.C039
 import Seq.B000.C040
+import Seq.B000.C041
 import Seq.B000.C043
+import Seq.B000.C044
 import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C048
-import Seq.B000.C051
+import Seq.B000.C052
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -94,7 +98,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.induction_first_order
@@ -4039,30 +4042,30 @@ The programs for A054620, the canonical program `A054620.P7685522058325875740` i
 The definition of A054620 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A054620.P5239882790409538499
+/-! ## A054620.P3420344358520000850
 
-`(n^5+4*n)/5`
+`n*(n^4+4)/5`
 -/
 
-namespace A054620.P5239882790409538499
+namespace A054620.P3420344358520000850
 noncomputable section
 
 def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (n ^ 5 + 4 * n : ℚ) / 5
+  (n * (n ^ 4 + 4) : ℚ) / 5
 
 end
 
-end A054620.P5239882790409538499
+end A054620.P3420344358520000850
 
 namespace A054620
 
-/-- `(n^5+4*n)/5` -/
-def P5239882790409538499.Spec : Prop :=
-  ∀ n, P5239882790409538499.a n = (A054620 n : ℚ)
+/-- `n*(n^4+4)/5` -/
+def P3420344358520000850.Spec : Prop :=
+  ∀ n, P3420344358520000850.a n = (A054620 n : ℚ)
 
 /-- Found by the tactic `generating_function`. -/
-theorem P5239882790409538499.correct : P5239882790409538499.Spec := by
-  sequence_tactic Tactics.generating_function [A054620] [A054620.P5239882790409538499.a, A054620.P7685522058325875740.a] [] {numerator := [0, 1, 2, 18, 2, 1], denominator := [1, -6, 15, -20, 15, -6, 1], expansion := "canonical", features := []}
+theorem P3420344358520000850.correct : P3420344358520000850.Spec := by
+  sequence_tactic Tactics.generating_function [A054620] [A054620.P3420344358520000850.a, A054620.P7685522058325875740.a] [] {numerator := [0, 1, 2, 18, 2, 1], denominator := [1, -6, 15, -20, 15, -6, 1], expansion := "canonical", features := []}
 
 end A054620
 
@@ -10000,21 +10003,6 @@ end
 
 end A054665.P16451519872196398771
 
-/-! ## A054665.P7292798115762238264
-
-`A054667(n+1)-A124762(A046211(n+1))`
--/
-
-namespace A054665.P7292798115762238264
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A054667 (n + 1) - A124762 (A046211 (n + 1)).toNat
-
-end
-
-end A054665.P7292798115762238264
-
 /-!
 # A054666: Number of 6-ary Lyndon words with trace 1 mod 6.
 
@@ -10095,21 +10083,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A054667.P12084928195894110599
-
-/-! ## A054667.P7833150536217517938
-
-`A124762(A046211(n+1))+A054665(n+1)`
--/
-
-namespace A054667.P7833150536217517938
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A124762 (A046211 (n + 1)).toNat + A054665 (n + 1)
-
-end
-
-end A054667.P7833150536217517938
 
 /-!
 # A054668: Number of distinct non-extendable sequences X={x(1),x(2),...,x(k)} where x(1)=1, the x(i)'s are distinct elements of {1,...,n} with |x(i)-x(i+1)|=1 or 2, for i=1,2,...,k.
@@ -10712,29 +10685,6 @@ namespace A054672
 /-- `round(n^(sin(n)/cos(n)))` -/
 def P9572018952919591741.Spec : Prop :=
   ∀ n, P9572018952919591741.a n = A054672 n
-
-end A054672
-
-/-! ## A054672.P12777546534938024052
-
-`and(5, A115843(A130899(n+1)))`
--/
-
-namespace A054672.P12777546534938024052
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.land 5 (A115843 (A130899 (n + 1)).toNat)
-
-end
-
-end A054672.P12777546534938024052
-
-namespace A054672
-
-/-- `and(5, A115843(A130899(n+1)))` -/
-def P12777546534938024052.Spec : Prop :=
-  ∀ n, P12777546534938024052.a n = A054672 n
 
 end A054672
 

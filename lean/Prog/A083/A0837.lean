@@ -14,6 +14,7 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
+import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
@@ -26,13 +27,13 @@ import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C027
 import Seq.B000.C028
+import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
-import Seq.B000.C037
-import Seq.B000.C039
+import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C042
 import Seq.B000.C044
@@ -59,7 +60,6 @@ import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B002.C006
-import Seq.B002.C007
 import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C001
@@ -107,7 +107,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -1273,6 +1272,36 @@ namespace A083706
 /-- `lcm(4, a(n-1)-n)+n+3` -/
 def P6678875308293133640.Spec : Prop :=
   ∀ n, (P6678875308293133640.a n : ℤ) = A083706 n
+
+end A083706
+
+/-! ## A083706.P10053084571286651156
+
+`∑[a(n-1)+a(n-1)]+n` with `a(0)=1`
+-/
+
+namespace A083706.P10053084571286651156
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.rec [1] fun n f1 =>
+  f1 (n - 1) + f1 (n - 1)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j + n
+
+end
+
+end A083706.P10053084571286651156
+
+namespace A083706
+
+/-- `∑[a(n-1)+a(n-1)]+n` -/
+def P10053084571286651156.Spec : Prop :=
+  ∀ n, (P10053084571286651156.a n : ℤ) = A083706 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P10053084571286651156.correct : P10053084571286651156.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A083706] [A083706.P10053084571286651156.f1, A083706.P10053084571286651156.a, A083706.P3138796942253283829.a] []
 
 end A083706
 
@@ -4437,6 +4466,32 @@ namespace A083720
 /-- `A002110(A049084(A006530(n+1)))/A007947(n+1)` -/
 def P17365420574771134737.Spec : Prop :=
   ∀ n, P17365420574771134737.a n = (A083720 (n + 1) : ℚ)
+
+end A083720
+
+/-! ## A083720.P3170278647830245315
+
+`A402519(∏{p}[n+1, #])`
+-/
+
+namespace A083720.P3170278647830245315
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A402519 (∏ p ∈ Nat.primeFactors (f1 n), p)
+
+end
+
+end A083720.P3170278647830245315
+
+namespace A083720
+
+/-- `A402519(∏{p}[n+1, #])` -/
+def P3170278647830245315.Spec : Prop :=
+  ∀ n, P3170278647830245315.a n = A083720 (n + 1)
 
 end A083720
 
@@ -11287,6 +11342,29 @@ def P10451521293765828819.Spec : Prop :=
 
 end A083741
 
+/-! ## A083741.P4057227621311857823
+
+`A298043(n-A053644(n))`
+-/
+
+namespace A083741.P4057227621311857823
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A298043 ((n : ℤ) - A053644 n).toNat
+
+end
+
+end A083741.P4057227621311857823
+
+namespace A083741
+
+/-- `A298043(n-A053644(n))` -/
+def P4057227621311857823.Spec : Prop :=
+  ∀ n, P4057227621311857823.a n = A083741 n
+
+end A083741
+
 /-! ## A083741.P6552315304162526779
 
 `A245788(n)-A298011(n)`
@@ -11303,29 +11381,6 @@ def P6552315304162526779.Spec : Prop :=
 theorem P6552315304162526779.correct : P6552315304162526779.Spec := by
   intro n
   simp only [A083741]
-
-end A083741
-
-/-! ## A083741.P14330306330066180566
-
-`A298043(xor(n, A053644(n)))`
--/
-
-namespace A083741.P14330306330066180566
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A298043 (Int.xor (n : ℤ) (A053644 n)).toNat
-
-end
-
-end A083741.P14330306330066180566
-
-namespace A083741
-
-/-- `A298043(xor(n, A053644(n)))` -/
-def P14330306330066180566.Spec : Prop :=
-  ∀ n, P14330306330066180566.a n = A083741 n
 
 end A083741
 
@@ -13439,21 +13494,6 @@ end
 
 end A083771.P9564564701300226230
 
-/-! ## A083771.P13863925409180149223
-
-`A325163(A083920(3*n+2)+A003242(n))`
--/
-
-namespace A083771.P13863925409180149223
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A325163 (A083920 (3 * n + 2) + A003242 n).toNat
-
-end
-
-end A083771.P13863925409180149223
-
 /-!
 # A083772: Primes arising in A083771.
 
@@ -13538,21 +13578,6 @@ end A083772.P4389705733003170612
 The programs for A083773, there is no canonical definition to state claims against.
 -/
 
-/-! ## A083773.P13123966541539988826
-
-`A347784(A129116(n+1))`
--/
-
-namespace A083773.P13123966541539988826
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A347784 (A129116 (n + 1)).toNat
-
-end
-
-end A083773.P13123966541539988826
-
 /-! ## A083773.P13903337984919299550
 
 `A018506(A141539(n))%12`
@@ -13612,6 +13637,21 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A083773.P3002881598857870085
+
+/-! ## A083773.P9615746083607323079
+
+`A372328(A064670(n+1))`
+-/
+
+namespace A083773.P9615746083607323079
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A372328 (A064670 (n + 1)).toNat
+
+end
+
+end A083773.P9615746083607323079
 
 /-!
 # A083774: Diagonal of A083773.
@@ -13806,21 +13846,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A083779.P12253625008848917563
-
-/-! ## A083779.P2611786589381296954
-
-`A342271(A131094(n+2))`
--/
-
-namespace A083779.P2611786589381296954
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A342271 (A131094 (n + 2)).toNat
-
-end
-
-end A083779.P2611786589381296954
 
 /-! ## A083779.P16798867034591139154
 
@@ -16620,21 +16645,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A083796.P5220088186444804437
-
-/-! ## A083796.P15196773722749400931
-
-`gcd(A238617(A122111(n+1)), A315916(n))`
--/
-
-namespace A083796.P15196773722749400931
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (A238617 (A122111 (n + 1)).toNat) (A315916 n)
-
-end
-
-end A083796.P15196773722749400931
 
 /-!
 # A083797: Diagonal of A083796.

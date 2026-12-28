@@ -1,0 +1,20 @@
+{
+  "description": "Numbers that are both Zuckerman numbers (A007602) and happy numbers (A007770).",
+  "id": "A400329",
+  "mentions": [
+    "A002275",
+    "A007602",
+    "A007770",
+    "A351618"
+  ],
+  "tags": [
+    "base",
+    "less",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 42,
+    "source": "oeis-bfile"
+  }
+}

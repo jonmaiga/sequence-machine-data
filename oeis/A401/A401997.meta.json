@@ -1,0 +1,14 @@
+{
+  "description": "a(n) is the number of polyominoes with n cells that have exactly one inscribed square with all four of its corners on integer lattice points of the perimeter.",
+  "id": "A401997",
+  "mentions": [],
+  "tags": [
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 20,
+    "source": "oeis-entry"
+  }
+}

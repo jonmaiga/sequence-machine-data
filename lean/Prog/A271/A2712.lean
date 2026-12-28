@@ -9,10 +9,10 @@ import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C007
 import Seq.B000.C008
-import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
+import Seq.B000.C013
 import Seq.B000.C015
 import Seq.B000.C017
 import Seq.B000.C018
@@ -21,12 +21,9 @@ import Seq.B000.C021
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C025
-import Seq.B000.C026
 import Seq.B000.C027
-import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
-import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C041
@@ -43,6 +40,7 @@ import Seq.B001.C008
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
+import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C002
 import Seq.B002.C003
@@ -60,6 +58,7 @@ import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B006.C001
+import Seq.B007.C000
 import Seq.B008.C000
 import Seq.B009.C000
 import Seq.B010.C000
@@ -72,7 +71,6 @@ import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
-import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -82,7 +80,6 @@ import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
-import Seq.Opaque.C021
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
@@ -669,6 +666,33 @@ def P196809320281554497.Spec : Prop :=
 /-- Found by the tactic `unfold_references`. -/
 theorem P196809320281554497.correct : P196809320281554497.Spec := by
   sequence_tactic Tactics.unfold_references [A271208] [A271208.P196809320281554497.a, A271208.P15436912718965247679.a] [A002061, A002061.P13016590216674735232.a, A002523, A002523.P178649398705969946.a, A100019, A100019.P10475415265072854522.a] {features := []}
+
+end A271208
+
+/-! ## A271208.P2433147403262990051
+
+`(A027444(n+1)-A056107(n+1))*A002061(n)`
+-/
+
+namespace A271208.P2433147403262990051
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (A027444 (n + 1) - A056107 (n + 1)) * A002061 n
+
+end
+
+end A271208.P2433147403262990051
+
+namespace A271208
+
+/-- `(A027444(n+1)-A056107(n+1))*A002061(n)` -/
+def P2433147403262990051.Spec : Prop :=
+  ∀ n, P2433147403262990051.a n = A271208 n
+
+/-- Found by the tactic `unfold_references`. -/
+theorem P2433147403262990051.correct : P2433147403262990051.Spec := by
+  sequence_tactic Tactics.unfold_references [A271208] [A271208.P2433147403262990051.a, A271208.P15436912718965247679.a] [A002061, A002061.P13016590216674735232.a, A027444, A027444.P13486811862535796769.a, A056107, A056107.P16256314836093114361.a] {features := []}
 
 end A271208
 
@@ -1947,21 +1971,6 @@ end
 
 end A271218.P8514273025869630153
 
-/-! ## A271218.P12936237760666818432
-
-`A357627(A202592(n))+A253829(n)`
--/
-
-namespace A271218.P12936237760666818432
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A357627 (A202592 n).toNat + A253829 n
-
-end
-
-end A271218.P12936237760666818432
-
 /-!
 # A271220: Concatenate sum of digits of previous term and product of digits of previous term, starting with 6.
 
@@ -2728,42 +2737,6 @@ end
 
 end A271227.P10414753470147233118
 
-/-! ## A271227.P15770384612653201978
-
-`p?[A133223(n+1)]-A271228(n+1)`
--/
-
-namespace A271227.P15770384612653201978
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A133223 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n) - A271228 (n + 1)
-
-end
-
-end A271227.P15770384612653201978
-
-/-! ## A271227.P9787292507268462406
-
-`p?[A097362(n+1)]-A271228(n+1)`
--/
-
-namespace A271227.P9787292507268462406
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A097362 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n) - A271228 (n + 1)
-
-end
-
-end A271227.P9787292507268462406
-
 /-! ## A271227.P5496999204424916887
 
 `p?[A255408(n+1)+1]-A271228(n+1)`
@@ -2782,6 +2755,24 @@ end
 
 end A271227.P5496999204424916887
 
+/-! ## A271227.P15770384612653201978
+
+`p?[A133223(n+1)]-A271228(n+1)`
+-/
+
+namespace A271227.P15770384612653201978
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A133223 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n) - A271228 (n + 1)
+
+end
+
+end A271227.P15770384612653201978
+
 /-! ## A271227.P2059537128429595056
 
 `p?[A255408(n+1)]-A271228(n+1)`
@@ -2799,6 +2790,24 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A271227.P2059537128429595056
+
+/-! ## A271227.P9787292507268462406
+
+`p?[A097362(n+1)]-A271228(n+1)`
+-/
+
+namespace A271227.P9787292507268462406
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A097362 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n) - A271228 (n + 1)
+
+end
+
+end A271227.P9787292507268462406
 
 /-!
 # A271228: P-defects p - N(p) of the elliptic curve y^2 = x^3 + 17 for primes p, where N(p) is the number of solutions modulo prime p.
@@ -3720,27 +3729,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A271236.P27583940065563674
-
-/-!
-# A271237: Number of ordered ways to write n as u^3 + 2*v^3 + 3*x^3 + 4*y^3 + 5*z^3, where u, v, x, y and z are nonnegative integers.
-
-The programs for A271237, there is no canonical definition to state claims against.
--/
-
-/-! ## A271237.P803021839217297223
-
-`A342749(or(A025581(n), A313145(n)))`
--/
-
-namespace A271237.P803021839217297223
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A342749 (Int.lor (A025581 n) (A313145 n)).toNat
-
-end
-
-end A271237.P803021839217297223
 
 /-!
 # A271240: Number of nXnXn triangular 0..2 arrays with new values introduced in sequential zero-upwards order and exactly one inverted 2x2x2 triangle having values all different.

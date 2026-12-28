@@ -1,0 +1,20 @@
+{
+  "description": "Number of n X n (0,1)-matrices with permanent equal to 3.",
+  "id": "A403755",
+  "mentions": [
+    "A088672",
+    "A089479",
+    "A089482",
+    "A403753"
+  ],
+  "tags": [
+    "formulas",
+    "nonn",
+    "unreviewed"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 15,
+    "source": "oeis-entry"
+  }
+}

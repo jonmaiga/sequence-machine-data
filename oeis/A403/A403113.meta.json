@@ -1,0 +1,18 @@
+{
+  "description": "a(n) is the number of permutations (x_1,x_2,...,x_{2n}) of the set {1,2,...,2n}, n > 0 such that |x_i - x_{i+1}| = n for at least one i in {1,2,...,2n-1}. Such a sequence is said to have property P.",
+  "id": "A403113",
+  "mentions": [
+    "A007060",
+    "A068985",
+    "A306675"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 15,
+    "source": "joeis"
+  }
+}

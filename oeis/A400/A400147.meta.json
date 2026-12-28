@@ -1,0 +1,20 @@
+{
+  "description": "a(n) is the number of moves required in the Tower of Hanoi puzzle with 3 pegs labeled 0..2 to transfer n disks labeled 1..n with disk k initially placed on peg (k mod 3) and finishing with all disks on peg 0.",
+  "id": "A400147",
+  "mentions": [
+    "A000225",
+    "A126646",
+    "A347789",
+    "A403293"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 35,
+    "source": "oeis-bfile"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "description": "Maximal sum of inverse squares of the singular values of Toeplitz anti-Hadamard matrices of order n.",
+  "description": "Maximum sum of inverse squares of the singular values of Toeplitz anti-Hadamard matrices of order n.",
   "id": "A351821",
   "mentions": [
     "A005312",

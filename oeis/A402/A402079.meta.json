@@ -1,0 +1,21 @@
+{
+  "description": "Number of maximum-size antichains in the divisor lattice D(n) whose least common multiple is n.",
+  "id": "A402079",
+  "mentions": [
+    "A000330",
+    "A000372",
+    "A001222",
+    "A002110",
+    "A096826",
+    "A096827"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 100,
+    "source": "oeis-entry"
+  }
+}

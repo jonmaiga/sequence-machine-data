@@ -24,10 +24,11 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C025
-import Seq.B000.C026
+import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C031
+import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C036
@@ -38,7 +39,6 @@ import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C047
 import Seq.B000.C048
-import Seq.B000.C049
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
@@ -69,7 +69,9 @@ import Seq.B006.C001
 import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B008.C000
+import Seq.B008.C001
 import Seq.B009.C000
+import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -92,6 +94,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
@@ -4072,21 +4075,6 @@ end
 
 end A260130.P15872946338975114908
 
-/-! ## A260130.P14579605650842587230
-
-`A260138((n+1)²+n²)`
--/
-
-namespace A260130.P14579605650842587230
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A260138 ((n + 1) ^ 2 + n ^ 2)
-
-end
-
-end A260130.P14579605650842587230
-
 /-! ## A260130.P17836533527954598181
 
 `2*A259642(n²+(n+1)²)`
@@ -4101,6 +4089,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A260130.P17836533527954598181
+
+/-! ## A260130.P14579605650842587230
+
+`A260138((n+1)²+n²)`
+-/
+
+namespace A260130.P14579605650842587230
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A260138 ((n + 1) ^ 2 + n ^ 2)
+
+end
+
+end A260130.P14579605650842587230
 
 /-! ## A260130.P15769919285286511890
 
@@ -5325,51 +5328,6 @@ end
 
 end A260147.P9946589486399238895
 
-/-! ## A260147.P6973136675866718039
-
-`A014682(A260148(2*n)+A217668(2*n))`
--/
-
-namespace A260147.P6973136675866718039
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A014682 (A260148 (2 * n) + A217668 (2 * n)).toNat
-
-end
-
-end A260147.P6973136675866718039
-
-/-! ## A260147.P11049149269455194950
-
-`A273943(A260148(2*n)+A217668(2*n))`
--/
-
-namespace A260147.P11049149269455194950
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A273943 (A260148 (2 * n) + A217668 (2 * n)).toNat
-
-end
-
-end A260147.P11049149269455194950
-
-/-! ## A260147.P16641615866744618081
-
-`A302042(A260148(2*n)+A217668(2*n))`
--/
-
-namespace A260147.P16641615866744618081
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A302042 (A260148 (2 * n) + A217668 (2 * n)).toNat
-
-end
-
-end A260147.P16641615866744618081
-
 /-! ## A260147.P9470905845506728268
 
 `A260361(n)/2`
@@ -5853,20 +5811,20 @@ end
 
 end A260156.P16824965623366553078
 
-/-! ## A260156.P5794677729206967054
+/-! ## A260156.P9274829705926427549
 
-`A130936(A360704(n))`
+`A357413(A376075(n))`
 -/
 
-namespace A260156.P5794677729206967054
+namespace A260156.P9274829705926427549
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A130936 (A360704 n).toNat
+  A357413 (A376075 n).toNat
 
 end
 
-end A260156.P5794677729206967054
+end A260156.P9274829705926427549
 
 /-!
 # A260157: Smallest term of the first run of at least n consecutive integers which are not sums of 2 squares.
@@ -5903,21 +5861,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A260157.P9332626164669401678
-
-/-! ## A260157.P4759334458778177506
-
-`A104271(n+1)/A333768(A276959(n+1))`
--/
-
-namespace A260157.P4759334458778177506
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A104271 (n + 1) : ℚ) / (A333768 (A276959 (n + 1)).toNat : ℚ)
-
-end
-
-end A260157.P4759334458778177506
 
 /-! ## A260157.P8588246126306923319
 
@@ -6588,6 +6531,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A260162.P12124722792806337897
+
+/-! ## A260162.P3634852977881748806
+
+`A260942(A100981(n+1))`
+-/
+
+namespace A260162.P3634852977881748806
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A260942 (A100981 (n + 1)).toNat
+
+end
+
+end A260162.P3634852977881748806
 
 /-!
 # A260163: Expansion of f(x^2)^2 / f(-x) in powers of x where f() is a Ramanujan theta function.

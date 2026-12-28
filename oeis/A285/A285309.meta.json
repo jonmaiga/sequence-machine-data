@@ -1,10 +1,11 @@
 {
-  "description": "Sum of nonsquare divisors of n.",
+  "description": "Sum of the nonsquare divisors of n.",
   "id": "A285309",
   "mentions": [
     "A000037",
     "A000203",
     "A005117",
+    "A008836",
     "A035316",
     "A056595",
     "A087153"

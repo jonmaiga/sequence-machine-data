@@ -5,7 +5,7 @@
       "a": "Jean-François Alcover",
       "d": "2026-10-25",
       "ix": "(A000040(row(n)-col(n)+1)²^col(n)-1)/(A000040(row(n)-col(n)+1)²-1)",
-      "mt": 55,
+      "mt": 978,
       "px": [
         "n",
         "row",

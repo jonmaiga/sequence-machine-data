@@ -1,5 +1,5 @@
 {
-  "description": "Primes with maximal digit = 3.",
+  "description": "Primes with maximum digit = 3.",
   "id": "A106099",
   "mentions": [
     "A106093",
@@ -8,7 +8,11 @@
     "A106096",
     "A106097",
     "A106098",
-    "A106100"
+    "A106100",
+    "A106119",
+    "A106120",
+    "A107715",
+    "A212525"
   ],
   "tags": [
     "base",
@@ -16,7 +20,7 @@
   ],
   "terms": {
     "offset": 1,
-    "size": 40,
+    "size": 46,
     "source": "oeis-bfile"
   }
 }

@@ -2,6 +2,7 @@
   "description": "Period 2: repeat (4,10).",
   "id": "A010715",
   "mentions": [
+    "A010695",
     "A176220"
   ],
   "tags": [
@@ -11,7 +12,7 @@
   ],
   "terms": {
     "offset": 0,
-    "size": 66,
+    "size": 74,
     "source": "joeis"
   }
 }

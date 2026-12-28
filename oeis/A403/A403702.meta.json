@@ -1,0 +1,19 @@
+{
+  "description": "Gaps associated with the arithmetic progressions in A403701, divided by 2.",
+  "id": "A403702",
+  "mentions": [
+    "A046388",
+    "A398685",
+    "A398686",
+    "A403701"
+  ],
+  "tags": [
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 32,
+    "source": "oeis-entry"
+  }
+}

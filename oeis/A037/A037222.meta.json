@@ -1,7 +1,11 @@
 {
   "description": "Decimal expansion of Pi*e^2.",
   "id": "A037222",
-  "mentions": [],
+  "mentions": [
+    "A000796",
+    "A001113",
+    "A072334"
+  ],
   "tags": [
     "cons",
     "nonn"

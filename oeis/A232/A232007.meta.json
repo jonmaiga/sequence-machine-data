@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of moves needed by a knight to reach every square from a fixed position on an n X n chessboard, or -1 if it is not possible to reach every square.",
+  "description": "Maximum number of moves needed by a knight to reach every square from a fixed position on an n X n chessboard, or -1 if it is not possible to reach every square.",
   "id": "A232007",
   "mentions": [
     "A004523"

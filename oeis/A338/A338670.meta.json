@@ -2,6 +2,7 @@
   "description": "Decimal expansion of the sum of the negative and positive local extreme values of the sinc function for x > 0 (negated).",
   "id": "A338670",
   "mentions": [
+    "A001113",
     "A062546",
     "A115365",
     "A207528",
@@ -12,13 +13,13 @@
   ],
   "tags": [
     "cons",
+    "easy",
     "formulas",
-    "more",
     "nonn"
   ],
   "terms": {
     "offset": 0,
-    "size": 6,
-    "source": "oeis-entry"
+    "size": 105,
+    "source": "joeis"
   }
 }

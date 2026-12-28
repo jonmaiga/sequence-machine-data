@@ -1,0 +1,18 @@
+{
+  "description": "Number of nonzero terms in 1 - Product_{uv} (1 - x_u*x_v) reduced modulo x_i^2 = x_i, where the product is over the edges uv of the cycle graph C_n.",
+  "id": "A400076",
+  "mentions": [
+    "A000032",
+    "A203175"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 3,
+    "size": 38,
+    "source": "joeis"
+  }
+}

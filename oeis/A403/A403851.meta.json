@@ -1,0 +1,20 @@
+{
+  "description": "Number of coreful 4-abundant numbers (A340110) not exceeding 10^n.",
+  "id": "A403851",
+  "mentions": [
+    "A308054",
+    "A340110",
+    "A403848",
+    "A403852"
+  ],
+  "tags": [
+    "formulas",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 8,
+    "size": 11,
+    "source": "oeis-entry"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "description": "Decimal expansion of perimeter variance of uniform random triangles in a unit disk.",
+  "id": "A403793",
+  "mentions": [],
+  "tags": [
+    "cons",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 87,
+    "source": "joeis"
+  }
+}

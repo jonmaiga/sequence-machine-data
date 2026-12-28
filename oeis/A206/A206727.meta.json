@@ -2,7 +2,9 @@
   "description": "Number of nX1 0..2 arrays avoiding the pattern z-1 z-1 z in any row, column or nw-to-se diagonal.",
   "id": "A206727",
   "mentions": [
-    "A206734"
+    "A206570",
+    "A206734",
+    "A206790"
   ],
   "tags": [
     "formulas",

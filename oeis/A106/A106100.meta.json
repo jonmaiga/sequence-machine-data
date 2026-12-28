@@ -1,7 +1,8 @@
 {
-  "description": "Primes with maximal digit = 2.",
+  "description": "Primes with maximum digit = 2.",
   "id": "A106100",
   "mentions": [
+    "A020449",
     "A036953",
     "A106093",
     "A106094",
@@ -10,6 +11,9 @@
     "A106097",
     "A106098",
     "A106099",
+    "A106118",
+    "A106119",
+    "A208272",
     "A209928",
     "A221697",
     "A221698"

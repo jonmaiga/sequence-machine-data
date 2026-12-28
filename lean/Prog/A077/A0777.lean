@@ -23,10 +23,9 @@ import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
+import Seq.B000.C029
 import Seq.B000.C031
-import Seq.B000.C032
 import Seq.B000.C033
-import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C041
 import Seq.B000.C042
@@ -2136,6 +2135,21 @@ end
 
 end A077722.P12734838147148000256
 
+/-! ## A077722.P14913836325869946340
+
+`A235465(A062399(n+1))`
+-/
+
+namespace A077722.P14913836325869946340
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A235465 (A062399 (n + 1)).toNat
+
+end
+
+end A077722.P14913836325869946340
+
 /-!
 # A077723: Primes which can be expressed as sum of distinct powers of 9.
 
@@ -2230,25 +2244,6 @@ The programs for A077725, the canonical program `A077725.P13510070513711470878` 
 The definition of A077725 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 4999 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A077725.P13510070513711470878
-
-`A000463(A005843(n+2)+Δ[A010052(n+2)])`
-
-The canonical program, it is in `Seq.B001.C003`.
--/
-
-namespace A077725
-
-/-- `A000463(A005843(n+2)+Δ[A010052(n+2)])` -/
-def P13510070513711470878.Spec : Prop :=
-  ∀ n, P13510070513711470878.a n = A077725 (n + 2)
-
-theorem P13510070513711470878.correct : P13510070513711470878.Spec := by
-  intro n
-  simp only [A077725, Nat.add_sub_cancel]
-
-end A077725
-
 /-! ## A077725.P10844264696188370303
 
 `(A143053(n+4)%A000037(n+3))²`
@@ -2269,6 +2264,25 @@ namespace A077725
 /-- `(A143053(n+4)%A000037(n+3))²` -/
 def P10844264696188370303.Spec : Prop :=
   ∀ n, P10844264696188370303.a n = A077725 (n + 2)
+
+end A077725
+
+/-! ## A077725.P13510070513711470878
+
+`A000463(A005843(n+2)+Δ[A010052(n+2)])`
+
+The canonical program, it is in `Seq.B001.C003`.
+-/
+
+namespace A077725
+
+/-- `A000463(A005843(n+2)+Δ[A010052(n+2)])` -/
+def P13510070513711470878.Spec : Prop :=
+  ∀ n, P13510070513711470878.a n = A077725 (n + 2)
+
+theorem P13510070513711470878.correct : P13510070513711470878.Spec := by
+  intro n
+  simp only [A077725, Nat.add_sub_cancel]
 
 end A077725
 
@@ -3527,47 +3541,11 @@ end
 
 end A077758.P17588480403149549206
 
-/-! ## A077758.P11336788489270280420
-
-`A202270(n+1)%A079013(n+1)`
--/
-
-namespace A077758.P11336788489270280420
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A202270 (n + 1)) (A079013 (n + 1))
-
-end
-
-end A077758.P11336788489270280420
-
 /-!
 # A077759: Smaller of the two successive triangular numbers which differ in the use of only one digit.
 
 The programs for A077759, there is no canonical definition to state claims against.
 -/
-
-/-! ## A077759.P9324226581180661221
-
-`eq[A303242(n+1), A343030(A151800(n))]`
--/
-
-namespace A077759.P9324226581180661221
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A303242 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A343030 (A151800 n).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
-
-end
-
-end A077759.P9324226581180661221
 
 /-! ## A077759.P10610833584977599805
 
@@ -3902,6 +3880,29 @@ theorem P6644639570809266092.correct : P6644639570809266092.Spec := by
 
 end A077766
 
+/-! ## A077766.P8137801647902048281
+
+`A004526(A134653(n+1))`
+-/
+
+namespace A077766.P8137801647902048281
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004526 (A134653 (n + 1)).toNat
+
+end
+
+end A077766.P8137801647902048281
+
+namespace A077766
+
+/-- `A004526(A134653(n+1))` -/
+def P8137801647902048281.Spec : Prop :=
+  ∀ n, P8137801647902048281.a n = A077766 (n + 1)
+
+end A077766
+
 /-! ## A077766.P11611334975209148583
 
 `Δ[floor(A228232(n+1)/2)]`
@@ -3925,32 +3926,6 @@ namespace A077766
 /-- `Δ[floor(A228232(n+1)/2)]` -/
 def P11611334975209148583.Spec : Prop :=
   ∀ n, P11611334975209148583.a n = A077766 (n + 1)
-
-end A077766
-
-/-! ## A077766.P14757111534808053235
-
-`Δ[A228234(n+1)]%(n+1)`
--/
-
-namespace A077766.P14757111534808053235
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A228234 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f1 (n + 1) - f1 n) (n + 1 : ℤ)
-
-end
-
-end A077766.P14757111534808053235
-
-namespace A077766
-
-/-- `Δ[A228234(n+1)]%(n+1)` -/
-def P14757111534808053235.Spec : Prop :=
-  ∀ n, P14757111534808053235.a n = A077766 (n + 1)
 
 end A077766
 
@@ -3980,29 +3955,29 @@ def P14090590388392459768.Spec : Prop :=
 
 end A077766
 
-/-! ## A077766.P2846965891922168800
+/-! ## A077766.P14757111534808053235
 
-`Δ[A062711(n+1)-A228235(n+1)]`
+`Δ[A228234(n+1)]%(n+1)`
 -/
 
-namespace A077766.P2846965891922168800
+namespace A077766.P14757111534808053235
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A062711 (n + 1) - A228235 (n + 1)
+  A228234 (n + 1)
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
+  Int.tmod (f1 (n + 1) - f1 n) (n + 1 : ℤ)
 
 end
 
-end A077766.P2846965891922168800
+end A077766.P14757111534808053235
 
 namespace A077766
 
-/-- `Δ[A062711(n+1)-A228235(n+1)]` -/
-def P2846965891922168800.Spec : Prop :=
-  ∀ n, P2846965891922168800.a n = A077766 (n + 1)
+/-- `Δ[A228234(n+1)]%(n+1)` -/
+def P14757111534808053235.Spec : Prop :=
+  ∀ n, P14757111534808053235.a n = A077766 (n + 1)
 
 end A077766
 
@@ -4029,6 +4004,32 @@ namespace A077766
 /-- `Δ[A228232(n+1)-A228234(n+1)]` -/
 def P123836836672534235.Spec : Prop :=
   ∀ n, P123836836672534235.a n = A077766 (n + 1)
+
+end A077766
+
+/-! ## A077766.P2846965891922168800
+
+`Δ[A062711(n+1)-A228235(n+1)]`
+-/
+
+namespace A077766.P2846965891922168800
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A062711 (n + 1) - A228235 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (n + 1) - f1 n
+
+end
+
+end A077766.P2846965891922168800
+
+namespace A077766
+
+/-- `Δ[A062711(n+1)-A228235(n+1)]` -/
+def P2846965891922168800.Spec : Prop :=
+  ∀ n, P2846965891922168800.a n = A077766 (n + 1)
 
 end A077766
 

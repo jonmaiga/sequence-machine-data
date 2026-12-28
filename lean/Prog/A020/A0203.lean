@@ -16,23 +16,21 @@ import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
-import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C033
 import Seq.B000.C035
-import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B000.C045
 import Seq.B000.C046
-import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C003
+import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C007
 import Seq.B001.C009
 import Seq.B001.C011
 import Seq.B001.C014
-import Seq.B002.C000
 import Seq.B002.C002
 import Seq.B003.C000
 import Seq.B003.C001
@@ -40,13 +38,11 @@ import Seq.B004.C000
 import Seq.B004.C002
 import Seq.B005.C000
 import Seq.B005.C001
-import Seq.B006.C000
 import Seq.B007.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
 import Seq.Opaque.C003
-import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
@@ -59,10 +55,8 @@ import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
-import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
-import Seq.Opaque.C020
 import Tactics.Generated.keepers_merged_references
 import Tactics.common_recurrence
 import Tactics.generating_function
@@ -71,51 +65,6 @@ import Tactics.unfold_references
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
-
-/-!
-# A020301: Strong pseudoprimes to base 75.
-
-The programs for A020301, there is no canonical definition to state claims against.
--/
-
-/-! ## A020301.P3198870338902373635
-
-`filter[A020203(n+1), A321081(#)]`
--/
-
-namespace A020301.P3198870338902373635
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A020203 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => A321081 (f1 j).toNat = 1) n)
-
-end
-
-end A020301.P3198870338902373635
-
-/-!
-# A020305: Strong pseudoprimes to base 79.
-
-The programs for A020305, there is no canonical definition to state claims against.
--/
-
-/-! ## A020305.P5743123591478390851
-
-`A338911(A131899(n+2)+A006003(n))`
--/
-
-namespace A020305.P5743123591478390851
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A338911 (A131899 (n + 2) + A006003 n).toNat
-
-end
-
-end A020305.P5743123591478390851
 
 /-!
 # A020306: Strong pseudoprimes to base 80.
@@ -231,27 +180,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A020313.P13636014844815314322
-
-/-!
-# A020315: Strong pseudoprimes to base 89.
-
-The programs for A020315, there is no canonical definition to state claims against.
--/
-
-/-! ## A020315.P11077142962612592007
-
-`A111774(A187848(n)+A145642(n+1))`
--/
-
-namespace A020315.P11077142962612592007
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A111774 (A187848 n + A145642 (n + 1)).toNat
-
-end
-
-end A020315.P11077142962612592007
 
 /-!
 # A020316: Strong pseudoprimes to base 90.
@@ -1189,27 +1117,53 @@ end A020332
 /-!
 # A020333: Numbers whose base-5 representation is the juxtaposition of two identical strings.
 
-The programs for A020333, the canonical program `A020333.P8708679268539003984` is in `Seq.B002.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A020333 has offset 1).
+The programs for A020333, the canonical program `A020333.P11297918395474393243` is in `Seq.B001.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A020333 has offset 1).
 
-The definition of A020333 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 3276 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A020333 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 9999 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
+
+/-! ## A020333.P11297918395474393243
+
+`(n+1)*(A385552(n+1)+1)`
+
+The canonical program, it is in `Seq.B001.C000`.
+-/
+
+namespace A020333
+
+/-- `(n+1)*(A385552(n+1)+1)` -/
+def P11297918395474393243.Spec : Prop :=
+  ∀ n, P11297918395474393243.a n = A020333 (n + 1)
+
+theorem P11297918395474393243.correct : P11297918395474393243.Spec := by
+  intro n
+  simp only [A020333, Nat.add_sub_cancel]
+
+end A020333
 
 /-! ## A020333.P8708679268539003984
 
 `(∑[A092509(5*(n+1))]+1)*(n+1)`
-
-The canonical program, it is in `Seq.B002.C000`.
 -/
+
+namespace A020333.P8708679268539003984
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A092509 (5 * (n + 1))
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (∑ j ∈ Finset.range (n + 1), f1 j + 1) * (n + 1 : ℤ)
+
+end
+
+end A020333.P8708679268539003984
 
 namespace A020333
 
 /-- `(∑[A092509(5*(n+1))]+1)*(n+1)` -/
 def P8708679268539003984.Spec : Prop :=
   ∀ n, P8708679268539003984.a n = A020333 (n + 1)
-
-theorem P8708679268539003984.correct : P8708679268539003984.Spec := by
-  intro n
-  simp only [A020333, Nat.add_sub_cancel]
 
 end A020333
 
@@ -1262,29 +1216,6 @@ namespace A020333
 /-- `(1+∏[A014963(A008706(n+1))])*(n+1)` -/
 def P13731801716430564975.Spec : Prop :=
   ∀ n, P13731801716430564975.a n = A020333 (n + 1)
-
-end A020333
-
-/-! ## A020333.P11297918395474393243
-
-`(n+1)*(A385552(n+1)+1)`
--/
-
-namespace A020333.P11297918395474393243
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n + 1 : ℤ) * (A385552 (n + 1) + 1)
-
-end
-
-end A020333.P11297918395474393243
-
-namespace A020333
-
-/-- `(n+1)*(A385552(n+1)+1)` -/
-def P11297918395474393243.Spec : Prop :=
-  ∀ n, P11297918395474393243.a n = A020333 (n + 1)
 
 end A020333
 
@@ -1544,21 +1475,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A020337.P8669503892811832591
-
-/-! ## A020337.P9676799495924433341
-
-`9^val(n+1, 9)*A265556(A087141(2*n+1))`
--/
-
-namespace A020337.P9676799495924433341
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (9 ^ SequenceMachineLib.valuation (n + 1) 9 : ℤ) * A265556 (A087141 (2 * n + 1)).toNat
-
-end
-
-end A020337.P9676799495924433341
 
 /-!
 # A020338: Doublets: base-10 representation is the juxtaposition of two identical strings.

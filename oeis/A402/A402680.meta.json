@@ -1,0 +1,23 @@
+{
+  "description": "Number of two-digit Brazilian representations of n as aa_b, with 1 < a < b < n-1.",
+  "id": "A402680",
+  "mentions": [
+    "A000005",
+    "A000290",
+    "A002378",
+    "A125134",
+    "A220136",
+    "A308874",
+    "A402681"
+  ],
+  "tags": [
+    "base",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 90,
+    "source": "joeis"
+  }
+}

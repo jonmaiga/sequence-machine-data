@@ -1,16 +1,19 @@
 {
-  "description": "Sum of Euler's totient function phi of distinct primes dividing n.",
+  "description": "Sum of Euler's totient function phi of distinct primes dividing n: a(n) = Sum_{p|n, p prime} phi(p).",
   "id": "A055631",
   "mentions": [
     "A000010",
     "A001221",
     "A006093",
     "A008472",
+    "A010051",
     "A053570",
     "A053571",
-    "A055632"
+    "A055632",
+    "A403054"
   ],
   "tags": [
+    "easy",
     "formulas",
     "nonn"
   ],

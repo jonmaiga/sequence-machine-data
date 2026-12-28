@@ -3,15 +3,16 @@
   "id": "A290667",
   "mentions": [
     "A000220",
+    "A004111",
     "A119856"
   ],
   "tags": [
-    "more",
+    "formulas",
     "nonn"
   ],
   "terms": {
     "offset": 1,
-    "size": 13,
-    "source": "oeis-entry"
+    "size": 27,
+    "source": "oeis-bfile"
   }
 }

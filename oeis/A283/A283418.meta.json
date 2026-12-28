@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that n and n+1 are primitive abundant.",
+  "description": "Numbers k such that k and k+1 are primitive abundant.",
   "id": "A283418",
   "mentions": [
     "A005105",

@@ -23,12 +23,14 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
+import Seq.B000.C025
 import Seq.B000.C026
+import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C032
-import Seq.B000.C033
+import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
@@ -38,7 +40,7 @@ import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C045
-import Seq.B000.C047
+import Seq.B000.C048
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
@@ -70,12 +72,10 @@ import Seq.B004.C002
 import Seq.B004.C003
 import Seq.B005.C000
 import Seq.B005.C001
-import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B007.C000
 import Seq.B008.C000
-import Seq.B009.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
@@ -1530,24 +1530,6 @@ end
 
 end A268812.P1705675302451645008
 
-/-! ## A268812.P2034273756336304042
-
-`record[or(A341643(n+1), A353846(2*n+1))]`
--/
-
-namespace A268812.P2034273756336304042
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (A341643 (n + 1)) (A353846 (2 * n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A268812.P2034273756336304042
-
 /-! ## A268812.P4740490321546324536
 
 `eq[A003415(n), A102541(A369793(n+1))]`
@@ -1568,6 +1550,21 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A268812.P4740490321546324536
+
+/-! ## A268812.P15569701526079132877
+
+`A123318(A091955(n+1))`
+-/
+
+namespace A268812.P15569701526079132877
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A123318 (A091955 (n + 1)).toNat
+
+end
+
+end A268812.P15569701526079132877
 
 /-!
 # A268813: Decimal expansion of Sum_{k>=0} 1/C(k), where C(k) is a Catalan Number (A000108).
@@ -2057,20 +2054,20 @@ end
 
 end A268820.P8128536602039853004
 
-/-! ## A268820.P2738797399861411556
+/-! ## A268820.P1223111052249211795
 
-`A333224(A143395(n+1))`
+`A232615(A361681(n+1))`
 -/
 
-namespace A268820.P2738797399861411556
+namespace A268820.P1223111052249211795
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A333224 (A143395 (n + 1)).toNat
+  A232615 (A361681 (n + 1)).toNat
 
 end
 
-end A268820.P2738797399861411556
+end A268820.P1223111052249211795
 
 /-!
 # A268821: Permutation of nonnegative integers: a(0) = 0, a(n) = A268717(1 + A268717(n-1)).
@@ -5623,6 +5620,36 @@ def P7744421507503546857.Spec : Prop :=
 
 end A268859
 
+/-! ## A268859.P8116369477034031996
+
+`∩[A141293(n+1), A141943(n+1)]`
+-/
+
+namespace A268859.P8116369477034031996
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A141293 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A141943 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A268859.P8116369477034031996
+
+namespace A268859
+
+/-- `∩[A141293(n+1), A141943(n+1)]` -/
+def P8116369477034031996.Spec : Prop :=
+  ∀ n, (P8116369477034031996.a n : ℤ) = A268859 (n + 1)
+
+end A268859
+
 /-! ## A268859.P12673689781051587437
 
 `∩[A055025(n+1), A141943(n+1)]`
@@ -5680,36 +5707,6 @@ namespace A268859
 /-- `∩[A141943(n+1), A215145(n)]` -/
 def P13346031737551188759.Spec : Prop :=
   ∀ n, (P13346031737551188759.a n : ℤ) = A268859 (n + 1)
-
-end A268859
-
-/-! ## A268859.P9498192712107957738
-
-`∩[A141943(n+1), A351535(n+1)]`
--/
-
-namespace A268859.P9498192712107957738
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A141943 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A351535 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A268859.P9498192712107957738
-
-namespace A268859
-
-/-- `∩[A141943(n+1), A351535(n+1)]` -/
-def P9498192712107957738.Spec : Prop :=
-  ∀ n, (P9498192712107957738.a n : ℤ) = A268859 (n + 1)
 
 end A268859
 

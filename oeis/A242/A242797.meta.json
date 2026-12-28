@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that (45^n - 1)/44 is prime.",
+  "description": "Numbers k such that (45^k - 1)/44 is prime.",
   "id": "A242797",
   "mentions": [
     "A004023",

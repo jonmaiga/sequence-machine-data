@@ -1,0 +1,16 @@
+{
+  "description": "Numbers k such that the trajectory of k->ord(-4,k) reaches 1 before reaching a number not coprime to -4. Here ord(b,k) is the multiplicative order of b modulo k.",
+  "id": "A400866",
+  "mentions": [
+    "A400096"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 44,
+    "source": "oeis-bfile"
+  }
+}

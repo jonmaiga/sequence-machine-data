@@ -1,9 +1,13 @@
 {
   "description": "Decimal expansion of the hyperbolic cosine integral at 1.",
   "id": "A099284",
-  "mentions": [],
+  "mentions": [
+    "A091725",
+    "A099285"
+  ],
   "tags": [
     "cons",
+    "formulas",
     "nonn"
   ],
   "terms": {

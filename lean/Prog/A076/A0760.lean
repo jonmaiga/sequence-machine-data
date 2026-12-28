@@ -19,6 +19,7 @@ import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
+import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
@@ -30,12 +31,12 @@ import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
-import Seq.B000.C035
-import Seq.B000.C037
+import Seq.B000.C036
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C042
+import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
@@ -94,7 +95,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
@@ -3196,6 +3196,29 @@ def P9035269107579820128.Spec : Prop :=
 
 end A076014
 
+/-! ## A076014.P12707813887093988255
+
+`A363399(n)/A104709(n)`
+-/
+
+namespace A076014.P12707813887093988255
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A363399 n : ℚ) / (A104709 n : ℚ)
+
+end
+
+end A076014.P12707813887093988255
+
+namespace A076014
+
+/-- `A363399(n)/A104709(n)` -/
+def P12707813887093988255.Spec : Prop :=
+  ∀ n, P12707813887093988255.a n = (A076014 (n + 1) : ℚ)
+
+end A076014
+
 /-! ## A076014.P18417959359541781609
 
 `A075513(n+1)/A130595(n)`
@@ -3262,29 +3285,6 @@ namespace A076014
 /-- `A000005(A059268(n))^A003056(n)` -/
 def P11389654330903321063.Spec : Prop :=
   ∀ n, P11389654330903321063.a n = (A076014 (n + 1) : ℚ)
-
-end A076014
-
-/-! ## A076014.P18251748091194701719
-
-`gcd(A089072(n+1), A132945(n))`
--/
-
-namespace A076014.P18251748091194701719
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (A089072 (n + 1)) (A132945 n)
-
-end
-
-end A076014.P18251748091194701719
-
-namespace A076014
-
-/-- `gcd(A089072(n+1), A132945(n))` -/
-def P18251748091194701719.Spec : Prop :=
-  ∀ n, (P18251748091194701719.a n : ℤ) = A076014 (n + 1)
 
 end A076014
 
@@ -3482,36 +3482,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A076017.P14813874197958142218
-
-/-! ## A076017.P8202878597714491019
-
-`A196957(C(A050048(n+1), A098391(n+1)))`
--/
-
-namespace A076017.P8202878597714491019
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A196957 (Nat.choose (A050048 (n + 1)).toNat (A098391 (n + 1)).toNat)
-
-end
-
-end A076017.P8202878597714491019
-
-/-! ## A076017.P11132764833475236795
-
-`A000930(A212629(ceil(2^(n-1)))+A137356(n))`
--/
-
-namespace A076017.P11132764833475236795
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000930 (A212629 ⌈(2 : ℚ) ^ ((n : ℤ) - 1 : ℤ)⌉.toNat + A137356 n).toNat
-
-end
-
-end A076017.P11132764833475236795
 
 /-!
 # A076020: Number of systems with n elements with one binary operation satisfying the equation B(AB)=A (semisymmetric quasigroups). This gives numbers of systems which are isomorphic to their transpose but are noncommutative.
@@ -4353,6 +4323,29 @@ def P13928677008635941597.Spec : Prop :=
 
 end A076025
 
+/-! ## A076025.P8830786771146868830
+
+`A135299(A132209(n))`
+-/
+
+namespace A076025.P8830786771146868830
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A135299 (A132209 n).toNat
+
+end
+
+end A076025.P8830786771146868830
+
+namespace A076025
+
+/-- `A135299(A132209(n))` -/
+def P8830786771146868830.Spec : Prop :=
+  ∀ n, P8830786771146868830.a n = A076025 n
+
+end A076025
+
 /-! ## A076025.P8734486970062698880
 
 `A011782(n)/A000142(n)*A308939(n)`
@@ -4947,20 +4940,65 @@ end
 
 end A076034.P12132797357910659974
 
-/-! ## A076034.P17676566332123199744
+/-! ## A076034.P18052407687786893350
 
-`A385661(A358874(A385661(A358874(A385661(n+1)))))`
+`A358876(A358875(A385661(n+1)))`
 -/
 
-namespace A076034.P17676566332123199744
+namespace A076034.P18052407687786893350
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A385661 (A358874 (A385661 (A358874 (A385661 (n + 1)).toNat).toNat).toNat).toNat
+  A358876 (A358875 (A385661 (n + 1)).toNat).toNat
 
 end
 
-end A076034.P17676566332123199744
+end A076034.P18052407687786893350
+
+/-! ## A076034.P13593295671254189338
+
+`A090106(A385661(n+1))`
+-/
+
+namespace A076034.P13593295671254189338
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A090106 (A385661 (n + 1)).toNat
+
+end
+
+end A076034.P13593295671254189338
+
+/-! ## A076034.P4089697957901996365
+
+`A385661(A187829(n+1))`
+-/
+
+namespace A076034.P4089697957901996365
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A385661 (A187829 (n + 1)).toNat
+
+end
+
+end A076034.P4089697957901996365
+
+/-! ## A076034.P17541353016117828777
+
+`A385661(A077168(n))`
+-/
+
+namespace A076034.P17541353016117828777
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A385661 (A077168 n).toNat
+
+end
+
+end A076034.P17541353016117828777
 
 /-!
 # A076035: Expansion of g.f. 1/(1-4*x*C) where C = (1/2-1/2*(1-4*x)^(1/2))/x = g.f. for Catalan numbers A000108.
@@ -9246,20 +9284,20 @@ end
 
 end A076076.P11478041344241690432
 
-/-! ## A076076.P3074048067515323948
+/-! ## A076076.P10193819411122022414
 
-`A322394(A076061(n+1)+n²)`
+`A285514(A296909(n))`
 -/
 
-namespace A076076.P3074048067515323948
+namespace A076076.P10193819411122022414
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A322394 (A076061 (n + 1) + (n ^ 2 : ℤ)).toNat
+  A285514 (A296909 n).toNat
 
 end
 
-end A076076.P3074048067515323948
+end A076076.P10193819411122022414
 
 /-!
 # A076078: a(n) is the number of nonempty sets of distinct positive integers that have a least common multiple of n.
@@ -10681,21 +10719,6 @@ end A076080
 The programs for A076081, there is no canonical definition to state claims against.
 -/
 
-/-! ## A076081.P2546559860145661698
-
-`gcd(A193977(A215861(n)), A247358(n+1))`
--/
-
-namespace A076081.P2546559860145661698
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (A193977 (A215861 n).toNat) (A247358 (n + 1))
-
-end
-
-end A076081.P2546559860145661698
-
 /-! ## A076081.P4491426129692811498
 
 `A001511(A342587(n+1)+A083550(n+1))`
@@ -10758,6 +10781,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A076081.P15047790953104500263
+
+/-! ## A076081.P5538473306569973562
+
+`A183027(A190088(n))`
+-/
+
+namespace A076081.P5538473306569973562
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A183027 (A190088 n).toNat
+
+end
+
+end A076081.P5538473306569973562
 
 /-!
 # A076082: Consider all composite numbers between prime(n) and prime(n+1); take those with greatest number of divisors; a(n) is the smallest of them.

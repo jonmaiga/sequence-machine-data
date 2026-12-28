@@ -13,6 +13,7 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
+import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C018
@@ -20,26 +21,22 @@ import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C022
 import Seq.B000.C023
-import Seq.B000.C024
 import Seq.B000.C025
-import Seq.B000.C026
-import Seq.B000.C027
-import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C032
 import Seq.B000.C039
-import Seq.B000.C040
+import Seq.B000.C041
 import Seq.B000.C043
 import Seq.B000.C044
-import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C048
 import Seq.B000.C050
+import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
-import Seq.B001.C004
+import Seq.B001.C005
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
@@ -760,6 +757,29 @@ def P3139869824833585531.Spec : Prop :=
 
 end A296612
 
+/-! ## A296612.P7914735620043825831
+
+`A120933(n+1)-A023531(n)`
+-/
+
+namespace A296612.P7914735620043825831
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A120933 (n + 1) - A023531 n
+
+end
+
+end A296612.P7914735620043825831
+
+namespace A296612
+
+/-- `A120933(n+1)-A023531(n)` -/
+def P7914735620043825831.Spec : Prop :=
+  ∀ n, P7914735620043825831.a n = A296612 n
+
+end A296612
+
 /-! ## A296612.P17703809730803621848
 
 `A002260(n+1)*A155038(n+1)`
@@ -1221,6 +1241,21 @@ end
 
 end A296626.P12814801555274169271
 
+/-! ## A296626.P6213984927116274638
+
+`A204330(A150863(n))`
+-/
+
+namespace A296626.P6213984927116274638
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A204330 (A150863 n).toNat
+
+end
+
+end A296626.P6213984927116274638
+
 /-! ## A296626.P12378500195721039716
 
 `A364466(A392618(n+1))`
@@ -1256,33 +1291,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A296627.P10557904956203207379
-
-/-!
-# A296628: Numerators of coefficients in expansion of e.g.f. tan(x)/tanh(x) (even powers only).
-
-The programs for A296628, there is no canonical definition to state claims against.
--/
-
-/-! ## A296628.P6411053809274068306
-
-`A001055(n+1)*A111975(∑{d}[∏{p}[n+1, #], (n+1)²/#])`
--/
-
-namespace A296628.P6411053809274068306
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∏ p ∈ Nat.primeFactors (f2 n), p
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001055 (n + 1) * A111975 (SequenceMachineLib.roundAway (∑ d ∈ Nat.divisors (f1 n), ((n + 1) ^ 2 : ℚ) / (d : ℚ))).toNat
-
-end
-
-end A296628.P6411053809274068306
 
 /-!
 # A296629: Number of n X n 0..1 arrays with each 1 horizontally, vertically or antidiagonally adjacent to 0, 2 or 4 neighboring 1's.
@@ -1869,21 +1877,6 @@ end
 
 end A296643.P5853410849046731874
 
-/-! ## A296643.P10488633702597890415
-
-`A336107(A057568(n+4))+A296386(n+1)`
--/
-
-namespace A296643.P10488633702597890415
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A336107 (A057568 (n + 4)).toNat + A296386 (n + 1)
-
-end
-
-end A296643.P10488633702597890415
-
 /-!
 # A296644: Number of n X n 0..1 arrays with each 1 adjacent to 0, 1 or 3 king-move neighboring 1's.
 
@@ -2222,21 +2215,6 @@ end A296650.P1938429152152507582
 The programs for A296651, there is no canonical definition to state claims against.
 -/
 
-/-! ## A296651.P8622435602416958391
-
-`A297085(n+1)-A185540(A172350(n))`
--/
-
-namespace A296651.P8622435602416958391
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A297085 (n + 1) - A185540 (A172350 n).toNat
-
-end
-
-end A296651.P8622435602416958391
-
 /-! ## A296651.P3195923875503757128
 
 `A297085(n+1)-A321378(A173887(n))`
@@ -2473,21 +2451,6 @@ end A296656.P11202996587502540030
 The programs for A296657, there is no canonical definition to state claims against.
 -/
 
-/-! ## A296657.P10039504354634598799
-
-`A144595(A299201(n+1)*A347643(3*n))`
--/
-
-namespace A296657.P10039504354634598799
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A144595 (A299201 (n + 1) * A347643 (3 * n)).toNat
-
-end
-
-end A296657.P10039504354634598799
-
 /-! ## A296657.P16946509175622983877
 
 `A038219(A234941(n+1)+A038219(3*n+2))`
@@ -2533,6 +2496,36 @@ end
 
 end A296657.P17954314283929095375
 
+/-! ## A296657.P13629640934191650833
+
+`A267371(A163842(n))`
+-/
+
+namespace A296657.P13629640934191650833
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A267371 (A163842 n).toNat
+
+end
+
+end A296657.P13629640934191650833
+
+/-! ## A296657.P9748874038771335231
+
+`A342892(A248902(n+2))`
+-/
+
+namespace A296657.P9748874038771335231
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A342892 (A248902 (n + 2)).toNat
+
+end
+
+end A296657.P9748874038771335231
+
 /-!
 # A296658: Length of the standard Lyndon word factorization of the first n terms of A000002.
 
@@ -2553,36 +2546,6 @@ def a : ℕ → ℕ := SequenceMachineLib.rec [1, 1, 1] fun n a =>
 end
 
 end A296658.P18063850942295049610
-
-/-! ## A296658.P15525869032204920992
-
-`A358371(A348129(n)+A007091(n))`
--/
-
-namespace A296658.P15525869032204920992
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A358371 (A348129 n + A007091 n).toNat
-
-end
-
-end A296658.P15525869032204920992
-
-/-! ## A296658.P6023904531733816971
-
-`A282625(A081868(n+2))`
--/
-
-namespace A296658.P6023904531733816971
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A282625 (A081868 (n + 2)).toNat
-
-end
-
-end A296658.P6023904531733816971
 
 /-! ## A296658.P9872079851156559324
 
@@ -4101,21 +4064,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A296674.P2126052466019580700
-
-/-! ## A296674.P2089267899931899673
-
-`A325400(A296725(n+1))-A091384(A156045(n))`
--/
-
-namespace A296674.P2089267899931899673
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A325400 (A296725 (n + 1)).toNat - A091384 (A156045 n).toNat
-
-end
-
-end A296674.P2089267899931899673
 
 /-!
 # A296675: Expansion of e.g.f. 1/(1 - arcsinh(x)).

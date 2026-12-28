@@ -53,6 +53,7 @@ import Seq.B001.C008
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
+import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -61,6 +62,7 @@ import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B002.C006
 import Seq.B002.C007
+import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
@@ -3442,20 +3444,27 @@ end
 
 end A138946.P13047210119926163641
 
-/-! ## A138946.P4525178348251174118
+/-! ## A138946.P5100387928657140047
 
-`A247160(A004766(n+1))%A393744(n+3)`
+`∩[A314707(n), A346131(n+1)]`
 -/
 
-namespace A138946.P4525178348251174118
+namespace A138946.P5100387928657140047
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A247160 (A004766 (n + 1)).toNat) (A393744 (n + 3))
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A314707 n
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A346131 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
 
 end
 
-end A138946.P4525178348251174118
+end A138946.P5100387928657140047
 
 /-!
 # A138947: Square array T[i+1,j] = prime(T[i,j]), T[1,j] = j-th nonprime = A018252(j); read by upward antidiagonals.
@@ -6362,6 +6371,29 @@ namespace A138968
 /-- `A003976(A177965(n+2))` -/
 def P1498258178388274922.Spec : Prop :=
   ∀ n, P1498258178388274922.a n = A138968 (n + 1)
+
+end A138968
+
+/-! ## A138968.P14438091386977437483
+
+`A033270(A002476(n+1))`
+-/
+
+namespace A138968.P14438091386977437483
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A033270 (A002476 (n + 1)).toNat
+
+end
+
+end A138968.P14438091386977437483
+
+namespace A138968
+
+/-- `A033270(A002476(n+1))` -/
+def P14438091386977437483.Spec : Prop :=
+  ∀ n, P14438091386977437483.a n = A138968 (n + 1)
 
 end A138968
 
@@ -10708,21 +10740,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A138993.P16641613777232904947
-
-/-! ## A138993.P6264173558311483609
-
-`A173066(A083960(n+3))+A138994(n+1)`
--/
-
-namespace A138993.P6264173558311483609
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A173066 (A083960 (n + 3)).toNat + A138994 (n + 1)
-
-end
-
-end A138993.P6264173558311483609
 
 /-!
 # A138994: a(n) = Frobenius number for 8 successive primes = F[p(n), p(n+1), p(n+2), p(n+3), p(n+4), p(n+5), p(n+6), p(n+7)].

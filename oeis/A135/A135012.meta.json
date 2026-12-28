@@ -1,7 +1,9 @@
 {
   "description": "Decimal expansion of 12/e.",
   "id": "A135012",
-  "mentions": [],
+  "mentions": [
+    "A001113"
+  ],
   "tags": [
     "cons",
     "nonn"

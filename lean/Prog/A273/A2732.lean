@@ -13,11 +13,13 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
+import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
+import Seq.B000.C017
 import Seq.B000.C018
+import Seq.B000.C019
 import Seq.B000.C020
-import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C025
@@ -27,12 +29,13 @@ import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
+import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C037
-import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
+import Seq.B000.C042
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -57,6 +60,7 @@ import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C003
+import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C002
 import Seq.B006.C000
@@ -74,7 +78,6 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -86,6 +89,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -183,6 +187,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A273200.P11012684133772374988
+
+/-! ## A273200.P582696419024674992
+
+`A360117(A055644(n+1))`
+-/
+
+namespace A273200.P582696419024674992
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A360117 (A055644 (n + 1)).toNat
+
+end
+
+end A273200.P582696419024674992
 
 /-!
 # A273201: Integers which are prime power-like but not prime powers.
@@ -1790,7 +1809,7 @@ end A273217.P18310868485123399168
 /-!
 # A273220: a(n) = 8n^2 - 12n + 1.
 
-The programs for A273220, the canonical program `A273220.P22215574643113122` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A273220 has offset 2).
+The programs for A273220, the canonical program `A273220.P22215574643113122` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A273220 has offset 2).
 
 The definition of A273220 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `8*(n+2)²-12*(n+2)+1` (program `A273220.P22215574643113122`, by `A273220.P22215574643113122.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -1826,7 +1845,7 @@ end A273220
 
 `8*(n+2)²-12*(n+2)+1`
 
-The canonical program, it is in `Seq.B000.C041`.
+The canonical program, it is in `Seq.B000.C042`.
 -/
 
 namespace A273220
@@ -3563,21 +3582,6 @@ end
 
 end A273244.P6766547758679904746
 
-/-! ## A273244.P16962654022913829250
-
-`xor(A178261(A208130(n+1)), A273298(n))`
--/
-
-namespace A273244.P16962654022913829250
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.xor (A178261 (A208130 (n + 1)).toNat) (A273298 n)
-
-end
-
-end A273244.P16962654022913829250
-
 /-! ## A273244.P8135907237651263565
 
 `Δ[A273243(n)]-A056926(A273295(n)²)`
@@ -4347,7 +4351,7 @@ end A273250.P10479089866703956169
 /-!
 # A273251: Number of active (ON, black) cells at stage 2^n-1 of the two-dimensional cellular automaton defined by "Rule 619", based on the 5-celled von Neumann neighborhood.
 
-The programs for A273251, the canonical program `A273251.P17702948702381260396` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A273251 has offset 0).
+The programs for A273251, the canonical program `A273251.P17702948702381260396` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A273251 has offset 0).
 
 The definition of A273251 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 165 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -4383,7 +4387,7 @@ end A273251
 
 `7*a(n-1)-14*a(n-2)+8*a(n-3)` with `a(0)=1, a(1)=5, a(2)=37, a(3)=181`
 
-The canonical program, it is in `Seq.B000.C041`.
+The canonical program, it is in `Seq.B000.C042`.
 -/
 
 namespace A273251
@@ -5238,6 +5242,21 @@ end
 
 end A273258.P2316325287583049699
 
+/-! ## A273258.P9789865659195275869
+
+`gcd(A087651(n), A137502(n+1))`
+-/
+
+namespace A273258.P9789865659195275869
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A087651 n) (A137502 (n + 1))
+
+end
+
+end A273258.P9789865659195275869
+
 /-! ## A273258.P9181800135119955091
 
 `A110765(A087207(n+1))`
@@ -5252,21 +5271,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A273258.P9181800135119955091
-
-/-! ## A273258.P7665556459797273365
-
-`A243057(A153212(A243057(A153212(A243057(n+1)))))`
--/
-
-namespace A273258.P7665556459797273365
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A243057 (A153212 (A243057 (A153212 (A243057 (n + 1)).toNat).toNat).toNat).toNat
-
-end
-
-end A273258.P7665556459797273365
 
 /-!
 # A273261: Irregular triangle read by rows: T(n,k) = sum of the elements of the k-th row of the difference table of the divisors of n.
@@ -5289,6 +5293,66 @@ end
 
 end A273261.P6080524005114879279
 
+/-! ## A273261.P2827642204079901138
+
+`A274531(n+1)%A002762(n)`
+-/
+
+namespace A273261.P2827642204079901138
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A274531 (n + 1)) (A002762 n)
+
+end
+
+end A273261.P2827642204079901138
+
+/-! ## A273261.P5090555456782276591
+
+`and(A274531(n+1), A362531(n+1))`
+-/
+
+namespace A273261.P5090555456782276591
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A274531 (n + 1)) (A362531 (n + 1))
+
+end
+
+end A273261.P5090555456782276591
+
+/-! ## A273261.P246485461641393189
+
+`and(A274531(n+1), A359082(n+1))`
+-/
+
+namespace A273261.P246485461641393189
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A274531 (n + 1)) (A359082 (n + 1))
+
+end
+
+end A273261.P246485461641393189
+
+/-! ## A273261.P5479445447477139814
+
+`and(A117060(n+1), A274531(n+1))`
+-/
+
+namespace A273261.P5479445447477139814
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A117060 (n + 1)) (A274531 (n + 1))
+
+end
+
+end A273261.P5479445447477139814
+
 /-!
 # A273262: Irregular triangle read by rows: T(n,k) = sum of the elements of the k-th antidiagonal of the difference table of the divisors of n.
 
@@ -5309,6 +5373,66 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A273262.P3758144478628359295
+
+/-! ## A273262.P17820010906759461080
+
+`and(A274532(n+1), A349820(n+1))`
+-/
+
+namespace A273262.P17820010906759461080
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A274532 (n + 1)) (A349820 (n + 1))
+
+end
+
+end A273262.P17820010906759461080
+
+/-! ## A273262.P7178993615625660560
+
+`A274532(n+1)%A002762(n)`
+-/
+
+namespace A273262.P7178993615625660560
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A274532 (n + 1)) (A002762 n)
+
+end
+
+end A273262.P7178993615625660560
+
+/-! ## A273262.P10108343739804061794
+
+`and(A274532(n+1), A362531(n+1))`
+-/
+
+namespace A273262.P10108343739804061794
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A274532 (n + 1)) (A362531 (n + 1))
+
+end
+
+end A273262.P10108343739804061794
+
+/-! ## A273262.P1742698158480079649
+
+`and(A274532(n+1), A359082(n+1))`
+-/
+
+namespace A273262.P1742698158480079649
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A274532 (n + 1)) (A359082 (n + 1))
+
+end
+
+end A273262.P1742698158480079649
 
 /-!
 # A273263: Irregular triangle read by rows: T(n,k) is the sum of the elements of the k-th column of the difference table of the divisors of n.
@@ -6624,21 +6748,6 @@ end
 
 end A273278.P17391954672488240853
 
-/-! ## A273278.P4704241697454111128
-
-`A178522(or(A000203(n+5), A119725(n+1)))`
--/
-
-namespace A273278.P4704241697454111128
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A178522 (Int.lor (A000203 (n + 5)) (A119725 (n + 1))).toNat
-
-end
-
-end A273278.P4704241697454111128
-
 /-! ## A273278.P15086612497692883177
 
 `A335261(A183559(n+4)+A100565(3*n+1))`
@@ -6848,6 +6957,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A273282.P11648203618068824315
+
+/-! ## A273282.P14811997122375016017
+
+`A079868(A273284(n+2)²)`
+-/
+
+namespace A273282.P14811997122375016017
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A079868 (A273284 (n + 2) ^ 2).toNat
+
+end
+
+end A273282.P14811997122375016017
 
 /-!
 # A273283: Least prime not less than the geometric mean of all prime divisors of n counted with multiplicity.
@@ -7087,6 +7211,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A273284.P9016313554578066012
+
+/-! ## A273284.P236904177194711761
+
+`A382152(A273290(n+2))`
+-/
+
+namespace A273284.P236904177194711761
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A382152 (A273290 (n + 2)).toNat
+
+end
+
+end A273284.P236904177194711761
 
 /-!
 # A273285: A273283(n)^Omega(n), where Omega = A001222.
@@ -8031,21 +8170,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A273298.P16928211440473779421
-
-/-! ## A273298.P11764550079911127422
-
-`xor(A178261(A208130(n+1)), A273244(n))`
--/
-
-namespace A273298.P11764550079911127422
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.xor (A178261 (A208130 (n + 1)).toNat) (A273244 n)
-
-end
-
-end A273298.P11764550079911127422
 
 /-!
 # A273299: Number of active (ON, black) cells in n-th stage of growth of two-dimensional cellular automaton defined by "Rule 633", based on the 5-celled von Neumann neighborhood.

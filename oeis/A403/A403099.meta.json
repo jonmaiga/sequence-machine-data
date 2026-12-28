@@ -1,0 +1,21 @@
+{
+  "description": "a(n) = (Sum_{d|k} PrimePi(d)) / PrimePi(k), where k = A403098(n) and PrimePi = A000720.",
+  "id": "A403099",
+  "mentions": [
+    "A000720",
+    "A062774",
+    "A398495",
+    "A402833",
+    "A403098"
+  ],
+  "tags": [
+    "formulas",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 61,
+    "source": "oeis-entry"
+  }
+}

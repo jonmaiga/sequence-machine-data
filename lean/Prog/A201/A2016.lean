@@ -12,12 +12,12 @@ import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C015
+import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
-import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
@@ -39,7 +39,6 @@ import Seq.B000.C043
 import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C050
-import Seq.B000.C052
 import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
@@ -64,6 +63,7 @@ import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C004
 import Seq.B004.C000
+import Seq.B004.C002
 import Seq.B004.C003
 import Seq.B005.C000
 import Seq.B005.C001
@@ -91,10 +91,8 @@ import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
-import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
-import Seq.Opaque.C024
+import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
@@ -3178,25 +3176,17 @@ end A201634
 /-!
 # A201635: Triangle formed by T(n,n) = (-1)^n*Sum_{j=0..n} C(-n,j), T(n,k) = Sum_{j=0..k} T(n-1,j) for k=0..n-1, and n>=0, read by rows.
 
-The programs for A201635, the canonical program `A201635.P17671424916137720708` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A201635 has offset 0).
+The programs for A201635, the canonical program `A201635.P15277733442391958577` is in `Seq.B004.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A201635 has offset 0).
 
-The definition of A201635 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2627 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A201635 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A201635.P15277733442391958577
 
 `A059481(n)-T(n,k-1)` with `a(0)=1`
+
+The canonical program, it is in `Seq.B004.C002`.
 -/
-
-namespace A201635.P15277733442391958577
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A059481 n - SequenceMachineLib.triLeft a n
-
-end
-
-end A201635.P15277733442391958577
 
 namespace A201635
 
@@ -3204,24 +3194,32 @@ namespace A201635
 def P15277733442391958577.Spec : Prop :=
   ∀ n, P15277733442391958577.a n = A201635 n
 
+theorem P15277733442391958577.correct : P15277733442391958577.Spec := by
+  intro n
+  simp only [A201635]
+
 end A201635
 
 /-! ## A201635.P17671424916137720708
 
 `A059259(A245300(n)-A051162(n))`
-
-The canonical program, it is in `Seq.B001.C009`.
 -/
+
+namespace A201635.P17671424916137720708
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A059259 (A245300 n - A051162 n).toNat
+
+end
+
+end A201635.P17671424916137720708
 
 namespace A201635
 
 /-- `A059259(A245300(n)-A051162(n))` -/
 def P17671424916137720708.Spec : Prop :=
   ∀ n, P17671424916137720708.a n = A201635 n
-
-theorem P17671424916137720708.correct : P17671424916137720708.Spec := by
-  intro n
-  simp only [A201635]
 
 end A201635
 
@@ -4433,21 +4431,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A201648.P4108890509969829008
-
-/-! ## A201648.P6645077759801327356
-
-`or(A201646(n+1), A327069(A000322(n)))`
--/
-
-namespace A201648.P6645077759801327356
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (A201646 (n + 1)) (A327069 (A000322 n).toNat)
-
-end
-
-end A201648.P6645077759801327356
 
 /-!
 # A201650: Allan Johnson's set of 48 squarefree numbers whose reciprocals add to 1, with the property that each number has exactly two distinct prime factors.
@@ -5952,21 +5935,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A201692.P6710674853589233322
-
-/-! ## A201692.P17805592626901106710
-
-`or(A091245(A330951(n+1)), A117156(n))`
--/
-
-namespace A201692.P17805592626901106710
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (A091245 (A330951 (n + 1)).toNat) (A117156 n)
-
-end
-
-end A201692.P17805592626901106710
 
 /-!
 # A201693: Number of permutations that avoid the consecutive pattern 2413.

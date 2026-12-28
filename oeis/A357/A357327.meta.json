@@ -2,6 +2,7 @@
   "description": "a(n) is the unique nonnegative integer k <= A058084(n)/2 such that binomial(A058084(n),k) = n.",
   "id": "A357327",
   "mentions": [
+    "A000984",
     "A007318",
     "A058084"
   ],

@@ -25,14 +25,14 @@ import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
-import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C033
 import Seq.B000.C035
-import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B000.C042
 import Seq.B000.C043
+import Seq.B000.C044
 import Seq.B000.C046
 import Seq.B000.C048
 import Seq.B001.C000
@@ -46,7 +46,7 @@ import Seq.B001.C007
 import Seq.B001.C010
 import Seq.B001.C012
 import Seq.B001.C013
-import Seq.B001.C014
+import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -85,6 +85,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -97,7 +98,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.floor_residues
 import Tactics.Generated.keepers_merged_references
@@ -723,45 +723,6 @@ end
 
 end A348115.P8513281350328800875
 
-/-! ## A348115.P7563311056895228746
-
-`A322200(C(A084489(3*n+2), A002262(n)))`
--/
-
-namespace A348115.P7563311056895228746
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A322200 (Nat.choose (A084489 (3 * n + 2)).toNat (A002262 n).toNat)
-
-end
-
-end A348115.P7563311056895228746
-
-/-!
-# A348116: a(n) is the number of (strict) chains of subspaces with ends 0 and (F_2)^n, counted up to coordinate permutation.
-
-The programs for A348116, there is no canonical definition to state claims against.
--/
-
-/-! ## A348116.P17123960524563995987
-
-`A326536(n!)+∑[(n+1)^n]-1`
--/
-
-namespace A348116.P17123960524563995987
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (n + 1) ^ n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A326536 (Nat.factorial n) + (((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ) - 1)
-
-end
-
-end A348116.P17123960524563995987
-
 /-!
 # A348117: a(n) is the number of (strict) chains of subspaces with ends 0 and (F_3)^n, counted up to coordinate permutation.
 
@@ -1263,6 +1224,21 @@ end
 
 end A348125.P6512565173960016451
 
+/-! ## A348125.P17719982866213951065
+
+`A011782(n+1)-(A098125(n+1)+A098124(n+1))`
+-/
+
+namespace A348125.P17719982866213951065
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A011782 (n + 1) - (A098125 (n + 1) + A098124 (n + 1))
+
+end
+
+end A348125.P17719982866213951065
+
 /-! ## A348125.P16376763692928900694
 
 `Δ[2^n-∑[A077229(n)]]`
@@ -1311,35 +1287,20 @@ end A348125.P8533255810463938877
 The programs for A348126, there is no canonical definition to state claims against.
 -/
 
-/-! ## A348126.P7025544063541065862
+/-! ## A348126.P6572892947173753984
 
-`A088931(A026403(n+2))`
+`A045506(A082047(n))`
 -/
 
-namespace A348126.P7025544063541065862
+namespace A348126.P6572892947173753984
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A088931 (A026403 (n + 2)).toNat
+  A045506 (A082047 n).toNat
 
 end
 
-end A348126.P7025544063541065862
-
-/-! ## A348126.P2687180456388643075
-
-`A347655(A001105(n))+A152271(n)`
--/
-
-namespace A348126.P2687180456388643075
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A347655 (A001105 n).toNat + A152271 n
-
-end
-
-end A348126.P2687180456388643075
+end A348126.P6572892947173753984
 
 /-!
 # A348128: Product_{n>=1} (1 + a(n)*x^n) = 1 + Sum_{n>=1} x^prime(n).
@@ -1523,27 +1484,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A348135.P15593108931035853334
-
-/-! ## A348135.P3062175018825198892
-
-`A119709(lt[A335460(3*n+1), A119709(n)])`
--/
-
-namespace A348135.P3062175018825198892
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A335460 (3 * n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A119709 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A119709 (SequenceMachineLib.nth (fun j => f1 j < f2 j) n)
-
-end
-
-end A348135.P3062175018825198892
 
 /-! ## A348135.P3428786524728798307
 
@@ -2630,20 +2570,20 @@ end
 
 end A348158.P9392798335184200107
 
-/-! ## A348158.P2221543680462719531
+/-! ## A348158.P3728911770251410465
 
-`A003986(A093005(n+1)%A374761(2*(n+2)))`
+`A283986(A290235(n))`
 -/
 
-namespace A348158.P2221543680462719531
+namespace A348158.P3728911770251410465
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003986 (Int.tmod (A093005 (n + 1)) (A374761 (2 * (n + 2)))).toNat
+  A283986 (A290235 n).toNat
 
 end
 
-end A348158.P2221543680462719531
+end A348158.P3728911770251410465
 
 /-!
 # A348160: Odd numbers not appearing in A348158.
@@ -3713,6 +3653,21 @@ end
 
 end A348173.P7676467459997155764
 
+/-! ## A348173.P11587296817869798356
+
+`(n+1)/and(2, (n+2)^n)!`
+-/
+
+namespace A348173.P11587296817869798356
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (n + 1 : ℚ) / (Nat.factorial (Nat.land 2 ((n + 2) ^ n)) : ℚ)
+
+end
+
+end A348173.P11587296817869798356
+
 /-!
 # A348175: Irregular table T(n, k) read by rows: T(n, k) = T(n-1, k/2) when k is even and 3*T(n-1, (k-1)/2) + 2^(n-1) when k is odd. T(0, 0) = 0 and 0 <= k <= 2^n-1.
 
@@ -4705,21 +4660,6 @@ end A348188.P10016849219091861836
 The programs for A348190, there is no canonical definition to state claims against.
 -/
 
-/-! ## A348190.P4813831907892808365
-
-`A355382(A028982(n+1))+A123926(n+1)`
--/
-
-namespace A348190.P4813831907892808365
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A355382 (A028982 (n + 1)).toNat + A123926 (n + 1)
-
-end
-
-end A348190.P4813831907892808365
-
 /-! ## A348190.P5144160624538186717
 
 `A083399(A060676(n+1)-A286357(n+1))`
@@ -4734,36 +4674,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A348190.P5144160624538186717
-
-/-! ## A348190.P9174255610815555632
-
-`A323023(A054403(2*n+1))+A323023(n+1)`
--/
-
-namespace A348190.P9174255610815555632
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A323023 (A054403 (2 * n + 1)).toNat + A323023 (n + 1)
-
-end
-
-end A348190.P9174255610815555632
-
-/-! ## A348190.P2688722394905023641
-
-`A368414(A088580(3*n+1))+A323023(n+1)`
--/
-
-namespace A348190.P2688722394905023641
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A368414 (A088580 (3 * n + 1)).toNat + A323023 (n + 1)
-
-end
-
-end A348190.P2688722394905023641
 
 /-!
 # A348191: Triangular array read by rows: T(n,k) is the number of cubic n-permutations possessing exactly k cycles; n >= 0, 0 <= k <= n.
@@ -5802,29 +5712,6 @@ def P5643505291351598105.Spec : Prop :=
 
 end A348196
 
-/-! ## A348196.P13150105937635922829
-
-`A062711(n+1)-A228235(n+1)`
--/
-
-namespace A348196.P13150105937635922829
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A062711 (n + 1) - A228235 (n + 1)
-
-end
-
-end A348196.P13150105937635922829
-
-namespace A348196
-
-/-- `A062711(n+1)-A228235(n+1)` -/
-def P13150105937635922829.Spec : Prop :=
-  ∀ n, P13150105937635922829.a n = A348196 (n + 1)
-
-end A348196
-
 /-! ## A348196.P10815342995901284894
 
 `A228232(n+1)-A228234(n+1)`
@@ -5868,6 +5755,29 @@ namespace A348196
 /-- `A228234(n+1)-gcd(A228233(n+1), A228235(n+1))` -/
 def P10021976714744696757.Spec : Prop :=
   ∀ n, P10021976714744696757.a n = A348196 (n + 1)
+
+end A348196
+
+/-! ## A348196.P13150105937635922829
+
+`A062711(n+1)-A228235(n+1)`
+-/
+
+namespace A348196.P13150105937635922829
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A062711 (n + 1) - A228235 (n + 1)
+
+end
+
+end A348196.P13150105937635922829
+
+namespace A348196
+
+/-- `A062711(n+1)-A228235(n+1)` -/
+def P13150105937635922829.Spec : Prop :=
+  ∀ n, P13150105937635922829.a n = A348196 (n + 1)
 
 end A348196
 

@@ -12,14 +12,13 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C017
-import Seq.B000.C018
+import Seq.B000.C019
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
-import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C033
 import Seq.B000.C035
@@ -30,7 +29,7 @@ import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C046
 import Seq.B000.C047
-import Seq.B000.C049
+import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -44,7 +43,7 @@ import Seq.B002.C002
 import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B003.C000
-import Seq.B003.C002
+import Seq.B003.C003
 import Seq.B003.C005
 import Seq.B004.C001
 import Seq.B004.C002
@@ -68,13 +67,13 @@ import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
+import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_ring
 import Tactics.Generated.window7_closers_references
@@ -659,21 +658,6 @@ end A036800
 
 The programs for A036801, there is no canonical definition to state claims against.
 -/
-
-/-! ## A036801.P9421379560215838064
-
-`A347706(A368518(n+1))+A035959(n)`
--/
-
-namespace A036801.P9421379560215838064
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A347706 (A368518 (n + 1)).toNat + A035959 n
-
-end
-
-end A036801.P9421379560215838064
 
 /-! ## A036801.P8400778212352933140
 
@@ -1754,6 +1738,36 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A036821.P1580501981180837313
+
+/-! ## A036821.P501716466916720355
+
+`A091987(A107293(n))`
+-/
+
+namespace A036821.P501716466916720355
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A091987 (A107293 n).toNat
+
+end
+
+end A036821.P501716466916720355
+
+/-! ## A036821.P16537903305619579067
+
+`A319951(A309212(n))`
+-/
+
+namespace A036821.P16537903305619579067
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A319951 (A309212 n).toNat
+
+end
+
+end A036821.P16537903305619579067
 
 /-!
 # A036822: Number of partitions satisfying cn(1,5) = cn(4,5) = 0.

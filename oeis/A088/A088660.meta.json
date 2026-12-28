@@ -1,5 +1,5 @@
 {
-  "description": "A logarithmic scale Sierpinski self-similar sequence.",
+  "description": "a(n) = Sum_{k=1..8} floor(p(n, k)/p(n-1, k)) for n > 2, where p(n, k) = log(n!) / log((n - floor(n/2^k))!).",
   "id": "A088660",
   "mentions": [
     "A088487",

@@ -1,0 +1,20 @@
+{
+  "description": "Maximum number of nonzero terms in the expansion of 1 - Product_{uv} (1 - x_u*x_v) reduced modulo x_i^2 = x_i, where the product is over the edges uv of G and the maximum is over all planar graphs G on n vertices.",
+  "id": "A403499",
+  "mentions": [
+    "A005470",
+    "A400076",
+    "A400077",
+    "A402716"
+  ],
+  "tags": [
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 13,
+    "source": "oeis-entry"
+  }
+}

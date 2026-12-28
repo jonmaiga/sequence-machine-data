@@ -1,5 +1,5 @@
 {
-  "description": "The (Mahler-Popken) complexity of n: minimal number of 1's required to build n using + and *.",
+  "description": "The (Mahler-Popken) complexity of n: minimum number of 1's required to build n using + and *.",
   "id": "A005245",
   "mentions": [
     "A000792",

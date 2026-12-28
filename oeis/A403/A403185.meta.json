@@ -1,0 +1,21 @@
+{
+  "description": "Greatest prime factor of (5^n - 2^n)/3.",
+  "id": "A403185",
+  "mentions": [
+    "A006530",
+    "A016127",
+    "A398834",
+    "A403182",
+    "A403184",
+    "A493183"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 2,
+    "size": 31,
+    "source": "joeis"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "description": "Maximal digit value used when n is written in primorial base (cf. A049345).",
+  "description": "Maximum digit value used when n is written in primorial base (cf. A049345).",
   "id": "A328114",
   "mentions": [
     "A000040",

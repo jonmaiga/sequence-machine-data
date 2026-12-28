@@ -1,5 +1,5 @@
 {
-  "description": "a(n) is the minimal determinant of an n X n Hankel matrix using the integers 1 to 2*n - 1.",
+  "description": "a(n) is the minimum determinant of an n X n Hankel matrix using the integers 1 to 2*n - 1.",
   "id": "A368351",
   "mentions": [
     "A350931",

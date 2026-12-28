@@ -1,5 +1,5 @@
 {
-  "description": "Number of ascent sequences of length n with the maximal number of descents.",
+  "description": "Number of ascent sequences of length n with the maximum number of descents.",
   "id": "A241881",
   "mentions": [
     "A000217",

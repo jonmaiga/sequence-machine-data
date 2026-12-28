@@ -2,10 +2,14 @@
   "description": "Number of connected functions on n labeled nodes.",
   "id": "A001865",
   "mentions": [
+    "A000169",
     "A000435",
     "A001863",
+    "A003028",
     "A060281",
-    "A063169"
+    "A063169",
+    "A403294",
+    "A403295"
   ],
   "tags": [
     "easy",

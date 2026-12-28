@@ -1,5 +1,5 @@
 {
-  "description": "E.g.f. A(x) satisfies: A(A(x)) = x*A'(x) with A(0)=0, A'(0)=1.",
+  "description": "E.g.f. A(x) satisfies: A(A(x)) = x*A'(x) with A(0)=0, A'(0)=1, A''(0)=2.",
   "id": "A179420",
   "mentions": [
     "A179320",

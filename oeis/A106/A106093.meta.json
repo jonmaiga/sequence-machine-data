@@ -1,5 +1,5 @@
 {
-  "description": "Primes with maximal digit = 9.",
+  "description": "Primes with maximum digit = 9.",
   "id": "A106093",
   "mentions": [
     "A062679",

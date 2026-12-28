@@ -1,0 +1,16 @@
+{
+  "description": "Number of parenthesis strings S of length n for which there exist (infinitely many) nonempty parenthesis strings Z such that the concatenation of S and Z represents a tree of the type counted by A401442.",
+  "id": "A400060",
+  "mentions": [
+    "A401442"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 38,
+    "source": "joeis"
+  }
+}

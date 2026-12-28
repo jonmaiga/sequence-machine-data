@@ -33,12 +33,11 @@
     "A384391"
   ],
   "tags": [
-    "more",
     "nonn"
   ],
   "terms": {
     "offset": 0,
-    "size": 31,
-    "source": "oeis-entry"
+    "size": 50,
+    "source": "joeis"
   }
 }

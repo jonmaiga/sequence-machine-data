@@ -19,26 +19,27 @@ import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
-import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
+import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
-import Seq.B000.C032
-import Seq.B000.C036
+import Seq.B000.C033
+import Seq.B000.C037
 import Seq.B000.C038
-import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C043
 import Seq.B000.C046
 import Seq.B000.C047
+import Seq.B000.C048
 import Seq.B000.C050
+import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -57,6 +58,7 @@ import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B002.C006
 import Seq.B002.C007
+import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
@@ -66,6 +68,7 @@ import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C003
 import Seq.B005.C000
+import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B006.C001
 import Seq.B007.C000
@@ -79,11 +82,11 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
-import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C013
+import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -810,6 +813,21 @@ end
 
 end A258409.P10149420316532453581
 
+/-! ## A258409.P6441458009612838056
+
+`A328167(A064988(n+2))`
+-/
+
+namespace A258409.P6441458009612838056
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A328167 (A064988 (n + 2)).toNat
+
+end
+
+end A258409.P6441458009612838056
+
 /-! ## A258409.P4964590244346647499
 
 `∑[Δ[A020639(A182816(n+1)*(n+1))-n]+1]`
@@ -905,21 +923,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A258409.P721837702710039238
-
-/-! ## A258409.P9368529805227207644
-
-`A063994(A182816(A003557((n+2)²)))`
--/
-
-namespace A258409.P9368529805227207644
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A063994 (A182816 (A003557 ((n + 2) ^ 2)).toNat).toNat
-
-end
-
-end A258409.P9368529805227207644
 
 /-!
 # A258410: Nonnegative integers with an equal number of occurrences of all digits in bijective base-2 numeration.
@@ -1467,6 +1470,35 @@ namespace A258410
 /-- `eq[1, A145037(A028310(n)+1)]` -/
 def P4489478432407924515.Spec : Prop :=
   ∀ n, (P4489478432407924515.a n : ℤ) = A258410 (n + 1)
+
+end A258410
+
+/-! ## A258410.P2162675970430128597
+
+`eq[A103517(n), A143146(n+1)]`
+-/
+
+namespace A258410.P2162675970430128597
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A103517 n
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A143146 (n + 1)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
+
+end
+
+end A258410.P2162675970430128597
+
+namespace A258410
+
+/-- `eq[A103517(n), A143146(n+1)]` -/
+def P2162675970430128597.Spec : Prop :=
+  ∀ n, (P2162675970430128597.a n : ℤ) = A258410 (n + 1)
 
 end A258410
 
@@ -2749,7 +2781,7 @@ def P8843379960432932397.Spec : Prop :=
 end A258431
 
 /-!
-# A258432: Smallest number m such that A062234(m) = A062234(m-1+k) for k = 1..A258383(n).
+# A258432: Starting indices of the maximal runs of equal values in A062234.
 
 The programs for A258432, the canonical program `A258432.P1925736009495065899` is in `Seq.B005.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A258432 has offset 1).
 
@@ -5943,24 +5975,6 @@ end
 
 end A258466.P4852785374799600513
 
-/-! ## A258466.P16503751817321339333
-
-`A144554(∑[A061978(3*n+1)]%2+2*n)`
--/
-
-namespace A258466.P16503751817321339333
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A061978 (3 * n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A144554 (Int.tmod (∑ j ∈ Finset.range (n + 1), f1 j) 2 + (2 * n : ℤ)).toNat
-
-end
-
-end A258466.P16503751817321339333
-
 /-!
 # A258467: Number of partitions of 2n into parts of exactly n sorts which are introduced in ascending order.
 
@@ -6286,7 +6300,7 @@ def P6329478796096318631.Spec : Prop :=
 end A258468
 
 /-!
-# A258469: Numbers m such that A062234(m) != A062234(m+1).
+# A258469: Indices of terms belonging to runs of length 1 in A062234.
 
 The programs for A258469, the canonical program `A258469.P13825212742255435643` is in `Seq.B006.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A258469 has offset 1).
 
@@ -6774,6 +6788,21 @@ end
 
 end A258477.P9826172288447214662
 
+/-! ## A258477.P6129530636053563312
+
+`A004151(A320755(n))`
+-/
+
+namespace A258477.P6129530636053563312
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004151 (A320755 n).toNat
+
+end
+
+end A258477.P6129530636053563312
+
 /-!
 # A258478: Number of partitions of n into two sorts of parts having exactly 8 parts of the second sort.
 
@@ -6794,6 +6823,36 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A258478.P18094785303859211285
+
+/-! ## A258478.P8168512571435434817
+
+`A316437(A320756(n))`
+-/
+
+namespace A258478.P8168512571435434817
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A316437 (A320756 n).toNat
+
+end
+
+end A258478.P8168512571435434817
+
+/-! ## A258478.P669590197120702394
+
+`A175068(A320756(n))`
+-/
+
+namespace A258478.P669590197120702394
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A175068 (A320756 n).toNat
+
+end
+
+end A258478.P669590197120702394
 
 /-!
 # A258479: Number of partitions of n into two sorts of parts having exactly 9 parts of the second sort.

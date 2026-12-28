@@ -1,0 +1,20 @@
+{
+  "description": "Number of lattice points after n rounds, starting with (0,0), (1,0), (2,0), (0,1), (1,1), where each round adds the orthocenter of every triangle formed by points present at the start of that round whenever both coordinates of the orthocenter are integers.",
+  "id": "A400020",
+  "mentions": [
+    "A000129",
+    "A115098",
+    "A402508"
+  ],
+  "tags": [
+    "formulas",
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 6,
+    "source": "oeis-entry"
+  }
+}

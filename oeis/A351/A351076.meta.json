@@ -1,5 +1,5 @@
 {
-  "description": "Numbers k such that the maximal exponent in the prime factorization of A327860(k) is greater than or equal to A051903(k), the maximal exponent in the prime factorization of k.",
+  "description": "Numbers k such that the maximum exponent in the prime factorization of A327860(k) is greater than or equal to A051903(k), the maximum exponent in the prime factorization of k.",
   "id": "A351076",
   "mentions": [
     "A003415",

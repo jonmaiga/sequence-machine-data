@@ -3,12 +3,13 @@
   "id": "A379848",
   "mentions": [],
   "tags": [
-    "more",
+    "easy",
+    "formulas",
     "nonn"
   ],
   "terms": {
     "offset": 1,
-    "size": 6,
+    "size": 21,
     "source": "oeis-entry"
   }
 }

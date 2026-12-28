@@ -1,5 +1,5 @@
 {
-  "description": "Minimal exponent in prime factorization of n.",
+  "description": "Minimum exponent in the prime factorization of n.",
   "id": "A051904",
   "mentions": [
     "A000961",

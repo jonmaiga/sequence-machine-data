@@ -1,0 +1,25 @@
+{
+  "description": "Nonsquarefree numbers that have no p^p-factors and whose least prime factor appears with multiplicity 1.",
+  "id": "A402599",
+  "mentions": [
+    "A013929",
+    "A048103",
+    "A126706",
+    "A247180",
+    "A276086",
+    "A332785",
+    "A371083",
+    "A392611",
+    "A400801",
+    "A402597",
+    "A402797"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 62,
+    "source": "oeis-bfile"
+  }
+}

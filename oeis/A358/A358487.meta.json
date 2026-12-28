@@ -1,5 +1,5 @@
 {
-  "description": "a(n) is the maximal permanent of an n X n matrix using the integers 0 to n^2 - 1.",
+  "description": "a(n) is the maximum permanent of an n X n matrix using the integers 0 to n^2 - 1.",
   "id": "A358487",
   "mentions": [
     "A350566",

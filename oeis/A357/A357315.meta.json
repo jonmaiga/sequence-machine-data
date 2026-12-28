@@ -8,11 +8,13 @@
     "A281192"
   ],
   "tags": [
+    "fini",
+    "full",
     "nonn"
   ],
   "terms": {
     "offset": 1,
     "size": 69,
-    "source": "oeis-bfile"
+    "source": "oeis-entry"
   }
 }

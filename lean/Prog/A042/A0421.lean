@@ -9,19 +9,21 @@ import Seq.B000.C007
 import Seq.B000.C008
 import Seq.B000.C009
 import Seq.B000.C011
+import Seq.B000.C012
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
+import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C025
+import Seq.B000.C026
 import Seq.B000.C027
-import Seq.B000.C038
+import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C042
 import Seq.B000.C045
-import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C005
@@ -44,9 +46,10 @@ import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C005
-import Seq.Opaque.C007
 import Seq.Opaque.C008
+import Seq.Opaque.C010
 import Seq.Opaque.C011
+import Seq.Opaque.C012
 import Seq.Opaque.C014
 import Seq.Opaque.C016
 import Seq.Opaque.C018
@@ -2860,6 +2863,21 @@ end
 
 end A042162.P3673787849575019749
 
+/-! ## A042162.P9815282833686288766
+
+`A184528(A041808(n))`
+-/
+
+namespace A042162.P9815282833686288766
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A184528 (A041808 n).toNat
+
+end
+
+end A042162.P9815282833686288766
+
 /-!
 # A042163: Denominators of continued fraction convergents to sqrt(606).
 
@@ -2880,21 +2898,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1] fun n a =>
 end
 
 end A042163.P4685707713048939759
-
-/-! ## A042163.P2026900338690207211
-
-`A143694(A137402(n))`
--/
-
-namespace A042163.P2026900338690207211
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A143694 (A137402 n).toNat
-
-end
-
-end A042163.P2026900338690207211
 
 /-! ## A042163.P1472625247953371478
 
@@ -2917,23 +2920,20 @@ end A042163.P1472625247953371478
 The programs for A042171, there is no canonical definition to state claims against.
 -/
 
-/-! ## A042171.P5290941907817249527
+/-! ## A042171.P10410043662264425234
 
-`A209007(∑[9*n]+1)+24*C(n, 4)`
+`A224985(A055094(n+2))`
 -/
 
-namespace A042171.P5290941907817249527
+namespace A042171.P10410043662264425234
 noncomputable section
 
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  9 * n
-
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A209007 (∑ j ∈ Finset.range (n + 1), f1 j + 1) + (24 * Nat.choose n 4 : ℤ)
+  A224985 (A055094 (n + 2)).toNat
 
 end
 
-end A042171.P5290941907817249527
+end A042171.P10410043662264425234
 
 /-!
 # A042173: Denominators of continued fraction convergents to sqrt(611).

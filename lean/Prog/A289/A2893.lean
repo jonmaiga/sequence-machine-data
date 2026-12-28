@@ -12,6 +12,7 @@ import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
+import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
@@ -23,13 +24,9 @@ import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C026
 import Seq.B000.C027
-import Seq.B000.C028
 import Seq.B000.C029
-import Seq.B000.C032
 import Seq.B000.C033
-import Seq.B000.C036
 import Seq.B000.C037
-import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C042
 import Seq.B000.C043
@@ -42,7 +39,6 @@ import Seq.B001.C004
 import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
-import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B001.C014
@@ -77,10 +73,10 @@ import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
+import Seq.Opaque.C007
 import Seq.Opaque.C008
-import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C011
+import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -634,27 +630,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A289316.P1911927528134332740
-
-/-!
-# A289317: The number of upper-triangular matrices whose nonzero entries are positive odd numbers summing to n and each row and each column contains a nonzero entry.
-
-The programs for A289317, there is no canonical definition to state claims against.
--/
-
-/-! ## A289317.P10871052168258540978
-
-`or(A193899(A004148(n)), A202846(n))`
--/
-
-namespace A289317.P10871052168258540978
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (A193899 (A004148 n).toNat) (A202846 n)
-
-end
-
-end A289317.P10871052168258540978
 
 /-!
 # A289320: a(n) = A289310(n)^2 + A289311(n)^2.
@@ -2472,6 +2447,48 @@ end
 
 end A289351.P489709855026757948
 
+/-! ## A289351.P15527580873309033591
+
+`eq[A045887(n), A066035(n)]`
+-/
+
+namespace A289351.P15527580873309033591
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A045887 n
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A066035 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
+
+end
+
+end A289351.P15527580873309033591
+
+/-! ## A289351.P7772376157792311862
+
+`eq[A066035(n), A342845(n)]`
+-/
+
+namespace A289351.P7772376157792311862
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A066035 n
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A342845 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
+
+end
+
+end A289351.P7772376157792311862
+
 /-! ## A289351.P15497919570342857933
 
 `eq[A107598(n), A317311(n)]`
@@ -2492,6 +2509,27 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A289351.P15497919570342857933
+
+/-! ## A289351.P7143854293307028325
+
+`eq[A034427(n+1), A045887(n)]`
+-/
+
+namespace A289351.P7143854293307028325
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A034427 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A045887 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
+
+end
+
+end A289351.P7143854293307028325
 
 /-!
 # A289353: Primes p such that (p,p+4) is a pair of cousin primes and p == 7 (mod 10).
@@ -3164,34 +3202,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A289354.P15666251540418744501
-
-/-!
-# A289355: Complement of A229289.
-
-The programs for A289355, there is no canonical definition to state claims against.
--/
-
-/-! ## A289355.P15385994218782702340
-
-`∩[A040136(n+1), A166110(n+1)]`
--/
-
-namespace A289355.P15385994218782702340
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A040136 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A166110 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A289355.P15385994218782702340
 
 /-!
 # A289356: Least number k such that n^2 + n + k is prime.
@@ -7017,21 +7027,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A289398.P10088446985103832373
-
-/-! ## A289398.P2751392593864433166
-
-`A097450(7*(n+1))`
--/
-
-namespace A289398.P2751392593864433166
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A097450 (7 * (n + 1))
-
-end
-
-end A289398.P2751392593864433166
 
 /-!
 # A289399: Total path length of the complete ternary tree of height n.

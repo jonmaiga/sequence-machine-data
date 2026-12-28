@@ -1,0 +1,19 @@
+{
+  "description": "Decimal expansion of sqrt(4*sqrt(6*sqrt(8*sqrt(9*sqrt(10*...))))), the multiplicative nested radical of the composite numbers.",
+  "id": "A397585",
+  "mentions": [
+    "A002808",
+    "A112302",
+    "A171759"
+  ],
+  "tags": [
+    "cons",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 88,
+    "source": "oeis-bfile"
+  }
+}

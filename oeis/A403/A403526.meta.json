@@ -1,0 +1,21 @@
+{
+  "description": "Number of faces on the smallest fair die whose roll has the distribution of the number of black balls after n draws from an urn that starts with one black ball and replaces each ball drawn by two of the opposite color.",
+  "id": "A403526",
+  "mentions": [
+    "A003627",
+    "A104133",
+    "A104134",
+    "A335181",
+    "A403527"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 29,
+    "source": "oeis-bfile"
+  }
+}

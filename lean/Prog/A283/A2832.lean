@@ -24,21 +24,19 @@ import Seq.B000.C025
 import Seq.B000.C028
 import Seq.B000.C033
 import Seq.B000.C040
-import Seq.B000.C042
 import Seq.B000.C043
+import Seq.B000.C044
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C005
-import Seq.B001.C006
-import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C010
 import Seq.B001.C011
-import Seq.B001.C012
 import Seq.B001.C013
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -82,8 +80,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
-import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind_references
@@ -178,21 +174,6 @@ end
 
 end A283203.P11489481330754963482
 
-/-! ## A283203.P4889370521283041742
-
-`2*A371172(C(2*row(n), 2*col(n)))`
--/
-
-namespace A283203.P4889370521283041742
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  2 * A371172 (Nat.choose (2 * SequenceMachineLib.triRow n) (2 * SequenceMachineLib.triCol n))
-
-end
-
-end A283203.P4889370521283041742
-
 /-! ## A283203.P1532100847052698348
 
 `A025666(A022177(n))`
@@ -237,6 +218,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A283203.P3381979507163666758
+
+/-! ## A283203.P7501876048170306358
+
+`A144529(A056939(n))`
+-/
+
+namespace A283203.P7501876048170306358
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A144529 (A056939 n).toNat
+
+end
+
+end A283203.P7501876048170306358
 
 /-!
 # A283204: Numbers of the form x^2 + y^2 with x and y integers such that x + 2*y is a square.
@@ -2412,27 +2408,6 @@ end
 end A283223.P10539988521278213273
 
 /-!
-# A283224: Expansion of exp( Sum_{n>=1} sigma_2(2*n)*x^n/n ) in powers of x.
-
-The programs for A283224, there is no canonical definition to state claims against.
--/
-
-/-! ## A283224.P9510565747593977591
-
-`A367210(A381993(2*n+1)+n+1)`
--/
-
-namespace A283224.P9510565747593977591
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A367210 (A381993 (2 * n + 1) + (n + 1 : ℤ)).toNat
-
-end
-
-end A283224.P9510565747593977591
-
-/-!
 # A283225: Primes prime(k) such that prime(k)^2 mod prime(k+2) is different from prime(k+2)^2 mod prime(k).
 
 The programs for A283225, there is no canonical definition to state claims against.
@@ -2480,20 +2455,20 @@ end
 
 end A283225.P7457488409585510893
 
-/-! ## A283225.P7901413547379223976
+/-! ## A283225.P17095353993976342692
 
-`A300271(A223036(n+1))`
+`A334990(A223036(n+1))`
 -/
 
-namespace A283225.P7901413547379223976
+namespace A283225.P17095353993976342692
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A300271 (A223036 (n + 1)).toNat
+  A334990 (A223036 (n + 1)).toNat
 
 end
 
-end A283225.P7901413547379223976
+end A283225.P17095353993976342692
 
 /-! ## A283225.P6409825326264121674
 
@@ -2707,21 +2682,6 @@ end A283231.P16591074481102857366
 
 The programs for A283232, there is no canonical definition to state claims against.
 -/
-
-/-! ## A283232.P11093358218913732471
-
-`A374767(A283522(n+1)+1)`
--/
-
-namespace A283232.P11093358218913732471
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A374767 (A283522 (n + 1) + 1).toNat
-
-end
-
-end A283232.P11093358218913732471
 
 /-! ## A283232.P3459099644875694865
 
@@ -5979,21 +5939,6 @@ end A283281.P7003426134303257396
 The programs for A283282, there is no canonical definition to state claims against.
 -/
 
-/-! ## A283282.P2607548897859665831
-
-`A322554(A134346(n)+1)`
--/
-
-namespace A283282.P2607548897859665831
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A322554 (A134346 n + 1).toNat
-
-end
-
-end A283282.P2607548897859665831
-
 /-! ## A283282.P16474922998239876463
 
 `A225687(A229320(n+1)-n)`
@@ -6027,46 +5972,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A283282.P8506586483298235939
-
-/-! ## A283282.P5542166829363811941
-
-`A219027(A154335(n))+∏[char[∑[n]]+1]`
--/
-
-namespace A283282.P5542166829363811941
-noncomputable section
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f3 j
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (if ∃ j, f2 j = n then 1 else 0) + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A219027 (A154335 n).toNat + ((∏ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ)
-
-end
-
-end A283282.P5542166829363811941
-
-/-! ## A283282.P13824081091518974095
-
-`A194445(A347940(n))+A137688(n)`
--/
-
-namespace A283282.P13824081091518974095
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A194445 (A347940 n).toNat + A137688 n
-
-end
-
-end A283282.P13824081091518974095
 
 /-!
 # A283283: Binary representation of the x-axis, from the left edge to the origin, of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 609", based on the 5-celled von Neumann neighborhood.
@@ -7265,21 +7170,6 @@ end A283296.P17458128826138342874
 
 The programs for A283297, there is no canonical definition to state claims against.
 -/
-
-/-! ## A283297.P4729299169668638002
-
-`A000196(A000408(n+1)-A147602(n))`
--/
-
-namespace A283297.P4729299169668638002
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000196 (A000408 (n + 1) - A147602 n).toNat
-
-end
-
-end A283297.P4729299169668638002
 
 /-! ## A283297.P12306124451058390406
 

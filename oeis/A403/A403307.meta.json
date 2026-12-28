@@ -1,0 +1,20 @@
+{
+  "description": "Number of mountain-valley assignments of the creases of a 2 X n map that fold flat.",
+  "id": "A403307",
+  "mentions": [
+    "A000136",
+    "A001415",
+    "A001416",
+    "A001418"
+  ],
+  "tags": [
+    "formulas",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 12,
+    "source": "oeis-entry"
+  }
+}

@@ -34,6 +34,7 @@ import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
+import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C045
@@ -98,7 +99,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.floor_residues_references
@@ -4560,27 +4560,6 @@ end
 end A097435.P10450578844953882480
 
 /-!
-# A097436: Value of C in y = x^2+7x+C such that y is prime for all x = 0 to 4.
-
-The programs for A097436, there is no canonical definition to state claims against.
--/
-
-/-! ## A097436.P8691843769916029763
-
-`A383513(A360680(n+1)+4)-1`
--/
-
-namespace A097436.P8691843769916029763
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A383513 (A360680 (n + 1) + 4).toNat - 1
-
-end
-
-end A097436.P8691843769916029763
-
-/-!
 # A097437: Value of C in y = x^2 + 9x + C such that y is prime for all x = 0 to 5.
 
 The programs for A097437, there is no canonical definition to state claims against.
@@ -4600,30 +4579,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A097437.P410142017960109278
-
-/-!
-# A097438: a(n) = Sum_{k|n} a(k) a(n-k) for n >= 2, a(0)=0, a(1)=1.
-
-The programs for A097438, there is no canonical definition to state claims against.
--/
-
-/-! ## A097438.P11995038152590536325
-
-`A340693(A240690(n+1))%record[A220517(n+1)]`
--/
-
-namespace A097438.P11995038152590536325
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A220517 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A340693 (A240690 (n + 1)).toNat) (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n))
-
-end
-
-end A097438.P11995038152590536325
 
 /-!
 # A097442: Integer part of the area of consecutive prime sided isosceles triangles.
@@ -6953,6 +6908,32 @@ def P7700457836014243954.Spec : Prop :=
 
 end A097454
 
+/-! ## A097454.P1748069257575414637
+
+`∑[A167482(n+1)-(n+1)]`
+-/
+
+namespace A097454.P1748069257575414637
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A167482 (n + 1) - (n + 1 : ℤ)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A097454.P1748069257575414637
+
+namespace A097454
+
+/-- `∑[A167482(n+1)-(n+1)]` -/
+def P1748069257575414637.Spec : Prop :=
+  ∀ n, P1748069257575414637.a n = A097454 (n + 1)
+
+end A097454
+
 /-! ## A097454.P12330385739867455927
 
 `∑[n+1-A175028(n+1)]`
@@ -7058,40 +7039,6 @@ namespace A097454
 /-- `∑[(-1)^C(2, A000005(n+1))]` -/
 def P2104687401608836638.Spec : Prop :=
   ∀ n, P2104687401608836638.a n = A097454 (n + 1)
-
-end A097454
-
-/-! ## A097454.P13522740010351049433
-
-`∑[2*char[comp[A000040(n+1)-1]]-1]`
--/
-
-namespace A097454.P13522740010351049433
-noncomputable section
-
-def f3 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000040 (n + 1) - 1
-
-open Classical in
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f3 j ≠ (x : ℤ)) n
-
-open Classical in
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((2 * (if ∃ j, f2 j = n then 1 else 0) : ℕ) : ℤ) - 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A097454.P13522740010351049433
-
-namespace A097454
-
-/-- `∑[2*char[comp[A000040(n+1)-1]]-1]` -/
-def P13522740010351049433.Spec : Prop :=
-  ∀ n, P13522740010351049433.a n = A097454 (n + 1)
 
 end A097454
 
@@ -9456,7 +9403,7 @@ def P14790300311281933636.Spec : Prop :=
 end A097472
 
 /-!
-# A097475: Numbers n such that n^12 - n^6 + 1 is prime.
+# A097475: Numbers k such that k^12 - k^6 + 1 is prime.
 
 The programs for A097475, there is no canonical definition to state claims against.
 -/
@@ -10830,27 +10777,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A097483.P10135362149089749458
-
-/-!
-# A097484: Write the odd positive integers on labels in numerical order, forming an infinite sequence L. Consider the succession of single digits of L: 1 3 5 7 9 1 1 1 3 1 5 1 7 1 9 2 1 2 3 2 5 2 7 2 9 3 1 ... (A031312). This sequence is a derangement of L that produces the same succession of digits, subject to the constraint that the smallest unused label must be used that does not lead to a contradiction.
-
-The programs for A097484, there is no canonical definition to state claims against.
--/
-
-/-! ## A097484.P9876309489650079279
-
-`A113139(A046682(2*n)+A026424(n+1))`
--/
-
-namespace A097484.P9876309489650079279
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A113139 (A046682 (2 * n) + A026424 (n + 1)).toNat
-
-end
-
-end A097484.P9876309489650079279
 
 /-!
 # A097486: A relationship between Pi and the Mandelbrot set. a(n) = number of iterations of z^2 + c that c-values -0.75 + x*i go through before escaping, where x = 10^(-n). Lim_{n->inf} a(n) * x = Pi.

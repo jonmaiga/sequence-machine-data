@@ -1,0 +1,23 @@
+{
+  "description": "Number of numbers k < n not dividing n such that n/gcd(n,k) is divisible by a square > 1.",
+  "id": "A402957",
+  "mentions": [
+    "A000005",
+    "A000010",
+    "A007947",
+    "A008683",
+    "A034444",
+    "A048105",
+    "A066503"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 91,
+    "source": "joeis"
+  }
+}

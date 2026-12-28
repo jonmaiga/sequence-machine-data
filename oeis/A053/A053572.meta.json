@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of spanning trees in a planar graph with n nodes.",
+  "description": "Maximum number of spanning trees in a planar graph with n nodes.",
   "id": "A053572",
   "mentions": [],
   "tags": [

@@ -1,0 +1,18 @@
+{
+  "description": "Expansion of Sum_{n>=0} q^(2*(2*n+2)) * Product_{j>=1} ((1 - q^(2*n+2*j+2))*(1 - q^(2*n+2*j+4)) / (1 - q^(2*n+2*j+1))^2).",
+  "id": "A403302",
+  "mentions": [
+    "A000005",
+    "A008441",
+    "A403207"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 4,
+    "size": 78,
+    "source": "joeis"
+  }
+}

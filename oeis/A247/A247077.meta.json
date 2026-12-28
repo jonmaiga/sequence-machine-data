@@ -8,13 +8,12 @@
     "A247078"
   ],
   "tags": [
-    "bref",
     "more",
     "nonn"
   ],
   "terms": {
     "offset": 1,
-    "size": 3,
+    "size": 8,
     "source": "oeis-entry"
   }
 }

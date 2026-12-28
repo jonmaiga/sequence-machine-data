@@ -20,9 +20,9 @@ import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
-import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
+import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
@@ -31,10 +31,11 @@ import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
-import Seq.B000.C035
+import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
-import Seq.B000.C040
+import Seq.B000.C039
+import Seq.B000.C041
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B001.C000
@@ -47,19 +48,19 @@ import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
+import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C003
-import Seq.B002.C004
 import Seq.B002.C005
-import Seq.B002.C006
 import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C003
+import Seq.B003.C004
 import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C001
@@ -3883,21 +3884,6 @@ end
 
 end A194822.P11878046448865124466
 
-/-! ## A194822.P7480299750418729456
-
-`A353627(2*n+5)+A281007(A028364(n))`
--/
-
-namespace A194822.P7480299750418729456
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A353627 (2 * n + 5) + A281007 (A028364 n).toNat
-
-end
-
-end A194822.P7480299750418729456
-
 /-!
 # A194823: a(n) = 2+floor(Sum_{k=1..n} <((-1)^k)*k*e>), where < > = fractional part.
 
@@ -3964,20 +3950,20 @@ end
 
 end A194823.P7846248046163690669
 
-/-! ## A194823.P7174897696016315310
+/-! ## A194823.P17775278525685680792
 
-`A143331(A281881(n+1))`
+`A111620(A271506(n+1))`
 -/
 
-namespace A194823.P7174897696016315310
+namespace A194823.P17775278525685680792
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A143331 (A281881 (n + 1)).toNat
+  A111620 (A271506 (n + 1)).toNat
 
 end
 
-end A194823.P7174897696016315310
+end A194823.P17775278525685680792
 
 /-!
 # A194824: a(n) = 2+floor(Sum_{k=1..n} <((-1)^k)*k*sqrt(3)>), where < > = fractional part.
@@ -4044,21 +4030,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A194824.P2230250330462313665
-
-/-! ## A194824.P15810783068868583032
-
-`A351014(A350559(n+1)+A224418(n+1))`
--/
-
-namespace A194824.P15810783068868583032
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A351014 (A350559 (n + 1) + A224418 (n + 1)).toNat
-
-end
-
-end A194824.P15810783068868583032
 
 /-!
 # A194825: Digital roots of the nonzero 9-gonal (nonagonal) numbers.
@@ -6052,6 +6023,21 @@ end
 
 end A194838.P9827883539585862531
 
+/-! ## A194838.P8266568024475260581
+
+`A194871(A194872(A194840(A194873(A194872(n+1)))))`
+-/
+
+namespace A194838.P8266568024475260581
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A194871 (A194872 (A194840 (A194873 (A194872 (n + 1)).toNat).toNat).toNat).toNat
+
+end
+
+end A194838.P8266568024475260581
+
 /-! ## A194838.P3305502853737714241
 
 `A194896(A194897(A194840(A194897(A194898(n+1)))))`
@@ -6711,6 +6697,51 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A194841.P17160177560230852610
+
+/-! ## A194841.P7857373532510537290
+
+`gcd(A081125(n), A194911(n+1))`
+-/
+
+namespace A194841.P7857373532510537290
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A081125 n) (A194911 (n + 1))
+
+end
+
+end A194841.P7857373532510537290
+
+/-! ## A194841.P981952082856266419
+
+`and(A058000(n+1), A194911(n+1))`
+-/
+
+namespace A194841.P981952082856266419
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A058000 (n + 1)) (A194911 (n + 1))
+
+end
+
+end A194841.P981952082856266419
+
+/-! ## A194841.P14442435461137851700
+
+`A194911(n+1)%A002189(n)`
+-/
+
+namespace A194841.P14442435461137851700
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A194911 (n + 1)) (A002189 n)
+
+end
+
+end A194841.P14442435461137851700
 
 /-!
 # A194842: Rectangular array, by antidiagonals: row n gives the positions of n in the fractal sequence A194841; an interspersion.
@@ -8510,6 +8541,33 @@ theorem P15305786098170671137.correct : P15305786098170671137.Spec := by
 
 end A194848
 
+/-! ## A194848.P6728409560091538804
+
+`A194847(n)-A345116(n+1)`
+-/
+
+namespace A194848.P6728409560091538804
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A194847 n - A345116 (n + 1)
+
+end
+
+end A194848.P6728409560091538804
+
+namespace A194848
+
+/-- `A194847(n)-A345116(n+1)` -/
+def P6728409560091538804.Spec : Prop :=
+  ∀ n, P6728409560091538804.a n = A194848 n
+
+/-- Found by the tactic `unfold_references`. -/
+theorem P6728409560091538804.correct : P6728409560091538804.Spec := by
+  sequence_tactic Tactics.unfold_references [A194848] [A194848.P6728409560091538804.a, A194848.P4641627590667546157.a] [A056557, A056557.P17486820174551382648.a, A194847, A194847.P15779347047936523882.a, A345116, A345116.P13974138621868571079.a, A000292, A000292.P18322089543142633594.a, A003056, A003056.P5318256527314048597.a, A056556, A056556.P11335361665985267770.f1, A056556.P11335361665985267770.a, A056559, A056559.P3524647608024188451.a, A023533, A023533.P16553737014273247425.a, A014306, A014306.P10618753585715922645.f2, A014306.P10618753585715922645.f1, A014306.P10618753585715922645.a] {features := ["choose", "sqrt"]}
+
+end A194848
+
 /-! ## A194848.P5392997609041928865
 
 `A056557(comp[∑[col(n)]])`
@@ -9014,6 +9072,24 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A194852.P8340613158671563924
+
+/-! ## A194852.P457475418168625775
+
+`Δ[A056811((n+1)^3)]`
+-/
+
+namespace A194852.P457475418168625775
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A056811 ((n + 1) ^ 3)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (n + 1) - f1 n
+
+end
+
+end A194852.P457475418168625775
 
 /-!
 # A194855: Numbers n such that phi(n) divides Sum_{k=1..n} phi(k).
@@ -11857,6 +11933,21 @@ end
 
 end A194871.P4162860468952947391
 
+/-! ## A194871.P6267862490870630516
+
+`and(A141311(n+1), A194899(n+1))`
+-/
+
+namespace A194871.P6267862490870630516
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A141311 (n + 1)) (A194899 (n + 1))
+
+end
+
+end A194871.P6267862490870630516
+
 /-!
 # A194872: Rectangular array, by antidiagonals: row n gives the positions of n in the fractal sequence A194871; an interspersion.
 
@@ -13057,6 +13148,21 @@ end
 
 end A194877.P5401125925891043554
 
+/-! ## A194877.P4353049639243847312
+
+`A194980(n+1)+A194879(n+1)-A194982(n+1)`
+-/
+
+namespace A194877.P4353049639243847312
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A194980 (n + 1) + A194879 (n + 1) - A194982 (n + 1)
+
+end
+
+end A194877.P4353049639243847312
+
 /-! ## A194877.P12344273129825673303
 
 `A194896(∑[char[∑[n]]]²-n)`
@@ -13096,21 +13202,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A194877.P18101965521255289043
-
-/-! ## A194877.P4353049639243847312
-
-`A194980(n+1)+A194879(n+1)-A194982(n+1)`
--/
-
-namespace A194877.P4353049639243847312
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A194980 (n + 1) + A194879 (n + 1) - A194982 (n + 1)
-
-end
-
-end A194877.P4353049639243847312
 
 /-!
 # A194878: Rectangular array, by antidiagonals: row n gives the positions of n in the fractal sequence A194877; an interspersion.

@@ -1,5 +1,5 @@
 {
-  "description": "Decimal expansion of solution to x^(9^x)=9.",
+  "description": "Decimal expansion of solution to x^(9^x) = 9.",
   "id": "A104757",
   "mentions": [
     "A103561",

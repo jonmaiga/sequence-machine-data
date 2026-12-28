@@ -1,0 +1,18 @@
+{
+  "description": "Odd primitive nondeficient numbers k that have an exact prime power factor p^alpha || k that satisfies alpha+1 = tau(k/p^alpha) where tau is the number of divisors function.",
+  "id": "A403647",
+  "mentions": [
+    "A000005",
+    "A006038"
+  ],
+  "tags": [
+    "bref",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 3,
+    "source": "oeis-entry"
+  }
+}

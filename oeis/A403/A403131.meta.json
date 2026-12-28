@@ -1,0 +1,21 @@
+{
+  "description": "Indices k such that prime(k) + 5 is a square.",
+  "id": "A403131",
+  "mentions": [
+    "A000040",
+    "A000720",
+    "A028876",
+    "A028877",
+    "A401413",
+    "A401414"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 51,
+    "source": "oeis-bfile"
+  }
+}

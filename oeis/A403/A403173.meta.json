@@ -1,0 +1,23 @@
+{
+  "description": "Maximum number of consecutive composite integers in the n-th prime gap whose product is prime-complete, or 0 if no such product exists.",
+  "id": "A403173",
+  "mentions": [
+    "A000040",
+    "A001223",
+    "A055932",
+    "A141399",
+    "A164798",
+    "A164799",
+    "A385631",
+    "A392163"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 100,
+    "source": "oeis-bfile"
+  }
+}

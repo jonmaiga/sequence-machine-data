@@ -1,0 +1,22 @@
+{
+  "description": "Sprague-Grundy value of a single heap of size n in the game where a move splits a heap into two unequal positive heaps whose sizes are not currently present.",
+  "id": "A402518",
+  "mentions": [
+    "A000009",
+    "A002188",
+    "A003056",
+    "A057211",
+    "A348850",
+    "A348851",
+    "A402517"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 100,
+    "source": "oeis-bfile"
+  }
+}

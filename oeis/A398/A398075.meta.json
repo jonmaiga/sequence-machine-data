@@ -1,5 +1,5 @@
 {
-  "description": "Number of nonisomorphic n X n symmetric nonnegative integer matrices with each row sum nonzero and at most n, under row and column permutations.",
+  "description": "Number of equivalence classes of n X n nonnegative integer matrices with each row sum nonzero and at most n that are invariant under transposition, where equivalence is under independent row and column permutations.",
   "id": "A398075",
   "mentions": [
     "A397931",
@@ -7,6 +7,7 @@
     "A398100"
   ],
   "tags": [
+    "more",
     "nonn"
   ],
   "terms": {

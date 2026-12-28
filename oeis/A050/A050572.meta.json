@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that 93*2^n-1 is prime.",
+  "description": "Numbers k such that 93*2^k-1 is prime.",
   "id": "A050572",
   "mentions": [],
   "tags": [

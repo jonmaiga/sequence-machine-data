@@ -2,6 +2,7 @@
   "description": "Sum of GCD of cycle lengths over all permutations of [n].",
   "id": "A346066",
   "mentions": [
+    "A000010",
     "A060014",
     "A346085"
   ],

@@ -1,17 +1,17 @@
 {
-  "description": "Sequence of primes P(i) such that P=(j*P(i)#)/2 - 2 and P+4 are consecutive primes, where j is odd, 0 < j < P(i+1) and P(i) denotes i-th prime.",
+  "description": "Primes P(i) such that P=(j*P(i)#)/2 - 2 and P+4 are consecutive primes, where j is odd, 0 < j < P(i+1) and P(i) denotes i-th prime.",
   "id": "A087821",
   "mentions": [
+    "A002110",
     "A087820",
     "A087822"
   ],
   "tags": [
-    "more",
     "nonn"
   ],
   "terms": {
-    "offset": 0,
-    "size": 39,
-    "source": "oeis-entry"
+    "offset": 1,
+    "size": 57,
+    "source": "oeis-bfile"
   }
 }

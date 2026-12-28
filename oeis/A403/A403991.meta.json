@@ -1,0 +1,18 @@
+{
+  "description": "Number of integer partitions of n in which each part exceeds its multiplicity by the same positive integer.",
+  "id": "A403991",
+  "mentions": [
+    "A000041",
+    "A033461",
+    "A403990"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 94,
+    "source": "oeis-bfile"
+  }
+}

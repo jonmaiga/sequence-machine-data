@@ -1,5 +1,5 @@
 {
-  "description": "Consecutive quadratic residues mod p: a(n) is the maximal number of positive reduced quadratic residues which appear consecutively for n-th prime.",
+  "description": "Consecutive quadratic residues mod p: a(n) is the maximum number of positive reduced quadratic residues which appear consecutively for n-th prime.",
   "id": "A002307",
   "mentions": [
     "A002308",

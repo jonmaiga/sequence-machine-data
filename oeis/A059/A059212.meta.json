@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that n^11 reversed is a prime.",
+  "description": "Numbers k such that k^11 reversed is a prime.",
   "id": "A059212",
   "mentions": [],
   "tags": [

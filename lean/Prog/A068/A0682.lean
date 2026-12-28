@@ -14,7 +14,6 @@ import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C015
-import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C022
@@ -85,7 +84,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -1410,6 +1408,24 @@ end
 
 end A068215.P9426491356780636716
 
+/-! ## A068215.P9468396831504786409
+
+`A096111(∑[4^n])`
+-/
+
+namespace A068215.P9468396831504786409
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  4 ^ n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A096111 (∑ j ∈ Finset.range (n + 1), f1 j)
+
+end
+
+end A068215.P9468396831504786409
+
 /-!
 # A068216: a(n) is the smallest n-digit pseudoprime (to base 2).
 
@@ -2106,6 +2122,29 @@ def P1354636984740212952.Spec : Prop :=
 
 end A068219
 
+/-! ## A068219.P10096354172850268168
+
+`A008585(A060819(n+1))`
+-/
+
+namespace A068219.P10096354172850268168
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A008585 (A060819 (n + 1)).toNat
+
+end
+
+end A068219.P10096354172850268168
+
+namespace A068219
+
+/-- `A008585(A060819(n+1))` -/
+def P10096354172850268168.Spec : Prop :=
+  ∀ n, P10096354172850268168.a n = A068219 (n + 1)
+
+end A068219
+
 /-! ## A068219.P11503096556972428642
 
 `A165351(A026741(n+1))`
@@ -2356,29 +2395,6 @@ namespace A068219
 /-- `A176672(n+2)-A176895(n+1)` -/
 def P155592218118054467.Spec : Prop :=
   ∀ n, P155592218118054467.a n = A068219 (n + 1)
-
-end A068219
-
-/-! ## A068219.P5456642660523817009
-
-`A008585(A026741(A064680(n+1)))`
--/
-
-namespace A068219.P5456642660523817009
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008585 (A026741 (A064680 (n + 1)).toNat).toNat
-
-end
-
-end A068219.P5456642660523817009
-
-namespace A068219
-
-/-- `A008585(A026741(A064680(n+1)))` -/
-def P5456642660523817009.Spec : Prop :=
-  ∀ n, P5456642660523817009.a n = A068219 (n + 1)
 
 end A068219
 
@@ -5511,12 +5527,39 @@ end
 end A068240.P14723706001212421087
 
 /-!
-# A068244: 1/6 the number of colorings of a 3 X 3 rhombic- or staggered- hexagonal array with n colors.
+# A068244: a(n) = 1/6 the number of colorings of a 3 X 3 rhombic- or staggered- hexagonal array with n colors.
 
-The programs for A068244, the canonical program `A068244.P4361570666989602982` is in `Seq.B001.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A068244 has offset 3).
+The programs for A068244, the canonical program `A068244.P7626570710170473858` is in `Seq.B001.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A068244 has offset 3).
 
-The definition of A068244 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 9999 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A068244 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
+
+/-! ## A068244.P15271061848822328434
+
+`(n+1)^3*(n+2)*(n+3)*((n+3)*((n+3)*((n+3)*(n-6)+31)-49)+31)/6`
+-/
+
+namespace A068244.P15271061848822328434
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (((n + 1) ^ 3 * (n + 2) * (n + 3) : ℤ) * ((n + 3 : ℤ) * ((n + 3 : ℤ) * ((n + 3 : ℤ) * ((n : ℤ) - 6) + 31) - 49) + 31) : ℚ) / 6
+
+end
+
+end A068244.P15271061848822328434
+
+namespace A068244
+
+/-- `(n+1)^3*(n+2)*(n+3)*((n+3)*((n+3)*((n+3)*(n-6)+31)-49)+31)/6` -/
+def P15271061848822328434.Spec : Prop :=
+  ∀ n, P15271061848822328434.a n = (A068244 (n + 3) : ℚ)
+
+/-- Found by the tactic `unfold_references`. -/
+theorem P15271061848822328434.correct : P15271061848822328434.Spec := by
+  sequence_tactic Tactics.unfold_references [A068244] [A068244.P15271061848822328434.a, A068244.P7626570710170473858.a] [A002417, A002417.P15443907083083422440.a, A191012, A191012.P3049009521135598509.a] {features := ["choose"]}
+
+end A068244
 
 /-! ## A068244.P1877145045157479289
 
@@ -5544,9 +5587,23 @@ end A068244
 /-! ## A068244.P4361570666989602982
 
 `(A060888(n+1)+n)*∑[∑[n+1]]`
-
-The canonical program, it is in `Seq.B001.C003`.
 -/
+
+namespace A068244.P4361570666989602982
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f2 j
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (A060888 (n + 1) + (n : ℤ)) * ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ)
+
+end
+
+end A068244.P4361570666989602982
 
 namespace A068244
 
@@ -5554,26 +5611,14 @@ namespace A068244
 def P4361570666989602982.Spec : Prop :=
   ∀ n, P4361570666989602982.a n = A068244 (n + 3)
 
-theorem P4361570666989602982.correct : P4361570666989602982.Spec := by
-  intro n
-  simp only [A068244, Nat.add_sub_cancel]
-
 end A068244
 
 /-! ## A068244.P7626570710170473858
 
 `A002417(n+1)*A191012(n+1)`
+
+The canonical program, it is in `Seq.B001.C003`.
 -/
-
-namespace A068244.P7626570710170473858
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A002417 (n + 1) * A191012 (n + 1)
-
-end
-
-end A068244.P7626570710170473858
 
 namespace A068244
 
@@ -5581,31 +5626,9 @@ namespace A068244
 def P7626570710170473858.Spec : Prop :=
   ∀ n, P7626570710170473858.a n = A068244 (n + 3)
 
-end A068244
-
-/-! ## A068244.P6763585345703387961
-
-`A182789(n+3)/Δ[A003215(n)]`
--/
-
-namespace A068244.P6763585345703387961
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003215 n
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A182789 (n + 3) : ℚ) / (f1 (n + 1) - f1 n : ℚ)
-
-end
-
-end A068244.P6763585345703387961
-
-namespace A068244
-
-/-- `A182789(n+3)/Δ[A003215(n)]` -/
-def P6763585345703387961.Spec : Prop :=
-  ∀ n, P6763585345703387961.a n = (A068244 (n + 3) : ℚ)
+theorem P7626570710170473858.correct : P7626570710170473858.Spec := by
+  intro n
+  simp only [A068244, Nat.add_sub_cancel]
 
 end A068244
 
@@ -5654,25 +5677,25 @@ end
 end A068245.P1517991522459287833
 
 /-!
-# A068250: 1/24 the number of colorings of a 3 X 3 octagonal array with n colors.
+# A068250: a(n) = 1/24 the number of colorings of a 3 X 3 octagonal array with n colors.
 
-The programs for A068250, the canonical program `A068250.P10092043592590067592` is in `Seq.B000.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A068250 has offset 4).
+The programs for A068250, the canonical program `A068250.P3796509276699128649` is in `Seq.B000.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A068250 has offset 4).
 
 The definition of A068250 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A068250.P10092043592590067592
+/-! ## A068250.P3796509276699128649
 
-`(n+2)*(n+3)*((n+4)²-5*(n+4)+7)*(n+1)^4*(n+4)/24`
+`(n+1)^4*(n+2)*(n+3)*(n+4)*((n+4)*(n-1)+7)/24`
 
 The canonical program, it is in `Seq.B000.C013`.
 -/
 
 namespace A068250
 
-/-- `(n+2)*(n+3)*((n+4)²-5*(n+4)+7)*(n+1)^4*(n+4)/24` -/
-def P10092043592590067592.Spec : Prop :=
-  ∀ n, P10092043592590067592.a n = (A068250 (n + 4) : ℚ)
+/-- `(n+1)^4*(n+2)*(n+3)*(n+4)*((n+4)*(n-1)+7)/24` -/
+def P3796509276699128649.Spec : Prop :=
+  ∀ n, P3796509276699128649.a n = (A068250 (n + 4) : ℚ)
 
 end A068250
 

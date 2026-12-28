@@ -1,0 +1,21 @@
+{
+  "description": "Expansion of G(x)*G(x^14), where G(x) = Product_{k>=0} 1/((1 - x^(5*k+1))*(1 - x^(5*k+4))) is the Rogers-Ramanujan function.",
+  "id": "A403886",
+  "mentions": [
+    "A001622",
+    "A003106",
+    "A003114",
+    "A097793",
+    "A403887"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 58,
+    "source": "oeis-bfile"
+  }
+}

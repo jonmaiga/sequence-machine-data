@@ -14,28 +14,29 @@ import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
-import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
+import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
+import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C035
 import Seq.B000.C040
 import Seq.B000.C041
-import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C046
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
+import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C005
 import Seq.B001.C006
@@ -45,12 +46,11 @@ import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C012
 import Seq.B001.C013
-import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C004
-import Seq.B002.C005
+import Seq.B002.C006
 import Seq.B003.C000
 import Seq.B003.C002
 import Seq.B003.C004
@@ -92,7 +92,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind_references
@@ -3338,21 +3337,6 @@ end
 
 end A009134.P15035133181403803843
 
-/-! ## A009134.P17949937279576466095
-
-`A126853(A126105(n+2))`
--/
-
-namespace A009134.P17949937279576466095
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A126853 (A126105 (n + 2)).toNat
-
-end
-
-end A009134.P17949937279576466095
-
 /-!
 # A009135: Expansion of e.g.f. cosh(log(1+x)*exp(x)).
 
@@ -6335,45 +6319,6 @@ end A009184.P18208807238879709297
 The programs for A009185, there is no canonical definition to state claims against.
 -/
 
-/-! ## A009185.P7272894265174404074
-
-`lt[1, A056137(n+1)]+1`
--/
-
-namespace A009185.P7272894265174404074
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A056137 (n + 1)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => (f1 j : ℤ) < f2 j) n + 1
-
-end
-
-end A009185.P7272894265174404074
-
-/-! ## A009185.P1193417033084396193
-
-`record[gcd(A009012(n+3), A009012(n+4))]`
--/
-
-namespace A009185.P1193417033084396193
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (A009012 (n + 3)) (A009012 (n + 4))
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A009185.P1193417033084396193
-
 /-! ## A009185.P11957370675551403607
 
 `lt[2, A227481(n)]`
@@ -6394,6 +6339,27 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A009185.P11957370675551403607
+
+/-! ## A009185.P7272894265174404074
+
+`lt[1, A056137(n+1)]+1`
+-/
+
+namespace A009185.P7272894265174404074
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  1
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A056137 (n + 1)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => (f1 j : ℤ) < f2 j) n + 1
+
+end
+
+end A009185.P7272894265174404074
 
 /-! ## A009185.P2686732040928883178
 
@@ -6478,6 +6444,24 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A009185.P17747061800444087659
+
+/-! ## A009185.P1193417033084396193
+
+`record[gcd(A009012(n+3), A009012(n+4))]`
+-/
+
+namespace A009185.P1193417033084396193
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A009012 (n + 3)) (A009012 (n + 4))
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+
+end
+
+end A009185.P1193417033084396193
 
 /-!
 # A009186: Expansion of e.g.f.: cosh(x)/exp(tan(x)).
@@ -7983,6 +7967,29 @@ def P12072709081619143814.Spec : Prop :=
 
 end A009194
 
+/-! ## A009194.P6651040045285621888
+
+`gcd(A011379(n), A401709(n+1))`
+-/
+
+namespace A009194.P6651040045285621888
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A011379 n) (A401709 (n + 1))
+
+end
+
+end A009194.P6651040045285621888
+
+namespace A009194
+
+/-- `gcd(A011379(n), A401709(n+1))` -/
+def P6651040045285621888.Spec : Prop :=
+  ∀ n, (P6651040045285621888.a n : ℤ) = A009194 (n + 1)
+
+end A009194
+
 /-! ## A009194.P15313383695263141678
 
 `gcd(A326178(n), A331503(n+1))`
@@ -8118,33 +8125,6 @@ namespace A009194
 /-- `A401709(n+1)/A401710(n+1)` -/
 def P9629220251633338182.Spec : Prop :=
   ∀ n, P9629220251633338182.a n = (A009194 (n + 1) : ℚ)
-
-end A009194
-
-/-! ## A009194.P15906324421143333036
-
-`gcd(A000027(n+1), A001065(n+1))`
--/
-
-namespace A009194.P15906324421143333036
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (A000027 (n + 1)) (A001065 (n + 1))
-
-end
-
-end A009194.P15906324421143333036
-
-namespace A009194
-
-/-- `gcd(A000027(n+1), A001065(n+1))` -/
-def P15906324421143333036.Spec : Prop :=
-  ∀ n, (P15906324421143333036.a n : ℤ) = A009194 (n + 1)
-
-/-- Found by the tactic `window7_closers_references`. -/
-theorem P15906324421143333036.correct : P15906324421143333036.Spec := by
-  sequence_tactic Tactics.window7_closers_references [A009194] [A009194.P15906324421143333036.a, A009194.P14144043731484759061.a] [A000027, A000027.P10331202704469894836.a, A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A001065, A001065.P4097147489331274860.a]
 
 end A009194
 
@@ -8654,36 +8634,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A009196.P14522646071317009386
-
-/-! ## A009196.P6133627884761292655
-
-`3*A292200(a(n-1)+1)` with `a(0)=1, a(1)=1, a(2)=0`
--/
-
-namespace A009196.P6133627884761292655
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1, 0] fun n a =>
-  3 * A292200 (a (n - 1) + 1).toNat
-
-end
-
-end A009196.P6133627884761292655
-
-/-! ## A009196.P15073396443800196618
-
-`A382343(A360569(n+1))`
--/
-
-namespace A009196.P15073396443800196618
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A382343 (A360569 (n + 1)).toNat
-
-end
-
-end A009196.P15073396443800196618
 
 /-!
 # A009197: Expansion of exp(log(1+x)/cosh(x)).

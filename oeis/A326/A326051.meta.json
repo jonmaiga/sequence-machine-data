@@ -1,8 +1,10 @@
 {
-  "description": "1/2 times 3-perfect (triply perfect, tri-perfect, triperfect or sous-double) numbers: a(n) = A005820(n)/2.",
+  "description": "1/2 times 3-perfect (triply perfect, tri-perfect, triperfect or sous-double) numbers: a(n) = floor(A005820(n)/2).",
   "id": "A326051",
   "mentions": [
-    "A005820"
+    "A005101",
+    "A005820",
+    "A351548"
   ],
   "tags": [
     "formulas",

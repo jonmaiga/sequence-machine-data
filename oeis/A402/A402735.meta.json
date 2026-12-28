@@ -1,0 +1,19 @@
+{
+  "description": "Number of Markov equivalence classes of directed acyclic graphs on n unlabeled nodes.",
+  "id": "A402735",
+  "mentions": [
+    "A003087",
+    "A007984",
+    "A402734"
+  ],
+  "tags": [
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 9,
+    "source": "oeis-entry"
+  }
+}

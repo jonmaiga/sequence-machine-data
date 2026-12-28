@@ -1,0 +1,20 @@
+{
+  "description": "Smallest composite squarefree number k with n distinct prime factors whose prime factors have prime arithmetic mean.",
+  "id": "A403104",
+  "mentions": [
+    "A001221",
+    "A070826",
+    "A187073",
+    "A271101",
+    "A300393"
+  ],
+  "tags": [
+    "hard",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 2,
+    "size": 16,
+    "source": "oeis-entry"
+  }
+}

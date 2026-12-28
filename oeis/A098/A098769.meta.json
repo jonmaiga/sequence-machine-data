@@ -2,6 +2,7 @@
   "description": "Abundant numbers whose reversal is also an abundant number.",
   "id": "A098769",
   "mentions": [
+    "A004086",
     "A005101"
   ],
   "tags": [
@@ -12,6 +13,6 @@
   "terms": {
     "offset": 1,
     "size": 53,
-    "source": "joeis"
+    "source": "oeis-bfile"
   }
 }

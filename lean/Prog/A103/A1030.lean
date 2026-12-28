@@ -6,7 +6,6 @@ import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C007
-import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
@@ -29,7 +28,6 @@ import Seq.B002.C000
 import Seq.B002.C005
 import Seq.B003.C000
 import Seq.B004.C000
-import Seq.B004.C001
 import Seq.B006.C000
 import Seq.B007.C001
 import Seq.B010.C000
@@ -45,6 +43,7 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
+import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -364,27 +363,6 @@ end
 
 end A103009.P10386489405208512664
 
-/-! ## A103009.P14143073743448484095
-
-`∑[A112911(Δ[A002524(n)])]`
--/
-
-namespace A103009.P14143073743448484095
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A002524 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A112911 (f2 (n + 1) - f2 n).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A103009.P14143073743448484095
-
 /-!
 # A103010: Numbers k such that 5*10^k + 2*R_k + 5 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
@@ -612,7 +590,7 @@ end
 end A103014.P7578122933670953115
 
 /-!
-# A103015: Numbers n such that 5*10^n + 4*R_n + 3 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A103015: Numbers k such that 5*10^k + 4*R_k + 3 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A103015, there is no canonical definition to state claims against.
 -/
@@ -648,7 +626,7 @@ end
 end A103015.P15266097725722269161
 
 /-!
-# A103016: Numbers n such that 5*10^n + 4*R_n + 5 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A103016: Numbers k such that 5*10^k + 4*R_k + 5 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A103016, there is no canonical definition to state claims against.
 -/
@@ -684,7 +662,7 @@ end
 end A103016.P11294471030434498023
 
 /-!
-# A103017: Numbers n such that 5*10^n + 6*R_n - 3 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A103017: Numbers k such that 5*10^k + 6*R_k - 3 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A103017, there is no canonical definition to state claims against.
 -/
@@ -769,7 +747,7 @@ end
 end A103017.P16867895829010226805
 
 /-!
-# A103018: Numbers n such that 5*10^n + 6*R_n + 3 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A103018: Numbers k such that 5*10^k + 6*R_k + 3 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A103018, there is no canonical definition to state claims against.
 -/
@@ -790,7 +768,7 @@ end
 end A103018.P9547664591598187188
 
 /-!
-# A103019: Numbers n such that 5*10^n + 7*R_n - 6 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A103019: Numbers k such that 5*10^k + 7*R_k - 6 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A103019, there is no canonical definition to state claims against.
 -/
@@ -841,7 +819,7 @@ end
 end A103019.P13511026526461194334
 
 /-!
-# A103020: Numbers n such that 5*10^n + 7*R_n - 4 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A103020: Numbers k such that 5*10^k + 7*R_k - 4 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A103020, there is no canonical definition to state claims against.
 -/
@@ -862,7 +840,7 @@ end
 end A103020.P7314411120827493881
 
 /-!
-# A103021: Numbers n such that 5*10^n + 7*R_n + 2 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A103021: Numbers k such that 5*10^k + 7*R_k + 2 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A103021, there is no canonical definition to state claims against.
 -/
@@ -928,7 +906,7 @@ end
 end A103021.P9943763145839906827
 
 /-!
-# A103022: Numbers n such that 5*10^n + 8*R_n - 7 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A103022: Numbers k such that 5*10^k + 8*R_k - 7 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A103022, there is no canonical definition to state claims against.
 -/
@@ -964,7 +942,7 @@ end
 end A103022.P9919933418616640003
 
 /-!
-# A103023: Numbers n such that 5*10^n + 8*R_n - 1 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A103023: Numbers k such that 5*10^k + 8*R_k - 1 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A103023, there is no canonical definition to state claims against.
 -/
@@ -1018,7 +996,7 @@ end
 end A103023.P17147188190143138912
 
 /-!
-# A103024: Numbers n such that 5*10^n + 8*R_n + 1 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A103024: Numbers k such that 5*10^k + 8*R_k + 1 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A103024, there is no canonical definition to state claims against.
 -/
@@ -1039,7 +1017,7 @@ end
 end A103024.P7657809163318692341
 
 /-!
-# A103025: Numbers n such that 6*10^n-7 is prime.
+# A103025: Numbers k such that 6*10^k - 7 is prime.
 
 The programs for A103025, there is no canonical definition to state claims against.
 -/
@@ -1111,7 +1089,7 @@ end
 end A103025.P3699115039046192900
 
 /-!
-# A103026: Numbers n such that 6*10^n+7 is prime.
+# A103026: Numbers k such that 6*10^k + 7 is prime.
 
 The programs for A103026, there is no canonical definition to state claims against.
 -/
@@ -1198,7 +1176,7 @@ end
 end A103026.P14358052727863624214
 
 /-!
-# A103027: Numbers n such that 6*10^n + R_n + 2 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A103027: Numbers k such that 6*10^k + R_k + 2 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A103027, there is no canonical definition to state claims against.
 -/
@@ -1234,7 +1212,7 @@ end
 end A103027.P5546226344781897894
 
 /-!
-# A103028: Numbers n such that 6*10^n + R_n + 6 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A103028: Numbers k such that 6*10^k + R_k + 6 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A103028, there is no canonical definition to state claims against.
 -/
@@ -1270,7 +1248,7 @@ end
 end A103028.P9111130511670152559
 
 /-!
-# A103029: Numbers n such that 6*10^n + R_n + 8 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A103029: Numbers k such that 6*10^k + R_k + 8 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A103029, there is no canonical definition to state claims against.
 -/
@@ -1306,7 +1284,7 @@ end
 end A103029.P4246399915355093375
 
 /-!
-# A103030: Numbers n such that 6*10^n + 2*R_n - 1 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A103030: Numbers k such that 6*10^k + 2*R_k - 1 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A103030, there is no canonical definition to state claims against.
 -/
@@ -1375,7 +1353,7 @@ end
 end A103030.P6203983801683948825
 
 /-!
-# A103032: Numbers n such that 6*10^n + 3*R_n - 2 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A103032: Numbers k such that 6*10^k + 3*R_k - 2 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A103032, there is no canonical definition to state claims against.
 -/
@@ -1417,7 +1395,7 @@ end
 end A103032.P12871064616122283312
 
 /-!
-# A103033: Numbers n such that 6*10^n + 3*R_n + 4 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A103033: Numbers k such that 6*10^k + 3*R_k + 4 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A103033, there is no canonical definition to state claims against.
 -/
@@ -1438,7 +1416,7 @@ end
 end A103033.P15284967755938411839
 
 /-!
-# A103034: Numbers n such that 6*10^n + 4*R_n - 3 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A103034: Numbers k such that 6*10^k + 4*R_k - 3 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A103034, there is no canonical definition to state claims against.
 -/
@@ -1504,7 +1482,7 @@ end
 end A103034.P2319129989647428415
 
 /-!
-# A103035: Numbers n such that 6*10^n + 4*R_n - 1 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A103035: Numbers k such that 6*10^k + 4*R_k - 1 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A103035, there is no canonical definition to state claims against.
 -/
@@ -1592,7 +1570,7 @@ end
 end A103035.P11947651535170851005
 
 /-!
-# A103036: Numbers n such that 6*10^n + 4*R_n + 3 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A103036: Numbers k such that 6*10^k + 4*R_k + 3 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A103036, there is no canonical definition to state claims against.
 -/
@@ -1613,7 +1591,7 @@ end
 end A103036.P8547834721605202216
 
 /-!
-# A103038: Numbers n such that 6*10^n + 5*R_n - 4 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A103038: Numbers k such that 6*10^k + 5*R_k - 4 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A103038, there is no canonical definition to state claims against.
 -/
@@ -1694,7 +1672,7 @@ end
 end A103038.P12815144942176436827
 
 /-!
-# A103039: Numbers n such that 6*10^n + 5*R_n - 2 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A103039: Numbers k such that 6*10^k + 5*R_k - 2 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A103039, there is no canonical definition to state claims against.
 -/
@@ -1730,7 +1708,7 @@ end
 end A103039.P9735579159315632927
 
 /-!
-# A103040: Numbers n such that 6*10^n + 5*R_n + 2 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A103040: Numbers k such that 6*10^k + 5*R_k + 2 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A103040, there is no canonical definition to state claims against.
 -/
@@ -1751,7 +1729,7 @@ end
 end A103040.P10948700278308085241
 
 /-!
-# A103041: Numbers n such that 6*10^n + 5*R_n + 4 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A103041: Numbers k such that 6*10^k + 5*R_k + 4 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A103041, there is no canonical definition to state claims against.
 -/
@@ -1787,7 +1765,7 @@ end
 end A103041.P17593307060293979197
 
 /-!
-# A103042: Numbers n such that 6*10^n + 7*R_n - 4 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A103042: Numbers k such that 6*10^k + 7*R_k - 4 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A103042, there is no canonical definition to state claims against.
 -/
@@ -1830,7 +1808,7 @@ end
 end A103042.P2450542387047405706
 
 /-!
-# A103043: Numbers n such that 6*10^n + 7*R_n + 2 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A103043: Numbers k such that 6*10^k + 7*R_k + 2 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A103043, there is no canonical definition to state claims against.
 -/
@@ -1866,7 +1844,7 @@ end
 end A103043.P9812322413258515697
 
 /-!
-# A103044: Numbers n such that 6*10^n + 8*R_n - 7 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A103044: Numbers k such that 6*10^k + 8*R_k - 7 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A103044, there is no canonical definition to state claims against.
 -/
@@ -1886,23 +1864,8 @@ end
 
 end A103044.P8889497311159508504
 
-/-! ## A103044.P3109276774193302127
-
-`A318099(A256130(3*n+1))+A074430(n+1)`
--/
-
-namespace A103044.P3109276774193302127
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A318099 (A256130 (3 * n + 1)).toNat + A074430 (n + 1)
-
-end
-
-end A103044.P3109276774193302127
-
 /-!
-# A103045: Numbers n such that 6*10^n + 8*R_n - 5 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A103045: Numbers k such that 6*10^k + 8*R_k - 5 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A103045, there is no canonical definition to state claims against.
 -/
@@ -1938,7 +1901,7 @@ end
 end A103045.P5523881618641508222
 
 /-!
-# A103046: Numbers n such that 6*10^n + 8*R_n - 1 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A103046: Numbers k such that 6*10^k + 8*R_k - 1 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A103046, there is no canonical definition to state claims against.
 -/
@@ -2019,7 +1982,7 @@ end
 end A103046.P17564610479429749288
 
 /-!
-# A103047: Numbers n such that 6*10^n + 8*R_n + 1 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A103047: Numbers k such that 6*10^k + 8*R_k + 1 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A103047, there is no canonical definition to state claims against.
 -/
@@ -2121,7 +2084,7 @@ end
 end A103048.P7526682818559594558
 
 /-!
-# A103049: Numbers n such that 7*10^n-3 is prime.
+# A103049: Numbers k such that 7*10^k - 3 is prime.
 
 The programs for A103049, there is no canonical definition to state claims against.
 -/
@@ -2969,7 +2932,7 @@ end
 end A103069.P13480898167508762142
 
 /-!
-# A103070: Numbers n such that 8*10^n + 9 is prime.
+# A103070: Numbers k such that 8*10^k + 9 is prime.
 
 The programs for A103070, there is no canonical definition to state claims against.
 -/
@@ -3050,7 +3013,7 @@ end
 end A103070.P1312236325361314992
 
 /-!
-# A103071: Numbers n such that 8*10^n + R_n + 2 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A103071: Numbers k such that 8*10^k + R_k + 2 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A103071, there is no canonical definition to state claims against.
 -/
@@ -3071,7 +3034,7 @@ end
 end A103071.P5581370197856385876
 
 /-!
-# A103072: Numbers n such that 8*10^n + R_n + 6 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A103072: Numbers k such that 8*10^k + R_k + 6 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A103072, there is no canonical definition to state claims against.
 -/
@@ -3107,7 +3070,7 @@ end
 end A103072.P17889228056345304862
 
 /-!
-# A103073: Numbers n such that 8*10^n + R_n + 8 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A103073: Numbers k such that 8*10^k + R_k + 8 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A103073, there is no canonical definition to state claims against.
 -/
@@ -3143,7 +3106,7 @@ end
 end A103073.P10060936587198751001
 
 /-!
-# A103074: Numbers n such that 8*10^n + 2*R_n - 1 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A103074: Numbers k such that 8*10^k + 2*R_k - 1 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A103074, there is no canonical definition to state claims against.
 -/
@@ -3186,7 +3149,7 @@ end
 end A103074.P13444871318171563076
 
 /-!
-# A103075: Numbers n such that 8*10^n + 2*R_n + 1 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A103075: Numbers k such that 8*10^k + 2*R_k + 1 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A103075, there is no canonical definition to state claims against.
 -/
@@ -3222,7 +3185,7 @@ end
 end A103075.P6459522009175420956
 
 /-!
-# A103077: Numbers n such that 8*10^n + 2*R_n + 7 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A103077: Numbers k such that 8*10^k + 2*R_k + 7 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A103077, there is no canonical definition to state claims against.
 -/
@@ -3273,7 +3236,7 @@ end
 end A103077.P18006534355956295435
 
 /-!
-# A103078: Numbers n such that 8*10^n + 3*R_n + 6 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A103078: Numbers k such that 8*10^k + 3*R_k + 6 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A103078, there is no canonical definition to state claims against.
 -/
@@ -3767,7 +3730,7 @@ end
 end A103090.P12047960746328484197
 
 /-!
-# A103091: Numbers n such that 8*10^n + 7*R_n + 2 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A103091: Numbers k such that 8*10^k + 7*R_k + 2 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A103091, there is no canonical definition to state claims against.
 -/
@@ -3803,7 +3766,7 @@ end
 end A103091.P12937310933275748428
 
 /-!
-# A103092: Numbers n such that 9*10^n-7 is prime.
+# A103092: Numbers k such that 9*10^k - 7 is prime.
 
 The programs for A103092, there is no canonical definition to state claims against.
 -/
@@ -3888,7 +3851,7 @@ end
 end A103092.P7315362726853694087
 
 /-!
-# A103093: Numbers n such that 9*10^n + 2*R_n - 1 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A103093: Numbers k such that 9*10^k + 2*R_k - 1 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A103093, there is no canonical definition to state claims against.
 -/
@@ -3924,7 +3887,7 @@ end
 end A103093.P11516894145975184626
 
 /-!
-# A103094: Numbers n such that 9*10^n + 2*R_n + 1 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A103094: Numbers k such that 9*10^k + 2*R_k + 1 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A103094, there is no canonical definition to state claims against.
 -/
@@ -3960,7 +3923,7 @@ end
 end A103094.P6454957979769447255
 
 /-!
-# A103095: Numbers n such that 9*10^n + 2*R_n + 5 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A103095: Numbers k such that 9*10^k + 2*R_k + 5 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A103095, there is no canonical definition to state claims against.
 -/
@@ -3996,7 +3959,7 @@ end
 end A103095.P17461607897569194569
 
 /-!
-# A103096: Numbers n such that 9*10^n + 3*R_n + 4 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A103096: Numbers k such that 9*10^k + 3*R_k + 4 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A103096, there is no canonical definition to state claims against.
 -/
@@ -4053,7 +4016,7 @@ end
 end A103097.P9706784791897562295
 
 /-!
-# A103098: Numbers n such that 9*10^n + 4*R_n - 1 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A103098: Numbers k such that 9*10^k + 4*R_k - 1 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A103098, there is no canonical definition to state claims against.
 -/
@@ -4089,7 +4052,7 @@ end
 end A103098.P15632256820747212095
 
 /-!
-# A103099: Numbers n such that 9*10^n + 4*R_n + 3 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A103099: Numbers k such that 9*10^k + 4*R_k + 3 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A103099, there is no canonical definition to state claims against.
 -/

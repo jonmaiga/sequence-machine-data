@@ -1,0 +1,16 @@
+{
+  "description": "Least positive integer k such that its product with the n-th practical number is no longer practical.",
+  "id": "A403339",
+  "mentions": [
+    "A005153",
+    "A401636"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 59,
+    "source": "oeis-bfile"
+  }
+}

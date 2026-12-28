@@ -1,5 +1,5 @@
 {
-  "description": "Numbers having more than one representation as a sum of the minimal number of triangular numbers, A000217.",
+  "description": "Numbers having more than one representation as a sum of the minimum number of triangular numbers, A000217.",
   "id": "A258265",
   "mentions": [
     "A000217",

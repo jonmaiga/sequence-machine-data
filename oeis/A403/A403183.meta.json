@@ -1,0 +1,16 @@
+{
+  "description": "Numbers k such that (5^k - 2^k)/3 is squarefree.",
+  "id": "A403183",
+  "mentions": [
+    "A398834",
+    "A403182"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 67,
+    "source": "joeis"
+  }
+}

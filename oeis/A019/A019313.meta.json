@@ -1,9 +1,10 @@
 {
-  "description": "e + 2 Pi.",
+  "description": "Decimal expansion of e + 2*Pi.",
   "id": "A019313",
   "mentions": [
     "A001113",
-    "A019692"
+    "A019692",
+    "A136323"
   ],
   "tags": [
     "cons",

@@ -1,5 +1,5 @@
 {
-  "description": "Write the first n^2 odd numbers consecutively in n rows of length n: a(n) = maximal number of primes in a row.",
+  "description": "Write the first n^2 odd numbers consecutively in n rows of length n: a(n) = maximum number of primes in a row.",
   "id": "A139327",
   "mentions": [
     "A139325",

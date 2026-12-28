@@ -1,0 +1,16 @@
+{
+  "description": "Numbers that are the area + inradius of a primitive Pythagorean triple and the area - inradius of another primitive Pythagorean triple.",
+  "id": "A402690",
+  "mentions": [
+    "A401416",
+    "A402689"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 20,
+    "source": "oeis-entry"
+  }
+}

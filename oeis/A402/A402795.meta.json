@@ -1,0 +1,19 @@
+{
+  "description": "Number of mutually visible pairs of buildings in the lexicographically earliest n-building skyline (row n of A402788) where each building of height h sees exactly h other buildings in total to its left and right.",
+  "id": "A402795",
+  "mentions": [
+    "A400000",
+    "A401614",
+    "A402788",
+    "A402789"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 64,
+    "source": "joeis"
+  }
+}

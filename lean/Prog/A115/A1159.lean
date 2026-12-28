@@ -22,21 +22,25 @@ import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
+import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
+import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
+import Seq.B000.C044
 import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B001.C000
@@ -47,7 +51,6 @@ import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
-import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C013
 import Seq.B002.C000
@@ -59,7 +62,6 @@ import Seq.B002.C005
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
-import Seq.B003.C003
 import Seq.B003.C004
 import Seq.B003.C005
 import Seq.B004.C000
@@ -1286,21 +1288,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A115908.P5527666453698387408
-
-/-! ## A115908.P4863646662798596336
-
-`A274225(A002293(n))+A147824(n)`
--/
-
-namespace A115908.P4863646662798596336
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A274225 (A002293 n).toNat + A147824 n
-
-end
-
-end A115908.P4863646662798596336
 
 /-!
 # A115909: Numbers k such that sigma(k)*k is a triangular number.
@@ -3815,6 +3802,32 @@ def P14884687993360831891.Spec : Prop :=
 
 end A115952
 
+/-! ## A115952.P15395019025002654815
+
+`Δ[-(A115718(n)%3)]`
+-/
+
+namespace A115952.P15395019025002654815
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  -Int.tmod (A115718 n) 3
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (n + 1) - f1 n
+
+end
+
+end A115952.P15395019025002654815
+
+namespace A115952
+
+/-- `Δ[-(A115718(n)%3)]` -/
+def P15395019025002654815.Spec : Prop :=
+  ∀ n, P15395019025002654815.a n = A115952 n
+
+end A115952
+
 /-! ## A115952.P13887102095914468109
 
 `Δ[-A266502(A133280(n))]`
@@ -3909,32 +3922,6 @@ namespace A115952
 /-- `A115713(n)/A115639(A115715(n))` -/
 def P11677244144281812866.Spec : Prop :=
   ∀ n, P11677244144281812866.a n = (A115952 n : ℚ)
-
-end A115952
-
-/-! ## A115952.P15395019025002654815
-
-`Δ[-(A115718(n)%3)]`
--/
-
-namespace A115952.P15395019025002654815
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  -Int.tmod (A115718 n) 3
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A115952.P15395019025002654815
-
-namespace A115952
-
-/-- `Δ[-(A115718(n)%3)]` -/
-def P15395019025002654815.Spec : Prop :=
-  ∀ n, P15395019025002654815.a n = A115952 n
 
 end A115952
 
@@ -4094,6 +4081,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A115954.P13189794357015560521
+
+/-! ## A115954.P8613232184834322097
+
+`and(A115526(n), A251072(n))`
+-/
+
+namespace A115954.P8613232184834322097
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A115526 n) (A251072 n)
+
+end
+
+end A115954.P8613232184834322097
 
 /-! ## A115954.P7164848882380873480
 
@@ -4259,21 +4261,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A115954.P18327401442831396040
-
-/-! ## A115954.P8613232184834322097
-
-`and(A115526(n), A251072(n))`
--/
-
-namespace A115954.P8613232184834322097
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.land (A115526 n) (A251072 n)
-
-end
-
-end A115954.P8613232184834322097
 
 /-!
 # A115955: Product of A115952 and summing matrix (1/(1-x),x).
@@ -7265,6 +7252,21 @@ end
 
 end A115977.P1812783616863698548
 
+/-! ## A115977.P10340894668196626300
+
+`A056594(2*n+1)-A128692(n+1)`
+-/
+
+namespace A115977.P10340894668196626300
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A056594 (2 * n + 1) - A128692 (n + 1)
+
+end
+
+end A115977.P10340894668196626300
+
 /-! ## A115977.P17132566529354688058
 
 `A027379(n+1)-(A128692(n+1)+A055998(n+1))`
@@ -8670,31 +8672,6 @@ end
 
 end A115985.P7794026552164836486
 
-/-! ## A115985.P14293201897140667161
-
-`eq[char[A115984(n+1)], A151878(n)]`
--/
-
-namespace A115985.P14293201897140667161
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A115984 (n + 1)
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  if ∃ j, f2 j = (n : ℤ) then 1 else 0
-
-def f3 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A151878 n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f3 j) n
-
-end
-
-end A115985.P14293201897140667161
-
 /-! ## A115985.P13424115798898503983
 
 `eq[char[A115984(n+1)], A151933(n)]`
@@ -8873,35 +8850,20 @@ end
 
 end A115990.P12063012440466341412
 
-/-! ## A115990.P11184240225931365652
+/-! ## A115990.P2226899336149394859
 
-`A112232(A109267(n))`
+`A123580(A109267(n))`
 -/
 
-namespace A115990.P11184240225931365652
+namespace A115990.P2226899336149394859
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A112232 (A109267 n).toNat
+  A123580 (A109267 n).toNat
 
 end
 
-end A115990.P11184240225931365652
-
-/-! ## A115990.P1223386930843105833
-
-`A123580(A109267(A028310(n)))`
--/
-
-namespace A115990.P1223386930843105833
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A123580 (A109267 (A028310 n).toNat).toNat
-
-end
-
-end A115990.P1223386930843105833
+end A115990.P2226899336149394859
 
 /-! ## A115990.P1101437963517520078
 
@@ -9005,6 +8967,24 @@ end
 
 end A115992.P9363355925015462941
 
+/-! ## A115992.P14272084690993955732
+
+`A115993(∑{digits}[n, #])`
+-/
+
+namespace A115992.P14272084690993955732
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A115993 ((SequenceMachineLib.digits10 (f1 n)).map fun (x : ℕ) => x).sum
+
+end
+
+end A115992.P14272084690993955732
+
 /-!
 # A115993: Size |S| of the largest subset S of {0,1}^n whose measure m(S) is <= 2^n, where m is the additive measure defined on each element x of S by m({x}) = 2^k(x), where k(x) is the number of non-null coordinates of x.
 
@@ -9055,21 +9035,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A115993.P1841225942235175292
-
-/-! ## A115993.P1149576218597372170
-
-`A093607(n)-A333382(A342340(n))`
--/
-
-namespace A115993.P1149576218597372170
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A093607 n - A333382 (A342340 n).toNat
-
-end
-
-end A115993.P1149576218597372170
 
 /-! ## A115993.P254686440178974830
 

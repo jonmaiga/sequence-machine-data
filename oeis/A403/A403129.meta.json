@@ -1,0 +1,21 @@
+{
+  "description": "Expansion of T_4(q)/(q;q)_inf = 3*E_2(q)^2 - 2*E_4(q), where T_4(q) = Sum_{k=-oo..oo} (-1)^k*(6*k+1)^4*q^(k*(3*k+1)/2).",
+  "id": "A403129",
+  "mentions": [
+    "A000203",
+    "A001158",
+    "A004009",
+    "A006352",
+    "A010815"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "sign"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 32,
+    "source": "oeis-bfile"
+  }
+}

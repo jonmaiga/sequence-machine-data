@@ -23,6 +23,7 @@ import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
+import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
@@ -31,6 +32,7 @@ import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C050
 import Seq.B001.C000
@@ -65,7 +67,6 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
-import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -73,6 +74,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -4842,21 +4844,6 @@ end
 
 end A009571.P7342171387209561786
 
-/-! ## A009571.P8496398188022124280
-
-`A334593(A007051(n))+A250068(n+1)`
--/
-
-namespace A009571.P8496398188022124280
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A334593 (A007051 n).toNat + A250068 (n + 1)
-
-end
-
-end A009571.P8496398188022124280
-
 /-!
 # A009572: Expansion of e.g.f. sinh(log(1+x))*cos(x).
 
@@ -5569,27 +5556,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A009582.P15249248150690034594
-
-/-! ## A009582.P3561267684004168307
-
-`∑[-(n*(-1)^n)]*A304717(∑[n*(gcd(2, n)+2)]+1)`
--/
-
-namespace A009582.P3561267684004168307
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  -((n : ℤ) * (-1) ^ n)
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n * (Nat.gcd 2 n + 2)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (∑ j ∈ Finset.range (n + 1), f1 j) * A304717 (∑ j ∈ Finset.range (n + 1), f2 j + 1)
-
-end
-
-end A009582.P3561267684004168307
 
 /-!
 # A009583: Expansion of e.g.f. sinh(log(1+x)/cosh(x)).

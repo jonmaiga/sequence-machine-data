@@ -15,12 +15,11 @@ import Seq.B000.C020
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C026
-import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
-import Seq.B000.C042
+import Seq.B000.C043
 import Seq.B000.C047
 import Seq.B001.C000
 import Seq.B001.C001
@@ -48,7 +47,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C023
+import Seq.Opaque.C022
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_ring
 import Tactics.common_recurrence
@@ -79,21 +78,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A012801.P13107082511935116571
-
-/-! ## A012801.P15609432010296283305
-
-`A319005(A381078(n!)+n)`
--/
-
-namespace A012801.P15609432010296283305
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A319005 (A381078 (Nat.factorial n) + (n : ℤ)).toNat
-
-end
-
-end A012801.P15609432010296283305
 
 /-! ## A012801.P12344901124921970061
 
@@ -3133,27 +3117,6 @@ end
 end A012872.P10339911881692202799
 
 /-!
-# A012874: Expansion of e.g.f.: arcsinh(sech(x)*log(x+1))=x-1/2!*x^2-2/3!*x^3+6/4!*x^4+33/5!*x^5...
-
-The programs for A012874, there is no canonical definition to state claims against.
--/
-
-/-! ## A012874.P13173728328656612276
-
-`A322391(A107845(n+1))-A356905(n)`
--/
-
-namespace A012874.P13173728328656612276
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A322391 (A107845 (n + 1)).toNat - A356905 n
-
-end
-
-end A012874.P13173728328656612276
-
-/-!
 # A012880: a(n+3) = 5*a(n+2)-4*a(n+1)+a(n).
 
 The programs for A012880, the canonical program `A012880.P3724373885116586387` is in `Seq.B001.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A012880 has offset 0).
@@ -3549,26 +3512,26 @@ end
 
 end A012883.P10231439240520582543
 
-/-! ## A012883.P7837660229057652338
+/-! ## A012883.P44993869020349073
 
-`eq[A265315(A262928(n)), A325830(n)]`
+`eq[A106647(n), A327415(n)]`
 -/
 
-namespace A012883.P7837660229057652338
+namespace A012883.P44993869020349073
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A265315 (A262928 n).toNat
+  A106647 n
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A325830 n
+  A327415 n
 
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   SequenceMachineLib.nth (fun j => f1 j = f2 j) n
 
 end
 
-end A012883.P7837660229057652338
+end A012883.P44993869020349073
 
 /-!
 # A012884: Numbers such that every prefix and suffix is 1 or a prime.
@@ -4089,21 +4052,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A012898.P1470737185432410562
-
-/-! ## A012898.P14669299845155702659
-
-`A125005(A100845(n))+A013080(n)`
--/
-
-namespace A012898.P14669299845155702659
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A125005 (A100845 n).toNat + A013080 n
-
-end
-
-end A012898.P14669299845155702659
 
 /-!
 # A012899: E.g.f.: exp(arcsin(x)+log(x+1)).

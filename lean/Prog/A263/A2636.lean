@@ -21,14 +21,12 @@ import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
-import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
-import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C041
@@ -39,7 +37,6 @@ import Seq.B000.C048
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
-import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
@@ -64,7 +61,6 @@ import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
-import Seq.B004.C003
 import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B006.C000
@@ -92,7 +88,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -1106,29 +1101,6 @@ def P14588653624241049276.Spec : Prop :=
 
 end A263615
 
-/-! ## A263615.P678760094436054303
-
-`A330996(A315398(n)+A008864(n+1))`
--/
-
-namespace A263615.P678760094436054303
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A330996 (A315398 n + A008864 (n + 1)).toNat
-
-end
-
-end A263615.P678760094436054303
-
-namespace A263615
-
-/-- `A330996(A315398(n)+A008864(n+1))` -/
-def P678760094436054303.Spec : Prop :=
-  ∀ n, P678760094436054303.a n = A263615 (n + 2)
-
-end A263615
-
 /-!
 # A263617: Number of numbers with at most n digits whose square is a palindrome.
 
@@ -1872,21 +1844,6 @@ end
 
 end A263627.P859650002004826750
 
-/-! ## A263627.P630451011241758562
-
-`round(A343162(n+1)/53)`
--/
-
-namespace A263627.P630451011241758562
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway ((A343162 (n + 1) : ℚ) / 53)
-
-end
-
-end A263627.P630451011241758562
-
 /-! ## A263627.P14235750293549844125
 
 `∑{d}[ceil(∑[A371162(n)/12]), #-1]`
@@ -1938,6 +1895,21 @@ end
 
 end A263627.P16034667896438631601
 
+/-! ## A263627.P5650167279290391070
+
+`A173753(A139398(n))`
+-/
+
+namespace A263627.P5650167279290391070
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A173753 (A139398 n).toNat
+
+end
+
+end A263627.P5650167279290391070
+
 /-!
 # A263633: Irregular triangle read by rows: row n gives coefficients of n-th ordinary Bell polynomial B_n(x_1, x_2, ...) with monomials sorted into graded lexicographic order.
 
@@ -1973,21 +1945,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A263633.P9644230818639821559
-
-/-! ## A263633.P17094140752803545897
-
-`A342789(ceil((A244420(n+3)+A000120(n+1))/3))`
--/
-
-namespace A263633.P17094140752803545897
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A342789 ⌈(A244420 (n + 3) + A000120 (n + 1) : ℚ) / 3⌉.toNat
-
-end
-
-end A263633.P17094140752803545897
 
 /-!
 # A263635: Sprague-Grundy sequence G(i-Mark({1}, {2})).
@@ -2607,6 +2564,21 @@ end
 
 end A263641.P3734399929661642893
 
+/-! ## A263641.P3482044417229584171
+
+`A000026(A263642(n+1))`
+-/
+
+namespace A263641.P3482044417229584171
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000026 (A263642 (n + 1)).toNat
+
+end
+
+end A263641.P3482044417229584171
+
 /-!
 # A263642: Number of length n arrays of permutations of 0..n-1 with each element moved by -7 to 7 places and with no two consecutive increases.
 
@@ -2911,6 +2883,21 @@ end
 
 end A263646.P3578452465981957138
 
+/-! ## A263646.P12658030117989112410
+
+`A051904(A263132(n+2))`
+-/
+
+namespace A263646.P12658030117989112410
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A051904 (A263132 (n + 2)).toNat
+
+end
+
+end A263646.P12658030117989112410
+
 /-! ## A263646.P6715639334757187219
 
 `A306694(A175381(n+2))`
@@ -2925,21 +2912,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A263646.P6715639334757187219
-
-/-! ## A263646.P14120941400906019674
-
-`A082460(A115297(n+2))`
--/
-
-namespace A263646.P14120941400906019674
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A082460 (A115297 (n + 2)).toNat
-
-end
-
-end A263646.P14120941400906019674
 
 /-!
 # A263647: Numbers k such that 2^k-1 and 3^k-1 are coprime.
@@ -3903,6 +3875,21 @@ end
 
 end A263652.P89441139241964045
 
+/-! ## A263652.P6084607792171450050
+
+`A171862(A171897(n+1))`
+-/
+
+namespace A263652.P6084607792171450050
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A171862 (A171897 (n + 1)).toNat
+
+end
+
+end A263652.P6084607792171450050
+
 /-! ## A263652.P9975107578124865578
 
 `record[A171862(A181391(n+1))]`
@@ -4052,21 +4039,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A263652.P3972288050546446088
-
-/-! ## A263652.P6084607792171450050
-
-`A171862(A171897(n+1))`
--/
-
-namespace A263652.P6084607792171450050
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A171862 (A171897 (n + 1)).toNat
-
-end
-
-end A263652.P6084607792171450050
 
 /-! ## A263652.P6847058259154291473
 
@@ -4330,29 +4302,6 @@ namespace A263653
 /-- `∏{e}[A306329(n+2), #]` -/
 def P9036359159623306739.Spec : Prop :=
   ∀ n, (P9036359159623306739.a n : ℤ) = A263653 (n + 2)
-
-end A263653
-
-/-! ## A263653.P10792649833928444489
-
-`A113018(A320390(n+2))`
--/
-
-namespace A263653.P10792649833928444489
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A113018 (A320390 (n + 2)).toNat
-
-end
-
-end A263653.P10792649833928444489
-
-namespace A263653
-
-/-- `A113018(A320390(n+2))` -/
-def P10792649833928444489.Spec : Prop :=
-  ∀ n, P10792649833928444489.a n = A263653 (n + 2)
 
 end A263653
 
@@ -4766,21 +4715,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A263657.P2689785835868254045
-
-/-! ## A263657.P9524652874636064051
-
-`A002865(A004197(n))%A340105(n+1)`
--/
-
-namespace A263657.P9524652874636064051
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A002865 (A004197 n).toNat) (A340105 (n + 1))
-
-end
-
-end A263657.P9524652874636064051
 
 /-! ## A263657.P17115508280672665653
 
@@ -5591,6 +5525,21 @@ end
 
 end A263665.P13021565899231504596
 
+/-! ## A263665.P4602520775767017739
+
+`A001250(A347706(A049774(n))+n+1)`
+-/
+
+namespace A263665.P4602520775767017739
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001250 (A347706 (A049774 n).toNat + (n + 1 : ℤ)).toNat
+
+end
+
+end A263665.P4602520775767017739
+
 /-!
 # A263666: T(n,k)=Number of length n arrays of permutations of 0..n-1 with each element moved by -k to k places and with no two consecutive increases or two consecutive decreases.
 
@@ -5627,21 +5576,6 @@ end
 
 end A263666.P5150354368041494809
 
-/-! ## A263666.P2521628556804198443
-
-`A099384(4*A263597(n+1))+A002262(A195082(n+1))`
--/
-
-namespace A263666.P2521628556804198443
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A099384 (4 * A263597 (n + 1)).toNat + A002262 (A195082 (n + 1)).toNat
-
-end
-
-end A263666.P2521628556804198443
-
 /-! ## A263666.P11837391754653769088
 
 `A242310(A152842(n))`
@@ -5671,6 +5605,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A263666.P16623578984059466307
+
+/-! ## A263666.P13521096853870271637
+
+`A357120(A143461(n))`
+-/
+
+namespace A263666.P13521096853870271637
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A357120 (A143461 n).toNat
+
+end
+
+end A263666.P13521096853870271637
 
 /-!
 # A263667: Number of (n+1)X(1+1) 0..6 arrays with each row and column divisible by 11, read as a base-7 number with top and left being the most significant digits.
@@ -7423,21 +7372,6 @@ end
 
 end A263687.P13177544845464960072
 
-/-! ## A263687.P12585920283659913568
-
-`A115379(A053617(n+1))`
--/
-
-namespace A263687.P12585920283659913568
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A115379 (A053617 (n + 1)).toNat
-
-end
-
-end A263687.P12585920283659913568
-
 /-!
 # A263688: c(n) in (sqrt(2))_n = b(n) + c(n)*sqrt(2), where (x)_n is the Pochhammer symbol, b(n) and c(n) are integers.
 
@@ -7656,6 +7590,31 @@ namespace A263689
 /-- `∑[(n+1-ceil(atan(n+1)))^5]+1` -/
 def P7876531640974903883.Spec : Prop :=
   ∀ n, P7876531640974903883.a n = A263689 n
+
+end A263689
+
+/-! ## A263689.P12312050704014978663
+
+`floor(a(n-1)+(n-1)*(n-1)²²)` with `a(0)=1`
+
+`floor` is left out, it is the identity on integers.
+-/
+
+namespace A263689.P12312050704014978663
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
+  a (n - 1) + ((n : ℤ) - 1) * (((n : ℤ) - 1) ^ 2) ^ 2
+
+end
+
+end A263689.P12312050704014978663
+
+namespace A263689
+
+/-- `floor(a(n-1)+(n-1)*(n-1)²²)` -/
+def P12312050704014978663.Spec : Prop :=
+  ∀ n, P12312050704014978663.a n = A263689 n
 
 end A263689
 

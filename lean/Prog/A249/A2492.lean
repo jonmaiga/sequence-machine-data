@@ -14,16 +14,16 @@ import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
+import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
-import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C026
-import Seq.B000.C028
+import Seq.B000.C027
 import Seq.B000.C029
-import Seq.B000.C032
+import Seq.B000.C030
 import Seq.B000.C033
 import Seq.B000.C039
 import Seq.B000.C045
@@ -35,7 +35,7 @@ import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C010
 import Seq.B001.C011
-import Seq.B001.C013
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -49,7 +49,6 @@ import Seq.B004.C002
 import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
-import Seq.B005.C002
 import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
@@ -61,9 +60,9 @@ import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
+import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
-import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -78,9 +77,11 @@ import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind
+import Tactics.Generated.window7_closers_references
 import Tactics.common_recurrence
 import Tactics.generating_function
 import Tactics.recursion_induction
+import Tactics.unfold_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -340,6 +341,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A249212.P13802758325551893043
+
+/-! ## A249212.P9610207400047952010
+
+`A074591(A249319(n+1))`
+-/
+
+namespace A249212.P9610207400047952010
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A074591 (A249319 (n + 1)).toNat
+
+end
+
+end A249212.P9610207400047952010
 
 /-!
 # A249213: Number of length 1+6 0..n arrays with no seven consecutive terms having five times the sum of any two elements equal to two times the sum of the remaining five.
@@ -977,21 +993,6 @@ end
 
 end A249223.P5544618123796301155
 
-/-! ## A249223.P5993206516583366937
-
-`A249351(A053616(n)+A000040(n+1))`
--/
-
-namespace A249223.P5993206516583366937
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A249351 (A053616 n + A000040 (n + 1)).toNat
-
-end
-
-end A249223.P5993206516583366937
-
 /-! ## A249223.P14085388405607613812
 
 `A106139(A131632(n+1))`
@@ -1396,6 +1397,87 @@ def P12364537944248605275.Spec : Prop :=
 theorem P12364537944248605275.correct : P12364537944248605275.Spec := by
   intro n
   simp only [A249227, Nat.add_sub_cancel]
+
+end A249227
+
+/-! ## A249227.P13053713531447605644
+
+`A175806(n)*A175806(n+1)/A003945(n+1)`
+-/
+
+namespace A249227.P13053713531447605644
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A175806 n * A175806 (n + 1) : ℚ) / (A003945 (n + 1) : ℚ)
+
+end
+
+end A249227.P13053713531447605644
+
+namespace A249227
+
+/-- `A175806(n)*A175806(n+1)/A003945(n+1)` -/
+def P13053713531447605644.Spec : Prop :=
+  ∀ n, P13053713531447605644.a n = (A249227 (n + 1) : ℚ)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P13053713531447605644.correct : P13053713531447605644.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A249227] [A249227.P13053713531447605644.a, A249227.P12364537944248605275.a] [A003945, A003945.P12788170286662564492.a, A175806, A175806.P10746636583835692110.a]
+
+end A249227
+
+/-! ## A249227.P6854233776481322212
+
+`A175806(n)*A175806(n+1)/A042950(n+1)`
+-/
+
+namespace A249227.P6854233776481322212
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A175806 n * A175806 (n + 1) : ℚ) / (A042950 (n + 1) : ℚ)
+
+end
+
+end A249227.P6854233776481322212
+
+namespace A249227
+
+/-- `A175806(n)*A175806(n+1)/A042950(n+1)` -/
+def P6854233776481322212.Spec : Prop :=
+  ∀ n, P6854233776481322212.a n = (A249227 (n + 1) : ℚ)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P6854233776481322212.correct : P6854233776481322212.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A249227] [A249227.P6854233776481322212.a, A249227.P12364537944248605275.a] [A042950, A042950.P4347672096873643109.a, A175806, A175806.P10746636583835692110.a]
+
+end A249227
+
+/-! ## A249227.P2657366718295379368
+
+`A175806(n+1)*A175806(n+1)/A091629(n+1)`
+-/
+
+namespace A249227.P2657366718295379368
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A175806 (n + 1) * A175806 (n + 1) : ℚ) / (A091629 (n + 1) : ℚ)
+
+end
+
+end A249227.P2657366718295379368
+
+namespace A249227
+
+/-- `A175806(n+1)*A175806(n+1)/A091629(n+1)` -/
+def P2657366718295379368.Spec : Prop :=
+  ∀ n, P2657366718295379368.a n = (A249227 (n + 1) : ℚ)
+
+/-- Found by the tactic `unfold_references`. -/
+theorem P2657366718295379368.correct : P2657366718295379368.Spec := by
+  sequence_tactic Tactics.unfold_references [A249227] [A249227.P2657366718295379368.a, A249227.P12364537944248605275.a] [A091629, A091629.P15422059899758948286.a, A175806, A175806.P10746636583835692110.a] {features := []}
 
 end A249227
 
@@ -2915,7 +2997,7 @@ end A249251
 
 The programs for A249252, the canonical program `A249252.P10988775486435734646` is in `Seq.B004.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A249252 has offset 0).
 
-The definition of A249252 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 5151 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A249252 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A249252.P10988775486435734646
@@ -3006,6 +3088,29 @@ def P8163211665308409738.Spec : Prop :=
 
 end A249252
 
+/-! ## A249252.P15793791678222448471
+
+`A011782(A002260(n+1))*A035607(n)`
+-/
+
+namespace A249252.P15793791678222448471
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A011782 (A002260 (n + 1)).toNat * A035607 n
+
+end
+
+end A249252.P15793791678222448471
+
+namespace A249252
+
+/-- `A011782(A002260(n+1))*A035607(n)` -/
+def P15793791678222448471.Spec : Prop :=
+  ∀ n, P15793791678222448471.a n = A249252 n
+
+end A249252
+
 /-! ## A249252.P17953596932640779259
 
 `A035607(n)*A130321(A061579(n))`
@@ -3049,29 +3154,6 @@ namespace A249252
 /-- `A059268(n)*A113413(A061579(n))` -/
 def P17848757379568157329.Spec : Prop :=
   ∀ n, P17848757379568157329.a n = A249252 n
-
-end A249252
-
-/-! ## A249252.P15793791678222448471
-
-`A011782(A002260(n+1))*A035607(n)`
--/
-
-namespace A249252.P15793791678222448471
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A011782 (A002260 (n + 1)).toNat * A035607 n
-
-end
-
-end A249252.P15793791678222448471
-
-namespace A249252
-
-/-- `A011782(A002260(n+1))*A035607(n)` -/
-def P15793791678222448471.Spec : Prop :=
-  ∀ n, P15793791678222448471.a n = A249252 n
 
 end A249252
 
@@ -3986,29 +4068,8 @@ end A249263.P4298100847398339946
 /-!
 # A249264: Sequence of distinct least nonnegative numbers such that the average of the first n terms is a triangular number.
 
-The programs for A249264, the canonical program `A249264.P5110709128799292032` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A249264 has offset 1).
-
-The definition of A249264 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The programs for A249264, there is no canonical definition to state claims against.
 -/
-
-/-! ## A249264.P5110709128799292032
-
-`ogf((2x+x^2+3x^3+91x^12-91x^13-153x^14+153x^15+66x^16-66x^17)/(1-3x^2+3x^4-x^6))`
-
-The canonical program, it is in `Seq.B000.C039`.
--/
-
-namespace A249264
-
-/-- `ogf((2x+x^2+3x^3+91x^12-91x^13-153x^14+153x^15+66x^16-66x^17)/(1-3x^2+3x^4-x^6))` -/
-def P5110709128799292032.Spec : Prop :=
-  ∀ n, P5110709128799292032.a n = A249264 (n + 1)
-
-theorem P5110709128799292032.correct : P5110709128799292032.Spec := by
-  intro n
-  simp only [A249264, Nat.add_sub_cancel]
-
-end A249264
 
 /-! ## A249264.P7805719225405951737
 
@@ -4028,14 +4089,6 @@ end
 
 end A249264.P7805719225405951737
 
-namespace A249264
-
-/-- `Δ[A056926(((or(1, n)²-1)*n/8)²)]` -/
-def P7805719225405951737.Spec : Prop :=
-  ∀ n, P7805719225405951737.a n = A249264 (n + 1)
-
-end A249264
-
 /-! ## A249264.P7999502608499091259
 
 `Δ[A262689(((or(1, n)²-1)*n/8)²)]`
@@ -4053,14 +4106,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A249264.P7999502608499091259
-
-namespace A249264
-
-/-- `Δ[A262689(((or(1, n)²-1)*n/8)²)]` -/
-def P7999502608499091259.Spec : Prop :=
-  ∀ n, P7999502608499091259.a n = A249264 (n + 1)
-
-end A249264
 
 /-! ## A249264.P4882773555011735138
 
@@ -4083,14 +4128,6 @@ end
 
 end A249264.P4882773555011735138
 
-namespace A249264
-
-/-- `Δ[A056926((n*∑[n-lcm(2, n)/2])²)]` -/
-def P4882773555011735138.Spec : Prop :=
-  ∀ n, P4882773555011735138.a n = A249264 (n + 1)
-
-end A249264
-
 /-! ## A249264.P16248225673748532997
 
 `Δ[A056926((n/2*∑[n%or(1, n)])²)]`
@@ -4111,14 +4148,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A249264.P16248225673748532997
-
-namespace A249264
-
-/-- `Δ[A056926((n/2*∑[n%or(1, n)])²)]` -/
-def P16248225673748532997.Spec : Prop :=
-  ∀ n, P16248225673748532997.a n = A249264 (n + 1)
-
-end A249264
 
 /-!
 # A249265: Sequence of distinct least nonnegative numbers such that the average of the first n terms is a Fibonacci number.

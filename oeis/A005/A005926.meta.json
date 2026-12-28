@@ -2,16 +2,18 @@
   "description": "Theta series of diamond with respect to midpoint of edge.",
   "id": "A005926",
   "mentions": [
+    "A010054",
     "A045840",
     "A217513"
   ],
   "tags": [
     "easy",
+    "formulas",
     "nonn"
   ],
   "terms": {
     "offset": 0,
     "size": 103,
-    "source": "joeis"
+    "source": "oeis-bfile"
   }
 }

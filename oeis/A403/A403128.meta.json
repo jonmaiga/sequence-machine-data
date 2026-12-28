@@ -1,0 +1,22 @@
+{
+  "description": "Expansion of f(-x, -x^7)/Product_{k>=1} (1 + x^(2*k)), where f(a, b) is Ramanujan's general theta function.",
+  "id": "A403128",
+  "mentions": [
+    "A000041",
+    "A064391",
+    "A403008",
+    "A403012",
+    "A403013",
+    "A403094",
+    "A403126"
+  ],
+  "tags": [
+    "formulas",
+    "sign"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 77,
+    "source": "oeis-bfile"
+  }
+}

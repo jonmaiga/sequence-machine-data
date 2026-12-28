@@ -1,0 +1,16 @@
+{
+  "description": "Erdős-Rogers function f_{3,4}(n): minimum, over all K_4-free graphs on n vertices, of the largest number of vertices in a triangle-free induced subgraph.",
+  "id": "A403071",
+  "mentions": [],
+  "tags": [
+    "formulas",
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 17,
+    "source": "oeis-entry"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "description": "Number of preferential arrangements of n labeled elements such that the minimal number of elements per rank equals 1.",
+  "description": "Number of preferential arrangements of n labeled elements such that the minimum number of elements per rank equals 1.",
   "id": "A245854",
   "mentions": [
     "A000670",

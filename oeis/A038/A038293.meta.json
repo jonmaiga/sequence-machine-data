@@ -1,9 +1,15 @@
 {
   "description": "Triangle whose (i,j)-th entry is binomial(i,j)*9^(i-j)*3^j.",
   "id": "A038293",
-  "mentions": [],
+  "mentions": [
+    "A000244",
+    "A001019",
+    "A001021",
+    "A007318"
+  ],
   "tags": [
     "easy",
+    "formulas",
     "nonn",
     "tabl"
   ],

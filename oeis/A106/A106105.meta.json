@@ -1,5 +1,5 @@
 {
-  "description": "Primes with minimal digit = 5.",
+  "description": "Primes with minimum digit = 5.",
   "id": "A106105",
   "mentions": [
     "A106101",
@@ -7,7 +7,10 @@
     "A106103",
     "A106104",
     "A106106",
-    "A106107"
+    "A106107",
+    "A106111",
+    "A106112",
+    "A257667"
   ],
   "tags": [
     "base",

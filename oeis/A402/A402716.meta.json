@@ -1,0 +1,20 @@
+{
+  "description": "Minimum, over all connected graphs G on n vertices, of the number of nonzero terms in 1 - Product_{uv} (1 - x_u*x_v) reduced modulo x_i^2 = x_i, where the product is over the edges uv of G.",
+  "id": "A402716",
+  "mentions": [
+    "A203175",
+    "A354788",
+    "A400076",
+    "A400077"
+  ],
+  "tags": [
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 16,
+    "source": "oeis-entry"
+  }
+}

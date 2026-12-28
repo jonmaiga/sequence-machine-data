@@ -17,27 +17,24 @@ import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C017
-import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C028
-import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C038
-import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
-import Seq.B000.C049
+import Seq.B000.C045
+import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -75,7 +72,6 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
-import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
@@ -89,7 +85,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
@@ -3810,24 +3805,6 @@ end
 
 end A211020.P1731062744907865770
 
-/-! ## A211020.P3957190590671231682
-
-`∑[n%A305936(A330727(n+6))]`
--/
-
-namespace A211020.P3957190590671231682
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (n : ℤ) (A305936 (A330727 (n + 6)).toNat)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A211020.P3957190590671231682
-
 /-! ## A211020.P5597488438974387179
 
 `∑[A328981(A228326(2*(n+2)))]`
@@ -3845,6 +3822,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A211020.P5597488438974387179
+
+/-! ## A211020.P9153083355341268227
+
+`A358479(A197433(n+1))`
+-/
+
+namespace A211020.P9153083355341268227
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A358479 (A197433 (n + 1)).toNat
+
+end
+
+end A211020.P9153083355341268227
 
 /-!
 # A211021: Numbers n such that a new circle appears in the structure of A211000.
@@ -4371,6 +4363,21 @@ end
 
 end A211027.P9315380612674329493
 
+/-! ## A211027.P2419676738380411041
+
+`A328072(A077168(n+1))`
+-/
+
+namespace A211027.P2419676738380411041
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A328072 (A077168 (n + 1)).toNat
+
+end
+
+end A211027.P2419676738380411041
+
 /-!
 # A211028: A list of ordered partitions of the positive integers.
 
@@ -4507,23 +4514,27 @@ end
 
 end A211029.P9261757534231318817
 
-/-! ## A211029.P153976542348538331
+/-! ## A211029.P13728943621216972826
 
-`record[gcd(A213969(n+1), A339165(n))]`
+`∩[A007931(n+1), A305462(n+1)]`
 -/
 
-namespace A211029.P153976542348538331
+namespace A211029.P13728943621216972826
 noncomputable section
 
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (A213969 (n + 1)) (A339165 n)
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007931 (n + 1)
 
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A305462 (n + 1)
+
+open Classical in
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
 
 end
 
-end A211029.P153976542348538331
+end A211029.P13728943621216972826
 
 /-!
 # A211030: Sum of all parts in the structure of the modular table of partitions of A135010 after n-th stage.
@@ -4969,21 +4980,6 @@ end
 
 end A211036.P367328172351725169
 
-/-! ## A211036.P9385901217610307440
-
-`(A050782(n)+1)*A210897(n+1)`
--/
-
-namespace A211036.P9385901217610307440
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (A050782 n + 1) * A210897 (n + 1)
-
-end
-
-end A211036.P9385901217610307440
-
 /-! ## A211036.P826281941208080575
 
 `2*A210897(n+1)-A010894(n)`
@@ -5100,36 +5096,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A211038.P16042857343263336865
-
-/-! ## A211038.P11396247947021592229
-
-`A000005(A326843(n))*A210899(n+1)`
--/
-
-namespace A211038.P11396247947021592229
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000005 (A326843 n).toNat * A210899 (n + 1)
-
-end
-
-end A211038.P11396247947021592229
-
-/-! ## A211038.P5998034383973990724
-
-`A060594(A326843(n)²)*A210899(n+1)`
--/
-
-namespace A211038.P5998034383973990724
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A060594 (A326843 n ^ 2).toNat * A210899 (n + 1)
-
-end
-
-end A211038.P5998034383973990724
 
 /-!
 # A211040: 1/3 the number of n X n 0..2 symmetric matrices with every element equal to zero, one or three horizontal and vertical neighbors.
@@ -5275,6 +5241,21 @@ end
 
 end A211043.P4357935653932875842
 
+/-! ## A211043.P12779557543331954623
+
+`A020639(A000061(n+1))*A210903(n+1)`
+-/
+
+namespace A211043.P12779557543331954623
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A020639 (A000061 (n + 1)).toNat * A210903 (n + 1)
+
+end
+
+end A211043.P12779557543331954623
+
 /-! ## A211043.P14404752382165529712
 
 `A014963(A011782(n))*A210903(n+1)`
@@ -5304,21 +5285,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A211043.P16981717188850329149
-
-/-! ## A211043.P12779557543331954623
-
-`A020639(A000061(n+1))*A210903(n+1)`
--/
-
-namespace A211043.P12779557543331954623
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A020639 (A000061 (n + 1)).toNat * A210903 (n + 1)
-
-end
-
-end A211043.P12779557543331954623
 
 /-! ## A211043.P12642785011429820002
 
@@ -5386,21 +5352,6 @@ end
 
 end A211045.P8170714827533005452
 
-/-! ## A211045.P5263376322417316641
-
-`A014963(A000079(n))*A210905(n+1)`
--/
-
-namespace A211045.P5263376322417316641
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A014963 (A000079 n).toNat * A210905 (n + 1)
-
-end
-
-end A211045.P5263376322417316641
-
 /-! ## A211045.P1732516773899671101
 
 `A014963(A001316(n))*A210905(n+1)`
@@ -5415,6 +5366,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A211045.P1732516773899671101
+
+/-! ## A211045.P5263376322417316641
+
+`A014963(A000079(n))*A210905(n+1)`
+-/
+
+namespace A211045.P5263376322417316641
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A014963 (A000079 n).toNat * A210905 (n + 1)
+
+end
+
+end A211045.P5263376322417316641
 
 /-!
 # A211046: 1/3 the number of n X n 0..2 symmetric matrices with every element equal to zero, two or four horizontal and vertical neighbors.
@@ -5442,28 +5408,6 @@ end A211046.P17613615287727208857
 
 The programs for A211047, there is no canonical definition to state claims against.
 -/
-
-/-! ## A211047.P1250042518763443988
-
-`∑[char[A082639(n+1)]]*A210907(n+1)`
--/
-
-namespace A211047.P1250042518763443988
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A082639 (n + 1)
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  if ∃ j, f2 j = (n : ℤ) then 1 else 0
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ) * A210907 (n + 1)
-
-end
-
-end A211047.P1250042518763443988
 
 /-! ## A211047.P14278029750581049114
 
@@ -5695,21 +5639,6 @@ end
 
 end A211051.P3259490857865288664
 
-/-! ## A211051.P13261758008476162007
-
-`A008683(A072828(n+1))+2*A210910(n+1)`
--/
-
-namespace A211051.P13261758008476162007
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008683 (A072828 (n + 1)).toNat + 2 * A210910 (n + 1)
-
-end
-
-end A211051.P13261758008476162007
-
 /-! ## A211051.P10519492892993622234
 
 `A008683(A181758(n+1))+2*A210910(n+1)`
@@ -5739,6 +5668,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A211051.P8572849364609644170
+
+/-! ## A211051.P13261758008476162007
+
+`A008683(A072828(n+1))+2*A210910(n+1)`
+-/
+
+namespace A211051.P13261758008476162007
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A008683 (A072828 (n + 1)).toNat + 2 * A210910 (n + 1)
+
+end
+
+end A211051.P13261758008476162007
 
 /-!
 # A211052: 1/3 the number of n X n 0..2 symmetric matrices with every element equal to one, two, three or four horizontal and vertical neighbors.
@@ -7683,35 +7627,20 @@ end
 
 end A211063.P9696338149414555095
 
-/-! ## A211063.P10495295786294150404
+/-! ## A211063.P12739858727378088089
 
-`A348325(A395503(n+1))`
+`A338332(A047183(n+2))`
 -/
 
-namespace A211063.P10495295786294150404
+namespace A211063.P12739858727378088089
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A348325 (A395503 (n + 1)).toNat
+  A338332 (A047183 (n + 2)).toNat
 
 end
 
-end A211063.P10495295786294150404
-
-/-! ## A211063.P5159681626596938580
-
-`A339171(A002981(n+2))`
--/
-
-namespace A211063.P5159681626596938580
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A339171 (A002981 (n + 2)).toNat
-
-end
-
-end A211063.P5159681626596938580
+end A211063.P12739858727378088089
 
 /-!
 # A211064: Number of 2 X 2 matrices having all terms in {1,...,n} and even determinant.
@@ -9589,24 +9518,6 @@ end
 
 end A211083.P10919608763662190686
 
-/-! ## A211083.P3787441326477798879
-
-`A165033(∑[A242954(3*n+2)+1])`
--/
-
-namespace A211083.P3787441326477798879
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A242954 (3 * n + 2) + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A165033 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
-
-end
-
-end A211083.P3787441326477798879
-
 /-!
 # A211085: 1/4 the number of n X n 0..3 symmetric matrices with every element equal to one, two or three horizontal and vertical neighbors.
 
@@ -9811,21 +9722,6 @@ end
 
 end A211096.P17720633921771119672
 
-/-! ## A211096.P18056906686165236739
-
-`A176088(A113178(n+1))`
--/
-
-namespace A211096.P18056906686165236739
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A176088 (A113178 (n + 1)).toNat
-
-end
-
-end A211096.P18056906686165236739
-
 /-! ## A211096.P3427693191548309284
 
 `A065031(A053646(n+1)^n)`
@@ -9840,24 +9736,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A211096.P3427693191548309284
-
-/-! ## A211096.P17588042180478824745
-
-`A209344(A000032(∏{p}[n+1, #]))`
--/
-
-namespace A211096.P17588042180478824745
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A209344 (A000032 (∏ p ∈ Nat.primeFactors (f1 n), p)).toNat
-
-end
-
-end A211096.P17588042180478824745
 
 /-!
 # A211097: Number of factors in Lyndon factorization of binary vectors of lengths 1, 2, 3, ...
@@ -10008,6 +9886,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A211097.P2671780488264888835
+
+/-! ## A211097.P6128010240814635872
+
+`A329400(A054429(n+2))`
+-/
+
+namespace A211097.P6128010240814635872
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A329400 (A054429 (n + 2)).toNat
+
+end
+
+end A211097.P6128010240814635872
 
 /-!
 # A211098: Length of largest (i.e., leftmost) Lyndon word in Lyndon factorization of binary vectors of lengths 1, 2, 3, ...

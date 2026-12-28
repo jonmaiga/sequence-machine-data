@@ -1,19 +1,20 @@
 {
-  "description": "Number of directed animals on a certain lattice.",
+  "description": "Number of single-source directed animals of size n+1 on the lattice L_4, in which each vertex (i,j) has arcs to the four vertices (i+k,j+1), k = 0..3.",
   "id": "A011789",
   "mentions": [
+    "A005773",
     "A011790",
     "A011791",
-    "A011792"
+    "A011792",
+    "A119976",
+    "A259757"
   ],
   "tags": [
-    "more",
-    "nonn",
-    "obsc"
+    "nonn"
   ],
   "terms": {
     "offset": 0,
-    "size": 13,
-    "source": "oeis-entry"
+    "size": 24,
+    "source": "oeis-bfile"
   }
 }

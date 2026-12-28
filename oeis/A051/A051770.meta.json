@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that there exists a binomial coefficient C(n,k) where C(n,k)-1 and C(n,k)+1 are twin primes and 2<=k<=floor(n/2).",
+  "description": "Numbers m such that there exists a binomial coefficient C(m,k) where C(m,k)-1 and C(m,k)+1 are twin primes and 2<=k<=floor(m/2).",
   "id": "A051770",
   "mentions": [
     "A051735",
@@ -11,6 +11,6 @@
   "terms": {
     "offset": 1,
     "size": 53,
-    "source": "oeis-entry"
+    "source": "oeis-bfile"
   }
 }

@@ -1,0 +1,16 @@
+{
+  "description": "Number of permutations p of [n] such that every left-to-right maximum of p is a vertex of the upper convex hull of the points (i, p(i)).",
+  "id": "A400016",
+  "mentions": [
+    "A000142",
+    "A132393"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 23,
+    "source": "oeis-bfile"
+  }
+}

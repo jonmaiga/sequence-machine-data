@@ -1,5 +1,5 @@
 {
-  "description": "Where A111621(n)=2.",
+  "description": "Numbers k >= 1 such that A111621(k+1) = 2.",
   "id": "A111622",
   "mentions": [
     "A109626",
@@ -7,11 +7,12 @@
     "A111621"
   ],
   "tags": [
+    "more",
     "nonn"
   ],
   "terms": {
     "offset": 1,
     "size": 34,
-    "source": "oeis-entry"
+    "source": "joeis"
   }
 }

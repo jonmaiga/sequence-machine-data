@@ -1,0 +1,19 @@
+{
+  "description": "Numbers that are the area + hypotenuse of a primitive Pythagorean triple and the area - hypotenuse of another primitive Pythagorean triple.",
+  "id": "A400805",
+  "mentions": [
+    "A008846",
+    "A009112",
+    "A400085",
+    "A403007",
+    "A403111"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 26,
+    "source": "joeis"
+  }
+}

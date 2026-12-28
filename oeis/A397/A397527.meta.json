@@ -1,0 +1,21 @@
+{
+  "description": "Number of trees on n unlabeled nodes in which every leaf is a peripheral node.",
+  "id": "A397527",
+  "mentions": [
+    "A000055",
+    "A048816",
+    "A244925",
+    "A399096",
+    "A399148"
+  ],
+  "tags": [
+    "formulas",
+    "nonn",
+    "unreviewed"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 41,
+    "source": "oeis-bfile"
+  }
+}

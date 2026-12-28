@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that 10^n - 69 is prime.",
+  "description": "Numbers k such that 10^k - 69 is prime.",
   "id": "A177866",
   "mentions": [
     "A108328",

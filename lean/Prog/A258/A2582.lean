@@ -23,6 +23,7 @@ import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C030
 import Seq.B000.C031
+import Seq.B000.C032
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
@@ -35,12 +36,14 @@ import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
+import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C012
 import Seq.B001.C013
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -75,6 +78,7 @@ import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
+import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
@@ -1075,21 +1079,6 @@ end
 
 end A258207.P3440012226559958984
 
-/-! ## A258207.P461379408795505909
-
-`A182731(A123486(n))`
--/
-
-namespace A258207.P461379408795505909
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A182731 (A123486 n).toNat
-
-end
-
-end A258207.P461379408795505909
-
 /-! ## A258207.P13386720937207477480
 
 `A396726(A127136(n+1))`
@@ -1808,6 +1797,36 @@ def P3009481497637271338.Spec : Prop :=
 
 end A258211
 
+/-! ## A258211.P11156395134375081163
+
+`∩[A016825(n), A317258(n+1)]`
+-/
+
+namespace A258211.P11156395134375081163
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A016825 n
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A317258 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A258211.P11156395134375081163
+
+namespace A258211
+
+/-- `∩[A016825(n), A317258(n+1)]` -/
+def P11156395134375081163.Spec : Prop :=
+  ∀ n, (P11156395134375081163.a n : ℤ) = A258211 (n + 1)
+
+end A258211
+
 /-! ## A258211.P4689347362674123233
 
 `∩[A016825(n), A375397(n+1)]`
@@ -1995,36 +2014,6 @@ namespace A258211
 /-- `filter[A034046(n+1), A217586(#)]` -/
 def P9626988165575760745.Spec : Prop :=
   ∀ n, P9626988165575760745.a n = A258211 (n + 1)
-
-end A258211
-
-/-! ## A258211.P9662590339167095918
-
-`∩[A016825(n), A360768(n+1)]`
--/
-
-namespace A258211.P9662590339167095918
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A016825 n
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A360768 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A258211.P9662590339167095918
-
-namespace A258211
-
-/-- `∩[A016825(n), A360768(n+1)]` -/
-def P9662590339167095918.Spec : Prop :=
-  ∀ n, (P9662590339167095918.a n : ℤ) = A258211 (n + 1)
 
 end A258211
 
@@ -2271,35 +2260,20 @@ end
 
 end A258219.P9768123333849446031
 
-/-! ## A258219.P16980703195629427454
+/-! ## A258219.P8179626046813002865
 
-`A122291(A397420(n))`
+`A167904(A397420(n))`
 -/
 
-namespace A258219.P16980703195629427454
+namespace A258219.P8179626046813002865
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A122291 (A397420 n).toNat
+  A167904 (A397420 n).toNat
 
 end
 
-end A258219.P16980703195629427454
-
-/-! ## A258219.P4253575975355055027
-
-`floor((A344155(A081720(n+1)+1)+1)/5)`
--/
-
-namespace A258219.P4253575975355055027
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(A344155 (A081720 (n + 1) + 1).toNat + 1 : ℚ) / 5⌋
-
-end
-
-end A258219.P4253575975355055027
+end A258219.P8179626046813002865
 
 /-! ## A258219.P16970098994075544960
 
@@ -3132,21 +3106,6 @@ end
 
 end A258246.P16016925252083948208
 
-/-! ## A258246.P7897149759682731315
-
-`(A053828(A033033(n+1))-1)*A001222(A095086(2*n+1))`
--/
-
-namespace A258246.P7897149759682731315
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (A053828 (A033033 (n + 1)).toNat - 1) * A001222 (A095086 (2 * n + 1)).toNat
-
-end
-
-end A258246.P7897149759682731315
-
 /-! ## A258246.P9108525027560467938
 
 `A053828(A033033(n+1))-A325355(A259678(n+1))`
@@ -3966,20 +3925,20 @@ end
 
 end A258257.P148339653067497593
 
-/-! ## A258257.P15271069412873751255
+/-! ## A258257.P10360219726007788750
 
-`A088570(or(4, A213621(2*(n+1))))`
+`A243732(A243713(A243731(A003269(n+1))))`
 -/
 
-namespace A258257.P15271069412873751255
+namespace A258257.P10360219726007788750
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A088570 (Int.lor 4 (A213621 (2 * (n + 1)))).toNat
+  A243732 (A243713 (A243731 (A003269 (n + 1)).toNat).toNat).toNat
 
 end
 
-end A258257.P15271069412873751255
+end A258257.P10360219726007788750
 
 /-! ## A258257.P5022279798149027642
 
@@ -3997,7 +3956,7 @@ end
 end A258257.P5022279798149027642
 
 /-!
-# A258258: Least number k having exactly n representations as a sum of the minimal number of triangular numbers, A000217.
+# A258258: Least number k having exactly n representations as a sum of the minimum number of triangular numbers, A000217.
 
 The programs for A258258, there is no canonical definition to state claims against.
 -/
@@ -4570,7 +4529,7 @@ end
 end A258263.P12705395524346042210
 
 /-!
-# A258264: Numbers having only one representation as a sum of the minimal number of triangular numbers, A000217.
+# A258264: Numbers having only one representation as a sum of the minimum number of triangular numbers, A000217.
 
 The programs for A258264, there is no canonical definition to state claims against.
 -/
@@ -4636,7 +4595,7 @@ end
 end A258264.P12510398477595398914
 
 /-!
-# A258265: Numbers having more than one representation as a sum of the minimal number of triangular numbers, A000217.
+# A258265: Numbers having more than one representation as a sum of the minimum number of triangular numbers, A000217.
 
 The programs for A258265, there is no canonical definition to state claims against.
 -/
@@ -4855,7 +4814,7 @@ end
 end A258265.P5630140536377104371
 
 /-!
-# A258266: Numbers having only one representation as a sum of the minimal number of squares, A002828.
+# A258266: Numbers having only one representation as a sum of the minimum number of squares, A002828.
 
 The programs for A258266, there is no canonical definition to state claims against.
 -/
@@ -5066,7 +5025,7 @@ end
 end A258266.P16783644954648340219
 
 /-!
-# A258267: Numbers having more than one representation as a sum of the minimal number of squares, A002828.
+# A258267: Numbers having more than one representation as a sum of the minimum number of squares, A002828.
 
 The programs for A258267, there is no canonical definition to state claims against.
 -/

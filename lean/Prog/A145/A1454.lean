@@ -5,6 +5,7 @@ import Seq.B000.C001
 import Seq.B000.C002
 import Seq.B000.C003
 import Seq.B000.C004
+import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C007
 import Seq.B000.C008
@@ -18,13 +19,14 @@ import Seq.B000.C021
 import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C028
+import Seq.B000.C029
 import Seq.B000.C030
+import Seq.B000.C031
 import Seq.B000.C036
-import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C042
-import Seq.B000.C048
+import Seq.B000.C049
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
@@ -81,7 +83,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -1297,21 +1298,6 @@ end
 
 end A145447.P809793607020825861
 
-/-! ## A145447.P3451075679920653973
-
-`A377468(ceil(sqrt(A028815(n+1)))²-1)`
--/
-
-namespace A145447.P3451075679920653973
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A377468 (⌈Real.sqrt (A028815 (n + 1) : ℝ)⌉ ^ 2 - 1).toNat
-
-end
-
-end A145447.P3451075679920653973
-
 /-!
 # A145448: a(n) = 12^n*n!.
 
@@ -1824,6 +1810,21 @@ end
 
 end A145457.P6938788711033888230
 
+/-! ## A145457.P8966424135456099916
+
+`A072088(A243742(n+7))`
+-/
+
+namespace A145457.P8966424135456099916
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A072088 (A243742 (n + 7)).toNat
+
+end
+
+end A145457.P8966424135456099916
+
 /-!
 # A145458: Exponential transform of C(n,8) = A000581.
 
@@ -1889,6 +1890,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A145458.P11181359380030778094
+
+/-! ## A145458.P7082202524465098984
+
+`A022998(A243743(n+8))`
+-/
+
+namespace A145458.P7082202524465098984
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A022998 (A243743 (n + 8)).toNat
+
+end
+
+end A145458.P7082202524465098984
 
 /-!
 # A145459: Exponential transform of C(n,9) = A000582.
@@ -1980,21 +1996,6 @@ end A145459.P14411753335680641931
 The programs for A145460, there is no canonical definition to state claims against.
 -/
 
-/-! ## A145460.P2683858050862077026
-
-`A292978(n)/A096591(A048993(n))`
--/
-
-namespace A145460.P2683858050862077026
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A292978 n : ℚ) / (A096591 (A048993 n).toNat : ℚ)
-
-end
-
-end A145460.P2683858050862077026
-
 /-! ## A145460.P838045760536994021
 
 `A292978(n)/A000120(A155971(n))`
@@ -2039,21 +2040,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A145460.P3829409899997584246
-
-/-! ## A145460.P12951253430217101337
-
-`A292978(n)/A143965(A333901(n))`
--/
-
-namespace A145460.P12951253430217101337
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A292978 n : ℚ) / (A143965 (A333901 n).toNat : ℚ)
-
-end
-
-end A145460.P12951253430217101337
 
 /-!
 # A145461: Numbers that can be written with a single digit in base 10 as well as in some base b<10.

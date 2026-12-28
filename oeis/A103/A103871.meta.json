@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that 100n + 69 is prime.",
+  "description": "Numbers k such that 100*k + 69 is prime.",
   "id": "A103871",
   "mentions": [],
   "tags": [

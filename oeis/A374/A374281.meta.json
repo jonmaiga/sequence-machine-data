@@ -1,9 +1,10 @@
 {
-  "description": "a(n) is the maximal absolute value of the determinant of an n X n symmetric Toeplitz matrix having 0 on the main diagonal and all the integers 1, 2, ..., n-1 off-diagonal.",
+  "description": "a(n) is the maximum absolute value of the determinant of an n X n symmetric Toeplitz matrix having 0 on the main diagonal and all the integers 1, 2, ..., n-1 off-diagonal.",
   "id": "A374281",
   "mentions": [
     "A085750",
     "A085807",
+    "A350953",
     "A351609",
     "A374279",
     "A374280",
@@ -18,7 +19,7 @@
   ],
   "terms": {
     "offset": 0,
-    "size": 11,
+    "size": 17,
     "source": "oeis-entry"
   }
 }

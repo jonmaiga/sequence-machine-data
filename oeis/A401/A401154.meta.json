@@ -1,0 +1,19 @@
+{
+  "description": "Binary sequence starting with a(0) = 0. For k = 1, 2, 3, ..., append a copy of the first k terms of the sequence with the last bit of the copy complemented.",
+  "id": "A401154",
+  "mentions": [
+    "A000217",
+    "A010060",
+    "A030190"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 79,
+    "source": "oeis-bfile"
+  }
+}

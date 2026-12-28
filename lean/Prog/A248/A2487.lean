@@ -19,16 +19,17 @@ import Seq.B000.C023
 import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C029
+import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C035
 import Seq.B000.C038
 import Seq.B000.C039
-import Seq.B000.C040
+import Seq.B000.C041
 import Seq.B000.C047
 import Seq.B000.C048
-import Seq.B000.C050
 import Seq.B000.C051
+import Seq.B000.C052
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -38,12 +39,14 @@ import Seq.B001.C007
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C013
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B002.C006
 import Seq.B002.C007
+import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C003
@@ -56,6 +59,7 @@ import Seq.B004.C003
 import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
+import Seq.B005.C002
 import Seq.B006.C001
 import Seq.B006.C002
 import Seq.B007.C000
@@ -72,7 +76,6 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -81,7 +84,6 @@ import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
-import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
@@ -1628,36 +1630,6 @@ end A248720
 The programs for A248727, there is no canonical definition to state claims against.
 -/
 
-/-! ## A248727.P8922829647597184197
-
-`A335467(A059340(n+1)+1)`
--/
-
-namespace A248727.P8922829647597184197
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A335467 (A059340 (n + 1) + 1).toNat
-
-end
-
-end A248727.P8922829647597184197
-
-/-! ## A248727.P8087648363384092487
-
-`A335522(A059340(n+1)+1)`
--/
-
-namespace A248727.P8087648363384092487
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A335522 (A059340 (n + 1) + 1).toNat
-
-end
-
-end A248727.P8087648363384092487
-
 /-! ## A248727.P13560984253912030517
 
 `A175427(A114608(n)+1)+T(n-1,k)` with `a(0)=1`
@@ -2102,21 +2074,6 @@ end
 
 end A248736.P16047340236077898706
 
-/-! ## A248736.P3139368403508060776
-
-`A338718(or(A055396(n+1), A202252(n+1)))`
--/
-
-namespace A248736.P3139368403508060776
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A338718 (Int.lor (A055396 (n + 1)) (A202252 (n + 1))).toNat
-
-end
-
-end A248736.P3139368403508060776
-
 /-! ## A248736.P4160872684774386753
 
 `∑{e}[A056860(A056860(n+1))*A136086(n+1), #]`
@@ -2217,24 +2174,6 @@ end A248740
 
 The programs for A248741, there is no canonical definition to state claims against.
 -/
-
-/-! ## A248741.P9434723352409242611
-
-`record[and(A005728(n), A123493(n))]`
--/
-
-namespace A248741.P9434723352409242611
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.land (A005728 n) (A123493 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A248741.P9434723352409242611
 
 /-! ## A248741.P2650936905259553383
 
@@ -3056,20 +2995,20 @@ end
 
 end A248747.P11021678235167608440
 
-/-! ## A248747.P12162340584076967594
+/-! ## A248747.P4389106118901803201
 
-`(A347457(2*(n+2))*A347457(n+1))%2`
+`A380417(A145069(n+1))`
 -/
 
-namespace A248747.P12162340584076967594
+namespace A248747.P4389106118901803201
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A347457 (2 * (n + 2)) * A347457 (n + 1)) 2
+  A380417 (A145069 (n + 1)).toNat
 
 end
 
-end A248747.P12162340584076967594
+end A248747.P4389106118901803201
 
 /-!
 # A248748: Number of rooted binary trees with n leaves and each internal vertex colored in one of two colors.
@@ -4086,7 +4025,7 @@ end A248764
 /-!
 # A248765: Greatest k such that k^4 divides n!
 
-The programs for A248765, the canonical program `A248765.P4288200602406361013` is in `Seq.B005.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A248765 has offset 1).
+The programs for A248765, the canonical program `A248765.P4288200602406361013` is in `Seq.B005.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A248765 has offset 1).
 
 The definition of A248765 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4095,7 +4034,7 @@ The definition of A248765 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A248764(n+1)^(1/4)`
 
-The canonical program, it is in `Seq.B005.C001`.
+The canonical program, it is in `Seq.B005.C002`.
 -/
 
 namespace A248765
@@ -4898,21 +4837,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A248775.P5673878543503825041
-
-/-! ## A248775.P6538553788472131509
-
-`A097905(A380894(n+2))`
--/
-
-namespace A248775.P6538553788472131509
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A097905 (A380894 (n + 2)).toNat
-
-end
-
-end A248775.P6538553788472131509
 
 /-!
 # A248776: Greatest 8th power integer that divides n!

@@ -1,5 +1,5 @@
 {
-  "description": "Position of n^s in the joint ranking of {h} and {k^s}, where s = sqrt(2), h >= 1, k >= 2.",
+  "description": "Position of the positive integer n in the joint ranking of {h} and {k^s}, where s=sqrt(2), h>=1 and k>=2.",
   "id": "A276220",
   "mentions": [
     "A276219"

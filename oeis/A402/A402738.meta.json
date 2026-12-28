@@ -1,0 +1,16 @@
+{
+  "description": "One-obstruction city-building sequence: a(n) is the least integer h >= 0 for which exactly h indices i < n have at most one j, i < j < n, with a(j) > min(a(i), h).",
+  "id": "A402738",
+  "mentions": [
+    "A400000"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 80,
+    "source": "oeis-bfile"
+  }
+}

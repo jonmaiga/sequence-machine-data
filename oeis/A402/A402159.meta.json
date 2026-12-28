@@ -3,6 +3,7 @@
   "id": "A402159",
   "mentions": [
     "A030659",
+    "A192881",
     "A400352"
   ],
   "tags": [
@@ -13,7 +14,7 @@
   ],
   "terms": {
     "offset": 3,
-    "size": 27,
+    "size": 35,
     "source": "oeis-entry"
   }
 }

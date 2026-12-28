@@ -1,5 +1,5 @@
 {
-  "description": "a(n)=prime(x) is the smallest prime such that 1+(2^(12n+9))*prime(x) is divisible by prime(x+1).",
+  "description": "a(n) = prime(x) is the smallest prime such that 1+(2^(12n+9))*prime(x) is divisible by prime(x+1).",
   "id": "A087779",
   "mentions": [
     "A087985"
@@ -11,6 +11,6 @@
   "terms": {
     "offset": 0,
     "size": 59,
-    "source": "oeis-entry"
+    "source": "joeis"
   }
 }

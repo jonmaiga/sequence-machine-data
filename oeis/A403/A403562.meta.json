@@ -1,0 +1,21 @@
+{
+  "description": "Least positive integer k such that sigma(k) >= n*k, sigma(k) is divisible by n, and the divisors of k cannot be partitioned into n sets of equal sum.",
+  "id": "A403562",
+  "mentions": [
+    "A000203",
+    "A171641",
+    "A204831",
+    "A306476"
+  ],
+  "tags": [
+    "bref",
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 2,
+    "size": 3,
+    "source": "oeis-entry"
+  }
+}

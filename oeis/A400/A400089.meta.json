@@ -1,0 +1,20 @@
+{
+  "description": "Number of nonempty subsets S of {1..n} such that min(S) + max(S) is prime.",
+  "id": "A400089",
+  "mentions": [
+    "A000040",
+    "A000225",
+    "A357213",
+    "A399537"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 34,
+    "source": "oeis-bfile"
+  }
+}

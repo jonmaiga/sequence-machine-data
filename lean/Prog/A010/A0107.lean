@@ -18,15 +18,14 @@ import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C019
 import Seq.B000.C020
-import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C025
 import Seq.B000.C026
+import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
-import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
@@ -40,6 +39,7 @@ import Seq.B000.C046
 import Seq.B000.C049
 import Seq.B000.C051
 import Seq.B000.C052
+import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -74,7 +74,6 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
-import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C013
@@ -299,6 +298,33 @@ The programs for A010706, the canonical program `A010706.P12271499550437238063` 
 
 The definition of A010706 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A010706.anchor (n : ℕ) : A010706 n = (([3, 8].getD (n % 2) 0 : ℕ) : ℤ)` in `Proof.A010.A010706`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
+
+/-! ## A010706.P17108810042254115169
+
+`a(n-2)` with `a(0)=3, a(1)=8`
+-/
+
+namespace A010706.P17108810042254115169
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [3, 8] fun n a =>
+  a (n - 2)
+
+end
+
+end A010706.P17108810042254115169
+
+namespace A010706
+
+/-- `a(n-2)` -/
+def P17108810042254115169.Spec : Prop :=
+  ∀ n, (P17108810042254115169.a n : ℤ) = A010706 n
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P17108810042254115169.correct : P17108810042254115169.Spec := by
+  sequence_tactic Tactics.keepers_merged [A010706] [A010706.P17108810042254115169.a, A010706.P12271499550437238063.a] []
+
+end A010706
 
 /-! ## A010706.P12271499550437238063
 
@@ -617,7 +643,7 @@ theorem P474607414801364662.correct : P474607414801364662.Spec := by
 end A010717
 
 /-!
-# A010718: Periodic sequence: repeat [5, 7].
+# A010718: Periodic sequence: repeat (5,7).
 
 The programs for A010718, the canonical program `A010718.P433940739657990259` is in `Seq.B000.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A010718 has offset 0).
 
@@ -1360,6 +1386,32 @@ def P10116062934406158835.Spec : Prop :=
 
 end A010736
 
+/-! ## A010736.P5382255005344157548
+
+`record[A011117(n)/A144944(n+3)]`
+-/
+
+namespace A010736.P5382255005344157548
+noncomputable section
+
+def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A011117 n : ℚ) / (A144944 (n + 3) : ℚ)
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+
+end
+
+end A010736.P5382255005344157548
+
+namespace A010736
+
+/-- `record[A011117(n)/A144944(n+3)]` -/
+def P5382255005344157548.Spec : Prop :=
+  ∀ n, P5382255005344157548.a n = (A010736 n : ℚ)
+
+end A010736
+
 /-! ## A010736.P2490338144400101786
 
 `(A001003(n+2)+A001003(n))/4`
@@ -1398,32 +1450,6 @@ namespace A010736
 /-- `record[A011117(n)/A080247(n+2)]` -/
 def P5671068430828447254.Spec : Prop :=
   ∀ n, P5671068430828447254.a n = (A010736 n : ℚ)
-
-end A010736
-
-/-! ## A010736.P5382255005344157548
-
-`record[A011117(n)/A144944(n+3)]`
--/
-
-namespace A010736.P5382255005344157548
-noncomputable section
-
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A011117 n : ℚ) / (A144944 (n + 3) : ℚ)
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A010736.P5382255005344157548
-
-namespace A010736
-
-/-- `record[A011117(n)/A144944(n+3)]` -/
-def P5382255005344157548.Spec : Prop :=
-  ∀ n, P5382255005344157548.a n = (A010736 n : ℚ)
 
 end A010736
 

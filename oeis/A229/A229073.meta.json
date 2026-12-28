@@ -2,15 +2,18 @@
   "description": "Least m >= 2 such that m^p - (m - 1)^p is composite for p = prime(n) but no smaller prime p.",
   "id": "A229073",
   "mentions": [
-    "A087896"
+    "A087896",
+    "A216666"
   ],
   "tags": [
+    "formulas",
     "hard",
+    "more",
     "nonn"
   ],
   "terms": {
     "offset": 1,
-    "size": 7,
+    "size": 11,
     "source": "oeis-entry"
   }
 }

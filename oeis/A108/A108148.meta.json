@@ -1,16 +1,18 @@
 {
-  "description": "Denominator of the best rational approximation to Pi^2+e^2 in orders of magnitude 10^n.",
+  "description": "Denominator of the continued fraction convergent to Pi^2+e^2 with largest denominator <= 10^n.",
   "id": "A108148",
-  "mentions": [],
+  "mentions": [
+    "A072398",
+    "A072399"
+  ],
   "tags": [
-    "easy",
     "frac",
-    "more",
+    "less",
     "nonn"
   ],
   "terms": {
     "offset": 1,
     "size": 18,
-    "source": "oeis-entry"
+    "source": "oeis-bfile"
   }
 }

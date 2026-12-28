@@ -4,11 +4,12 @@
   "mentions": [],
   "tags": [
     "formulas",
-    "nonn"
+    "nonn",
+    "tabl"
   ],
   "terms": {
     "offset": 0,
-    "size": 54,
-    "source": "oeis-entry"
+    "size": 55,
+    "source": "joeis"
   }
 }

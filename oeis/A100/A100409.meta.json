@@ -1,8 +1,10 @@
 {
-  "description": "Numbers n such that n is d_1*d_2*...*d_k-th composite number (n=A002808(d_1*d_2*...*d_k)) where d_1 d_2 ... d_k is the decimal expansion of n.",
+  "description": "Numbers m such that m is d_1*d_2*...*d_k-th composite number (m=A002808(d_1*d_2*...*d_k)) where d_1 d_2 ... d_k is the decimal expansion of m.",
   "id": "A100409",
   "mentions": [
-    "A002808"
+    "A002808",
+    "A007954",
+    "A097223"
   ],
   "tags": [
     "base",

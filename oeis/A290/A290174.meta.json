@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of zeros that can be inserted one-by-one between the digits of prime(n) such that the number resulting from each step remains prime.",
+  "description": "Maximum number of zeros that can be inserted one-by-one between the digits of prime(n) such that the number resulting from each step remains prime.",
   "id": "A290174",
   "mentions": [
     "A215417",

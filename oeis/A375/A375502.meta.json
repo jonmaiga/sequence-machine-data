@@ -1,5 +1,5 @@
 {
-  "description": "a(n) is the minimal number of parallel straight lines needed to intersect all points (k, prime(k)) for k = 1..n (where prime(k) denotes the k-th prime number).",
+  "description": "a(n) is the minimum number of parallel straight lines needed to intersect all points (k, prime(k)) for k = 1..n (where prime(k) denotes the k-th prime number).",
   "id": "A375502",
   "mentions": [
     "A373811",

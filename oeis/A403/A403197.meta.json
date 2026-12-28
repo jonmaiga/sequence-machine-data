@@ -1,0 +1,24 @@
+{
+  "description": "Expansion of T_6(q)/(q;q)_inf = 15*E_2(q)^3 - 30*E_2(q)*E_4(q) + 16*E_6(q), where T_6(q) = Sum_{k=-oo..oo} (-1)^k*(6*k+1)^6*q^(k*(3*k+1)/2).",
+  "id": "A403197",
+  "mentions": [
+    "A000203",
+    "A001158",
+    "A001160",
+    "A004009",
+    "A006352",
+    "A010815",
+    "A013973",
+    "A403129"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "sign"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 26,
+    "source": "oeis-bfile"
+  }
+}

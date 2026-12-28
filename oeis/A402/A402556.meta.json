@@ -1,0 +1,18 @@
+{
+  "description": "Sums a + b of solutions (a, b) to the Freudenthal problem (a.k.a. Sum and Product puzzle) with lower bound 3.",
+  "id": "A402556",
+  "mentions": [
+    "A402553",
+    "A402557",
+    "A402558"
+  ],
+  "tags": [
+    "nonn",
+    "unreviewed"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 57,
+    "source": "oeis-entry"
+  }
+}

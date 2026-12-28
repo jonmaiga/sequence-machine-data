@@ -1,16 +1,16 @@
 import SequenceMachineLib.Basic
 import Mathlib.Tactic
+import Seq.B000.C000
 import Seq.B000.C004
 import Seq.B000.C011
-import Seq.B000.C017
 import Seq.B000.C034
 import Seq.B000.C040
 import Seq.B000.C046
 import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C002
+import Seq.B001.C003
 import Seq.B001.C005
-import Seq.B001.C009
 import Seq.B002.C000
 import Seq.B002.C003
 import Seq.B002.C005
@@ -23,16 +23,17 @@ import Seq.B004.C004
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B007.C000
+import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B008.C001
 import Seq.Opaque.C000
 import Seq.Opaque.C001
-import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
+import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C012
 import Seq.Opaque.C013
@@ -44,6 +45,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.common_recurrence
 
@@ -178,6 +180,51 @@ end
 end A402409.P13305121210509867977
 
 /-!
+# A402410: The Swap Right Sequence: start with the positive integers in order; at step n, swap the integers in positions n and n+k where k is the integer as position n+1; the resulting integer in position n is a(n).
+
+The programs for A402410, there is no canonical definition to state claims against.
+-/
+
+/-! ## A402410.P9949686083493635074
+
+`fo[A403724(n+1)-1]+1`
+-/
+
+namespace A402410.P9949686083493635074
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A403724 (n + 1) - 1
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = (n : ℤ)) 0 + 1
+
+end
+
+end A402410.P9949686083493635074
+
+/-!
+# A402412: Instruction-limited Blanking Busy Beaver (BLBi(n)): The maximum number of steps that an n-instruction Turing machine can take before blanking the tape for the first time after writing a non-blank symbol
+
+The programs for A402412, there is no canonical definition to state claims against.
+-/
+
+/-! ## A402412.P15805599137584526605
+
+`A117701(n+1)*A299491(n)`
+-/
+
+namespace A402412.P15805599137584526605
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A117701 (n + 1) * A299491 n
+
+end
+
+end A402412.P15805599137584526605
+
+/-!
 # A402417: a(n) = A402416(A102476(n)) is largest minimal element of cosets of (Z/NZ)*^2 in (Z/NZ)*, where N = A102476(n), (Z/NZ)* is the multiplicative group of integers modulo N and (Z/NZ)*^2 is the subgroup of squares.
 
 The programs for A402417, there is no canonical definition to state claims against.
@@ -265,6 +312,90 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A402418.P7384917581994406588
+
+/-!
+# A402421: Variation of A400000: a(n) is the height of a house such that a(n)-1 preceding houses are visible.
+
+The programs for A402421, there is no canonical definition to state claims against.
+-/
+
+/-! ## A402421.P18375519400333686493
+
+`A400000(n+1)+1`
+-/
+
+namespace A402421.P18375519400333686493
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A400000 (n + 1) + 1
+
+end
+
+end A402421.P18375519400333686493
+
+/-! ## A402421.P9069964040224272535
+
+`n+1-A400110(n+1)`
+-/
+
+namespace A402421.P9069964040224272535
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (n + 1 : ℤ) - A400110 (n + 1)
+
+end
+
+end A402421.P9069964040224272535
+
+/-! ## A402421.P15603538008376249625
+
+`A401750(∑[n+2])`
+-/
+
+namespace A402421.P15603538008376249625
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 2
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A401750 (∑ j ∈ Finset.range (n + 1), f1 j)
+
+end
+
+end A402421.P15603538008376249625
+
+/-! ## A402421.P6051020941641417278
+
+`A402009(A000070(n)+1)`
+-/
+
+namespace A402421.P6051020941641417278
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A402009 (A000070 n + 1).toNat
+
+end
+
+end A402421.P6051020941641417278
+
+/-! ## A402421.P17378188020899731424
+
+`A096862(A174354(n))`
+-/
+
+namespace A402421.P17378188020899731424
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A096862 (A174354 n).toNat
+
+end
+
+end A402421.P17378188020899731424
 
 /-!
 # A402423: Least m > 1 such that 4*prime(n)# - m is prime, where prime(n)# = A002110(n).
@@ -652,20 +783,41 @@ end
 
 end A402440.P11534895755887426813
 
-/-! ## A402440.P17168151877540031079
+/-! ## A402440.P9140672129312597485
 
-`A029493(A097081(n))`
+`A191607(n^n)²`
 -/
 
-namespace A402440.P17168151877540031079
+namespace A402440.P9140672129312597485
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A029493 (A097081 n).toNat
+  A191607 (n ^ n) ^ 2
 
 end
 
-end A402440.P17168151877540031079
+end A402440.P9140672129312597485
+
+/-!
+# A402446: Card read at step n if, at each step, the top card of the deck 1, 2, 3, ... is read, removed and put back below 2*(n - k) of the remaining cards, where k is the last earlier step at which this card was read (k = 0 if there is none).
+
+The programs for A402446, there is no canonical definition to state claims against.
+-/
+
+/-! ## A402446.P12193618203786436121
+
+`A070013(A057829(n+2))`
+-/
+
+namespace A402446.P12193618203786436121
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A070013 (A057829 (n + 2)).toNat
+
+end
+
+end A402446.P12193618203786436121
 
 /-!
 # A402451: Absolute values of fundamental discriminant of quadratic fields. Also conductors of real Dirichlet primitive characters.
@@ -957,6 +1109,42 @@ def P15165386793039628755.Spec : Prop :=
 end A402451
 
 /-!
+# A402454: a(n) is the smallest tetrahedral number divisible by the n-th prime.
+
+The programs for A402454, there is no canonical definition to state claims against.
+-/
+
+/-! ## A402454.P7688399334193595846
+
+`A345989(A000040(n+1))`
+-/
+
+namespace A402454.P7688399334193595846
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A345989 (A000040 (n + 1)).toNat
+
+end
+
+end A402454.P7688399334193595846
+
+/-! ## A402454.P4084019499819513823
+
+`A345989(A390240(n))`
+-/
+
+namespace A402454.P4084019499819513823
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A345989 (A390240 n).toNat
+
+end
+
+end A402454.P4084019499819513823
+
+/-!
 # A402455: a(n) = 1 + Sum_{k=1..n} k^n * a(n-k).
 
 The programs for A402455, there is no canonical definition to state claims against.
@@ -999,25 +1187,61 @@ end
 end A402457.P552527596969799474
 
 /-!
-# A402476: G.f.: Sum_{k>=1} x^(k*(k+1)/2) / Product_{j=1..4*k} (1 - x^j).
+# A402458: a(n) is the least number k such that k*n^3 = x^3 + y^3 for some x, y > 0 which are coprime to n.
 
-The programs for A402476, there is no canonical definition to state claims against.
+The programs for A402458, there is no canonical definition to state claims against.
 -/
 
-/-! ## A402476.P5258026894115864602
+/-! ## A402458.P5355525188548891591
 
-`A367066(A266775(n+1))`
+`A212286((n+2)^3)`
 -/
 
-namespace A402476.P5258026894115864602
+namespace A402458.P5355525188548891591
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A367066 (A266775 (n + 1)).toNat
+  A212286 ((n + 2) ^ 3)
 
 end
 
-end A402476.P5258026894115864602
+end A402458.P5355525188548891591
+
+/-!
+# A402462: Half the sum of the fourth powers of the hypotenuse and the difference of the legs: a(n) = (p^4 + (u-v)^4)/2, where u and v are the legs of the primitive Pythagorean triangle with hypotenuse p = A002144(n).
+
+The programs for A402462, there is no canonical definition to state claims against.
+-/
+
+/-! ## A402462.P13587682436132023814
+
+`4*A002144(n+1)^4-2*A400364(n+1)-A402007(n+1)`
+-/
+
+namespace A402462.P13587682436132023814
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  4 * A002144 (n + 1) ^ 4 - 2 * A400364 (n + 1) - A402007 (n + 1)
+
+end
+
+end A402462.P13587682436132023814
+
+/-! ## A402462.P2962761444176099809
+
+`(A002144(n+1)^4+(A002365(n+1)-A002366(n+1))^4)/2`
+-/
+
+namespace A402462.P2962761444176099809
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A002144 (n + 1) ^ 4 + (A002365 (n + 1) - A002366 (n + 1)) ^ 4 : ℚ) / 2
+
+end
+
+end A402462.P2962761444176099809
 
 /-!
 # A402477: G.f.: Sum_{k>=1} x^(k*(k+1)/2) / Product_{j=1..3*k} (1 - x^j).
@@ -1039,27 +1263,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A402477.P8181657474797180625
-
-/-!
-# A402482: G.f.: Sum_{k>=1} x^(k*(k+1)) / Product_{j=1..4*k} (1 - x^j).
-
-The programs for A402482, there is no canonical definition to state claims against.
--/
-
-/-! ## A402482.P4571561946161651535
-
-`A367069(A341154(n))`
--/
-
-namespace A402482.P4571561946161651535
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A367069 (A341154 n).toNat
-
-end
-
-end A402482.P4571561946161651535
 
 /-!
 # A402483: G.f.: Sum_{k>=1} x^(k*(k+1)) / Product_{j=1..3*k} (1 - x^j).
@@ -1111,27 +1314,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A402483.P11550719786286724800
-
-/-!
-# A402484: Number of partitions of n such that (greatest part) / (least part) = number of parts.
-
-The programs for A402484, there is no canonical definition to state claims against.
--/
-
-/-! ## A402484.P17202222994992932293
-
-`A338718(A208887(n))`
--/
-
-namespace A402484.P17202222994992932293
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A338718 (A208887 n).toNat
-
-end
-
-end A402484.P17202222994992932293
 
 /-!
 # A402485: Number of partitions of n such that (greatest part) / (least part) > number of parts.
@@ -1264,6 +1446,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A402486.P18288765878582796739
+
+/-!
+# A402487: Total number of prime leaves in the binary partition tree of n, where each composite node k is split into floor(k/2) and ceiling(k/2).
+
+The programs for A402487, there is no canonical definition to state claims against.
+-/
+
+/-! ## A402487.P16177598601787300457
+
+`gcd(A094521(n+2), A335949(n))`
+-/
+
+namespace A402487.P16177598601787300457
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A094521 (n + 2)) (A335949 n)
+
+end
+
+end A402487.P16177598601787300457
 
 /-!
 # A402499: a(n) = 2*prime(n)# + 1, where prime(n)# = A002110(n).

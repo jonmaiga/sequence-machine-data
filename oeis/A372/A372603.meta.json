@@ -1,5 +1,5 @@
 {
-  "description": "The maximal exponent in the prime factorization of the powerful part of n.",
+  "description": "The maximum exponent in the prime factorization of the powerful part of n.",
   "id": "A372603",
   "mentions": [
     "A007424",

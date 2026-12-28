@@ -1,0 +1,18 @@
+{
+  "description": "Number of 2-dimensional accelerating lattice walks of n-1 steps starting at (0, 0) and ending at (n, n), where the j-th step is chosen from {(0, 0), (j, 0), (-j, 0), (0, j), (0, -j)}.",
+  "id": "A403413",
+  "mentions": [
+    "A403208",
+    "A403217"
+  ],
+  "tags": [
+    "formulas",
+    "nonn",
+    "walk"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 30,
+    "source": "joeis"
+  }
+}

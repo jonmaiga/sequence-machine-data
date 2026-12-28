@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that 2357*n + 23 is prime.",
+  "description": "Numbers k such that 2357*k + 23 is prime.",
   "id": "A108901",
   "mentions": [],
   "tags": [

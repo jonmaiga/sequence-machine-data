@@ -1,0 +1,25 @@
+{
+  "description": "Let s(n,k) be the k-th term in row n of A067255 and let g = pi(gpf(n)) = A061395(n); a(n) = binomial(bigomega(n)+g, g) - Sum_{j=1..g-1} binomial(j-1 + Sum_{i=1..j} s(n,i), j), where bigomega = A001222.",
+  "id": "A400040",
+  "mentions": [
+    "A000005",
+    "A001222",
+    "A002110",
+    "A038722",
+    "A046899",
+    "A057553",
+    "A061395",
+    "A067255",
+    "A238690"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 71,
+    "source": "oeis-bfile"
+  }
+}

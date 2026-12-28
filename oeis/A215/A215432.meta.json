@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that n^256+(n+1)^256 is a prime.",
+  "description": "Numbers k such that k^256 + (k+1)^256 is prime.",
   "id": "A215432",
   "mentions": [
     "A027861",

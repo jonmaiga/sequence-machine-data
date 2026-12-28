@@ -24,7 +24,6 @@ import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
-import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C033
@@ -37,9 +36,9 @@ import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
+import Seq.B000.C048
 import Seq.B001.C000
 import Seq.B001.C001
-import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
@@ -82,7 +81,6 @@ import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
-import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
@@ -211,7 +209,7 @@ def P7954839137731185479.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P7954839137731185479.correct : P7954839137731185479.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A262600] [A262600.P7954839137731185479.a, A262600.P10697025682239794580.a] [A001519, A001519.P3024448327137573148.a, A087123, A087123.P6909416270652869794.a, A124302, A124302.P7197067930557024172.a, A000045, A000045.P11838749114346432762.a]
+  sequence_tactic Tactics.keepers_merged_references [A262600] [A262600.P7954839137731185479.a, A262600.P10697025682239794580.a] [A001519, A001519.P3024448327137573148.a, A087123, A087123.P6909416270652869794.a, A124302, A124302.P7197067930557024172.a, A000045, A000045.P1633355882836688186.a]
 
 end A262600
 
@@ -3724,6 +3722,21 @@ end
 
 end A262622.P2218278308889971693
 
+/-! ## A262622.P5217757871314487674
+
+`A262624(A043320(n+1))`
+-/
+
+namespace A262622.P5217757871314487674
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A262624 (A043320 (n + 1)).toNat
+
+end
+
+end A262622.P5217757871314487674
+
 /-!
 # A262623: Amicable pairs of odd numbers.
 
@@ -4371,42 +4384,6 @@ end A262665.P932746437217026457
 The programs for A262667, there is no canonical definition to state claims against.
 -/
 
-/-! ## A262667.P4007240495928149427
-
-`∑[A324760(A002843(n))]`
--/
-
-namespace A262667.P4007240495928149427
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A324760 (A002843 n).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A262667.P4007240495928149427
-
-/-! ## A262667.P5378630411757764726
-
-`∑[A325131(A026007(n))]`
--/
-
-namespace A262667.P5378630411757764726
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A325131 (A026007 n).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A262667.P5378630411757764726
-
 /-! ## A262667.P10585041175897774829
 
 `∑[A244579(A208354(n))]`
@@ -4425,44 +4402,41 @@ end
 
 end A262667.P10585041175897774829
 
-/-! ## A262667.P5708615185226343739
+/-! ## A262667.P14071525389454151338
 
-`∑[A325131(A301596(n))]`
+`A384735(a(n-1)+1)` with `a(0)=1, a(1)=2`
 -/
 
-namespace A262667.P5708615185226343739
+namespace A262667.P14071525389454151338
 noncomputable section
 
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A325131 (A301596 n).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2] fun n a =>
+  A384735 (a (n - 1) + 1).toNat
 
 end
 
-end A262667.P5708615185226343739
+end A262667.P14071525389454151338
+
+/-! ## A262667.P16524085433600267370
+
+`A055086(A027135(n))`
+-/
+
+namespace A262667.P16524085433600267370
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A055086 (A027135 n).toNat
+
+end
+
+end A262667.P16524085433600267370
 
 /-!
 # A262670: Consider the Farey sequence of order n, F_n, and that the average distance between any two adjacent pairs in F_n is 1/A002088(n). Then a(n) is the number of adjacent pairs whose difference is the average.
 
 The programs for A262670, there is no canonical definition to state claims against.
 -/
-
-/-! ## A262670.P14020924064863739622
-
-`and(A107286(2*n), A317266(A055998(n)+6))`
--/
-
-namespace A262670.P14020924064863739622
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.land (A107286 (2 * n)) (A317266 (A055998 n + 6).toNat)
-
-end
-
-end A262670.P14020924064863739622
 
 /-! ## A262670.P2614868487696890740
 
@@ -4526,6 +4500,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A262670.P9019885885732425460
+
+/-! ## A262670.P1628846256170462370
+
+`A168313(A030427(n+2))`
+-/
+
+namespace A262670.P1628846256170462370
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A168313 (A030427 (n + 2)).toNat
+
+end
+
+end A262670.P1628846256170462370
 
 /-!
 # A262671: Number of pointed multiset partitions of normal pointed multisets of weight n.

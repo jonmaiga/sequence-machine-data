@@ -1,5 +1,5 @@
 {
-  "description": "Base-3 analog of A018737. Start with S = {}. For m = 0, 1, 2, 3, ... let u be the ternary expansion of m. If u is not a substring of S, append the minimal number of ternary digits to S to remedy this. Sequence gives S.",
+  "description": "Base-3 analog of A018737. Start with S = {}. For m = 0, 1, 2, 3, ... let u be the ternary expansion of m. If u is not a substring of S, append the minimum number of ternary digits to S to remedy this. Sequence gives S.",
   "id": "A109294",
   "mentions": [
     "A018737",

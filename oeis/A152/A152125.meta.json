@@ -1,5 +1,5 @@
 {
-  "description": "Consider a square grid with side n consisting of n^2 cells (or points); a(n) is the minimal number of points that can be painted black so that, out of any four points forming a square with sides parallel to the sides of the grid, at least one of the four is black.",
+  "description": "Consider a square grid with side n consisting of n^2 cells (or points); a(n) is the minimum number of points that can be painted black so that, out of any four points forming a square with sides parallel to the sides of the grid, at least one of the four is black.",
   "id": "A152125",
   "mentions": [
     "A000330",

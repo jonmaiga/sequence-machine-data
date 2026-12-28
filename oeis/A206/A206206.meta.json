@@ -1,7 +1,16 @@
 {
   "description": "T(n,k)=Number of (n+1)X(k+1) 0..3 arrays with every 2X3 or 3X2 subblock having exactly one clockwise edge increases.",
   "id": "A206206",
-  "mentions": [],
+  "mentions": [
+    "A206198",
+    "A206199",
+    "A206200",
+    "A206201",
+    "A206202",
+    "A206203",
+    "A206204",
+    "A206205"
+  ],
   "tags": [
     "formulas",
     "nonn",

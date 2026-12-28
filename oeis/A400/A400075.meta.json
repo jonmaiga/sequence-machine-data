@@ -1,0 +1,19 @@
+{
+  "description": "Irregular triangle read by rows: T(n,k) is the number of permutations p of [n] for which the upper convex hull of the points (i, p(i)), from (1, p(1)) up to the highest point (j, n), has exactly k vertices; n >= 0, k >= 0.",
+  "id": "A400075",
+  "mentions": [
+    "A000142",
+    "A132393",
+    "A400016"
+  ],
+  "tags": [
+    "formulas",
+    "nonn",
+    "tabf"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 48,
+    "source": "oeis-bfile"
+  }
+}

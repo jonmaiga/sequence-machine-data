@@ -1,5 +1,5 @@
 {
-  "description": "Maximal exponent in the prime factorization of A327860(n): a(n) = A051903(A327860(n)).",
+  "description": "Maximum exponent in the prime factorization of A327860(n): a(n) = A051903(A327860(n)).",
   "id": "A328391",
   "mentions": [
     "A002110",

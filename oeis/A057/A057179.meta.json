@@ -1,8 +1,9 @@
 {
-  "description": "Numbers n such that (13^n + 1)/14 is a prime.",
+  "description": "Numbers k such that (13^k + 1)/14 is prime.",
   "id": "A057179",
   "mentions": [],
   "tags": [
+    "more",
     "nonn"
   ],
   "terms": {

@@ -6,12 +6,13 @@
     "A094171"
   ],
   "tags": [
-    "more",
+    "easy",
+    "formulas",
     "nonn"
   ],
   "terms": {
     "offset": 0,
-    "size": 13,
-    "source": "oeis-entry"
+    "size": 29,
+    "source": "joeis"
   }
 }

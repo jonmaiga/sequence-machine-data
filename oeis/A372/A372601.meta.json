@@ -1,5 +1,5 @@
 {
-  "description": "The maximal exponent in the prime factorization of the largest exponentially odd divisor of n.",
+  "description": "The maximum exponent in the prime factorization of the largest exponentially odd divisor of n.",
   "id": "A372601",
   "mentions": [
     "A007424",

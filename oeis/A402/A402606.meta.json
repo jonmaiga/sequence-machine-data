@@ -1,0 +1,18 @@
+{
+  "description": "Smallest prime p such that p, p+d, p+2d, ..., p+(n-1)*d are all prime, where d is the even number with p + d < d^2 < p + 2d.",
+  "id": "A402606",
+  "mentions": [
+    "A000040",
+    "A401148"
+  ],
+  "tags": [
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 4,
+    "size": 10,
+    "source": "oeis-entry"
+  }
+}

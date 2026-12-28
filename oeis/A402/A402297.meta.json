@@ -1,0 +1,16 @@
+{
+  "description": "Numbers that appear more than once in Recaman's sequence A005132.",
+  "id": "A402297",
+  "mentions": [
+    "A005132",
+    "A064369"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 69,
+    "source": "oeis-bfile"
+  }
+}

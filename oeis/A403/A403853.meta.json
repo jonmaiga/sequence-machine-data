@@ -1,0 +1,20 @@
+{
+  "description": "Turán numbers T(n,5,3).",
+  "id": "A403853",
+  "mentions": [
+    "A000292",
+    "A066225",
+    "A348464",
+    "A403844"
+  ],
+  "tags": [
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 5,
+    "size": 13,
+    "source": "oeis-entry"
+  }
+}

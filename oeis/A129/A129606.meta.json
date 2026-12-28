@@ -1,5 +1,5 @@
 {
-  "description": "Signature-permutation of a Catalan automorphism, row 3613 of A089840.",
+  "description": "Signature-permutation of a Catalan automorphism, row 3617 of A089840.",
   "id": "A129606",
   "mentions": [
     "A072796",
@@ -13,6 +13,6 @@
   "terms": {
     "offset": 0,
     "size": 71,
-    "source": "oeis-bfile"
+    "source": "joeis"
   }
 }

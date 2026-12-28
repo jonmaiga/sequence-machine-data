@@ -22,24 +22,26 @@ import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C025
 import Seq.B000.C026
+import Seq.B000.C027
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C034
+import Seq.B000.C035
 import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C044
 import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C049
 import Seq.B000.C050
+import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
-import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C009
 import Seq.B001.C013
@@ -93,7 +95,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 
@@ -200,7 +201,7 @@ end A375603.P11485572462101622913
 /-!
 # A375604: Expansion of e.g.f. 1 / (exp(-x^2) - x).
 
-The programs for A375604, the canonical program `A375604.P5791340643719198407` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A375604 has offset 0).
+The programs for A375604, the canonical program `A375604.P5791340643719198407` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A375604 has offset 0).
 
 The definition of A375604 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -209,7 +210,7 @@ The definition of A375604 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `n!*∑{#}[floor(n/2), (n-2*#+1)^#/#!]`
 
-The canonical program, it is in `Seq.B000.C050`.
+The canonical program, it is in `Seq.B000.C051`.
 -/
 
 namespace A375604
@@ -350,7 +351,7 @@ end A375606.P3974627449397713103
 /-!
 # A375607: Expansion of e.g.f. 1 / (exp(-x^3) - x).
 
-The programs for A375607, the canonical program `A375607.P3248233312239696606` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A375607 has offset 0).
+The programs for A375607, the canonical program `A375607.P3248233312239696606` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A375607 has offset 0).
 
 The definition of A375607 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -359,7 +360,7 @@ The definition of A375607 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `n!*∑{#}[floor(n/3), (n-3*#+1)^#/#!]`
 
-The canonical program, it is in `Seq.B000.C050`.
+The canonical program, it is in `Seq.B000.C051`.
 -/
 
 namespace A375607
@@ -494,7 +495,7 @@ end A375609.P283048615072714956
 /-!
 # A375610: Expansion of e.g.f. 1 / (exp(-x) - x^3).
 
-The programs for A375610, the canonical program `A375610.P1443937386355294274` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A375610 has offset 0).
+The programs for A375610, the canonical program `A375610.P1443937386355294274` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A375610 has offset 0).
 
 The definition of A375610 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -503,7 +504,7 @@ The definition of A375610 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `n!*∑{#}[floor(n/3), (#+1)^(n-3*#)/(n-3*#)!]`
 
-The canonical program, it is in `Seq.B000.C050`.
+The canonical program, it is in `Seq.B000.C051`.
 -/
 
 namespace A375610
@@ -849,7 +850,7 @@ end A375616.P4820441993702710742
 /-!
 # A375619: a(n) is the largest integer such that there exists a simple graph with n vertices, a(n) edges, and no cycles of length 0 mod 4.
 
-The programs for A375619, the canonical program `A375619.P858529260229645028` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A375619 has offset 1).
+The programs for A375619, the canonical program `A375619.P858529260229645028` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A375619 has offset 1).
 
 The definition of A375619 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -858,7 +859,7 @@ The definition of A375619 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `floor(19/12*n)`
 
-The canonical program, it is in `Seq.B000.C050`.
+The canonical program, it is in `Seq.B000.C051`.
 -/
 
 namespace A375619
@@ -1101,7 +1102,7 @@ end A375619
 /-!
 # A375621: a(n) = (a(n-3)*a(n-5) + a(n-1)*a(n-7))/a(n-8) with a(0) = ... = a(7) = 1.
 
-The programs for A375621, the canonical program `A375621.P3365025937702841593` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A375621 has offset 0).
+The programs for A375621, the canonical program `A375621.P3365025937702841593` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A375621 has offset 0).
 
 The definition of A375621 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1110,7 +1111,7 @@ The definition of A375621 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(a(n-3)*a(n-5)+a(n-1)*a(n-7))/a(n-8)` with `a(0)=1, a(1)=1, a(2)=1, a(3)=1, a(4)=1, a(5)=1, a(6)=1, a(7)=1`
 
-The canonical program, it is in `Seq.B000.C050`.
+The canonical program, it is in `Seq.B000.C051`.
 -/
 
 namespace A375621
@@ -1156,6 +1157,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A375623.P12097406445259217621
+
+/-! ## A375623.P11648645061592016633
+
+`A206224(A368842(A000225(n+1))²)`
+-/
+
+namespace A375623.P11648645061592016633
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A206224 (A368842 (A000225 (n + 1)).toNat ^ 2).toNat
+
+end
+
+end A375623.P11648645061592016633
 
 /-! ## A375623.P11942505248697342397
 
@@ -1292,7 +1308,7 @@ end A375626.P11796465668840281529
 /-!
 # A375627: Expansion of e.g.f. exp(2*x^2) / (1 - x * exp(x^2)).
 
-The programs for A375627, the canonical program `A375627.P8584721338507709091` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A375627 has offset 0).
+The programs for A375627, the canonical program `A375627.P8584721338507709091` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A375627 has offset 0).
 
 The definition of A375627 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1301,7 +1317,7 @@ The definition of A375627 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `n!*∑{#}[floor(n/2), (n-2*#+2)^#/#!]`
 
-The canonical program, it is in `Seq.B000.C050`.
+The canonical program, it is in `Seq.B000.C051`.
 -/
 
 namespace A375627
@@ -1338,7 +1354,7 @@ end A375627
 /-!
 # A375628: Expansion of e.g.f. exp(2*x^3) / (1 - x * exp(x^3)).
 
-The programs for A375628, the canonical program `A375628.P10885936679671862720` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A375628 has offset 0).
+The programs for A375628, the canonical program `A375628.P10885936679671862720` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A375628 has offset 0).
 
 The definition of A375628 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1347,7 +1363,7 @@ The definition of A375628 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `n!*∑{#}[floor(n/3), (n-3*#+2)^#/#!]`
 
-The canonical program, it is in `Seq.B000.C050`.
+The canonical program, it is in `Seq.B000.C051`.
 -/
 
 namespace A375628
@@ -1423,7 +1439,7 @@ end A375629.P4876899274470032387
 /-!
 # A375630: Expansion of e.g.f. exp(2*x) / (1 - x^3 * exp(x)).
 
-The programs for A375630, the canonical program `A375630.P17004595587337680768` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A375630 has offset 0).
+The programs for A375630, the canonical program `A375630.P17004595587337680768` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A375630 has offset 0).
 
 The definition of A375630 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1432,7 +1448,7 @@ The definition of A375630 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `n!*∑{#}[floor(n/3), (#+2)^(n-3*#)/(n-3*#)!]`
 
-The canonical program, it is in `Seq.B000.C050`.
+The canonical program, it is in `Seq.B000.C051`.
 -/
 
 namespace A375630
@@ -1469,7 +1485,7 @@ end A375630
 /-!
 # A375631: Expansion of e.g.f. exp(2*x) / (1 - x^2/2 * exp(x)).
 
-The programs for A375631, the canonical program `A375631.P15813850556033431576` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A375631 has offset 0).
+The programs for A375631, the canonical program `A375631.P15813850556033431576` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A375631 has offset 0).
 
 The definition of A375631 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1478,7 +1494,7 @@ The definition of A375631 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `n!*∑{#}[floor(n/2), (#+2)^(n-2*#)/(2^#*(n-2*#)!)]`
 
-The canonical program, it is in `Seq.B000.C050`.
+The canonical program, it is in `Seq.B000.C051`.
 -/
 
 namespace A375631
@@ -1521,7 +1537,7 @@ end A375631
 /-!
 # A375632: Expansion of e.g.f. exp(2*x) / (1 - x^3/6 * exp(x)).
 
-The programs for A375632, the canonical program `A375632.P7184306820358502835` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A375632 has offset 0).
+The programs for A375632, the canonical program `A375632.P7184306820358502835` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A375632 has offset 0).
 
 The definition of A375632 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1530,7 +1546,7 @@ The definition of A375632 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `n!*∑{#}[floor(n/3), (#+2)^(n-3*#)/(6^#*(n-3*#)!)]`
 
-The canonical program, it is in `Seq.B000.C050`.
+The canonical program, it is in `Seq.B000.C051`.
 -/
 
 namespace A375632
@@ -1590,7 +1606,7 @@ end A375632
 /-!
 # A375633: Expansion of e.g.f. exp(x^2) / (1 - x * exp(x^2/2)).
 
-The programs for A375633, the canonical program `A375633.P7263100394438211048` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A375633 has offset 0).
+The programs for A375633, the canonical program `A375633.P7263100394438211048` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A375633 has offset 0).
 
 The definition of A375633 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1599,7 +1615,7 @@ The definition of A375633 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `n!*∑{#}[floor(n/2), ((n-2*#+2)/2)^#/#!]`
 
-The canonical program, it is in `Seq.B000.C050`.
+The canonical program, it is in `Seq.B000.C051`.
 -/
 
 namespace A375633
@@ -2023,7 +2039,7 @@ end A375649.P6725098646882923138
 /-!
 # A375651: Expansion of e.g.f. exp(x + x^2 * exp(x)).
 
-The programs for A375651, the canonical program `A375651.P3249219682576159078` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A375651 has offset 0).
+The programs for A375651, the canonical program `A375651.P3249219682576159078` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A375651 has offset 0).
 
 The definition of A375651 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2032,7 +2048,7 @@ The definition of A375651 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `n!*∑{#}[floor(n/2), (#+1)^(n-2*#)/(#!*(n-2*#)!)]`
 
-The canonical program, it is in `Seq.B000.C050`.
+The canonical program, it is in `Seq.B000.C051`.
 -/
 
 namespace A375651
@@ -2072,7 +2088,7 @@ end A375651
 /-!
 # A375652: Expansion of e.g.f. exp(2*x + x^2 * exp(x)).
 
-The programs for A375652, the canonical program `A375652.P168052061360738008` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A375652 has offset 0).
+The programs for A375652, the canonical program `A375652.P168052061360738008` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A375652 has offset 0).
 
 The definition of A375652 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2081,7 +2097,7 @@ The definition of A375652 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `n!*∑{#}[floor(n/2), (#+2)^(n-2*#)/(#!*(n-2*#)!)]`
 
-The canonical program, it is in `Seq.B000.C050`.
+The canonical program, it is in `Seq.B000.C051`.
 -/
 
 namespace A375652
@@ -2118,7 +2134,7 @@ end A375652
 /-!
 # A375653: Expansion of e.g.f. exp(x^2 + x * exp(x^2)).
 
-The programs for A375653, the canonical program `A375653.P15752615552631876338` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A375653 has offset 0).
+The programs for A375653, the canonical program `A375653.P15752615552631876338` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A375653 has offset 0).
 
 The definition of A375653 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2127,7 +2143,7 @@ The definition of A375653 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `n!*∑{#}[floor(n/2), (n-2*#+1)^#/(#!*(n-2*#)!)]`
 
-The canonical program, it is in `Seq.B000.C050`.
+The canonical program, it is in `Seq.B000.C051`.
 -/
 
 namespace A375653
@@ -2164,7 +2180,7 @@ end A375653
 /-!
 # A375654: Expansion of e.g.f. exp(2*x^2 + x * exp(x^2)).
 
-The programs for A375654, the canonical program `A375654.P6727666546107979872` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A375654 has offset 0).
+The programs for A375654, the canonical program `A375654.P6727666546107979872` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A375654 has offset 0).
 
 The definition of A375654 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2173,7 +2189,7 @@ The definition of A375654 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `n!*∑{#}[floor(n/2), (n-2*#+2)^#/(#!*(n-2*#)!)]`
 
-The canonical program, it is in `Seq.B000.C050`.
+The canonical program, it is in `Seq.B000.C051`.
 -/
 
 namespace A375654
@@ -2239,7 +2255,7 @@ end A375654
 /-!
 # A375655: Expansion of e.g.f. exp(x^2 + x * exp(x^2/2)).
 
-The programs for A375655, the canonical program `A375655.P2367745601992359640` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A375655 has offset 0).
+The programs for A375655, the canonical program `A375655.P2367745601992359640` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A375655 has offset 0).
 
 The definition of A375655 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2248,7 +2264,7 @@ The definition of A375655 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `n!*∑{#}[floor(n/2), ((n-2*#+2)/2)^#/(#!*(n-2*#)!)]`
 
-The canonical program, it is in `Seq.B000.C050`.
+The canonical program, it is in `Seq.B000.C051`.
 -/
 
 namespace A375655
@@ -2259,33 +2275,33 @@ def P2367745601992359640.Spec : Prop :=
 
 end A375655
 
-/-! ## A375655.P11247212107087012677
+/-! ## A375655.P15887820381156347606
 
-`A255408(n*a(n-1)+1)` with `a(0)=1, a(1)=1`
+`A332107(A127927(n))`
 -/
 
-namespace A375655.P11247212107087012677
+namespace A375655.P15887820381156347606
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1] fun n a =>
-  A255408 ((n : ℤ) * a (n - 1) + 1).toNat
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A332107 (A127927 n).toNat
 
 end
 
-end A375655.P11247212107087012677
+end A375655.P15887820381156347606
 
 namespace A375655
 
-/-- `A255408(n*a(n-1)+1)` -/
-def P11247212107087012677.Spec : Prop :=
-  ∀ n, P11247212107087012677.a n = A375655 n
+/-- `A332107(A127927(n))` -/
+def P15887820381156347606.Spec : Prop :=
+  ∀ n, P15887820381156347606.a n = A375655 n
 
 end A375655
 
 /-!
 # A375656: Expansion of e.g.f. exp(x^3 + x * exp(x^3/6)).
 
-The programs for A375656, the canonical program `A375656.P229397387574357603` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A375656 has offset 0).
+The programs for A375656, the canonical program `A375656.P229397387574357603` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A375656 has offset 0).
 
 The definition of A375656 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2294,7 +2310,7 @@ The definition of A375656 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `n!*∑{#}[floor(n/3), ((n-3*#+6)/6)^#/(#!*(n-3*#)!)]`
 
-The canonical program, it is in `Seq.B000.C050`.
+The canonical program, it is in `Seq.B000.C051`.
 -/
 
 namespace A375656
@@ -2648,21 +2664,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A375665.P6796543008154411190
-
-/-! ## A375665.P12924476474736157119
-
-`A375681(n)/A104607(A242783(n))`
--/
-
-namespace A375665.P12924476474736157119
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A375681 n : ℚ) / (A104607 (A242783 n).toNat : ℚ)
-
-end
-
-end A375665.P12924476474736157119
 
 /-! ## A375665.P9723706158762609617
 
@@ -3953,21 +3954,6 @@ end
 
 end A375674.P19317581565967751
 
-/-! ## A375674.P15586882589438139513
-
-`A383458(A112409(2*n+n+2))`
--/
-
-namespace A375674.P15586882589438139513
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A383458 (A112409 (2 * n + (n + 2))).toNat
-
-end
-
-end A375674.P15586882589438139513
-
 /-! ## A375674.P9373085409800001496
 
 `A000120(A103789(n+1)%A052548(n))`
@@ -4127,21 +4113,6 @@ end A375677.P10001564974180299864
 The programs for A375678, there is no canonical definition to state claims against.
 -/
 
-/-! ## A375678.P16082887502348739665
-
-`A007089(A353849(3*n)+A351204(n))%2`
--/
-
-namespace A375678.P16082887502348739665
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A007089 (A353849 (3 * n) + A351204 n).toNat) 2
-
-end
-
-end A375678.P16082887502348739665
-
 /-! ## A375678.P7912188298631031785
 
 `A010060(A006753(n+1)*A237270(2*n+3))`
@@ -4201,6 +4172,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A375678.P2141695410814536270
+
+/-! ## A375678.P3068442334528481275
+
+`A104105(A313906(n))`
+-/
+
+namespace A375678.P3068442334528481275
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A104105 (A313906 n).toNat
+
+end
+
+end A375678.P3068442334528481275
 
 /-!
 # A375679: Expansion of e.g.f. 1 / (1 + x^2 * log(1 - x))^3.
@@ -4385,21 +4371,6 @@ end
 
 end A375681.P6820277916890713459
 
-/-! ## A375681.P10888671867052138154
-
-`A104607(A242783(n))*A375665(n)`
--/
-
-namespace A375681.P10888671867052138154
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A104607 (A242783 n).toNat * A375665 n
-
-end
-
-end A375681.P10888671867052138154
-
 /-! ## A375681.P4333642287425949151
 
 `A328372(A072876(n+1))*A375665(n)`
@@ -4471,21 +4442,6 @@ end A375682.P13672661717683213129
 
 The programs for A375683, there is no canonical definition to state claims against.
 -/
-
-/-! ## A375683.P16639718506406476135
-
-`A339088(A059845(n))-n`
--/
-
-namespace A375683.P16639718506406476135
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A339088 (A059845 n).toNat - (n : ℤ)
-
-end
-
-end A375683.P16639718506406476135
 
 /-! ## A375683.P7738647816806456186
 
@@ -4697,7 +4653,7 @@ end A375689.P11813172567194540436
 /-!
 # A375691: G.f. A(x) satisfies A(x) = 1 + x^4*(1+x)*A(x)^3.
 
-The programs for A375691, the canonical program `A375691.P9820986616808482315` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A375691 has offset 0).
+The programs for A375691, the canonical program `A375691.P9820986616808482315` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A375691 has offset 0).
 
 The definition of A375691 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4706,7 +4662,7 @@ The definition of A375691 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{#}[floor(n/4), C(#, n-4*#)*C(3*#, #)/(2*#+1)]`
 
-The canonical program, it is in `Seq.B000.C050`.
+The canonical program, it is in `Seq.B000.C051`.
 -/
 
 namespace A375691
@@ -4756,7 +4712,7 @@ end A375692.P2277699395230382432
 /-!
 # A375693: Number of multiset permutations of {{1}^n, {2}^n, ..., {n}^n} with no fixed n-tuple {j}^n.
 
-The programs for A375693, the canonical program `A375693.P18375563070063070255` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A375693 has offset 0).
+The programs for A375693, the canonical program `A375693.P18375563070063070255` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A375693 has offset 0).
 
 The definition of A375693 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4765,7 +4721,7 @@ The definition of A375693 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{#}[n, (-1)^(n-#)*C(n, #)*(n*#)!/n!^#]`
 
-The canonical program, it is in `Seq.B000.C050`.
+The canonical program, it is in `Seq.B000.C051`.
 -/
 
 namespace A375693
@@ -4838,36 +4794,6 @@ end
 
 end A375694.P10787276791635446487
 
-/-! ## A375694.P5107015481901412936
-
-`A341022(A048993(n)*A140523(n+1))`
--/
-
-namespace A375694.P5107015481901412936
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A341022 ((A048993 n * A140523 (n + 1)).toNat + 35)
-
-end
-
-end A375694.P5107015481901412936
-
-/-! ## A375694.P18065577046106070047
-
-`A341025(A053615(2*n)*A103406(n))`
--/
-
-namespace A375694.P18065577046106070047
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A341025 ((A053615 (2 * n) * A103406 n).toNat + 120)
-
-end
-
-end A375694.P18065577046106070047
-
 /-! ## A375694.P14453472925657641968
 
 `A163352(A357681(n)^A201198(n+1))`
@@ -4882,6 +4808,36 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A375694.P14453472925657641968
+
+/-! ## A375694.P9826108605312845171
+
+`A187954(A173621(n+1))`
+-/
+
+namespace A375694.P9826108605312845171
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A187954 (A173621 (n + 1)).toNat
+
+end
+
+end A375694.P9826108605312845171
+
+/-! ## A375694.P1604740310029471692
+
+`A330667(A058639(n+1))`
+-/
+
+namespace A375694.P1604740310029471692
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A330667 (A058639 (n + 1)).toNat
+
+end
+
+end A375694.P1604740310029471692
 
 /-!
 # A375697: Expansion of e.g.f. 1 / (1 - 3 * x * (exp(x) - 1))^(2/3).

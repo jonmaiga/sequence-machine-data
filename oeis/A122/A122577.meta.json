@@ -1,15 +1,24 @@
 {
-  "description": "A nonsense sequence.",
+  "description": "First component of M(n)^n * v(n mod 4), where M(n) = [0, 1; 1, 2], [0, 1; 1, 1], or [0, 1; 1, 0] for n == 0, 1, or 2 (mod 3), and v(0..3) = [2, 2]^T, [2, 1]^T, [1, 2]^T, [1, 1]^T.",
   "id": "A122577",
-  "mentions": [],
+  "mentions": [
+    "A000032",
+    "A000045",
+    "A000129",
+    "A001333",
+    "A002203",
+    "A048654",
+    "A168561"
+  ],
   "tags": [
+    "easy",
+    "formulas",
     "less",
-    "nonn",
-    "uned"
+    "nonn"
   ],
   "terms": {
     "offset": 1,
     "size": 36,
-    "source": "oeis-entry"
+    "source": "oeis-bfile"
   }
 }

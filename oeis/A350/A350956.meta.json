@@ -1,5 +1,5 @@
 {
-  "description": "Maximal determinant of an n X n symmetric Toeplitz matrix using the first n prime numbers.",
+  "description": "Maximum determinant of an n X n symmetric Toeplitz matrix using the first n prime numbers.",
   "id": "A350956",
   "mentions": [
     "A348891",

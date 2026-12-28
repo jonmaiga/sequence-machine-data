@@ -2,6 +2,8 @@
   "description": "Number of nonisomorphic groupoids with n elements.",
   "id": "A001329",
   "mentions": [
+    "A000108",
+    "A000110",
     "A000142",
     "A001423",
     "A001424",
@@ -26,8 +28,12 @@
     "A079193",
     "A079196",
     "A079199",
+    "A103293",
     "A258719",
-    "A258720"
+    "A258720",
+    "A289679",
+    "A376620",
+    "A376640"
   ],
   "tags": [
     "formulas",

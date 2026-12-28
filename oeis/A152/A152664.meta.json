@@ -1,5 +1,5 @@
 {
-  "description": "Triangle read by rows: T(n,k) is the number of permutations of {1,2,...,n} for which k is the maximal number of initial even entries (0 <= k <= floor(n/2)).",
+  "description": "Triangle read by rows: T(n,k) is the number of permutations of {1,2,...,n} for which k is the maximum number of initial even entries (0 <= k <= floor(n/2)).",
   "id": "A152664",
   "mentions": [
     "A000142",

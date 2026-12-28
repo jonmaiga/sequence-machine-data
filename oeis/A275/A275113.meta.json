@@ -1,5 +1,5 @@
 {
-  "description": "a(n) is the minimal number of squares needed to enclose n squares with a wall so that there is a gap of at least one cell between the wall and the enclosed cells.",
+  "description": "a(n) is the minimum number of squares needed to enclose n squares with a wall so that there is a gap of at least one cell between the wall and the enclosed cells.",
   "id": "A275113",
   "mentions": [
     "A235382",

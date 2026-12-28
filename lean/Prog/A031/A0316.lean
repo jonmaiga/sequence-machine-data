@@ -7,8 +7,10 @@ import Seq.B000.C011
 import Seq.B000.C027
 import Seq.B000.C030
 import Seq.B000.C038
+import Seq.B002.C002
 import Seq.B003.C000
 import Seq.B006.C000
+import Seq.Opaque.C004
 import Seq.Opaque.C013
 import Seq.Opaque.C020
 
@@ -158,4 +160,19 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A031696.P17268093962981270742
+
+/-! ## A031696.P4424577656064356172
+
+`A080151(A016766(A080161(n+1)))+n+1`
+-/
+
+namespace A031696.P4424577656064356172
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A080151 (A016766 (A080161 (n + 1)).toNat).toNat + (n + 1 : ℤ)
+
+end
+
+end A031696.P4424577656064356172
 

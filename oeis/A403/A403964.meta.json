@@ -1,0 +1,17 @@
+{
+  "description": "a(n) = n# * Sum_{k=0..n-1} Bernoulli(k, 1), where n# is the primorial A034386(n).",
+  "id": "A403964",
+  "mentions": [
+    "A034386",
+    "A402661",
+    "A403966"
+  ],
+  "tags": [
+    "sign"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 30,
+    "source": "oeis-bfile"
+  }
+}

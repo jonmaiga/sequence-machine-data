@@ -1,0 +1,20 @@
+{
+  "description": "One-sided divisor diversity of n: maximum length J of a chain of factorizations j*n = d(j)*e(j) (j = 1..J) with d(1) >= 2, e(1) >= 1, d(j+1) >= d(j) + 2 and e(j+1) >= e(j) + 1.",
+  "id": "A400007",
+  "mentions": [
+    "A000961",
+    "A002808",
+    "A005279",
+    "A400583",
+    "A400943"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 86,
+    "source": "oeis-bfile"
+  }
+}

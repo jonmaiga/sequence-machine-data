@@ -1,5 +1,5 @@
 {
-  "description": "a(n) is the maximal determinant of an n X n matrix using the integers 0 to n^2 - 1.",
+  "description": "a(n) is the maximum determinant of an n X n matrix using the integers 0 to n^2 - 1.",
   "id": "A358485",
   "mentions": [
     "A085000",

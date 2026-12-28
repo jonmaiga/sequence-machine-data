@@ -1,0 +1,16 @@
+{
+  "description": "Expansion of (Sum_{k>=0} binomial(5*k,k)^2 * x^k)^(1/5).",
+  "id": "A403474",
+  "mentions": [
+    "A403426"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 16,
+    "source": "joeis"
+  }
+}

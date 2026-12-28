@@ -1,5 +1,5 @@
 {
-  "description": "a(n) = Prime[Abs[n-Prime[n-1]]] + PrimePi[ n- PrimePi[n-2]].",
+  "description": "a(n) = prime(abs(n-prime(n-1))) + primepi(n-primepi(n-2)).",
   "id": "A087882",
   "mentions": [
     "A005185"
@@ -10,6 +10,6 @@
   "terms": {
     "offset": 4,
     "size": 52,
-    "source": "oeis-entry"
+    "source": "joeis"
   }
 }

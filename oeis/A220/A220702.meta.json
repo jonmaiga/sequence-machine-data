@@ -1,10 +1,11 @@
 {
-  "description": "Numbers n such that n^5 + 5*n + 5^n is prime.",
+  "description": "Numbers k such that k^5 + 5*k + 5^k is prime.",
   "id": "A220702",
   "mentions": [
     "A220511"
   ],
   "tags": [
+    "more",
     "nonn"
   ],
   "terms": {

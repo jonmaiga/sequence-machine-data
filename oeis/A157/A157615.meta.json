@@ -1,5 +1,5 @@
 {
-  "description": "On an n X n board, a(n) is the maximal number of squares covered by a self-avoiding path made of alternated vertical and horizontal unitary steps.",
+  "description": "On an n X n board, a(n) is the maximum number of squares covered by a self-avoiding path made of alternated vertical and horizontal unitary steps.",
   "id": "A157615",
   "mentions": [
     "A157616",

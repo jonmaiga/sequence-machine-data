@@ -1,5 +1,5 @@
 {
-  "description": "Triangular array read by rows. T(n,k) is the number of invertible n X n matrices over GF(2) that decompose into the direct sum of k cyclic matrices, 0<=k<=n, n>=0.",
+  "description": "Triangle read by rows. T(n,k) is the number of invertible n X n matrices over GF(2) whose primary rational canonical form has exactly k blocks, where 0 <= k <= n and n >= 0.",
   "id": "A346081",
   "mentions": [
     "A001037",
@@ -12,6 +12,6 @@
   "terms": {
     "offset": 0,
     "size": 36,
-    "source": "oeis-entry"
+    "source": "joeis"
   }
 }

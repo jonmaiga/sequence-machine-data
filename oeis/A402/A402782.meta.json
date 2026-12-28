@@ -1,0 +1,33 @@
+{
+  "description": "Decimal expansion of Sum_{k>=1} exp(-k) * sigma(k)/k, where sigma(k) = A000203(k) is the sum of divisors of k.",
+  "id": "A402782",
+  "mentions": [
+    "A000203",
+    "A013661",
+    "A017665",
+    "A017666",
+    "A061444",
+    "A066766",
+    "A084254",
+    "A183699",
+    "A183700",
+    "A227988",
+    "A255695",
+    "A255697",
+    "A292902",
+    "A335764",
+    "A367325",
+    "A397451",
+    "A398700"
+  ],
+  "tags": [
+    "cons",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 105,
+    "source": "oeis-entry"
+  }
+}

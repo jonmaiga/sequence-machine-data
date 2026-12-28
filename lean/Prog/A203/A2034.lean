@@ -16,12 +16,10 @@ import Seq.B000.C014
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
-import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C023
 import Seq.B000.C025
 import Seq.B000.C026
-import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C033
 import Seq.B000.C034
@@ -61,7 +59,8 @@ import Seq.B004.C003
 import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B006.C000
-import Seq.B006.C001
+import Seq.B006.C002
+import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -73,7 +72,6 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C010
 import Seq.Opaque.C011
-import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -81,7 +79,6 @@ import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
-import Seq.Opaque.C021
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -3251,21 +3248,6 @@ end
 
 end A203443.P9583057094307625663
 
-/-! ## A203443.P2534836817657703868
-
-`A272644(n+2)+A190310(A272644(n+2))`
--/
-
-namespace A203443.P2534836817657703868
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A272644 (n + 2) + A190310 (A272644 (n + 2)).toNat
-
-end
-
-end A203443.P2534836817657703868
-
 /-!
 # A203444: Numbers in range of Dedekind Psi function: A001615.
 
@@ -4157,24 +4139,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A203461.P8303303559621014862
-
-/-! ## A203461.P10580696943603388897
-
-`record[A284003(A353846(n))]`
--/
-
-namespace A203461.P10580696943603388897
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A284003 (A353846 n).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A203461.P10580696943603388897
 
 /-!
 # A203462: Numbers n such that n!! contains every digit at least once.
@@ -6607,27 +6571,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A203493.P4277215571929174231
-
-/-! ## A203493.P1216127578041404384
-
-`record[A203491(record[A195081(n+1)])]`
--/
-
-namespace A203493.P1216127578041404384
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A195081 (n + 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A203491 (f2 (SequenceMachineLib.nth (fun j => ∀ l < j, f2 l < f2 j) n)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A203493.P1216127578041404384
 
 /-!
 # A203494: Number of 4Xn 0..2 arrays with row sums equal and column sums unequal to adjacent columns.

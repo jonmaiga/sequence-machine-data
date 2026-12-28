@@ -23,8 +23,8 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C025
 import Seq.B000.C026
+import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
@@ -37,13 +37,12 @@ import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
-import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C044
 import Seq.B000.C046
 import Seq.B000.C047
-import Seq.B000.C052
+import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C002
 import Seq.B001.C003
@@ -59,6 +58,7 @@ import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C003
 import Seq.B002.C007
+import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
@@ -73,6 +73,7 @@ import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B006.C002
 import Seq.B009.C000
+import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -651,45 +652,6 @@ end
 
 end A239508.P7930696494681852587
 
-/-! ## A239508.P15480399110363531552
-
-`∑[A321665(n)/A321649(A321625(n))]`
--/
-
-namespace A239508.P15480399110363531552
-noncomputable section
-
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A321665 n : ℚ) / (A321649 (A321625 n).toNat : ℚ)
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A239508.P15480399110363531552
-
-/-! ## A239508.P3940414124659216999
-
-`A097992(eq[A007922(n+1), A195099(n+1)])`
--/
-
-namespace A239508.P3940414124659216999
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007922 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A195099 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A097992 (SequenceMachineLib.nth (fun j => f1 j = f2 j) n)
-
-end
-
-end A239508.P3940414124659216999
-
 /-!
 # A239509: Number of partitions of n into distinct nonprime squarefree numbers, cf. A000469.
 
@@ -710,21 +672,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A239509.P13672818732960517928
-
-/-! ## A239509.P15093935713953914203
-
-`and(A318280(n+1), A336137(A247935(n)))`
--/
-
-namespace A239509.P15093935713953914203
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.land (A318280 (n + 1)) (A336137 (A247935 n).toNat)
-
-end
-
-end A239509.P15093935713953914203
 
 /-! ## A239509.P3932408276813358969
 
@@ -834,21 +781,6 @@ end
 
 end A239511.P10073675538686430389
 
-/-! ## A239511.P7780651959814363228
-
-`A319759(A147987(n+1))+A000607(n)`
--/
-
-namespace A239511.P7780651959814363228
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A319759 (A147987 (n + 1)).toNat + A000607 n
-
-end
-
-end A239511.P7780651959814363228
-
 /-! ## A239511.P12833321400155370262
 
 `A358024(lt[A130305(2*(n+1)), A360599(3*n+5)])`
@@ -896,24 +828,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A239512.P13312955647332504059
-
-/-! ## A239512.P12341105445539588670
-
-`A330370(record[A078898(A316502(n+1))])`
--/
-
-namespace A239512.P12341105445539588670
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A078898 (A316502 (n + 1)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A330370 (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)).toNat
-
-end
-
-end A239512.P12341105445539588670
 
 /-! ## A239512.P10582779352634618220
 
@@ -1256,24 +1170,6 @@ end A239520.P4290171959631323116
 
 The programs for A239522, there is no canonical definition to state claims against.
 -/
-
-/-! ## A239522.P1531716855048886579
-
-`A001597(record[A367579(3*(n+1))])`
--/
-
-namespace A239522.P1531716855048886579
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A367579 (3 * (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001597 (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)).toNat
-
-end
-
-end A239522.P1531716855048886579
 
 /-! ## A239522.P12998526029879073033
 
@@ -2846,21 +2742,6 @@ end
 
 end A239552.P9642857426431150492
 
-/-! ## A239552.P5555239935582409551
-
-`A140473(A018153(n))`
--/
-
-namespace A239552.P5555239935582409551
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A140473 (A018153 n).toNat
-
-end
-
-end A239552.P5555239935582409551
-
 /-! ## A239552.P2897725006109639791
 
 `A122921(A099098(n))`
@@ -2875,6 +2756,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A239552.P2897725006109639791
+
+/-! ## A239552.P5594534991859533386
+
+`A280814(A238686(n))`
+-/
+
+namespace A239552.P5594534991859533386
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A280814 (A238686 n).toNat
+
+end
+
+end A239552.P5594534991859533386
 
 /-!
 # A239553: Number of compositions of n such that the first part is 1 and the second differences of the parts are in {-3,...,3}.
@@ -3089,6 +2985,21 @@ end
 
 end A239556.P8920100420155899007
 
+/-! ## A239556.P7533775110989102547
+
+`A085701(A152718(n+1))`
+-/
+
+namespace A239556.P7533775110989102547
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A085701 (A152718 (n + 1)).toNat
+
+end
+
+end A239556.P7533775110989102547
+
 /-! ## A239556.P16936649697421865260
 
 `A111654(A148678(n))`
@@ -3250,21 +3161,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A239558.P7176540165397175333
-
-/-! ## A239558.P17684556451666025707
-
-`A358457(A127603(n+1))`
--/
-
-namespace A239558.P17684556451666025707
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A358457 (A127603 (n + 1)).toNat
-
-end
-
-end A239558.P17684556451666025707
 
 /-!
 # A239559: Number of compositions of n such that the first part is 1 and the second differences of the parts are in {-9,...,9}.
@@ -4125,27 +4021,6 @@ end
 end A239574.P14611117260744127828
 
 /-!
-# A239575: Number of non-equivalent (mod D_3) ways to place 5 indistinguishable points on a triangular grid of side n so that no two of them are adjacent.
-
-The programs for A239575, there is no canonical definition to state claims against.
--/
-
-/-! ## A239575.P5215549488590714711
-
-`A276283(n)*A343344(A299258(n))`
--/
-
-namespace A239575.P5215549488590714711
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A276283 n * A343344 (A299258 n).toNat
-
-end
-
-end A239575.P5215549488590714711
-
-/-!
 # A239577: Expansion of 1/((x-1)*(3*x-1)*(3*x^2+1)).
 
 The programs for A239577, the canonical program `A239577.P14423411176807096057` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A239577 has offset 0).
@@ -4317,21 +4192,6 @@ end A239577
 The programs for A239579, there is no canonical definition to state claims against.
 -/
 
-/-! ## A239579.P10314866246512741694
-
-`A316470(A312341(n))%A000040(A137735(n))`
--/
-
-namespace A239579.P10314866246512741694
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A316470 (A312341 n).toNat) (A000040 (A137735 n).toNat)
-
-end
-
-end A239579.P10314866246512741694
-
 /-! ## A239579.P3716822476227741007
 
 `A342427(A321567(3*n))%A335465(A141468(2*(n+1)))`
@@ -4398,23 +4258,35 @@ end A239579.P15781779445979620567
 The programs for A239582, there is no canonical definition to state claims against.
 -/
 
-/-! ## A239582.P14006482080685778247
+/-! ## A239582.P6465951735782679896
 
-`filter[A389482(2*n+1), A353380(#)]`
+`A239583(A082743(n))`
 -/
 
-namespace A239582.P14006482080685778247
+namespace A239582.P6465951735782679896
 noncomputable section
 
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A389482 (2 * n + 1)
-
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => A353380 (f1 j).toNat = 1) n)
+  A239583 (A082743 n).toNat
 
 end
 
-end A239582.P14006482080685778247
+end A239582.P6465951735782679896
+
+/-! ## A239582.P8365427440716287759
+
+`A000015(A239583(n+1))`
+-/
+
+namespace A239582.P8365427440716287759
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000015 (A239583 (n + 1)).toNat
+
+end
+
+end A239582.P8365427440716287759
 
 /-!
 # A239583: Prime powers (A025475) such that the distance to the nearest square is a prime power.

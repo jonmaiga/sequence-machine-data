@@ -23,8 +23,8 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C025
 import Seq.B000.C026
+import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C031
@@ -36,11 +36,13 @@ import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
+import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C050
+import Seq.B000.C051
 import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
@@ -79,8 +81,10 @@ import Seq.B006.C001
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
+import Seq.B008.C001
 import Seq.B009.C000
 import Seq.B010.C000
+import Seq.B011.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -634,21 +638,6 @@ end
 
 end A082607.P12656815699284454180
 
-/-! ## A082607.P13181716263693450444
-
-`A002522(A319724(n))%A384010(3*n+2)`
--/
-
-namespace A082607.P13181716263693450444
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A002522 (A319724 n).toNat) (A384010 (3 * n + 2))
-
-end
-
-end A082607.P13181716263693450444
-
 /-!
 # A082608: Squares pertaining to A082607. a(n) = A082607(n)*A082607(n+1)- 1.
 
@@ -689,6 +678,39 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A082608.P16579307669202096165
+
+/-! ## A082608.P12035980343824481021
+
+`A271647((n+1)²)²`
+-/
+
+namespace A082608.P12035980343824481021
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A271647 ((n + 1) ^ 2) ^ 2
+
+end
+
+end A082608.P12035980343824481021
+
+/-! ## A082608.P508221797140540848
+
+`∑[A066589(3^n)]²`
+-/
+
+namespace A082608.P508221797140540848
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A066589 (3 ^ n)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (∑ j ∈ Finset.range (n + 1), f1 j) ^ 2
+
+end
+
+end A082608.P508221797140540848
 
 /-!
 # A082610: Cubes pertaining to A082609. a(n) = A082609(n)*A082609(n+1)- 1.
@@ -983,72 +1005,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A082615.P9928655702652113028
-
-/-!
-# A082616: Palindromes such that the least common multiple of any pair of successive terms is a palindrome.
-
-The programs for A082616, there is no canonical definition to state claims against.
--/
-
-/-! ## A082616.P5683901601373681421
-
-`A265557(A035522(n))`
--/
-
-namespace A082616.P5683901601373681421
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A265557 (A035522 n).toNat
-
-end
-
-end A082616.P5683901601373681421
-
-/-! ## A082616.P8179168982150929575
-
-`A265573(A081741(n+1))`
--/
-
-namespace A082616.P8179168982150929575
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A265573 (A081741 (n + 1)).toNat
-
-end
-
-end A082616.P8179168982150929575
-
-/-! ## A082616.P14171921358290981604
-
-`A265553(A245479(n+1))`
--/
-
-namespace A082616.P14171921358290981604
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A265553 (A245479 (n + 1)).toNat
-
-end
-
-end A082616.P14171921358290981604
-
-/-! ## A082616.P5925977713998588696
-
-`A265571(A276033(n+1))`
--/
-
-namespace A082616.P5925977713998588696
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A265571 (A276033 (n + 1)).toNat
-
-end
-
-end A082616.P5925977713998588696
 
 /-!
 # A082617: a(1) = 1, then squarefree palindromes such that a(n+1) = p*a(n) where p is a prime not dividing any previous term.
@@ -1771,21 +1727,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A082638.P12367941321256171029
-
-/-! ## A082638.P8087012221942439770
-
-`A077388(A317044(n+1))%A029542(3*n+4)`
--/
-
-namespace A082638.P8087012221942439770
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A077388 (A317044 (n + 1)).toNat) (A029542 (3 * n + 4))
-
-end
-
-end A082638.P8087012221942439770
 
 /-!
 # A082639: Numbers k such that 2*k*(k+2) is a square.
@@ -4522,6 +4463,21 @@ end
 
 end A082647.P13920926179970101505
 
+/-! ## A082647.P8036195637028818884
+
+`A336305(n+1)-A086670(n+1)`
+-/
+
+namespace A082647.P8036195637028818884
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A336305 (n + 1) - A086670 (n + 1)
+
+end
+
+end A082647.P8036195637028818884
+
 /-! ## A082647.P1022261602285160737
 
 `(A067742(n+1)+A001227(n+1))/2`
@@ -4770,21 +4726,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A082647.P14704238933788562572
-
-/-! ## A082647.P3538784455584487363
-
-`A352257(n+1)/(n+1)`
--/
-
-namespace A082647.P3538784455584487363
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A352257 (n + 1) : ℚ) / (n + 1 : ℚ)
-
-end
-
-end A082647.P3538784455584487363
 
 /-!
 # A082648: Consider f(m) = Sum_{k=1..m} k! (A007489) when m is very large; a(n) = n-th digit from end.
@@ -5269,6 +5210,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A082650.P16547558892822861836
+
+/-! ## A082650.P6192875005482635676
+
+`A400065(A376021(n+1))`
+-/
+
+namespace A082650.P6192875005482635676
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A400065 (A376021 (n + 1)).toNat
+
+end
+
+end A082650.P6192875005482635676
 
 /-! ## A082650.P4252464554051805095
 
@@ -9289,23 +9245,20 @@ end A082675.P17839407573339748867
 The programs for A082676, there is no canonical definition to state claims against.
 -/
 
-/-! ## A082676.P16024162266345514516
+/-! ## A082676.P15533751949409626725
 
-`A336366(∑[2^n-n])`
+`A334526(A095981(n+1))`
 -/
 
-namespace A082676.P16024162266345514516
+namespace A082676.P15533751949409626725
 noncomputable section
 
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (2 ^ n : ℤ) - (n : ℤ)
-
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A336366 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
+  A334526 (A095981 (n + 1)).toNat
 
 end
 
-end A082676.P16024162266345514516
+end A082676.P15533751949409626725
 
 /-! ## A082676.P4660477880850961237
 
@@ -11474,23 +11427,20 @@ end A082688
 The programs for A082689, there is no canonical definition to state claims against.
 -/
 
-/-! ## A082689.P12064864280798077438
+/-! ## A082689.P5451648340259186657
 
-`A339113(∑[A345969(n)])`
+`A068845(A027991(n+1))`
 -/
 
-namespace A082689.P12064864280798077438
+namespace A082689.P5451648340259186657
 noncomputable section
 
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A345969 n
-
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A339113 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
+  A068845 (A027991 (n + 1)).toNat
 
 end
 
-end A082689.P12064864280798077438
+end A082689.P5451648340259186657
 
 /-!
 # A082690: Denominator of n*sum(k=1,(-1)^(k+1)/(n+k)).

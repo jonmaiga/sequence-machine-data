@@ -32,12 +32,12 @@ import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C037
-import Seq.B000.C039
+import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
+import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C046
-import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C051
 import Seq.B001.C000
@@ -46,6 +46,7 @@ import Seq.B001.C002
 import Seq.B001.C004
 import Seq.B001.C007
 import Seq.B001.C008
+import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B002.C000
 import Seq.B002.C002
@@ -71,7 +72,6 @@ import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C005
-import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
@@ -87,6 +87,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
@@ -670,27 +671,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A270508.P6744578507947951793
-
-/-!
-# A270509: T(n,k)=Number of nXnXn triangular 0..k arrays with some element plus some adjacent element totalling k+1 exactly once.
-
-The programs for A270509, there is no canonical definition to state claims against.
--/
-
-/-! ## A270509.P13174226457275518089
-
-`A104615(A214899(n))*A176276(n)`
--/
-
-namespace A270509.P13174226457275518089
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A104615 (A214899 n).toNat * A176276 n
-
-end
-
-end A270509.P13174226457275518089
 
 /-!
 # A270510: Number of 2X2X2 triangular 0..n arrays with some element plus some adjacent element totalling n+1 exactly once.
@@ -2831,42 +2811,6 @@ end
 end A270557.P8037940026175634486
 
 /-!
-# A270559: Number of ordered ways to write n as x^4 + x^3 + y^2 + z*(z+1)/2, where x, y and z are integers with x nonzero, y nonnegative and z positive.
-
-The programs for A270559, there is no canonical definition to state claims against.
--/
-
-/-! ## A270559.P17200821542695993836
-
-`A179752(gcd(A006171(n), A341743(n)))`
--/
-
-namespace A270559.P17200821542695993836
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A179752 (Int.gcd (A006171 n) (A341743 n))
-
-end
-
-end A270559.P17200821542695993836
-
-/-! ## A270559.P16796236845996653061
-
-`A333939(A007602(n+1))+A037825(2*(n+2))`
--/
-
-namespace A270559.P16796236845996653061
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A333939 (A007602 (n + 1)).toNat + A037825 (2 * (n + 2))
-
-end
-
-end A270559.P16796236845996653061
-
-/-!
 # A270560: a(n) = Sum_{i=0..n/2}((binomial(2*i+1,i)*binomial(2*n+2,n-2*i))/(2*i+1)).
 
 The programs for A270560, there is no canonical definition to state claims against.
@@ -2974,21 +2918,6 @@ end A270561.P253961646195871379
 The programs for A270562, there is no canonical definition to state claims against.
 -/
 
-/-! ## A270562.P17090614744747344090
-
-`lcm(A079612(n+1), A134451(A321713(n+1)))`
--/
-
-namespace A270562.P17090614744747344090
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.lcm (A079612 (n + 1)) (A134451 (A321713 (n + 1)).toNat)
-
-end
-
-end A270562.P17090614744747344090
-
 /-! ## A270562.P1164276807158254497
 
 `lcm(A079612(1+n), A141162(n+1))`
@@ -3003,6 +2932,21 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A270562.P1164276807158254497
+
+/-! ## A270562.P17090614744747344090
+
+`lcm(A079612(n+1), A134451(A321713(n+1)))`
+-/
+
+namespace A270562.P17090614744747344090
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm (A079612 (n + 1)) (A134451 (A321713 (n + 1)).toNat)
+
+end
+
+end A270562.P17090614744747344090
 
 /-! ## A270562.P3308994212731608680
 
@@ -5656,36 +5600,6 @@ end A270593.P15535798928838182905
 The programs for A270594, there is no canonical definition to state claims against.
 -/
 
-/-! ## A270594.P56461506382440018
-
-`A270706(n+1)-A340988(A016116(n))`
--/
-
-namespace A270594.P56461506382440018
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A270706 (n + 1) - A340988 ((A016116 n).toNat + 91)
-
-end
-
-end A270594.P56461506382440018
-
-/-! ## A270594.P6064711508997137286
-
-`A323086(A109812(3*n+1)+1)`
--/
-
-namespace A270594.P6064711508997137286
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A323086 (A109812 (3 * n + 1) + 1).toNat
-
-end
-
-end A270594.P6064711508997137286
-
 /-! ## A270594.P2416930001091914225
 
 `A305973(n+4)+A240328(A052101(n))`
@@ -5845,6 +5759,21 @@ end A270598.P10971407231868259102
 
 The programs for A270599, there is no canonical definition to state claims against.
 -/
+
+/-! ## A270599.P5547665254124467154
+
+`and(A151772(n), A230594(n+1))`
+-/
+
+namespace A270599.P5547665254124467154
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A151772 n) (A230594 (n + 1))
+
+end
+
+end A270599.P5547665254124467154
 
 /-! ## A270599.P10156935201575477592
 

@@ -1,0 +1,28 @@
+{
+  "description": "a(n) is the number of the bowl from which a stone is taken at step n, where bowls numbered 1, 2, 3, ... start with one stone each and, at step n, one stone is taken from the first nonempty bowl and n-1 stones are put into each bowl before it.",
+  "id": "A400023",
+  "mentions": [
+    "A000079",
+    "A000523",
+    "A001511",
+    "A014221",
+    "A036289",
+    "A046859",
+    "A056041",
+    "A103527",
+    "A143796",
+    "A266203",
+    "A400775",
+    "A401901"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 100,
+    "source": "oeis-bfile"
+  }
+}

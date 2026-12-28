@@ -1,0 +1,16 @@
+{
+  "description": "Class numbers associated with A403404: a(n) is the class number of Q(sqrt(A403404(n))).",
+  "id": "A403406",
+  "mentions": [
+    "A050950",
+    "A403404"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 77,
+    "source": "oeis-bfile"
+  }
+}

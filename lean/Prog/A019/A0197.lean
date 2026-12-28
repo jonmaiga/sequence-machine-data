@@ -7,7 +7,7 @@ import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C015
-import Seq.B000.C032
+import Seq.B000.C033
 import Seq.B006.C000
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle

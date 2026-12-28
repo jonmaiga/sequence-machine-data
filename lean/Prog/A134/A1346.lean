@@ -31,20 +31,22 @@ import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
+import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C036
-import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B000.C039
+import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C044
 import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C049
-import Seq.B000.C051
+import Seq.B000.C052
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -55,7 +57,7 @@ import Seq.B001.C007
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
-import Seq.B001.C012
+import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -213,6 +215,21 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A134600.P1472098267690858925
+
+/-! ## A134600.P47581866298824981
+
+`A115060(A134601(n+1))`
+-/
+
+namespace A134600.P47581866298824981
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A115060 (A134601 (n + 1)).toNat
+
+end
+
+end A134600.P47581866298824981
 
 /-!
 # A134601: Composite numbers such that the square mean of their prime factors is a prime (where the prime factors are taken with multiplicity and the square mean of c and d is sqrt((c^2+d^2)/2)).
@@ -516,6 +533,21 @@ end
 
 end A134609.P1524445540097853349
 
+/-! ## A134609.P2619501731742382761
+
+`A134608(A028986(n+1))`
+-/
+
+namespace A134609.P2619501731742382761
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A134608 (A028986 (n + 1)).toNat
+
+end
+
+end A134609.P2619501731742382761
+
 /-!
 # A134611: Nonprime numbers such that the root mean cube of their prime factors is an integer (where the root mean cube of c and d is ((c^3+d^3)/2)^(1/3)).
 
@@ -599,6 +631,36 @@ end A134616.P17417368114863584248
 The programs for A134622, there is no canonical definition to state claims against.
 -/
 
+/-! ## A134622.P7633663747486079089
+
+`A178378(A043317(n+2))`
+-/
+
+namespace A134622.P7633663747486079089
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A178378 (A043317 (n + 2)).toNat
+
+end
+
+end A134622.P7633663747486079089
+
+/-! ## A134622.P8492241117542290857
+
+`A097449(A178378(n+2))`
+-/
+
+namespace A134622.P8492241117542290857
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A097449 (A178378 (n + 2)).toNat
+
+end
+
+end A134622.P8492241117542290857
+
 /-! ## A134622.P17143825805693427392
 
 `eq[1, A071558(A327642(n))]`
@@ -619,6 +681,50 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A134622.P17143825805693427392
+
+/-! ## A134622.P13969346089054975441
+
+`∩[A138884(n+1), A178378(n+1)]`
+-/
+
+namespace A134622.P13969346089054975441
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A138884 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A178378 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A134622.P13969346089054975441
+
+/-! ## A134622.P2378197198802803222
+
+`∩[A175140(n+1), A178378(n+1)]`
+-/
+
+namespace A134622.P2378197198802803222
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A175140 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A178378 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A134622.P2378197198802803222
 
 /-!
 # A134623: a(n) = the n-th positive integer which is missing from A134624.
@@ -1193,6 +1299,36 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A134628.P2816936886946973580
+
+/-! ## A134628.P17733688692921471461
+
+`A064882(A187829(n+1))`
+-/
+
+namespace A134628.P17733688692921471461
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A064882 (A187829 (n + 1)).toNat
+
+end
+
+end A134628.P17733688692921471461
+
+/-! ## A134628.P2301068833284027605
+
+`A064882(A077168(n))`
+-/
+
+namespace A134628.P2301068833284027605
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A064882 (A077168 n).toNat
+
+end
+
+end A134628.P2301068833284027605
 
 /-! ## A134628.P7006342678634774845
 
@@ -6176,24 +6312,6 @@ end
 
 end A134679.P14009696121656978977
 
-/-! ## A134679.P3125903626247791425
-
-`∑[A241506(A160976(n)%A103735(n))]`
--/
-
-namespace A134679.P3125903626247791425
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A241506 (Int.tmod (A160976 n) (A103735 n)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A134679.P3125903626247791425
-
 /-!
 # A134680: a(n) = length (or lifetime) of the meta-Fibonacci sequence {f(1) = ... = f(n) = 1; f(k)=f(k-f(k-1))+f(k-f(k-n))} if that sequence is only defined for finitely many terms, or 0 if that sequence is infinite.
 
@@ -6541,21 +6659,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A134682.P3051907750614931808
-
-/-! ## A134682.P3914268467372947540
-
-`A000010(A320921(n)+A022910(2*(n+2)))`
--/
-
-namespace A134682.P3914268467372947540
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000010 (A320921 n + A022910 (2 * (n + 2))).toNat
-
-end
-
-end A134682.P3914268467372947540
 
 /-! ## A134682.P17041584795707977880
 

@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that (25^n+1)/26 is a prime.",
+  "description": "Numbers k such that (25^k + 1)/26 is prime.",
   "id": "A057191",
   "mentions": [],
   "tags": [

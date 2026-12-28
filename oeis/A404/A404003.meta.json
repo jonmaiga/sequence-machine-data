@@ -1,0 +1,14 @@
+{
+  "description": "Number of compositions of n such that the sum of the squares of the parts equals that of their complements.",
+  "id": "A404003",
+  "mentions": [],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 41,
+    "source": "oeis-entry"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "description": "Numbers whose last decimal digit is strictly greater than the sum of all other digits.",
+  "id": "A402460",
+  "mentions": [],
+  "tags": [
+    "base",
+    "easy",
+    "formulas",
+    "less",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 72,
+    "source": "joeis"
+  }
+}

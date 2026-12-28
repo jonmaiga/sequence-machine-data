@@ -1,0 +1,17 @@
+{
+  "description": "Decimal expansion of the lesser of two values of x satisfying 5*x^2 = tan(x) and 0 < x < Pi/2.",
+  "id": "A403621",
+  "mentions": [
+    "A200338",
+    "A200618"
+  ],
+  "tags": [
+    "cons",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 99,
+    "source": "joeis"
+  }
+}

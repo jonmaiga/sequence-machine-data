@@ -1,7 +1,9 @@
 {
-  "description": "Numbers whose maximal base-8 run length is 4.",
+  "description": "Numbers whose maximum base-8 run length is 4.",
   "id": "A037995",
-  "mentions": [],
+  "mentions": [
+    "A043282"
+  ],
   "tags": [
     "base",
     "nonn"

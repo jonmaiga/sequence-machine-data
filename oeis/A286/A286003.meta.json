@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that 3^n is the highest power of 3 dividing A240751(n).",
+  "description": "Numbers n such that 3^n is the highest power of 3 dividing A240751(n)!.",
   "id": "A286003",
   "mentions": [
     "A005187",
@@ -12,6 +12,6 @@
   "terms": {
     "offset": 1,
     "size": 60,
-    "source": "oeis-entry"
+    "source": "joeis"
   }
 }

@@ -1,0 +1,20 @@
+{
+  "description": "Indices k such that prime(k) + 3 is a square.",
+  "id": "A401414",
+  "mentions": [
+    "A000040",
+    "A000720",
+    "A028873",
+    "A028874",
+    "A401413"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 47,
+    "source": "oeis-bfile"
+  }
+}

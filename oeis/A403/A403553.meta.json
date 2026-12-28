@@ -1,0 +1,20 @@
+{
+  "description": "a(n) = (n^7 - 133*n^6 + 7567*n^5 - 238705*n^4 + 4514620*n^3 - 51317050*n^2 + 323778084*n - 855600696)/72; abs(a(n)) is prime for 0 <= n <= 51.",
+  "id": "A403553",
+  "mentions": [
+    "A050267",
+    "A121887",
+    "A330363",
+    "A398559"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "sign"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 31,
+    "source": "joeis"
+  }
+}

@@ -2,12 +2,15 @@
   "description": "Number of solid standard Young tableaux with n cells, height <= 2, and depth <= 2.",
   "id": "A384725",
   "mentions": [
+    "A114714",
     "A176129",
     "A207542",
     "A215086",
-    "A215087"
+    "A215087",
+    "A403068"
   ],
   "tags": [
+    "formulas",
     "nonn"
   ],
   "terms": {

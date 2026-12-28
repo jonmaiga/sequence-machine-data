@@ -1,0 +1,21 @@
+{
+  "description": "Decimal expansion of the sum of reciprocals of the Zuckerman numbers.",
+  "id": "A402603",
+  "mentions": [
+    "A007602",
+    "A052382",
+    "A082839",
+    "A335037"
+  ],
+  "tags": [
+    "cons",
+    "formulas",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 10,
+    "source": "oeis-entry"
+  }
+}

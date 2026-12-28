@@ -1,7 +1,9 @@
 {
   "description": "\"Crossing Hamiltonian walks\" on the square lattice (see Jensen web site for further information).",
   "id": "A121788",
-  "mentions": [],
+  "mentions": [
+    "A007764"
+  ],
   "tags": [
     "nonn"
   ],

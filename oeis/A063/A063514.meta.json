@@ -4,8 +4,10 @@
   "mentions": [
     "A000010",
     "A000203",
+    "A009223",
     "A020492",
-    "A023897"
+    "A023897",
+    "A051612"
   ],
   "tags": [
     "easy",
@@ -15,6 +17,6 @@
   "terms": {
     "offset": 1,
     "size": 83,
-    "source": "joeis"
+    "source": "oeis-bfile"
   }
 }

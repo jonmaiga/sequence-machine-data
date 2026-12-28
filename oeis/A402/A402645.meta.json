@@ -1,0 +1,21 @@
+{
+  "description": "Number of bases in which the n-th hexagonal number is a two-digit repdigit.",
+  "id": "A402645",
+  "mentions": [
+    "A000005",
+    "A000384",
+    "A005382",
+    "A220136",
+    "A326387"
+  ],
+  "tags": [
+    "base",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 80,
+    "source": "oeis-bfile"
+  }
+}

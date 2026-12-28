@@ -1,5 +1,5 @@
 {
-  "description": "The maximal number of different domino tilings allowed by the Ferrers-Young diagram of a single partition of 2n.",
+  "description": "The maximum number of different domino tilings allowed by the Ferrers-Young diagram of a single partition of 2n.",
   "id": "A304790",
   "mentions": [
     "A000045",

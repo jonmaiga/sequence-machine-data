@@ -1,0 +1,18 @@
+{
+  "description": "Number of n X n binary matrices with term rank n-1.",
+  "id": "A402981",
+  "mentions": [
+    "A088672",
+    "A227414",
+    "A402980"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 13,
+    "source": "oeis-entry"
+  }
+}

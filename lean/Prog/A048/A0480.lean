@@ -18,6 +18,7 @@ import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
+import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
@@ -33,7 +34,6 @@ import Seq.B000.C032
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C036
-import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
@@ -41,7 +41,6 @@ import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C046
 import Seq.B000.C047
-import Seq.B000.C048
 import Seq.B000.C049
 import Seq.B000.C050
 import Seq.B000.C053
@@ -50,7 +49,6 @@ import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
-import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C008
 import Seq.B001.C010
@@ -778,56 +776,11 @@ end
 
 end A048009.P18133104929659377102
 
-/-! ## A048009.P1909521920691775665
-
-`A122307(A057561(n+1)*A122265(n))`
--/
-
-namespace A048009.P1909521920691775665
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A122307 (A057561 (n + 1) * A122265 n).toNat
-
-end
-
-end A048009.P1909521920691775665
-
-/-! ## A048009.P15501351518027140048
-
-`A122308(A057561(n+1)*A122265(n))`
--/
-
-namespace A048009.P15501351518027140048
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A122308 (A057561 (n + 1) * A122265 n).toNat
-
-end
-
-end A048009.P15501351518027140048
-
 /-!
 # A048010: Number of nonempty subsets of {1,2,...,n} in which exactly 1/5 of the elements are <= (n-1)/3.
 
 The programs for A048010, there is no canonical definition to state claims against.
 -/
-
-/-! ## A048010.P14073372913627638643
-
-`A265541(C(n, 4))`
--/
-
-namespace A048010.P14073372913627638643
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A265541 (Nat.choose n 4)
-
-end
-
-end A048010.P14073372913627638643
 
 /-! ## A048010.P316961213006888588
 
@@ -880,24 +833,6 @@ end
 
 end A048011.P9767515833870394661
 
-/-! ## A048011.P7365697582769050812
-
-`Δ[5*A147008(2*(n+1))]`
--/
-
-namespace A048011.P7365697582769050812
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  5 * A147008 (2 * (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A048011.P7365697582769050812
-
 /-! ## A048011.P2078791936709113998
 
 `A133924(A361658(n))`
@@ -913,20 +848,41 @@ end
 
 end A048011.P2078791936709113998
 
-/-! ## A048011.P4776748484083471227
+/-! ## A048011.P18364471743449297301
 
-`A212618(A037397(n+1))`
+`filter[A101552(n), A157749(#)]`
 -/
 
-namespace A048011.P4776748484083471227
+namespace A048011.P18364471743449297301
 noncomputable section
 
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A101552 n
+
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A212618 (A037397 (n + 1)).toNat
+  f1 (SequenceMachineLib.nth (fun j => A157749 (f1 j).toNat = 1) n)
 
 end
 
-end A048011.P4776748484083471227
+end A048011.P18364471743449297301
+
+/-! ## A048011.P15742276838958738038
+
+`filter[A245492(3*n), A127970(#)]`
+-/
+
+namespace A048011.P15742276838958738038
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A245492 (3 * n)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => A127970 (f1 j).toNat = 1) n)
+
+end
+
+end A048011.P15742276838958738038
 
 /-!
 # A048012: Number of nonempty subsets of {1,2,...,n} in which exactly 3/5 of the elements are <= (n-1)/3.
@@ -934,20 +890,20 @@ end A048011.P4776748484083471227
 The programs for A048012, there is no canonical definition to state claims against.
 -/
 
-/-! ## A048012.P17583760823073017939
+/-! ## A048012.P6697750987136595501
 
-`A237765(A048023(n+2))`
+`A352520(A048023(n+2))`
 -/
 
-namespace A048012.P17583760823073017939
+namespace A048012.P6697750987136595501
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A237765 (A048023 (n + 2)).toNat
+  A352520 (A048023 (n + 2)).toNat
 
 end
 
-end A048012.P17583760823073017939
+end A048012.P6697750987136595501
 
 /-! ## A048012.P13167202422700712472
 
@@ -1093,6 +1049,21 @@ end
 
 end A048014.P18262195054170140407
 
+/-! ## A048014.P7370479062969340896
+
+`A322403(A146387(n+1))`
+-/
+
+namespace A048014.P7370479062969340896
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A322403 (A146387 (n + 1)).toNat
+
+end
+
+end A048014.P7370479062969340896
+
 /-! ## A048014.P6243661182525225325
 
 `A048069(n+1)-A048105(A000108(n))`
@@ -1122,21 +1093,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A048014.P14642300600124076619
-
-/-! ## A048014.P9522293074665558024
-
-`and(A048069(n+1), A246655(A124504(n)))`
--/
-
-namespace A048014.P9522293074665558024
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.land (A048069 (n + 1)) (A246655 (A124504 n).toNat)
-
-end
-
-end A048014.P9522293074665558024
 
 /-!
 # A048016: Number of nonempty subsets of {1,2,...,n} in which exactly 1/2 of the elements are <= (n-2)/3.
@@ -1479,21 +1435,6 @@ end A048021.P15339557935403122558
 The programs for A048022, there is no canonical definition to state claims against.
 -/
 
-/-! ## A048022.P658118002372946499
-
-`A015743(n+1)*A193741(A145018(n+1))`
--/
-
-namespace A048022.P658118002372946499
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A015743 (n + 1) * A193741 (A145018 (n + 1)).toNat
-
-end
-
-end A048022.P658118002372946499
-
 /-! ## A048022.P16685229847268474520
 
 `C((n-1)%(A326590(∑{e}[2*4^n, #])+1), 3)`
@@ -1512,35 +1453,65 @@ end
 
 end A048022.P16685229847268474520
 
-/-! ## A048022.P5092574600851922934
+/-! ## A048022.P13875204363857547664
 
-`A210451(A050407(n))`
+`A332667(A048045(n+1))`
 -/
 
-namespace A048022.P5092574600851922934
+namespace A048022.P13875204363857547664
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A210451 (A050407 n).toNat
+  A332667 (A048045 (n + 1)).toNat
 
 end
 
-end A048022.P5092574600851922934
+end A048022.P13875204363857547664
 
-/-! ## A048022.P16392505878850888450
+/-! ## A048022.P8486582549030657722
 
-`A332023(A048045(n+1))`
+`A199363(A093115(n))`
 -/
 
-namespace A048022.P16392505878850888450
+namespace A048022.P8486582549030657722
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A332023 (A048045 (n + 1)).toNat
+  A199363 (A093115 n).toNat
 
 end
 
-end A048022.P16392505878850888450
+end A048022.P8486582549030657722
+
+/-! ## A048022.P2694355182407881600
+
+`A219495(A148908(n))`
+-/
+
+namespace A048022.P2694355182407881600
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A219495 (A148908 n).toNat
+
+end
+
+end A048022.P2694355182407881600
+
+/-! ## A048022.P14625029042948823849
+
+`A333993(A250283(n))`
+-/
+
+namespace A048022.P14625029042948823849
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A333993 (A250283 n).toNat
+
+end
+
+end A048022.P14625029042948823849
 
 /-!
 # A048023: Number of nonempty subsets of {1,2,...,n} in which exactly 3/5 of the elements are <= (n-2)/3.
@@ -1596,6 +1567,21 @@ end
 
 end A048023.P1615861064021966281
 
+/-! ## A048023.P5831782258027898248
+
+`A335520(A290659(n))`
+-/
+
+namespace A048023.P5831782258027898248
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A335520 (A290659 n).toNat
+
+end
+
+end A048023.P5831782258027898248
+
 /-! ## A048023.P14388549607751131922
 
 `A352520(A048034(n+2))`
@@ -1610,25 +1596,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A048023.P14388549607751131922
-
-/-! ## A048023.P1739847037960842507
-
-`C(comp[A002024(A297276(3*n+4)+9)]-n, 2)`
--/
-
-namespace A048023.P1739847037960842507
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A002024 (A297276 (3 * n + 4) + 9).toNat
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.choose ((SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n : ℤ) - (n : ℤ)).toNat 2
-
-end
-
-end A048023.P1739847037960842507
 
 /-!
 # A048024: Number of nonempty subsets of {1,2,...,n} in which exactly 4/5 of the elements are <= (n-2)/3.
@@ -1719,6 +1686,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A048025.P9339744979859997285
+
+/-! ## A048025.P5803829880099899116
+
+`A187754(A214083(n))`
+-/
+
+namespace A048025.P5803829880099899116
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A187754 (A214083 n).toNat
+
+end
+
+end A048025.P5803829880099899116
 
 /-!
 # A048026: Number of nonempty subsets of {1,2,...,n} in which exactly 5/6 of the elements are <= (n-2)/3.
@@ -2033,20 +2015,20 @@ end
 
 end A048033.P9034286040566073
 
-/-! ## A048033.P10519776945337535556
+/-! ## A048033.P16619715591108455794
 
-`A332023(A047200(n+1))`
+`A332667(A047200(n+1))`
 -/
 
-namespace A048033.P10519776945337535556
+namespace A048033.P16619715591108455794
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A332023 (A047200 (n + 1)).toNat
+  A332667 (A047200 (n + 1)).toNat
 
 end
 
-end A048033.P10519776945337535556
+end A048033.P16619715591108455794
 
 /-! ## A048033.P5364181830059223701
 
@@ -2099,21 +2081,6 @@ end
 
 end A048034.P2485390381728102344
 
-/-! ## A048034.P16944771462471849859
-
-`A112440(A369708(n))`
--/
-
-namespace A048034.P16944771462471849859
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A112440 (A369708 n).toNat
-
-end
-
-end A048034.P16944771462471849859
-
 /-! ## A048034.P4070035961084768474
 
 `A295494(A048068(n+1))`
@@ -2143,6 +2110,39 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A048034.P5873258775419476631
+
+/-! ## A048034.P16926240252419596910
+
+`A335520(A089827(n+2))`
+-/
+
+namespace A048034.P16926240252419596910
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A335520 (A089827 (n + 2)).toNat
+
+end
+
+end A048034.P16926240252419596910
+
+/-! ## A048034.P9861170449284743086
+
+`filter[A151949(n), A338354(#)]`
+-/
+
+namespace A048034.P9861170449284743086
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A151949 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => A338354 (f1 j).toNat = 1) n)
+
+end
+
+end A048034.P9861170449284743086
 
 /-!
 # A048035: Number of nonempty subsets of {1,2,...,n} in which exactly 4/5 of the elements are <= (n-3)/3.
@@ -2185,21 +2185,6 @@ end A048035.P15399691706202207808
 
 The programs for A048036, there is no canonical definition to state claims against.
 -/
-
-/-! ## A048036.P16999323753769305609
-
-`A139398(n)-A264560(A147117(n+1))`
--/
-
-namespace A048036.P16999323753769305609
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A139398 n - A264560 (A147117 (n + 1)).toNat
-
-end
-
-end A048036.P16999323753769305609
 
 /-! ## A048036.P13077541904302222916
 
@@ -2266,6 +2251,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A048036.P11575231721300468288
+
+/-! ## A048036.P1030828714089468743
+
+`A192515(A331574(n+1))`
+-/
+
+namespace A048036.P1030828714089468743
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A192515 (A331574 (n + 1)).toNat
+
+end
+
+end A048036.P1030828714089468743
 
 /-!
 # A048038: Number of nonempty subsets of {1,2,...,n} in which exactly 1/2 of the elements are <= (n+1)/3.
@@ -2657,36 +2657,6 @@ end
 
 end A048044.P18176080705398308774
 
-/-! ## A048044.P17878413088521830913
-
-`A130573(A118871(n))`
--/
-
-namespace A048044.P17878413088521830913
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A130573 (A118871 n).toNat
-
-end
-
-end A048044.P17878413088521830913
-
-/-! ## A048044.P3546125336190646506
-
-`A265572(A192886(n))`
--/
-
-namespace A048044.P3546125336190646506
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A265572 (A192886 n).toNat
-
-end
-
-end A048044.P3546125336190646506
-
 /-! ## A048044.P7665952166367026682
 
 `∑[A053188(A161125(n))]`
@@ -2710,21 +2680,6 @@ end A048044.P7665952166367026682
 
 The programs for A048045, there is no canonical definition to state claims against.
 -/
-
-/-! ## A048045.P8704960042560857985
-
-`A047189(n+1)%A122341(A059096(n+1))`
--/
-
-namespace A048045.P8704960042560857985
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A047189 (n + 1)) (A122341 (A059096 (n + 1)).toNat)
-
-end
-
-end A048045.P8704960042560857985
 
 /-! ## A048045.P4866319882072729540
 
@@ -2812,21 +2767,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A048047.P6955123652493976667
-
-/-! ## A048047.P7773953379129833532
-
-`A122353(A185034(n))+A026799(n)`
--/
-
-namespace A048047.P7773953379129833532
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A122353 (A185034 n).toNat + A026799 n
-
-end
-
-end A048047.P7773953379129833532
 
 /-! ## A048047.P12925574543292468406
 
@@ -5043,21 +4983,6 @@ end A048066.P13122223988286578057
 The programs for A048067, there is no canonical definition to state claims against.
 -/
 
-/-! ## A048067.P7878369254489385850
-
-`A047200(n+1)*A126010(A053415(n))`
--/
-
-namespace A048067.P7878369254489385850
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A047200 (n + 1) * A126010 (A053415 n).toNat
-
-end
-
-end A048067.P7878369254489385850
-
 /-! ## A048067.P3561158577689467988
 
 `A047200(n+1)*A060576(A185336(n))`
@@ -5072,21 +4997,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A048067.P3561158577689467988
-
-/-! ## A048067.P2317598305794859888
-
-`A047200(n+1)%A061954(A089413(n))`
--/
-
-namespace A048067.P2317598305794859888
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A047200 (n + 1)) (A061954 (A089413 n).toNat)
-
-end
-
-end A048067.P2317598305794859888
 
 /-! ## A048067.P15456198547860776492
 
@@ -5277,21 +5187,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A048069.P7979473927434203308
-
-/-! ## A048069.P6371492593036714545
-
-`A335979(A336009(n))*A336012(A335979(n))`
--/
-
-namespace A048069.P6371492593036714545
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A335979 (A336009 n).toNat * A336012 (A335979 n).toNat
-
-end
-
-end A048069.P6371492593036714545
 
 /-!
 # A048070: Number of nonempty subsets of {1,2,...,n} in which exactly 5/6 of the elements are <= (n-4)/2.
@@ -5526,21 +5421,6 @@ end A048071
 The programs for A048072, there is no canonical definition to state claims against.
 -/
 
-/-! ## A048072.P15982660822552882198
-
-`A342524(A342529(n))-A221131(n)`
--/
-
-namespace A048072.P15982660822552882198
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A342524 (A342529 n).toNat - A221131 n
-
-end
-
-end A048072.P15982660822552882198
-
 /-! ## A048072.P4487477179212718240
 
 `A048094(n+1)-A094713(A080635(n))`
@@ -5730,21 +5610,6 @@ end A048077.P1824110913150623320
 The programs for A048078, there is no canonical definition to state claims against.
 -/
 
-/-! ## A048078.P15588072166950600517
-
-`60%A178837(A112805(n+1))`
--/
-
-namespace A048078.P15588072166950600517
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod 60 (A178837 (A112805 (n + 1)).toNat)
-
-end
-
-end A048078.P15588072166950600517
-
 /-! ## A048078.P3180380843928420242
 
 `A177547(n)%A000194(A007716(n))`
@@ -5826,24 +5691,6 @@ end
 
 end A048079.P2787801332482004119
 
-/-! ## A048079.P11144660200579207777
-
-`∑[A193580(A290966(n+1))%A147158(n+1)]`
--/
-
-namespace A048079.P11144660200579207777
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A193580 (A290966 (n + 1)).toNat) (A147158 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A048079.P11144660200579207777
-
 /-!
 # A048080: Number of nonempty subsets of {1,2,...,n} in which exactly 1/6 of the elements are <= (n+2)/3.
 
@@ -5909,21 +5756,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A048080.P6813630443897781837
-
-/-! ## A048080.P14771864878921198282
-
-`A182633(A107246(n))*A319861(n+4)`
--/
-
-namespace A048080.P14771864878921198282
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A182633 (A107246 n).toNat * A319861 (n + 4)
-
-end
-
-end A048080.P14771864878921198282
 
 /-!
 # A048081: Number of nonempty subsets of {1,2,...,n} in which exactly 5/6 of the elements are <= (n+2)/3.
@@ -6340,20 +6172,20 @@ end
 
 end A048088.P3989010618016440367
 
-/-! ## A048088.P13472359756587600910
+/-! ## A048088.P3825966853096311118
 
-`A390552(A063687(n))`
+`A347793(A329479(n+1))`
 -/
 
-namespace A048088.P13472359756587600910
+namespace A048088.P3825966853096311118
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A390552 (A063687 n).toNat
+  A347793 (A329479 (n + 1)).toNat
 
 end
 
-end A048088.P13472359756587600910
+end A048088.P3825966853096311118
 
 /-!
 # A048089: Number of nonempty subsets of {1,2,...,n} in which exactly 3/5 of the elements are <= (n+3)/3.
@@ -6573,21 +6405,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A048092.P4088954938867337354
-
-/-! ## A048092.P15812530200591645273
-
-`A047192(n+1)%A332745(A336843(n+1))`
--/
-
-namespace A048092.P15812530200591645273
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A047192 (n + 1)) (A332745 (A336843 (n + 1)).toNat)
-
-end
-
-end A048092.P15812530200591645273
 
 /-!
 # A048093: Number of nonempty subsets of {1,2,...,n} in which exactly 1/2 of the elements are <= sqrt(n).

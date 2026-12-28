@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that (1365n)^12+4094 is prime.",
+  "description": "Numbers k such that (1365*k)^12 + 4094 is prime.",
   "id": "A126895",
   "mentions": [
     "A066386",
@@ -12,6 +12,6 @@
   "terms": {
     "offset": 1,
     "size": 44,
-    "source": "oeis-entry"
+    "source": "joeis"
   }
 }

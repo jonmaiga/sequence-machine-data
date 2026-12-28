@@ -1,0 +1,25 @@
+{
+  "description": "For an n X n board with a two-sided mirror in every cell, all initially on the diagonal from upper left to lower right, a(n) is the least eventual period of the arrangement of the mirrors between rays (the number of rays in one cycle) when rays are fired one at a time downward into the top-left cell and each mirror turns to the other diagonal each time it reflects a ray.",
+  "id": "A400091",
+  "mentions": [
+    "A255938",
+    "A282425",
+    "A309251",
+    "A350155",
+    "A386970",
+    "A401753",
+    "A402155"
+  ],
+  "tags": [
+    "formulas",
+    "hard",
+    "more",
+    "nonn",
+    "unreviewed"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 9,
+    "source": "oeis-entry"
+  }
+}

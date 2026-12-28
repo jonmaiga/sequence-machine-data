@@ -1,5 +1,5 @@
 {
-  "description": "Maximum number of times any term appears when n is expressed as a greedy sum of terms of A129912 (maximal digit when n is expressed in greedy A129912-base).",
+  "description": "Maximum number of times any term appears when n is expressed as a greedy sum of terms of A129912 (maximum digit when n is expressed in greedy A129912-base).",
   "id": "A328483",
   "mentions": [
     "A002110",

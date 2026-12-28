@@ -40,7 +40,7 @@ import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
-import Seq.B000.C049
+import Seq.B000.C047
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
@@ -48,6 +48,7 @@ import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C005
 import Seq.B001.C007
+import Seq.B001.C008
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
@@ -87,9 +88,11 @@ import Seq.Opaque.C010
 import Seq.Opaque.C012
 import Seq.Opaque.C014
 import Seq.Opaque.C015
+import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C019
 import Seq.Opaque.C020
+import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
@@ -1977,6 +1980,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A266509.P16451050288167519876
+
+/-! ## A266509.P8130880099130726361
+
+`and(A141311(n+1), A266529(n+1))`
+-/
+
+namespace A266509.P8130880099130726361
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A141311 (n + 1)) (A266529 (n + 1))
+
+end
+
+end A266509.P8130880099130726361
 
 /-!
 # A266510: Partial sums of A266509.
@@ -9881,7 +9899,7 @@ def P3694698137453506766.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P3694698137453506766.correct : P3694698137453506766.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A266596] [A266596.P3694698137453506766.a, A266596.P17890840503004473390.a] [A059855, A059855.P15229479228477844526.a, A365892, A365892.P14482851802269866717.a]
+  sequence_tactic Tactics.keepers_merged_references [A266596] [A266596.P3694698137453506766.a, A266596.P17890840503004473390.a] [A059855, A059855.P6705084122665153925.a, A365892, A365892.P14482851802269866717.a]
 
 end A266596
 

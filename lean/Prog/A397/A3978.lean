@@ -8,6 +8,7 @@ import Seq.B000.C006
 import Seq.B000.C007
 import Seq.B000.C009
 import Seq.B000.C011
+import Seq.B000.C012
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
@@ -18,9 +19,10 @@ import Seq.B000.C024
 import Seq.B000.C029
 import Seq.B000.C036
 import Seq.B000.C037
-import Seq.B000.C040
+import Seq.B000.C041
 import Seq.B000.C048
 import Seq.B000.C050
+import Seq.B000.C051
 import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
@@ -30,7 +32,6 @@ import Seq.B001.C004
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
-import Seq.B001.C013
 import Seq.B001.C014
 import Seq.B001.C015
 import Seq.B002.C001
@@ -994,6 +995,21 @@ end
 
 end A397820.P3901085547194690225
 
+/-! ## A397820.P10159843704008717384
+
+`A049084(A130789(2*n+1-n))`
+-/
+
+namespace A397820.P10159843704008717384
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A049084 (A130789 (2 * n + 1 - n)).toNat
+
+end
+
+end A397820.P10159843704008717384
+
 /-! ## A397820.P2438884892494153328
 
 `A321648(2*A130789(n+1))`
@@ -1101,21 +1117,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A397829.P10482334113187736402
-
-/-! ## A397829.P2860479961916386453
-
-`A345194(n)+A332671(A202086(n+1))`
--/
-
-namespace A397829.P2860479961916386453
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A345194 n + A332671 (A202086 (n + 1)).toNat
-
-end
-
-end A397829.P2860479961916386453
 
 /-!
 # A397831: Indices of ones in A400000.
@@ -1597,29 +1598,6 @@ def P2969344638556275582.Spec : Prop :=
 
 end A397835
 
-/-! ## A397835.P12142801697360599082
-
-`A374633(A325918(n))`
--/
-
-namespace A397835.P12142801697360599082
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A374633 (A325918 n).toNat
-
-end
-
-end A397835.P12142801697360599082
-
-namespace A397835
-
-/-- `A374633(A325918(n))` -/
-def P12142801697360599082.Spec : Prop :=
-  ∀ n, P12142801697360599082.a n = A397835 n
-
-end A397835
-
 /-!
 # A397837: Number of ternary words of length n over {a,b,c} avoiding the consecutive word abcabc.
 
@@ -1721,29 +1699,6 @@ namespace A397837
 /-- `3^n-A210716(A046938(n))` -/
 def P14375459920916395939.Spec : Prop :=
   ∀ n, P14375459920916395939.a n = A397837 n
-
-end A397837
-
-/-! ## A397837.P12929046144639674718
-
-`3^n-A374633(A325918(n))`
--/
-
-namespace A397837.P12929046144639674718
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (3 ^ n : ℤ) - A374633 (A325918 n).toNat
-
-end
-
-end A397837.P12929046144639674718
-
-namespace A397837
-
-/-- `3^n-A374633(A325918(n))` -/
-def P12929046144639674718.Spec : Prop :=
-  ∀ n, P12929046144639674718.a n = A397837 n
 
 end A397837
 
@@ -2198,20 +2153,20 @@ end
 
 end A397858.P9612839406254070031
 
-/-! ## A397858.P10375672969112313687
+/-! ## A397858.P968491196258692091
 
-`A319837(A201951(n))`
+`A331913(A062416(n+1))`
 -/
 
-namespace A397858.P10375672969112313687
+namespace A397858.P968491196258692091
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A319837 (A201951 n).toNat
+  A331913 (A062416 (n + 1)).toNat
 
 end
 
-end A397858.P10375672969112313687
+end A397858.P968491196258692091
 
 /-!
 # A397859: G.f. A(x) satisfies A(x) = 1 + x * (1+x) * A(x * (1+x)^2).
@@ -2993,27 +2948,6 @@ def P387298801101818633.Spec : Prop :=
   ∀ n, P387298801101818633.a n = A397890 n
 
 end A397890
-
-/-!
-# A397891: Number of free polysticks (polyedges) with n edges in which no vertex has degree 2.
-
-The programs for A397891, there is no canonical definition to state claims against.
--/
-
-/-! ## A397891.P8123190524733603963
-
-`A124762(A113205(n+6))+A113205(n+6)`
--/
-
-namespace A397891.P8123190524733603963
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A124762 (A113205 (n + 6)).toNat + A113205 (n + 6)
-
-end
-
-end A397891.P8123190524733603963
 
 /-!
 # A397894: E.g.f. A(x) satisfies A(x) = 1 + x * exp(-x) * A(x * exp(x)).

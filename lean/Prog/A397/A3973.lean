@@ -9,12 +9,10 @@ import Seq.B000.C007
 import Seq.B000.C008
 import Seq.B000.C010
 import Seq.B000.C013
-import Seq.B000.C014
-import Seq.B000.C016
+import Seq.B000.C015
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
-import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C027
@@ -25,6 +23,7 @@ import Seq.B000.C031
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C038
+import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C043
@@ -59,6 +58,7 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
+import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
@@ -148,20 +148,20 @@ end A397302
 The programs for A397303, there is no canonical definition to state claims against.
 -/
 
-/-! ## A397303.P3398893783093228042
+/-! ## A397303.P15781166821163673666
 
-`A106442(A111106(n))`
+`A329564(A111106(n))`
 -/
 
-namespace A397303.P3398893783093228042
+namespace A397303.P15781166821163673666
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A106442 (A111106 n).toNat
+  A329564 (A111106 n).toNat
 
 end
 
-end A397303.P3398893783093228042
+end A397303.P15781166821163673666
 
 /-! ## A397303.P2455662264479919900
 
@@ -219,6 +219,36 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A397305.P14691435666515911013
+
+/-! ## A397305.P983582684151062030
+
+`lcm(A103754(n+1), A398389(n+1))`
+-/
+
+namespace A397305.P983582684151062030
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm (A103754 (n + 1)) (A398389 (n + 1))
+
+end
+
+end A397305.P983582684151062030
+
+/-! ## A397305.P13206634777142498732
+
+`lcm(A087890(n+1), A398389(n+1))`
+-/
+
+namespace A397305.P13206634777142498732
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm (A087890 (n + 1)) (A398389 (n + 1))
+
+end
+
+end A397305.P13206634777142498732
 
 /-! ## A397305.P15424928724047890861
 
@@ -770,21 +800,6 @@ end
 
 end A397318.P3665122242495630427
 
-/-! ## A397318.P9154382560360986126
-
-`A327051(A008574(n)-A053120(n))`
--/
-
-namespace A397318.P9154382560360986126
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A327051 (A008574 n - A053120 n).toNat
-
-end
-
-end A397318.P9154382560360986126
-
 /-!
 # A397321: Expansion of e.g.f. (1/x) * Series_Reversion( x*(1 - x*(exp(x^4) - 1)) ).
 
@@ -1219,21 +1234,6 @@ end A397333
 The programs for A397335, there is no canonical definition to state claims against.
 -/
 
-/-! ## A397335.P13868797431290031915
-
-`A122313(A048817(n+1))`
--/
-
-namespace A397335.P13868797431290031915
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A122313 (A048817 (n + 1)).toNat
-
-end
-
-end A397335.P13868797431290031915
-
 /-! ## A397335.P4373457252720839113
 
 `∑[∑[A090048(A027457(n+1))]]`
@@ -1302,6 +1302,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A397335.P5754975201763823650
+
+/-! ## A397335.P15511102004515549087
+
+`A131138(A233759(n+1))`
+-/
+
+namespace A397335.P15511102004515549087
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A131138 (A233759 (n + 1)).toNat
+
+end
+
+end A397335.P15511102004515549087
 
 /-!
 # A397339: Number of distinct triples (i,p,f) arising from a simple graph with n edges, where i, p and f count the edges having 0, 1, and 2 endpoints of degree greater than 1, respectively.
@@ -2250,20 +2265,20 @@ end
 
 end A397360.P7583733942499987133
 
-/-! ## A397360.P11594294087083605521
+/-! ## A397360.P12205814172594630604
 
-`A352493(A178964(n))`
+`A361833(A321099(n))`
 -/
 
-namespace A397360.P11594294087083605521
+namespace A397360.P12205814172594630604
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A352493 (A178964 n).toNat
+  A361833 (A321099 n).toNat
 
 end
 
-end A397360.P11594294087083605521
+end A397360.P12205814172594630604
 
 /-!
 # A397361: Number of compositions of n^2 into n parts such that every initial segment has an integer average.
@@ -2336,36 +2351,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A397362.P222068675636463828
-
-/-! ## A397362.P6064932936097990093
-
-`A084938(n)*A124766(A347577(n))`
--/
-
-namespace A397362.P6064932936097990093
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A084938 n * A124766 (A347577 (n + 55)).toNat
-
-end
-
-end A397362.P6064932936097990093
-
-/-! ## A397362.P14016194159413589366
-
-`A084938(n)*A384877(A353834(n+1))`
--/
-
-namespace A397362.P14016194159413589366
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A084938 n * A384877 (A353834 (n + 1)).toNat
-
-end
-
-end A397362.P14016194159413589366
 
 /-!
 # A397371: a(n) = n times the square root of the smallest square number greater than n.
@@ -2927,6 +2912,21 @@ end
 
 end A397379.P14910926037103964941
 
+/-! ## A397379.P17357777837709856259
+
+`A213257(A400060(n+1))`
+-/
+
+namespace A397379.P17357777837709856259
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A213257 (A400060 (n + 1)).toNat
+
+end
+
+end A397379.P17357777837709856259
+
 /-! ## A397379.P11518334366337954615
 
 `A358849(A343161(n+2))`
@@ -2941,21 +2941,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A397379.P11518334366337954615
-
-/-! ## A397379.P18207925982712246169
-
-`A341023(A073776(n))+A073776(n)`
--/
-
-namespace A397379.P18207925982712246169
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A341023 ((A073776 n).toNat + 56) + A073776 n
-
-end
-
-end A397379.P18207925982712246169
 
 /-!
 # A397380: a(n) = Sum_{k=0..n} binomial(n+k,2*k) * (binomial(n+2*k,k) + binomial(n+2*k,k-1)).

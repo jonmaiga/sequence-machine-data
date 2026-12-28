@@ -34,15 +34,14 @@ import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
-import Seq.B000.C046
 import Seq.B000.C047
+import Seq.B000.C048
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
-import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C010
@@ -55,7 +54,6 @@ import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B002.C006
 import Seq.B003.C000
-import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C004
 import Seq.B004.C000
@@ -78,7 +76,6 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C012
-import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -89,7 +86,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -571,24 +567,6 @@ end A262304.P15635665863670317456
 The programs for A262305, there is no canonical definition to state claims against.
 -/
 
-/-! ## A262305.P10690153193462468348
-
-`∑[A324751(2^n+1)]`
--/
-
-namespace A262305.P10690153193462468348
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A324751 (2 ^ n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A262305.P10690153193462468348
-
 /-! ## A262305.P18032740803464987623
 
 `record[1+A394392(n+1)*n]`
@@ -606,6 +584,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A262305.P18032740803464987623
+
+/-! ## A262305.P13486876058323719255
+
+`A091185(A038412(n))`
+-/
+
+namespace A262305.P13486876058323719255
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A091185 (A038412 n).toNat
+
+end
+
+end A262305.P13486876058323719255
 
 /-!
 # A262306: Number of equivalence classes of strata Str(R^n) of polygon spaces.
@@ -1017,42 +1010,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A262314.P10268659745405602601
-
-/-! ## A262314.P17032742652089442918
-
-`record[A262319(n+2)/A039758(n)]`
--/
-
-namespace A262314.P17032742652089442918
-noncomputable section
-
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A262319 (n + 2) : ℚ) / (A039758 n : ℚ)
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A262314.P17032742652089442918
-
-/-! ## A262314.P4617567894816788968
-
-`record[A262319(n+2)/A109692(n)]`
--/
-
-namespace A262314.P4617567894816788968
-noncomputable section
-
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A262319 (n + 2) : ℚ) / (A109692 n : ℚ)
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A262314.P4617567894816788968
 
 /-! ## A262314.P1235617052347707644
 
@@ -6175,6 +6132,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A262380.P440395384441531855
+
+/-! ## A262380.P17798658893648347268
+
+`A106432(A213570(n+1))`
+-/
+
+namespace A262380.P17798658893648347268
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A106432 (A213570 (n + 1)).toNat
+
+end
+
+end A262380.P17798658893648347268
 
 /-!
 # A262381: A262374 written in base 2.

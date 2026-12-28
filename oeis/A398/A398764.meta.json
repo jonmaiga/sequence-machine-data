@@ -2,9 +2,12 @@
   "description": "a(n) = the height h of the highest building which can see exactly h earlier buildings.",
   "id": "A398764",
   "mentions": [
-    "A000027",
+    "A001477",
     "A400000",
-    "A401167"
+    "A401167",
+    "A402510",
+    "A402511",
+    "A402512"
   ],
   "tags": [
     "nonn"

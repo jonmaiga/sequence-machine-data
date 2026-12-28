@@ -1,5 +1,5 @@
 {
-  "description": "Numbers whose exponent of 2 in their canonical prime factorization is equal to the maximal exponent.",
+  "description": "Numbers whose exponent of 2 in their canonical prime factorization is equal to the maximum exponent.",
   "id": "A360015",
   "mentions": [
     "A000079",

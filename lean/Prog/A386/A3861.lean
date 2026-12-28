@@ -5,8 +5,8 @@ import Seq.B000.C008
 import Seq.B000.C009
 import Seq.B000.C012
 import Seq.B000.C015
+import Seq.B000.C016
 import Seq.B000.C019
-import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C029
 import Seq.B000.C046
@@ -15,7 +15,7 @@ import Seq.B001.C001
 import Seq.B001.C003
 import Seq.B001.C010
 import Seq.B001.C012
-import Seq.B001.C013
+import Seq.B001.C014
 import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C004
@@ -37,6 +37,7 @@ import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
+import Seq.B008.C001
 import Seq.B009.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
@@ -44,13 +45,13 @@ import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C005
+import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
-import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -179,77 +180,6 @@ end
 end A386100.P17946885041324863815
 
 /-!
-# A386101: Primes having only {1, 2, 6, 9} as digits.
-
-The programs for A386101, there is no canonical definition to state claims against.
--/
-
-/-! ## A386101.P8021515774930758946
-
-`∩[A152312(n+1), A175414(n+1)]`
--/
-
-namespace A386101.P8021515774930758946
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A152312 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A175414 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A386101.P8021515774930758946
-
-/-! ## A386101.P4951025274353671181
-
-`∩[A175414(n+1), A386342(n+1)]`
--/
-
-namespace A386101.P4951025274353671181
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A175414 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A386342 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A386101.P4951025274353671181
-
-/-!
-# A386102: Primes having only {1, 2, 7, 8} as digits.
-
-The programs for A386102, there is no canonical definition to state claims against.
--/
-
-/-! ## A386102.P6595061610928575534
-
-`A326534(A240009(3*n+4)+A061917(3*(n+1)))`
--/
-
-namespace A386102.P6595061610928575534
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A326534 (A240009 (3 * n + 4) + A061917 (3 * (n + 1))).toNat
-
-end
-
-end A386102.P6595061610928575534
-
-/-!
 # A386103: Primes having only {1, 2, 7, 9} as digits.
 
 The programs for A386103, there is no canonical definition to state claims against.
@@ -305,20 +235,20 @@ end A386103.P9666132821296218595
 The programs for A386104, there is no canonical definition to state claims against.
 -/
 
-/-! ## A386104.P8835457976848258706
+/-! ## A386104.P3843949277698288703
 
-`A106317(A236760(n+1))`
+`A364049(A150924(n+1))`
 -/
 
-namespace A386104.P8835457976848258706
+namespace A386104.P3843949277698288703
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A106317 (A236760 (n + 1)).toNat
+  A364049 (A150924 (n + 1)).toNat
 
 end
 
-end A386104.P8835457976848258706
+end A386104.P3843949277698288703
 
 /-! ## A386104.P9357675471124999139
 
@@ -2509,7 +2439,7 @@ end A386119.P2634163512672815989
 /-!
 # A386120: Primes having only {1, 4, 5, 7} as digits.
 
-The programs for A386120, the canonical program `A386120.P12265816021471172297` is in `Seq.B008.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A386120 has offset 1).
+The programs for A386120, the canonical program `A386120.P12265816021471172297` is in `Seq.B008.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A386120 has offset 1).
 
 The definition of A386120 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 487 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2548,7 +2478,7 @@ end A386120
 
 `∩[A247052(n+1), A386335(n+1)]`
 
-The canonical program, it is in `Seq.B008.C000`.
+The canonical program, it is in `Seq.B008.C001`.
 -/
 
 namespace A386120
@@ -3731,34 +3661,6 @@ end
 end A386126.P1933225215111536659
 
 /-!
-# A386127: Primes having only {1, 4, 7, 9} as digits.
-
-The programs for A386127, there is no canonical definition to state claims against.
--/
-
-/-! ## A386127.P15922150219028860090
-
-`∩[A125293(n+1), A192589(n+1)]`
--/
-
-namespace A386127.P15922150219028860090
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A125293 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A192589 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A386127.P15922150219028860090
-
-/-!
 # A386128: Primes having only {1, 4, 8, 9} as digits.
 
 The programs for A386128, there is no canonical definition to state claims against.
@@ -4926,21 +4828,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A386134.P3802200689535009167
-
-/-! ## A386134.P5538764763554786402
-
-`A325395(A255401(n+1)+A073169(n+1))`
--/
-
-namespace A386134.P5538764763554786402
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A325395 (A255401 (n + 1) + A073169 (n + 1)).toNat
-
-end
-
-end A386134.P5538764763554786402
 
 /-!
 # A386135: Primes having only {1, 6, 7, 8} as digits.

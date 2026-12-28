@@ -2,18 +2,22 @@
   "description": "a(n) = G(pi(10^n)) where pi is A000720 and G(n) is the \"depth\" of n in the sense of the Gilbreath-Proth conjecture.",
   "id": "A393110",
   "mentions": [
+    "A000232",
     "A000720",
+    "A001549",
     "A006880",
-    "A036262"
+    "A036262",
+    "A402424"
   ],
   "tags": [
+    "formulas",
     "hard",
     "more",
     "nonn"
   ],
   "terms": {
     "offset": 2,
-    "size": 14,
+    "size": 16,
     "source": "oeis-entry"
   }
 }

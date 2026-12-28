@@ -1,5 +1,5 @@
 {
-  "description": "n is equal to the number of 1's in all numbers <= n written in base 6.",
+  "description": "Numbers k such that k is equal to the number of 1's in all numbers <= k written in base 6.",
   "id": "A014890",
   "mentions": [
     "A014778",

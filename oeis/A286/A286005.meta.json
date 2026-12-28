@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that 7^n is the highest power of 7 dividing A240751(n).",
+  "description": "Numbers n such that 7^n is the highest power of 7 dividing A240751(n)!.",
   "id": "A286005",
   "mentions": [
     "A005187",

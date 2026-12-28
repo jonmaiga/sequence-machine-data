@@ -1,0 +1,15 @@
+{
+  "description": "Number of primes p < 2*n that do not appear in any Goldbach partition of 2*n, but appear in at least one Goldbach partition of 2*n + 2.",
+  "id": "A399669",
+  "mentions": [
+    "A400895"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 3,
+    "size": 78,
+    "source": "joeis"
+  }
+}

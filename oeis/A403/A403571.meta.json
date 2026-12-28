@@ -1,0 +1,20 @@
+{
+  "description": "Number of nonisomorphic rectangular 4-tuple semigroups of order n.",
+  "id": "A403571",
+  "mentions": [
+    "A027851",
+    "A390162",
+    "A397782",
+    "A403570",
+    "A403572"
+  ],
+  "tags": [
+    "nonn",
+    "unreviewed"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 19,
+    "source": "oeis-bfile"
+  }
+}

@@ -2,6 +2,7 @@
   "description": "Number of lattice paths starting at {n}^n and ending when n or any component equals 0 and using steps that decrement one or more components by one.",
   "id": "A263160",
   "mentions": [
+    "A262810",
     "A263159"
   ],
   "tags": [

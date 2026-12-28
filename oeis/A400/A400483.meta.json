@@ -1,0 +1,22 @@
+{
+  "description": "Number T(n,k) of compositions of n whose sum of distinct multiplicities is k; triangle T(n,k), n>=0, 0<=k<=n, read by rows.",
+  "id": "A400483",
+  "mentions": [
+    "A000007",
+    "A007318",
+    "A011782",
+    "A032020",
+    "A400466",
+    "A403228",
+    "A403330"
+  ],
+  "tags": [
+    "nonn",
+    "tabl"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 78,
+    "source": "oeis-bfile"
+  }
+}

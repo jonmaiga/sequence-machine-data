@@ -2,10 +2,13 @@
   "description": "A positive integer k is included if all positive integers that, when written in binary, occur as substrings in binary k divide k.",
   "id": "A175381",
   "mentions": [
-    "A175382"
+    "A055086",
+    "A175382",
+    "A322832"
   ],
   "tags": [
     "base",
+    "formulas",
     "nonn"
   ],
   "terms": {

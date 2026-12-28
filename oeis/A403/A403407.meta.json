@@ -1,0 +1,17 @@
+{
+  "description": "Number of partitions of n such that n together with all parts is pairwise coprime.",
+  "id": "A403407",
+  "mentions": [
+    "A051424",
+    "A327516"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 61,
+    "source": "oeis-bfile"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "description": "Number of n-step closed walks on the pyrochlore network.",
+  "id": "A400064",
+  "mentions": [
+    "A002895",
+    "A002899",
+    "A338672",
+    "A400949",
+    "A402231"
+  ],
+  "tags": [
+    "formulas",
+    "nonn",
+    "walk"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 26,
+    "source": "joeis"
+  }
+}

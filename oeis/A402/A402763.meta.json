@@ -1,0 +1,41 @@
+{
+  "description": "Pythagorean primes p for which the legs u and v of the primitive Pythagorean triangle with hypotenuse p give another Pythagorean prime q = u^4 - u^2*v^2 + v^4.",
+  "id": "A402763",
+  "mentions": [
+    "A002144",
+    "A002365",
+    "A002366",
+    "A002647",
+    "A068228",
+    "A142398",
+    "A400363",
+    "A400364",
+    "A400365",
+    "A401002",
+    "A401003",
+    "A401004",
+    "A401444",
+    "A401445",
+    "A401446",
+    "A401740",
+    "A401741",
+    "A401742",
+    "A402006",
+    "A402007",
+    "A402008",
+    "A402461",
+    "A402462",
+    "A402463",
+    "A402764",
+    "A402765"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 48,
+    "source": "joeis"
+  }
+}

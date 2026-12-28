@@ -1,0 +1,21 @@
+{
+  "description": "Greatest prime factor of (5^n - 3^n)/2.",
+  "id": "A403189",
+  "mentions": [
+    "A005059",
+    "A006530",
+    "A398834",
+    "A403186",
+    "A403187",
+    "A403188"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 2,
+    "size": 29,
+    "source": "joeis"
+  }
+}

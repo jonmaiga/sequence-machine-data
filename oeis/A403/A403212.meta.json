@@ -1,0 +1,18 @@
+{
+  "description": "Number of ordered pairs (p,q) with p, q >= 3 such that the Schläfli symbol {p,q} denotes a regular tiling of the hyperbolic plane and p*q <= n.",
+  "id": "A403212",
+  "mentions": [
+    "A000005",
+    "A006218"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 20,
+    "size": 70,
+    "source": "joeis"
+  }
+}

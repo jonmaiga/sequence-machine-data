@@ -1,0 +1,17 @@
+{
+  "description": "a(n) is the smallest number k, for which it holds (Sum_{d|k} rad(d)) / rad(k) = n, where rad = A007947.",
+  "id": "A403556",
+  "mentions": [
+    "A007947",
+    "A398342",
+    "A398343"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 41,
+    "source": "oeis-bfile"
+  }
+}

@@ -19,13 +19,12 @@ import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
-import Seq.B000.C031
-import Seq.B000.C033
-import Seq.B000.C037
-import Seq.B000.C041
+import Seq.B000.C032
+import Seq.B000.C034
+import Seq.B000.C038
 import Seq.B000.C042
 import Seq.B000.C043
-import Seq.B000.C044
+import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B001.C000
 import Seq.B001.C001
@@ -59,10 +58,8 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C012
-import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
-import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
@@ -625,6 +622,35 @@ def P7496937210691701854.Spec : Prop :=
 
 end A033302
 
+/-! ## A033302.P2173871446617158329
+
+`fp[fp[A253554(n+3)]]`
+-/
+
+namespace A033302.P2173871446617158329
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A253554 (n + 3)
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => (n : ℤ) < f2 j) 0
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => n < f1 j) 0
+
+end
+
+end A033302.P2173871446617158329
+
+namespace A033302
+
+/-- `fp[fp[A253554(n+3)]]` -/
+def P2173871446617158329.Spec : Prop :=
+  ∀ n, (P2173871446617158329.a n : ℤ) = A033302 (n + 4)
+
+end A033302
+
 /-! ## A033302.P1670744381213275910
 
 `fp[fp[A319627(n+3)]]`
@@ -680,35 +706,6 @@ namespace A033302
 /-- `fp[fp[A354366(n+3)]]` -/
 def P3277028532086837511.Spec : Prop :=
   ∀ n, (P3277028532086837511.a n : ℤ) = A033302 (n + 4)
-
-end A033302
-
-/-! ## A033302.P2173871446617158329
-
-`fp[fp[A253554(n+3)]]`
--/
-
-namespace A033302.P2173871446617158329
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A253554 (n + 3)
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => (n : ℤ) < f2 j) 0
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => n < f1 j) 0
-
-end
-
-end A033302.P2173871446617158329
-
-namespace A033302
-
-/-- `fp[fp[A253554(n+3)]]` -/
-def P2173871446617158329.Spec : Prop :=
-  ∀ n, (P2173871446617158329.a n : ℤ) = A033302 (n + 4)
 
 end A033302
 
@@ -3881,6 +3878,32 @@ namespace A033321
 /-- `A171486(∑[n])` -/
 def P10781683631666680285.Spec : Prop :=
   ∀ n, P10781683631666680285.a n = A033321 n
+
+end A033321
+
+/-! ## A033321.P14474913316014854084
+
+`A128745(∑[n]+1)`
+-/
+
+namespace A033321.P14474913316014854084
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A128745 (∑ j ∈ Finset.range (n + 1), f1 j + 1)
+
+end
+
+end A033321.P14474913316014854084
+
+namespace A033321
+
+/-- `A128745(∑[n]+1)` -/
+def P14474913316014854084.Spec : Prop :=
+  ∀ n, P14474913316014854084.a n = A033321 n
 
 end A033321
 

@@ -1,0 +1,22 @@
+{
+  "description": "Numbers k such that A276085(k) is a multiple of A071773(k), where A276085 is fully additive with a(p) = p#/p, and A071773(n) is the squarefree kernel (rad) of the largest square dividing n.",
+  "id": "A402799",
+  "mentions": [
+    "A003557",
+    "A005117",
+    "A007947",
+    "A071773",
+    "A276085",
+    "A402797",
+    "A402798"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 80,
+    "source": "oeis-bfile"
+  }
+}

@@ -12,11 +12,10 @@ import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C015
-import Seq.B000.C016
+import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
-import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
@@ -24,11 +23,10 @@ import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C031
-import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C038
-import Seq.B000.C040
+import Seq.B000.C039
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
@@ -61,7 +59,6 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
-import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
@@ -1238,21 +1235,6 @@ end A183911
 The programs for A183913, there is no canonical definition to state claims against.
 -/
 
-/-! ## A183913.P1267493858056092745
-
-`A201503(A000217(n+9)+10)`
--/
-
-namespace A183913.P1267493858056092745
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A201503 (A000217 (n + 9) + 10).toNat
-
-end
-
-end A183913.P1267493858056092745
-
 /-! ## A183913.P2234485945319038742
 
 `A201503(A374011(n+1))`
@@ -1441,21 +1423,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A183917.P9680934017824035227
-
-/-! ## A183917.P1945182102222527420
-
-`A347643(A060556(n))`
--/
-
-namespace A183917.P1945182102222527420
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A347643 (A060556 n).toNat
-
-end
-
-end A183917.P1945182102222527420
 
 /-!
 # A183919: Characteristic sequence for sin(2*Pi/n) being rational.
@@ -2082,20 +2049,20 @@ end
 
 end A183931.P12132547984162403385
 
-/-! ## A183931.P5965996419029930487
+/-! ## A183931.P1807943606019335282
 
-`A143823(2*n)-A357634(A000085(n))`
+`A218980(A008046(n))`
 -/
 
-namespace A183931.P5965996419029930487
+namespace A183931.P1807943606019335282
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A143823 (2 * n) - A357634 (A000085 n).toNat
+  A218980 (A008046 n).toNat
 
 end
 
-end A183931.P5965996419029930487
+end A183931.P1807943606019335282
 
 /-!
 # A183932: Number of nondecreasing arrangements of n numbers in -6..6 with sum zero and sum of squares less than n*42/3.
@@ -2676,36 +2643,6 @@ end A183952.P11288915163951135540
 The programs for A183953, there is no canonical definition to state claims against.
 -/
 
-/-! ## A183953.P10597223573594263752
-
-`A182597(A144287(n+1)+2)`
--/
-
-namespace A183953.P10597223573594263752
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A182597 (A144287 (n + 1) + 2).toNat
-
-end
-
-end A183953.P10597223573594263752
-
-/-! ## A183953.P12971236343923656357
-
-`A212632(A202252(n+1)+A091225(n))`
--/
-
-namespace A183953.P12971236343923656357
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A212632 (A202252 (n + 1) + A091225 n).toNat
-
-end
-
-end A183953.P12971236343923656357
-
 /-! ## A183953.P12297065976066363402
 
 `A117546(A030308(n+4)+A001631(n))`
@@ -2735,21 +2672,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A183953.P1572920804606391229
-
-/-! ## A183953.P566194344108853383
-
-`gcd(A212632(A202252(n+1)), A264443(n))`
--/
-
-namespace A183953.P566194344108853383
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (A212632 (A202252 (n + 1)).toNat) (A264443 n)
-
-end
-
-end A183953.P566194344108853383
 
 /-!
 # A183954: Number of strings of numbers x(i=1..3) in 0..n with sum i^2*x(i) equal to n*9.
@@ -3594,24 +3516,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A183973.P7599002596598350992
-
-/-! ## A183973.P7664689396036996769
-
-`record[gcd(A053616(n), A183976(n+2))]`
--/
-
-namespace A183973.P7664689396036996769
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (A053616 n) (A183976 (n + 2))
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A183973.P7664689396036996769
 
 /-! ## A183973.P492414928221986070
 

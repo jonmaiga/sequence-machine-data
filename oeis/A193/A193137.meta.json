@@ -1,7 +1,9 @@
 {
   "description": "Number of spanning trees in the n X n rook graph.",
   "id": "A193137",
-  "mentions": [],
+  "mentions": [
+    "A066545"
+  ],
   "tags": [
     "formulas",
     "nonn"

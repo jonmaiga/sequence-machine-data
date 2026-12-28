@@ -12,11 +12,12 @@
     "A211862"
   ],
   "tags": [
+    "formulas",
     "nonn"
   ],
   "terms": {
     "offset": 0,
     "size": 50,
-    "source": "oeis-entry"
+    "source": "joeis"
   }
 }

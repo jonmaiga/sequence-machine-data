@@ -1,5 +1,5 @@
 {
-  "description": "Decimal expansion of x>0 having x^2+2x=sin(x).",
+  "description": "Decimal expansion of x<0 having x^2+2x=sin(x), negated.",
   "id": "A198424",
   "mentions": [
     "A198414"

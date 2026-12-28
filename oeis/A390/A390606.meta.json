@@ -1,5 +1,5 @@
 {
-  "description": "a(n) is the maximal number of perfect powers (not including 1) whose product is n^n, counting each perfect power as many times as it can be written with different exponents.",
+  "description": "a(n) is the maximum number of perfect powers (not including 1) whose product is n^n, counting each perfect power as many times as it can be written with different exponents.",
   "id": "A390606",
   "mentions": [
     "A000005",

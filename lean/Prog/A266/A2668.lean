@@ -18,35 +18,36 @@ import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
+import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
-import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C033
 import Seq.B000.C035
-import Seq.B000.C036
-import Seq.B000.C040
+import Seq.B000.C037
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C050
 import Seq.B000.C051
+import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C006
-import Seq.B001.C007
 import Seq.B001.C009
+import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -64,6 +65,7 @@ import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B007.C000
+import Seq.B008.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -85,7 +87,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.Generated.floor_residues
@@ -724,20 +725,20 @@ end A266811
 The programs for A266812, there is no canonical definition to state claims against.
 -/
 
-/-! ## A266812.P8829652547423152974
+/-! ## A266812.P13710520287803810133
 
-`A102086(or(1, n!))`
+`A215824(a(n-1))+n` with `a(0)=1, a(1)=1`
 -/
 
-namespace A266812.P8829652547423152974
+namespace A266812.P13710520287803810133
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A102086 (Nat.lor 1 (Nat.factorial n))
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1] fun n a =>
+  A215824 (a (n - 1)).toNat + (n : ℤ)
 
 end
 
-end A266812.P8829652547423152974
+end A266812.P13710520287803810133
 
 /-!
 # A266813: Total number of OFF (white) cells after n iterations of the "Rule 62" elementary cellular automaton starting with a single ON (black) cell.
@@ -1230,21 +1231,6 @@ end
 
 end A266826.P907698693718489646
 
-/-! ## A266826.P18330477377336229465
-
-`A266879(1+n)-A178334(n)`
--/
-
-namespace A266826.P18330477377336229465
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A266879 (1 + n) - A178334 n
-
-end
-
-end A266826.P18330477377336229465
-
 /-! ## A266826.P11516013507142557493
 
 `A266879(n+1)-char[A092486(n)]`
@@ -1493,21 +1479,6 @@ end
 
 end A266832.P17407430451175942975
 
-/-! ## A266832.P8684567258577501930
-
-`A239434(A013617(n))`
--/
-
-namespace A266832.P8684567258577501930
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A239434 (A013617 n).toNat
-
-end
-
-end A266832.P8684567258577501930
-
 /-! ## A266832.P9856987717050299856
 
 `A143262(A196723(n))`
@@ -1522,6 +1493,36 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A266832.P9856987717050299856
+
+/-! ## A266832.P178800345769584776
+
+`A076493(A347010(n))`
+-/
+
+namespace A266832.P178800345769584776
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A076493 (A347010 n).toNat
+
+end
+
+end A266832.P178800345769584776
+
+/-! ## A266832.P3404423668512859894
+
+`A170969(A355721(n))`
+-/
+
+namespace A266832.P3404423668512859894
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A170969 (A355721 n).toNat
+
+end
+
+end A266832.P3404423668512859894
 
 /-!
 # A266833: Number of 3Xn arrays containing n copies of 0..3-1 with no element 1 greater than its north, west or northwest neighbor modulo 3 and the upper left element equal to 0.
@@ -2646,6 +2647,33 @@ The programs for A266843, the canonical program `A266843.P15807973679981638370` 
 The definition of A266843 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A266843.P1988141390334494739
+
+`char[2*n-A279211(n)]`
+-/
+
+namespace A266843.P1988141390334494739
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (2 * n : ℤ) - A279211 n
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  if ∃ j, f1 j = (n : ℤ) then 1 else 0
+
+end
+
+end A266843.P1988141390334494739
+
+namespace A266843
+
+/-- `char[2*n-A279211(n)]` -/
+def P1988141390334494739.Spec : Prop :=
+  ∀ n, (P1988141390334494739.a n : ℤ) = A266843 n
+
+end A266843
+
 /-! ## A266843.P14489426316277287830
 
 `A266974(n)*A354034(n)`
@@ -2826,6 +2854,29 @@ def P2196546899427383190.Spec : Prop :=
 
 end A266843
 
+/-! ## A266843.P9508940649478985847
+
+`and(A266974(n), A402901(n+1))`
+-/
+
+namespace A266843.P9508940649478985847
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A266974 n) (A402901 (n + 1))
+
+end
+
+end A266843.P9508940649478985847
+
+namespace A266843
+
+/-- `and(A266974(n), A402901(n+1))` -/
+def P9508940649478985847.Spec : Prop :=
+  ∀ n, P9508940649478985847.a n = A266843 n
+
+end A266843
+
 /-! ## A266843.P4245928917258796941
 
 `A118102(A266974(n)+n)*A266974(n)`
@@ -2869,33 +2920,6 @@ namespace A266843
 /-- `A118102(n+1)*A266974(n)` -/
 def P4041296084856781062.Spec : Prop :=
   ∀ n, P4041296084856781062.a n = A266843 n
-
-end A266843
-
-/-! ## A266843.P1988141390334494739
-
-`char[2*n-A279211(n)]`
--/
-
-namespace A266843.P1988141390334494739
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (2 * n : ℤ) - A279211 n
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  if ∃ j, f1 j = (n : ℤ) then 1 else 0
-
-end
-
-end A266843.P1988141390334494739
-
-namespace A266843
-
-/-- `char[2*n-A279211(n)]` -/
-def P1988141390334494739.Spec : Prop :=
-  ∀ n, (P1988141390334494739.a n : ℤ) = A266843 n
 
 end A266843
 
@@ -2994,6 +3018,28 @@ end A266844.P17259913547735873933
 The programs for A266845, there is no canonical definition to state claims against.
 -/
 
+/-! ## A266845.P7960010688012393244
+
+`∩[A092105(n+1), A241484(n+1)]`
+-/
+
+namespace A266845.P7960010688012393244
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A092105 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A241484 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A266845.P7960010688012393244
+
 /-! ## A266845.P5416580491998306382
 
 `∩[A063643(n+1), A117328(n+1)]`
@@ -3037,28 +3083,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A266845.P11403996230194950866
-
-/-! ## A266845.P15302053861037580757
-
-`∩[A063643(n+1), A256382(n+1)]`
--/
-
-namespace A266845.P15302053861037580757
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A063643 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A256382 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A266845.P15302053861037580757
 
 /-!
 # A266846: Decimal representation of the n-th iteration of the "Rule 70" elementary cellular automaton starting with a single ON (black) cell.
@@ -4136,20 +4160,20 @@ end A266853.P12903007564845122506
 The programs for A266854, there is no canonical definition to state claims against.
 -/
 
-/-! ## A266854.P13628668915580783551
+/-! ## A266854.P5569217432202764152
 
-`A126012(A266886(n+1))`
+`A244158(A266886(n+1))`
 -/
 
-namespace A266854.P13628668915580783551
+namespace A266854.P5569217432202764152
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A126012 (A266886 (n + 1)).toNat
+  A244158 (A266886 (n + 1)).toNat
 
 end
 
-end A266854.P13628668915580783551
+end A266854.P5569217432202764152
 
 /-! ## A266854.P4212681460860931098
 
@@ -4166,39 +4190,6 @@ end
 
 end A266854.P4212681460860931098
 
-/-! ## A266854.P11099967837515412280
-
-`dr(A374249(A266886(n+1)+1))`
--/
-
-namespace A266854.P11099967837515412280
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.digitalRoot (A374249 (A266886 (n + 1) + 1).toNat)
-
-end
-
-end A266854.P11099967837515412280
-
-/-! ## A266854.P11940314717049933408
-
-`A266886(n+1)%Δ[A107812(3*(n+1))]`
--/
-
-namespace A266854.P11940314717049933408
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A107812 (3 * (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A266886 (n + 1)) (f1 (n + 1) - f1 n)
-
-end
-
-end A266854.P11940314717049933408
-
 /-! ## A266854.P7382716761002858014
 
 `A178695(A355257(n))`
@@ -4213,6 +4204,36 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A266854.P7382716761002858014
+
+/-! ## A266854.P6638611059869557796
+
+`A318721(A181511(n+1))`
+-/
+
+namespace A266854.P6638611059869557796
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A318721 (A181511 (n + 1)).toNat
+
+end
+
+end A266854.P6638611059869557796
+
+/-! ## A266854.P4231969068199543878
+
+`A395416(n-A057427(A000225(n)))`
+-/
+
+namespace A266854.P4231969068199543878
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A395416 ((n : ℤ) - A057427 (A000225 n).toNat).toNat
+
+end
+
+end A266854.P4231969068199543878
 
 /-!
 # A266855: Number of 4Xn arrays containing n copies of 0..4-1 with no element 1 greater than its north, west, northeast or southeast neighbor modulo 4 and the upper left element equal to 0.
@@ -4257,30 +4278,6 @@ end
 end A266856.P10533772591898405388
 
 /-!
-# A266857: Expansion of Product_{k>=1} (1 + 3*x^k)^k.
-
-The programs for A266857, there is no canonical definition to state claims against.
--/
-
-/-! ## A266857.P1817508820113154657
-
-`A304497(∑[A035528(n)²])`
--/
-
-namespace A266857.P1817508820113154657
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A035528 n ^ 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A304497 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
-
-end
-
-end A266857.P1817508820113154657
-
-/-!
 # A266858: Number of acyclic orientations of the Turán graph T(n,3).
 
 The programs for A266858, there is no canonical definition to state claims against.
@@ -4303,21 +4300,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A266858.P15955689281119041129
-
-/-! ## A266858.P5413014292315059766
-
-`A144107(A118028(n+1))`
--/
-
-namespace A266858.P5413014292315059766
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A144107 (A118028 (n + 1)).toNat
-
-end
-
-end A266858.P5413014292315059766
 
 /-!
 # A266859: Number of nX2 arrays containing 2 copies of 0..n-1 with no element 1 greater than its north or southwest neighbor modulo n and the upper left element equal to 0.
@@ -4372,21 +4354,6 @@ end A266860.P9016247573407169029
 
 The programs for A266861, there is no canonical definition to state claims against.
 -/
-
-/-! ## A266861.P16350476889638536994
-
-`A363526(A212085(n+1))`
--/
-
-namespace A266861.P16350476889638536994
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A363526 (A212085 (n + 1)).toNat
-
-end
-
-end A266861.P16350476889638536994
 
 /-! ## A266861.P9692710109678754296
 
@@ -4447,6 +4414,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A266861.P5140689386416069665
+
+/-! ## A266861.P10961269917476151370
+
+`A293497(A059300(n))`
+-/
+
+namespace A266861.P10961269917476151370
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A293497 (A059300 n).toNat
+
+end
+
+end A266861.P10961269917476151370
 
 /-!
 # A266862: Number of 3Xn arrays containing n copies of 0..3-1 with no element 1 greater than its north or southwest neighbor modulo 3 and the upper left element equal to 0.
@@ -4709,6 +4691,21 @@ end
 
 end A266871.P3970274596632143794
 
+/-! ## A266871.P15709000053270464291
+
+`gcd(A147374(n+1), A257023(n))`
+-/
+
+namespace A266871.P15709000053270464291
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A147374 (n + 1)) (A257023 n)
+
+end
+
+end A266871.P15709000053270464291
+
 /-! ## A266871.P7346385052783641156
 
 `gcd(A023126(n+1), A094106(n+1))`
@@ -4724,21 +4721,6 @@ end
 
 end A266871.P7346385052783641156
 
-/-! ## A266871.P12978001564565345644
-
-`gcd(A147373(n+1), A358425(n+1))`
--/
-
-namespace A266871.P12978001564565345644
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (A147373 (n + 1)) (A358425 (n + 1))
-
-end
-
-end A266871.P12978001564565345644
-
 /-! ## A266871.P1945228057043382583
 
 `gcd(A300219(A121599(n+1)), A325680(n))`
@@ -4753,21 +4735,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A266871.P1945228057043382583
-
-/-! ## A266871.P968631383272890326
-
-`A152157(A348687(3*n+1)+A050320(3*n+4))`
--/
-
-namespace A266871.P968631383272890326
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A152157 (A348687 (3 * n + 1) + A050320 (3 * n + 4)).toNat
-
-end
-
-end A266871.P968631383272890326
 
 /-!
 # A266872: Binary representation of the n-th iteration of the "Rule 77" elementary cellular automaton starting with a single ON (black) cell.
@@ -5411,21 +5378,6 @@ end
 
 end A266878.P7465605239974650650
 
-/-! ## A266878.P193878838163876767
-
-`A341981(A187783(n))+A266854(n+1)`
--/
-
-namespace A266878.P193878838163876767
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A341981 ((A187783 n).toNat + 101) + A266854 (n + 1)
-
-end
-
-end A266878.P193878838163876767
-
 /-! ## A266878.P15345047525335383839
 
 `A286151(A266832(n+1)%A132841(3*n+4))`
@@ -5507,21 +5459,6 @@ end
 
 end A266879.P6559817069556056851
 
-/-! ## A266879.P12149068517452357686
-
-`A266826(1+n)+A178334(n)`
--/
-
-namespace A266879.P12149068517452357686
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A266826 (1 + n) + A178334 n
-
-end
-
-end A266879.P12149068517452357686
-
 /-! ## A266879.P5282308032716278756
 
 `A266826(n+1)-A057428(n)`
@@ -5555,21 +5492,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A266879.P9656525737175023638
-
-/-! ## A266879.P213674186809840249
-
-`A266826(n+1)+A007484(n)%2`
--/
-
-namespace A266879.P213674186809840249
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A266826 (n + 1) + Int.tmod (A007484 n) 2
-
-end
-
-end A266879.P213674186809840249
 
 /-! ## A266879.P2026208891252959709
 
@@ -5638,6 +5560,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A266879.P8581280675244378193
+
+/-! ## A266879.P213674186809840249
+
+`A266826(n+1)+A007484(n)%2`
+-/
+
+namespace A266879.P213674186809840249
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A266826 (n + 1) + Int.tmod (A007484 n) 2
+
+end
+
+end A266879.P213674186809840249
 
 /-!
 # A266880: Number of 4Xn arrays containing n copies of 0..4-1 with no element 1 greater than its north, southwest or northwest neighbor modulo 4 and the upper left element equal to 0.
@@ -6325,6 +6262,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A266886.P15239361276767186609
+
+/-! ## A266886.P15055478533012491449
+
+`A034365(A114806(n))`
+-/
+
+namespace A266886.P15055478533012491449
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A034365 (A114806 n).toNat
+
+end
+
+end A266886.P15055478533012491449
 
 /-!
 # A266887: Number of 3Xn arrays containing n copies of 0..3-1 with no element 1 greater than its north, northeast or northwest neighbor modulo 3 and the upper left element equal to 0.

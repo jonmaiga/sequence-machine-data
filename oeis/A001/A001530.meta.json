@@ -1,19 +1,24 @@
 {
-  "description": "NPN-equivalence classes of threshold functions of exactly n variables.",
+  "description": "Number of NPN-equivalence classes of threshold functions of exactly n variables.",
   "id": "A001530",
   "mentions": [
     "A000371",
+    "A000619",
     "A001528",
     "A001529",
-    "A002077"
+    "A001532",
+    "A002077",
+    "A003184"
   ],
   "tags": [
+    "formulas",
+    "hard",
     "more",
     "nonn"
   ],
   "terms": {
     "offset": 0,
-    "size": 10,
+    "size": 11,
     "source": "oeis-entry"
   }
 }

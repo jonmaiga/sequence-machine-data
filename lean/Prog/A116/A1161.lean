@@ -32,7 +32,6 @@ import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C037
-import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
@@ -51,7 +50,7 @@ import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
-import Seq.B001.C011
+import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C001
@@ -79,7 +78,7 @@ import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
-import Seq.Opaque.C010
+import Seq.Opaque.C009
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C014
@@ -7552,21 +7551,6 @@ end
 
 end A116188.P3836890213235245456
 
-/-! ## A116188.P12868824853125017211
-
-`A374758(A306326(n))`
--/
-
-namespace A116188.P12868824853125017211
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A374758 (A306326 n).toNat
-
-end
-
-end A116188.P12868824853125017211
-
 /-! ## A116188.P8782074873599946870
 
 `A062756(A157153(n)-1)+1`
@@ -7581,6 +7565,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A116188.P8782074873599946870
+
+/-! ## A116188.P10244216340227144951
+
+`A266161(A157638(n))`
+-/
+
+namespace A116188.P10244216340227144951
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A266161 (A157638 n).toNat
+
+end
+
+end A116188.P10244216340227144951
 
 /-!
 # A116192: Triangle T(n,k), 0<=k<=n : T(n,k)is smallest number such that T(n,k)>T(n-1,k-1), T(n,k)>T(n-1,k), T(n,k)and T(n-1,k-1)+T(n-1,k) have the same parity, T(0,0)=1 .
@@ -7963,4 +7962,19 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A116199.P717499246435097809
+
+/-! ## A116199.P7312930872624262038
+
+`A000005(A162657(A162657(A162657(A017666(n+1)))))`
+-/
+
+namespace A116199.P7312930872624262038
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000005 (A162657 (A162657 (A162657 (A017666 (n + 1)).toNat).toNat).toNat).toNat
+
+end
+
+end A116199.P7312930872624262038
 

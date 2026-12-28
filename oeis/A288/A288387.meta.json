@@ -1,5 +1,5 @@
 {
-  "description": "Number T(n,k) of Dyck paths of semilength n such that the minimal number of peaks over all positive levels equals k; triangle T(n,k), n>=0, 0<=k<=n, read by rows.",
+  "description": "Number T(n,k) of Dyck paths of semilength n such that the minimum number of peaks over all positive levels equals k; triangle T(n,k), n>=0, 0<=k<=n, read by rows.",
   "id": "A288387",
   "mentions": [
     "A000004",

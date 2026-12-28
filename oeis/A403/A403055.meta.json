@@ -1,0 +1,22 @@
+{
+  "description": "Sum of the numbers k in [1..n] such that n/gcd(n,k) is prime.",
+  "id": "A403055",
+  "mentions": [
+    "A001221",
+    "A008472",
+    "A010051",
+    "A055631",
+    "A069359",
+    "A403056"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 66,
+    "source": "oeis-entry"
+  }
+}

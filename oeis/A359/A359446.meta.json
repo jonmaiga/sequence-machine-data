@@ -2,17 +2,19 @@
   "description": "a(n) is the period of the decimal expansion of 1/A243110(n).",
   "id": "A359446",
   "mentions": [
+    "A007732",
     "A060370",
     "A243110"
   ],
   "tags": [
     "base",
+    "formulas",
     "more",
     "nonn"
   ],
   "terms": {
     "offset": 1,
-    "size": 37,
+    "size": 49,
     "source": "oeis-entry"
   }
 }

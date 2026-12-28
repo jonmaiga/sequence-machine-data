@@ -1,0 +1,22 @@
+{
+  "description": "Values of A057641 whose indices are highly composite numbers A002182.",
+  "id": "A402037",
+  "mentions": [
+    "A001008",
+    "A002182",
+    "A002805",
+    "A057640",
+    "A057641",
+    "A279609"
+  ],
+  "tags": [
+    "formulas",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 26,
+    "source": "oeis-entry"
+  }
+}

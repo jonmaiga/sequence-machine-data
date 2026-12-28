@@ -21,8 +21,7 @@ import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
-import Seq.B000.C021
-import Seq.B000.C023
+import Seq.B000.C022
 import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
@@ -31,18 +30,17 @@ import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
+import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C036
-import Seq.B000.C037
 import Seq.B000.C038
-import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
-import Seq.B000.C048
+import Seq.B000.C049
 import Seq.B000.C052
 import Seq.B001.C000
 import Seq.B001.C002
@@ -54,12 +52,13 @@ import Seq.B001.C007
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C013
-import Seq.B001.C014
+import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C003
 import Seq.B002.C007
+import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
@@ -1736,24 +1735,6 @@ end
 
 end A335724.P7490899302637352879
 
-/-! ## A335724.P8721132190897024780
-
-`A172311(A268393(n+1))+∑{d}[n+1, lcm(#, n+1)]`
--/
-
-namespace A335724.P8721132190897024780
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A172311 (A268393 (n + 1)).toNat + ((∑ d ∈ Nat.divisors (f1 n), Nat.lcm d (n + 1) : ℕ) : ℤ)
-
-end
-
-end A335724.P8721132190897024780
-
 /-! ## A335724.P4125848260115648901
 
 `A300120(n+1)-A035155(A193177(n+1))`
@@ -1774,21 +1755,6 @@ end A335724.P4125848260115648901
 
 The programs for A335725, there is no canonical definition to state claims against.
 -/
-
-/-! ## A335725.P13095104178594261395
-
-`A342750(A000077(n+1))`
--/
-
-namespace A335725.P13095104178594261395
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A342750 (A000077 (n + 1)).toNat
-
-end
-
-end A335725.P13095104178594261395
 
 /-! ## A335725.P6899956520747084300
 
@@ -2499,35 +2465,6 @@ def P17496776061153584876.Spec : Prop :=
 
 end A335740
 
-/-! ## A335740.P11982639227751877552
-
-`eq[A111941(A276330(n)), A171905(n+1)]`
--/
-
-namespace A335740.P11982639227751877552
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A111941 (A276330 n).toNat
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A171905 (n + 1)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
-
-end
-
-end A335740.P11982639227751877552
-
-namespace A335740
-
-/-- `eq[A111941(A276330(n)), A171905(n+1)]` -/
-def P11982639227751877552.Spec : Prop :=
-  ∀ n, (P11982639227751877552.a n : ℤ) = A335740 (n + 1)
-
-end A335740
-
 /-!
 # A335741: Number of Pell numbers (A000129) <= n.
 
@@ -2915,60 +2852,6 @@ def P13792262515371781173.Spec : Prop :=
   ∀ n, (P13792262515371781173.a n : ℤ) = A335741 n
 
 end A335741
-
-/-!
-# A335743: Keep the first two digits of a(n) and insert a dot between them; this is now the arithmetic mean (truncated after the first decimal) of the digits used so far in the sequence. Lexicographically earliest sequence of distinct positive terms with this property.
-
-The programs for A335743, there is no canonical definition to state claims against.
--/
-
-/-! ## A335743.P10944545987962169296
-
-`A335744(n+1)-A092718(∑{d}[∏{p}[n+1, #], (n+1)/#])`
--/
-
-namespace A335743.P10944545987962169296
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∏ p ∈ Nat.primeFactors (f2 n), p
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A335744 (n + 1) - A092718 (SequenceMachineLib.roundAway (∑ d ∈ Nat.divisors (f1 n), (n + 1 : ℚ) / (d : ℚ))).toNat
-
-end
-
-end A335743.P10944545987962169296
-
-/-!
-# A335744: Insert a dot after the first digit of a(n); this is now the beginning of the arithmetic mean of the digits used so far in the sequence. Lexicographically earliest sequence of distinct positive terms with this property.
-
-The programs for A335744, there is no canonical definition to state claims against.
--/
-
-/-! ## A335744.P766666533127479518
-
-`A335743(n+1)+A092718(∑{d}[∏{p}[n+1, #], (n+1)/#])`
--/
-
-namespace A335744.P766666533127479518
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∏ p ∈ Nat.primeFactors (f2 n), p
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A335743 (n + 1) + A092718 (SequenceMachineLib.roundAway (∑ d ∈ Nat.divisors (f1 n), (n + 1 : ℚ) / (d : ℚ))).toNat
-
-end
-
-end A335744.P766666533127479518
 
 /-!
 # A335745: a(n) is the number of partitions of n without repeated odd parts such that the total number of parts congruent to 0,3, or 5 modulo 8 is even.
@@ -4467,6 +4350,29 @@ def P11002957451765604436.Spec : Prop :=
 
 end A335756
 
+/-! ## A335756.P10847375800658462323
+
+`A402840(A017329(n+1))`
+-/
+
+namespace A335756.P10847375800658462323
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A402840 (A017329 (n + 1)).toNat
+
+end
+
+end A335756.P10847375800658462323
+
+namespace A335756
+
+/-- `A402840(A017329(n+1))` -/
+def P10847375800658462323.Spec : Prop :=
+  ∀ n, P10847375800658462323.a n = A335756 n
+
+end A335756
+
 /-!
 # A335757: a(n) is the number of regions formed by n-secting the angles of a heptagon.
 
@@ -5331,21 +5237,6 @@ end A335778.P12337164307086456121
 The programs for A335780, there is no canonical definition to state claims against.
 -/
 
-/-! ## A335780.P410270221217947335
-
-`or(1, A325512(A247354(n)))`
--/
-
-namespace A335780.P410270221217947335
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor 1 (A325512 (A247354 n).toNat)
-
-end
-
-end A335780.P410270221217947335
-
 /-! ## A335780.P13045573525888282331
 
 `A255407(A351707(n*A055642(n)))`
@@ -5405,6 +5296,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A335780.P7541717863331554521
+
+/-! ## A335780.P16096006892810759468
+
+`A138884(A023425(n))`
+-/
+
+namespace A335780.P16096006892810759468
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A138884 (A023425 n).toNat
+
+end
+
+end A335780.P16096006892810759468
 
 /-!
 # A335781: a(n) is the number of regions formed by n-secting the angles of a nonagon (enneagon).
@@ -5595,21 +5501,6 @@ end
 
 end A335784.P13641288292420891080
 
-/-! ## A335784.P16047985154631509075
-
-`A265548(C(n+1, 7))`
--/
-
-namespace A335784.P16047985154631509075
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A265548 (Nat.choose (n + 1) 7)
-
-end
-
-end A335784.P16047985154631509075
-
 /-! ## A335784.P676321066785986387
 
 `floor(2^n/7)%A118022(floor(2^n/7))`
@@ -5654,6 +5545,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A335784.P388446035174896216
+
+/-! ## A335784.P14218044783502943385
+
+`A070590(A132465(n+1))`
+-/
+
+namespace A335784.P14218044783502943385
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A070590 (A132465 (n + 1)).toNat
+
+end
+
+end A335784.P14218044783502943385
 
 /-!
 # A335785: Squarefree numbers m such that the equation x*(x+1)*(x+2) = m*y^2 has at least one solution (x,y) with x > 0 and y > 0.
@@ -6190,24 +6096,6 @@ end A335795.P5550410289262888241
 
 The programs for A335796, there is no canonical definition to state claims against.
 -/
-
-/-! ## A335796.P5962549219944270480
-
-`record[and(A265793(n+1)², A023208(n+1))]`
--/
-
-namespace A335796.P5962549219944270480
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.land (A265793 (n + 1) ^ 2) (A023208 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A335796.P5962549219944270480
 
 /-! ## A335796.P13312091843230390049
 

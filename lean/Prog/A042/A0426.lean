@@ -8,7 +8,6 @@ import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C020
 import Seq.B000.C032
-import Seq.B000.C038
 import Seq.B000.C045
 import Seq.B001.C000
 import Seq.B001.C007
@@ -17,7 +16,6 @@ import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B003.C001
 import Seq.B003.C003
-import Seq.B005.C000
 import Seq.B007.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
@@ -28,9 +26,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C013
-import Seq.Opaque.C019
 import Seq.Opaque.C020
-import Seq.Opaque.C023
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.window7_closers_references
 import Tactics.generating_function
@@ -38,27 +34,6 @@ import Tactics.generating_function
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
-
-/-!
-# A042601: Denominators of continued fraction convergents to sqrt(829).
-
-The programs for A042601, there is no canonical definition to state claims against.
--/
-
-/-! ## A042601.P5127671634528279790
-
-`A376589(round(2^(n-1)))+A237420(n)`
--/
-
-namespace A042601.P5127671634528279790
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A376589 (SequenceMachineLib.roundAway ((2 : ℚ) ^ ((n : ℤ) - 1 : ℤ))).toNat + A237420 n
-
-end
-
-end A042601.P5127671634528279790
 
 /-!
 # A042603: Denominators of continued fraction convergents to sqrt(830).
@@ -949,21 +924,6 @@ end A042694.P3780631811113601111
 The programs for A042697, there is no canonical definition to state claims against.
 -/
 
-/-! ## A042697.P5076603093915650532
-
-`A325620(A054272(n+1)-A137305(n))`
--/
-
-namespace A042697.P5076603093915650532
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A325620 (A054272 (n + 1) - A137305 n).toNat
-
-end
-
-end A042697.P5076603093915650532
-
 /-! ## A042697.P7706341480419515204
 
 `A131339(n)%A020695(A239091(n+1))`
@@ -978,19 +938,4 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A042697.P7706341480419515204
-
-/-! ## A042697.P8231316710970523158
-
-`A238616(A001405(n))%A161982(n+1)`
--/
-
-namespace A042697.P8231316710970523158
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A238616 (A001405 n).toNat) (A161982 (n + 1))
-
-end
-
-end A042697.P8231316710970523158
 

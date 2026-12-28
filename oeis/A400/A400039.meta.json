@@ -1,0 +1,23 @@
+{
+  "description": "Cubefull numbers with a squarefree kernel that is a product of the smallest primes.",
+  "id": "A400039",
+  "mentions": [
+    "A002110",
+    "A005867",
+    "A007947",
+    "A036966",
+    "A053191",
+    "A055932",
+    "A377854",
+    "A387901"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 44,
+    "source": "oeis-bfile"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "description": "Number of minimum resolving sets in the wheel graph with n spoke vertices.",
+  "id": "A403284",
+  "mentions": [
+    "A403282",
+    "A403283"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 3,
+    "size": 58,
+    "source": "joeis"
+  }
+}

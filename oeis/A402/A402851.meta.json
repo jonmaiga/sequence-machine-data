@@ -1,0 +1,31 @@
+{
+  "description": "Sum of the greatest common divisor of k and n that is a cubefull number for integers k from 1 to n.",
+  "id": "A402851",
+  "mentions": [
+    "A000010",
+    "A018804",
+    "A036966",
+    "A176345",
+    "A267092",
+    "A360540",
+    "A368736",
+    "A402847",
+    "A402848",
+    "A402849",
+    "A402850",
+    "A402852",
+    "A402853",
+    "A402854"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "mult",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 67,
+    "source": "oeis-bfile"
+  }
+}

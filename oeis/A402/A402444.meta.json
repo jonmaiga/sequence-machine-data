@@ -1,0 +1,24 @@
+{
+  "description": "Least positive number of moves that restore both the piles and the mark on a circle of n bowls initially holding one stone each, when each move distributes the marked bowl's stones clockwise and marks the last recipient.",
+  "id": "A402444",
+  "mentions": [
+    "A000120",
+    "A000265",
+    "A001316",
+    "A002275",
+    "A002326",
+    "A006046",
+    "A137294",
+    "A216476"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 46,
+    "source": "oeis-bfile"
+  }
+}

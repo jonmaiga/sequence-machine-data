@@ -2,7 +2,12 @@
   "description": "Smallest triangular number with exactly n anagrams that are triangular numbers.",
   "id": "A166596",
   "mentions": [
-    "A034291"
+    "A034291",
+    "A085546",
+    "A095870",
+    "A166921",
+    "A337245",
+    "A403304"
   ],
   "tags": [
     "base",

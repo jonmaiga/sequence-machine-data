@@ -1,0 +1,19 @@
+{
+  "description": "Triangle read by rows. T(n, k) = binomial(n-1, k-1)^2 * A373433(k-1) * A386381(n-k+1) for 1 <= k <= n; T(n, 0) = 0^n.",
+  "id": "A402436",
+  "mentions": [
+    "A373433",
+    "A386381",
+    "A402435"
+  ],
+  "tags": [
+    "formulas",
+    "nonn",
+    "tabl"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 45,
+    "source": "oeis-entry"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "description": "Triangle read by rows: T(n,k) = Number of integers occurring exactly k times in the 1-to-n multiplication table, for 1 <= k <= A057142(n).",
+  "id": "A401991",
+  "mentions": [
+    "A000290",
+    "A018806",
+    "A027424",
+    "A027428",
+    "A057142",
+    "A062851",
+    "A064047",
+    "A064048",
+    "A132345",
+    "A134506",
+    "A161680",
+    "A178881",
+    "A334897",
+    "A373716",
+    "A395373"
+  ],
+  "tags": [
+    "formulas",
+    "nonn",
+    "tabf"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 78,
+    "source": "oeis-bfile"
+  }
+}

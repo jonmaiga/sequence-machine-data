@@ -13,13 +13,14 @@ import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
+import Seq.B000.C013
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
-import Seq.B000.C022
+import Seq.B000.C021
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C025
@@ -31,7 +32,7 @@ import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C035
-import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
@@ -52,7 +53,6 @@ import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
-import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B002.C000
 import Seq.B002.C001
@@ -99,7 +99,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C023
+import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.generating_function
@@ -456,21 +456,6 @@ end A289004
 
 The programs for A289005, there is no canonical definition to state claims against.
 -/
-
-/-! ## A289005.P8879648135953725893
-
-`A289032(A055647(n))`
--/
-
-namespace A289005.P8879648135953725893
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A289032 ((A055647 n).toNat + 1)
-
-end
-
-end A289005.P8879648135953725893
 
 /-! ## A289005.P8919578612365029663
 
@@ -1376,21 +1361,6 @@ end A289009.P13113840265133035185
 The programs for A289010, there is no canonical definition to state claims against.
 -/
 
-/-! ## A289010.P727738188149986685
-
-`row(n*A269172(2^(n+1)))+2`
--/
-
-namespace A289010.P727738188149986685
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.triRow ((n : ℤ) * A269172 (2 ^ (n + 1))).toNat + 2
-
-end
-
-end A289010.P727738188149986685
-
 /-! ## A289010.P9921667253803503008
 
 `A135660(7*2^n)+a(n-1)` with `a(0)=2`
@@ -1459,6 +1429,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A289010.P13983634664366120245
+
+/-! ## A289010.P11938878584138918552
+
+`A003057(A048495(n+1))`
+-/
+
+namespace A289010.P11938878584138918552
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A003057 (A048495 (n + 1)).toNat
+
+end
+
+end A289010.P11938878584138918552
 
 /-!
 # A289011: Fixed point of the mapping 00->0010, 01->001, 10->100, starting with 00.
@@ -2264,21 +2249,6 @@ end
 
 end A289014.P10475115535082307550
 
-/-! ## A289014.P9524148224748359321
-
-`gcd(A046951(A209115(n+4)), A352158(n+1))`
--/
-
-namespace A289014.P9524148224748359321
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (A046951 (A209115 (n + 4)).toNat) (A352158 (n + 1))
-
-end
-
-end A289014.P9524148224748359321
-
 /-! ## A289014.P5781254431575255309
 
 `A071202(ceil((n+1)/A102642(3*n+1)))`
@@ -2308,6 +2278,21 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A289014.P17068899514674417481
+
+/-! ## A289014.P3282874391744251373
+
+`A228287(A081217(n+2))`
+-/
+
+namespace A289014.P3282874391744251373
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A228287 (A081217 (n + 2)).toNat
+
+end
+
+end A289014.P3282874391744251373
 
 /-!
 # A289016: Fixed point of the mapping 00->0010, 01->010, 10->000, starting with 00.
@@ -7361,6 +7346,21 @@ end
 
 end A289044.P3574905020503451672
 
+/-! ## A289044.P14502019189057934564
+
+`A004151(A289881(n))`
+-/
+
+namespace A289044.P14502019189057934564
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004151 (A289881 n).toNat
+
+end
+
+end A289044.P14502019189057934564
+
 /-! ## A289044.P8150863554845844019
 
 `A030101(A289045(n))`
@@ -7427,6 +7427,21 @@ end
 
 end A289045.P6219291545391137948
 
+/-! ## A289045.P2708172568765283109
+
+`A004151(A289882(n))`
+-/
+
+namespace A289045.P2708172568765283109
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004151 (A289882 n).toNat
+
+end
+
+end A289045.P2708172568765283109
+
 /-! ## A289045.P6034236107630901416
 
 `A030101(A289044(n))`
@@ -7441,6 +7456,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A289045.P6034236107630901416
+
+/-! ## A289045.P6810933138028087127
+
+`A056539(A289881(n))`
+-/
+
+namespace A289045.P6810933138028087127
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A056539 (A289881 n).toNat
+
+end
+
+end A289045.P6810933138028087127
 
 /-!
 # A289046: Binary representation of the diagonal from the corner to the origin of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 541", based on the 5-celled von Neumann neighborhood.
@@ -8267,27 +8297,6 @@ end
 
 end A289058.P7444918867267155316
 
-/-! ## A289058.P6982001925045873176
-
-`lt[A342674(n+1), A064289(A212207(2*n+3))]`
--/
-
-namespace A289058.P6982001925045873176
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A342674 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A064289 (A212207 (2 * n + 3)).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
-
-end
-
-end A289058.P6982001925045873176
-
 /-! ## A289058.P11152172808830564355
 
 `∑[A126304(A113647(n))+1]`
@@ -8900,21 +8909,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A289066.P5728809698405800993
-
-/-! ## A289066.P14332099088972470322
-
-`A337459(A000108(n))-A002808(n+1)`
--/
-
-namespace A289066.P14332099088972470322
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A337459 (A000108 n).toNat - A002808 (n + 1)
-
-end
-
-end A289066.P14332099088972470322
 
 /-!
 # A289070: a(n) = c(2n-1), where c(n+2) = Sum_{k=0..n} binomial(n,k)c(k)c(n+1-k) with c(0)=0, c(1)=3.
@@ -10978,6 +10972,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A289092.P4801063010477350858
+
+/-! ## A289092.P2843950566106478624
+
+`A087380(A015446(n))`
+-/
+
+namespace A289092.P2843950566106478624
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A087380 (A015446 n).toNat
+
+end
+
+end A289092.P2843950566106478624
 
 /-!
 # A289093: Binary representation of the diagonal from the origin to the corner of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 542", based on the 5-celled von Neumann neighborhood.

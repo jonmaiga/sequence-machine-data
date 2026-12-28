@@ -1,0 +1,21 @@
+{
+  "description": "Smallest k >= 1 such that the sum of the first k composite numbers is divisible by n.",
+  "id": "A402858",
+  "mentions": [
+    "A000040",
+    "A000217",
+    "A002808",
+    "A053050",
+    "A053767",
+    "A074122"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 66,
+    "source": "joeis"
+  }
+}

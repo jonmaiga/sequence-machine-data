@@ -1,0 +1,24 @@
+{
+  "description": "Generalized superior highly composite numbers for sigma_{-2}: integers k > 1 for which there is an e > 0 such that sigma_{-2}(k)/k^e >= sigma_{-2}(m)/m^e for all m >= 1.",
+  "id": "A403710",
+  "mentions": [
+    "A001157",
+    "A002201",
+    "A004490",
+    "A013661",
+    "A208767",
+    "A403708",
+    "A403709",
+    "A403711",
+    "A403712"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 23,
+    "source": "oeis-bfile"
+  }
+}

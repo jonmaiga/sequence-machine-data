@@ -2,6 +2,7 @@
   "description": "Number of (undirected) Hamiltonian cycles on a 2n X 2n square grid of points.",
   "id": "A003763",
   "mentions": [
+    "A007764",
     "A120443",
     "A140519",
     "A140521",

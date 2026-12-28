@@ -1,0 +1,17 @@
+{
+  "description": "Decimal expansion of arctan(1 + arctan(2 + arctan(3 + arctan(4 + ...)))).",
+  "id": "A403277",
+  "mentions": [
+    "A000027",
+    "A402874"
+  ],
+  "tags": [
+    "cons",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 105,
+    "source": "oeis-bfile"
+  }
+}

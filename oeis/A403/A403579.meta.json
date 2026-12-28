@@ -1,0 +1,20 @@
+{
+  "description": "Least positive integer m such that for every integer x >= m there are at least n distinct integer averages (p+q)/2 of primes p and q satisfying x/2 < p < q <= x.",
+  "id": "A403579",
+  "mentions": [
+    "A000040",
+    "A056171",
+    "A061357",
+    "A080359",
+    "A104272"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 58,
+    "source": "oeis-bfile"
+  }
+}

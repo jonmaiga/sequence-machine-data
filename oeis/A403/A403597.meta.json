@@ -1,0 +1,17 @@
+{
+  "description": "Distance to travel to n through all smaller integers, 1,2,...,n-1, in the Yellowstone sequence (A098550): a(1)=1, a(n) = a(n-1) + abs(A098551(n)-A098551(n-1)).",
+  "id": "A403597",
+  "mentions": [
+    "A098550",
+    "A098551",
+    "A402869"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 57,
+    "source": "joeis"
+  }
+}

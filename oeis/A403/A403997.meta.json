@@ -1,0 +1,17 @@
+{
+  "description": "Number of Dyck paths of semilength n whose internal returns to the x-axis are encoded by the binary representation of n.",
+  "id": "A403997",
+  "mentions": [
+    "A000108",
+    "A403992"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 33,
+    "source": "oeis-bfile"
+  }
+}

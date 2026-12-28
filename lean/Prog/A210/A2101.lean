@@ -17,11 +17,13 @@ import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C022
 import Seq.B000.C023
+import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C033
 import Seq.B000.C034
+import Seq.B000.C035
 import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C041
@@ -30,7 +32,6 @@ import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
-import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C009
 import Seq.B001.C010
@@ -47,7 +48,6 @@ import Seq.B003.C004
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
-import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B006.C000
 import Seq.B006.C001
@@ -58,6 +58,7 @@ import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C006
 import Seq.Opaque.C007
+import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
@@ -65,7 +66,6 @@ import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
-import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
@@ -82,7 +82,7 @@ set_option linter.unreachableTactic false
 /-!
 # A210100: Number of (n+1) X 2 0..2 arrays with every 2 X 2 subblock having one or three distinct values, and new values 0..2 introduced in row major order.
 
-The programs for A210100, the canonical program `A210100.P8529661348548323236` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A210100 has offset 1).
+The programs for A210100, the canonical program `A210100.P8529661348548323236` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A210100 has offset 1).
 
 The definition of A210100 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 151 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -118,7 +118,7 @@ end A210100
 
 `6*a(n-1)-7*a(n-2)+2*a(n-3)` with `a(0)=7, a(1)=30, a(2)=135`
 
-The canonical program, it is in `Seq.B000.C034`.
+The canonical program, it is in `Seq.B000.C035`.
 -/
 
 namespace A210100
@@ -334,7 +334,7 @@ end A210100
 /-!
 # A210101: Number of (n+1) X 3 0..2 arrays with every 2 X 2 subblock having one or three distinct values, and new values 0..2 introduced in row major order.
 
-The programs for A210101, the canonical program `A210101.P12131139202197085780` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A210101 has offset 1).
+The programs for A210101, the canonical program `A210101.P12131139202197085780` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A210101 has offset 1).
 
 The definition of A210101 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 113 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -343,7 +343,7 @@ The definition of A210101 is `conjectured`: the Lean definition is a formula tha
 
 `ogf((30-15x-20x^2)/(1-8x+3x^2+4x^3))`
 
-The canonical program, it is in `Seq.B000.C034`.
+The canonical program, it is in `Seq.B000.C035`.
 -/
 
 namespace A210101
@@ -1026,7 +1026,7 @@ end A210117.P5304545825003064062
 /-!
 # A210118: Number of (n+1) X 2 0..3 arrays with every 2 X 2 subblock having two or four distinct values, and new values 0..3 introduced in row major order.
 
-The programs for A210118, the canonical program `A210118.P17884981273127460951` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A210118 has offset 1).
+The programs for A210118, the canonical program `A210118.P17884981273127460951` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A210118 has offset 1).
 
 The definition of A210118 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 118 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1062,7 +1062,7 @@ end A210118
 
 `10*a(n-1)-19*a(n-2)-14*a(n-3)` with `a(0)=8, a(1)=44, a(2)=265`
 
-The canonical program, it is in `Seq.B000.C034`.
+The canonical program, it is in `Seq.B000.C035`.
 -/
 
 namespace A210118
@@ -1513,20 +1513,23 @@ end
 
 end A210127.P7579292589633190243
 
-/-! ## A210127.P15060833246880275630
+/-! ## A210127.P1021361236098579315
 
-`A210107(A025747(n)-n)+A210079(n+1)`
+`A210134(∑[n]+1)`
 -/
 
-namespace A210127.P15060833246880275630
+namespace A210127.P1021361236098579315
 noncomputable section
 
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A210107 (A025747 n - (n : ℤ)).toNat + A210079 (n + 1)
+  A210134 (∑ j ∈ Finset.range (n + 1), f1 j + 1)
 
 end
 
-end A210127.P15060833246880275630
+end A210127.P1021361236098579315
 
 /-!
 # A210128: Number of (n+1) X 3 0..3 arrays with every 2 X 2 subblock having one, three or four distinct values, and new values 0..3 introduced in row major order.
@@ -3730,21 +3733,6 @@ end
 
 end A210176.P17878940047929486303
 
-/-! ## A210176.P15597992248460902921
-
-`A210406(n+1)-A183603(A000124(n))`
--/
-
-namespace A210176.P15597992248460902921
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A210406 (n + 1) - A183603 (A000124 n).toNat
-
-end
-
-end A210176.P15597992248460902921
-
 /-! ## A210176.P12834212623279269680
 
 `A210183(∑[n]+1)`
@@ -3798,6 +3786,21 @@ def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
 end
 
 end A210176.P11263289969742260465
+
+/-! ## A210176.P15597992248460902921
+
+`A210406(n+1)-A183603(A000124(n))`
+-/
+
+namespace A210176.P15597992248460902921
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A210406 (n + 1) - A183603 (A000124 n).toNat
+
+end
+
+end A210176.P15597992248460902921
 
 /-!
 # A210177: Number of (n+1)X3 0..3 arrays containing all values 0..3 with every 2X2 subblock having three or four distinct values, and new values 0..3 introduced in row major order.
@@ -3883,21 +3886,6 @@ end A210177.P274572800024695818
 The programs for A210178, there is no canonical definition to state claims against.
 -/
 
-/-! ## A210178.P7815314659063088415
-
-`A210408(n+1)-A183603(A167614(n+1))`
--/
-
-namespace A210178.P7815314659063088415
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A210408 (n + 1) - A183603 (A167614 (n + 1)).toNat
-
-end
-
-end A210178.P7815314659063088415
-
 /-! ## A210178.P14521164019201480341
 
 `A210183(∑[n+2]+4)`
@@ -3915,6 +3903,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A210178.P14521164019201480341
+
+/-! ## A210178.P7815314659063088415
+
+`A210408(n+1)-A183603(A167614(n+1))`
+-/
+
+namespace A210178.P7815314659063088415
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A210408 (n + 1) - A183603 (A167614 (n + 1)).toNat
+
+end
+
+end A210178.P7815314659063088415
 
 /-!
 # A210179: Number of (n+1)X5 0..3 arrays containing all values 0..3 with every 2X2 subblock having three or four distinct values, and new values 0..3 introduced in row major order.

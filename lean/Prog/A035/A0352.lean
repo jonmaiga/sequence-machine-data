@@ -33,12 +33,12 @@ import Seq.B000.C030
 import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
-import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C049
 import Seq.B000.C050
@@ -55,13 +55,14 @@ import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
+import Seq.B001.C012
 import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C003
 import Seq.B002.C004
-import Seq.B002.C005
+import Seq.B002.C006
 import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C001
@@ -926,11 +927,41 @@ end
 
 end A035205.P1840543992450280651
 
+/-! ## A035205.P11885725834200489052
+
+`A035170(A166671(n+1))`
+-/
+
+namespace A035205.P11885725834200489052
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A035170 (A166671 (n + 1)).toNat
+
+end
+
+end A035205.P11885725834200489052
+
 /-!
 # A035206: Number of multisets associated with least integer of each prime signature.
 
 The programs for A035206, there is no canonical definition to state claims against.
 -/
+
+/-! ## A035206.P17626971847336856953
+
+`A048996(n)*A098546(n)`
+-/
+
+namespace A035206.P17626971847336856953
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A048996 n * A098546 n
+
+end
+
+end A035206.P17626971847336856953
 
 /-! ## A035206.P7136530203566132672
 
@@ -1006,21 +1037,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A035206.P9541926474513279862
-
-/-! ## A035206.P17626971847336856953
-
-`A048996(n)*A098546(n)`
--/
-
-namespace A035206.P17626971847336856953
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A048996 n * A098546 n
-
-end
-
-end A035206.P17626971847336856953
 
 /-! ## A035206.P6564205125681748854
 
@@ -2005,29 +2021,6 @@ def P13438708670907220553.Spec : Prop :=
 
 end A035211
 
-/-! ## A035211.P17220249589473974837
-
-`and(A000005(n+1), A333769(A182181(n+1)))`
--/
-
-namespace A035211.P17220249589473974837
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.land (A000005 (n + 1)) (A333769 (A182181 (n + 1)).toNat)
-
-end
-
-end A035211.P17220249589473974837
-
-namespace A035211
-
-/-- `and(A000005(n+1), A333769(A182181(n+1)))` -/
-def P17220249589473974837.Spec : Prop :=
-  ∀ n, P17220249589473974837.a n = A035211 (n + 1)
-
-end A035211
-
 /-! ## A035211.P2078461490755009207
 
 `and(A000002(A319056(n+2)), A000005(n+1))`
@@ -2048,6 +2041,29 @@ namespace A035211
 /-- `and(A000002(A319056(n+2)), A000005(n+1))` -/
 def P2078461490755009207.Spec : Prop :=
   ∀ n, P2078461490755009207.a n = A035211 (n + 1)
+
+end A035211
+
+/-! ## A035211.P8514474395643375129
+
+`A035220(A072087(n+1))`
+-/
+
+namespace A035211.P8514474395643375129
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A035220 (A072087 (n + 1)).toNat
+
+end
+
+end A035211.P8514474395643375129
+
+namespace A035211
+
+/-- `A035220(A072087(n+1))` -/
+def P8514474395643375129.Spec : Prop :=
+  ∀ n, P8514474395643375129.a n = A035211 (n + 1)
 
 end A035211
 
@@ -2102,21 +2118,6 @@ end
 
 end A035212.P16439176282735851538
 
-/-! ## A035212.P6685613231278915400
-
-`C(2, A057021(A355532(3*(n+1))))`
--/
-
-namespace A035212.P6685613231278915400
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.choose 2 (A057021 (A355532 (3 * (n + 1))).toNat).toNat
-
-end
-
-end A035212.P6685613231278915400
-
 /-! ## A035212.P2790707999940508666
 
 `and(A159004(n+1), A366643(n+1))`
@@ -2131,6 +2132,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A035212.P2790707999940508666
+
+/-! ## A035212.P10552484609533182913
+
+`and(A159004(n+1), A395530(n+1))`
+-/
+
+namespace A035212.P10552484609533182913
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A159004 (n + 1)) (A395530 (n + 1))
+
+end
+
+end A035212.P10552484609533182913
 
 /-!
 # A035213: Coefficients in expansion of Dirichlet series Product_p (1-(Kronecker(m,p)+1)*p^(-s)+Kronecker(m,p)*p^(-2s))^(-1) for m = 31.
@@ -2970,6 +2986,21 @@ end
 
 end A035216.P18311403504360953195
 
+/-! ## A035216.P9484840559314229251
+
+`A035152(A325709(n+1))`
+-/
+
+namespace A035216.P9484840559314229251
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A035152 (A325709 (n + 1)).toNat
+
+end
+
+end A035216.P9484840559314229251
+
 /-! ## A035216.P10108726874394255167
 
 `A035156(A166675(n+1))`
@@ -3621,20 +3652,20 @@ end
 
 end A035219.P13267101941302129200
 
-/-! ## A035219.P8631109141107004134
+/-! ## A035219.P14958481772377692743
 
-`and(A113652(A332818(n+1)), A329559(3*n+1))`
+`A035180(A072087(n+1))`
 -/
 
-namespace A035219.P8631109141107004134
+namespace A035219.P14958481772377692743
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.land (A113652 (A332818 (n + 1)).toNat) (A329559 (3 * n + 1))
+  A035180 (A072087 (n + 1)).toNat
 
 end
 
-end A035219.P8631109141107004134
+end A035219.P14958481772377692743
 
 /-!
 # A035220: Coefficients in expansion of Dirichlet series Product_p (1-(Kronecker(m,p)+1)*p^(-s)+Kronecker(m,p)*p^(-2s))^(-1) for m = 38.
@@ -3657,21 +3688,6 @@ end
 
 end A035220.P1372650982320664
 
-/-! ## A035220.P699806979264034323
-
-`A292323(and(A292377(2*(n+1)), A292538(n+2)))`
--/
-
-namespace A035220.P699806979264034323
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A292323 (Int.land (A292377 (2 * (n + 1))) (A292538 (n + 2))).toNat
-
-end
-
-end A035220.P699806979264034323
-
 /-! ## A035220.P3656648708077619827
 
 `A292323(A292377(n+1)%A139539(2*n+1))`
@@ -3686,6 +3702,51 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A035220.P3656648708077619827
+
+/-! ## A035220.P7492723662052999917
+
+`A067742(A306831(A292583(A306831(A292583(n+1)))))`
+-/
+
+namespace A035220.P7492723662052999917
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A067742 (A306831 (A292583 (A306831 (A292583 (n + 1)).toNat).toNat).toNat).toNat
+
+end
+
+end A035220.P7492723662052999917
+
+/-! ## A035220.P5950919474834607733
+
+`A101659(A032233(n))`
+-/
+
+namespace A035220.P5950919474834607733
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A101659 (A032233 n).toNat
+
+end
+
+end A035220.P5950919474834607733
+
+/-! ## A035220.P1737882818800896974
+
+`A071858(A009440(n+1))`
+-/
+
+namespace A035220.P1737882818800896974
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A071858 (A009440 (n + 1)).toNat
+
+end
+
+end A035220.P1737882818800896974
 
 /-!
 # A035221: Coefficients in expansion of Dirichlet series Product_p (1-(Kronecker(m,p)+1)*p^(-s)+Kronecker(m,p)*p^(-2s))^(-1) for m = 39.
@@ -3738,41 +3799,11 @@ end
 
 end A035221.P11367470079199837785
 
-/-! ## A035221.P10461773156478046180
-
-`A332288(3*(n+1))*A363622(A362258(2*n+3))`
--/
-
-namespace A035221.P10461773156478046180
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A332288 (3 * (n + 1)) * A363622 (A362258 (2 * n + 3)).toNat
-
-end
-
-end A035221.P10461773156478046180
-
 /-!
 # A035222: Number of squares that appear as substrings in n.
 
 The programs for A035222, there is no canonical definition to state claims against.
 -/
-
-/-! ## A035222.P4373273888487025899
-
-`A216577(A008554(n+1))+A059995(n)`
--/
-
-namespace A035222.P4373273888487025899
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A216577 (A008554 (n + 1)).toNat + A059995 n
-
-end
-
-end A035222.P4373273888487025899
 
 /-! ## A035222.P4244140735469653002
 
@@ -3927,21 +3958,6 @@ end A035223.P2758330302026159053
 The programs for A035224, there is no canonical definition to state claims against.
 -/
 
-/-! ## A035224.P3112489310375615840
-
-`A328870(2*A065330(n+1))%3`
--/
-
-namespace A035224.P3112489310375615840
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A328870 (2 * A065330 (n + 1)).toNat) 3
-
-end
-
-end A035224.P3112489310375615840
-
 /-! ## A035224.P1814999447688192330
 
 `A067471(A065330(n+1))%7`
@@ -4001,6 +4017,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A035224.P3212841942673963140
+
+/-! ## A035224.P5947922845106908536
+
+`A054528(A301333(n+1))`
+-/
+
+namespace A035224.P5947922845106908536
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A054528 (A301333 (n + 1)).toNat
+
+end
+
+end A035224.P5947922845106908536
 
 /-!
 # A035225: Coefficients in expansion of Dirichlet series Product_p (1-(Kronecker(m,p)+1)*p^(-s) + Kronecker(m,p)*p^(-2s))^(-1) for m = 43.
@@ -4067,6 +4098,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A035225.P12750075901529030779
+
+/-! ## A035225.P6592266691448509848
+
+`A002324(A166707(n+1))`
+-/
+
+namespace A035225.P6592266691448509848
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A002324 (A166707 (n + 1)).toNat
+
+end
+
+end A035225.P6592266691448509848
 
 /-!
 # A035226: Coefficients in expansion of Dirichlet series Product_p (1-(Kronecker(m,p)+1)*p^(-s) + Kronecker(m,p)*p^(-2s))^(-1) for m = 44.
@@ -4795,21 +4841,6 @@ end
 
 end A035232.P3970050924663185705
 
-/-! ## A035232.P8509620497567229826
-
-`A039997(n+1)*A375736(A166527(2*n+1))`
--/
-
-namespace A035232.P8509620497567229826
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A039997 (n + 1) * A375736 (A166527 (2 * n + 1)).toNat
-
-end
-
-end A035232.P8509620497567229826
-
 /-! ## A035232.P17549263709410597850
 
 `A193095(A269303(n+1)+A000010(n+3))+A039997(n+1)`
@@ -4824,6 +4855,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A035232.P17549263709410597850
+
+/-! ## A035232.P7613833944802628010
+
+`A039997(A039993(A076449(n+1)))`
+-/
+
+namespace A035232.P7613833944802628010
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A039997 (A039993 (A076449 (n + 1)).toNat).toNat
+
+end
+
+end A035232.P7613833944802628010
 
 /-!
 # A035233: Indices of the nonzero terms in expansion of Dirichlet series Product_p (1-(Kronecker(m,p)+1)*p^(-s)+Kronecker(m,p)*p^(-2s))^(-1) for m= -43.
@@ -6590,46 +6636,6 @@ end
 
 end A035242.P929383057389845961
 
-/-! ## A035242.P16044367124119257464
-
-`record[A302792(A322847(n+1))]`
--/
-
-namespace A035242.P16044367124119257464
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A302792 (A322847 (n + 1)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A035242.P16044367124119257464
-
-/-! ## A035242.P15956886734142485462
-
-`∩[A036554(n+1), A322847(n+1)]/2`
--/
-
-namespace A035242.P15956886734142485462
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A036554 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A322847 (n + 1)
-
-open Classical in
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n : ℚ) / 2
-
-end
-
-end A035242.P15956886734142485462
-
 /-! ## A035242.P9068584617544287338
 
 `A122906(record[A131469(A059555(n+1))])`
@@ -6668,6 +6674,48 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A035242.P14841952016083940520
+
+/-! ## A035242.P17852868783310700690
+
+`eq[A151660(n), A334040(n+1)]`
+-/
+
+namespace A035242.P17852868783310700690
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A151660 n
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A334040 (n + 1)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
+
+end
+
+end A035242.P17852868783310700690
+
+/-! ## A035242.P5879382490564983666
+
+`eq[A151660(n), A376996(n+1)]`
+-/
+
+namespace A035242.P5879382490564983666
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A151660 n
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A376996 (n + 1)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
+
+end
+
+end A035242.P5879382490564983666
 
 /-!
 # A035243: Positive numbers of the form x^2+xy+5y^2 (discriminant -19).
@@ -16560,36 +16608,6 @@ end
 
 end A035295.P15718300212895432169
 
-/-! ## A035295.P8155834715071148301
-
-`A342778(A173564(n))`
--/
-
-namespace A035295.P8155834715071148301
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A342778 (A173564 n).toNat
-
-end
-
-end A035295.P8155834715071148301
-
-/-! ## A035295.P5995153049969379323
-
-`A356944(A342492(n))`
--/
-
-namespace A035295.P5995153049969379323
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A356944 (A342492 n).toNat
-
-end
-
-end A035295.P5995153049969379323
-
 /-! ## A035295.P11734832849461169169
 
 `A128557(A385010(n+1))`
@@ -16604,6 +16622,36 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A035295.P11734832849461169169
+
+/-! ## A035295.P11983690492265896138
+
+`A351846(A192145(n+1))`
+-/
+
+namespace A035295.P11983690492265896138
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A351846 (A192145 (n + 1)).toNat
+
+end
+
+end A035295.P11983690492265896138
+
+/-! ## A035295.P810209256461050579
+
+`A061071(A141254(n))`
+-/
+
+namespace A035295.P810209256461050579
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A061071 (A141254 n).toNat
+
+end
+
+end A035295.P810209256461050579
 
 /-!
 # A035296: Expansion of sum ( q^n / product( 1-q^k, k=1..4*n), n=0..inf ).
@@ -16659,21 +16707,6 @@ end
 
 end A035296.P11602352706167121658
 
-/-! ## A035296.P11633017014186223005
-
-`A374519(a(n-1)+n)` with `a(0)=1`
--/
-
-namespace A035296.P11633017014186223005
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A374519 (a (n - 1) + (n : ℤ)).toNat
-
-end
-
-end A035296.P11633017014186223005
-
 /-! ## A035296.P3093946448519894211
 
 `A111651(A184698(n+1))`
@@ -16688,6 +16721,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A035296.P3093946448519894211
+
+/-! ## A035296.P8790044264796495174
+
+`A064817(A128424(n+2))`
+-/
+
+namespace A035296.P8790044264796495174
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A064817 (A128424 (n + 2)).toNat
+
+end
+
+end A035296.P8790044264796495174
 
 /-!
 # A035297: Expansion of sum ( q^n / product( 1-q^k, k=1..5*n), n=0..inf ).
@@ -16821,21 +16869,6 @@ end
 
 end A035298.P8882173344907948895
 
-/-! ## A035298.P9567882574554082949
-
-`A325389(A035295(n))`
--/
-
-namespace A035298.P9567882574554082949
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A325389 (A035295 n).toNat
-
-end
-
-end A035298.P9567882574554082949
-
 /-! ## A035298.P14619977347309147747
 
 `A351846(A116851(n+2))`
@@ -16850,4 +16883,19 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A035298.P14619977347309147747
+
+/-! ## A035298.P7262017597846719231
+
+`A069016(A025192(n))`
+-/
+
+namespace A035298.P7262017597846719231
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A069016 (A025192 n).toNat
+
+end
+
+end A035298.P7262017597846719231
 

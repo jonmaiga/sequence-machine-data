@@ -1,0 +1,17 @@
+{
+  "description": "Number of permutations p of [n] such that the n sums i + p(i) are pairwise distinct and the n products i*p(i) are pairwise distinct.",
+  "id": "A403256",
+  "mentions": [
+    "A099152"
+  ],
+  "tags": [
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 21,
+    "source": "oeis-entry"
+  }
+}

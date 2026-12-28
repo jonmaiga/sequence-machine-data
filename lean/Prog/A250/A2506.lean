@@ -17,36 +17,33 @@ import Seq.B000.C016
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
+import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
-import Seq.B000.C028
 import Seq.B000.C029
-import Seq.B000.C030
 import Seq.B000.C031
-import Seq.B000.C033
+import Seq.B000.C034
 import Seq.B000.C038
 import Seq.B000.C039
-import Seq.B000.C040
+import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C045
 import Seq.B000.C049
 import Seq.B000.C050
-import Seq.B000.C052
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C008
-import Seq.B001.C010
+import Seq.B001.C011
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C003
 import Seq.B002.C005
 import Seq.B002.C006
-import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B005.C001
 import Seq.B005.C002
@@ -58,18 +55,18 @@ import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
-import Seq.Opaque.C010
+import Seq.Opaque.C009
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C017
+import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -89,20 +86,53 @@ set_option linter.unreachableTactic false
 The programs for A250600, there is no canonical definition to state claims against.
 -/
 
-/-! ## A250600.P12317418380012806324
+/-! ## A250600.P14598137043539944257
 
-`A250868(A141214(n)+7)`
+`A250863(n+1)²/A250862(n+1)`
 -/
 
-namespace A250600.P12317418380012806324
+namespace A250600.P14598137043539944257
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A250868 (A141214 n + 7).toNat
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A250863 (n + 1) ^ 2 : ℚ) / (A250862 (n + 1) : ℚ)
 
 end
 
-end A250600.P12317418380012806324
+end A250600.P14598137043539944257
+
+/-! ## A250600.P9128132781794522233
+
+`A250863(n+1)²/sqrt(A250861(n+1)*A250863(n+1))`
+-/
+
+namespace A250600.P9128132781794522233
+noncomputable section
+
+def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
+  (A250863 (n + 1) ^ 2 : ℝ) / Real.sqrt (A250861 (n + 1) * A250863 (n + 1) : ℝ)
+
+end
+
+end A250600.P9128132781794522233
+
+/-! ## A250600.P7093443497435621490
+
+`A250863(n+1)²/A250868(∑[n+1]+2)`
+-/
+
+namespace A250600.P7093443497435621490
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A250863 (n + 1) ^ 2 : ℚ) / (A250868 (∑ j ∈ Finset.range (n + 1), f1 j + 2) : ℚ)
+
+end
+
+end A250600.P7093443497435621490
 
 /-!
 # A250602: Numbers k whose reversal divides the reversal of k+1.
@@ -338,6 +368,32 @@ def P15382926687987097352.Spec : Prop :=
 /-- Found by the tactic `recursion_induction`. -/
 theorem P15382926687987097352.correct : P15382926687987097352.Spec := by
   sequence_tactic Tactics.recursion_induction [A250605] [A250605.P15382926687987097352.a, A250605.P10809356307779175444.a] [] {seeds := 4, shifts := [1, 2, 3, 4], recursive := "program"}
+
+end A250605
+
+/-! ## A250605.P8486113431787820341
+
+`A250611(∑[n+1]+2)`
+-/
+
+namespace A250605.P8486113431787820341
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A250611 (∑ j ∈ Finset.range (n + 1), f1 j + 2)
+
+end
+
+end A250605.P8486113431787820341
+
+namespace A250605
+
+/-- `A250611(∑[n+1]+2)` -/
+def P8486113431787820341.Spec : Prop :=
+  ∀ n, P8486113431787820341.a n = A250605 (n + 1)
 
 end A250605
 
@@ -785,7 +841,7 @@ end A250612.P15175990419143526686
 /-!
 # A250613: Number of (n+1)X(1+1) 0..2 arrays with nondecreasing maximum of every two consecutive values in every row and column.
 
-The programs for A250613, the canonical program `A250613.P2999142405487198393` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A250613 has offset 1).
+The programs for A250613, the canonical program `A250613.P2999142405487198393` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A250613 has offset 1).
 
 The definition of A250613 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 162 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -794,7 +850,7 @@ The definition of A250613 is `conjectured`: the Lean definition is a formula tha
 
 `(∑[A094687(n+4)]+3)²`
 
-The canonical program, it is in `Seq.B001.C010`.
+The canonical program, it is in `Seq.B001.C011`.
 -/
 
 namespace A250613
@@ -970,24 +1026,6 @@ end
 
 end A250614.P7795713939437338162
 
-/-! ## A250614.P3601878601077278553
-
-`record[A250620(A198453(n+1))]`
--/
-
-namespace A250614.P3601878601077278553
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A250620 (A198453 (n + 1)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A250614.P3601878601077278553
-
 /-!
 # A250615: Number of (n+1)X(3+1) 0..2 arrays with nondecreasing maximum of every two consecutive values in every row and column.
 
@@ -1135,7 +1173,7 @@ end A250619.P5119442436733335601
 /-!
 # A250621: a(n) = floor(n*log(prime(n))).
 
-The programs for A250621, the canonical program `A250621.P17073922274883011414` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A250621 has offset 1).
+The programs for A250621, the canonical program `A250621.P17073922274883011414` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A250621 has offset 1).
 
 The definition of A250621 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `floor((n+1)*log(A000040(n+1)))` (program `A250621.P17073922274883011414`, by `A250621.P17073922274883011414.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -1144,7 +1182,7 @@ The definition of A250621 is `verified`: the Lean definition is proven equivalen
 
 `floor((n+1)*log(A000040(n+1)))`
 
-The canonical program, it is in `Seq.B001.C010`.
+The canonical program, it is in `Seq.B001.C011`.
 -/
 
 namespace A250621
@@ -3208,7 +3246,7 @@ end A250651.P14436990235196666388
 /-!
 # A250652: Number of (n+1)X(n+1) 0..1 arrays with nondecreasing x(i,j)-x(i,j-1) in the i direction and nondecreasing min(x(i,j),x(i-1,j)) in the j direction.
 
-The programs for A250652, the canonical program `A250652.P6248837234100144830` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A250652 has offset 1).
+The programs for A250652, the canonical program `A250652.P6248837234100144830` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A250652 has offset 1).
 
 The definition of A250652 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 316 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3217,7 +3255,7 @@ The definition of A250652 is `conjectured`: the Lean definition is a formula tha
 
 `(n+2)*A047859(n+1)+1`
 
-The canonical program, it is in `Seq.B001.C010`.
+The canonical program, it is in `Seq.B001.C011`.
 -/
 
 namespace A250652
@@ -5185,6 +5223,21 @@ end
 
 end A250663.P6706130393562016044
 
+/-! ## A250663.P7579594322264298500
+
+`A346126(A146923(n+2))`
+-/
+
+namespace A250663.P7579594322264298500
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A346126 (A146923 (n + 2)).toNat
+
+end
+
+end A250663.P7579594322264298500
+
 /-! ## A250663.P7245737182987907555
 
 `A375763(A041205(n))`
@@ -5214,21 +5267,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A250663.P7955847962134042413
-
-/-! ## A250663.P5686063756099940630
-
-`A258208(A394799(n))`
--/
-
-namespace A250663.P5686063756099940630
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A258208 (A394799 n).toNat
-
-end
-
-end A250663.P5686063756099940630
 
 /-! ## A250663.P11477608969501750517
 
@@ -5296,21 +5334,6 @@ end
 
 end A250664.P888933847717652705
 
-/-! ## A250664.P3131229501602987550
-
-`A153903(A047197(n+2))`
--/
-
-namespace A250664.P3131229501602987550
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A153903 (A047197 (n + 2)).toNat
-
-end
-
-end A250664.P3131229501602987550
-
 /-!
 # A250665: Number of tilings of a 16 X n rectangle using 2n octominoes of shape I.
 
@@ -5368,35 +5391,35 @@ end
 
 end A250665.P1254899699164602511
 
-/-! ## A250665.P1602603103103149603
+/-! ## A250665.P16414655383320446859
 
-`A257347(A323423(n+1))`
+`A162343(A147199(n+1))`
 -/
 
-namespace A250665.P1602603103103149603
+namespace A250665.P16414655383320446859
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A257347 (A323423 (n + 1)).toNat
+  A162343 (A147199 (n + 1)).toNat
 
 end
 
-end A250665.P1602603103103149603
+end A250665.P16414655383320446859
 
-/-! ## A250665.P10303324367684378979
+/-! ## A250665.P3827690034840128078
 
-`A391991(A298122(n+1))`
+`A309977(A323423(n+1))`
 -/
 
-namespace A250665.P10303324367684378979
+namespace A250665.P3827690034840128078
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A391991 (A298122 (n + 1)).toNat
+  A309977 (A323423 (n + 1)).toNat
 
 end
 
-end A250665.P10303324367684378979
+end A250665.P3827690034840128078
 
 /-!
 # A250666: Number of tilings of a 18 X n rectangle using 2n nonominoes of shape I.
@@ -5535,21 +5558,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A250667.P13036085858847874570
-
-/-! ## A250667.P13010219191104736183
-
-`A194058(A127194(n+1))`
--/
-
-namespace A250667.P13010219191104736183
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A194058 (A127194 (n + 1)).toNat
-
-end
-
-end A250667.P13010219191104736183
 
 /-!
 # A250668: Number of (n+1) X (n+1) 0..3 arrays with nondecreasing x(i,j)+x(i,j-1) in the i direction and nondecreasing absolute value of x(i,j)-x(i-1,j) in the j direction.

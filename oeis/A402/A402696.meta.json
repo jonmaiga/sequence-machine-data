@@ -1,0 +1,16 @@
+{
+  "description": "Number of maximum sized subsets of {1..n} such that all sums x+y of elements x<=y are distinct except possibly one.",
+  "id": "A402696",
+  "mentions": [
+    "A382395",
+    "A389182"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 68,
+    "source": "oeis-bfile"
+  }
+}

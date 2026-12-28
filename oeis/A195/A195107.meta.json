@@ -1,5 +1,5 @@
 {
-  "description": "Fractalization of the fractal sequence A004736. Interspersion fractally induced by A004736.",
+  "description": "Fractalization of the fractal sequence A004736.",
   "id": "A195107",
   "mentions": [
     "A004736",
@@ -13,6 +13,6 @@
   "terms": {
     "offset": 1,
     "size": 93,
-    "source": "oeis-entry"
+    "source": "joeis"
   }
 }

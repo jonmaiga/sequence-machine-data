@@ -13,21 +13,18 @@ import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C015
-import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C023
 import Seq.B000.C025
 import Seq.B000.C026
-import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
+import Seq.B000.C032
 import Seq.B000.C033
-import Seq.B000.C034
 import Seq.B000.C035
-import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C040
@@ -35,15 +32,14 @@ import Seq.B000.C041
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C048
-import Seq.B000.C049
-import Seq.B000.C052
+import Seq.B000.C050
+import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
-import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
@@ -51,7 +47,7 @@ import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
-import Seq.B001.C014
+import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -99,7 +95,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -296,21 +291,6 @@ end A349801.P10768376143503676933
 
 The programs for A349802, there is no canonical definition to state claims against.
 -/
-
-/-! ## A349802.P4458168133308122309
-
-`A334028(A333755(n)+A262125(n))`
--/
-
-namespace A349802.P4458168133308122309
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A334028 (A333755 n + A262125 n).toNat
-
-end
-
-end A349802.P4458168133308122309
 
 /-! ## A349802.P15921488483044881780
 
@@ -1243,27 +1223,6 @@ end
 end A349816.P11939877500497816375
 
 /-!
-# A349817: Number of 4 X n Fibonacci minimal checkerboards.
-
-The programs for A349817, there is no canonical definition to state claims against.
--/
-
-/-! ## A349817.P4845562046044144872
-
-`A303249(n+1)+A123715(A002467(n))`
--/
-
-namespace A349817.P4845562046044144872
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A303249 (n + 1) + A123715 (A002467 n).toNat
-
-end
-
-end A349817.P4845562046044144872
-
-/-!
 # A349818: Central column (ignoring the zeros) of A349815, or leading entries in rows of A349816.
 
 The programs for A349818, there is no canonical definition to state claims against.
@@ -1900,6 +1859,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A349828.P9798349905402449637
+
+/-! ## A349828.P6731466392347128743
+
+`A316846(A297186(n))`
+-/
+
+namespace A349828.P6731466392347128743
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A316846 (A297186 n).toNat
+
+end
+
+end A349828.P6731466392347128743
 
 /-!
 # A349829: Numbers k such that there is a number m with m + s_4(m) = k, where s_b(m) = sum of digits in base-b expansion of m.
@@ -3233,21 +3207,6 @@ end A349840
 
 The programs for A349841, there is no canonical definition to state claims against.
 -/
-
-/-! ## A349841.P1943088879297596727
-
-`A121262(A127568(n))+A071919(n)`
--/
-
-namespace A349841.P1943088879297596727
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A121262 (A127568 n).toNat + A071919 n
-
-end
-
-end A349841.P1943088879297596727
 
 /-! ## A349841.P9552303696765831389
 
@@ -5450,6 +5409,24 @@ end
 
 end A349864.P10626906099276121396
 
+/-! ## A349864.P4305447014982285751
+
+`fo[A349278(n+1)-1]+1`
+-/
+
+namespace A349864.P4305447014982285751
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A349278 (n + 1) - 1
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = (n : ℤ)) 0 + 1
+
+end
+
+end A349864.P4305447014982285751
+
 /-!
 # A349865: Composite numbers that are missing from A349278.
 
@@ -5623,21 +5600,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A349867.P16288501541451193189
-
-/-! ## A349867.P4930431864649424766
-
-`gcd(A099703(A334030(n+1)), A302257(n+1))`
--/
-
-namespace A349867.P4930431864649424766
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (A099703 (A334030 (n + 1)).toNat) (A302257 (n + 1))
-
-end
-
-end A349867.P4930431864649424766
 
 /-!
 # A349868: Nobly abundant numbers (A349758) that are not abundant numbers (A005101).
@@ -5854,6 +5816,28 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A349869.P2016031531594318886
+
+/-! ## A349869.P18146049531254813278
+
+`∩[A175837(n+1), A349759(n+1)]`
+-/
+
+namespace A349869.P18146049531254813278
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A175837 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A349759 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A349869.P18146049531254813278
 
 /-! ## A349869.P18041200377542395008
 

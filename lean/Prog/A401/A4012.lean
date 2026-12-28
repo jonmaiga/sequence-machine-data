@@ -10,29 +10,25 @@ import Seq.B000.C010
 import Seq.B000.C012
 import Seq.B000.C018
 import Seq.B000.C020
-import Seq.B000.C026
-import Seq.B000.C029
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C035
-import Seq.B000.C036
+import Seq.B000.C037
 import Seq.B000.C042
 import Seq.B000.C045
-import Seq.B000.C048
+import Seq.B000.C046
+import Seq.B000.C049
 import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C002
 import Seq.B001.C004
 import Seq.B001.C008
 import Seq.B001.C009
-import Seq.B001.C010
 import Seq.B001.C011
-import Seq.B001.C013
 import Seq.B001.C014
 import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C003
-import Seq.B002.C004
 import Seq.B002.C007
 import Seq.B002.C008
 import Seq.B003.C000
@@ -67,13 +63,14 @@ import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
-import Seq.Opaque.C012
+import Seq.Opaque.C011
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
+import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
@@ -442,96 +439,6 @@ end
 
 end A401221.P5603670918694777678
 
-/-! ## A401221.P4516179333703591656
-
-`filter[A217511(2*n), A011558(#)]`
--/
-
-namespace A401221.P4516179333703591656
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A217511 (2 * n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => A011558 (f1 j).toNat = 1) n)
-
-end
-
-end A401221.P4516179333703591656
-
-/-! ## A401221.P14078535583687282297
-
-`filter[A217511(2*n), A022932(#)]`
--/
-
-namespace A401221.P14078535583687282297
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A217511 (2 * n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => A022932 (f1 j).toNat = 1) n)
-
-end
-
-end A401221.P14078535583687282297
-
-/-! ## A401221.P7194214244408776620
-
-`filter[A217511(2*n), A145568(#)]`
--/
-
-namespace A401221.P7194214244408776620
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A217511 (2 * n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => A145568 (f1 j).toNat = 1) n)
-
-end
-
-end A401221.P7194214244408776620
-
-/-! ## A401221.P4282677977233556773
-
-`filter[A217511(2*n), A168046(#)]`
--/
-
-namespace A401221.P4282677977233556773
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A217511 (2 * n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => A168046 (f1 j).toNat = 1) n)
-
-end
-
-end A401221.P4282677977233556773
-
-/-! ## A401221.P17829502474761269349
-
-`filter[A217511(2*n), A168184(#)]`
--/
-
-namespace A401221.P17829502474761269349
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A217511 (2 * n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => A168184 (f1 j).toNat = 1) n)
-
-end
-
-end A401221.P17829502474761269349
-
 /-!
 # A401224: Number of largest sets S of points of the 4 X n grid such that any two distinct rectangles with all four corners at grid points (tilted rectangles included) have distinct sets of corners outside S.
 
@@ -690,6 +597,28 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A401231.P16604076746170184299
+
+/-! ## A401231.P3093195284952673088
+
+`∩[A398863(n+1), A402797(n+1)]`
+-/
+
+namespace A401231.P3093195284952673088
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A398863 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A402797 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A401231.P3093195284952673088
 
 /-!
 # A401232: Numbers k such that A006530(k) divides A276085(k), where A006530(k) is the largest prime dividing k, 1 if k is 1, and A276085 is fully additive with a(p) = p#/p.
@@ -1151,6 +1080,32 @@ namespace A401234
 /-- `filter[A401233(n+1), A353627(#)]` -/
 def P15044434446119115491.Spec : Prop :=
   ∀ n, P15044434446119115491.a n = A401234 (n + 1)
+
+end A401234
+
+/-! ## A401234.P12074926409906211607
+
+`filter[A401233(n+1), A402591(#)]`
+-/
+
+namespace A401234.P12074926409906211607
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A401233 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => A402591 (f1 j).toNat = 1) n)
+
+end
+
+end A401234.P12074926409906211607
+
+namespace A401234
+
+/-- `filter[A401233(n+1), A402591(#)]` -/
+def P12074926409906211607.Spec : Prop :=
+  ∀ n, P12074926409906211607.a n = A401234 (n + 1)
 
 end A401234
 
@@ -2280,21 +2235,6 @@ end
 
 end A401246.P1957440872614818615
 
-/-! ## A401246.P148458590093208781
-
-`A274225(A013615(n))`
--/
-
-namespace A401246.P148458590093208781
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A274225 (A013615 n).toNat
-
-end
-
-end A401246.P148458590093208781
-
 /-! ## A401246.P16765674547504427420
 
 `A118383(A153590(n+1))`
@@ -2324,6 +2264,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A401246.P7276567078227726791
+
+/-! ## A401246.P11683511853673762016
+
+`A334301(A082095(n+1))`
+-/
+
+namespace A401246.P11683511853673762016
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A334301 (A082095 (n + 1)).toNat
+
+end
+
+end A401246.P11683511853673762016
 
 /-!
 # A401248: Minimum number of terms in a 2-dense sublist of divisors of n.
@@ -2360,21 +2315,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A401248.P2316872331250961542
-
-/-! ## A401248.P16471702226935419440
-
-`gcd(A134828(n), A400194(n+1))`
--/
-
-namespace A401248.P16471702226935419440
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (A134828 n) (A400194 (n + 1))
-
-end
-
-end A401248.P16471702226935419440
 
 /-! ## A401248.P331206192479779311
 
@@ -2427,6 +2367,21 @@ end
 
 end A401249.P9810805699202403192
 
+/-! ## A401249.P4322701430100207366
+
+`A401248(n+1)/A050604(2*n)`
+-/
+
+namespace A401249.P4322701430100207366
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A401248 (n + 1) : ℚ) / (A050604 (2 * n) : ℚ)
+
+end
+
+end A401249.P4322701430100207366
+
 /-! ## A401249.P17654156637803373750
 
 `A384225(A237590(n+1))`
@@ -2471,21 +2426,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A401249.P9110193031006095434
-
-/-! ## A401249.P7313278936345857885
-
-`gcd(A175242(n+1), A385074(n))`
--/
-
-namespace A401249.P7313278936345857885
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (A175242 (n + 1)) (A385074 n)
-
-end
-
-end A401249.P7313278936345857885
 
 /-!
 # A401250: Numbers k such that the minimum number of odd terms in a 2-dense sublist of divisors of k is greater than 1.
@@ -2670,21 +2610,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A401279.P13698691357826292944
-
-/-! ## A401279.P5552498078639427098
-
-`A359043(A269940(n))`
--/
-
-namespace A401279.P5552498078639427098
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A359043 (A269940 n).toNat
-
-end
-
-end A401279.P5552498078639427098
 
 /-! ## A401279.P16977716691727879757
 
@@ -3264,29 +3189,6 @@ def P7297655631591022567.Spec : Prop :=
 /-- Found by the tactic `unfold_references`. -/
 theorem P7297655631591022567.correct : P7297655631591022567.Spec := by
   sequence_tactic Tactics.unfold_references [A401293] [A401293.P7297655631591022567.a, A401293.P6153701285358072561.a] [A000225, A000225.P6535533121115206393.a, A401290, A401290.P703092348156814821.f2, A401290.P703092348156814821.f1, A401290.P703092348156814821.a] {features := []}
-
-end A401293
-
-/-! ## A401293.P12550511093767692802
-
-`A249050(A274935(n))`
--/
-
-namespace A401293.P12550511093767692802
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A249050 (A274935 n).toNat
-
-end
-
-end A401293.P12550511093767692802
-
-namespace A401293
-
-/-- `A249050(A274935(n))` -/
-def P12550511093767692802.Spec : Prop :=
-  ∀ n, P12550511093767692802.a n = A401293 n
 
 end A401293
 

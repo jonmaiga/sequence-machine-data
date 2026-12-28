@@ -9,6 +9,7 @@ import Seq.B000.C014
 import Seq.B000.C016
 import Seq.B000.C020
 import Seq.B000.C021
+import Seq.B000.C024
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C044
@@ -19,6 +20,7 @@ import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C005
+import Seq.B003.C001
 import Seq.B004.C000
 import Seq.B005.C000
 import Seq.B007.C000
@@ -29,13 +31,13 @@ import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
-import Seq.Opaque.C011
+import Seq.Opaque.C010
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
-import Seq.Opaque.C020
+import Seq.Opaque.C023
 
 /-!
 # A013001: cos(arctan(x)+tan(x))=1-4/2!*x^2+16/4!*x^4-544/6!*x^6+25344/8!*x^8...
@@ -306,21 +308,6 @@ end A013016.P16164216594666619240
 
 The programs for A013017, there is no canonical definition to state claims against.
 -/
-
-/-! ## A013017.P18381886974415047300
-
-`A328167(A013153(n))+A013125(n)`
--/
-
-namespace A013017.P18381886974415047300
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A328167 (A013153 n).toNat + A013125 n
-
-end
-
-end A013017.P18381886974415047300
 
 /-! ## A013017.P17316545289535704257
 
@@ -715,6 +702,36 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A013032.P8257752901924556622
+
+/-! ## A013032.P2912732589670151820
+
+`A111619(A263664(n+1))`
+-/
+
+namespace A013032.P2912732589670151820
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A111619 (A263664 (n + 1)).toNat
+
+end
+
+end A013032.P2912732589670151820
+
+/-! ## A013032.P13591811475348281429
+
+`A263666(A139274(n+1))`
+-/
+
+namespace A013032.P13591811475348281429
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A263666 (A139274 (n + 1)).toNat
+
+end
+
+end A013032.P13591811475348281429
 
 /-!
 # A013037: cos(sinh(x)+arcsin(x))=1-4/2!*x^2+96/6!*x^6+896/8!*x^8-9344/10!*x^10...
@@ -1221,20 +1238,26 @@ end
 
 end A013056.P8687364847038239018
 
-/-! ## A013056.P14879600233146628987
+/-! ## A013056.P12867160713880969630
 
-`A013131(n)+A007814(A000255(n))`
+`eq[A073366(n+4), A384905(n)]`
 -/
 
-namespace A013056.P14879600233146628987
+namespace A013056.P12867160713880969630
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A013131 n + A007814 (A000255 n).toNat
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A073366 (n + 4)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A384905 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
 
 end
 
-end A013056.P14879600233146628987
+end A013056.P12867160713880969630
 
 /-!
 # A013057: sin(sinh(x)+arctan(x))=2*x-9/3!*x^3+97/5!*x^5-3647/7!*x^7...
@@ -1748,21 +1771,6 @@ end A013089.P14101667006447204498
 
 The programs for A013091, there is no canonical definition to state claims against.
 -/
-
-/-! ## A013091.P8262481489712011240
-
-`A154125(A013168(n))`
--/
-
-namespace A013091.P8262481489712011240
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A154125 (A013168 n).toNat
-
-end
-
-end A013091.P8262481489712011240
 
 /-! ## A013091.P836763143435513228
 

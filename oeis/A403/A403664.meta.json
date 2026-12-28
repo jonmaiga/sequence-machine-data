@@ -1,0 +1,20 @@
+{
+  "description": "Average theta series of odd unimodular lattices in dimension 12.",
+  "id": "A403664",
+  "mentions": [
+    "A000118",
+    "A000145",
+    "A000735",
+    "A004009",
+    "A029751"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 30,
+    "source": "joeis"
+  }
+}

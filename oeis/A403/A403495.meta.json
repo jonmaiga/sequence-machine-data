@@ -1,0 +1,20 @@
+{
+  "description": "Number of strongly connected digraphs on n labeled nodes in which every node has in-degree at most 2.",
+  "id": "A403495",
+  "mentions": [
+    "A000124",
+    "A000142",
+    "A003030",
+    "A403294",
+    "A403496"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 16,
+    "source": "oeis-bfile"
+  }
+}

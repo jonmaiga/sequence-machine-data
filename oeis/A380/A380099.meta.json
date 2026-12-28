@@ -1,5 +1,5 @@
 {
-  "description": "a(n) is the n-digit numerator of the fraction h/k with h and k coprime positive integers at which abs((h/k)^4-Pi) is minimal.",
+  "description": "a(n) is the n-digit numerator of the fraction h/k with h and k coprime positive integers at which abs((h/k)^4-Pi) is minimum.",
   "id": "A380099",
   "mentions": [
     "A000796",

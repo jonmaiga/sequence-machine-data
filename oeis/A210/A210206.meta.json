@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of 1s in a Hadamard matrix of order 4n.",
+  "description": "Maximum number of 1s in a Hadamard matrix of order 4n.",
   "id": "A210206",
   "mentions": [
     "A004118"

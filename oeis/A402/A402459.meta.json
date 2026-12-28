@@ -1,0 +1,21 @@
+{
+  "description": "a(n) is the least square without digit n-1 in base n that stays square when every digit increases by 1 in base n.",
+  "id": "A402459",
+  "mentions": [
+    "A000290",
+    "A055615",
+    "A055616",
+    "A061843",
+    "A061844",
+    "A117755"
+  ],
+  "tags": [
+    "base",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 4,
+    "size": 50,
+    "source": "joeis"
+  }
+}

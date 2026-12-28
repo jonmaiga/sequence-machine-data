@@ -15,11 +15,11 @@ import Seq.B000.C019
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
-import Seq.B000.C028
 import Seq.B000.C029
-import Seq.B000.C034
-import Seq.B000.C037
+import Seq.B000.C035
+import Seq.B000.C038
 import Seq.B000.C039
+import Seq.B000.C044
 import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
@@ -29,7 +29,6 @@ import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C010
-import Seq.B001.C013
 import Seq.B001.C014
 import Seq.B001.C015
 import Seq.B002.C001
@@ -72,6 +71,7 @@ import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
+import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
@@ -85,6 +85,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
@@ -284,21 +285,6 @@ end A397705.P17072933655619010046
 
 The programs for A397706, there is no canonical definition to state claims against.
 -/
-
-/-! ## A397706.P13903763201229009685
-
-`A289522(A253413(n+1))`
--/
-
-namespace A397706.P13903763201229009685
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A289522 (A253413 (n + 1)).toNat
-
-end
-
-end A397706.P13903763201229009685
 
 /-! ## A397706.P13171864395504360359
 
@@ -2174,6 +2160,24 @@ end
 
 end A397740.P1288145361327387161
 
+/-! ## A397740.P12415428800868478205
+
+`∑[A402421(n+1)-1]`
+-/
+
+namespace A397740.P12415428800868478205
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A402421 (n + 1) - 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A397740.P12415428800868478205
+
 /-! ## A397740.P1478893524354230288
 
 `∑[n-A400110(1+n)]`
@@ -2309,20 +2313,26 @@ end
 
 end A397741.P12824446966679642790
 
-/-! ## A397741.P6672863218593360886
+/-! ## A397741.P1785101254724721822
 
-`floor(A325362(A003022(n+2))/3)`
+`eq[A161678(n+1), A284606(n+1)]`
 -/
 
-namespace A397741.P6672863218593360886
+namespace A397741.P1785101254724721822
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(A325362 (A003022 (n + 2)).toNat : ℚ) / 3⌋
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A161678 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A284606 (n + 1)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
 
 end
 
-end A397741.P6672863218593360886
+end A397741.P1785101254724721822
 
 /-!
 # A397742: Numbers k such that A008479(k) = 3.
@@ -2926,27 +2936,6 @@ def P13527867497568515655.Spec : Prop :=
 end A397754
 
 /-!
-# A397756: Numbers i and j both with m digits such that i*j = 10^m*R(i) + j, where R(x) is the digit reversal of x; j may end in 0.
-
-The programs for A397756, there is no canonical definition to state claims against.
--/
-
-/-! ## A397756.P18167527800724007802
-
-`A104393(A008932(n)-A107500(n))`
--/
-
-namespace A397756.P18167527800724007802
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A104393 (A008932 n - A107500 n).toNat
-
-end
-
-end A397756.P18167527800724007802
-
-/-!
 # A397757: Maximum length of a snake polyomino in a 6 X n rectangle.
 
 The programs for A397757, the canonical program `A397757.P7073493250673476325` is in `Seq.B000.C053`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A397757 has offset 1).
@@ -3440,21 +3429,6 @@ end A397773.P14137652924450731817
 The programs for A397775, there is no canonical definition to state claims against.
 -/
 
-/-! ## A397775.P5490120537723143301
-
-`A134558(n)-A373954(A397647(n))`
--/
-
-namespace A397775.P5490120537723143301
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A134558 n - A373954 (A397647 n).toNat
-
-end
-
-end A397775.P5490120537723143301
-
 /-! ## A397775.P14307964614430023558
 
 `A113007(A125278(n))`
@@ -3469,21 +3443,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A397775.P14307964614430023558
-
-/-! ## A397775.P816532807705608918
-
-`A265519(A134558(n))`
--/
-
-namespace A397775.P816532807705608918
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A265519 (A134558 n).toNat
-
-end
-
-end A397775.P816532807705608918
 
 /-!
 # A397776: Main diagonal of the array A397775.
@@ -3612,21 +3571,6 @@ end A397776.P11555360757868988840
 
 The programs for A397777, there is no canonical definition to state claims against.
 -/
-
-/-! ## A397777.P13850190860704413585
-
-`A324689(A017920(n))`
--/
-
-namespace A397777.P13850190860704413585
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A324689 (A017920 n).toNat
-
-end
-
-end A397777.P13850190860704413585
 
 /-! ## A397777.P2036945007143584262
 
@@ -4289,6 +4233,21 @@ end
 
 end A397790.P15831260253682023213
 
+/-! ## A397790.P7969422461676228496
+
+`A176970(A294364(n))`
+-/
+
+namespace A397790.P7969422461676228496
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A176970 (A294364 n).toNat
+
+end
+
+end A397790.P7969422461676228496
+
 /-!
 # A397791: Numbers k with the property that for every two Dirichlet characters chi and chi' modulo k with ker(chi) = ker(chi'), we have chi = chi' or chi^(-1) = chi'.
 
@@ -4336,27 +4295,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A397791.P12709397108215582947
-
-/-! ## A397791.P11421495527442218681
-
-`lt[A327472(n), A184641(n)]`
--/
-
-namespace A397791.P11421495527442218681
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A327472 n
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A184641 n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
-
-end
-
-end A397791.P11421495527442218681
 
 /-! ## A397791.P3255317130300475039
 
@@ -4598,21 +4536,6 @@ end
 
 end A397794.P5935985588407894504
 
-/-! ## A397794.P11877279596505146225
-
-`A007088(n)%A107931(A013680(n))`
--/
-
-namespace A397794.P11877279596505146225
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A007088 n) (A107931 (A013680 n).toNat)
-
-end
-
-end A397794.P11877279596505146225
-
 /-!
 # A397797: Number of free ouroboros polyknights with 2*n cells.
 
@@ -4708,4 +4631,25 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A397798.P1808435920122376587
+
+/-! ## A397798.P10370607869805185133
+
+`eq[A010125(n), A306149(n)]`
+-/
+
+namespace A397798.P10370607869805185133
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A010125 n
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A306149 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
+
+end
+
+end A397798.P10370607869805185133
 

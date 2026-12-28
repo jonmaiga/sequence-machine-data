@@ -1,5 +1,5 @@
 {
-  "description": "O.g.f. satisfies: A(x) = Sum_{n>=0} (n-1)^n * x^n * A(n*x)^n/n! * exp(-(n-1)*A(n*x)).",
+  "description": "O.g.f. satisfies: A(x) = Sum_{n>=0} (n-1)^n * x^n * A(n*x)^n/n! * exp(-(n-1)*x*A(n*x)).",
   "id": "A221409",
   "mentions": [
     "A193363",
@@ -15,6 +15,6 @@
   "terms": {
     "offset": 0,
     "size": 20,
-    "source": "oeis-entry"
+    "source": "joeis"
   }
 }

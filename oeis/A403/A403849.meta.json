@@ -1,0 +1,21 @@
+{
+  "description": "Number of coreful triperfect numbers (A364990) not exceeding 10^n.",
+  "id": "A403849",
+  "mentions": [
+    "A005820",
+    "A008683",
+    "A064549",
+    "A307961",
+    "A364990",
+    "A403852"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 4,
+    "size": 22,
+    "source": "oeis-entry"
+  }
+}

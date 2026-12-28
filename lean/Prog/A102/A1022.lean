@@ -38,10 +38,9 @@ import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
-import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C048
-import Seq.B000.C051
+import Seq.B000.C052
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -1449,21 +1448,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A102210.P9414148268614263292
-
-/-! ## A102210.P11919877095779432576
-
-`A353836(A353836(n)+A084783(n+2))`
--/
-
-namespace A102210.P11919877095779432576
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A353836 (A353836 n + A084783 (n + 2)).toNat
-
-end
-
-end A102210.P11919877095779432576
 
 /-!
 # A102211: Numbers k with A102210(k) = 0.
@@ -3916,42 +3900,6 @@ end
 
 end A102231.P13596393481426393955
 
-/-! ## A102231.P5187743900293532488
-
-`record[A053616(n)*A102230(n)]`
--/
-
-namespace A102231.P5187743900293532488
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A053616 n * A102230 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A102231.P5187743900293532488
-
-/-! ## A102231.P8422929957190903731
-
-`record[A083856(n)*A102230(n)]`
--/
-
-namespace A102231.P8422929957190903731
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A083856 n * A102230 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A102231.P8422929957190903731
-
 /-! ## A102231.P5050684916708611303
 
 `record[A102230(n)*A180662(n)]`
@@ -4392,27 +4340,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A102235.P13516247578250834487
-
-/-! ## A102235.P9682825320157785212
-
-`lt[A042617(A329198(n)), A356230(2*(n+1))]`
--/
-
-namespace A102235.P9682825320157785212
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A042617 (A329198 n).toNat
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A356230 (2 * (n + 1))
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
-
-end
-
-end A102235.P9682825320157785212
 
 /-!
 # A102236: Slowest increasing sequence such that a(n) has a copy of itself in a(n+a(n)), with a(0)=0 and a(1)=1.

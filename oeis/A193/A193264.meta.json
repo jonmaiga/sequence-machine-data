@@ -1,5 +1,5 @@
 {
-  "description": "E.g.f. A(x) satisfies: A(A(A(x))) = 2*x*A'(x) - A(x), where A(x) = Sum_{n>=1} a(n)*x^n, with a(1)=1, a(2)=2.",
+  "description": "E.g.f. A(x) satisfies: A(A(A(x))) = 2*x*A'(x) - A(x), where A(x) = Sum_{n>=1} a(n)*x^n/n!, with a(1)=1, a(2)=2.",
   "id": "A193264",
   "mentions": [
     "A179420",

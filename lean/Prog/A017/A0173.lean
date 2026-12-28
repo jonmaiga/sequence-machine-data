@@ -14,15 +14,15 @@ import Seq.B000.C017
 import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
+import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
+import Seq.B000.C031
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C038
-import Seq.B000.C041
 import Seq.B000.C042
-import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
@@ -16940,6 +16940,33 @@ theorem P4845525901538756931.correct : P4845525901538756931.Spec := by
 
 end A017343
 
+/-! ## A017343.P13434622262631373324
+
+`A016861(2*n+1)*A017342(n)`
+-/
+
+namespace A017343.P13434622262631373324
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A016861 (2 * n + 1) * A017342 n
+
+end
+
+end A017343.P13434622262631373324
+
+namespace A017343
+
+/-- `A016861(2*n+1)*A017342(n)` -/
+def P13434622262631373324.Spec : Prop :=
+  ∀ n, P13434622262631373324.a n = A017343 n
+
+/-- Found by the tactic `unfold_references`. -/
+theorem P13434622262631373324.correct : P13434622262631373324.Spec := by
+  sequence_tactic Tactics.unfold_references [A017343] [A017343.P13434622262631373324.a, A017343.P9364266596751166510.a] [A016861, A016861.P12760207785627616280.a, A017342, A017342.P11433131424691020703.a] {features := []}
+
+end A017343
+
 /-!
 # A017344: a(n) = (10*n + 6)^4.
 
@@ -26547,6 +26574,33 @@ def P15706503821948753601.Spec : Prop :=
 /-- Found by the tactic `unfold_references`. -/
 theorem P15706503821948753601.correct : P15706503821948753601.Spec := by
   sequence_tactic Tactics.unfold_references [A017367] [A017367.P15706503821948753601.a, A017367.P16209840253877747607.a] [A016897, A016897.P9287350145607759688.a, A017366, A017366.P9177302132677222391.a] {features := []}
+
+end A017367
+
+/-! ## A017367.P9843934272522872052
+
+`A017372(n)/(A017365(n)*A017368(n))`
+-/
+
+namespace A017367.P9843934272522872052
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A017372 n : ℚ) / (A017365 n * A017368 n : ℚ)
+
+end
+
+end A017367.P9843934272522872052
+
+namespace A017367
+
+/-- `A017372(n)/(A017365(n)*A017368(n))` -/
+def P9843934272522872052.Spec : Prop :=
+  ∀ n, P9843934272522872052.a n = (A017367 n : ℚ)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P9843934272522872052.correct : P9843934272522872052.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A017367] [A017367.P9843934272522872052.a, A017367.P16209840253877747607.a] [A017365, A017365.P3452265278948084008.a, A017368, A017368.P4618921898896536041.a, A017372, A017372.P11434467655764517889.a]
 
 end A017367
 

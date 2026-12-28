@@ -1,0 +1,21 @@
+{
+  "description": "Decimal expansion of the unique root in (0,1) of x*arctanh(x) = 1.",
+  "id": "A399992",
+  "mentions": [
+    "A033259",
+    "A085984",
+    "A248916",
+    "A253545",
+    "A392715"
+  ],
+  "tags": [
+    "cons",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 105,
+    "source": "joeis"
+  }
+}

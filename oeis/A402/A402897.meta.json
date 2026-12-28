@@ -1,0 +1,18 @@
+{
+  "description": "Smallest k such that row k of triangle A402788 contains n.",
+  "id": "A402897",
+  "mentions": [
+    "A400000",
+    "A402788",
+    "A402947"
+  ],
+  "tags": [
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 12,
+    "source": "oeis-entry"
+  }
+}

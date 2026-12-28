@@ -16,7 +16,6 @@ import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
-import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
@@ -48,6 +47,7 @@ import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C049
+import Seq.B000.C050
 import Seq.B000.C051
 import Seq.B000.C052
 import Seq.B000.C053
@@ -76,8 +76,8 @@ import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B004.C000
 import Seq.B004.C001
-import Seq.B004.C002
 import Seq.B004.C003
+import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C002
 import Seq.B006.C000
@@ -102,7 +102,6 @@ import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
-import Seq.Opaque.C020
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
@@ -221,26 +220,26 @@ def P9703258747687182914.Spec : Prop :=
 
 end A033500
 
-/-! ## A033500.P13712277997636686606
+/-! ## A033500.P10261927661673102930
 
-`A342524(A342492(n))+A191894(n+1)`
+`A093697(A033498(n+1))`
 -/
 
-namespace A033500.P13712277997636686606
+namespace A033500.P10261927661673102930
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A342524 (A342492 n).toNat + A191894 (n + 1)
+  A093697 (A033498 (n + 1)).toNat
 
 end
 
-end A033500.P13712277997636686606
+end A033500.P10261927661673102930
 
 namespace A033500
 
-/-- `A342524(A342492(n))+A191894(n+1)` -/
-def P13712277997636686606.Spec : Prop :=
-  ∀ n, P13712277997636686606.a n = A033500 (n + 1)
+/-- `A093697(A033498(n+1))` -/
+def P10261927661673102930.Spec : Prop :=
+  ∀ n, P10261927661673102930.a n = A033500 (n + 1)
 
 end A033500
 
@@ -354,6 +353,21 @@ end A033501.P9302444905463514300
 
 The programs for A033502, there is no canonical definition to state claims against.
 -/
+
+/-! ## A033502.P252254971738744914
+
+`A137702(n+2)*A174734(n+2)*A180025(n+2)`
+-/
+
+namespace A033502.P252254971738744914
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A137702 (n + 2) * A174734 (n + 2) * A180025 (n + 2)
+
+end
+
+end A033502.P252254971738744914
 
 /-! ## A033502.P15434413484993165739
 
@@ -1179,6 +1193,29 @@ def P3009692558281367511.Spec : Prop :=
 
 end A033504
 
+/-! ## A033504.P8256064757801947191
+
+`(n+1)*A058622(A005843(n+1))`
+-/
+
+namespace A033504.P8256064757801947191
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (n + 1 : ℤ) * A058622 (A005843 (n + 1)).toNat
+
+end
+
+end A033504.P8256064757801947191
+
+namespace A033504
+
+/-- `(n+1)*A058622(A005843(n+1))` -/
+def P8256064757801947191.Spec : Prop :=
+  ∀ n, P8256064757801947191.a n = A033504 n
+
+end A033504
+
 /-! ## A033504.P1643429122298737507
 
 `A100511(n+1)-2*A002457(n)`
@@ -1337,29 +1374,6 @@ namespace A033504
 /-- `2*(A002697(n+1)-A002457(n)/2)` -/
 def P8131076233075092603.Spec : Prop :=
   ∀ n, P8131076233075092603.a n = (A033504 n : ℚ)
-
-end A033504
-
-/-! ## A033504.P10139656945298089247
-
-`A328000(2*n+1)-A002457(n)`
--/
-
-namespace A033504.P10139656945298089247
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A328000 (2 * n + 1) - A002457 n
-
-end
-
-end A033504.P10139656945298089247
-
-namespace A033504
-
-/-- `A328000(2*n+1)-A002457(n)` -/
-def P10139656945298089247.Spec : Prop :=
-  ∀ n, P10139656945298089247.a n = A033504 n
 
 end A033504
 
@@ -5923,20 +5937,35 @@ end
 
 end A033552.P7995402700174673100
 
-/-! ## A033552.P6425926823408353878
+/-! ## A033552.P7784964477278625677
 
-`A204330(A052337(n+1))`
+`A127321(A096590(n+1))`
 -/
 
-namespace A033552.P6425926823408353878
+namespace A033552.P7784964477278625677
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A204330 (A052337 (n + 1)).toNat
+  A127321 (A096590 (n + 1)).toNat
 
 end
 
-end A033552.P6425926823408353878
+end A033552.P7784964477278625677
+
+/-! ## A033552.P3055227964236399656
+
+`A389975(A400451(n+2))`
+-/
+
+namespace A033552.P3055227964236399656
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A389975 (A400451 (n + 2)).toNat
+
+end
+
+end A033552.P3055227964236399656
 
 /-!
 # A033553: 3-Knödel numbers or D-numbers: numbers m > 3 such that m | k^(m-2)-k for all k with gcd(k, m) = 1.
@@ -21056,39 +21085,6 @@ end A033597
 
 The programs for A033599, there is no canonical definition to state claims against.
 -/
-
-/-! ## A033599.P15550939128077303505
-
-`∑[A184161(A003173(n+1))]`
--/
-
-namespace A033599.P15550939128077303505
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A184161 (A003173 (n + 1)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A033599.P15550939128077303505
-
-/-! ## A033599.P10200657288408556882
-
-`A008015(n)-A124763(A008028(n))`
--/
-
-namespace A033599.P10200657288408556882
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008015 n - A124763 (A008028 n).toNat
-
-end
-
-end A033599.P10200657288408556882
 
 /-! ## A033599.P18032286347538797520
 

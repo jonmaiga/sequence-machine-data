@@ -1,7 +1,10 @@
 {
   "description": "Decimal expansion of Pi^(1/e).",
   "id": "A205294",
-  "mentions": [],
+  "mentions": [
+    "A000796",
+    "A001113"
+  ],
   "tags": [
     "cons",
     "nonn"

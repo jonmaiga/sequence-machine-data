@@ -1,5 +1,5 @@
 {
-  "description": "A087705/5.",
+  "description": "a(n) = A087705(n) / 5.",
   "id": "A087706",
   "mentions": [
     "A087705"
@@ -10,6 +10,6 @@
   "terms": {
     "offset": 2,
     "size": 59,
-    "source": "oeis-entry"
+    "source": "joeis"
   }
 }

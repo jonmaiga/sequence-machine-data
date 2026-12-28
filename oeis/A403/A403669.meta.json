@@ -1,0 +1,23 @@
+{
+  "description": "Carmichael numbers divisible by 15.",
+  "id": "A403669",
+  "mentions": [
+    "A000010",
+    "A002997",
+    "A003277",
+    "A008597",
+    "A258801",
+    "A355305",
+    "A398954",
+    "A403672"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 17,
+    "source": "oeis-bfile"
+  }
+}

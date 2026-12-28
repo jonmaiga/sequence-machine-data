@@ -1,0 +1,22 @@
+{
+  "description": "Number of orbits of nonzero vectors in (nonnegative integers)^4 under coordinate permutation (S_4) whose orbit sum is (n, n, n, n).",
+  "id": "A402434",
+  "mentions": [
+    "A001400",
+    "A005986",
+    "A144677",
+    "A397811",
+    "A400544",
+    "A400564"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 70,
+    "source": "oeis-bfile"
+  }
+}

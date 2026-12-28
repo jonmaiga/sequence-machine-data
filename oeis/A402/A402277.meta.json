@@ -8,12 +8,11 @@
   ],
   "tags": [
     "hard",
-    "more",
     "nonn"
   ],
   "terms": {
     "offset": 0,
-    "size": 13,
+    "size": 26,
     "source": "oeis-entry"
   }
 }

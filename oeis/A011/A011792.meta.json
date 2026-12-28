@@ -1,7 +1,8 @@
 {
-  "description": "Number of directed animals on a certain lattice.",
+  "description": "Number of directed animals of size n+1 with source (0,0) on the lattice L_6 (arcs from (i,j) to (i+k,j+1), k = 0..5) that lie in the half-plane 2*i <= 5*j.",
   "id": "A011792",
   "mentions": [
+    "A001006",
     "A011789",
     "A011790",
     "A011791",
@@ -10,13 +11,11 @@
   "tags": [
     "formulas",
     "more",
-    "nonn",
-    "obsc",
-    "unkn"
+    "nonn"
   ],
   "terms": {
     "offset": 0,
-    "size": 8,
+    "size": 13,
     "source": "joeis"
   }
 }

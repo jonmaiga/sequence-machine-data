@@ -1,0 +1,19 @@
+{
+  "description": "Orders k for which the leftmost cup fires when marbles at the reduced fractions in (0,1] of denominator at most k are stabilized by chip-firing in the same number of equal-width cups with reflecting ends.",
+  "id": "A403050",
+  "mentions": [
+    "A000010",
+    "A002088",
+    "A005728",
+    "A403051"
+  ],
+  "tags": [
+    "nonn",
+    "unreviewed"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 45,
+    "source": "oeis-bfile"
+  }
+}

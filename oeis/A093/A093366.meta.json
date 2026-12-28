@@ -5,16 +5,19 @@
     "A000404",
     "A005115",
     "A093364",
-    "A093365"
+    "A093365",
+    "A398604",
+    "A403458",
+    "A403460"
   ],
   "tags": [
+    "formulas",
     "hard",
-    "more",
     "nonn"
   ],
   "terms": {
     "offset": 1,
-    "size": 37,
+    "size": 43,
     "source": "oeis-entry"
   }
 }

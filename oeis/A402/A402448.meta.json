@@ -1,0 +1,22 @@
+{
+  "description": "Decimal expansion of Pi*sqrt(10).",
+  "id": "A402448",
+  "mentions": [
+    "A000796",
+    "A002388",
+    "A010467",
+    "A063448",
+    "A331859",
+    "A400031"
+  ],
+  "tags": [
+    "cons",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 88,
+    "source": "joeis"
+  }
+}

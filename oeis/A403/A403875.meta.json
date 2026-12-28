@@ -1,0 +1,20 @@
+{
+  "description": "Expansion of H(x)*H(x^4), where H(x) = Product_{k>=0} 1/((1 - x^(5*k+2))*(1 - x^(5*k+3))) is the Rogers-Ramanujan function.",
+  "id": "A403875",
+  "mentions": [
+    "A000122",
+    "A001622",
+    "A003106",
+    "A003114",
+    "A403874"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 58,
+    "source": "oeis-bfile"
+  }
+}

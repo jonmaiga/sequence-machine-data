@@ -21,9 +21,8 @@ import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
-import Seq.B000.C044
 import Seq.B000.C046
-import Seq.B000.C048
+import Seq.B000.C049
 import Seq.B001.C000
 import Seq.B001.C002
 import Seq.B001.C003
@@ -38,7 +37,6 @@ import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C004
-import Seq.B002.C006
 import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C001
@@ -55,7 +53,6 @@ import Seq.B008.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
-import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C005
@@ -77,7 +74,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.offset_window_closers
 
@@ -1151,21 +1147,6 @@ end
 
 end A010345.P7572567128462476483
 
-/-! ## A010345.P5003608103385678406
-
-`A257347(A124430(n+1))`
--/
-
-namespace A010345.P5003608103385678406
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A257347 (A124430 (n + 1)).toNat
-
-end
-
-end A010345.P5003608103385678406
-
 /-!
 # A010346: Base-5 Armstrong or narcissistic numbers (written in base 10).
 
@@ -1246,19 +1227,19 @@ end
 
 end A010346.P6298353319745818632
 
-/-! ## A010346.P4145112801598167695
+/-! ## A010346.P2960689045551542799
 
-`∩[A045540(n+1), A162222(n+1)]`
+`∩[A162222(n+1), A320230(n+1)]`
 -/
 
-namespace A010346.P4145112801598167695
+namespace A010346.P2960689045551542799
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A045540 (n + 1)
+  A162222 (n + 1)
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A162222 (n + 1)
+  A320230 (n + 1)
 
 open Classical in
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
@@ -1266,7 +1247,7 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A010346.P4145112801598167695
+end A010346.P2960689045551542799
 
 /-!
 # A010347: Base-6 Armstrong or narcissistic numbers, written in base 6.
@@ -1664,24 +1645,6 @@ end
 
 end A010352.P4948559993698082699
 
-/-! ## A010352.P13168496899044528
-
-`C(1+record[A394038(n)], n)`
--/
-
-namespace A010352.P13168496899044528
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A394038 n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.choose (1 + f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)).toNat n
-
-end
-
-end A010352.P13168496899044528
-
 /-! ## A010352.P3767639572784799730
 
 `C(∑[A141323(3*n+2)], n)`
@@ -1735,6 +1698,27 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A010352.P9911109440553772823
+
+/-! ## A010352.P7555146735032378096
+
+`eq[A239616(n+1), A306311(n+1)]`
+-/
+
+namespace A010352.P7555146735032378096
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A239616 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A306311 (n + 1)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
+
+end
+
+end A010352.P7555146735032378096
 
 /-!
 # A010353: Base-9 Armstrong or narcissistic numbers (written in base 10).
@@ -2297,21 +2281,6 @@ end
 
 end A010361.P16710276921630668555
 
-/-! ## A010361.P1065631185396010900
-
-`A010363(n+1)-A277194(A060050(n+3))`
--/
-
-namespace A010361.P1065631185396010900
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A010363 (n + 1) - A277194 (A060050 (n + 3)).toNat
-
-end
-
-end A010361.P1065631185396010900
-
 /-!
 # A010362: Class B multi-edge stars with n edges and 2 odd unlabeled roots.
 
@@ -2452,21 +2421,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A010363.P16579703323117729907
-
-/-! ## A010363.P7967258061992797032
-
-`A277194(A060050(n+3))+A010361(n+1)`
--/
-
-namespace A010363.P7967258061992797032
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A277194 (A060050 (n + 3)).toNat + A010361 (n + 1)
-
-end
-
-end A010363.P7967258061992797032
 
 /-! ## A010363.P1406872926535708071
 
@@ -3696,6 +3650,21 @@ end
 
 end A010391.P15227406443297725664
 
+/-! ## A010391.P4206834585308832129
+
+`A010419(A005496(n))`
+-/
+
+namespace A010391.P4206834585308832129
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A010419 (A005496 n).toNat
+
+end
+
+end A010391.P4206834585308832129
+
 /-!
 # A010392: Squares mod 31.
 
@@ -3759,26 +3728,35 @@ end
 
 end A010392.P2005145866989118785
 
-/-! ## A010392.P15700154953277177770
+/-! ## A010392.P13934340643214142647
 
-`eq[A011606(n), A165586(n)]`
+`A010423(A005555(n))`
 -/
 
-namespace A010392.P15700154953277177770
+namespace A010392.P13934340643214142647
 noncomputable section
 
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A011606 n
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A165586 n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A010423 (A005555 n).toNat
 
 end
 
-end A010392.P15700154953277177770
+end A010392.P13934340643214142647
+
+/-! ## A010392.P15181875418908993927
+
+`A004178(A010423(n+1))`
+-/
+
+namespace A010392.P15181875418908993927
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004178 (A010423 (n + 1)).toNat
+
+end
+
+end A010392.P15181875418908993927
 
 /-!
 # A010394: Squares mod 33.
@@ -3870,6 +3848,27 @@ end
 
 end A010394.P6504329364219002753
 
+/-! ## A010394.P17604676892209350754
+
+`eq[A070656(n), A106620(n)]`
+-/
+
+namespace A010394.P17604676892209350754
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A070656 n
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A106620 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
+
+end
+
+end A010394.P17604676892209350754
+
 /-!
 # A010395: Squares mod 34.
 
@@ -3947,26 +3946,35 @@ end
 
 end A010395.P8882725360101397422
 
-/-! ## A010395.P7342107816737594510
+/-! ## A010395.P16314826157198244072
 
-`eq[A165471(n), A168185(n)]`
+`A136805(A291769(n))`
 -/
 
-namespace A010395.P7342107816737594510
+namespace A010395.P16314826157198244072
 noncomputable section
 
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A165471 n
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A168185 n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A136805 (A291769 n).toNat
 
 end
 
-end A010395.P7342107816737594510
+end A010395.P16314826157198244072
+
+/-! ## A010395.P17935647638471389727
+
+`A154470(A136805(n+1))`
+-/
+
+namespace A010395.P17935647638471389727
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A154470 (A136805 (n + 1)).toNat
+
+end
+
+end A010395.P17935647638471389727
 
 /-!
 # A010398: Squares mod 37.
@@ -4031,26 +4039,35 @@ end
 
 end A010398.P916171710382005629
 
-/-! ## A010398.P17662277525625841825
+/-! ## A010398.P10535958444722803217
 
-`eq[A011589(n), A294619(n)]`
+`A010435(A291769(n))`
 -/
 
-namespace A010398.P17662277525625841825
+namespace A010398.P10535958444722803217
 noncomputable section
 
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A011589 n
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A294619 n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A010435 (A291769 n).toNat
 
 end
 
-end A010398.P17662277525625841825
+end A010398.P10535958444722803217
+
+/-! ## A010398.P742013634295078700
+
+`A106620(A010435(n+1))`
+-/
+
+namespace A010398.P742013634295078700
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A106620 (A010435 (n + 1)).toNat
+
+end
+
+end A010398.P742013634295078700
 
 /-!
 # A010399: Squares mod 38.

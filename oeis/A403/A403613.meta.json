@@ -1,0 +1,17 @@
+{
+  "description": "a(n) is the sum of the cell labels of a hexagon with a side consisting of n cells in a zigzag numbering of a 120-degree sector of a hexagonal lattice.",
+  "id": "A403613",
+  "mentions": [
+    "A003215"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 34,
+    "source": "oeis-bfile"
+  }
+}

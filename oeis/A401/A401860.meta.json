@@ -1,0 +1,18 @@
+{
+  "description": "a(n) is the least k>0 such that either n+k is a square and n*k is a triangular number, or n*k is a square and n+k is a triangular number, a(n)=-1 if no such k exists.",
+  "id": "A401860",
+  "mentions": [
+    "A000217",
+    "A000290",
+    "A006454",
+    "A402168"
+  ],
+  "tags": [
+    "sign"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 58,
+    "source": "oeis-entry"
+  }
+}

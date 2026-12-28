@@ -1,0 +1,21 @@
+{
+  "description": "Decimal expansion of the mean number of divisors of a partial quotient in the continued fraction expansion of almost every real number.",
+  "id": "A402976",
+  "mentions": [
+    "A000005",
+    "A001203",
+    "A002210",
+    "A087491",
+    "A340533"
+  ],
+  "tags": [
+    "cons",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 101,
+    "source": "oeis-bfile"
+  }
+}

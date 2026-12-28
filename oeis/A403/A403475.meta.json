@@ -1,0 +1,18 @@
+{
+  "description": "Expansion of (Sum_{k>=0} binomial(2*k,k)^4 * x^k)^(1/8).",
+  "id": "A403475",
+  "mentions": [
+    "A186284",
+    "A186420",
+    "A403424"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 15,
+    "source": "joeis"
+  }
+}

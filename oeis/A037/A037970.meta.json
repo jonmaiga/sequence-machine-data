@@ -1,8 +1,9 @@
 {
-  "description": "Numbers whose maximal base-2 run length is 3.",
+  "description": "Numbers whose maximum base-2 run length is 3.",
   "id": "A037970",
   "mentions": [
     "A007088",
+    "A043276",
     "A136037"
   ],
   "tags": [

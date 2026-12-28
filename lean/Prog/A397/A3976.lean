@@ -18,13 +18,13 @@ import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
-import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C032
-import Seq.B000.C038
+import Seq.B000.C039
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C044
+import Seq.B000.C045
 import Seq.B000.C049
 import Seq.B000.C053
 import Seq.B001.C000
@@ -40,7 +40,6 @@ import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
-import Seq.B001.C014
 import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
@@ -64,8 +63,8 @@ import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B005.C003
 import Seq.B006.C000
-import Seq.B006.C001
 import Seq.B006.C002
+import Seq.B007.C001
 import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
@@ -78,7 +77,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C011
-import Seq.Opaque.C013
+import Seq.Opaque.C012
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -2225,21 +2224,6 @@ end A397628
 The programs for A397629, there is no canonical definition to state claims against.
 -/
 
-/-! ## A397629.P9909517561588138913
-
-`A079645(n+3)%A340386(2*n+5)`
--/
-
-namespace A397629.P9909517561588138913
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A079645 (n + 3)) (A340386 (2 * n + 5))
-
-end
-
-end A397629.P9909517561588138913
-
 /-! ## A397629.P18418697114637449776
 
 `A079645(n+3)%A263106(A112033(n))`
@@ -2604,21 +2588,6 @@ end
 
 end A397644.P14964842180159203941
 
-/-! ## A397644.P8101066943110841468
-
-`A208246(n+1)+A327126(2*n+1)%3`
--/
-
-namespace A397644.P8101066943110841468
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A208246 (n + 1) + Int.tmod (A327126 (2 * n + 1)) 3
-
-end
-
-end A397644.P8101066943110841468
-
 /-! ## A397644.P11942610695363651092
 
 `A225485(2*(n+1))%A001222(A322440(2*n+3))`
@@ -2649,20 +2618,35 @@ end
 
 end A397644.P11784187271950314195
 
-/-! ## A397644.P10654779512316786566
+/-! ## A397644.P11313827166904161844
 
-`A175599(A014847(n+1))`
+`A073779(A041893(n))`
 -/
 
-namespace A397644.P10654779512316786566
+namespace A397644.P11313827166904161844
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A175599 (A014847 (n + 1)).toNat
+  A073779 (A041893 n).toNat
 
 end
 
-end A397644.P10654779512316786566
+end A397644.P11313827166904161844
+
+/-! ## A397644.P9131494309866677942
+
+`A005090(A153732(n))`
+-/
+
+namespace A397644.P9131494309866677942
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A005090 (A153732 n).toNat
+
+end
+
+end A397644.P9131494309866677942
 
 /-!
 # A397645: Multiplicative with a(p^e) = (e+1)*(e+2)*(5*e+3)/6.
@@ -4284,6 +4268,87 @@ def P12799756334316103349.Spec : Prop :=
   ∀ n, P12799756334316103349.a n = A397691 (n + 1)
 
 end A397691
+
+/-!
+# A397692: Irregular three-dimensional array of doubling exponents from A401638, with columns indexed by integer partitions.
+
+The programs for A397692, there is no canonical definition to state claims against.
+-/
+
+/-! ## A397692.P3722983237240060044
+
+`A391067(A364297(n+1))`
+-/
+
+namespace A397692.P3722983237240060044
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A391067 (A364297 (n + 1)).toNat
+
+end
+
+end A397692.P3722983237240060044
+
+/-! ## A397692.P340523317004604707
+
+`A206441(A390033(n+1))`
+-/
+
+namespace A397692.P340523317004604707
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A206441 (A390033 (n + 1)).toNat
+
+end
+
+end A397692.P340523317004604707
+
+/-! ## A397692.P10998901994396805979
+
+`A363228(A065935(n+1))`
+-/
+
+namespace A397692.P10998901994396805979
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A363228 (A065935 (n + 1)).toNat
+
+end
+
+end A397692.P10998901994396805979
+
+/-! ## A397692.P18001581873835095758
+
+`A257993(A328282(n+2))`
+-/
+
+namespace A397692.P18001581873835095758
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A257993 (A328282 (n + 2)).toNat
+
+end
+
+end A397692.P18001581873835095758
+
+/-! ## A397692.P17335808131329405628
+
+`A365805(A099035(n+1))`
+-/
+
+namespace A397692.P17335808131329405628
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A365805 (A099035 (n + 1)).toNat
+
+end
+
+end A397692.P17335808131329405628
 
 /-!
 # A397694: Residues of decimal digits mod 3, with 0 represented by 3.

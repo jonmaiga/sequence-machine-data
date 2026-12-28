@@ -1,9 +1,10 @@
 {
-  "description": "Numbers whose maximal base-8 run length is 2.",
+  "description": "Numbers whose maximum base-8 run length is 2.",
   "id": "A037993",
   "mentions": [
     "A007094",
-    "A043094"
+    "A043094",
+    "A043282"
   ],
   "tags": [
     "base",
@@ -11,7 +12,7 @@
   ],
   "terms": {
     "offset": 1,
-    "size": 50,
+    "size": 56,
     "source": "oeis-bfile"
   }
 }

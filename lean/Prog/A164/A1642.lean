@@ -28,6 +28,7 @@ import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
+import Seq.B000.C031
 import Seq.B000.C034
 import Seq.B000.C036
 import Seq.B000.C038
@@ -50,6 +51,7 @@ import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C013
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -68,6 +70,7 @@ import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
 import Seq.B004.C003
+import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
@@ -76,7 +79,7 @@ import Seq.B006.C001
 import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
-import Seq.B008.C000
+import Seq.B008.C001
 import Seq.B009.C000
 import Seq.B010.C000
 import Seq.B011.C000
@@ -104,6 +107,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -281,6 +285,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A164201.P18034499767880124653
+
+/-! ## A164201.P9775885924772675766
+
+`A109680(A164234(n))`
+-/
+
+namespace A164201.P9775885924772675766
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A109680 (A164234 n).toNat
+
+end
+
+end A164201.P9775885924772675766
 
 /-!
 # A164202: Number of binary strings of length n with equal numbers of 00001 and 01110 substrings.
@@ -638,6 +657,21 @@ end
 
 end A164206.P3846251552626647255
 
+/-! ## A164206.P11783660928694309453
+
+`A175542(A164261(n))`
+-/
+
+namespace A164206.P11783660928694309453
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A175542 (A164261 n).toNat
+
+end
+
+end A164206.P11783660928694309453
+
 /-!
 # A164207: Number of binary strings of length n with equal numbers of 00001 and 10101 substrings.
 
@@ -677,6 +711,36 @@ end
 
 end A164207.P18353181791681822381
 
+/-! ## A164207.P9932352830786457796
+
+`A085701(A164252(n))`
+-/
+
+namespace A164207.P9932352830786457796
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A085701 (A164252 n).toNat
+
+end
+
+end A164207.P9932352830786457796
+
+/-! ## A164207.P14599591718627464001
+
+`A403191(A343657(n+1))`
+-/
+
+namespace A164207.P14599591718627464001
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A403191 (A343657 (n + 1)).toNat
+
+end
+
+end A164207.P14599591718627464001
+
 /-!
 # A164208: Number of binary strings of length n with equal numbers of 00001 and 11000 substrings.
 
@@ -697,6 +761,51 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A164208.P16809242816669116505
+
+/-! ## A164208.P12886735381970739812
+
+`A175542(A164248(n))`
+-/
+
+namespace A164208.P12886735381970739812
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A175542 (A164248 n).toNat
+
+end
+
+end A164208.P12886735381970739812
+
+/-! ## A164208.P15025284058962135299
+
+`A085701(A164224(n))`
+-/
+
+namespace A164208.P15025284058962135299
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A085701 (A164224 n).toNat
+
+end
+
+end A164208.P15025284058962135299
+
+/-! ## A164208.P12760831477199960783
+
+`A109680(A164248(n))`
+-/
+
+namespace A164208.P12760831477199960783
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A109680 (A164248 n).toNat
+
+end
+
+end A164208.P12760831477199960783
 
 /-!
 # A164209: Number of binary strings of length n with equal numbers of 00001 and 11010 substrings.
@@ -769,6 +878,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A164210.P13977151229811135880
+
+/-! ## A164210.P2640540604691563481
+
+`A154470(A164219(n))`
+-/
+
+namespace A164210.P2640540604691563481
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A154470 (A164219 n).toNat
+
+end
+
+end A164210.P2640540604691563481
 
 /-!
 # A164211: Number of binary strings of length n with equal numbers of 00010 and 00100 substrings.
@@ -1058,42 +1182,6 @@ end
 
 end A164214.P1100603529628397541
 
-/-! ## A164214.P3587941018748874523
-
-`A325796(A129852(n)+n)`
--/
-
-namespace A164214.P3587941018748874523
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A325796 (A129852 n + (n : ℤ)).toNat
-
-end
-
-end A164214.P3587941018748874523
-
-/-! ## A164214.P7860460552712506793
-
-`A358457(∑[∑[A346503(n)]])`
--/
-
-namespace A164214.P7860460552712506793
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A346503 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A358457 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
-
-end
-
-end A164214.P7860460552712506793
-
 /-! ## A164214.P10345844682853688418
 
 `∑[A074712(A317875(n+1))]`
@@ -1111,6 +1199,36 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A164214.P10345844682853688418
+
+/-! ## A164214.P6652550484783184918
+
+`A216256(A000777(n))`
+-/
+
+namespace A164214.P6652550484783184918
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A216256 (A000777 n).toNat
+
+end
+
+end A164214.P6652550484783184918
+
+/-! ## A164214.P15749708560844562014
+
+`A212652(A096222(n))`
+-/
+
+namespace A164214.P15749708560844562014
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A212652 (A096222 n).toNat
+
+end
+
+end A164214.P15749708560844562014
 
 /-!
 # A164215: Number of binary strings of length n with equal numbers of 00010 and 01001 substrings.
@@ -1132,6 +1250,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A164215.P17564726057844203145
+
+/-! ## A164215.P18009693718755035417
+
+`A085701(A164232(n))`
+-/
+
+namespace A164215.P18009693718755035417
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A085701 (A164232 n).toNat
+
+end
+
+end A164215.P18009693718755035417
 
 /-!
 # A164216: Number of binary strings of length n with equal numbers of 00010 and 01010 substrings.
@@ -1205,20 +1338,20 @@ end
 
 end A164216.P15352887162832643995
 
-/-! ## A164216.P15927794877870596785
+/-! ## A164216.P14395616429099932221
 
-`A180601(A003945(n)+1)+A164217(n)`
+`A085701(A164249(n))`
 -/
 
-namespace A164216.P15927794877870596785
+namespace A164216.P14395616429099932221
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A180601 (A003945 n + 1).toNat + A164217 n
+  A085701 (A164249 n).toNat
 
 end
 
-end A164216.P15927794877870596785
+end A164216.P14395616429099932221
 
 /-!
 # A164218: Number of binary strings of length n with equal numbers of 00010 and 01100 substrings.
@@ -1328,21 +1461,6 @@ end A164219.P2643924088799409864
 The programs for A164220, there is no canonical definition to state claims against.
 -/
 
-/-! ## A164220.P11641008300988233500
-
-`A206499(n²+9)+A164254(n)`
--/
-
-namespace A164220.P11641008300988233500
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A206499 (n ^ 2 + 9) + A164254 n
-
-end
-
-end A164220.P11641008300988233500
-
 /-! ## A164220.P11243889144383170300
 
 `A164192(n)+A005088(A007718(n))`
@@ -1402,6 +1520,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A164220.P15148315760485999437
+
+/-! ## A164220.P11832588679123685852
+
+`A085701(A164246(n))`
+-/
+
+namespace A164220.P11832588679123685852
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A085701 (A164246 n).toNat
+
+end
+
+end A164220.P11832588679123685852
 
 /-!
 # A164221: Number of binary strings of length n with equal numbers of 00010 and 10010 substrings.
@@ -1534,6 +1667,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A164222.P9895664226887759827
+
+/-! ## A164222.P9429217091499029009
+
+`A175542(A164243(n))`
+-/
+
+namespace A164222.P9429217091499029009
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A175542 (A164243 n).toNat
+
+end
+
+end A164222.P9429217091499029009
 
 /-! ## A164222.P16867419249754821730
 
@@ -1717,45 +1865,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A164225.P6477096552259714910
-
-/-! ## A164225.P4264780998811167284
-
-`A004275(Δ[record[A255122(n)]])`
--/
-
-namespace A164225.P4264780998811167284
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A255122 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (SequenceMachineLib.nth (fun j => ∀ l < j, f2 l < f2 j) n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A004275 (f1 (n + 1) - f1 n).toNat
-
-end
-
-end A164225.P4264780998811167284
-
-/-! ## A164225.P4477767485917180094
-
-`A004277(record[A255122(n)-n])`
--/
-
-namespace A164225.P4477767485917180094
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A255122 n - (n : ℤ)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A004277 (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)).toNat
-
-end
-
-end A164225.P4477767485917180094
 
 /-!
 # A164226: Number of binary strings of length n with equal numbers of 00010 and 11011 substrings.
@@ -2039,24 +2148,6 @@ end
 
 end A164230.P17112251119069088273
 
-/-! ## A164230.P424157093434646358
-
-`record[A109964(A255122(n))]`
--/
-
-namespace A164230.P424157093434646358
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A109964 (A255122 n).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A164230.P424157093434646358
-
 /-! ## A164230.P16424593389119813892
 
 `∑[∑[A118759(A283834(n))]]`
@@ -2146,36 +2237,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A164232.P206735783571330612
-
-/-! ## A164232.P18068360754388970100
-
-`A342753(A125714(n+1))+A164196(n)`
--/
-
-namespace A164232.P18068360754388970100
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A342753 (A125714 (n + 1)).toNat + A164196 n
-
-end
-
-end A164232.P18068360754388970100
-
-/-! ## A164232.P6642335175695474302
-
-`A342753(A125714(n+1))+A164217(n)`
--/
-
-namespace A164232.P6642335175695474302
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A342753 (A125714 (n + 1)).toNat + A164217 n
-
-end
-
-end A164232.P6642335175695474302
 
 /-!
 # A164233: Number of binary strings of length n with equal numbers of 00011 and 11000 substrings.
@@ -2453,6 +2514,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A164236.P17840219909389782804
+
+/-! ## A164236.P5797270023462287622
+
+`A085701(A164259(n))`
+-/
+
+namespace A164236.P5797270023462287622
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A085701 (A164259 n).toNat
+
+end
+
+end A164236.P5797270023462287622
 
 /-!
 # A164237: Number of binary strings of length n with equal numbers of 00100 and 01010 substrings.
@@ -3184,6 +3260,21 @@ end
 
 end A164246.P15362201885150764956
 
+/-! ## A164246.P18227705228721018113
+
+`A175542(A164253(n))`
+-/
+
+namespace A164246.P18227705228721018113
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A175542 (A164253 n).toNat
+
+end
+
+end A164246.P18227705228721018113
+
 /-! ## A164246.P17090593030027360645
 
 `A095773(A099483(n+1))`
@@ -3250,21 +3341,6 @@ end
 
 end A164247.P2531860120637619593
 
-/-! ## A164247.P10583746136898621893
-
-`A206499(A056506(n))+A164254(n)`
--/
-
-namespace A164247.P10583746136898621893
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A206499 (A056506 n).toNat + A164254 n
-
-end
-
-end A164247.P10583746136898621893
-
 /-! ## A164247.P7285758239041243360
 
 `A184974(A184974(n))+A164254(n)`
@@ -3279,6 +3355,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A164247.P7285758239041243360
+
+/-! ## A164247.P2370836194951502613
+
+`A185283(A026956(n))`
+-/
+
+namespace A164247.P2370836194951502613
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A185283 (A026956 n).toNat
+
+end
+
+end A164247.P2370836194951502613
 
 /-!
 # A164248: Number of binary strings of length n with equal numbers of 00101 and 10100 substrings.
@@ -3994,21 +4085,6 @@ end
 
 end A164258.P18128145220675205026
 
-/-! ## A164258.P3171620695113927225
-
-`A358007((n+1)²)+A164264(n)`
--/
-
-namespace A164258.P3171620695113927225
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A358007 ((n + 1) ^ 2 + 53) + A164264 n
-
-end
-
-end A164258.P3171620695113927225
-
 /-!
 # A164259: Number of binary strings of length n with equal numbers of 01001 and 10010 substrings.
 
@@ -4029,21 +4105,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A164259.P15158008201843929735
-
-/-! ## A164259.P6355154964192128893
-
-`A350348(A079967(n+1))`
--/
-
-namespace A164259.P6355154964192128893
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A350348 (A079967 (n + 1)).toNat
-
-end
-
-end A164259.P6355154964192128893
 
 /-! ## A164259.P8481243084825620531
 
@@ -5112,9 +5173,9 @@ namespace A164267
 def P2786476994856555411.Spec : Prop :=
   ∀ n, P2786476994856555411.a n = A164267 n
 
-/-- Found by the tactic `window7_closers_references`. -/
+/-- Found by the tactic `keepers_merged_references`. -/
 theorem P2786476994856555411.correct : P2786476994856555411.Spec := by
-  sequence_tactic Tactics.window7_closers_references [A164267] [A164267.P2786476994856555411.a, A164267.P12083113249208818540.a] [A000045, A000045.P11838749114346432762.a]
+  sequence_tactic Tactics.keepers_merged_references [A164267] [A164267.P2786476994856555411.a, A164267.P12083113249208818540.a] [A000045, A000045.P1633355882836688186.a]
 
 end A164267
 
@@ -5243,7 +5304,7 @@ def P11215191484332133486.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P11215191484332133486.correct : P11215191484332133486.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A164267] [A164267.P11215191484332133486.a, A164267.P12083113249208818540.a] [A005207, A005207.P17970554366343461678.a, A094967, A094967.P3814088623983688805.a]
+  sequence_tactic Tactics.keepers_merged_references [A164267] [A164267.P11215191484332133486.a, A164267.P12083113249208818540.a] [A005207, A005207.P17970554366343461678.a, A094967, A094967.P2319598533744467991.a]
 
 end A164267
 
@@ -7037,6 +7098,66 @@ theorem P14704989550821384454.correct : P14704989550821384454.Spec := by
 
 end A164276
 
+/-! ## A164276.P670840804799811686
+
+`∪[A014076(n+1), A167692(n+1)]`
+-/
+
+namespace A164276.P670840804799811686
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A014076 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A167692 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A164276.P670840804799811686
+
+namespace A164276
+
+/-- `∪[A014076(n+1), A167692(n+1)]` -/
+def P670840804799811686.Spec : Prop :=
+  ∀ n, (P670840804799811686.a n : ℤ) = A164276 (n + 1)
+
+end A164276
+
+/-! ## A164276.P16055097618993872837
+
+`∩[A141468(n+1), A167707(n+1)]`
+-/
+
+namespace A164276.P16055097618993872837
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A141468 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A167707 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A164276.P16055097618993872837
+
+namespace A164276
+
+/-- `∩[A141468(n+1), A167707(n+1)]` -/
+def P16055097618993872837.Spec : Prop :=
+  ∀ n, (P16055097618993872837.a n : ℤ) = A164276 (n + 1)
+
+end A164276
+
 /-! ## A164276.P17196727842324180052
 
 `record[(n+1)%(A325142(n+1)+n)]`
@@ -7324,66 +7445,6 @@ def P17080974783512133879.Spec : Prop :=
 
 end A164276
 
-/-! ## A164276.P670840804799811686
-
-`∪[A014076(n+1), A167692(n+1)]`
--/
-
-namespace A164276.P670840804799811686
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A014076 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A167692 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A164276.P670840804799811686
-
-namespace A164276
-
-/-- `∪[A014076(n+1), A167692(n+1)]` -/
-def P670840804799811686.Spec : Prop :=
-  ∀ n, (P670840804799811686.a n : ℤ) = A164276 (n + 1)
-
-end A164276
-
-/-! ## A164276.P16055097618993872837
-
-`∩[A141468(n+1), A167707(n+1)]`
--/
-
-namespace A164276.P16055097618993872837
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A141468 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A167707 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A164276.P16055097618993872837
-
-namespace A164276
-
-/-- `∩[A141468(n+1), A167707(n+1)]` -/
-def P16055097618993872837.Spec : Prop :=
-  ∀ n, (P16055097618993872837.a n : ℤ) = A164276 (n + 1)
-
-end A164276
-
 /-! ## A164276.P6992676050147799875
 
 `∪[A167692(n+1), A197113(n+1)]`
@@ -7467,7 +7528,7 @@ end A164278
 /-!
 # A164279: Triangle of 2^n terms per row, a Petoukhov sequence generated from (3,2).
 
-The programs for A164279, the canonical program `A164279.P1036385505928145271` is in `Seq.B006.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A164279 has offset 0).
+The programs for A164279, the canonical program `A164279.P1036385505928145271` is in `Seq.B006.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A164279 has offset 0).
 
 The definition of A164279 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A088696, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -7476,7 +7537,7 @@ The definition of A164279 is `conditional`: the Lean definition is an OEIS formu
 
 `3^A000523(n+1)*(2/3)^(A088696(n+1)-1)`
 
-The canonical program, it is in `Seq.B006.C000`.
+The canonical program, it is in `Seq.B006.C001`.
 -/
 
 namespace A164279
@@ -7628,7 +7689,7 @@ end A164280.P10096581067064728494
 /-!
 # A164281: Triangle read by rows, a Petoukhov sequence (cf. A164279) generated from (1,2).
 
-The programs for A164281, the canonical program `A164281.P1689118351507972365` is in `Seq.B006.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A164281 has offset 0).
+The programs for A164281, the canonical program `A164281.P1689118351507972365` is in `Seq.B006.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A164281 has offset 0).
 
 The definition of A164281 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1023 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -7755,7 +7816,7 @@ end A164281
 
 `A011782(A088696(n+1))`
 
-The canonical program, it is in `Seq.B006.C000`.
+The canonical program, it is in `Seq.B006.C001`.
 -/
 
 namespace A164281
@@ -8634,27 +8695,6 @@ end
 
 end A164288.P1455118006544599966
 
-/-! ## A164288.P2179827581298866050
-
-`A194658(lt[A346100(n+1), A194186(n+1)])`
--/
-
-namespace A164288.P2179827581298866050
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A346100 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A194186 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A194658 (SequenceMachineLib.nth (fun j => f1 j < f2 j) n)
-
-end
-
-end A164288.P2179827581298866050
-
 /-!
 # A164289: Sequence of twin primes p where the middle term p+1 has 5 prime factors (here p+2 is the associated twin prime, not listed).
 
@@ -9105,6 +9145,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A164291.P1560491741045291102
+
+/-! ## A164291.P6296652313065567990
+
+`A007947(A068525(n+2)-1)`
+-/
+
+namespace A164291.P6296652313065567990
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007947 (A068525 (n + 2) - 1).toNat
+
+end
+
+end A164291.P6296652313065567990
 
 /-! ## A164291.P16490414200290212604
 
@@ -9649,27 +9704,6 @@ end A164292
 The programs for A164294, there is no canonical definition to state claims against.
 -/
 
-/-! ## A164294.P1946467314421874732
-
-`A168425(lt[A346100(n+1), A194186(n+1)])`
--/
-
-namespace A164294.P1946467314421874732
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A346100 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A194186 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A168425 (SequenceMachineLib.nth (fun j => f1 j < f2 j) n)
-
-end
-
-end A164294.P1946467314421874732
-
 /-! ## A164294.P11407728110983616936
 
 `A168425(lt[A060575(n²), A194186(n+1)])`
@@ -9690,27 +9724,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A164294.P11407728110983616936
-
-/-! ## A164294.P9097655028471720257
-
-`A168425(lt[A324026(n), A194186(n+1)])`
--/
-
-namespace A164294.P9097655028471720257
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A324026 n
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A194186 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A168425 (SequenceMachineLib.nth (fun j => f1 j < f2 j) n)
-
-end
-
-end A164294.P9097655028471720257
 
 /-!
 # A164295: Triangle T(n,k) read by rows: sum of the triangles A054521 and A051731.

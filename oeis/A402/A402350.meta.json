@@ -1,0 +1,17 @@
+{
+  "description": "The minimum number of trapezoids into which a regular n-gon can be divided.",
+  "id": "A402350",
+  "mentions": [
+    "A003441"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 3,
+    "size": 75,
+    "source": "joeis"
+  }
+}

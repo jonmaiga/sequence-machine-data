@@ -1,0 +1,20 @@
+{
+  "description": "a(n) = n - A403029(n).",
+  "id": "A403030",
+  "mentions": [
+    "A403029",
+    "A403031",
+    "A403032",
+    "A403033",
+    "A403034",
+    "A403035"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 2,
+    "size": 72,
+    "source": "joeis"
+  }
+}

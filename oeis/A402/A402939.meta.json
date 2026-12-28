@@ -1,0 +1,18 @@
+{
+  "description": "Numbers k such that reversing the binary digits of 3k+1 gives k.",
+  "id": "A402939",
+  "mentions": [
+    "A006370",
+    "A030101"
+  ],
+  "tags": [
+    "base",
+    "less",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 34,
+    "source": "joeis"
+  }
+}

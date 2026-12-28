@@ -1,0 +1,19 @@
+{
+  "description": "Numbers k such that lcm(A001175(k), k) divides A214300(k).",
+  "id": "A403542",
+  "mentions": [
+    "A000045",
+    "A001175",
+    "A088551",
+    "A161553",
+    "A214300"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 53,
+    "source": "joeis"
+  }
+}

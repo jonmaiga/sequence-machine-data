@@ -5,7 +5,7 @@
       "a": "Paul D. Hanna",
       "d": "2026-10-25",
       "ix": "A117253(row(n)-col(n))*3^((row(n)-col(n))*col(n))",
-      "mt": 36,
+      "mt": 231,
       "px": [
         "n",
         "row",

@@ -12,7 +12,6 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
-import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
@@ -45,6 +44,7 @@ import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
+import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C001
@@ -59,12 +59,14 @@ import Seq.B004.C003
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
+import Seq.B005.C003
 import Seq.B006.C001
 import Seq.B007.C000
 import Seq.B009.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
+import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C005
@@ -1247,6 +1249,28 @@ end A231113.P3633900546390733720
 The programs for A231114, there is no canonical definition to state claims against.
 -/
 
+/-! ## A231114.P15489177280643188041
+
+`∩[A045599(n+1), A400725(n+1)]`
+-/
+
+namespace A231114.P15489177280643188041
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A045599 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A400725 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A231114.P15489177280643188041
+
 /-! ## A231114.P800916575737785106
 
 `record[gcd(A091574(n), A106853(n))]`
@@ -1466,36 +1490,6 @@ end
 
 end A231122.P4807280662183088903
 
-/-! ## A231122.P14081828505990150691
-
-`A344606(n+1)-A318809(n+1)`
--/
-
-namespace A231122.P14081828505990150691
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A344606 (n + 1) - A318809 (n + 1)
-
-end
-
-end A231122.P14081828505990150691
-
-/-! ## A231122.P9730246642570752162
-
-`gcd(A230594(n+1), A345164(n+1))-A318809(n+1)`
--/
-
-namespace A231122.P9730246642570752162
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (Int.gcd (A230594 (n + 1)) (A345164 (n + 1)) : ℤ) - A318809 (n + 1)
-
-end
-
-end A231122.P9730246642570752162
-
 /-! ## A231122.P17847787585763316592
 
 `val(A250120(A124859(n+1))+1, 2)-1`
@@ -1525,6 +1519,36 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A231122.P2533670047380082521
+
+/-! ## A231122.P5039926001198798939
+
+`A290531(A397549(n+1))`
+-/
+
+namespace A231122.P5039926001198798939
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A290531 (A397549 (n + 1)).toNat
+
+end
+
+end A231122.P5039926001198798939
+
+/-! ## A231122.P612561559563033432
+
+`A016395(A280409(n+2))`
+-/
+
+namespace A231122.P612561559563033432
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A016395 (A280409 (n + 2)).toNat
+
+end
+
+end A231122.P612561559563033432
 
 /-!
 # A231123: Array T(n,k) read by antidiagonals: T(n,k) = sum(i=0...n, (-1)^(n+i) * C(n+i,2i) * n/(2i+1) * k^(2i+1) ), n>0, k>1.
@@ -2153,32 +2177,6 @@ namespace A231134
 /-- `record[A231137(Δ[A003453(n+5)])]` -/
 def P9675102625872336053.Spec : Prop :=
   ∀ n, P9675102625872336053.a n = A231134 (n + 1)
-
-end A231134
-
-/-! ## A231134.P2441314886911455331
-
-`record[A231137(A198453(n+1))]`
--/
-
-namespace A231134.P2441314886911455331
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A231137 (A198453 (n + 1)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A231134.P2441314886911455331
-
-namespace A231134
-
-/-- `record[A231137(A198453(n+1))]` -/
-def P2441314886911455331.Spec : Prop :=
-  ∀ n, P2441314886911455331.a n = A231134 (n + 1)
 
 end A231134
 
@@ -4292,24 +4290,6 @@ end A231174.P13043794565787475757
 The programs for A231175, there is no canonical definition to state claims against.
 -/
 
-/-! ## A231175.P5725766819854469817
-
-`filter[A231176(n+1), A276950(#)]`
--/
-
-namespace A231175.P5725766819854469817
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A231176 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => A276950 (f1 j).toNat = 1) n)
-
-end
-
-end A231175.P5725766819854469817
-
 /-! ## A231175.P14461070693818722639
 
 `∩[A026488(n+1), A231176(n+1)]`
@@ -4368,6 +4348,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A231175.P10891945658491548949
+
+/-! ## A231175.P10716263422384643217
+
+`A231176(A355547(n+1))`
+-/
+
+namespace A231175.P10716263422384643217
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A231176 (A355547 (n + 1)).toNat
+
+end
+
+end A231175.P10716263422384643217
 
 /-!
 # A231176: Let A={1,3,4,7,8,10,13,15,...} be the sequence of numbers k>=1 such that k+2 is evil (A001969), let B be the complement of A. The sequence lists numbers for which the number of A-divisors equals the number of B-divisors.
@@ -4453,24 +4448,6 @@ end A231176.P11269250937229774950
 The programs for A231177, there is no canonical definition to state claims against.
 -/
 
-/-! ## A231177.P10977554926905117368
-
-`record[A198384(A198329(n+1))]`
--/
-
-namespace A231177.P10977554926905117368
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A198384 (A198329 (n + 1)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A231177.P10977554926905117368
-
 /-! ## A231177.P8708412865071941636
 
 `A175213(A175005(n))²`
@@ -4486,23 +4463,20 @@ end
 
 end A231177.P8708412865071941636
 
-/-! ## A231177.P7949800434643611770
+/-! ## A231177.P1261989021140025798
 
-`record[A292138(A292622(n))²]`
+`A241971(A002356(n))`
 -/
 
-namespace A231177.P7949800434643611770
+namespace A231177.P1261989021140025798
 noncomputable section
 
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A292138 (A292622 n).toNat ^ 2
-
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+  A241971 (A002356 n).toNat
 
 end
 
-end A231177.P7949800434643611770
+end A231177.P1261989021140025798
 
 /-!
 # A231178: Let A={1,2,5,6,8,11,13,...} be the sequence of numbers k>=1 such that k+4 is evil (A001969), and let B be the complement of A. The sequence lists numbers for which the number of A-divisors equals number of B-divisors.
@@ -4524,24 +4498,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A231178.P13029518501592151417
-
-/-! ## A231178.P5274108748123902895
-
-`A235121(∑[A312434(n)])²`
--/
-
-namespace A231178.P5274108748123902895
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A312434 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A235121 (∑ j ∈ Finset.range (n + 1), f1 j).toNat ^ 2
-
-end
-
-end A231178.P5274108748123902895
 
 /-!
 # A231179: Boustrophedon transform of nonnegative integers, cf. A001477.
@@ -4731,24 +4687,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A231180.P8053760435962946985
-
-/-! ## A231180.P2755433240932977011
-
-`record[A237591(A191785(n))²]`
--/
-
-namespace A231180.P2755433240932977011
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A237591 (A191785 n).toNat ^ 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A231180.P2755433240932977011
 
 /-! ## A231180.P14402395778209211165
 
@@ -5480,21 +5418,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A231188.P9309026672704831478
-
-/-! ## A231188.P5212232989095720282
-
-`A181872(n+1)*A363941(A274262(n+1))`
--/
-
-namespace A231188.P5212232989095720282
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A181872 (n + 1) * A363941 (A274262 (n + 1)).toNat
-
-end
-
-end A231188.P5212232989095720282
 
 /-!
 # A231190: Numerator of abs(n-8)/(2*n), n >= 1.

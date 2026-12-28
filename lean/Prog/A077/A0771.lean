@@ -16,11 +16,10 @@ import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C017
 import Seq.B000.C018
-import Seq.B000.C020
+import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
@@ -28,11 +27,13 @@ import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C033
-import Seq.B000.C034
+import Seq.B000.C035
 import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B000.C039
+import Seq.B000.C040
 import Seq.B000.C041
-import Seq.B000.C044
+import Seq.B000.C042
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
@@ -46,6 +47,7 @@ import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C007
 import Seq.B001.C009
+import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
@@ -55,9 +57,7 @@ import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C003
 import Seq.B002.C004
-import Seq.B002.C005
 import Seq.B002.C006
-import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
@@ -85,7 +85,6 @@ import Seq.Opaque.C007
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
-import Seq.Opaque.C012
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -864,21 +863,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A077105.P8184786022599865981
-
-/-! ## A077105.P15996559343759844811
-
-`A344150(A115671(n)+A002260(n+1))`
--/
-
-namespace A077105.P15996559343759844811
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A344150 (A115671 n + A002260 (n + 1)).toNat
-
-end
-
-end A077105.P15996559343759844811
 
 /-! ## A077105.P3948868144192504809
 
@@ -9714,20 +9698,20 @@ end A077166.P6026522862869549190
 The programs for A077167, there is no canonical definition to state claims against.
 -/
 
-/-! ## A077167.P15204751015313071248
+/-! ## A077167.P17081587060575799305
 
-`A299255(n)+A167520(A242792(n+1))`
+`A377898(A037261(n))`
 -/
 
-namespace A077167.P15204751015313071248
+namespace A077167.P17081587060575799305
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A299255 n + A167520 (A242792 (n + 1)).toNat
+  A377898 (A037261 n).toNat
 
 end
 
-end A077167.P15204751015313071248
+end A077167.P17081587060575799305
 
 /-!
 # A077169: Initial terms of rows of A077168.
@@ -10224,6 +10208,32 @@ namespace A077169
 /-- `A034856(n+1)-(A004271(n)+n)` -/
 def P11729601403104363539.Spec : Prop :=
   ∀ n, P11729601403104363539.a n = A077169 n
+
+end A077169
+
+/-! ## A077169.P16514151727498499426
+
+`A194967(∑[n+1])-n`
+-/
+
+namespace A077169.P16514151727498499426
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A194967 (∑ j ∈ Finset.range (n + 1), f1 j) - (n : ℤ)
+
+end
+
+end A077169.P16514151727498499426
+
+namespace A077169
+
+/-- `A194967(∑[n+1])-n` -/
+def P16514151727498499426.Spec : Prop :=
+  ∀ n, P16514151727498499426.a n = A077169 n
 
 end A077169
 
@@ -10872,21 +10882,6 @@ end
 
 end A077193.P17603401398261052164
 
-/-! ## A077193.P753408102047607808
-
-`A000142(n)*A354601(10*n+9)`
--/
-
-namespace A077193.P753408102047607808
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000142 n * A354601 (10 * n + 9 + 10)
-
-end
-
-end A077193.P753408102047607808
-
 /-! ## A077193.P9873166096482233464
 
 `A038500(A000194((10*(n+1))²))*n!`
@@ -11125,6 +11120,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A077196.P701014451553208806
+
+/-! ## A077196.P3075291992193384458
+
+`A010888((n+1)*A007953(A077195(n+1)))`
+-/
+
+namespace A077196.P3075291992193384458
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A010888 ((n + 1 : ℤ) * A007953 (A077195 (n + 1)).toNat).toNat
+
+end
+
+end A077196.P3075291992193384458
 
 /-!
 # A077197: a(n) = lambda(phi(n)) where lambda(n) (A002322) is the Carmichael lambda function which gives the smallest integer m such that k^m = 1 mod n for all integers k relatively prime to n and phi(n) is A000010.

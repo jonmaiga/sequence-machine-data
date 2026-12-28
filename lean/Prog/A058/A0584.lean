@@ -20,14 +20,13 @@ import Seq.B000.C023
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C031
-import Seq.B000.C032
-import Seq.B000.C034
-import Seq.B000.C037
+import Seq.B000.C033
+import Seq.B000.C035
 import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C043
-import Seq.B000.C046
-import Seq.B000.C051
+import Seq.B000.C047
+import Seq.B000.C048
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C003
@@ -40,7 +39,6 @@ import Seq.B002.C001
 import Seq.B003.C000
 import Seq.B004.C003
 import Seq.B005.C000
-import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B006.C000
 import Seq.Opaque.C000
@@ -54,7 +52,6 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C015
@@ -63,6 +60,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -434,20 +432,20 @@ end A058407.P5163844184485811894
 The programs for A058408, there is no canonical definition to state claims against.
 -/
 
-/-! ## A058408.P4984099987398164546
+/-! ## A058408.P155025061702852542
 
-`xor(2, A140977(A182959(n)))`
+`A350396(A370248(n+1))`
 -/
 
-namespace A058408.P4984099987398164546
+namespace A058408.P155025061702852542
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.xor 2 (A140977 (A182959 n).toNat)
+  A350396 (A370248 (n + 1)).toNat
 
 end
 
-end A058408.P4984099987398164546
+end A058408.P155025061702852542
 
 /-!
 # A058409: Number of 4 X n nonnegative integer matrices with all column sums 3, up to row and column permutation.
@@ -4213,33 +4211,33 @@ end
 
 end A058499.P15293466108062686609
 
-/-! ## A058499.P15807588604948016723
+/-! ## A058499.P7603211135651774860
 
-`A265947(n)+A378383(n)+A374744(A365756(n))`
+`A046108(A148985(n))`
 -/
 
-namespace A058499.P15807588604948016723
+namespace A058499.P7603211135651774860
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A265947 n + (A378383 n + A374744 (A365756 n).toNat)
+  A046108 (A148985 n).toNat
 
 end
 
-end A058499.P15807588604948016723
+end A058499.P7603211135651774860
 
-/-! ## A058499.P15169802376313316562
+/-! ## A058499.P4605626062230261379
 
-`A325038(a(n-1)+2)` with `a(0)=1, a(1)=1, a(2)=3, a(3)=7`
+`A401479(A102877(n))`
 -/
 
-namespace A058499.P15169802376313316562
+namespace A058499.P4605626062230261379
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1, 3, 7] fun n a =>
-  A325038 (a (n - 1) + 2).toNat
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A401479 (A102877 n).toNat
 
 end
 
-end A058499.P15169802376313316562
+end A058499.P4605626062230261379
 

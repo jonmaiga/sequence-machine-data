@@ -1,0 +1,21 @@
+{
+  "description": "Least prime factor of 5^n - 4^n.",
+  "id": "A403683",
+  "mentions": [
+    "A005060",
+    "A020639",
+    "A398834",
+    "A403681",
+    "A403682",
+    "A403684"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 2,
+    "size": 57,
+    "source": "joeis"
+  }
+}

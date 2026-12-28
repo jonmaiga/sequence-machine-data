@@ -1,0 +1,19 @@
+{
+  "description": "Numerators of coefficients of expansion of (1 - x)^(-1/(1 + log(1 - x))).",
+  "id": "A402537",
+  "mentions": [
+    "A000262",
+    "A088815",
+    "A402538"
+  ],
+  "tags": [
+    "formulas",
+    "frac",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 22,
+    "source": "oeis-bfile"
+  }
+}

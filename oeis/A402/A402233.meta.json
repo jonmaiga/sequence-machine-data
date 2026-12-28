@@ -1,0 +1,21 @@
+{
+  "description": "Triangle T(n,k) read by rows: Weighted count of pairs of binary necklaces of length n, one containing k black beads and the other n-k black beads, with relatively prime repetition counts. Each pair contributes the reciprocal of the product of its repetition counts.",
+  "id": "A402233",
+  "mentions": [
+    "A001263",
+    "A002620",
+    "A008683",
+    "A268619",
+    "A327913"
+  ],
+  "tags": [
+    "formulas",
+    "nonn",
+    "tabl"
+  ],
+  "terms": {
+    "offset": 2,
+    "size": 66,
+    "source": "oeis-bfile"
+  }
+}

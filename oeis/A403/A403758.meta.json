@@ -1,0 +1,15 @@
+{
+  "description": "Decimal expansion of the probability that the conic through five points chosen independently and uniformly at random in the unit square is an ellipse.",
+  "id": "A403758",
+  "mentions": [],
+  "tags": [
+    "cons",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 87,
+    "source": "joeis"
+  }
+}

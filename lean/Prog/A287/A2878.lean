@@ -26,19 +26,20 @@ import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
+import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C036
-import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C045
 import Seq.B000.C046
-import Seq.B000.C047
 import Seq.B000.C048
+import Seq.B000.C049
 import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
@@ -58,6 +59,7 @@ import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B002.C006
+import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C003
 import Seq.B003.C004
@@ -2440,42 +2442,6 @@ end A287819
 The programs for A287820, there is no canonical definition to state claims against.
 -/
 
-/-! ## A287820.P7103869547731603073
-
-`A007895(lt[1, A175506(3*n+4)])`
--/
-
-namespace A287820.P7103869547731603073
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A175506 (3 * n + 4)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007895 (SequenceMachineLib.nth (fun j => (f1 j : ℤ) < f2 j) n)
-
-end
-
-end A287820.P7103869547731603073
-
-/-! ## A287820.P14896072666442009169
-
-`A358553(A124833(n+1))`
--/
-
-namespace A287820.P14896072666442009169
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A358553 (A124833 (n + 1)).toNat
-
-end
-
-end A287820.P14896072666442009169
-
 /-! ## A287820.P14237914093368627931
 
 `A001221(A292272(A055932(n+1)²))`
@@ -2526,6 +2492,36 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A287820.P2960273664175151894
+
+/-! ## A287820.P761972736908751808
+
+`A001221(A336683(n+1))`
+-/
+
+namespace A287820.P761972736908751808
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001221 (A336683 (n + 1)).toNat
+
+end
+
+end A287820.P761972736908751808
+
+/-! ## A287820.P4951652241364043204
+
+`A124830(A300955(n+1))`
+-/
+
+namespace A287820.P4951652241364043204
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A124830 (A300955 (n + 1)).toNat
+
+end
+
+end A287820.P4951652241364043204
 
 /-!
 # A287821: a(n) is the index of the largest Fibonacci number A065108(n) is divisible by.
@@ -2618,7 +2614,7 @@ end
 end A287821.P8398008818633505454
 
 /-!
-# A287822: Number T(n,k) of Dyck paths of semilength n such that the maximal number of peaks per level equals k; triangle T(n,k), n>=0, 0<=k<=n, read by rows.
+# A287822: Number T(n,k) of Dyck paths of semilength n such that the maximum number of peaks per level equals k; triangle T(n,k), n>=0, 0<=k<=n, read by rows.
 
 The programs for A287822, there is no canonical definition to state claims against.
 -/
@@ -2653,21 +2649,6 @@ end
 
 end A287822.P10071055395893585404
 
-/-! ## A287822.P6647676982383289493
-
-`A327549(n)-A347705(A145905(n))`
--/
-
-namespace A287822.P6647676982383289493
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A327549 n - A347705 (A145905 n).toNat
-
-end
-
-end A287822.P6647676982383289493
-
 /-! ## A287822.P12075386755086032797
 
 `or(A128115(A022166(n)), A191347(n))`
@@ -2697,6 +2678,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A287822.P1014148330354485822
+
+/-! ## A287822.P12132079331896024082
+
+`A086820(A262705(n))`
+-/
+
+namespace A287822.P12132079331896024082
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A086820 (A262705 n).toNat
+
+end
+
+end A287822.P12132079331896024082
 
 /-!
 # A287823: a(n) = A287729(n)*A001511(n).
@@ -5640,7 +5636,7 @@ end
 end A287859.P5205222464214317148
 
 /-!
-# A287860: Number of Dyck paths of semilength 2n such that the maximal number of peaks per level equals n.
+# A287860: Number of Dyck paths of semilength 2n such that the maximum number of peaks per level equals n.
 
 The programs for A287860, there is no canonical definition to state claims against.
 -/
@@ -5763,7 +5759,7 @@ end
 end A287862.P17992664520936939506
 
 /-!
-# A287864: Consider a symmetric pyramid-shaped chessboard with rows of squares of lengths n, n-2, n-4, ..., ending with either 2 or 1 squares; a(n) is the maximal number of mutually non-attacking queens that can be placed on this board.
+# A287864: Consider a symmetric pyramid-shaped chessboard with rows of squares of lengths n, n-2, n-4, ..., ending with either 2 or 1 squares; a(n) is the maximum number of mutually non-attacking queens that can be placed on this board.
 
 The programs for A287864, there is no canonical definition to state claims against.
 -/
@@ -6644,6 +6640,21 @@ end
 
 end A287870.P9609765690440578936
 
+/-! ## A287870.P3273038727515162182
+
+`A060065(A335500(n+1))`
+-/
+
+namespace A287870.P3273038727515162182
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A060065 (A335500 (n + 1)).toNat
+
+end
+
+end A287870.P3273038727515162182
+
 /-! ## A287870.P18311983193483220166
 
 `A060144(A035513(n+1)+1)`
@@ -6688,6 +6699,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A287870.P16677823852598621445
+
+/-! ## A287870.P17541038813714516661
+
+`A335500(n+1)-A035513(n+1)`
+-/
+
+namespace A287870.P17541038813714516661
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A335500 (n + 1) - A035513 (n + 1)
+
+end
+
+end A287870.P17541038813714516661
 
 /-! ## A287870.P9445375796394483427
 
@@ -6748,36 +6774,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A287870.P14858748480737109821
-
-/-! ## A287870.P12534627580170570803
-
-`A035513(n+1)-A356874(A356875(n))`
--/
-
-namespace A287870.P12534627580170570803
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A035513 (n + 1) - A356874 (A356875 n).toNat
-
-end
-
-end A287870.P12534627580170570803
-
-/-! ## A287870.P3273038727515162182
-
-`A060065(A335500(n+1))`
--/
-
-namespace A287870.P3273038727515162182
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A060065 (A335500 (n + 1)).toNat
-
-end
-
-end A287870.P3273038727515162182
 
 /-!
 # A287873: The right-hand part of the "Empire State Building" array read by rows.
@@ -7582,36 +7578,6 @@ end A287887.P1675587197882678655
 The programs for A287888, there is no canonical definition to state claims against.
 -/
 
-/-! ## A287888.P7478716468293276350
-
-`round(sqrt(A377409(2*n+1)))`
--/
-
-namespace A287888.P7478716468293276350
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway (Real.sqrt (A377409 (2 * n + 1) : ℝ))
-
-end
-
-end A287888.P7478716468293276350
-
-/-! ## A287888.P12878431263325164439
-
-`3*A381432(a(n-1))-1` with `a(0)=1, a(1)=1`
--/
-
-namespace A287888.P12878431263325164439
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1] fun n a =>
-  3 * A381432 (a (n - 1)).toNat - 1
-
-end
-
-end A287888.P12878431263325164439
-
 /-! ## A287888.P15497121683623081287
 
 `A026834(A105872(n))`
@@ -7626,6 +7592,36 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A287888.P15497121683623081287
+
+/-! ## A287888.P3534559069466915739
+
+`A247911(A198944(n))`
+-/
+
+namespace A287888.P3534559069466915739
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A247911 (A198944 n).toNat
+
+end
+
+end A287888.P3534559069466915739
+
+/-! ## A287888.P17906063032866102214
+
+`A156689(A380394(n))`
+-/
+
+namespace A287888.P17906063032866102214
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A156689 (A380394 n).toNat
+
+end
+
+end A287888.P17906063032866102214
 
 /-!
 # A287889: Number of rooted labeled 4-cactus graphs on 3n+1 nodes.

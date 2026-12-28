@@ -1,5 +1,5 @@
 {
-  "description": "a(n) is the smallest A (in absolute value) such that for p = prime(n), 3^{(p-1)/2} == +-1 + A*p (mod p^2), i.e., such that p is a base-3 near-Wieferich prime (near-Mirimanoff prime).",
+  "description": "a(n) is the smallest A (in absolute value) such that for p = prime(n), 3^((p-1)/2) == +-1 + A*p (mod p^2), i.e., such that p is a base-3 near-Wieferich prime (near-Mirimanoff prime); a(2) = 1.",
   "id": "A343410",
   "mentions": [
     "A014127",
@@ -11,6 +11,6 @@
   "terms": {
     "offset": 2,
     "size": 68,
-    "source": "oeis-entry"
+    "source": "oeis-bfile"
   }
 }

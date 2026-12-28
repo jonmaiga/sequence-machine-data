@@ -1,0 +1,25 @@
+{
+  "description": "3-smooth perfect powers: numbers of the form 2^i * 3^j with i,j >= 0 and gcd(i, j) != 1.",
+  "id": "A403623",
+  "mentions": [
+    "A001597",
+    "A003586",
+    "A007814",
+    "A007949",
+    "A008683",
+    "A403624",
+    "A403625",
+    "A403626",
+    "A403627"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 47,
+    "source": "oeis-bfile"
+  }
+}

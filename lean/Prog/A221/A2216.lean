@@ -13,27 +13,22 @@ import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C014
 import Seq.B000.C015
-import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B000.C031
-import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C036
-import Seq.B000.C037
-import Seq.B000.C040
+import Seq.B000.C038
 import Seq.B000.C041
 import Seq.B000.C043
 import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C049
-import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -42,6 +37,7 @@ import Seq.B001.C004
 import Seq.B001.C006
 import Seq.B001.C008
 import Seq.B001.C011
+import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C001
@@ -52,6 +48,7 @@ import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C003
 import Seq.B003.C004
+import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B005.C000
 import Seq.B005.C001
@@ -2987,21 +2984,6 @@ end A221662.P1064397954870441075
 The programs for A221663, there is no canonical definition to state claims against.
 -/
 
-/-! ## A221663.P3533184536459030949
-
-`A221666(A373662(n+1))`
--/
-
-namespace A221663.P3533184536459030949
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A221666 (A373662 (n + 1)).toNat
-
-end
-
-end A221663.P3533184536459030949
-
 /-! ## A221663.P955077208810793189
 
 `A221666(∑[2+n])`
@@ -3019,6 +3001,24 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A221663.P955077208810793189
+
+/-! ## A221663.P13851225364350682330
+
+`record[A129186(n)*A221666(n+1)]`
+-/
+
+namespace A221663.P13851225364350682330
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A129186 n * A221666 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+
+end
+
+end A221663.P13851225364350682330
 
 /-! ## A221663.P15574313924344657156
 
@@ -3040,24 +3040,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A221663.P15574313924344657156
-
-/-! ## A221663.P13851225364350682330
-
-`record[A129186(n)*A221666(n+1)]`
--/
-
-namespace A221663.P13851225364350682330
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A129186 n * A221666 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A221663.P13851225364350682330
 
 /-!
 # A221664: Sum of neighbor maps: number of n X 3 binary arrays indicating the locations of corresponding elements equal to the sum mod 3 of their horizontal, diagonal and antidiagonal neighbors in a random 0..2 n X 3 array.
@@ -4669,21 +4651,6 @@ end
 
 end A221683.P2857939124234091031
 
-/-! ## A221683.P263670762794608929
-
-`A203647(n+1)%A298975(A193844(n))`
--/
-
-namespace A221683.P263670762794608929
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A203647 (n + 1)) (A298975 (A193844 n).toNat)
-
-end
-
-end A221683.P263670762794608929
-
 /-! ## A221683.P10213681355988191835
 
 `A203647(n+1)-A000089(A186695(n+1))`
@@ -5406,4 +5373,19 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A221699.P3245119545625201825
+
+/-! ## A221699.P8473987748994805531
+
+`A088134(A090110(n+2))`
+-/
+
+namespace A221699.P8473987748994805531
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A088134 (A090110 (n + 2)).toNat
+
+end
+
+end A221699.P8473987748994805531
 

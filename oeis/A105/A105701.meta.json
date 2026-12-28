@@ -11,7 +11,8 @@
     "A105706",
     "A105707",
     "A105708",
-    "A105709"
+    "A105709",
+    "A105711"
   ],
   "tags": [
     "base",
@@ -20,6 +21,6 @@
   "terms": {
     "offset": 0,
     "size": 56,
-    "source": "oeis-bfile"
+    "source": "joeis"
   }
 }

@@ -1,0 +1,17 @@
+{
+  "description": "Maximum size of a subset S of {1,...,n} such that y - x does not divide y whenever x, y are in S and y - x >= 2.",
+  "id": "A403639",
+  "mentions": [
+    "A000523",
+    "A110654"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 74,
+    "source": "oeis-bfile"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "description": "Sum{T(n,k)*T(n,2n-k)}, 0<=k<=n, T given by A027926.",
+  "description": "a(n) = Sum_{k=0..n} T(n,k)*T(n,2*n-k), T given by A027926.",
   "id": "A027990",
   "mentions": [
     "A000045",

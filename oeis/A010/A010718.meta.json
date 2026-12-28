@@ -1,7 +1,9 @@
 {
-  "description": "Periodic sequence: repeat [5, 7].",
+  "description": "Periodic sequence: repeat (5,7).",
   "id": "A010718",
-  "mentions": [],
+  "mentions": [
+    "A176321"
+  ],
   "tags": [
     "easy",
     "formulas",
@@ -9,7 +11,7 @@
   ],
   "terms": {
     "offset": 0,
-    "size": 81,
+    "size": 88,
     "source": "joeis"
   }
 }

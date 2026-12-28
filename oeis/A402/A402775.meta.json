@@ -1,0 +1,19 @@
+{
+  "description": "a(n) = gcd(x(n)+1, y(n)+1), where (x(n), y(n)) is the n-th point (n >= 0) of the Peano space-filling curve on the nonnegative integer lattice.",
+  "id": "A402775",
+  "mentions": [
+    "A163334",
+    "A163528",
+    "A163529"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 87,
+    "source": "joeis"
+  }
+}

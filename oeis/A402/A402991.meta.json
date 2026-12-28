@@ -1,0 +1,18 @@
+{
+  "description": "Triangle read by rows: T(n,k) is the number of naturally labeled posets on n elements having exactly k irreducible blocks in their ordinal sum decomposition.",
+  "id": "A402991",
+  "mentions": [
+    "A006455"
+  ],
+  "tags": [
+    "formulas",
+    "nonn",
+    "tabl",
+    "unreviewed"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 55,
+    "source": "oeis-bfile"
+  }
+}

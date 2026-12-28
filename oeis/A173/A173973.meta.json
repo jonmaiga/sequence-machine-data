@@ -1,7 +1,10 @@
 {
   "description": "Decimal expansion of Zeta[2,1/3] - 2*Pi^2/3.",
   "id": "A173973",
-  "mentions": [],
+  "mentions": [
+    "A086722",
+    "A143298"
+  ],
   "tags": [
     "cons",
     "formulas",

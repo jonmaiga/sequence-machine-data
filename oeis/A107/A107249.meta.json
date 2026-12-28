@@ -2,8 +2,9 @@
   "description": "A number triangle with repeated columns of binomial coefficients.",
   "id": "A107249",
   "mentions": [
-    "A026010",
-    "A096921"
+    "A050168",
+    "A081204",
+    "A107250"
   ],
   "tags": [
     "easy",
@@ -13,7 +14,7 @@
   ],
   "terms": {
     "offset": 0,
-    "size": 83,
-    "source": "joeis"
+    "size": 91,
+    "source": "oeis-bfile"
   }
 }

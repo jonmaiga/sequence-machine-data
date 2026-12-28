@@ -19,6 +19,7 @@ import Seq.B000.C018
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C023
+import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
@@ -26,12 +27,10 @@ import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C031
 import Seq.B000.C033
-import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C037
 import Seq.B000.C038
-import Seq.B000.C040
-import Seq.B000.C042
+import Seq.B000.C041
 import Seq.B000.C043
 import Seq.B000.C045
 import Seq.B000.C047
@@ -94,9 +93,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.unfold
 import Tactics.Generated.unfold_ring
@@ -5332,28 +5329,6 @@ end
 
 end A231546.P9366093439037170451
 
-/-! ## A231546.P7647974752588537530
-
-`∩[A072611(n+1)+1, A225757(n+1)]`
--/
-
-namespace A231546.P7647974752588537530
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A072611 (n + 1) + 1
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A225757 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A231546.P7647974752588537530
-
 /-! ## A231546.P13030085149137222874
 
 `∩[A223136(n+1)+1, A225757(n+1)]`
@@ -5375,6 +5350,28 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A231546.P13030085149137222874
+
+/-! ## A231546.P7647974752588537530
+
+`∩[A072611(n+1)+1, A225757(n+1)]`
+-/
+
+namespace A231546.P7647974752588537530
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A072611 (n + 1) + 1
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A225757 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A231546.P7647974752588537530
 
 /-! ## A231546.P2058459450978538715
 
@@ -6636,24 +6633,6 @@ end A231556.P5452086935686014000
 The programs for A231557, there is no canonical definition to state claims against.
 -/
 
-/-! ## A231557.P9770579654398465601
-
-`gcd(Δ[A129944(n+1)], A014601(n))`
--/
-
-namespace A231557.P9770579654398465601
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A129944 (n + 1)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (f1 (n + 1) - f1 n) (A014601 n)
-
-end
-
-end A231557.P9770579654398465601
-
 /-! ## A231557.P9306314257052613332
 
 `A051699(A345020(n+2))+A013632(n+1)`
@@ -6713,6 +6692,21 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A231557.P14884526719088163395
+
+/-! ## A231557.P9782325632962251490
+
+`A225765((n+1)*A225770(A225766(n+1)))`
+-/
+
+namespace A231557.P9782325632962251490
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A225765 ((n + 1 : ℤ) * A225770 (A225766 (n + 1)).toNat).toNat
+
+end
+
+end A231557.P9782325632962251490
 
 /-!
 # A231559: a(n) = floor( A000326(n)/2 ).
@@ -7594,6 +7588,21 @@ end
 
 end A231568.P4784551283841882747
 
+/-! ## A231568.P13486243599842352181
+
+`A163100(A003248(n+1))`
+-/
+
+namespace A231568.P13486243599842352181
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A163100 (A003248 (n + 1)).toNat
+
+end
+
+end A231568.P13486243599842352181
+
 /-!
 # A231569: Composite numbers n such that lambda(n) divides 2n-2, where lambda is the Carmichael lambda function (A002322).
 
@@ -8201,28 +8210,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A231588.P5816230065231048933
-
-/-! ## A231588.P4817881681797047715
-
-`∩[A052085(n+1), A346724(n+1)]`
--/
-
-namespace A231588.P4817881681797047715
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A052085 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A346724 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A231588.P4817881681797047715
 
 /-!
 # A231589: a(n) = sum_{k=1..(n-1)/2} (k^2 mod n).

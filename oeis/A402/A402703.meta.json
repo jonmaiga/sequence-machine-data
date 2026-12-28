@@ -1,0 +1,16 @@
+{
+  "description": "Least positive integer k such that 1 cannot be written as a sum of distinct unit fractions with smallest denominator k and largest denominator at most n.",
+  "id": "A402703",
+  "mentions": [
+    "A294651"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 77,
+    "source": "oeis-entry"
+  }
+}

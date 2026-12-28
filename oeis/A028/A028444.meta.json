@@ -1,5 +1,5 @@
 {
-  "description": "Busy Beaver sequence, or Rado's sigma function: maximal number of 1's that an n-state Turing machine can print on an initially blank tape before halting.",
+  "description": "Busy Beaver sequence, or Rado's sigma function: maximum number of 1's that an n-state Turing machine can print on an initially blank tape before halting.",
   "id": "A028444",
   "mentions": [
     "A004147",

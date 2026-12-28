@@ -1,0 +1,21 @@
+{
+  "description": "a(n) is the minimum number of cells of a regular n-gon dissected by all its diagonals whose union has area 1/A401643(n) times that of the n-gon.",
+  "id": "A403278",
+  "mentions": [
+    "A007678",
+    "A341734",
+    "A401643"
+  ],
+  "tags": [
+    "formulas",
+    "hard",
+    "more",
+    "nonn",
+    "unreviewed"
+  ],
+  "terms": {
+    "offset": 3,
+    "size": 30,
+    "source": "oeis-entry"
+  }
+}

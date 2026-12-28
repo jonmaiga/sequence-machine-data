@@ -1,0 +1,21 @@
+{
+  "description": "Minimum number of roots to remove from the set of all complex roots of unity of order at most n so that the remaining roots sum to zero.",
+  "id": "A402933",
+  "mentions": [
+    "A000010",
+    "A002088",
+    "A002321",
+    "A008683",
+    "A051402",
+    "A402934"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 90,
+    "source": "oeis-bfile"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of distinct polyominoes into which an n X n square can be divided.",
+  "description": "Maximum number of distinct polyominoes into which an n X n square can be divided.",
   "id": "A144876",
   "mentions": [],
   "tags": [

@@ -1,5 +1,5 @@
 {
-  "description": "Odd values arising in A066820.",
+  "description": "Odd values arising in A066820 in order of their appearance.",
   "id": "A066852",
   "mentions": [
     "A066820"
@@ -9,7 +9,7 @@
   ],
   "terms": {
     "offset": 1,
-    "size": 26,
+    "size": 31,
     "source": "oeis-entry"
   }
 }

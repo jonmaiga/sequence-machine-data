@@ -2,18 +2,18 @@
   "description": "Number of simple Hamiltonian paths connecting opposite corners of a 2n+1 X 2n+1 grid.",
   "id": "A001184",
   "mentions": [
+    "A007764",
     "A121788",
     "A333580"
   ],
   "tags": [
     "formulas",
-    "more",
     "nonn",
     "walk"
   ],
   "terms": {
     "offset": 0,
-    "size": 9,
-    "source": "oeis-entry"
+    "size": 11,
+    "source": "oeis-bfile"
   }
 }

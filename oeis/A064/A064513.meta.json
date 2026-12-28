@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of nodes in graph of degree <= n and diameter 2 (another version).",
+  "description": "Maximum number of nodes in graph of degree <= n and diameter 2 (another version).",
   "id": "A064513",
   "mentions": [],
   "tags": [

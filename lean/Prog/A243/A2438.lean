@@ -37,10 +37,12 @@ import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
+import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
-import Seq.B000.C048
+import Seq.B000.C049
+import Seq.B000.C050
 import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
@@ -56,6 +58,7 @@ import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C013
 import Seq.B001.C014
+import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -78,8 +81,10 @@ import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B008.C000
+import Seq.B008.C001
 import Seq.B009.C000
 import Seq.B010.C000
+import Seq.B011.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -2320,21 +2325,6 @@ end
 
 end A243831.P14916831010335101565
 
-/-! ## A243831.P500432995755422101
-
-`A095423(gcd(A104617(3*(n+1)), A272334(2*(n+1))))`
--/
-
-namespace A243831.P500432995755422101
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A095423 (Int.gcd (A104617 (3 * (n + 1))) (A272334 (2 * (n + 1))))
-
-end
-
-end A243831.P500432995755422101
-
 /-! ## A243831.P5637220031684103777
 
 `A105517(A336757(n+1)!!)`
@@ -2350,26 +2340,26 @@ end
 
 end A243831.P5637220031684103777
 
+/-! ## A243831.P2783223341357445451
+
+`A284974(A127568(n))`
+-/
+
+namespace A243831.P2783223341357445451
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A284974 (A127568 n).toNat
+
+end
+
+end A243831.P2783223341357445451
+
 /-!
 # A243832: Number A(n,k) of Dyck paths of semilength n having exactly six (possibly overlapping) occurrences of the consecutive step pattern given by the binary expansion of k, where 1=U=(1,1) and 0=D=(1,-1); square array A(n,k), n>=0, k>=0, read by antidiagonals.
 
 The programs for A243832, there is no canonical definition to state claims against.
 -/
-
-/-! ## A243832.P16324374167886247873
-
-`A056500(gcd(A059268(n), A329632(n)))`
--/
-
-namespace A243832.P16324374167886247873
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A056500 (Int.gcd (A059268 n) (A329632 n))
-
-end
-
-end A243832.P16324374167886247873
 
 /-! ## A243832.P4683401273383686558
 
@@ -2431,26 +2421,26 @@ end
 
 end A243832.P12820242197477681363
 
+/-! ## A243832.P15132464826136890844
+
+`A144217(A333743(n+2))`
+-/
+
+namespace A243832.P15132464826136890844
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A144217 (A333743 (n + 2)).toNat
+
+end
+
+end A243832.P15132464826136890844
+
 /-!
 # A243833: Number A(n,k) of Dyck paths of semilength n having exactly seven (possibly overlapping) occurrences of the consecutive step pattern given by the binary expansion of k, where 1=U=(1,1) and 0=D=(1,-1); square array A(n,k), n>=0, k>=0, read by antidiagonals.
 
 The programs for A243833, there is no canonical definition to state claims against.
 -/
-
-/-! ## A243833.P6878149260528608918
-
-`A236417(n+1)*A336524(n*A236417(n+1))`
--/
-
-namespace A243833.P6878149260528608918
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A236417 (n + 1) * A336524 ((n : ℤ) * A236417 (n + 1)).toNat
-
-end
-
-end A243833.P6878149260528608918
 
 /-! ## A243833.P10810928360108182029
 
@@ -2482,35 +2472,50 @@ end
 
 end A243833.P10286835177695130859
 
-/-! ## A243833.P12431994852708920731
+/-! ## A243833.P18257564296823897637
 
-`A236417(n+1)*A336524(n)`
+`A126120(A000108(A001006(A321397(A321396(n)))))`
 -/
 
-namespace A243833.P12431994852708920731
+namespace A243833.P18257564296823897637
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A236417 (n + 1) * A336524 n
+  A126120 (A000108 (A001006 (A321397 (A321396 n).toNat).toNat).toNat).toNat
 
 end
 
-end A243833.P12431994852708920731
+end A243833.P18257564296823897637
 
-/-! ## A243833.P9423053432288935409
+/-! ## A243833.P10884642186014490537
 
-`A011797(A002262(n))*A336524(n)`
+`A011797(A092964(A052314(A047996(2*n))))`
 -/
 
-namespace A243833.P9423053432288935409
+namespace A243833.P10884642186014490537
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A011797 (A002262 n).toNat * A336524 n
+  A011797 (A092964 (A052314 (A047996 (2 * n)).toNat).toNat).toNat
 
 end
 
-end A243833.P9423053432288935409
+end A243833.P10884642186014490537
+
+/-! ## A243833.P12014932004411293394
+
+`A369113(A058058(A141604(A369113(n+1))))`
+-/
+
+namespace A243833.P12014932004411293394
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A369113 (A058058 (A141604 (A369113 (n + 1)).toNat).toNat).toNat
+
+end
+
+end A243833.P12014932004411293394
 
 /-!
 # A243834: Number A(n,k) of Dyck paths of semilength n having exactly eight (possibly overlapping) occurrences of the consecutive step pattern given by the binary expansion of k, where 1=U=(1,1) and 0=D=(1,-1); square array A(n,k), n>=0, k>=0, read by antidiagonals.
@@ -2532,21 +2537,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A243834.P9005687292658218073
-
-/-! ## A243834.P13692165961822756451
-
-`A122698(A332287(n+1)+A004526(n))`
--/
-
-namespace A243834.P13692165961822756451
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A122698 (A332287 (n + 1) + A004526 n).toNat
-
-end
-
-end A243834.P13692165961822756451
 
 /-! ## A243834.P4293093232181224373
 
@@ -2875,81 +2865,6 @@ end
 
 end A243836.P14375492119095576102
 
-/-! ## A243836.P10072183718891930478
-
-`A009766(n)*A102683(A339060(n))`
--/
-
-namespace A243836.P10072183718891930478
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A009766 n * A102683 (A339060 n).toNat
-
-end
-
-end A243836.P10072183718891930478
-
-/-! ## A243836.P6858962551049952341
-
-`A085880(n)*A102683(A339060(n))`
--/
-
-namespace A243836.P6858962551049952341
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A085880 n * A102683 (A339060 n).toNat
-
-end
-
-end A243836.P6858962551049952341
-
-/-! ## A243836.P79277400480526956
-
-`A086810(n)*A102683(A339060(n))`
--/
-
-namespace A243836.P79277400480526956
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A086810 n * A102683 (A339060 n).toNat
-
-end
-
-end A243836.P79277400480526956
-
-/-! ## A243836.P14923952965532401581
-
-`A088617(n)*A102683(A339060(n))`
--/
-
-namespace A243836.P14923952965532401581
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A088617 n * A102683 (A339060 n).toNat
-
-end
-
-end A243836.P14923952965532401581
-
-/-! ## A243836.P15848072796137734765
-
-`A098474(n)*A102683(A339060(n))`
--/
-
-namespace A243836.P15848072796137734765
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A098474 n * A102683 (A339060 n).toNat
-
-end
-
-end A243836.P15848072796137734765
-
 /-!
 # A243838: Number T(n,k) of Dyck paths of semilength n having exactly k (possibly overlapping) occurrences of the consecutive steps UDUUDDUUUUDUDDDDUDUD (with U=(1,1), D=(1,-1)); triangle T(n,k), n>=0, 0<=k<=max(0,floor((n-1)/9)), read by rows.
 
@@ -3009,21 +2924,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A243841.P8042068682158250751
-
-/-! ## A243841.P13205213900094486140
-
-`A163539(A029542(n+1)%A029925(n+2))`
--/
-
-namespace A243841.P13205213900094486140
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A163539 (Int.tmod (A029542 (n + 1)) (A029925 (n + 2))).toNat
-
-end
-
-end A243841.P13205213900094486140
 
 /-!
 # A243842: Pair deficit of the most equal partition of n into two parts using standard rounding of the expectations of n, floor(n/2) and n-floor(n/2), assuming equal likelihood of states defined by the number of 2-cycles.
@@ -4436,52 +4336,6 @@ def P15698892792636340182.Spec : Prop :=
 
 end A243866
 
-/-! ## A243866.P12294136460470447758
-
-`A115514(A038722(n+1))*A115514(n+1)`
--/
-
-namespace A243866.P12294136460470447758
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A115514 (A038722 (n + 1)).toNat * A115514 (n + 1)
-
-end
-
-end A243866.P12294136460470447758
-
-namespace A243866
-
-/-- `A115514(A038722(n+1))*A115514(n+1)` -/
-def P12294136460470447758.Spec : Prop :=
-  ∀ n, P12294136460470447758.a n = A243866 (n + 1)
-
-end A243866
-
-/-! ## A243866.P2305303477624944144
-
-`A115514(n+1)*A115514(A061579(n)+1)`
--/
-
-namespace A243866.P2305303477624944144
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A115514 (n + 1) * A115514 (A061579 n + 1).toNat
-
-end
-
-end A243866.P2305303477624944144
-
-namespace A243866
-
-/-- `A115514(n+1)*A115514(A061579(n)+1)` -/
-def P2305303477624944144.Spec : Prop :=
-  ∀ n, P2305303477624944144.a n = A243866 (n + 1)
-
-end A243866
-
 /-! ## A243866.P17208602635218710807
 
 `A008619(A002262(n))*A008619(A025581(n))`
@@ -4571,6 +4425,52 @@ namespace A243866
 /-- `A008619(A057554(2*n+1))*A008619(A057554(2*(n+1)))` -/
 def P12345416839487364047.Spec : Prop :=
   ∀ n, P12345416839487364047.a n = A243866 (n + 1)
+
+end A243866
+
+/-! ## A243866.P12294136460470447758
+
+`A115514(A038722(n+1))*A115514(n+1)`
+-/
+
+namespace A243866.P12294136460470447758
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A115514 (A038722 (n + 1)).toNat * A115514 (n + 1)
+
+end
+
+end A243866.P12294136460470447758
+
+namespace A243866
+
+/-- `A115514(A038722(n+1))*A115514(n+1)` -/
+def P12294136460470447758.Spec : Prop :=
+  ∀ n, P12294136460470447758.a n = A243866 (n + 1)
+
+end A243866
+
+/-! ## A243866.P2305303477624944144
+
+`A115514(n+1)*A115514(A061579(n)+1)`
+-/
+
+namespace A243866.P2305303477624944144
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A115514 (n + 1) * A115514 (A061579 n + 1).toNat
+
+end
+
+end A243866.P2305303477624944144
+
+namespace A243866
+
+/-- `A115514(n+1)*A115514(A061579(n)+1)` -/
+def P2305303477624944144.Spec : Prop :=
+  ∀ n, P2305303477624944144.a n = A243866 (n + 1)
 
 end A243866
 

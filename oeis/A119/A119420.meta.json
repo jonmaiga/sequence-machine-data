@@ -8,11 +8,12 @@
   ],
   "tags": [
     "cons",
+    "formulas",
     "nonn"
   ],
   "terms": {
     "offset": 0,
     "size": 79,
-    "source": "oeis-entry"
+    "source": "joeis"
   }
 }

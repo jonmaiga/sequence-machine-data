@@ -18,7 +18,6 @@ import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
-import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
@@ -28,20 +27,20 @@ import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
+import Seq.B000.C030
 import Seq.B000.C031
-import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C038
 import Seq.B000.C039
+import Seq.B000.C040
 import Seq.B000.C041
-import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
-import Seq.B000.C047
-import Seq.B000.C050
+import Seq.B000.C048
+import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -90,8 +89,8 @@ import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
-import Seq.Opaque.C018
 import Seq.Opaque.C019
+import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
@@ -533,21 +532,6 @@ end
 
 end A293305.P3519881718729198085
 
-/-! ## A293305.P16411491701566612607
-
-`A293071(n)/A302233(A294250(n))`
--/
-
-namespace A293305.P16411491701566612607
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A293071 n : ℚ) / (A302233 (A294250 n).toNat : ℚ)
-
-end
-
-end A293305.P16411491701566612607
-
 /-! ## A293305.P299845354981090153
 
 `A293071(n)+A067898(A213916(n+1))`
@@ -973,21 +957,6 @@ end
 
 end A293312.P16782765734533062914
 
-/-! ## A293312.P10895460377808410059
-
-`A374630(A213800(n+1)+A131242(n+1))`
--/
-
-namespace A293312.P10895460377808410059
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A374630 (A213800 (n + 1) + A131242 (n + 1)).toNat
-
-end
-
-end A293312.P10895460377808410059
-
 /-! ## A293312.P15468125245430276915
 
 `A172467(n+1)-A086017(A200430(n+5))`
@@ -1017,6 +986,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A293312.P3134536837513710400
+
+/-! ## A293312.P5748726032138978042
+
+`A105825(A038253(n))`
+-/
+
+namespace A293312.P5748726032138978042
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A105825 (A038253 n).toNat
+
+end
+
+end A293312.P5748726032138978042
 
 /-!
 # A293313: Greatest integer k such that k/2^n < (1+sqrt(5))/2 (the golden ratio).
@@ -10117,21 +10101,6 @@ end A293342
 The programs for A293343, there is no canonical definition to state claims against.
 -/
 
-/-! ## A293343.P15359588352150930619
-
-`A325038(A219042(n+1))+A005773(n)`
--/
-
-namespace A293343.P15359588352150930619
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A325038 (A219042 (n + 1)).toNat + A005773 n
-
-end
-
-end A293343.P15359588352150930619
-
 /-! ## A293343.P11989022814595006429
 
 `A242337(A032353(n+1))+A032353(n+1)`
@@ -10287,21 +10256,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A293347.P13845061041429325874
-
-/-! ## A293347.P5701748938394894760
-
-`A307577(n)+A280951(A000081(n))`
--/
-
-namespace A293347.P5701748938394894760
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A307577 n + A280951 (A000081 n).toNat
-
-end
-
-end A293347.P5701748938394894760
 
 /-!
 # A293348: Number of distinguishable configurations of the nearest larger value problem on an array of size n, using tiebreaking rule III: ties are broken by using the larger value.
@@ -11195,6 +11149,36 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A293358.P7069645605904447306
+
+/-! ## A293358.P5349888579843883005
+
+`A375815(A082138(n))`
+-/
+
+namespace A293358.P5349888579843883005
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A375815 (A082138 n).toNat
+
+end
+
+end A293358.P5349888579843883005
+
+/-! ## A293358.P4480075037703119162
+
+`A202304(A089095(n+2))`
+-/
+
+namespace A293358.P4480075037703119162
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A202304 (A089095 (n + 2)).toNat
+
+end
+
+end A293358.P4480075037703119162
 
 /-!
 # A293359: Greatest integer k such that k/2^n < e^2.
@@ -12556,21 +12540,6 @@ end
 
 end A293378.P7564031863881261814
 
-/-! ## A293378.P6703181360246289314
-
-`A293377(2*n²)+2*n`
--/
-
-namespace A293378.P6703181360246289314
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A293377 (2 * n ^ 2) + (2 * n : ℤ)
-
-end
-
-end A293378.P6703181360246289314
-
 /-! ## A293378.P5866411009631132974
 
 `A293377(∑[4*n])`
@@ -12588,6 +12557,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A293378.P5866411009631132974
+
+/-! ## A293378.P6703181360246289314
+
+`A293377(2*n²)+2*n`
+-/
+
+namespace A293378.P6703181360246289314
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A293377 (2 * n ^ 2) + (2 * n : ℤ)
+
+end
+
+end A293378.P6703181360246289314
 
 /-! ## A293378.P6130654723907465227
 
@@ -13051,21 +13035,6 @@ end
 
 end A293390.P8674019844980008024
 
-/-! ## A293390.P9534442839375056958
-
-`A288106(A325707(3*(n+1)))+A000120(n)`
--/
-
-namespace A293390.P9534442839375056958
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A288106 (A325707 (3 * (n + 1))).toNat + A000120 n
-
-end
-
-end A293390.P9534442839375056958
-
 /-! ## A293390.P5545486350781703552
 
 `∑{p}[2^n*n, A000196(#)]`
@@ -13083,6 +13052,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A293390.P5545486350781703552
+
+/-! ## A293390.P3165875230155828829
+
+`A382760(A342635(n))`
+-/
+
+namespace A293390.P3165875230155828829
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A382760 (A342635 n).toNat
+
+end
+
+end A293390.P3165875230155828829
 
 /-!
 # A293391: Integers n such that sigma(n)/phi(n) is a perfect square.
@@ -13589,21 +13573,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A293396.P7066387104944792462
-
-/-! ## A293396.P10296482259074934283
-
-`or(A360675(A000045(n+1)), A364000(2*n+1))`
--/
-
-namespace A293396.P10296482259074934283
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (A360675 (A000045 (n + 1)).toNat) (A364000 (2 * n + 1))
-
-end
-
-end A293396.P10296482259074934283
 
 /-! ## A293396.P14865593857827438747
 

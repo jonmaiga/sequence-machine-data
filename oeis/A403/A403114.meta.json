@@ -1,0 +1,16 @@
+{
+  "description": "Maximum cochromatic number of a simple graph on n vertices.",
+  "id": "A403114",
+  "mentions": [],
+  "tags": [
+    "formulas",
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 28,
+    "source": "oeis-entry"
+  }
+}

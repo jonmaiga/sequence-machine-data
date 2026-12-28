@@ -11,10 +11,10 @@ import Seq.B000.C012
 import Seq.B000.C020
 import Seq.B000.C024
 import Seq.B000.C028
-import Seq.B000.C030
+import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C040
-import Seq.B000.C041
+import Seq.B000.C042
 import Seq.B000.C045
 import Seq.B001.C000
 import Seq.B001.C003
@@ -5145,30 +5145,30 @@ theorem P15219845311449698022.correct : P15219845311449698022.Spec := by
 
 end A016821
 
-/-! ## A016821.P17224883643584237417
+/-! ## A016821.P17482678591160760998
 
-`A016761(2*n)`
+`A016822(n)/(A000384(n+1)-A000384(n))`
 -/
 
-namespace A016821.P17224883643584237417
+namespace A016821.P17482678591160760998
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A016761 (2 * n)
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A016822 n : ℚ) / (A000384 (n + 1) - A000384 n : ℚ)
 
 end
 
-end A016821.P17224883643584237417
+end A016821.P17482678591160760998
 
 namespace A016821
 
-/-- `A016761(2*n)` -/
-def P17224883643584237417.Spec : Prop :=
-  ∀ n, P17224883643584237417.a n = A016821 n
+/-- `A016822(n)/(A000384(n+1)-A000384(n))` -/
+def P17482678591160760998.Spec : Prop :=
+  ∀ n, P17482678591160760998.a n = (A016821 n : ℚ)
 
-/-- Found by the tactic `unfold_references`. -/
-theorem P17224883643584237417.correct : P17224883643584237417.Spec := by
-  sequence_tactic Tactics.unfold_references [A016821] [A016821.P17224883643584237417.a, A016821.P17020598727398080653.a] [A016761, A016761.P2892480136193022373.a] {features := []}
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P17482678591160760998.correct : P17482678591160760998.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A016821] [A016821.P17482678591160760998.a, A016821.P17020598727398080653.a] [A000384, A000384.P5392390561999168282.a, A016822, A016822.P5486575791904332238.a]
 
 end A016821
 

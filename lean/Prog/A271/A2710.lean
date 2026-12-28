@@ -16,7 +16,6 @@ import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
-import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C019
 import Seq.B000.C020
@@ -31,6 +30,7 @@ import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
+import Seq.B000.C032
 import Seq.B000.C034
 import Seq.B000.C040
 import Seq.B000.C041
@@ -41,13 +41,13 @@ import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C049
 import Seq.B001.C000
+import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C011
-import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B001.C014
 import Seq.B002.C000
@@ -93,9 +93,11 @@ import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
+import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -2866,20 +2868,20 @@ end A271023.P8723625298260036253
 The programs for A271025, there is no canonical definition to state claims against.
 -/
 
-/-! ## A271025.P6975850706897080417
+/-! ## A271025.P16659845825527011797
 
-`A327146(A071919(n))+A033184(n+1)`
+`A399179(A380649(n+1))`
 -/
 
-namespace A271025.P6975850706897080417
+namespace A271025.P16659845825527011797
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A327146 (A071919 n).toNat + A033184 (n + 1)
+  A399179 (A380649 (n + 1)).toNat
 
 end
 
-end A271025.P6975850706897080417
+end A271025.P16659845825527011797
 
 /-! ## A271025.P1960771117967686462
 
@@ -10066,21 +10068,6 @@ end
 
 end A271075.P3365183751511541830
 
-/-! ## A271075.P18242707073853843226
-
-`A140435(A355793(n))`
--/
-
-namespace A271075.P18242707073853843226
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A140435 (A355793 n).toNat
-
-end
-
-end A271075.P18242707073853843226
-
 /-! ## A271075.P11532116021374641326
 
 `A118765(A271339(n+1))`
@@ -10161,21 +10148,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A271077.P3750343863979827162
-
-/-! ## A271077.P10092704514337097694
-
-`A091208(abs(A292440(n)))`
--/
-
-namespace A271077.P10092704514337097694
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A091208 |A292440 n|.toNat
-
-end
-
-end A271077.P10092704514337097694
 
 /-! ## A271077.P7773295219969922230
 

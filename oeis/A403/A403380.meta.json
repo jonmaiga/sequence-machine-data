@@ -1,0 +1,26 @@
+{
+  "description": "Expansion of U_4(q) = (5*E_2(q)^2 - 2*E_4(q))/3, where U_4(q) = (Sum_{j>=1} (-1)^(j-1)*(2*j-1)^5*q^(j*(j-1)/2))/(q;q)_inf^3.",
+  "id": "A403380",
+  "mentions": [
+    "A000203",
+    "A001158",
+    "A004009",
+    "A006352",
+    "A403129",
+    "A403381",
+    "A403382",
+    "A403384",
+    "A403385",
+    "A403394"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "sign"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 33,
+    "source": "oeis-bfile"
+  }
+}

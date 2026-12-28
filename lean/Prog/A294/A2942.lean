@@ -24,6 +24,7 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C024
 import Seq.B000.C025
+import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
@@ -33,6 +34,7 @@ import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
@@ -41,8 +43,9 @@ import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C048
-import Seq.B000.C049
+import Seq.B000.C050
 import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
@@ -75,6 +78,7 @@ import Seq.B004.C003
 import Seq.B005.C000
 import Seq.B005.C002
 import Seq.B006.C001
+import Seq.B006.C002
 import Seq.B008.C000
 import Seq.B009.C000
 import Seq.B010.C000
@@ -105,7 +109,6 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
-import Tactics.Generated.offset_window_closers_references
 import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.window7_closers_references
 import Tactics.common_recurrence
@@ -528,7 +531,7 @@ end
 end A294200.P4756382064585128965
 
 /-!
-# A294202: The maximal number of partitions of {1..3n} that are invariant under a permutation consisting of n 3-cycles, and which have the same number of nonempty parts.
+# A294202: The maximum number of partitions of {1..3n} that are invariant under a permutation consisting of n 3-cycles, and which have the same number of nonempty parts.
 
 The programs for A294202, there is no canonical definition to state claims against.
 -/
@@ -1351,7 +1354,7 @@ def P9508406242562529455.Spec : Prop :=
 end A294211
 
 /-!
-# A294212: Square array A(n,k), n >= 0, k >= 0, read by antidiagonals downwards, where column k is the expansion of e.g.f.: exp(Product_{j=1..n} 1/(1-x^j) - 1).
+# A294212: Square array A(n,k), n >= 0, k >= 0, read by antidiagonals downwards, where column k is the expansion of e.g.f.: exp(Product_{j=1..k} 1/(1-x^j) - 1).
 
 The programs for A294212, there is no canonical definition to state claims against.
 -/
@@ -6750,7 +6753,7 @@ end
 end A294249.P5693695269651066535
 
 /-!
-# A294250: Square array A(n,k), n >= 0, k >= 0, read by antidiagonals, where column k is the expansion of e.g.f.: exp(Product_{j=1..n} (1+x^j) - 1).
+# A294250: Square array A(n,k), n >= 0, k >= 0, read by antidiagonals, where column k is the expansion of e.g.f.: exp(Product_{j=1..k} (1+x^j) - 1).
 
 The programs for A294250, there is no canonical definition to state claims against.
 -/
@@ -6897,7 +6900,7 @@ end
 end A294253.P6014510623994314892
 
 /-!
-# A294254: Square array A(n,k), n >= 0, k >= 0, read by antidiagonals, where column k is the expansion of e.g.f.: exp(Product_{j=1..n} (1-x^j) - 1).
+# A294254: Square array A(n,k), n >= 0, k >= 0, read by antidiagonals, where column k is the expansion of e.g.f.: exp(Product_{j=1..k} (1-x^j) - 1).
 
 The programs for A294254, there is no canonical definition to state claims against.
 -/
@@ -7775,10 +7778,6 @@ namespace A294262
 def P12594258534663096643.Spec : Prop :=
   ∀ n, P12594258534663096643.a n = (A294262 n : ℚ)
 
-/-- Found by the tactic `offset_window_closers_references`. -/
-theorem P12594258534663096643.correct : P12594258534663096643.Spec := by
-  sequence_tactic Tactics.offset_window_closers_references [A294262] [A294262.P12594258534663096643.a, A294262.P14315579496599862431.a] [A000045, A000045.P11838749114346432762.a]
-
 end A294262
 
 /-! ## A294262.P15143669383432992703
@@ -7950,10 +7949,6 @@ namespace A294262
 def P2927143104109654879.Spec : Prop :=
   ∀ n, P2927143104109654879.a n = A294262 n
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P2927143104109654879.correct : P2927143104109654879.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A294262] [A294262.P2927143104109654879.a, A294262.P14315579496599862431.a] [A014445, A014445.P8589215430509792563.a, A000045, A000045.P11838749114346432762.a]
-
 end A294262
 
 /-! ## A294262.P17697452126074693779
@@ -8071,10 +8066,6 @@ namespace A294262
 /-- `A000045(3*n)-a(n-1)` -/
 def P9989925788441638720.Spec : Prop :=
   ∀ n, P9989925788441638720.a n = A294262 n
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P9989925788441638720.correct : P9989925788441638720.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A294262] [A294262.P9989925788441638720.a, A294262.P14315579496599862431.a] [A000045, A000045.P11838749114346432762.a]
 
 end A294262
 
@@ -11061,6 +11052,35 @@ def P13547785015036392634.Spec : Prop :=
 
 end A294278
 
+/-! ## A294278.P8781092992650175305
+
+`lt[A087802(n+1), A087802(A028310(n))]`
+-/
+
+namespace A294278.P8781092992650175305
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A087802 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A087802 (A028310 n).toNat
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
+
+end
+
+end A294278.P8781092992650175305
+
+namespace A294278
+
+/-- `lt[A087802(n+1), A087802(A028310(n))]` -/
+def P8781092992650175305.Spec : Prop :=
+  ∀ n, (P8781092992650175305.a n : ℤ) = A294278 (n + 1)
+
+end A294278
+
 /-! ## A294278.P7394504895085327061
 
 `lt[A001221(n+1), A001221(A257088(n))]`
@@ -11203,35 +11223,6 @@ namespace A294278
 /-- `lt[A034444(n+1), A034444(A257088(n))]` -/
 def P17386237707489673749.Spec : Prop :=
   ∀ n, (P17386237707489673749.a n : ℤ) = A294278 (n + 1)
-
-end A294278
-
-/-! ## A294278.P8781092992650175305
-
-`lt[A087802(n+1), A087802(A028310(n))]`
--/
-
-namespace A294278.P8781092992650175305
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A087802 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A087802 (A028310 n).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
-
-end
-
-end A294278.P8781092992650175305
-
-namespace A294278
-
-/-- `lt[A087802(n+1), A087802(A028310(n))]` -/
-def P8781092992650175305.Spec : Prop :=
-  ∀ n, (P8781092992650175305.a n : ℤ) = A294278 (n + 1)
 
 end A294278
 
@@ -13267,7 +13258,7 @@ def P15319197238803010625.Spec : Prop :=
 end A294288
 
 /-!
-# A294289: Square array A(n,k), n >= 0, k >= 0, read by antidiagonals, where column k is the expansion of e.g.f.: exp(Product_{j=1..n} 1/(1+x^j) - 1).
+# A294289: Square array A(n,k), n >= 0, k >= 0, read by antidiagonals, where column k is the expansion of e.g.f.: exp(Product_{j=1..k} 1/(1+x^j) - 1).
 
 The programs for A294289, there is no canonical definition to state claims against.
 -/
@@ -13301,36 +13292,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A294289.P1019916419895595898
-
-/-! ## A294289.P8736328128096277091
-
-`A295343(n)+A124762(A063007(n))`
--/
-
-namespace A294289.P8736328128096277091
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A295343 n + A124762 (A063007 n).toNat
-
-end
-
-end A294289.P8736328128096277091
-
-/-! ## A294289.P3060235639671065545
-
-`A302233(n)+A124762(A063007(n))`
--/
-
-namespace A294289.P3060235639671065545
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A302233 n + A124762 (A063007 n).toNat
-
-end
-
-end A294289.P3060235639671065545
 
 /-! ## A294289.P13018253186924408606
 

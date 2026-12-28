@@ -24,11 +24,12 @@ import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
-import Seq.B000.C028
+import Seq.B000.C029
 import Seq.B000.C031
 import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B000.C041
-import Seq.B000.C042
+import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C050
@@ -37,7 +38,6 @@ import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
-import Seq.B001.C005
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C010
@@ -57,6 +57,7 @@ import Seq.B003.C004
 import Seq.B004.C000
 import Seq.B005.C000
 import Seq.B005.C001
+import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B008.C000
@@ -84,7 +85,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.recursion_induction_references
 import Tactics.unfold_references
@@ -7470,33 +7470,6 @@ end
 end A032669.P2470281485973396474
 
 /-!
-# A032671: Digit '8' concatenated with a(n) is a prime.
-
-The programs for A032671, there is no canonical definition to state claims against.
--/
-
-/-! ## A032671.P7561753791977312694
-
-`lt[A353834(A003990(n+2)), A053246(n+2)]`
--/
-
-namespace A032671.P7561753791977312694
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A353834 (A003990 (n + 2)).toNat
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A053246 (n + 2)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
-
-end
-
-end A032671.P7561753791977312694
-
-/-!
 # A032672: Digit '9' concatenated with a(n) is a prime.
 
 The programs for A032672, there is no canonical definition to state claims against.
@@ -8438,27 +8411,6 @@ end A032693.P12230430711784186979
 The programs for A032699, there is no canonical definition to state claims against.
 -/
 
-/-! ## A032699.P9114888371043501917
-
-`eq[gcd(3, A003242(n)), A333381(2*n+3)]`
--/
-
-namespace A032699.P9114888371043501917
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd 3 (A003242 n)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A333381 (2 * n + 3)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n
-
-end
-
-end A032699.P9114888371043501917
-
 /-! ## A032699.P17365733192378464519
 
 `or(1, A311385(n)-A001222(A003510(n)))`
@@ -8473,67 +8425,4 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A032699.P17365733192378464519
-
-/-! ## A032699.P17986832516781584297
-
-`eq[A024363(2*(n+1)), A024363(A133959(n+2))]`
--/
-
-namespace A032699.P17986832516781584297
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A024363 (2 * (n + 1))
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A024363 (A133959 (n + 2)).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
-
-end
-
-end A032699.P17986832516781584297
-
-/-! ## A032699.P377779598282475860
-
-`eq[A040051(A003963((n+2)²)), A333381(2*n+3)]`
--/
-
-namespace A032699.P377779598282475860
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A040051 (A003963 ((n + 2) ^ 2)).toNat
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A333381 (2 * n + 3)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
-
-end
-
-end A032699.P377779598282475860
-
-/-! ## A032699.P994557908639168188
-
-`eq[A008966(A049093(2*n+1)), A353854(2*n+3)]`
--/
-
-namespace A032699.P994557908639168188
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008966 (A049093 (2 * n + 1)).toNat
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A353854 (2 * n + 3)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
-
-end
-
-end A032699.P994557908639168188
 

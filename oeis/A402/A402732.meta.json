@@ -1,0 +1,21 @@
+{
+  "description": "Least common multiple of the positive exponents occurring in the n-th cyclotomic polynomial.",
+  "id": "A402732",
+  "mentions": [
+    "A003418",
+    "A020500",
+    "A070518",
+    "A092502",
+    "A401029",
+    "A401370"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 43,
+    "source": "oeis-bfile"
+  }
+}

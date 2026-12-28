@@ -2,11 +2,7 @@
   "description": "Sums of 2 distinct primorials.",
   "id": "A177689",
   "mentions": [
-    "A000040",
-    "A002110",
-    "A006862",
-    "A018239",
-    "A038609"
+    "A002110"
   ],
   "tags": [
     "easy",
@@ -15,7 +11,7 @@
   ],
   "terms": {
     "offset": 1,
-    "size": 35,
-    "source": "oeis-entry"
+    "size": 36,
+    "source": "joeis"
   }
 }

@@ -1,0 +1,39 @@
+{
+  "description": "Numbers k such that the reversed k-th composition in standard order covers an initial interval of positive integers but is not a 1-based restricted growth sequence.",
+  "id": "A402153",
+  "mentions": [
+    "A000120",
+    "A007476",
+    "A011782",
+    "A032020",
+    "A055932",
+    "A066099",
+    "A080259",
+    "A097805",
+    "A107429",
+    "A333217",
+    "A344604",
+    "A345162",
+    "A345163",
+    "A383253",
+    "A383713",
+    "A402138",
+    "A402139",
+    "A402140",
+    "A402141",
+    "A402142",
+    "A402143",
+    "A402145",
+    "A402146",
+    "A402148"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 56,
+    "source": "joeis"
+  }
+}

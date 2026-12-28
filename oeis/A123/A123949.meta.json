@@ -1,20 +1,25 @@
 {
-  "description": "This sequence needs a definition.",
+  "description": "Triangle read by rows: T(n, k) is the coefficient of x^k in det(B_n^(-1)*A_n - x*I_n), 0 <= k <= n, where A_n and B_n are the n X n (0,1)-matrices (0 <= i, j < n) with 1s at pairs (i, j) whose Gray codes (resp. binary expansions) have disjoint 1-bits.",
   "id": "A123949",
   "mentions": [
+    "A001045",
+    "A003188",
+    "A047999",
     "A121801",
     "A122944",
-    "A122947"
+    "A122947",
+    "A131218",
+    "A209229"
   ],
   "tags": [
+    "formulas",
     "less",
     "sign",
-    "tabl",
-    "uned"
+    "tabl"
   ],
   "terms": {
     "offset": 1,
     "size": 101,
-    "source": "oeis-entry"
+    "source": "oeis-bfile"
   }
 }

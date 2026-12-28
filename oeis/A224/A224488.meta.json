@@ -1,17 +1,17 @@
 {
-  "description": "Numbers m such that k*m = Sum_{j|m, j < m} sigma(j), where k >= 1 is an integer.",
+  "description": "Numbers m such that m divides Sum_{j|m, j < m} sigma(j).",
   "id": "A224488",
   "mentions": [
+    "A066218",
     "A211779",
     "A221219"
   ],
   "tags": [
-    "more",
     "nonn"
   ],
   "terms": {
     "offset": 1,
-    "size": 12,
+    "size": 28,
     "source": "oeis-entry"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "description": "Number of ways to write n as a^2 + 2*b^2 + c^4 + 9*c^4 + 3*c^2*d^2, where a,b,c,d are nonnegative integers.",
+  "description": "Number of ways to write n as a^2 + 2*b^2 + c^4 + 9*d^4 + 3*c^2*d^2, where a,b,c,d are nonnegative integers.",
   "id": "A352629",
   "mentions": [
     "A000290",

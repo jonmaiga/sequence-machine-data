@@ -1,0 +1,35 @@
+{
+  "description": "Sum of the integers k from 1 to n such that gcd(n, k) is a cubefull number.",
+  "id": "A402780",
+  "mentions": [
+    "A000961",
+    "A023896",
+    "A036966",
+    "A119790",
+    "A246655",
+    "A384040",
+    "A390800",
+    "A390801",
+    "A390802",
+    "A390803",
+    "A390804",
+    "A390805",
+    "A390806",
+    "A390807",
+    "A390808",
+    "A390809",
+    "A402778",
+    "A402779",
+    "A402781"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 57,
+    "source": "oeis-bfile"
+  }
+}

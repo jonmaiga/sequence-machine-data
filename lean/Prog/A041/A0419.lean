@@ -13,7 +13,7 @@ import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C020
-import Seq.B000.C028
+import Seq.B000.C029
 import Seq.B000.C035
 import Seq.B000.C041
 import Seq.B001.C000
@@ -23,6 +23,7 @@ import Seq.B001.C005
 import Seq.B002.C000
 import Seq.B002.C002
 import Seq.B002.C003
+import Seq.B002.C005
 import Seq.B003.C000
 import Seq.B004.C002
 import Seq.B005.C000
@@ -32,6 +33,7 @@ import Seq.Opaque.C002
 import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
+import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C012
 import Seq.Opaque.C015
@@ -2071,6 +2073,21 @@ end A041975
 The programs for A041979, there is no canonical definition to state claims against.
 -/
 
+/-! ## A041979.P15307497264471365432
+
+`A320053(A214319(n))`
+-/
+
+namespace A041979.P15307497264471365432
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A320053 (A214319 n).toNat
+
+end
+
+end A041979.P15307497264471365432
+
 /-! ## A041979.P9165757529535572974
 
 `A110656(A038052(n)+A034856(n+1))`
@@ -2085,21 +2102,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A041979.P9165757529535572974
-
-/-! ## A041979.P14709058852236633763
-
-`A157604(n)+A002266(A121407(n+1))`
--/
-
-namespace A041979.P14709058852236633763
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A157604 n + A002266 (A121407 (n + 1)).toNat
-
-end
-
-end A041979.P14709058852236633763
 
 /-!
 # A041983: Denominators of continued fraction convergents to sqrt(514).
@@ -2121,6 +2123,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A041983.P6285129296220472830
+
+/-!
+# A041987: Denominators of continued fraction convergents to sqrt(516).
+
+The programs for A041987, there is no canonical definition to state claims against.
+-/
+
+/-! ## A041987.P18146363458722753663
+
+`A140401(A042173(n))`
+-/
+
+namespace A041987.P18146363458722753663
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A140401 (A042173 n).toNat
+
+end
+
+end A041987.P18146363458722753663
 
 /-!
 # A041989: Denominators of continued fraction convergents to sqrt(517).

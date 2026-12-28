@@ -1,0 +1,20 @@
+{
+  "description": "Number of length n words over the alphabet [3] such that any prefix satisfies c(1) >= c(2), c(2) >= c(3), and c(1) != c(3), where c(i) is the number of occurrences of the letter i.",
+  "id": "A403107",
+  "mentions": [
+    "A000085",
+    "A001006",
+    "A005789",
+    "A403068"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 32,
+    "source": "joeis"
+  }
+}

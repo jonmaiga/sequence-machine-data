@@ -33,19 +33,18 @@ import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
+import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
-import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
-import Seq.B000.C048
+import Seq.B000.C049
 import Seq.B000.C050
 import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
-import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C008
 import Seq.B001.C009
@@ -54,6 +53,7 @@ import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B002.C000
+import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C004
 import Seq.B002.C006
@@ -67,7 +67,6 @@ import Seq.B004.C000
 import Seq.B004.C003
 import Seq.B004.C004
 import Seq.B005.C000
-import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B007.C001
@@ -93,7 +92,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -700,48 +698,6 @@ end
 end A301223.P8983392346491601233
 
 /-!
-# A301224: Coordination sequence T5 for Zeolite Code TUN.
-
-The programs for A301224, there is no canonical definition to state claims against.
--/
-
-/-! ## A301224.P4636992370611584931
-
-`∑[∑[A165054(A329530(n))]]`
--/
-
-namespace A301224.P4636992370611584931
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A165054 (A329530 n).toNat
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A301224.P4636992370611584931
-
-/-! ## A301224.P16119589728862708590
-
-`A359898(n)+A342735(A268127(3*(n+1)))`
--/
-
-namespace A301224.P16119589728862708590
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A359898 n + A342735 (A268127 (3 * (n + 1))).toNat
-
-end
-
-end A301224.P16119589728862708590
-
-/-!
 # A301225: Coordination sequence T6 for Zeolite Code TUN.
 
 The programs for A301225, there is no canonical definition to state claims against.
@@ -866,21 +822,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A301238.P16693929884380004602
-
-/-! ## A301238.P1193522178122261967
-
-`A348177(A151897(n))+A301156(n)`
--/
-
-namespace A301238.P1193522178122261967
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A348177 (A151897 n).toNat + A301156 n
-
-end
-
-end A301238.P1193522178122261967
 
 /-!
 # A301239: Coordination sequence T20 for Zeolite Code TUN.
@@ -1049,27 +990,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A301244.P9193638704157193676
-
-/-! ## A301244.P5679138127871588634
-
-`∑[∑[A259176(A061954(n+1))]]`
--/
-
-namespace A301244.P5679138127871588634
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A259176 (A061954 (n + 1)).toNat
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A301244.P5679138127871588634
 
 /-! ## A301244.P17214905987559273022
 
@@ -1244,21 +1164,6 @@ end A301258.P14077585344290698786
 
 The programs for A301259, there is no canonical definition to state claims against.
 -/
-
-/-! ## A301259.P10618552161112577898
-
-`A340998(n²+3)+A301095(n)`
--/
-
-namespace A301259.P10618552161112577898
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A340998 (n ^ 2 + 3 + 140) + A301095 n
-
-end
-
-end A301259.P10618552161112577898
 
 /-! ## A301259.P17613914208390059301
 

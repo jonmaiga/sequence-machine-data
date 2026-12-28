@@ -1,0 +1,17 @@
+{
+  "description": "Area - perimeter of primitive Pythagorean triples.",
+  "id": "A400094",
+  "mentions": [
+    "A024364",
+    "A024365",
+    "A105521"
+  ],
+  "tags": [
+    "sign"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 52,
+    "source": "oeis-bfile"
+  }
+}

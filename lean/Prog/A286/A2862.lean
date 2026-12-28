@@ -13,25 +13,24 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
-import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
-import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C026
+import Seq.B000.C027
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
-import Seq.B000.C037
+import Seq.B000.C034
 import Seq.B000.C038
-import Seq.B000.C040
+import Seq.B000.C039
+import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
-import Seq.B000.C045
+import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C050
 import Seq.B001.C000
@@ -40,7 +39,7 @@ import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C005
 import Seq.B001.C008
-import Seq.B001.C009
+import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C014
@@ -57,12 +56,12 @@ import Seq.B003.C004
 import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C001
-import Seq.B004.C002
 import Seq.B004.C003
 import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
+import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B006.C002
@@ -424,6 +423,21 @@ end
 
 end A286205.P9340867785361284748
 
+/-! ## A286205.P5664601658582752159
+
+`A221714(A286502(n))`
+-/
+
+namespace A286205.P5664601658582752159
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A221714 (A286502 n).toNat
+
+end
+
+end A286205.P5664601658582752159
+
 /-!
 # A286206: Decimal representation of the diagonal from the corner to the origin of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 179", based on the 5-celled von Neumann neighborhood.
 
@@ -475,6 +489,36 @@ end
 
 end A286206.P6155147251414875418
 
+/-! ## A286206.P1738440476961628289
+
+`A145799(A286502(n))`
+-/
+
+namespace A286206.P1738440476961628289
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A145799 (A286502 n).toNat
+
+end
+
+end A286206.P1738440476961628289
+
+/-! ## A286206.P7826991327392344599
+
+`A264596(A287189(n))`
+-/
+
+namespace A286206.P7826991327392344599
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A264596 (A287189 n).toNat
+
+end
+
+end A286206.P7826991327392344599
+
 /-!
 # A286207: Decimal representation of the diagonal from the origin to the corner of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 179", based on the 5-celled von Neumann neighborhood.
 
@@ -496,6 +540,21 @@ end
 
 end A286207.P15787194699127581240
 
+/-! ## A286207.P9639616902880400730
+
+`A175068(A287189(n))`
+-/
+
+namespace A286207.P9639616902880400730
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A175068 (A287189 n).toNat
+
+end
+
+end A286207.P9639616902880400730
+
 /-! ## A286207.P2239978382779831389
 
 `A286502(A089840(∑[n]))`
@@ -513,6 +572,36 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A286207.P2239978382779831389
+
+/-! ## A286207.P17180228231474527442
+
+`A028310(A286502(n))`
+-/
+
+namespace A286207.P17180228231474527442
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (A286502 n).toNat
+
+end
+
+end A286207.P17180228231474527442
+
+/-! ## A286207.P13730909978548489834
+
+`A049073(A287189(n))`
+-/
+
+namespace A286207.P13730909978548489834
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A049073 (A287189 n).toNat
+
+end
+
+end A286207.P13730909978548489834
 
 /-!
 # A286209: Number of n X 1 0..1 arrays with the number of 1's king-move adjacent to some 0 two less than the number of 0's adjacent to some 1.
@@ -1048,21 +1137,6 @@ end
 
 end A286219.P10058491753907964613
 
-/-! ## A286219.P14425718416127797674
-
-`A322791(A002095(n)%A342192(3*n+2))`
--/
-
-namespace A286219.P14425718416127797674
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A322791 (Int.tmod (A002095 n) (A342192 (3 * n + 2))).toNat
-
-end
-
-end A286219.P14425718416127797674
-
 /-! ## A286219.P1584325821610767546
 
 `A127321(A047166(n+1)+1+n)`
@@ -1255,6 +1329,21 @@ end
 
 end A286221.P4883915110065301335
 
+/-! ## A286221.P14534590342853815286
+
+`and(A062241(n), A321347(n))`
+-/
+
+namespace A286221.P14534590342853815286
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A062241 n) (A321347 n)
+
+end
+
+end A286221.P14534590342853815286
+
 /-!
 # A286222: Number of partitions of n into distinct parts with an odd number of prime divisors (counted with multiplicity).
 
@@ -1291,6 +1380,21 @@ end
 
 end A286222.P13195932902413091529
 
+/-! ## A286222.P4169411169235244343
+
+`A196564(A402003(n+2))`
+-/
+
+namespace A286222.P4169411169235244343
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A196564 (A402003 (n + 2)).toNat
+
+end
+
+end A286222.P4169411169235244343
+
 /-! ## A286222.P4033635946725845082
 
 `A312001(A192959(n))%4`
@@ -1320,27 +1424,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A286222.P4569085686539528957
-
-/-! ## A286222.P538517618917522769
-
-`A029310(eq[A008616(n), A029309(n)])`
--/
-
-namespace A286222.P538517618917522769
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008616 n
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A029309 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A029310 (SequenceMachineLib.nth (fun j => f1 j = f2 j) n)
-
-end
-
-end A286222.P538517618917522769
 
 /-!
 # A286223: Number of partitions of n into distinct parts with an even number of prime divisors (counted with multiplicity).
@@ -1561,21 +1644,6 @@ end A286225.P12566615693156746540
 The programs for A286226, there is no canonical definition to state claims against.
 -/
 
-/-! ## A286226.P11761757990538803932
-
-`A340998(A248902(n+1))+A286970(n)`
--/
-
-namespace A286226.P11761757990538803932
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A340998 ((A248902 (n + 1)).toNat + 140) + A286970 n
-
-end
-
-end A286226.P11761757990538803932
-
 /-! ## A286226.P10058225414091698297
 
 `or(A023360(n), A339627(A034885(n+2)))`
@@ -1626,6 +1694,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A286227.P9046644146067412649
+
+/-! ## A286227.P15775800804599599286
+
+`A338718(A374585(n+1))`
+-/
+
+namespace A286227.P15775800804599599286
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A338718 (A374585 (n + 1)).toNat
+
+end
+
+end A286227.P15775800804599599286
 
 /-! ## A286227.P10204192576141934207
 
@@ -5393,7 +5476,7 @@ end A286281.P17633257422969097003
 /-!
 # A286282: Stage at which Ken Knowlton's elevator (version 2) reaches floor n for the first time.
 
-The programs for A286282, the canonical program `A286282.P4498904757692292826` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A286282 has offset 1).
+The programs for A286282, the canonical program `A286282.P4498904757692292826` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A286282 has offset 1).
 
 The definition of A286282 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -5402,7 +5485,7 @@ The definition of A286282 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `2*A002627(n)-(n-1)`
 
-The canonical program, it is in `Seq.B001.C011`.
+The canonical program, it is in `Seq.B001.C012`.
 -/
 
 namespace A286282

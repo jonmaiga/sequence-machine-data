@@ -1,5 +1,5 @@
 {
-  "description": "Nonnegative numbers n such that 9*n^2 - 10*n + 3 is prime.",
+  "description": "Nonnegative numbers k such that 9*k^2 - 10*k + 3 is prime.",
   "id": "A154264",
   "mentions": [
     "A047235",

@@ -1,5 +1,5 @@
 {
-  "description": "Number of 4 X 4 symmetric stochastic matrices under row and column permutations.",
+  "description": "Number of equivalence classes of 4 X 4 nonnegative integer matrices with all row and column sums equal to n, under independent row and column permutations, whose lexicographically least representative is symmetric.",
   "id": "A052281",
   "mentions": [
     "A001496",
@@ -9,13 +9,12 @@
     "A333886"
   ],
   "tags": [
-    "more",
-    "nonn",
-    "unkn"
+    "formulas",
+    "nonn"
   ],
   "terms": {
     "offset": 0,
-    "size": 18,
+    "size": 46,
     "source": "oeis-entry"
   }
 }

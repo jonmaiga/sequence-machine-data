@@ -2,19 +2,22 @@
   "description": "Number of finite nonempty sets of pairwise indivisible divisors of n.",
   "id": "A285573",
   "mentions": [
+    "A000372",
     "A006126",
     "A048143",
     "A076078",
     "A076413",
+    "A096827",
     "A198085",
     "A285572"
   ],
   "tags": [
+    "formulas",
     "nonn"
   ],
   "terms": {
     "offset": 1,
     "size": 100,
-    "source": "oeis-entry"
+    "source": "oeis-bfile"
   }
 }

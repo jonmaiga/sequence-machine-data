@@ -1,0 +1,19 @@
+{
+  "description": "In the Collatz (3x+1) problem, under the function usually denoted by T(n), which has T(x) = (3x+1)/2 for odd x, starting values for which the maximum excursion ratio (see comments) is greater than 2.",
+  "id": "A398552",
+  "mentions": [
+    "A014682",
+    "A225038",
+    "A365482"
+  ],
+  "tags": [
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 22,
+    "source": "oeis-entry"
+  }
+}

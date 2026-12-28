@@ -1,0 +1,18 @@
+{
+  "description": "Member of the family of Euler-Bernoulli or Entringer triangles (A008281) with parameter 3.",
+  "id": "A402550",
+  "mentions": [
+    "A007788",
+    "A008281",
+    "A402551"
+  ],
+  "tags": [
+    "nonn",
+    "tabl"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 45,
+    "source": "oeis-entry"
+  }
+}

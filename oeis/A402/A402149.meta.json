@@ -1,0 +1,48 @@
+{
+  "description": "Number of non-1-based restricted growth permutations of row n of A305936 (a multiset whose multiplicities are the prime indices of n).",
+  "id": "A402149",
+  "mentions": [
+    "A000110",
+    "A001221",
+    "A001222",
+    "A002808",
+    "A005651",
+    "A008480",
+    "A008578",
+    "A055932",
+    "A056239",
+    "A080259",
+    "A100484",
+    "A112798",
+    "A181821",
+    "A304464",
+    "A305936",
+    "A318283",
+    "A318360",
+    "A318762",
+    "A383253",
+    "A383713",
+    "A401975",
+    "A402138",
+    "A402139",
+    "A402140",
+    "A402141",
+    "A402142",
+    "A402143",
+    "A402144",
+    "A402146",
+    "A402147",
+    "A402150",
+    "A402151",
+    "A402152"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 72,
+    "source": "joeis"
+  }
+}

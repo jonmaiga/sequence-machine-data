@@ -8,7 +8,6 @@ import Seq.B000.C011
 import Seq.B000.C014
 import Seq.B000.C016
 import Seq.B000.C017
-import Seq.B000.C022
 import Seq.B000.C029
 import Seq.B000.C041
 import Seq.B001.C002
@@ -27,6 +26,7 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
+import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
@@ -39,7 +39,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 
@@ -357,21 +356,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A012519.P12998524271798187128
-
-/-! ## A012519.P13370762278395657636
-
-`or(A012321(n), A129533(A042469(n)))`
--/
-
-namespace A012519.P13370762278395657636
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (A012321 n) (A129533 (A042469 n).toNat)
-
-end
-
-end A012519.P13370762278395657636
 
 /-! ## A012519.P10288291707748076732
 
@@ -1403,21 +1387,6 @@ end
 
 end A012585.P845095902392901554
 
-/-! ## A012585.P3056361857645479012
-
-`A378774(n+1)-A384178(A316430(n+1))`
--/
-
-namespace A012585.P3056361857645479012
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A378774 (n + 1) - A384178 (A316430 (n + 1)).toNat
-
-end
-
-end A012585.P3056361857645479012
-
 /-!
 # A012586: arcsin(arcsinh(x)*exp(x))=x+2/2!*x^2+3/3!*x^3+12/4!*x^4+93/5!*x^5...
 
@@ -1541,23 +1510,20 @@ end
 
 end A012592.P7957950385882469148
 
-/-! ## A012592.P13978297478092377669
+/-! ## A012592.P10559995492591910968
 
-`record[A066517(n)-floor(2*n/5)]`
+`A386730(A036887(n+1))`
 -/
 
-namespace A012592.P13978297478092377669
+namespace A012592.P10559995492591910968
 noncomputable section
 
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A066517 n - ⌊2 * ((n : ℚ) / 5)⌋
-
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+  A386730 (A036887 (n + 1)).toNat
 
 end
 
-end A012592.P13978297478092377669
+end A012592.P10559995492591910968
 
 /-!
 # A012593: cosh(arcsinh(x)*exp(x))=1+1/2!*x^2+6/3!*x^3+21/4!*x^4+60/5!*x^5...

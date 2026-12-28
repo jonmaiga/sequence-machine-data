@@ -1,5 +1,5 @@
 {
-  "description": "The maximal exponent in the prime factorization of the numbers whose all exponents are squares (A197680).",
+  "description": "The maximum exponent in the prime factorization of the numbers whose all exponents are squares (A197680).",
   "id": "A369935",
   "mentions": [
     "A000290",

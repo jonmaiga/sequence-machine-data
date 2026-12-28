@@ -18,12 +18,12 @@ import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C020
 import Seq.B000.C021
+import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
-import Seq.B000.C028
+import Seq.B000.C027
 import Seq.B000.C029
-import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C037
@@ -33,7 +33,7 @@ import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C046
 import Seq.B000.C048
-import Seq.B000.C050
+import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C003
@@ -3010,20 +3010,20 @@ end
 
 end A067247.P17380326939437269545
 
-/-! ## A067247.P17007813873442817021
+/-! ## A067247.P15381434246252266159
 
-`A322847(A120549(n))`
+`A331995(A120549(n))`
 -/
 
-namespace A067247.P17007813873442817021
+namespace A067247.P15381434246252266159
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A322847 (A120549 n).toNat
+  A331995 (A120549 n).toNat
 
 end
 
-end A067247.P17007813873442817021
+end A067247.P15381434246252266159
 
 /-!
 # A067248: Numbers k such that the digits of prime(k) end in k.
@@ -3891,21 +3891,6 @@ end
 
 end A067255.P8280766912001649091
 
-/-! ## A067255.P13465938229434707132
-
-`A263087(A162535(n+1)+A118915(3*n+2))`
--/
-
-namespace A067255.P13465938229434707132
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A263087 (A162535 (n + 1) + A118915 (3 * n + 2)).toNat
-
-end
-
-end A067255.P13465938229434707132
-
 /-!
 # A067256: Numbers k such that k, 2*k+1, 3*k+2 are primes.
 
@@ -4318,6 +4303,28 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A067256.P17770908578959183176
+
+/-! ## A067256.P6106533630975557279
+
+`∩[A023208(n+1), A074821(n+1)]`
+-/
+
+namespace A067256.P6106533630975557279
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A023208 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A074821 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A067256.P6106533630975557279
 
 /-!
 # A067257: Numbers n such that n, 2n+1, 3n+2, 4n+3 are primes.

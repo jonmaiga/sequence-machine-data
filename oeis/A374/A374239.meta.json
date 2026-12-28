@@ -1,5 +1,5 @@
 {
-  "description": "a(n) is the minimal determinant of an n X n symmetric Toeplitz matrix having 1 on the main diagonal and all the integers 1, 2, ..., n-1 off-diagonal.",
+  "description": "a(n) is the minimum determinant of an n X n symmetric Toeplitz matrix having 1 on the main diagonal and all the integers 1, 2, ..., n-1 off-diagonal.",
   "id": "A374239",
   "mentions": [
     "A350953",

@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of distinct shuffles of the identity permutation on n letters with another permutation on n letters.",
+  "description": "Maximum number of distinct shuffles of the identity permutation on n letters with another permutation on n letters.",
   "id": "A145211",
   "mentions": [],
   "tags": [

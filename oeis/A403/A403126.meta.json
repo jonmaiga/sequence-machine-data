@@ -1,0 +1,21 @@
+{
+  "description": "Expansion of f(-x^3, -x^5)/Product_{k>=1} (1 + x^(2*k)), where f(a, b) is Ramanujan's general theta function.",
+  "id": "A403126",
+  "mentions": [
+    "A000041",
+    "A064391",
+    "A403008",
+    "A403009",
+    "A403011",
+    "A403094"
+  ],
+  "tags": [
+    "formulas",
+    "sign"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 78,
+    "source": "oeis-bfile"
+  }
+}

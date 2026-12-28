@@ -10,11 +10,12 @@
     "A320387"
   ],
   "tags": [
+    "formulas",
     "nonn"
   ],
   "terms": {
     "offset": 0,
     "size": 77,
-    "source": "oeis-bfile"
+    "source": "joeis"
   }
 }

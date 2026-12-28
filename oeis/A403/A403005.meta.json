@@ -1,0 +1,20 @@
+{
+  "description": "Coordination sequence for the atoms of the hexagonal layers of the 4H (ABAC) stacking of the tetrahedral (diamond-type) network.",
+  "id": "A403005",
+  "mentions": [
+    "A002895",
+    "A008253",
+    "A008264",
+    "A400949"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 52,
+    "source": "joeis"
+  }
+}

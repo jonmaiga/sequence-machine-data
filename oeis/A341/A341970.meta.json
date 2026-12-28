@@ -1,11 +1,13 @@
 {
-  "description": "Irregular triangle read by rows of the indices of the entries of 1's in the corresponding rows in A237048.",
+  "description": "Irregular triangle T(n,k) read by rows of the indices of the entries of 1's in the corresponding rows in A237048.",
   "id": "A341970",
   "mentions": [
     "A001227",
     "A060831",
+    "A204217",
     "A237048",
-    "A237593"
+    "A237593",
+    "A299765"
   ],
   "tags": [
     "formulas",
@@ -15,6 +17,6 @@
   "terms": {
     "offset": 1,
     "size": 92,
-    "source": "oeis-entry"
+    "source": "joeis"
   }
 }

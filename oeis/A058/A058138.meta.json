@@ -1,16 +1,22 @@
 {
-  "description": "Monoids of order n with 2 idempotents.",
+  "description": "Number of nonisomorphic monoids of order n with exactly 2 idempotents.",
   "id": "A058138",
   "mentions": [
-    "A058137"
+    "A000001",
+    "A058109",
+    "A058145",
+    "A058147",
+    "A058148"
   ],
   "tags": [
+    "formulas",
+    "hard",
     "more",
     "nonn"
   ],
   "terms": {
     "offset": 2,
-    "size": 6,
+    "size": 9,
     "source": "oeis-entry"
   }
 }

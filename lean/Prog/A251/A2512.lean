@@ -18,12 +18,10 @@ import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C025
 import Seq.B000.C026
-import Seq.B000.C028
 import Seq.B000.C029
-import Seq.B000.C032
 import Seq.B000.C033
+import Seq.B000.C034
 import Seq.B000.C039
-import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
@@ -35,7 +33,7 @@ import Seq.B001.C001
 import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C007
-import Seq.B001.C010
+import Seq.B001.C011
 import Seq.B002.C000
 import Seq.B002.C004
 import Seq.B002.C006
@@ -163,7 +161,7 @@ end A251202.P11400081862111218063
 /-!
 # A251203: Number of (n+1) X (1+1) 0..2 arrays with every 2 X 2 subblock summing to a nonzero multiple of 2.
 
-The programs for A251203, the canonical program `A251203.P14081091797382294216` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A251203 has offset 1).
+The programs for A251203, the canonical program `A251203.P14081091797382294216` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A251203 has offset 1).
 
 The definition of A251203 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 145 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -226,7 +224,7 @@ end A251203
 
 `(A069306(n+3)+A000079(n+3))*A000079(n+1)`
 
-The canonical program, it is in `Seq.B001.C010`.
+The canonical program, it is in `Seq.B001.C011`.
 -/
 
 namespace A251203
@@ -1246,20 +1244,20 @@ end A251223.P16777405373506416095
 The programs for A251224, there is no canonical definition to state claims against.
 -/
 
-/-! ## A251224.P3131832763477462623
+/-! ## A251224.P932106435058438338
 
-`A251228(A052905(n)+9)`
+`A251228(A374004(n+1))`
 -/
 
-namespace A251224.P3131832763477462623
+namespace A251224.P932106435058438338
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A251228 (A052905 n + 9).toNat
+  A251228 (A374004 (n + 1)).toNat
 
 end
 
-end A251224.P3131832763477462623
+end A251224.P932106435058438338
 
 /-! ## A251224.P5088062699566716835
 
@@ -1282,21 +1280,6 @@ end A251224.P5088062699566716835
 The programs for A251225, there is no canonical definition to state claims against.
 -/
 
-/-! ## A251225.P5337143844484948161
-
-`A251228(A167499(n+3))`
--/
-
-namespace A251225.P5337143844484948161
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A251228 (A167499 (n + 3)).toNat
-
-end
-
-end A251225.P5337143844484948161
-
 /-! ## A251225.P8988256426890110983
 
 `A251228(A374005(n+1))`
@@ -1318,21 +1301,6 @@ end A251225.P8988256426890110983
 The programs for A251226, there is no canonical definition to state claims against.
 -/
 
-/-! ## A251226.P3929344502493880809
-
-`A251228(A056115(n)+21)`
--/
-
-namespace A251226.P3929344502493880809
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A251228 (A056115 n + 21).toNat
-
-end
-
-end A251226.P3929344502493880809
-
 /-! ## A251226.P7004630394300309384
 
 `A251228(A374007(n+1))`
@@ -1353,27 +1321,6 @@ end A251226.P7004630394300309384
 
 The programs for A251227, there is no canonical definition to state claims against.
 -/
-
-/-! ## A251227.P8418127055243286965
-
-`A251228(eq[8, A131818(n+1)])`
--/
-
-namespace A251227.P8418127055243286965
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  8
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A131818 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A251228 (SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n)
-
-end
-
-end A251227.P8418127055243286965
 
 /-! ## A251227.P2818684399687105232
 
@@ -1662,21 +1609,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A251232.P12637559871138826938
-
-/-! ## A251232.P12554615587560695644
-
-`A251236(A141214(n+1))`
--/
-
-namespace A251232.P12554615587560695644
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A251236 (A141214 (n + 1)).toNat
-
-end
-
-end A251232.P12554615587560695644
 
 /-!
 # A251233: Number of (n+1) X (5+1) 0..3 arrays with every 2 X 2 subblock summing to 6 and no 2 X 2 subblock having exactly two nonzero entries.
@@ -2426,6 +2358,21 @@ end
 
 end A251240.P15440439233036837108
 
+/-! ## A251240.P2653245821785713489
+
+`A098553(A098550(A000040(n+1)²))`
+-/
+
+namespace A251240.P2653245821785713489
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A098553 (A098550 (A000040 (n + 1) ^ 2).toNat).toNat
+
+end
+
+end A251240.P2653245821785713489
+
 /-! ## A251240.P10869270151200739630
 
 `A253609(∑[n+2])`
@@ -2611,24 +2558,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A251243.P835426173668672420
-
-/-! ## A251243.P595885756055647429
-
-`record[A251249(A198453(n+1))]`
--/
-
-namespace A251243.P595885756055647429
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A251249 (A198453 (n + 1)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A251243.P595885756055647429
 
 /-!
 # A251244: Number of (n+1)X(3+1) 0..2 arrays with no 2X2 subblock having the sum of its diagonal elements less than the minimum of its antidiagonal elements.
@@ -3225,21 +3154,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A251254.P17913553554728785335
-
-/-! ## A251254.P3437094753405363798
-
-`A251258(A141214(n+1))`
--/
-
-namespace A251254.P3437094753405363798
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A251258 (A141214 (n + 1)).toNat
-
-end
-
-end A251254.P3437094753405363798
 
 /-!
 # A251255: Number of (n+1)X(5+1) 0..1 arrays with every 2X2 subblock having a single 1 or two 1s on the same edge.

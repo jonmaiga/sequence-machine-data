@@ -9,21 +9,18 @@ import Seq.B000.C006
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
-import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
-import Seq.B000.C017
+import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C023
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
-import Seq.B000.C033
+import Seq.B000.C034
 import Seq.B000.C035
-import Seq.B000.C037
 import Seq.B000.C038
-import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C046
 import Seq.B000.C048
@@ -70,6 +67,7 @@ import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -3830,21 +3828,6 @@ end
 
 end A240236.P5584237635362090689
 
-/-! ## A240236.P4770208878487943821
-
-`dr(A004053(n+2)%A235026(n+1))`
--/
-
-namespace A240236.P4770208878487943821
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.digitalRoot (Int.tmod (A004053 (n + 2)) (A235026 (n + 1)))
-
-end
-
-end A240236.P4770208878487943821
-
 /-! ## A240236.P6776452826131478622
 
 `A010888(A004053(n+2)-9)`
@@ -3952,6 +3935,48 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A240237.P11928721317601745454
+
+/-! ## A240237.P7760430296708153522
+
+`eq[A178401(n), A226273(n)]`
+-/
+
+namespace A240237.P7760430296708153522
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A178401 n
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A226273 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
+
+end
+
+end A240237.P7760430296708153522
+
+/-! ## A240237.P10476206972760071973
+
+`eq[A261423(n), A375968(n)]`
+-/
+
+namespace A240237.P10476206972760071973
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A261423 n
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A375968 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
+
+end
+
+end A240237.P10476206972760071973
 
 /-!
 # A240238: a(n) is the prime p for which A135952(n) divides Fibonacci(p).
@@ -4547,6 +4572,24 @@ end
 
 end A240261.P4602528960432509379
 
+/-! ## A240261.P3786763179237125343
+
+`record[A240260(n+3)/A185628(n)]`
+-/
+
+namespace A240261.P3786763179237125343
+noncomputable section
+
+def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A240260 (n + 3) : ℚ) / (A185628 n : ℚ)
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+
+end
+
+end A240261.P3786763179237125343
+
 /-! ## A240261.P8676624991582641671
 
 `record[A240260(A133263(Δ[ceil(sqrt(n^3))]))]`
@@ -4568,24 +4611,6 @@ end
 
 end A240261.P8676624991582641671
 
-/-! ## A240261.P4531782265358077058
-
-`record[root(A240260(n+2), A183917(n+1))]`
--/
-
-namespace A240261.P4531782265358077058
-noncomputable section
-
-def f1 : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  (A240260 (n + 2) : ℝ) ^ (1 / (A183917 (n + 1) : ℝ))
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A240261.P4531782265358077058
-
 /-! ## A240261.P5333863007614627728
 
 `record[A240260(n+3)/A221937(n+1)]`
@@ -4604,23 +4629,23 @@ end
 
 end A240261.P5333863007614627728
 
-/-! ## A240261.P3786763179237125343
+/-! ## A240261.P4531782265358077058
 
-`record[A240260(n+3)/A185628(n)]`
+`record[root(A240260(n+2), A183917(n+1))]`
 -/
 
-namespace A240261.P3786763179237125343
+namespace A240261.P4531782265358077058
 noncomputable section
 
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A240260 (n + 3) : ℚ) / (A185628 n : ℚ)
+def f1 : ℕ → ℝ := SequenceMachineLib.memo fun n =>
+  (A240260 (n + 2) : ℝ) ^ (1 / (A183917 (n + 1) : ℝ))
 
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
   f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
 
 end
 
-end A240261.P3786763179237125343
+end A240261.P4531782265358077058
 
 /-!
 # A240262: Number of 3 X n 0..3 arrays with no element equal to one plus the sum of elements to its left or one plus the sum of the elements above it or one plus the sum of the elements diagonally to its northwest or one plus the sum of the elements antidiagonally to its northeast, modulo 4.

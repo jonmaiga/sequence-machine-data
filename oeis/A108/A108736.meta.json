@@ -1,5 +1,5 @@
 {
-  "description": "Start with S = {}. For m = 1, 2, 3, ... in turn, examine all 2^m m-bit strings u in arithmetic order. If u is not a substring of S, append the minimal number of 0's and 1's to S to remedy this. Sequence gives S.",
+  "description": "Start with S = {}. For m = 1, 2, 3, ... in turn, examine all 2^m m-bit strings u in arithmetic order. If u is not a substring of S, append the minimum number of 0's and 1's to S to remedy this. Sequence gives S.",
   "id": "A108736",
   "mentions": [
     "A108737"

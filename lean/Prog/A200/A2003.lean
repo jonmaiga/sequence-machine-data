@@ -14,16 +14,17 @@ import Seq.B000.C016
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
+import Seq.B000.C022
 import Seq.B000.C023
-import Seq.B000.C025
+import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C031
-import Seq.B000.C032
 import Seq.B000.C033
-import Seq.B000.C035
+import Seq.B000.C034
+import Seq.B000.C036
 import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C043
@@ -36,6 +37,7 @@ import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B002.C000
+import Seq.B002.C002
 import Seq.B002.C003
 import Seq.B003.C002
 import Seq.B004.C000
@@ -53,7 +55,7 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
-import Seq.Opaque.C014
+import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
@@ -61,6 +63,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_ring
@@ -109,7 +112,7 @@ end A200309.P14147999621345407217
 /-!
 # A200310: a(n) = n-1 for n <= 4, otherwise if n is even then a(n) = a(n-5)+2^(n/2), and if n is odd then a(n) = a(n-1)+2^((n-3)/2).
 
-The programs for A200310, the canonical program `A200310.P6631044154597172478` is in `Seq.B000.C033`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A200310 has offset 1).
+The programs for A200310, the canonical program `A200310.P6631044154597172478` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A200310 has offset 1).
 
 The definition of A200310 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -141,7 +144,7 @@ end A200310
 
 `floor((29+5*(-1)^(n+1))*2^((2*(n+1)-7-(-1)^(n+1))/4)/7)-1`
 
-The canonical program, it is in `Seq.B000.C033`.
+The canonical program, it is in `Seq.B000.C034`.
 -/
 
 namespace A200310
@@ -746,7 +749,7 @@ end A200312
 /-!
 # A200313: E.g.f. satisfies: A(x) = exp(x^3*A(x)^3/3!).
 
-The programs for A200313, the canonical program `A200313.P17009517533463118070` is in `Seq.B000.C033`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A200313 has offset 0).
+The programs for A200313, the canonical program `A200313.P17009517533463118070` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A200313 has offset 0).
 
 The definition of A200313 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -755,7 +758,7 @@ The definition of A200313 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(3*n+1)^(n-1)*(3*n)!/(6^n*n!)`
 
-The canonical program, it is in `Seq.B000.C033`.
+The canonical program, it is in `Seq.B000.C034`.
 -/
 
 namespace A200313
@@ -864,7 +867,7 @@ end A200313
 /-!
 # A200316: Number of permutations of [1..n] that can be drawn on a circle.
 
-The programs for A200316, the canonical program `A200316.P11414098216664717761` is in `Seq.B000.C033`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A200316 has offset 1).
+The programs for A200316, the canonical program `A200316.P11414098216664717761` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A200316 has offset 1).
 
 The definition of A200316 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -873,7 +876,7 @@ The definition of A200316 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1-5x+9x^2-5x^3+4x^4-2x^5)/(1-7x+17x^2-19x^3+10x^4-2x^5))`
 
-The canonical program, it is in `Seq.B000.C033`.
+The canonical program, it is in `Seq.B000.C034`.
 -/
 
 namespace A200316
@@ -1727,21 +1730,6 @@ end
 
 end A200337.P12073970919043428954
 
-/-! ## A200337.P16782488669730602257
-
-`A062177(n)*A371178(A165655(n))`
--/
-
-namespace A200337.P16782488669730602257
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A062177 n * A371178 (A165655 n).toNat
-
-end
-
-end A200337.P16782488669730602257
-
 /-!
 # A200370: T(n,k)=Number of 0..k arrays x(0..n+4) of n+5 elements with zero n-1st differences.
 
@@ -1992,6 +1980,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A200372.P2306970702489170203
+
+/-! ## A200372.P9242152693584301288
+
+`eq[A261795(n+1), A402611(n)]`
+-/
+
+namespace A200372.P9242152693584301288
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A261795 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A402611 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
+
+end
+
+end A200372.P9242152693584301288
 
 /-!
 # A200373: Number of 0..n arrays x(0..10) of 11 elements with zero 5th differences.

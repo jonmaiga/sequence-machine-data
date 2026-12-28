@@ -1,0 +1,23 @@
+{
+  "description": "Decimal expansion of the constant C_1 in Sum_{k=1..n} 1/A007955(k) = log(log(n)) + C_1 + O(1/log(n)), where A007955(k) is the product of the divisors of k.",
+  "id": "A403100",
+  "mentions": [
+    "A000005",
+    "A001620",
+    "A007955",
+    "A062758",
+    "A077761",
+    "A174895",
+    "A402988"
+  ],
+  "tags": [
+    "cons",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 105,
+    "source": "oeis-entry"
+  }
+}

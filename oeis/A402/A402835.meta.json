@@ -1,0 +1,19 @@
+{
+  "description": "Smallest k such that prime gap A001223(k) is a record, considering only k for which A402228(k) = 1.",
+  "id": "A402835",
+  "mentions": [
+    "A001223",
+    "A004277",
+    "A402228"
+  ],
+  "tags": [
+    "less",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 14,
+    "source": "oeis-entry"
+  }
+}

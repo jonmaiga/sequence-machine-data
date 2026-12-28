@@ -1,5 +1,5 @@
 {
-  "description": "Minimal permanent of an n X n symmetric matrix using the integers 1 to n*(n + 1)/2.",
+  "description": "Minimum permanent of an n X n symmetric matrix using the integers 1 to n*(n + 1)/2.",
   "id": "A351610",
   "mentions": [
     "A000217",

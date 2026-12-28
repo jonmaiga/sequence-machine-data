@@ -5,7 +5,7 @@
       "a": "Peter Luschny",
       "d": "2026-10-25",
       "ix": "C(row(n), ceil(col(n)/2))*C(row(n)+1, floor(col(n)/2))",
-      "mt": 55,
+      "mt": 10000,
       "px": [
         "n",
         "row",

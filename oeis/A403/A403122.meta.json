@@ -1,0 +1,16 @@
+{
+  "description": "Number of solutions to +-1 +-2 +-3 +- ... +-4*n = 0 such that the sum of the positions k at which the k-th and (k+1)-st signs differ equals the sum of the positions k at which they agree (1 <= k < 4*n).",
+  "id": "A403122",
+  "mentions": [
+    "A403121"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 24,
+    "source": "oeis-bfile"
+  }
+}

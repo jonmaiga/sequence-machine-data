@@ -1,0 +1,17 @@
+{
+  "description": "Number of compositions (c_1,...,c_k) of any nonnegative integer such that (c_1 + ... + c_k)^2 + c_1^2 + ... + c_k^2 = 2*n.",
+  "id": "A403248",
+  "mentions": [
+    "A000217",
+    "A000290"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 83,
+    "source": "oeis-bfile"
+  }
+}

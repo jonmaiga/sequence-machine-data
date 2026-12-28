@@ -1,5 +1,5 @@
 {
-  "description": "Number of M-sequences m_0,...,m_4 with m_1 < n.",
+  "description": "Number of M-sequences m_0, ..., m_4 with m_1 < n.",
   "id": "A011820",
   "mentions": [
     "A011819",
@@ -13,7 +13,7 @@
   ],
   "terms": {
     "offset": 0,
-    "size": 25,
+    "size": 30,
     "source": "joeis"
   }
 }

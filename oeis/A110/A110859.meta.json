@@ -1,14 +1,20 @@
 {
   "description": "Number of even formally self-dual (but not self-dual) binary codes of length 2n.",
   "id": "A110859",
-  "mentions": [],
+  "mentions": [
+    "A003179",
+    "A110860",
+    "A110861"
+  ],
   "tags": [
+    "formulas",
+    "hard",
     "more",
     "nonn"
   ],
   "terms": {
     "offset": 1,
-    "size": 8,
+    "size": 10,
     "source": "oeis-entry"
   }
 }

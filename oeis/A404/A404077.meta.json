@@ -1,0 +1,17 @@
+{
+  "description": "Number of 4-dimensional plasma partitions of 2*n+9.",
+  "id": "A404077",
+  "mentions": [
+    "A053253",
+    "A095913",
+    "A404076"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 37,
+    "source": "oeis-bfile"
+  }
+}

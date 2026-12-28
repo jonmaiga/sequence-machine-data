@@ -1,0 +1,21 @@
+{
+  "description": "Decimal expansion of Pi^^Pi.",
+  "id": "A400639",
+  "mentions": [
+    "A073233",
+    "A073234",
+    "A351727",
+    "A352396",
+    "A353246"
+  ],
+  "tags": [
+    "cons",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 41,
+    "size": 105,
+    "source": "oeis-entry"
+  }
+}

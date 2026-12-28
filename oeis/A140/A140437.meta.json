@@ -1,5 +1,5 @@
 {
-  "description": "a(n) is the maximal number of partitions of n of the same length with the same product.",
+  "description": "a(n) is the maximum number of partitions of n of the same length with the same product.",
   "id": "A140437",
   "mentions": [],
   "tags": [

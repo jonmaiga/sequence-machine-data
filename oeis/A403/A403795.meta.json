@@ -1,0 +1,18 @@
+{
+  "description": "Smallest positive integer that moves to the right exactly n times in the swapping process of A402410.",
+  "id": "A403795",
+  "mentions": [
+    "A402410",
+    "A403724"
+  ],
+  "tags": [
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 28,
+    "source": "oeis-entry"
+  }
+}

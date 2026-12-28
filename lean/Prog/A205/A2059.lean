@@ -7,7 +7,6 @@ import Seq.B000.C003
 import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C008
-import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
@@ -27,19 +26,18 @@ import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
-import Seq.B000.C037
-import Seq.B000.C040
+import Seq.B000.C038
 import Seq.B000.C041
-import Seq.B000.C042
+import Seq.B000.C043
 import Seq.B000.C045
 import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
-import Seq.B001.C005
 import Seq.B001.C007
 import Seq.B001.C009
 import Seq.B001.C011
@@ -81,10 +79,10 @@ import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
-import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_simp
 import Tactics.unfold_references
@@ -1947,6 +1945,21 @@ end A205951.P8514056005865074358
 The programs for A205952, there is no canonical definition to state claims against.
 -/
 
+/-! ## A205952.P2119785553859019433
+
+`A205954(A374005(n+1))`
+-/
+
+namespace A205952.P2119785553859019433
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A205954 (A374005 (n + 1)).toNat
+
+end
+
+end A205952.P2119785553859019433
+
 /-! ## A205952.P8344590768136727842
 
 `A205954(∑[n+5]+6)`
@@ -3705,7 +3718,7 @@ def P7430660039137978485.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P7430660039137978485.correct : P7430660039137978485.Spec := by
-  sequence_tactic Tactics.unfold_references [A205965] [A205965.P7430660039137978485.a, A205965.P15849237624949007321.a] [A000045, A000045.P11838749114346432762.a, A000071, A000071.P17543778731970887199.a, A001227, A001227.P17291574635237243988.f1, A001227.P17291574635237243988.a] {features := []}
+  sequence_tactic Tactics.unfold_references [A205965] [A205965.P7430660039137978485.a, A205965.P15849237624949007321.a] [A000045, A000045.P1633355882836688186.a, A000071, A000071.P17543778731970887199.a, A001227, A001227.P17291574635237243988.f1, A001227.P17291574635237243988.a] {features := []}
 
 end A205965
 
@@ -7494,20 +7507,20 @@ end
 
 end A205999.P16860616916111983078
 
-/-! ## A205999.P6419880371642151257
+/-! ## A205999.P6121961018477913625
 
-`A324692(A001045(n))+A210567(n)`
+`A403183(A006648(n+2))`
 -/
 
-namespace A205999.P6419880371642151257
+namespace A205999.P6121961018477913625
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A324692 (A001045 n).toNat + A210567 n
+  A403183 (A006648 (n + 2)).toNat
 
 end
 
-end A205999.P6419880371642151257
+end A205999.P6121961018477913625
 
 /-! ## A205999.P635913631400573922
 

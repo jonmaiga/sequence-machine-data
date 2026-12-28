@@ -1,0 +1,20 @@
+{
+  "description": "Starting values x>=2 which set records for the dropping time by repeatedly applying the map x -> (3x+1)/2 if x is odd, 3x/2 if x == 2 (mod 4), and largest odd factor of x if x == 0 (mod 4).",
+  "id": "A401956",
+  "mentions": [
+    "A006577",
+    "A060412",
+    "A102419",
+    "A217934",
+    "A401955",
+    "A401957"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 33,
+    "source": "oeis-entry"
+  }
+}

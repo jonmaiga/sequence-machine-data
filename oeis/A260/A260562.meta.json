@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that (n^43+1)/(n+1) is prime.",
+  "description": "Numbers k such that (k^43+1)/(k+1) is prime.",
   "id": "A260562",
   "mentions": [
     "A055494",

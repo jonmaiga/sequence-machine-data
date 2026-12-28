@@ -17,26 +17,23 @@ import Seq.B000.C013
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
-import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C022
 import Seq.B000.C023
-import Seq.B000.C025
+import Seq.B000.C024
+import Seq.B000.C026
 import Seq.B000.C027
-import Seq.B000.C028
 import Seq.B000.C029
-import Seq.B000.C031
+import Seq.B000.C030
+import Seq.B000.C032
 import Seq.B000.C034
 import Seq.B000.C035
-import Seq.B000.C037
-import Seq.B000.C039
+import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
-import Seq.B000.C046
 import Seq.B000.C047
-import Seq.B000.C049
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
@@ -62,6 +59,7 @@ import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C004
+import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
@@ -73,6 +71,7 @@ import Seq.B006.C001
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
+import Seq.B009.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
@@ -97,7 +96,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
@@ -1131,6 +1130,24 @@ end
 
 end A126611.P16571281735610158532
 
+/-! ## A126611.P17453461896798513675
+
+`filter[A094192(n+1), A402595(#)]`
+-/
+
+namespace A126611.P17453461896798513675
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A094192 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => A402595 (f1 j).toNat = 1) n)
+
+end
+
+end A126611.P17453461896798513675
+
 /-! ## A126611.P12344538971571818603
 
 `filter[A094192(n+2), A266719(#)]`
@@ -1184,24 +1201,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A126611.P4436238976751238594
-
-/-! ## A126611.P14686175169188596794
-
-`filter[A038567(2*n), A266719(#)]`
--/
-
-namespace A126611.P14686175169188596794
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A038567 (2 * n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => A266719 (f1 j).toNat = 1) n)
-
-end
-
-end A126611.P14686175169188596794
 
 /-!
 # A126612: a(n) is the least K such that K*6*M(n) - 1 and K*6*M(n) + 1 are twin primes, where M(n) = n-th Mersenne prime.
@@ -1311,27 +1310,6 @@ end
 
 end A126613.P10948446060497016733
 
-/-! ## A126613.P17109832761888839177
-
-`∑[∑[A011734(A105703(3*(n+1)))]]`
--/
-
-namespace A126613.P17109832761888839177
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A011734 (A105703 (3 * (n + 1))).toNat
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A126613.P17109832761888839177
-
 /-! ## A126613.P15122386328266004550
 
 `∑[∑[(A001597(A025052(n+1))%2)²]]`
@@ -1394,6 +1372,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A126613.P14812260855215554126
+
+/-! ## A126613.P10699628333372270394
+
+`A360010((n+1)*a(n-1)²)` with `a(0)=1`
+-/
+
+namespace A126613.P10699628333372270394
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
+  A360010 ((n + 1 : ℤ) * a (n - 1) ^ 2).toNat
+
+end
+
+end A126613.P10699628333372270394
 
 /-!
 # A126614: a(n) = (2^prime(n) + 1)/3.
@@ -1882,21 +1875,6 @@ end
 
 end A126616.P14879364780476425273
 
-/-! ## A126616.P7224704777685850147
-
-`lcm(A052423(n+1), A110503(A145515(n)))`
--/
-
-namespace A126616.P7224704777685850147
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.lcm (A052423 (n + 1)) (A110503 (A145515 n).toNat)
-
-end
-
-end A126616.P7224704777685850147
-
 /-! ## A126616.P11856635985076422081
 
 `A052423(A281873(n+1))`
@@ -1912,11 +1890,44 @@ end
 
 end A126616.P11856635985076422081
 
+/-! ## A126616.P3254455652380639719
+
+`gcd(A306354(n+1), A336629(n))`
+-/
+
+namespace A126616.P3254455652380639719
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A306354 (n + 1)) (A336629 n)
+
+end
+
+end A126616.P3254455652380639719
+
 /-!
 # A126617: a(n) = Sum_{i=0..n} (-2)^(n-i)*B(i)*binomial(n,i) where B(n) = Bell numbers A000110(n).
 
 The programs for A126617, there is no canonical definition to state claims against.
 -/
+
+/-! ## A126617.P2539777491638523124
+
+`A159830(∑[n])`
+-/
+
+namespace A126617.P2539777491638523124
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A159830 (∑ j ∈ Finset.range (n + 1), f1 j)
+
+end
+
+end A126617.P2539777491638523124
 
 /-! ## A126617.P2413922967725935707
 
@@ -2305,21 +2316,6 @@ end
 
 end A126621.P3636727421829216882
 
-/-! ## A126621.P13401551100632584724
-
-`A347316(n)+A106316(A038618(2*(n+2)))`
--/
-
-namespace A126621.P13401551100632584724
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A347316 n + A106316 (A038618 (2 * (n + 2))).toNat
-
-end
-
-end A126621.P13401551100632584724
-
 /-! ## A126621.P3743198662800573450
 
 `A287580(2*(n+1))-A287566(A287584(n))`
@@ -2349,27 +2345,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A126621.P960045586776016669
-
-/-!
-# A126622: Simili-primes of order 7.
-
-The programs for A126622, there is no canonical definition to state claims against.
--/
-
-/-! ## A126622.P4531263942424068654
-
-`A190691(3*(n+1))-A355382(A224213(n+1))`
--/
-
-namespace A126622.P4531263942424068654
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A190691 (3 * (n + 1)) - A355382 (A224213 (n + 1)).toNat
-
-end
-
-end A126622.P4531263942424068654
 
 /-!
 # A126623: Simili-primes of order 8.
@@ -4875,36 +4850,6 @@ end
 
 end A126656.P10394538043106277161
 
-/-! ## A126656.P11002967769775101556
-
-`A265564(2^n-n)+2^n-1`
--/
-
-namespace A126656.P11002967769775101556
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A265564 (2 ^ n - n) + ((2 ^ n : ℤ) - 1)
-
-end
-
-end A126656.P11002967769775101556
-
-/-! ## A126656.P10841142823021184786
-
-`A387892(A345917(2^n))`
--/
-
-namespace A126656.P10841142823021184786
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A387892 (A345917 (2 ^ n)).toNat
-
-end
-
-end A126656.P10841142823021184786
-
 /-!
 # A126659: Least number k > 0 such that ((2n-1)^k + 1)/(2n) is prime, or 0 if no such prime exists.
 
@@ -7010,21 +6955,6 @@ end A126684
 
 The programs for A126685, there is no canonical definition to state claims against.
 -/
-
-/-! ## A126685.P4252689211422954422
-
-`A362049(3*A355189(n))`
--/
-
-namespace A126685.P4252689211422954422
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A362049 (3 * A355189 n).toNat
-
-end
-
-end A126685.P4252689211422954422
 
 /-! ## A126685.P8711445946606971282
 

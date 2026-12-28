@@ -1,19 +1,20 @@
 {
-  "description": "Number of directed animals on a certain lattice.",
+  "description": "Number of single-source directed animals of size n+1 on the lattice L_6, in which each vertex (i,j) has arcs to the six vertices (i+k,j+1), k = 0..5.",
   "id": "A011790",
   "mentions": [
+    "A005773",
     "A011789",
     "A011791",
-    "A011792"
+    "A011792",
+    "A119976",
+    "A295537"
   ],
   "tags": [
-    "more",
-    "nonn",
-    "obsc"
+    "nonn"
   ],
   "terms": {
     "offset": 0,
-    "size": 8,
-    "source": "oeis-entry"
+    "size": 22,
+    "source": "joeis"
   }
 }

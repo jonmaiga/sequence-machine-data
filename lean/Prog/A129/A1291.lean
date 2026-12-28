@@ -24,21 +24,23 @@ import Seq.B000.C020
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C026
+import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
+import Seq.B000.C035
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C043
-import Seq.B000.C044
+import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C048
-import Seq.B000.C051
+import Seq.B000.C052
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -101,7 +103,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
@@ -1220,6 +1221,29 @@ namespace A129110
 /-- `A071688(n+2)+1-A071684(n+2)` -/
 def P12523453907293558286.Spec : Prop :=
   ∀ n, P12523453907293558286.a n = A129110 n
+
+end A129110
+
+/-! ## A129110.P3364001290420051354
+
+`1-A094184(A000096(n+2))`
+-/
+
+namespace A129110.P3364001290420051354
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  1 - A094184 (A000096 (n + 2)).toNat
+
+end
+
+end A129110.P3364001290420051354
+
+namespace A129110
+
+/-- `1-A094184(A000096(n+2))` -/
+def P3364001290420051354.Spec : Prop :=
+  ∀ n, P3364001290420051354.a n = A129110 n
 
 end A129110
 
@@ -7578,21 +7602,6 @@ The programs for A129164, the canonical program `A129164.P8107668007795355796` i
 The definition of A129164 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A129164.P8107668007795355796
-
-`∑{#}[n, C(n+1, #+1)*C(2*(#+1), #+1)/2]`
-
-The canonical program, it is in `Seq.B000.C022`.
--/
-
-namespace A129164
-
-/-- `∑{#}[n, C(n+1, #+1)*C(2*(#+1), #+1)/2]` -/
-def P8107668007795355796.Spec : Prop :=
-  ∀ n, P8107668007795355796.a n = (A129164 (n + 1) : ℚ)
-
-end A129164
-
 /-! ## A129164.P8741667050706397257
 
 `∑{#}[n, (#+1)*A129163(C(n+1, 2)+#+1)]`
@@ -7616,6 +7625,21 @@ namespace A129164
 /-- `∑{#}[n, (#+1)*A129163(C(n+1, 2)+#+1)]` -/
 def P8741667050706397257.Spec : Prop :=
   ∀ n, P8741667050706397257.a n = A129164 (n + 1)
+
+end A129164
+
+/-! ## A129164.P8107668007795355796
+
+`∑{#}[n, C(n+1, #+1)*C(2*(#+1), #+1)/2]`
+
+The canonical program, it is in `Seq.B000.C022`.
+-/
+
+namespace A129164
+
+/-- `∑{#}[n, C(n+1, #+1)*C(2*(#+1), #+1)/2]` -/
+def P8107668007795355796.Spec : Prop :=
+  ∀ n, P8107668007795355796.a n = (A129164 (n + 1) : ℚ)
 
 end A129164
 
@@ -8964,20 +8988,20 @@ end
 
 end A129175.P17504655163321362716
 
-/-! ## A129175.P3532276541394719519
+/-! ## A129175.P10342492528533730811
 
-`A125005(A024556(n+1))`
+`A118269(A214406(n+1))`
 -/
 
-namespace A129175.P3532276541394719519
+namespace A129175.P10342492528533730811
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A125005 (A024556 (n + 1)).toNat
+  A118269 (A214406 (n + 1)).toNat
 
 end
 
-end A129175.P3532276541394719519
+end A129175.P10342492528533730811
 
 /-!
 # A129180: Total area below all Schroeder paths of semilength n.

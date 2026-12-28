@@ -1,5 +1,5 @@
 {
-  "description": "Number T(n,k) of rooted trees with n nodes such that k equals the maximal number of subtrees extending from the same node and having the same number of nodes; triangle T(n,k), n>=1, 0<=k<=n-1, read by rows.",
+  "description": "Number T(n,k) of rooted trees with n nodes such that k equals the maximum number of subtrees extending from the same node and having the same number of nodes; triangle T(n,k), n>=1, 0<=k<=n-1, read by rows.",
   "id": "A318754",
   "mentions": [
     "A000081",

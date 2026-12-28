@@ -1,5 +1,5 @@
 {
-  "description": "Maximal digit value used when A328316(n) is written in primorial base; maximal prime exponent in A328316(1+n).",
+  "description": "Maximum digit value used when A328316(n) is written in primorial base; maximum prime exponent in A328316(1+n).",
   "id": "A328322",
   "mentions": [
     "A051903",

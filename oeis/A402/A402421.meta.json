@@ -1,0 +1,17 @@
+{
+  "description": "Variation of A400000: a(n) is the height of a house such that a(n)-1 preceding houses are visible.",
+  "id": "A402421",
+  "mentions": [
+    "A399949",
+    "A399950",
+    "A400000"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 112,
+    "source": "joeis"
+  }
+}

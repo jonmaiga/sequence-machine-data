@@ -1,0 +1,22 @@
+{
+  "description": "a(n) = Sum_{d|n} d * (phi(d)-1).",
+  "id": "A402916",
+  "mentions": [
+    "A000010",
+    "A000203",
+    "A001157",
+    "A057660",
+    "A065764",
+    "A065827"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 59,
+    "source": "oeis-bfile"
+  }
+}

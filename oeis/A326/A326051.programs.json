@@ -18,6 +18,26 @@
         "proven",
         "definition"
       ]
+    },
+    {
+      "a": "Antti Karttunen",
+      "d": "2026-12-26",
+      "ix": "floor(A005820(n+1)/2)",
+      "mt": 6,
+      "px": [
+        "n",
+        "1",
+        "+",
+        "A005820",
+        "2",
+        "/",
+        "floor"
+      ],
+      "s": "oeis",
+      "tags": [
+        "proven",
+        "definition"
+      ]
     }
   ]
 }

@@ -1,0 +1,17 @@
+{
+  "description": "Number of simple graphs on n unlabeled vertices whose degree sequence consists of 1 and the first n-1 prime gaps.",
+  "id": "A402879",
+  "mentions": [
+    "A001223"
+  ],
+  "tags": [
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 2,
+    "size": 21,
+    "source": "oeis-entry"
+  }
+}

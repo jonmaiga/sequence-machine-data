@@ -1,0 +1,20 @@
+{
+  "description": "Number of distinct endpoints of the walks on the cubic lattice encoded by the n-digit base-4 numbers, where the digits 0, 1, 2, 3 mean turn left, right, up, down respectively.",
+  "id": "A402990",
+  "mentions": [
+    "A002620",
+    "A402282"
+  ],
+  "tags": [
+    "base",
+    "easy",
+    "formulas",
+    "nonn",
+    "walk"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 43,
+    "source": "oeis-bfile"
+  }
+}

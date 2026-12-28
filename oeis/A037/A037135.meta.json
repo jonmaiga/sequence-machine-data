@@ -1,13 +1,18 @@
 {
-  "description": "Number of ways of writing n=a+b where |s(a)-a|=|s(b)-b|, s(x)=sigma(x)-x.",
+  "description": "Number of ways of writing n=x+y where |sigma(x)-2*x|=|sigma(y)-2*y|, where y<=x.",
   "id": "A037135",
-  "mentions": [],
+  "mentions": [
+    "A033880",
+    "A037134",
+    "A037136",
+    "A037137"
+  ],
   "tags": [
     "nonn"
   ],
   "terms": {
     "offset": 1,
     "size": 102,
-    "source": "joeis"
+    "source": "oeis-bfile"
   }
 }

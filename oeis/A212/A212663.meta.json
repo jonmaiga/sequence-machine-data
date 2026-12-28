@@ -1,9 +1,10 @@
 {
-  "description": "Number of ways to represent n' as x' + y', where x+y = n, x > 0, and n', x', y' are the arithmetic derivatives of n, x, y.",
+  "description": "Number of ways to represent n' as x' + y', where x+y = n, y >= x > 0, and n', x', y' are the arithmetic derivatives of n, x, y.",
   "id": "A212663",
   "mentions": [
     "A003415",
     "A211223",
+    "A211224",
     "A211225",
     "A212662",
     "A212664"

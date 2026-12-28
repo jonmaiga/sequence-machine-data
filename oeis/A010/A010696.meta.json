@@ -1,11 +1,14 @@
 {
-  "description": "Periodic sequence: Repeat 2,6.",
+  "description": "Periodic sequence: repeat (2,6).",
   "id": "A010696",
   "mentions": [
+    "A000035",
     "A010123",
     "A010684",
     "A131800",
-    "A174114"
+    "A131806",
+    "A174114",
+    "A176053"
   ],
   "tags": [
     "easy",
@@ -14,7 +17,7 @@
   ],
   "terms": {
     "offset": 0,
-    "size": 81,
+    "size": 88,
     "source": "joeis"
   }
 }

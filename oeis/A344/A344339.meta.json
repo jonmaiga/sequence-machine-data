@@ -1,5 +1,5 @@
 {
-  "description": "a(n) is the minimal number of terms of A332520 that need to be combined with the bitwise OR operator in order to give n.",
+  "description": "a(n) is the minimum number of terms of A332520 that need to be combined with the bitwise OR operator in order to give n.",
   "id": "A344339",
   "mentions": [
     "A000120",

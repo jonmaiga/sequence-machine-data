@@ -1,5 +1,5 @@
 {
-  "description": "Number of Dyck paths of semilength n such that the minimal number of peaks over all positive levels equals five.",
+  "description": "Number of Dyck paths of semilength n such that the minimum number of peaks over all positive levels equals five.",
   "id": "A288544",
   "mentions": [
     "A000108",

@@ -1,0 +1,18 @@
+{
+  "description": "Primes p such that every trajectory of D(x) = x^2*(x - 2)^2 in GF(p) eventually reaches a fixed point (i.e., D has no periodic cycles of length >= 2 in GF(p)).",
+  "id": "A402936",
+  "mentions": [
+    "A401173"
+  ],
+  "tags": [
+    "formulas",
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 21,
+    "source": "oeis-entry"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "description": "Numbers k such that the sum over the k-th powers of all Gaussian integers in the k X k base square in the first quadrant is == 0 (mod k).",
+  "description": "Numbers k >= 2 such that the sum over the k-th powers of all Gaussian integers in the k X k base square in the first quadrant is == 0 (mod k).",
   "id": "A230308",
   "mentions": [
     "A073763",

@@ -31,6 +31,7 @@ import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
+import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C050
 import Seq.B001.C000
@@ -45,7 +46,9 @@ import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C012
+import Seq.B001.C013
 import Seq.B001.C014
+import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -95,6 +98,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
@@ -129,21 +133,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A238902.P1442173248359987178
-
-/-! ## A238902.P1106833281948801954
-
-`A000120(A347449(3*n+4)%A324694(3*n+4))`
--/
-
-namespace A238902.P1106833281948801954
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000120 (Int.tmod (A347449 (3 * n + 4)) (A324694 (3 * n + 4))).toNat
-
-end
-
-end A238902.P1106833281948801954
 
 /-! ## A238902.P9723523505747608171
 
@@ -1061,21 +1050,6 @@ end
 
 end A238917.P12718608426945993382
 
-/-! ## A238917.P6042004774719012391
-
-`A316400(A214938(n))`
--/
-
-namespace A238917.P6042004774719012391
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A316400 (A214938 n).toNat
-
-end
-
-end A238917.P6042004774719012391
-
 /-! ## A238917.P5585471428193027514
 
 `A138554(∑[A058834(n)])`
@@ -1123,6 +1097,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A238917.P4262517712336438605
+
+/-! ## A238917.P1398062387294084117
+
+`A238618(A329430(n+1))`
+-/
+
+namespace A238917.P1398062387294084117
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A238618 (A329430 (n + 1)).toNat
+
+end
+
+end A238917.P1398062387294084117
 
 /-!
 # A238918: Number of self-inverse permutations p on [n] where the maximal displacement of an element equals 7.
@@ -1504,6 +1493,24 @@ end
 
 end A238924.P11485919639392596342
 
+/-! ## A238924.P3682268630897115407
+
+`record[A238929(A198453(n+1))]`
+-/
+
+namespace A238924.P3682268630897115407
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A238929 (A198453 (n + 1)).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+
+end
+
+end A238924.P3682268630897115407
+
 /-! ## A238924.P9043322062751034837
 
 `record[A238929(A198455(n+1))]`
@@ -1560,24 +1567,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A238924.P1611226259416363478
-
-/-! ## A238924.P3682268630897115407
-
-`record[A238929(A198453(n+1))]`
--/
-
-namespace A238924.P3682268630897115407
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A238929 (A198453 (n + 1)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A238924.P3682268630897115407
 
 /-!
 # A238925: Number of (n+1) X (3+1) 0..3 arrays with no element greater than all horizontal neighbors or equal to all vertical neighbors.
@@ -2005,21 +1994,6 @@ end
 
 end A238937.P6762544040661285255
 
-/-! ## A238937.P12751976859988407383
-
-`A289831(A130368(n!))`
--/
-
-namespace A238937.P12751976859988407383
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A289831 (A130368 (Nat.factorial n)).toNat
-
-end
-
-end A238937.P12751976859988407383
-
 /-! ## A238937.P1225626153249170418
 
 `A055086(∑[A024200(n)])`
@@ -2037,6 +2011,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A238937.P1225626153249170418
+
+/-! ## A238937.P16843761752978535848
+
+`A304708(A232533(n+1))`
+-/
+
+namespace A238937.P16843761752978535848
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A304708 (A232533 (n + 1)).toNat
+
+end
+
+end A238937.P16843761752978535848
 
 /-!
 # A238938: Powers of 2 without the digit '0' in their decimal expansion.
@@ -2218,20 +2207,20 @@ end
 
 end A238939.P13114625789038209762
 
-/-! ## A238939.P6877357860858315908
+/-! ## A238939.P13063477330723832416
 
-`A072404(A302934(n+1))`
+`A072404(A180212(n+1))`
 -/
 
-namespace A238939.P6877357860858315908
+namespace A238939.P13063477330723832416
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A072404 (A302934 (n + 1)).toNat
+  A072404 (A180212 (n + 1)).toNat
 
 end
 
-end A238939.P6877357860858315908
+end A238939.P13063477330723832416
 
 /-!
 # A238940: Powers of 4 without the digit '0' in their decimal expansion.
@@ -2774,54 +2763,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A238946.P14394465676441912780
-
-/-! ## A238946.P2900802584062658217
-
-`A373957(n+1)+A373952(∑{p}[n+1, gcd(n, #)])`
--/
-
-namespace A238946.P2900802584062658217
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A373957 (n + 1) + A373952 (∑ p ∈ Nat.primeFactors (f1 n), Nat.gcd n p)
-
-end
-
-end A238946.P2900802584062658217
-
-/-! ## A238946.P10449961371478782000
-
-`A373957(n+1)+A098238(A034444(n+1))`
--/
-
-namespace A238946.P10449961371478782000
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A373957 (n + 1) + A098238 (A034444 (n + 1)).toNat
-
-end
-
-end A238946.P10449961371478782000
-
-/-! ## A238946.P17999010658793785294
-
-`A374247(n+1)+A262265(A034444(n+1))`
--/
-
-namespace A238946.P17999010658793785294
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A374247 (n + 1) + A262265 (A034444 (n + 1)).toNat
-
-end
-
-end A238946.P17999010658793785294
 
 /-!
 # A238949: Degree of divisor lattice D(n).
@@ -4583,6 +4524,36 @@ end
 
 end A238954.P7686045083914209460
 
+/-! ## A238954.P9654297475199018523
+
+`and(A238967(n), A249511(n+1))`
+-/
+
+namespace A238954.P9654297475199018523
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A238967 n) (A249511 (n + 1))
+
+end
+
+end A238954.P9654297475199018523
+
+/-! ## A238954.P6350436209494475137
+
+`and(A238967(n), A399910(n+1))`
+-/
+
+namespace A238954.P6350436209494475137
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A238967 n) (A399910 (n + 1))
+
+end
+
+end A238954.P6350436209494475137
+
 /-!
 # A238955: Maximal level size of arcs in divisor lattice in graded colexicographic order.
 
@@ -5777,6 +5748,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A238962.P11269257796936567154
+
+/-! ## A238962.P13488115135540122810
+
+`A325144(A131822(n+1))`
+-/
+
+namespace A238962.P13488115135540122810
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A325144 (A131822 (n + 1)).toNat
+
+end
+
+end A238962.P13488115135540122810
 
 /-!
 # A238963: Number of divisors of A063008(n,k).
@@ -8771,7 +8757,7 @@ end
 end A238992.P9609509799998350789
 
 /-!
-# A238993: Number of nX4 0..3 arrays with no element equal to two plus the sum of elements to its left or two plus the sum of the sum of elements above it, modulo 4.
+# A238993: Number of nX4 0..3 arrays with no element equal to two plus the sum of elements to its left or two plus the sum of elements above it, modulo 4.
 
 The programs for A238993, there is no canonical definition to state claims against.
 -/
@@ -8795,7 +8781,7 @@ end
 end A238993.P7402542887591248765
 
 /-!
-# A238994: Number of nX5 0..3 arrays with no element equal to two plus the sum of elements to its left or two plus the sum of the sum of elements above it, modulo 4.
+# A238994: Number of nX5 0..3 arrays with no element equal to two plus the sum of elements to its left or two plus the sum of elements above it, modulo 4.
 
 The programs for A238994, there is no canonical definition to state claims against.
 -/
@@ -8834,7 +8820,7 @@ end
 end A238994.P419472458184072553
 
 /-!
-# A238995: Number of nX6 0..3 arrays with no element equal to two plus the sum of elements to its left or two plus the sum of the sum of elements above it, modulo 4.
+# A238995: Number of nX6 0..3 arrays with no element equal to two plus the sum of elements to its left or two plus the sum of elements above it, modulo 4.
 
 The programs for A238995, there is no canonical definition to state claims against.
 -/
@@ -8855,7 +8841,7 @@ end
 end A238995.P15744490295829405836
 
 /-!
-# A238996: Number of nX7 0..3 arrays with no element equal to two plus the sum of elements to its left or two plus the sum of the sum of elements above it, modulo 4.
+# A238996: Number of nX7 0..3 arrays with no element equal to two plus the sum of elements to its left or two plus the sum of elements above it, modulo 4.
 
 The programs for A238996, there is no canonical definition to state claims against.
 -/

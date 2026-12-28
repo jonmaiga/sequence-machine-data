@@ -1,0 +1,17 @@
+{
+  "description": "Numbers whose digits are concatenations of two consecutive numbers and products of two other consecutive numbers.",
+  "id": "A400935",
+  "mentions": [
+    "A116294"
+  ],
+  "tags": [
+    "base",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 19,
+    "source": "oeis-bfile"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "description": "Least number k having exactly n representations as a sum of the minimal number of triangular numbers, A000217.",
+  "description": "Least number k having exactly n representations as a sum of the minimum number of triangular numbers, A000217.",
   "id": "A258258",
   "mentions": [
     "A000217",

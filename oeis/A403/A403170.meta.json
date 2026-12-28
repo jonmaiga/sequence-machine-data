@@ -1,0 +1,20 @@
+{
+  "description": "Number of labeled graphs on 4*n vertices in which the connected components of sizes occurring with even multiplicity and those of sizes occurring with odd multiplicity contain equal numbers of vertices.",
+  "id": "A403170",
+  "mentions": [
+    "A001187",
+    "A401774",
+    "A403115",
+    "A403166",
+    "A403169"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 9,
+    "source": "oeis-entry"
+  }
+}

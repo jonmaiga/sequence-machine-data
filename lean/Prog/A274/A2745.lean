@@ -43,6 +43,7 @@ import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C051
 import Seq.B001.C000
@@ -53,6 +54,7 @@ import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C007
 import Seq.B001.C008
+import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
@@ -102,7 +104,6 @@ import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
-import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
@@ -3042,6 +3043,21 @@ end
 
 end A274531.P13992984023071000087
 
+/-! ## A274531.P14066314469407277813
+
+`lcm(A123271(n+2), A273261(n+1))`
+-/
+
+namespace A274531.P14066314469407277813
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm (A123271 (n + 2)) (A273261 (n + 1))
+
+end
+
+end A274531.P14066314469407277813
+
 /-!
 # A274532: Irregular triangle read by rows: T(n,k) = sum of the elements of the k-th antidiagonal of the absolute difference table of the divisors of n.
 
@@ -3594,30 +3610,30 @@ def P10277070830202357469.Spec : Prop :=
 
 end A274535
 
-/-! ## A274535.P4913544407644269698
+/-! ## A274535.P9241585093779773900
 
-`A274536(n+1)-A000203(n+1)`
+`A402207(n+1)+A152211(n+1)`
 -/
 
-namespace A274535.P4913544407644269698
+namespace A274535.P9241585093779773900
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A274536 (n + 1) - A000203 (n + 1)
+  A402207 (n + 1) + A152211 (n + 1)
 
 end
 
-end A274535.P4913544407644269698
+end A274535.P9241585093779773900
 
 namespace A274535
 
-/-- `A274536(n+1)-A000203(n+1)` -/
-def P4913544407644269698.Spec : Prop :=
-  ∀ n, P4913544407644269698.a n = A274535 (n + 1)
+/-- `A402207(n+1)+A152211(n+1)` -/
+def P9241585093779773900.Spec : Prop :=
+  ∀ n, P9241585093779773900.a n = A274535 (n + 1)
 
 /-- Found by the tactic `unfold_references`. -/
-theorem P4913544407644269698.correct : P4913544407644269698.Spec := by
-  sequence_tactic Tactics.unfold_references [A274535] [A274535.P4913544407644269698.a, A274535.P4233430454223343819.a] [A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A274536, A274536.P12250643141026633019.a] {features := []}
+theorem P9241585093779773900.correct : P9241585093779773900.Spec := by
+  sequence_tactic Tactics.unfold_references [A274535] [A274535.P9241585093779773900.a, A274535.P4233430454223343819.a] [A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A152211, A152211.P8934016512484736310.a, A402207, A402207.P8689115711079712819.a, A000005, A000005.P16091521709108585461.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A051731, A051731.P11318043630102858095.a] {features := ["choose"]}
 
 end A274535
 
@@ -4277,51 +4293,6 @@ end
 
 end A274538.P15599329740386347490
 
-/-! ## A274538.P6749278678081188777
-
-`A113182(A250264(n+1))`
--/
-
-namespace A274538.P6749278678081188777
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A113182 (A250264 (n + 1)).toNat
-
-end
-
-end A274538.P6749278678081188777
-
-/-! ## A274538.P14821774650890203088
-
-`A267303(A326021(n+1))`
--/
-
-namespace A274538.P14821774650890203088
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A267303 (A326021 (n + 1)).toNat
-
-end
-
-end A274538.P14821774650890203088
-
-/-! ## A274538.P3307390406426421459
-
-`A342525(A300749(n+1))`
--/
-
-namespace A274538.P3307390406426421459
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A342525 (A300749 (n + 1)).toNat
-
-end
-
-end A274538.P3307390406426421459
-
 /-!
 # A274539: E.g.f.: exp(sum(bell(n)*z^n/n, n=1..infinity)).
 
@@ -4505,6 +4476,21 @@ end A274544.P17906989046718616148
 The programs for A274545, there is no canonical definition to state claims against.
 -/
 
+/-! ## A274545.P10098094429380528820
+
+`A195538(A047241(n+1))/5`
+-/
+
+namespace A274545.P10098094429380528820
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A195538 (A047241 (n + 1)).toNat : ℚ) / 5
+
+end
+
+end A274545.P10098094429380528820
+
 /-! ## A274545.P7620468784169388925
 
 `A076218(A008619(3*n)+2)/5`
@@ -4534,36 +4520,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A274545.P3499151232476194783
-
-/-! ## A274545.P10098094429380528820
-
-`A195538(A047241(n+1))/5`
--/
-
-namespace A274545.P10098094429380528820
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A195538 (A047241 (n + 1)).toNat : ℚ) / 5
-
-end
-
-end A274545.P10098094429380528820
-
-/-! ## A274545.P15519446267847162001
-
-`5^A008683(A005384(n+1))*A195538(A047241(n+1))`
--/
-
-namespace A274545.P15519446267847162001
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (5 : ℚ) ^ (A008683 (A005384 (n + 1)).toNat : ℤ) * (A195538 (A047241 (n + 1)).toNat : ℚ)
-
-end
-
-end A274545.P15519446267847162001
 
 /-!
 # A274546: Numbers m such that 5*m is squarefree.
@@ -9319,27 +9275,6 @@ end A274597.P11613787449619682939
 
 The programs for A274598, there is no canonical definition to state claims against.
 -/
-
-/-! ## A274598.P5299656621570564877
-
-`∑[A331935(∑[A006884(n+1)])]`
--/
-
-namespace A274598.P5299656621570564877
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A006884 (n + 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A331935 (∑ j ∈ Finset.range (n + 1), f2 j).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A274598.P5299656621570564877
 
 /-! ## A274598.P15493516976262268870
 

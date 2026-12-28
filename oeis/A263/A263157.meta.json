@@ -1,14 +1,19 @@
 {
-  "description": "Decimal expansion of the Kakeya constant.",
+  "description": "Decimal expansion of Pi*(5 - sqrt(2)/12).",
   "id": "A263157",
-  "mentions": [],
+  "mentions": [
+    "A000796",
+    "A002193",
+    "A093823"
+  ],
   "tags": [
     "cons",
+    "easy",
     "nonn"
   ],
   "terms": {
     "offset": 2,
     "size": 87,
-    "source": "oeis-entry"
+    "source": "joeis"
   }
 }

@@ -1,0 +1,26 @@
+{
+  "description": "Coordination sequence for the hexagonal-layer atoms of the 8H (ABACBABC) stacking of diamond.",
+  "id": "A403317",
+  "mentions": [
+    "A002895",
+    "A008253",
+    "A008264",
+    "A400949",
+    "A401417",
+    "A403005",
+    "A403066",
+    "A403291",
+    "A403318",
+    "A403319"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 51,
+    "source": "joeis"
+  }
+}

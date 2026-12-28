@@ -2,7 +2,8 @@
   "description": "Expansion of -(x * sqrt(5*x^2 -6*x +1) -2*x^3 +3*x^2 -x) / ((3*x^2 -4*x +1) * sqrt(5*x^2 -6*x +1) +5*x^3 -11*x^2 +7*x -1).",
   "id": "A239201",
   "mentions": [
-    "A007317"
+    "A007317",
+    "A345907"
   ],
   "tags": [
     "formulas",

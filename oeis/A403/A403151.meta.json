@@ -1,0 +1,26 @@
+{
+  "description": "Number of primes of the form 24k + 7 less than 2^n.",
+  "id": "A403151",
+  "mentions": [
+    "A007053",
+    "A095012",
+    "A107006",
+    "A403143",
+    "A403149",
+    "A403150",
+    "A403152",
+    "A403153",
+    "A403154",
+    "A403155",
+    "A403156"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 39,
+    "source": "oeis-bfile"
+  }
+}

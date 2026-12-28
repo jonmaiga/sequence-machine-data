@@ -25,23 +25,26 @@ import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
+import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
-import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
+import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C043
 import Seq.B000.C047
+import Seq.B000.C048
 import Seq.B000.C050
+import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
-import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
@@ -95,11 +98,11 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.offset_window_closers_references
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.window7_closers_references
 import Tactics.generating_function
 import Tactics.unfold_references
@@ -2637,38 +2640,29 @@ end A139035.P3357480020887876084
 /-!
 # A139037: Triangular sequence of coefficients of T_n(2^n*x) where T_n is the n-th Chebyshev polynomial.
 
-The programs for A139037, there is no canonical definition to state claims against.
+The programs for A139037, the canonical program `A139037.P2037121473861494987` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139037 has offset 1).
+
+The definition of A139037 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 189 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A139037.P2037121473861494987
 
 `A053120(n)*A344110(n)`
+
+The canonical program, it is in `Seq.B001.C006`.
 -/
 
-namespace A139037.P2037121473861494987
-noncomputable section
+namespace A139037
 
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A053120 n * A344110 n
+/-- `A053120(n)*A344110(n)` -/
+def P2037121473861494987.Spec : Prop :=
+  ∀ n, P2037121473861494987.a n = A139037 (n + 1)
 
-end
+theorem P2037121473861494987.correct : P2037121473861494987.Spec := by
+  intro n
+  simp only [A139037, Nat.add_sub_cancel]
 
-end A139037.P2037121473861494987
-
-/-! ## A139037.P12844933436168330118
-
-`floor(A139569(n+1)/2)*A344110(n)`
--/
-
-namespace A139037.P12844933436168330118
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(A139569 (n + 1) : ℚ) / 2⌋ * A344110 n
-
-end
-
-end A139037.P12844933436168330118
+end A139037
 
 /-! ## A139037.P11444497806602763442
 
@@ -2685,6 +2679,18 @@ end
 
 end A139037.P11444497806602763442
 
+namespace A139037
+
+/-- `A000079(A079904(n))*A053120(n)` -/
+def P11444497806602763442.Spec : Prop :=
+  ∀ n, P11444497806602763442.a n = A139037 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P11444497806602763442.correct : P11444497806602763442.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A139037] [A139037.P11444497806602763442.a, A139037.P2037121473861494987.a] [A000079, A000079.P10855139691139572931.a, A053120, A053120.P2213477912584561574.a, A079904, A079904.P681072687927778273.a, A344110, A344110.P6484843448101804967.a]
+
+end A139037
+
 /-! ## A139037.P12368851607083360973
 
 `A039991(A061579(n))*A344110(n)`
@@ -2700,6 +2706,14 @@ end
 
 end A139037.P12368851607083360973
 
+namespace A139037
+
+/-- `A039991(A061579(n))*A344110(n)` -/
+def P12368851607083360973.Spec : Prop :=
+  ∀ n, P12368851607083360973.a n = A139037 (n + 1)
+
+end A139037
+
 /-! ## A139037.P5400504243563992150
 
 `A039991(A114327(n)+n)*A344110(n)`
@@ -2714,6 +2728,37 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A139037.P5400504243563992150
+
+namespace A139037
+
+/-- `A039991(A114327(n)+n)*A344110(n)` -/
+def P5400504243563992150.Spec : Prop :=
+  ∀ n, P5400504243563992150.a n = A139037 (n + 1)
+
+end A139037
+
+/-! ## A139037.P12844933436168330118
+
+`floor(A139569(n+1)/2)*A344110(n)`
+-/
+
+namespace A139037.P12844933436168330118
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ⌊(A139569 (n + 1) : ℚ) / 2⌋ * A344110 n
+
+end
+
+end A139037.P12844933436168330118
+
+namespace A139037
+
+/-- `floor(A139569(n+1)/2)*A344110(n)` -/
+def P12844933436168330118.Spec : Prop :=
+  ∀ n, P12844933436168330118.a n = A139037 (n + 1)
+
+end A139037
 
 /-!
 # A139038: Triangle read by rows: T(n,m) = A000931(m+6) if m <= floor(n/2), A000931(n+6-m) otherwise, for 0 <= m <= n.
@@ -3542,7 +3587,7 @@ def P2517145175285179491.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P2517145175285179491.correct : P2517145175285179491.Spec := by
-  sequence_tactic Tactics.unfold_references [A139044] [A139044.P2517145175285179491.a, A139044.P2413492286929078164.a] [A000045, A000045.P11838749114346432762.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a, A060383, A060383.P3600831959932472978.a] {features := []}
+  sequence_tactic Tactics.unfold_references [A139044] [A139044.P2517145175285179491.a, A139044.P2413492286929078164.a] [A000045, A000045.P1633355882836688186.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a, A060383, A060383.P3600831959932472978.a] {features := []}
 
 end A139044
 
@@ -6014,6 +6059,36 @@ end
 
 end A139080.P12284291178234421150
 
+/-! ## A139080.P3051602291479659818
+
+`A257470(A043317(n+1))`
+-/
+
+namespace A139080.P3051602291479659818
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A257470 (A043317 (n + 1)).toNat
+
+end
+
+end A139080.P3051602291479659818
+
+/-! ## A139080.P18007743067472898134
+
+`A257271(A257470(A257470(n+1)))`
+-/
+
+namespace A139080.P18007743067472898134
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A257271 (A257470 (A257470 (n + 1)).toNat).toNat
+
+end
+
+end A139080.P18007743067472898134
+
 /-!
 # A139081: a(n) = (largest prime power dividing n) + (largest prime power dividing (n+1)).
 
@@ -7173,6 +7248,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A139094.P12253682645040463932
+
+/-! ## A139094.P7545414489551892098
+
+`A317765(A164339(n+1))`
+-/
+
+namespace A139094.P7545414489551892098
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A317765 (A164339 (n + 1)).toNat
+
+end
+
+end A139094.P7545414489551892098
 
 /-! ## A139094.P16488928100227424633
 

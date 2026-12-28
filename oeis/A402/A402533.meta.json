@@ -1,0 +1,21 @@
+{
+  "description": "Numbers m for which the smallest k > 1 such that k divides sigma(k*m) is equal to 5.",
+  "id": "A402533",
+  "mentions": [
+    "A000203",
+    "A028983",
+    "A049605",
+    "A067051",
+    "A072862"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 30,
+    "source": "oeis-bfile"
+  }
+}

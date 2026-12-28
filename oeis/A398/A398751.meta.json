@@ -1,0 +1,24 @@
+{
+  "description": "Nonsquarefree oblong numbers that are not also Achilles numbers.",
+  "id": "A398751",
+  "mentions": [
+    "A002378",
+    "A005369",
+    "A052486",
+    "A229882",
+    "A332785",
+    "A389905",
+    "A398749",
+    "A398750"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 48,
+    "source": "oeis-bfile"
+  }
+}

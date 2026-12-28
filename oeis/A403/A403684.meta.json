@@ -1,0 +1,21 @@
+{
+  "description": "Greatest prime factor of 5^n - 4^n.",
+  "id": "A403684",
+  "mentions": [
+    "A005060",
+    "A006530",
+    "A398834",
+    "A403681",
+    "A403682",
+    "A403683"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 2,
+    "size": 33,
+    "source": "joeis"
+  }
+}

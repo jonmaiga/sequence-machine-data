@@ -2,10 +2,13 @@
   "description": "Decimal expansion of (e^Pi)*(Pi^e).",
   "id": "A114594",
   "mentions": [
-    "A019314"
+    "A019314",
+    "A039661",
+    "A059850"
   ],
   "tags": [
     "cons",
+    "formulas",
     "nonn"
   ],
   "terms": {

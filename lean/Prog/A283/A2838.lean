@@ -10,6 +10,7 @@ import Seq.B000.C008
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
+import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
@@ -19,7 +20,6 @@ import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
-import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
@@ -30,6 +30,7 @@ import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C039
 import Seq.B000.C040
+import Seq.B000.C041
 import Seq.B000.C043
 import Seq.B000.C046
 import Seq.B000.C048
@@ -53,13 +54,13 @@ import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C004
 import Seq.B003.C005
+import Seq.B003.C006
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C003
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
-import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B007.C000
@@ -75,6 +76,7 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
+import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
@@ -709,21 +711,6 @@ end A283806.P869931556427494055
 The programs for A283807, there is no canonical definition to state claims against.
 -/
 
-/-! ## A283807.P2638461463488433416
-
-`A107810(A018086(n+1))`
--/
-
-namespace A283807.P2638461463488433416
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A107810 (A018086 (n + 1)).toNat
-
-end
-
-end A283807.P2638461463488433416
-
 /-! ## A283807.P10402891122233531582
 
 `filter[A270996(n), A091225(#)]`
@@ -741,6 +728,28 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A283807.P10402891122233531582
+
+/-! ## A283807.P7489567258839945240
+
+`∩[A154579(n+1), A368403(n+1)]`
+-/
+
+namespace A283807.P7489567258839945240
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A154579 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A368403 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A283807.P7489567258839945240
 
 /-!
 # A283808: Numbers k such that phi(phi(k)) divides k, where phi(k) is A000010(k).
@@ -1752,20 +1761,20 @@ end
 
 end A283820.P314494412593061988
 
-/-! ## A283820.P2734639619301784896
+/-! ## A283820.P2391011918520382451
 
-`A096815(A371093(n)+A003242(n))`
+`A341417(A147089(n+2))`
 -/
 
-namespace A283820.P2734639619301784896
+namespace A283820.P2391011918520382451
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A096815 (A371093 n + A003242 n).toNat
+  A341417 (A147089 (n + 2)).toNat
 
 end
 
-end A283820.P2734639619301784896
+end A283820.P2391011918520382451
 
 /-! ## A283820.P2587085114173689863
 
@@ -1838,21 +1847,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A283822.P14649519709614281219
-
-/-! ## A283822.P3167086499850444978
-
-`A238598(floor(sqrt(A156289(n+1))))`
--/
-
-namespace A283822.P3167086499850444978
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A238598 (Int.sqrt (A156289 (n + 1))).toNat
-
-end
-
-end A283822.P3167086499850444978
 
 /-! ## A283822.P6899687741187049894
 
@@ -1989,21 +1983,6 @@ end A283826.P18022530770703010384
 
 The programs for A283827, there is no canonical definition to state claims against.
 -/
-
-/-! ## A283827.P6899139900502595724
-
-`A122087(n+1)%A193094(3*n)`
--/
-
-namespace A283827.P6899139900502595724
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A122087 (n + 1)) (A193094 (3 * n))
-
-end
-
-end A283827.P6899139900502595724
 
 /-! ## A283827.P10634177652976454260
 
@@ -3294,21 +3273,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A283839.P13470201560463410192
-
-/-! ## A283839.P6818935380846119936
-
-`A358334(n+2)-A121420(A000096(n))`
--/
-
-namespace A283839.P6818935380846119936
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A358334 (n + 2) - A121420 (A000096 n).toNat
-
-end
-
-end A283839.P6818935380846119936
 
 /-! ## A283839.P12687552939121038838
 
@@ -5941,21 +5905,6 @@ end
 
 end A283877.P196092547519867043
 
-/-! ## A283877.P17194739897278607031
-
-`A003407(n)-A160127(A000992(n+1))`
--/
-
-namespace A283877.P17194739897278607031
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003407 n - A160127 (A000992 (n + 1)).toNat
-
-end
-
-end A283877.P17194739897278607031
-
 /-!
 # A283878: An eventually quasilinear solution to Hofstadter's Q recurrence.
 
@@ -6397,21 +6346,6 @@ end A283893
 The programs for A283894, there is no canonical definition to state claims against.
 -/
 
-/-! ## A283894.P11219476858353592922
-
-`A062710(gcd(n, a(n-1)))` with `a(0)=17`
--/
-
-namespace A283894.P11219476858353592922
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [17] fun n a =>
-  A062710 (Int.gcd (n : ℤ) (a (n - 1)))
-
-end
-
-end A283894.P11219476858353592922
-
 /-! ## A283894.P7424877348016122619
 
 `A143845((6*n+2)²)+2`
@@ -6471,6 +6405,21 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [17, 2] fun n a =>
 end
 
 end A283894.P10933769053496008542
+
+/-! ## A283894.P559972377341324747
+
+`A040277(A254006(n+1))`
+-/
+
+namespace A283894.P559972377341324747
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A040277 (A254006 (n + 1)).toNat
+
+end
+
+end A283894.P559972377341324747
 
 /-!
 # A283895: Relative of Hofstadter Q-sequence: a(1) = 41, a(2) = 2; thereafter a(n) = a(n-a(n-1)) + a(n-a(n-2)).
@@ -6537,6 +6486,21 @@ def a : ℕ → ℕ := SequenceMachineLib.rec [41, 2] fun n a =>
 end
 
 end A283895.P9538036512728849190
+
+/-! ## A283895.P6691973202777022076
+
+`A070349(A247541(n+1))`
+-/
+
+namespace A283895.P6691973202777022076
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A070349 (A247541 (n + 1)).toNat
+
+end
+
+end A283895.P6691973202777022076
 
 /-!
 # A283896: Relative of Hofstadter Q-sequence: a(-88) = 89, a(-87) = 2; thereafter a(n) = a(n-a(n-1)) + a(n-a(n-2)).

@@ -8,7 +8,7 @@ import Seq.B000.C011
 import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
-import Seq.B000.C018
+import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C023
@@ -17,14 +17,13 @@ import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
-import Seq.B000.C033
 import Seq.B000.C034
-import Seq.B000.C035
+import Seq.B000.C036
 import Seq.B000.C038
-import Seq.B000.C040
+import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
-import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
@@ -44,6 +43,7 @@ import Seq.B002.C005
 import Seq.B002.C006
 import Seq.B002.C007
 import Seq.B003.C001
+import Seq.B003.C006
 import Seq.B004.C002
 import Seq.B004.C003
 import Seq.B005.C001
@@ -479,6 +479,36 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A203304.P6376249936687806762
+
+/-! ## A203304.P7122010628158344554
+
+`A209930(n+1)%A061619(n)`
+-/
+
+namespace A203304.P7122010628158344554
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A209930 (n + 1)) (A061619 n)
+
+end
+
+end A203304.P7122010628158344554
+
+/-! ## A203304.P5804148735555521872
+
+`A209930(n+1)%A061611(n)`
+-/
+
+namespace A203304.P5804148735555521872
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A209930 (n + 1)) (A061611 n)
+
+end
+
+end A203304.P5804148735555521872
 
 /-! ## A203304.P4907626920124883620
 
@@ -3961,21 +3991,6 @@ end
 
 end A203371.P12237911115683684044
 
-/-! ## A203371.P4476431813087061147
-
-`A220553(n+1)+A124766(A217227(n+1))`
--/
-
-namespace A203371.P4476431813087061147
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A220553 (n + 1) + A124766 (A217227 (n + 1)).toNat
-
-end
-
-end A203371.P4476431813087061147
-
 /-!
 # A203372: Number of (n+1)X(n+1) 0..1 arrays with every 2X2 subblock having equal diagonal elements or equal antidiagonal elements.
 
@@ -4605,6 +4620,21 @@ end
 
 end A203378.P16905633185699938435
 
+/-! ## A203378.P15696167010977913534
+
+`4/3*A209511(n+1)`
+-/
+
+namespace A203378.P15696167010977913534
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (4 : ℚ) / 3 * (A209511 (n + 1) : ℚ)
+
+end
+
+end A203378.P15696167010977913534
+
 /-! ## A203378.P7161289658768590008
 
 `2*(A205318(1+n)-2)`
@@ -4634,21 +4664,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A203378.P10880353972332222829
-
-/-! ## A203378.P15696167010977913534
-
-`4/3*A209511(n+1)`
--/
-
-namespace A203378.P15696167010977913534
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (4 : ℚ) / 3 * (A209511 (n + 1) : ℚ)
-
-end
-
-end A203378.P15696167010977913534
 
 /-!
 # A203379: Number of nXnXn 0..6 triangular arrays with each element x equal to the number its neighbors equal to 3,4,0,2,1,0,0 for x=0,1,2,3,4,5,6.

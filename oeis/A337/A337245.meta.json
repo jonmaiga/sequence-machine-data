@@ -1,8 +1,13 @@
 {
-  "description": "a(n) is the least perfect power whose digits can be rearranged in n different ways (including itself) to form perfect powers.",
+  "description": "a(n) is the least perfect power whose digits can be rearranged in exactly n different ways (including itself) to form perfect powers.",
   "id": "A337245",
   "mentions": [
-    "A069656"
+    "A001597",
+    "A069656",
+    "A085546",
+    "A166596",
+    "A166921",
+    "A403304"
   ],
   "tags": [
     "base",
@@ -11,6 +16,6 @@
   "terms": {
     "offset": 1,
     "size": 28,
-    "source": "oeis-entry"
+    "source": "oeis-bfile"
   }
 }

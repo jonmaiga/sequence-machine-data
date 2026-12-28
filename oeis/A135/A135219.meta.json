@@ -1,5 +1,5 @@
 {
-  "description": "a(n) = largest number with n+1 digits and without zero digits whose squares have maximal number of zero digits = A135215(n+1).",
+  "description": "a(n) = largest number with n+1 digits and without zero digits whose square has the maximum number of zero digits = A135215(n+1).",
   "id": "A135219",
   "mentions": [
     "A134843",

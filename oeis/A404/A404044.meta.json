@@ -1,0 +1,27 @@
+{
+  "description": "Triangle read by rows: T(n, k) is the number of permutations of n copies each of 1,2,3,4 with all adjacent differences <= 1 in absolute value and n - k occurrences of the consecutive subword 23.",
+  "id": "A404044",
+  "mentions": [
+    "A000583",
+    "A005259",
+    "A008279",
+    "A060150",
+    "A123160",
+    "A177316",
+    "A303987",
+    "A331562",
+    "A352653",
+    "A361713"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn",
+    "tabl"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 45,
+    "source": "oeis-entry"
+  }
+}

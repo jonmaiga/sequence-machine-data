@@ -23,13 +23,14 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
+import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
-import Seq.B000.C032
+import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C037
 import Seq.B000.C038
@@ -59,12 +60,13 @@ import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C003
+import Seq.B002.C004
 import Seq.B002.C006
 import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
-import Seq.B003.C003
+import Seq.B003.C004
 import Seq.B003.C005
 import Seq.B004.C001
 import Seq.B004.C002
@@ -91,7 +93,6 @@ import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
-import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
@@ -11130,20 +11131,65 @@ end
 
 end A082153.P5862282442802982212
 
-/-! ## A082153.P16881912113035262286
+/-! ## A082153.P1857349540269502167
 
-`A128116(A077168(n))`
+`A216455(A283944(n+1))`
 -/
 
-namespace A082153.P16881912113035262286
+namespace A082153.P1857349540269502167
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A128116 (A077168 n).toNat
+  A216455 (A283944 (n + 1)).toNat
 
 end
 
-end A082153.P16881912113035262286
+end A082153.P1857349540269502167
+
+/-! ## A082153.P8288860074146205299
+
+`A283944(n+1)%A002764(n)`
+-/
+
+namespace A082153.P8288860074146205299
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A283944 (n + 1)) (A002764 n)
+
+end
+
+end A082153.P8288860074146205299
+
+/-! ## A082153.P2715058603170842401
+
+`and(A283944(n+1), A359085(n+1))`
+-/
+
+namespace A082153.P2715058603170842401
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A283944 (n + 1)) (A359085 (n + 1))
+
+end
+
+end A082153.P2715058603170842401
+
+/-! ## A082153.P8936150752637357048
+
+`and(A152388(n+1), A283944(n+1))`
+-/
+
+namespace A082153.P8936150752637357048
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A152388 (n + 1)) (A283944 (n + 1))
+
+end
+
+end A082153.P8936150752637357048
 
 /-!
 # A082154: Dispersion of the complement of the hexagonal numbers.
@@ -11308,11 +11354,75 @@ def P6137778530567219618.Spec : Prop :=
 
 end A082156
 
+/-! ## A082156.P14379164587843445678
+
+`A090106(A283941(n+1))`
+-/
+
+namespace A082156.P14379164587843445678
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A090106 (A283941 (n + 1)).toNat
+
+end
+
+end A082156.P14379164587843445678
+
+namespace A082156
+
+/-- `A090106(A283941(n+1))` -/
+def P14379164587843445678.Spec : Prop :=
+  ∀ n, P14379164587843445678.a n = A082156 (n + 1)
+
+end A082156
+
+/-! ## A082156.P10791945357150813683
+
+`A283941(A187829(n+1))`
+-/
+
+namespace A082156.P10791945357150813683
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A283941 (A187829 (n + 1)).toNat
+
+end
+
+end A082156.P10791945357150813683
+
+namespace A082156
+
+/-- `A283941(A187829(n+1))` -/
+def P10791945357150813683.Spec : Prop :=
+  ∀ n, P10791945357150813683.a n = A082156 (n + 1)
+
+end A082156
+
 /-!
 # A082157: Number of deterministic completely defined acyclic automata with 2 inputs and n transient labeled states (and a unique absorbing state).
 
 The programs for A082157, there is no canonical definition to state claims against.
 -/
+
+/-! ## A082157.P4106323457740618028
+
+`A103240(∑[n]+1)`
+-/
+
+namespace A082157.P4106323457740618028
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A103240 (∑ j ∈ Finset.range (n + 1), f1 j + 1)
+
+end
+
+end A082157.P4106323457740618028
 
 /-! ## A082157.P4371134530935060727
 
@@ -11347,47 +11457,11 @@ end
 
 end A082157.P13786291351022407804
 
-/-! ## A082157.P4106323457740618028
-
-`A103240(∑[n]+1)`
--/
-
-namespace A082157.P4106323457740618028
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A103240 (∑ j ∈ Finset.range (n + 1), f1 j + 1)
-
-end
-
-end A082157.P4106323457740618028
-
 /-!
 # A082158: Number of deterministic completely defined acyclic automata with 3 inputs and n transient labeled states (and a unique absorbing state).
 
 The programs for A082158, there is no canonical definition to state claims against.
 -/
-
-/-! ## A082158.P15935073592800716270
-
-`A082170(∑[n]+n)`
--/
-
-namespace A082158.P15935073592800716270
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A082170 (∑ j ∈ Finset.range (n + 1), f1 j + n)
-
-end
-
-end A082158.P15935073592800716270
 
 /-! ## A082158.P9519118577388229422
 
@@ -11407,29 +11481,65 @@ end
 
 end A082158.P9519118577388229422
 
-/-! ## A082158.P13576239574075378209
+/-! ## A082158.P15935073592800716270
 
-`∑{digits}[n, A103241(A000124(#))]`
+`A082170(∑[n]+n)`
 -/
 
-namespace A082158.P13576239574075378209
+namespace A082158.P15935073592800716270
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   n
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((SequenceMachineLib.digits10 (f1 n)).map fun (x : ℕ) => A103241 (A000124 x).toNat).sum
+  A082170 (∑ j ∈ Finset.range (n + 1), f1 j + n)
 
 end
 
-end A082158.P13576239574075378209
+end A082158.P15935073592800716270
 
 /-!
 # A082159: Number of deterministic completely defined acyclic automata with 2 inputs and n+1 transient labeled states including a unique state having all transitions to the absorbing state.
 
 The programs for A082159, there is no canonical definition to state claims against.
 -/
+
+/-! ## A082159.P17582603858711828937
+
+`A103242(∑[n]+1)`
+-/
+
+namespace A082159.P17582603858711828937
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A103242 (∑ j ∈ Finset.range (n + 1), f1 j + 1)
+
+end
+
+end A082159.P17582603858711828937
+
+/-! ## A082159.P10024343807049358207
+
+`record[A103242(n+1)]`
+-/
+
+namespace A082159.P10024343807049358207
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A103242 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+
+end
+
+end A082159.P10024343807049358207
 
 /-! ## A082159.P8292933613509923713
 
@@ -11495,47 +11605,47 @@ end
 
 end A082159.P5858360692313142173
 
-/-! ## A082159.P17582603858711828937
+/-!
+# A082160: Deterministic completely defined acyclic automata with 3 inputs and n+1 transient labeled states including a unique state having all transitions to the absorbing state.
 
-`A103242(∑[n]+1)`
+The programs for A082160, there is no canonical definition to state claims against.
 -/
 
-namespace A082159.P17582603858711828937
+/-! ## A082160.P3628281671303862590
+
+`A103243(∑[n]+1)`
+-/
+
+namespace A082160.P3628281671303862590
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   n
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A103242 (∑ j ∈ Finset.range (n + 1), f1 j + 1)
+  A103243 (∑ j ∈ Finset.range (n + 1), f1 j + 1)
 
 end
 
-end A082159.P17582603858711828937
+end A082160.P3628281671303862590
 
-/-! ## A082159.P10024343807049358207
+/-! ## A082160.P12488315634276568484
 
-`record[A103242(n+1)]`
+`record[A103243(n+1)]`
 -/
 
-namespace A082159.P10024343807049358207
+namespace A082160.P12488315634276568484
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A103242 (n + 1)
+  A103243 (n + 1)
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
 
 end
 
-end A082159.P10024343807049358207
-
-/-!
-# A082160: Deterministic completely defined acyclic automata with 3 inputs and n+1 transient labeled states including a unique state having all transitions to the absorbing state.
-
-The programs for A082160, there is no canonical definition to state claims against.
--/
+end A082160.P12488315634276568484
 
 /-! ## A082160.P6371649944825085933
 
@@ -11594,42 +11704,6 @@ end
 
 end A082160.P5337278612138773706
 
-/-! ## A082160.P17115161590374021813
-
-`record[A082172(n)/A156539(n+1)]`
--/
-
-namespace A082160.P17115161590374021813
-noncomputable section
-
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A082172 n : ℚ) / (A156539 (n + 1) : ℚ)
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A082160.P17115161590374021813
-
-/-! ## A082160.P15897877009472722868
-
-`record[A082172(n)/A221290(n+1)]`
--/
-
-namespace A082160.P15897877009472722868
-noncomputable section
-
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A082172 n : ℚ) / (A221290 (n + 1) : ℚ)
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A082160.P15897877009472722868
-
 /-!
 # A082161: Number of deterministic completely defined initially connected acyclic automata with 2 inputs and n transient unlabeled states (and a unique absorbing state).
 
@@ -11654,6 +11728,58 @@ def P10537796340930290528.Spec : Prop :=
 theorem P10537796340930290528.correct : P10537796340930290528.Spec := by
   intro n
   simp only [A082161, Nat.add_sub_cancel]
+
+end A082161
+
+/-! ## A082161.P6417897604713344825
+
+`A102086(∑[1+n])`
+-/
+
+namespace A082161.P6417897604713344825
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  1 + n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A102086 (∑ j ∈ Finset.range (n + 1), f1 j)
+
+end
+
+end A082161.P6417897604713344825
+
+namespace A082161
+
+/-- `A102086(∑[1+n])` -/
+def P6417897604713344825.Spec : Prop :=
+  ∀ n, P6417897604713344825.a n = A082161 (n + 1)
+
+end A082161
+
+/-! ## A082161.P6840239403295336863
+
+`A102316(∑[n+2])`
+-/
+
+namespace A082161.P6840239403295336863
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 2
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A102316 (∑ j ∈ Finset.range (n + 1), f1 j)
+
+end
+
+end A082161.P6840239403295336863
+
+namespace A082161
+
+/-- `A102316(∑[n+2])` -/
+def P6840239403295336863.Spec : Prop :=
+  ∀ n, P6840239403295336863.a n = A082161 (n + 1)
 
 end A082161
 
@@ -11709,58 +11835,6 @@ def P15877225317153491858.Spec : Prop :=
 
 end A082161
 
-/-! ## A082161.P2553115995316405288
-
-`record[A106210(n)]`
--/
-
-namespace A082161.P2553115995316405288
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A106210 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A082161.P2553115995316405288
-
-namespace A082161
-
-/-- `record[A106210(n)]` -/
-def P2553115995316405288.Spec : Prop :=
-  ∀ n, P2553115995316405288.a n = A082161 (n + 1)
-
-end A082161
-
-/-! ## A082161.P6417897604713344825
-
-`A102086(∑[1+n])`
--/
-
-namespace A082161.P6417897604713344825
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1 + n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A102086 (∑ j ∈ Finset.range (n + 1), f1 j)
-
-end
-
-end A082161.P6417897604713344825
-
-namespace A082161
-
-/-- `A102086(∑[1+n])` -/
-def P6417897604713344825.Spec : Prop :=
-  ∀ n, P6417897604713344825.a n = A082161 (n + 1)
-
-end A082161
-
 /-!
 # A082162: Number of deterministic completely defined initially connected acyclic automata with 3 inputs and n transient unlabeled states (and a unique absorbing state).
 
@@ -11782,6 +11856,24 @@ end
 
 end A082162.P14471516692842185317
 
+/-! ## A082162.P16549907252573884328
+
+`A102098(∑[n+1])`
+-/
+
+namespace A082162.P16549907252573884328
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A102098 (∑ j ∈ Finset.range (n + 1), f1 j)
+
+end
+
+end A082162.P16549907252573884328
+
 /-! ## A082162.P13433082245057654852
 
 `A102917(2*(n+1))`
@@ -11796,6 +11888,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A082162.P13433082245057654852
+
+/-! ## A082162.P6734097001043733250
+
+`A102916((n+1)*(2*n+3))`
+-/
+
+namespace A082162.P6734097001043733250
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A102916 ((n + 1) * (2 * n + 3))
+
+end
+
+end A082162.P6734097001043733250
 
 /-! ## A082162.P14545000890610571602
 
@@ -11814,42 +11921,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A082162.P14545000890610571602
-
-/-! ## A082162.P2654129414845050778
-
-`record[A102917(A102899(n)+1)]`
--/
-
-namespace A082162.P2654129414845050778
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A102917 (A102899 n + 1).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A082162.P2654129414845050778
-
-/-! ## A082162.P9390733926253928946
-
-`record[A102917(2*A002262(n))]`
--/
-
-namespace A082162.P9390733926253928946
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A102917 (2 * A002262 n).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A082162.P9390733926253928946
 
 /-!
 # A082163: Number of deterministic completely defined initially connected acyclic automata with 2 inputs and n+1 transient unlabeled states including a unique state having all transitions to the absorbing state.
@@ -11892,24 +11963,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A082163.P8719817681075883737
-
-/-! ## A082163.P16849506998740071780
-
-`∏{digits}[n, A103236(A000217(#))]`
--/
-
-namespace A082163.P16849506998740071780
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((SequenceMachineLib.digits10 (f1 n)).map fun (x : ℕ) => A103236 (A000217 x).toNat).prod
-
-end
-
-end A082163.P16849506998740071780
 
 /-!
 # A082164: Deterministic completely defined initially connected acyclic automata with 3 inputs and n+1 transient unlabeled states including a unique state having all transitions to the absorbing state.
@@ -11976,21 +12029,6 @@ end
 
 end A082166.P8648022751527310953
 
-/-! ## A082166.P14180957231758146648
-
-`A006689(n+1)/A107668(n)*A107669(n)`
--/
-
-namespace A082166.P14180957231758146648
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A006689 (n + 1) : ℚ) / (A107668 n : ℚ) * (A107669 n : ℚ)
-
-end
-
-end A082166.P14180957231758146648
-
 /-! ## A082166.P7306721814508215646
 
 `A107670(∑[n])/(n+1)²`
@@ -12008,6 +12046,21 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A082166.P7306721814508215646
+
+/-! ## A082166.P14180957231758146648
+
+`A006689(n+1)/A107668(n)*A107669(n)`
+-/
+
+namespace A082166.P14180957231758146648
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A006689 (n + 1) : ℚ) / (A107668 n : ℚ) * (A107669 n : ℚ)
+
+end
+
+end A082166.P14180957231758146648
 
 /-!
 # A082168: a(n) = A006690(n)/n^3.
@@ -12634,28 +12687,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A082180.P16554423070295049549
-
-/-! ## A082180.P2459180750173365253
-
-`∩[A032515(n), A168363(n+1)]`
--/
-
-namespace A082180.P2459180750173365253
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A032515 n
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A168363 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A082180.P2459180750173365253
 
 /-!
 # A082181: a(0) = 1, for n>=1, a(n) = Sum_{k=0..n} 9^k*N(n,k), where N(n,k) = (1/n)*C(n,k)*C(n,k+1) are the Narayana numbers (A001263).
@@ -13595,6 +13626,32 @@ def P11905373313678635559.Spec : Prop :=
 
 end A082186
 
+/-! ## A082186.P13183975259896495010
+
+`∑[A087802(n+1)]`
+-/
+
+namespace A082186.P13183975259896495010
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A087802 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A082186.P13183975259896495010
+
+namespace A082186
+
+/-- `∑[A087802(n+1)]` -/
+def P13183975259896495010.Spec : Prop :=
+  ∀ n, P13183975259896495010.a n = A082186 (n + 1)
+
+end A082186
+
 /-! ## A082186.P4343225594226194352
 
 `1+A013939(n+1)`
@@ -13768,32 +13825,6 @@ def P8496332525457471555.Spec : Prop :=
 
 end A082186
 
-/-! ## A082186.P12415223233571853686
-
-`∑[log2(A007875(n+1))+1]`
--/
-
-namespace A082186.P12415223233571853686
-noncomputable section
-
-def f1 : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  Real.logb 2 (A007875 (n + 1) : ℝ) + 1
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A082186.P12415223233571853686
-
-namespace A082186
-
-/-- `∑[log2(A007875(n+1))+1]` -/
-def P12415223233571853686.Spec : Prop :=
-  ∀ n, P12415223233571853686.a n = (A082186 (n + 1) : ℝ)
-
-end A082186
-
 /-!
 # A082187: First row of square array A082025.
 
@@ -13889,21 +13920,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A082190.P12435320467259880317
-
-/-! ## A082190.P18352133401839948302
-
-`A353744(A000664(n))+A005894(n)`
--/
-
-namespace A082190.P18352133401839948302
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A353744 (A000664 n).toNat + A005894 n
-
-end
-
-end A082190.P18352133401839948302
 
 /-!
 # A082192: First row of array in A082191.
@@ -14013,20 +14029,50 @@ end
 
 end A082196.P13869733516718918849
 
-/-! ## A082196.P11850479529647288911
+/-! ## A082196.P3744562257914431662
 
-`A098285(A098285(A098287(A098286(n+1))))`
+`A098287(A098285(A098284(n+1)))`
 -/
 
-namespace A082196.P11850479529647288911
+namespace A082196.P3744562257914431662
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A098285 (A098285 (A098287 (A098286 (n + 1)).toNat).toNat).toNat
+  A098287 (A098285 (A098284 (n + 1)).toNat).toNat
 
 end
 
-end A082196.P11850479529647288911
+end A082196.P3744562257914431662
+
+/-! ## A082196.P16472180124156469136
+
+`A098286(A098286(A098284(A098285(n+1))))`
+-/
+
+namespace A082196.P16472180124156469136
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A098286 (A098286 (A098284 (A098285 (n + 1)).toNat).toNat).toNat
+
+end
+
+end A082196.P16472180124156469136
+
+/-! ## A082196.P1159001946409008581
+
+`A098284(A055644(n+1))`
+-/
+
+namespace A082196.P1159001946409008581
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A098284 (A055644 (n + 1)).toNat
+
+end
+
+end A082196.P1159001946409008581
 
 /-!
 # A082197: Diagonal of triangle in A082196.
@@ -14103,21 +14149,18 @@ end
 
 end A082199.P15431294695561409214
 
-/-! ## A082199.P13156740374631630320
+/-! ## A082199.P9271608441734791187
 
-`∑[A299703(A301076(n))]`
+`A352337(A024921(n+1))`
 -/
 
-namespace A082199.P13156740374631630320
+namespace A082199.P9271608441734791187
 noncomputable section
 
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A299703 (A301076 n).toNat
-
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
+  A352337 (A024921 (n + 1)).toNat
 
 end
 
-end A082199.P13156740374631630320
+end A082199.P9271608441734791187
 

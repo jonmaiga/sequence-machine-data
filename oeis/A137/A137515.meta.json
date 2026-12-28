@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of right triangles in n turns of Pythagoras's snail.",
+  "description": "Maximum number of right triangles in n turns of Pythagoras's snail.",
   "id": "A137515",
   "mentions": [
     "A072895",

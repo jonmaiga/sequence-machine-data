@@ -1,7 +1,10 @@
 {
   "description": "Integral averages of three distinct squares.",
   "id": "A215579",
-  "mentions": [],
+  "mentions": [
+    "A132777",
+    "A362110"
+  ],
   "tags": [
     "nonn"
   ],

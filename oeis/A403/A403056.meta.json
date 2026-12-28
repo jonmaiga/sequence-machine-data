@@ -1,0 +1,19 @@
+{
+  "description": "Sum of the numbers k < n not dividing n such that n/gcd(n,k) is prime.",
+  "id": "A403056",
+  "mentions": [
+    "A010051",
+    "A069359",
+    "A403055"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 68,
+    "source": "oeis-entry"
+  }
+}

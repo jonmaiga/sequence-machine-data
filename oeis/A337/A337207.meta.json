@@ -1,5 +1,5 @@
 {
-  "description": "a(n) is the minimal number of legal positions in Go played on connected graphs with n nodes.",
+  "description": "a(n) is the minimum number of legal positions in Go played on connected graphs with n nodes.",
   "id": "A337207",
   "mentions": [
     "A094777",

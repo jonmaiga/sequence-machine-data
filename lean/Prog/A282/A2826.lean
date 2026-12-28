@@ -17,7 +17,6 @@ import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
-import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
@@ -28,12 +27,12 @@ import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C029
-import Seq.B000.C034
+import Seq.B000.C035
 import Seq.B000.C038
+import Seq.B000.C039
 import Seq.B000.C040
-import Seq.B000.C042
+import Seq.B000.C041
 import Seq.B000.C043
-import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C050
@@ -91,7 +90,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
@@ -1534,27 +1532,6 @@ theorem P1129842546687520898.correct : P1129842546687520898.Spec := by
 end A282609
 
 /-!
-# A282611: Expansion of q^(-1/3) * c(q) * c(q^3) / 9 in powers of q where c() is a cubic AGM theta function.
-
-The programs for A282611, there is no canonical definition to state claims against.
--/
-
-/-! ## A282611.P6089746575974610970
-
-`A358871(A358871(n)+A035528(n))`
--/
-
-namespace A282611.P6089746575974610970
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A358871 (A358871 n + A035528 n).toNat
-
-end
-
-end A282611.P6089746575974610970
-
-/-!
 # A282612: Number of inequivalent 3 X 3 matrices with entries in {1,2,3,..,n} up to row permutations.
 
 The programs for A282612, the canonical program `A282612.P8300903435153222064` is in `Seq.B000.C043`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A282612 has offset 0).
@@ -2937,6 +2914,29 @@ def P2190390844608275048.Spec : Prop :=
 
 end A282629
 
+/-! ## A282629.P9072236474973847361
+
+`A284861(n)/A233543(n)`
+-/
+
+namespace A282629.P9072236474973847361
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A284861 n : ℚ) / (A233543 n : ℚ)
+
+end
+
+end A282629.P9072236474973847361
+
+namespace A282629
+
+/-- `A284861(n)/A233543(n)` -/
+def P9072236474973847361.Spec : Prop :=
+  ∀ n, P9072236474973847361.a n = (A282629 n : ℚ)
+
+end A282629
+
 /-! ## A282629.P11598760930907705924
 
 `A003959(A059268(n))*A111577(n+1)`
@@ -3296,49 +3296,27 @@ end A282632.P10228738595514870752
 The programs for A282633, there is no canonical definition to state claims against.
 -/
 
-/-! ## A282633.P16396761065013599093
+/-! ## A282633.P4337842281269554888
 
-`∩[A300165(n+1), A359397(n+1)]`
+`∩[A096530(n+1), A316351(n+1)]`
 -/
 
-namespace A282633.P16396761065013599093
+namespace A282633.P4337842281269554888
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A300165 (n + 1)
+  A096530 (n + 1)
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A359397 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A282633.P16396761065013599093
-
-/-! ## A282633.P17836872107276079434
-
-`∩[A316351(n+1), A359397(n+1)]`
--/
-
-namespace A282633.P17836872107276079434
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A316351 (n + 1)
 
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A359397 (n + 1)
-
 open Classical in
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
 
 end
 
-end A282633.P17836872107276079434
+end A282633.P4337842281269554888
 
 /-!
 # A282634: Recursive 2-parameter sequence allowing the Ramanujan's sum calculation.
@@ -8118,6 +8096,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A282695.P35869620515989001
+
+/-! ## A282695.P12012569717349034388
+
+`A117923(A117922(n+1))-(n+1)`
+-/
+
+namespace A282695.P12012569717349034388
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A117923 (A117922 (n + 1)).toNat - (n + 1 : ℤ)
+
+end
+
+end A282695.P12012569717349034388
 
 /-! ## A282695.P14019588611779417745
 

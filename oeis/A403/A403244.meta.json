@@ -1,0 +1,28 @@
+{
+  "description": "Number of acyclic orientations of the complete multipartite graph K_{e_1, e_2, ..., e_k}, where n = Product_{i=1..k} p_i^{e_i} is the prime factorization of n.",
+  "id": "A403244",
+  "mentions": [
+    "A000961",
+    "A001221",
+    "A001222",
+    "A005117",
+    "A008277",
+    "A025487",
+    "A046523",
+    "A099594",
+    "A267383",
+    "A372084",
+    "A372326",
+    "A372395"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 84,
+    "source": "oeis-bfile"
+  }
+}

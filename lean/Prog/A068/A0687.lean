@@ -50,6 +50,7 @@ import Seq.B002.C005
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
+import Seq.B003.C006
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
@@ -74,14 +75,16 @@ import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C012
+import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
+import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
+import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers_references
 import Tactics.Generated.unfold_grind_references
@@ -641,27 +644,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A068713.P10242919886614176288
-
-/-!
-# A068714: Primes formed from a concatenation of 2 and 3^k for some k.
-
-The programs for A068714, there is no canonical definition to state claims against.
--/
-
-/-! ## A068714.P3278576734127785528
-
-`A087556(3^(n+1)+2)`
--/
-
-namespace A068714.P3278576734127785528
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A087556 (3 ^ (n + 1) + 2)
-
-end
-
-end A068714.P3278576734127785528
 
 /-!
 # A068715: Primes of the form 10*3^k + 1.
@@ -2690,6 +2672,33 @@ def P6554903878557709682.Spec : Prop :=
 
 end A068722
 
+/-! ## A068722.P13177749902908319236
+
+`A212503(2*n+1)-A212505(2*n+1)`
+-/
+
+namespace A068722.P13177749902908319236
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A212503 (2 * n + 1) - A212505 (2 * n + 1)
+
+end
+
+end A068722.P13177749902908319236
+
+namespace A068722
+
+/-- `A212503(2*n+1)-A212505(2*n+1)` -/
+def P13177749902908319236.Spec : Prop :=
+  ∀ n, P13177749902908319236.a n = A068722 n
+
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P13177749902908319236.correct : P13177749902908319236.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A068722] [A068722.P13177749902908319236.a, A068722.P15004994183655715878.a] [A212503, A212503.P7074195460241346720.a, A212505, A212505.P7781266864976923561.a, A077043, A077043.P527302642051147366.a, A002620, A002620.P9002536657626793813.a]
+
+end A068722
+
 /-! ## A068722.P13664259533017866890
 
 `A014632(∑[2*n])`
@@ -2981,21 +2990,6 @@ end A068739.P10043859188533320741
 
 The programs for A068743, there is no canonical definition to state claims against.
 -/
-
-/-! ## A068743.P12130393347583960223
-
-`A320390(A060140(n+1))`
--/
-
-namespace A068743.P12130393347583960223
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A320390 (A060140 (n + 1)).toNat
-
-end
-
-end A068743.P12130393347583960223
 
 /-! ## A068743.P130620751245757173
 
@@ -5319,6 +5313,29 @@ def P11639138821872014621.Spec : Prop :=
 
 end A068780
 
+/-! ## A068780.P7814455313216480028
+
+`A002808(A375929(n+1))`
+-/
+
+namespace A068780.P7814455313216480028
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A002808 (A375929 (n + 1)).toNat
+
+end
+
+end A068780.P7814455313216480028
+
+namespace A068780
+
+/-- `A002808(A375929(n+1))` -/
+def P7814455313216480028.Spec : Prop :=
+  ∀ n, P7814455313216480028.a n = A068780 (n + 1)
+
+end A068780
+
 /-! ## A068780.P7770078032744120025
 
 `lt[A020639(n+1), A175126(n)]`
@@ -5345,36 +5362,6 @@ namespace A068780
 /-- `lt[A020639(n+1), A175126(n)]` -/
 def P7770078032744120025.Spec : Prop :=
   ∀ n, (P7770078032744120025.a n : ℤ) = A068780 (n + 1)
-
-end A068780
-
-/-! ## A068780.P7983776426605897624
-
-`∪[A079364(n+1), A136798(n+1)]`
--/
-
-namespace A068780.P7983776426605897624
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A079364 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A136798 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A068780.P7983776426605897624
-
-namespace A068780
-
-/-- `∪[A079364(n+1), A136798(n+1)]` -/
-def P7983776426605897624.Spec : Prop :=
-  ∀ n, (P7983776426605897624.a n : ℤ) = A068780 (n + 1)
 
 end A068780
 

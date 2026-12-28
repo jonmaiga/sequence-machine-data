@@ -1,5 +1,5 @@
 {
-  "description": "Squares that becomes a prime number when prefixed with a 9.",
+  "description": "Squares that become a prime number when prefixed with a 9.",
   "id": "A167724",
   "mentions": [
     "A032672"

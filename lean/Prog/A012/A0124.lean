@@ -14,6 +14,7 @@ import Seq.B000.C018
 import Seq.B000.C020
 import Seq.B000.C022
 import Seq.B000.C023
+import Seq.B000.C024
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
@@ -23,7 +24,6 @@ import Seq.B000.C042
 import Seq.B001.C000
 import Seq.B002.C000
 import Seq.B003.C000
-import Seq.B003.C002
 import Seq.B004.C002
 import Seq.B005.C000
 import Seq.Opaque.C000
@@ -39,7 +39,6 @@ import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
-import Seq.Opaque.C017
 import Seq.Opaque.C019
 import Seq.Opaque.C021
 import Seq.Opaque.C022
@@ -769,30 +768,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A012446.P1889797697364871940
-
-/-!
-# A012447: arctan(arctan(x)*tan(x))=2/2!*x^2-80/6!*x^6-2688/8!*x^8+260608/10!*x^10...
-
-The programs for A012447, there is no canonical definition to state claims against.
--/
-
-/-! ## A012447.P25850373864392647
-
-`∑[A143858(n+1)]-A290871(n+1)`
--/
-
-namespace A012447.P25850373864392647
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A143858 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j - A290871 (n + 1)
-
-end
-
-end A012447.P25850373864392647
 
 /-!
 # A012448: cos(arctan(x)*tan(x))=1-12/4!*x^4-7280/8!*x^8+241920/10!*x^10...

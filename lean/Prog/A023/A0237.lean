@@ -14,6 +14,7 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C014
+import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
@@ -21,25 +22,26 @@ import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
+import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C027
+import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C030
 import Seq.B000.C031
-import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
-import Seq.B000.C039
+import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
+import Seq.B000.C048
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
@@ -1712,7 +1714,7 @@ end A023704
 
 The programs for A023705, the canonical program `A023705.P247471515550585891` is in `Seq.B004.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A023705 has offset 1).
 
-The definition of A023705 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 9840 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A023705 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A023705.P14823202074978655374
@@ -12342,6 +12344,36 @@ end
 
 end A023736.P8484576384760211929
 
+/-! ## A023736.P17068847108365165914
+
+`A045304(A062399(n+1))`
+-/
+
+namespace A023736.P17068847108365165914
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A045304 (A062399 (n + 1)).toNat
+
+end
+
+end A023736.P17068847108365165914
+
+/-! ## A023736.P813391452118673091
+
+`A045304(A032555(n+1))`
+-/
+
+namespace A023736.P813391452118673091
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A045304 (A032555 (n + 1)).toNat
+
+end
+
+end A023736.P813391452118673091
+
 /-!
 # A023738: Numbers with a single 4 in their base 5 expansion.
 
@@ -14578,6 +14610,29 @@ def P7438258471825945911.Spec : Prop :=
 
 end A023745
 
+/-! ## A023745.P8393585148126703287
+
+`A261393(A089633(n))`
+-/
+
+namespace A023745.P8393585148126703287
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A261393 (A089633 n).toNat
+
+end
+
+end A023745.P8393585148126703287
+
+namespace A023745
+
+/-- `A261393(A089633(n))` -/
+def P8393585148126703287.Spec : Prop :=
+  ∀ n, P8393585148126703287.a n = A023745 (n + 1)
+
+end A023745
+
 /-!
 # A023746: Plaindromes: numbers whose digits in base 4 are in nondecreasing order.
 
@@ -14829,6 +14884,27 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A023746.P11708236607852524804
+
+/-! ## A023746.P1140698482010641558
+
+`eq[A319652(n), A357134(n)]`
+-/
+
+namespace A023746.P1140698482010641558
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A319652 n
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A357134 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
+
+end
+
+end A023746.P1140698482010641558
 
 /-! ## A023746.P14846644039259646460
 
@@ -17440,6 +17516,36 @@ def P3606157207832415632.Spec : Prop :=
 
 end A023758
 
+/-! ## A023758.P10394848135470678903
+
+`∪[A043569(n+1), A153010(n)]`
+-/
+
+namespace A023758.P10394848135470678903
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A043569 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A153010 n
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A023758.P10394848135470678903
+
+namespace A023758
+
+/-- `∪[A043569(n+1), A153010(n)]` -/
+def P10394848135470678903.Spec : Prop :=
+  ∀ n, (P10394848135470678903.a n : ℤ) = A023758 (n + 1)
+
+end A023758
+
 /-! ## A023758.P2245537749600625366
 
 `∑[A057728(A000007(n)+n)]-1`
@@ -17665,36 +17771,6 @@ namespace A023758
 /-- `record[A078446(1+n)-1]` -/
 def P15686614264495488460.Spec : Prop :=
   ∀ n, P15686614264495488460.a n = A023758 (n + 1)
-
-end A023758
-
-/-! ## A023758.P10394848135470678903
-
-`∪[A043569(n+1), A153010(n)]`
--/
-
-namespace A023758.P10394848135470678903
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A043569 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A153010 n
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A023758.P10394848135470678903
-
-namespace A023758
-
-/-- `∪[A043569(n+1), A153010(n)]` -/
-def P10394848135470678903.Spec : Prop :=
-  ∀ n, (P10394848135470678903.a n : ℤ) = A023758 (n + 1)
 
 end A023758
 
@@ -21514,27 +21590,6 @@ end
 
 end A023781.P4462429460246113048
 
-/-! ## A023781.P16856513466635999507
-
-`lt[A110728(A060151(n+3)), A134862(n+1)]`
--/
-
-namespace A023781.P16856513466635999507
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A110728 (A060151 (n + 3)).toNat
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A134862 (n + 1)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
-
-end
-
-end A023781.P16856513466635999507
-
 /-!
 # A023782: Metadromes: digits in base 14 are in strict ascending order.
 
@@ -21602,48 +21657,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A023782.P8432907194198432252
-
-/-! ## A023782.P379301411639715749
-
-`lt[A001358(A305081(n+1)), A140754(n+1)]`
--/
-
-namespace A023782.P379301411639715749
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001358 (A305081 (n + 1)).toNat
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A140754 (n + 1)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
-
-end
-
-end A023782.P379301411639715749
-
-/-! ## A023782.P7496370786456403023
-
-`lt[A056232(A318978(n+1)), A140754(n+1)]`
--/
-
-namespace A023782.P7496370786456403023
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A056232 (A318978 (n + 1)).toNat
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A140754 (n + 1)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
-
-end
-
-end A023782.P7496370786456403023
 
 /-!
 # A023783: Metadromes: digits in base 15 are in strict ascending order.

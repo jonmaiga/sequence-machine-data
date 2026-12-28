@@ -1,0 +1,21 @@
+{
+  "description": "Expansion of Product_{k>=1} (1 - x^(5*k))*(1 - x^(5*k-4))*(1 - x^(5*k-1))/((1 - x^(5*k-3))*(1 - x^(5*k-2)))^2.",
+  "id": "A403718",
+  "mentions": [
+    "A003106",
+    "A003114",
+    "A053263",
+    "A053267",
+    "A403716",
+    "A403717"
+  ],
+  "tags": [
+    "formulas",
+    "sign"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 70,
+    "source": "oeis-bfile"
+  }
+}

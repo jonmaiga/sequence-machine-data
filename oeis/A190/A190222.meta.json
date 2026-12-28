@@ -2,7 +2,8 @@
   "description": "Noncomposite numbers all of whose decimal digits are noncomposite numbers (1,2,3,5,7).",
   "id": "A190222",
   "mentions": [
-    "A001742"
+    "A001742",
+    "A061372"
   ],
   "tags": [
     "base",

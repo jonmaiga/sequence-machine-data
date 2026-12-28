@@ -1,0 +1,24 @@
+{
+  "description": "Expansion of Product_{k>=1} (1 - x^k)^16 * E_4(x) * E_6(x).",
+  "id": "A403448",
+  "mentions": [
+    "A000739",
+    "A004009",
+    "A013973",
+    "A013974",
+    "A403439",
+    "A403441",
+    "A403447",
+    "A403449"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "sign"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 23,
+    "source": "oeis-bfile"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that primorial(n)/2 - 512 is prime.",
+  "description": "Numbers k such that primorial(k)/2 - 512 is prime.",
   "id": "A139454",
   "mentions": [
     "A067026",

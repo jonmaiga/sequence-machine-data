@@ -1,0 +1,19 @@
+{
+  "description": "Positive integers that are both a difference of two positive squares (cf. A024352) and a difference of two positive cubes (cf. A181123).",
+  "id": "A402911",
+  "mentions": [
+    "A024352",
+    "A038847",
+    "A038849",
+    "A181123"
+  ],
+  "tags": [
+    "easy",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 53,
+    "source": "oeis-bfile"
+  }
+}

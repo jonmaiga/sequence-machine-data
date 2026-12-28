@@ -1,11 +1,10 @@
 {
-  "description": "Prime powers (A246655) q such that 3 is a nonzero square in the finite field F_q.",
+  "description": "Odd prime powers q (odd q in A246655) such that 3 is a nonzero square in the finite field F_q.",
   "id": "A365313",
   "mentions": [
     "A085759",
     "A097933",
     "A246655",
-    "A365082",
     "A366526"
   ],
   "tags": [

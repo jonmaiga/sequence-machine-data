@@ -1,5 +1,5 @@
 {
-  "description": "Integers d such that the Diophantine equation p^x - 2^y = d has more than one solution in positive integers (x, y), where p is a positive prime number. Terms sorted first after increasing size of p, then in increasing order.",
+  "description": "Integers d such that the Diophantine equation p^x - 2^y = d has more than one solution in positive integers (x, y), where p is an odd prime number. Terms sorted first after increasing size of p, then in increasing order.",
   "id": "A277125",
   "mentions": [
     "A001220"

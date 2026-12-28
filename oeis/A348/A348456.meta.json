@@ -2,6 +2,7 @@
   "description": "Number of ways to dissect a 2*n X 2*n chessboard into two polyominoes each of area 2*n^2.",
   "id": "A348456",
   "mentions": [
+    "A007764",
     "A167242",
     "A348452",
     "A348453",

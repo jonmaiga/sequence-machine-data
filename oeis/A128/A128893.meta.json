@@ -1,7 +1,9 @@
 {
-  "description": "(1/p)*(binomial(2*p,p)+2*(p-1)), where p = n-th prime.",
+  "description": "a(n) = (1/p)*(binomial(2*p,p) + 2*(p-1)), where p = n-th prime.",
   "id": "A128893",
-  "mentions": [],
+  "mentions": [
+    "A000040"
+  ],
   "tags": [
     "nonn"
   ],

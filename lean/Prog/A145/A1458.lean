@@ -15,9 +15,7 @@ import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
-import Seq.B000.C019
 import Seq.B000.C020
-import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
@@ -25,17 +23,17 @@ import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B000.C031
-import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C036
-import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B000.C040
-import Seq.B000.C042
+import Seq.B000.C041
 import Seq.B000.C043
 import Seq.B000.C044
-import Seq.B000.C046
+import Seq.B000.C045
 import Seq.B000.C047
+import Seq.B000.C048
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
@@ -63,7 +61,7 @@ import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
-import Seq.B003.C003
+import Seq.B003.C004
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
@@ -72,6 +70,7 @@ import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B006.C000
+import Seq.B007.C000
 import Seq.B008.C000
 import Seq.B009.C000
 import Seq.Opaque.C000
@@ -95,9 +94,9 @@ import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
+import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.window7_closers_references
@@ -226,21 +225,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A145802.P9555383009440848817
-
-/-! ## A145802.P2877747624114909616
-
-`A340998(A049697(n))+A194229(n+1)`
--/
-
-namespace A145802.P2877747624114909616
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A340998 ((A049697 n).toNat + 140) + A194229 (n + 1)
-
-end
-
-end A145802.P2877747624114909616
 
 /-! ## A145802.P680038526581792442
 
@@ -2868,27 +2852,6 @@ end
 
 end A145832.P12583989782393801371
 
-/-! ## A145832.P6166319566980705203
-
-`lt[A360247(n+1), A118277(A342085(n+1))]`
--/
-
-namespace A145832.P6166319566980705203
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A360247 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A118277 (A342085 (n + 1)).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
-
-end
-
-end A145832.P6166319566980705203
-
 /-! ## A145832.P123196262337451460
 
 `lt[A279709(n+1), A152636(A001055(n+1))]`
@@ -2930,6 +2893,27 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A145832.P14106441379015242755
+
+/-! ## A145832.P6769969639168826370
+
+`eq[A341642(n+1), A347596(n)]`
+-/
+
+namespace A145832.P6769969639168826370
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A341642 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A347596 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
+
+end
+
+end A145832.P6769969639168826370
 
 /-!
 # A145834: a(n) = difference between the n-th composite number and the sum of its prime factors with repetition.
@@ -5987,6 +5971,21 @@ end A145856.P5266796007489410481
 The programs for A145857, there is no canonical definition to state claims against.
 -/
 
+/-! ## A145857.P7516874843664591588
+
+`A145859(2*n+3)`
+-/
+
+namespace A145857.P7516874843664591588
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A145859 (2 * n + 3)
+
+end
+
+end A145857.P7516874843664591588
+
 /-! ## A145857.P841769110492809544
 
 `A183342((n+1)²+n²)`
@@ -6055,21 +6054,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A145857.P1916833287274533170
-
-/-! ## A145857.P7516874843664591588
-
-`A145859(2*n+3)`
--/
-
-namespace A145857.P7516874843664591588
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A145859 (2 * n + 3)
-
-end
-
-end A145857.P7516874843664591588
 
 /-!
 # A145860: Number of n X n binary arrays symmetric about main diagonal with all ones connected only in two by two blocks.
@@ -6310,21 +6294,6 @@ end A145865
 The programs for A145866, there is no canonical definition to state claims against.
 -/
 
-/-! ## A145866.P18348373393009750632
-
-`A375736(A005811(n)^A000120(n))`
--/
-
-namespace A145866.P18348373393009750632
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A375736 (SequenceMachineLib.roundAway ((A005811 n : ℚ) ^ (A000120 n : ℤ))).toNat
-
-end
-
-end A145866.P18348373393009750632
-
 /-! ## A145866.P6796759403477321511
 
 `A001511(gcd(A000108(n), A240883(n)))`
@@ -6355,21 +6324,6 @@ end
 
 end A145866.P8698034902045571832
 
-/-! ## A145866.P8543252169491447543
-
-`gcd(A103318(n+1), A326624(A293221(n+1)))`
--/
-
-namespace A145866.P8543252169491447543
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (A103318 (n + 1)) (A326624 (A293221 (n + 1)).toNat)
-
-end
-
-end A145866.P8543252169491447543
-
 /-! ## A145866.P2972654171515637497
 
 `A106032(A311856(n))`
@@ -6385,11 +6339,62 @@ end
 
 end A145866.P2972654171515637497
 
+/-! ## A145866.P8119674365749600349
+
+`A214364(A044058(n+1))`
+-/
+
+namespace A145866.P8119674365749600349
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A214364 (A044058 (n + 1)).toNat
+
+end
+
+end A145866.P8119674365749600349
+
+/-! ## A145866.P7495689337101953528
+
+`A366747(A124378(n+1))`
+-/
+
+namespace A145866.P7495689337101953528
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A366747 (A124378 (n + 1)).toNat
+
+end
+
+end A145866.P7495689337101953528
+
 /-!
 # A145867: Number of involutions of length 2n which are invariant under the reverse-complement map and have no decreasing subsequence of length 7.
 
-The programs for A145867, there is no canonical definition to state claims against.
+The programs for A145867, the canonical program `A145867.P17675198200658167740` is in `Seq.B001.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A145867 has offset 0).
+
+The definition of A145867 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
+
+/-! ## A145867.P17675198200658167740
+
+`∑{#}[n, C(n, #)*A001006(#)*A001006(n-#)]`
+
+The canonical program, it is in `Seq.B001.C007`.
+-/
+
+namespace A145867
+
+/-- `∑{#}[n, C(n, #)*A001006(#)*A001006(n-#)]` -/
+def P17675198200658167740.Spec : Prop :=
+  ∀ n, P17675198200658167740.a n = A145867 n
+
+theorem P17675198200658167740.correct : P17675198200658167740.Spec := by
+  intro n
+  simp only [A145867]
+
+end A145867
 
 /-! ## A145867.P13143258310662893958
 
@@ -6409,6 +6414,14 @@ end
 
 end A145867.P13143258310662893958
 
+namespace A145867
+
+/-- `∑{#}[n, C(n, #)*A302180(#)]` -/
+def P13143258310662893958.Spec : Prop :=
+  ∀ n, P13143258310662893958.a n = A145867 n
+
+end A145867
+
 /-! ## A145867.P1272406535992826904
 
 `A032742(A202834(n)+A055775(n))`
@@ -6424,20 +6437,13 @@ end
 
 end A145867.P1272406535992826904
 
-/-! ## A145867.P346114827545408586
+namespace A145867
 
-`A150167(n)-A159632(A212606(n))`
--/
+/-- `A032742(A202834(n)+A055775(n))` -/
+def P1272406535992826904.Spec : Prop :=
+  ∀ n, P1272406535992826904.a n = A145867 n
 
-namespace A145867.P346114827545408586
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A150167 n - A159632 (A212606 n).toNat
-
-end
-
-end A145867.P346114827545408586
+end A145867
 
 /-!
 # A145868: Number of involutions of length 2n+1 which are invariant under the reverse-complement map and have no decreasing subsequences of length 7.
@@ -8316,72 +8322,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A145894.P5336550477488087534
-
-/-! ## A145894.P4353697823637950808
-
-`A178305(A185896(n))`
--/
-
-namespace A145894.P4353697823637950808
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A178305 (A185896 n).toNat
-
-end
-
-end A145894.P4353697823637950808
-
-/-! ## A145894.P7910591848893291466
-
-`A178306(A186492(n))`
--/
-
-namespace A145894.P7910591848893291466
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A178306 (A186492 n).toNat
-
-end
-
-end A145894.P7910591848893291466
-
-/-! ## A145894.P6950564321950584617
-
-`A363947(A161119(n))`
--/
-
-namespace A145894.P6950564321950584617
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A363947 (A161119 n).toNat
-
-end
-
-end A145894.P6950564321950584617
-
-/-!
-# A145895: Triangle read by rows: T(n,k) is the number of Dyck paths of semilength n and having k UDU and DUD's (here U=(1,1), D=(1,-1); 0 <= k <= 2n-2).
-
-The programs for A145895, there is no canonical definition to state claims against.
--/
-
-/-! ## A145895.P1055908571791520144
-
-`A306518(and(A290598(n), A306510(n+1)))`
--/
-
-namespace A145895.P1055908571791520144
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A306518 (Int.land (A290598 n) (A306510 (n + 1))).toNat
-
-end
-
-end A145895.P1055908571791520144
 
 /-!
 # A145896: Values of m: where m^2 begins a run of consecutive squares satisfying r=p+4*m^2 with a sequence of primes.

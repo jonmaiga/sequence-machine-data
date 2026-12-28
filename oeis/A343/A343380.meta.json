@@ -30,11 +30,12 @@
     "A343382"
   ],
   "tags": [
+    "formulas",
     "nonn"
   ],
   "terms": {
     "offset": 0,
     "size": 71,
-    "source": "oeis-entry"
+    "source": "joeis"
   }
 }

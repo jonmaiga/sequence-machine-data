@@ -1,0 +1,18 @@
+{
+  "description": "Number of 2-colorings of the vertices of the n X n triangular lattice on a torus with no monochromatic triangle.",
+  "id": "A400776",
+  "mentions": [
+    "A048954",
+    "A096964",
+    "A244996"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 2,
+    "size": 15,
+    "source": "joeis"
+  }
+}

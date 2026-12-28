@@ -1,5 +1,5 @@
 {
-  "description": "The no-3-in-line problem: maximal number of points from an n X n square grid so that no three lie on a line.",
+  "description": "The no-3-in-line problem: maximum number of points from an n X n square grid so that no three lie on a line.",
   "id": "A272651",
   "mentions": [
     "A000769",

@@ -16,25 +16,22 @@ import Seq.B000.C013
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
-import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
-import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
-import Seq.B000.C028
+import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
-import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
-import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
@@ -50,17 +47,16 @@ import Seq.B001.C012
 import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
+import Seq.B002.C002
 import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C008
 import Seq.B003.C000
-import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C004
 import Seq.B003.C005
 import Seq.B004.C000
-import Seq.B004.C003
 import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C003
@@ -94,7 +90,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
+import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_ring
@@ -4418,6 +4414,21 @@ end
 
 end A121040.P12645832191725631339
 
+/-! ## A121040.P9334549106983980837
+
+`A044352(A077168(n))`
+-/
+
+namespace A121040.P9334549106983980837
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A044352 (A077168 n).toNat
+
+end
+
+end A121040.P9334549106983980837
+
 /-!
 # A121044: Greatest cluster prime less than 10^n.
 
@@ -5881,6 +5892,24 @@ end
 
 end A121054.P18204754605951161490
 
+/-! ## A121054.P17736064171971477481
+
+`∑[4*A292511(2*n)]`
+-/
+
+namespace A121054.P17736064171971477481
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  4 * A292511 (2 * n)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A121054.P17736064171971477481
+
 /-! ## A121054.P11167648662129670440
 
 `∑[A005878(n)/2]`
@@ -5916,24 +5945,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A121054.P17975746709511438387
-
-/-! ## A121054.P17736064171971477481
-
-`∑[4*A292511(2*n)]`
--/
-
-namespace A121054.P17736064171971477481
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  4 * A292511 (2 * n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A121054.P17736064171971477481
 
 /-! ## A121054.P9571869895565851463
 
@@ -6139,6 +6150,24 @@ end
 
 end A121055.P18121147906283188974
 
+/-! ## A121055.P17593926645842014356
+
+`∑[2*A292511(2*n)]`
+-/
+
+namespace A121055.P17593926645842014356
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  2 * A292511 (2 * n)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A121055.P17593926645842014356
+
 /-! ## A121055.P6119906548473926598
 
 `∑[2*A238872(2*n+1)]`
@@ -6174,24 +6203,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A121055.P8151590826321664775
-
-/-! ## A121055.P17593926645842014356
-
-`∑[2*A292511(2*n)]`
--/
-
-namespace A121055.P17593926645842014356
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  2 * A292511 (2 * n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A121055.P17593926645842014356
 
 /-! ## A121055.P11701934789989698256
 
@@ -6529,27 +6540,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A121061.P10606307825318895474
-
-/-! ## A121061.P17364789350197100375
-
-`lt[A001221(C(A085561(n)+7, 3)+1), 2]`
--/
-
-namespace A121061.P17364789350197100375
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001221 (Nat.choose (A085561 n + 7).toNat 3 + 1)
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < (f2 j : ℤ)) n
-
-end
-
-end A121061.P17364789350197100375
 
 /-! ## A121061.P11250912902314858992
 
@@ -6932,21 +6922,6 @@ end A121062.P9597133229644342279
 
 The programs for A121063, there is no canonical definition to state claims against.
 -/
-
-/-! ## A121063.P10103511335706238660
-
-`A353316(a(n-1)+1)-(n+1)` with `a(0)=1, a(1)=0`
--/
-
-namespace A121063.P10103511335706238660
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 0] fun n a =>
-  A353316 (a (n - 1) + 1).toNat - (n + 1 : ℤ)
-
-end
-
-end A121063.P10103511335706238660
 
 /-! ## A121063.P16682450154377129446
 
@@ -8386,20 +8361,20 @@ end
 
 end A121097.P9715711398869501098
 
-/-! ## A121097.P3653639497843831840
+/-! ## A121097.P8052164236379187413
 
-`A266715(6*n!+1)`
+`A123291(A007460(n))`
 -/
 
-namespace A121097.P3653639497843831840
+namespace A121097.P8052164236379187413
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A266715 (6 * Nat.factorial n + 1)
+  A123291 (A007460 n).toNat
 
 end
 
-end A121097.P3653639497843831840
+end A121097.P8052164236379187413
 
 /-!
 # A121098: Isomers of polyenes attached to benzene (see Cyvin et al. for precise definition).

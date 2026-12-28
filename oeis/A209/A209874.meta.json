@@ -1,5 +1,5 @@
 {
-  "description": "Least m > 0 such that the prime p=A002313(n+1) divides m^2+1.",
+  "description": "Least even m > 0 such that the prime p=A002313(n+1) divides m^2+1; a(0) = 1.",
   "id": "A209874",
   "mentions": [
     "A002144",
@@ -21,6 +21,6 @@
   "terms": {
     "offset": 0,
     "size": 76,
-    "source": "oeis-entry"
+    "source": "oeis-bfile"
   }
 }

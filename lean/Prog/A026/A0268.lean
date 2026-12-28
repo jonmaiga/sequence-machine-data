@@ -16,7 +16,6 @@ import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
-import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
@@ -30,12 +29,12 @@ import Seq.B000.C031
 import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C036
-import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
+import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C043
-import Seq.B000.C045
+import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C050
 import Seq.B000.C053
@@ -81,7 +80,6 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
-import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -93,7 +91,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged_references
@@ -253,27 +250,6 @@ end
 
 end A026801.P110543968877201958
 
-/-! ## A026801.P407505051099482858
-
-`A026830(lt[A265607(n+3), A220738(3*n+5)])`
--/
-
-namespace A026801.P407505051099482858
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A265607 (n + 3)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A220738 (3 * n + 5)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A026830 (SequenceMachineLib.nth (fun j => f1 j < f2 j) n)
-
-end
-
-end A026801.P407505051099482858
-
 /-!
 # A026802: Number of partitions of n in which the least part is 9.
 
@@ -405,6 +381,24 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A026803.P309132095324878732
+
+/-! ## A026803.P9245981453135378401
+
+`∑{d}[n+1, A026830(#-1)*A260092((n+1)/#-1)]`
+-/
+
+namespace A026803.P9245981453135378401
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ d ∈ Nat.divisors (f1 n), A026830 (d - 1) * A260092 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (d : ℚ) - 1)).toNat
+
+end
+
+end A026803.P9245981453135378401
 
 /-!
 # A026804: Number of partitions of n in which the least part is odd.
@@ -597,6 +591,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A026804.P13835370399774798674
+
+/-! ## A026804.P5524562018140491929
+
+`A391225(n+1)+A390092(n+1)-A026805(n+1)`
+-/
+
+namespace A026804.P5524562018140491929
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A391225 (n + 1) + A390092 (n + 1) - A026805 (n + 1)
+
+end
+
+end A026804.P5524562018140491929
 
 /-!
 # A026805: Number of partitions of n in which the least part is even.
@@ -849,6 +858,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A026805.P13007787942201348030
+
+/-! ## A026805.P9455824261497742625
+
+`A391225(n+1)+A390092(n+1)-A026804(n+1)`
+-/
+
+namespace A026805.P9455824261497742625
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A391225 (n + 1) + A390092 (n + 1) - A026804 (n + 1)
+
+end
+
+end A026805.P9455824261497742625
 
 /-!
 # A026806: a(n) = number of numbers k such that only one partition of n has least part k.
@@ -5635,6 +5659,33 @@ def P16076700393754228352.Spec : Prop :=
 
 end A026834
 
+/-! ## A026834.P17791969610025360301
+
+`A261348(n+1)+1`
+-/
+
+namespace A026834.P17791969610025360301
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A261348 (n + 1) + 1
+
+end
+
+end A026834.P17791969610025360301
+
+namespace A026834
+
+/-- `A261348(n+1)+1` -/
+def P17791969610025360301.Spec : Prop :=
+  ∀ n, P17791969610025360301.a n = A026834 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P17791969610025360301.correct : P17791969610025360301.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A026834] [A026834.P17791969610025360301.a, A026834.P15410853218638490600.f1, A026834.P15410853218638490600.a] [A261348, A261348.P16267797308352783612.a]
+
+end A026834
+
 /-! ## A026834.P16045815027644505602
 
 `∑[gcd(2, n)-A107751(n)]`
@@ -5968,6 +6019,36 @@ end
 
 end A026835.P2130503949690744263
 
+/-! ## A026835.P7241685921044567104
+
+`A140887(A137710(n+1))`
+-/
+
+namespace A026835.P7241685921044567104
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A140887 (A137710 (n + 1)).toNat
+
+end
+
+end A026835.P7241685921044567104
+
+/-! ## A026835.P14213243206391408742
+
+`A325469(A144881(n+1))`
+-/
+
+namespace A026835.P14213243206391408742
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A325469 (A144881 (n + 1)).toNat
+
+end
+
+end A026835.P14213243206391408742
+
 /-!
 # A026836: Triangular array T read by rows: T(n,k) = number of partitions of n into distinct parts, the greatest being k, for k=1,2,...,n.
 
@@ -6253,6 +6334,21 @@ end
 
 end A026837.P7115858077533329124
 
+/-! ## A026837.P11404845230056005451
+
+`A118302(n+1)+A118301(n+1)-A026838(n+1)`
+-/
+
+namespace A026837.P11404845230056005451
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A118302 (n + 1) + A118301 (n + 1) - A026838 (n + 1)
+
+end
+
+end A026837.P11404845230056005451
+
 /-! ## A026837.P12995032338600761769
 
 `A391228(n+1)+A026833(n+1)-A391233(n+1)`
@@ -6409,23 +6505,20 @@ end
 
 end A026838.P11604969929384049354
 
-/-! ## A026838.P4124382130465117292
+/-! ## A026838.P18371859072277483333
 
-`A025147(n)+Δ[A110654(A025147(n))]`
+`A118302(n+1)+A118301(n+1)-A026837(n+1)`
 -/
 
-namespace A026838.P4124382130465117292
+namespace A026838.P18371859072277483333
 noncomputable section
 
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A110654 (A025147 n).toNat
-
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A025147 n + (f1 (n + 1) - f1 n)
+  A118302 (n + 1) + A118301 (n + 1) - A026837 (n + 1)
 
 end
 
-end A026838.P4124382130465117292
+end A026838.P18371859072277483333
 
 /-! ## A026838.P13195338941751675654
 
@@ -6441,6 +6534,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A026838.P13195338941751675654
+
+/-! ## A026838.P687894368963475134
+
+`A391233(n+1)+A391231(n+1)-A026833(n+1)`
+-/
+
+namespace A026838.P687894368963475134
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A391233 (n + 1) + A391231 (n + 1) - A026833 (n + 1)
+
+end
+
+end A026838.P687894368963475134
 
 /-!
 # A026839: a(n) = MAX{T(n,k) for k=1,2,...,n}, T given in A026836.
@@ -8900,6 +9008,29 @@ namespace A026855
 /-- `A026736(A005408((n+2)²))` -/
 def P5323381894488003543.Spec : Prop :=
   ∀ n, P5323381894488003543.a n = A026855 (n + 1)
+
+end A026855
+
+/-! ## A026855.P12193066216837149670
+
+`A121464(A099776(n+2))`
+-/
+
+namespace A026855.P12193066216837149670
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A121464 (A099776 (n + 2)).toNat
+
+end
+
+end A026855.P12193066216837149670
+
+namespace A026855
+
+/-- `A121464(A099776(n+2))` -/
+def P12193066216837149670.Spec : Prop :=
+  ∀ n, P12193066216837149670.a n = A026855 (n + 1)
 
 end A026855
 

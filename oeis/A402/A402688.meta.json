@@ -1,0 +1,22 @@
+{
+  "description": "Positions of 1's in A402687.",
+  "id": "A402688",
+  "mentions": [
+    "A000032",
+    "A000045",
+    "A000079",
+    "A001629",
+    "A002487",
+    "A010049",
+    "A402687"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 41,
+    "source": "oeis-bfile"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that 4^n + 3^(n+1) is prime.",
+  "description": "Numbers k such that 4^k + 3^(k+1) is prime.",
   "id": "A274693",
   "mentions": [
     "A082103",

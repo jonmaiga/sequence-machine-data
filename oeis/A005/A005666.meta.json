@@ -1,5 +1,5 @@
 {
-  "description": "Minimal number of moves for the cyclic variant of the Towers of Hanoi for 3 pegs and n disks, with the final peg two steps away.",
+  "description": "Minimum number of moves for the cyclic variant of the Towers of Hanoi for 3 pegs and n disks, with the final peg two steps away.",
   "id": "A005666",
   "mentions": [
     "A000051",

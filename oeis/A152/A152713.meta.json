@@ -2,6 +2,7 @@
   "description": "Decimal expansion of log_7(2).",
   "id": "A152713",
   "mentions": [
+    "A020860",
     "A113211",
     "A152945",
     "A153103",
@@ -26,6 +27,7 @@
   ],
   "tags": [
     "cons",
+    "formulas",
     "nonn"
   ],
   "terms": {

@@ -1,5 +1,5 @@
 {
-  "description": "Number T(n,k) of Dyck paths of semilength n such that the maximal number of peaks per level equals k; triangle T(n,k), n>=0, 0<=k<=n, read by rows.",
+  "description": "Number T(n,k) of Dyck paths of semilength n such that the maximum number of peaks per level equals k; triangle T(n,k), n>=0, 0<=k<=n, read by rows.",
   "id": "A287822",
   "mentions": [
     "A000007",

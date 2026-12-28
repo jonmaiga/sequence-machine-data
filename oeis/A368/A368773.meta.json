@@ -2,7 +2,8 @@
   "description": "Antidiagonal sums of A059450.",
   "id": "A368773",
   "mentions": [
-    "A059450"
+    "A059450",
+    "A086871"
   ],
   "tags": [
     "formulas",
@@ -11,6 +12,6 @@
   "terms": {
     "offset": 0,
     "size": 32,
-    "source": "oeis-entry"
+    "source": "joeis"
   }
 }

@@ -10,7 +10,7 @@ import Seq.B004.C000
 import Seq.B004.C002
 import Seq.B005.C000
 import Seq.B007.C001
-import Seq.B008.C000
+import Seq.B008.C001
 import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
@@ -468,7 +468,7 @@ end A388304.P3815943717218310472
 /-!
 # A388305: Numbers divisible by at least 3 primes where not all exponents in the factorization are equal.
 
-The programs for A388305, the canonical program `A388305.P1899733816285087499` is in `Seq.B008.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A388305 has offset 1).
+The programs for A388305, the canonical program `A388305.P1899733816285087499` is in `Seq.B008.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A388305 has offset 1).
 
 The definition of A388305 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 5120 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -477,7 +477,7 @@ The definition of A388305 is `conjectured`: the Lean definition is a formula tha
 
 `∩[A000977(n+1), A059404(n+1)]`
 
-The canonical program, it is in `Seq.B008.C000`.
+The canonical program, it is in `Seq.B008.C001`.
 -/
 
 namespace A388305
@@ -755,4 +755,22 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A388306.P6754116043150444241
+
+/-! ## A388306.P17277083206302921244
+
+`filter[A097450(n+1), A319988(#)]`
+-/
+
+namespace A388306.P17277083206302921244
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A097450 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => A319988 (f1 j).toNat = 1) n)
+
+end
+
+end A388306.P17277083206302921244
 

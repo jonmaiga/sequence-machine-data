@@ -1,0 +1,19 @@
+{
+  "description": "Number of ordered pairs (lambda, mu) of partitions of n with no common parts such that lambda is a refinement of mu.",
+  "id": "A400901",
+  "mentions": [
+    "A000041",
+    "A054440",
+    "A260669",
+    "A265947"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 50,
+    "source": "oeis-bfile"
+  }
+}

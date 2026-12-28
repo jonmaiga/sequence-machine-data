@@ -6,7 +6,8 @@
     "A007814",
     "A015128",
     "A074206",
-    "A330773"
+    "A330773",
+    "A390032"
   ],
   "tags": [
     "formulas",
@@ -15,6 +16,6 @@
   "terms": {
     "offset": 0,
     "size": 91,
-    "source": "oeis-entry"
+    "source": "oeis-bfile"
   }
 }

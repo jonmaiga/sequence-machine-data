@@ -1,0 +1,20 @@
+{
+  "description": "Sum of cubes of absolute differences of consecutive terms in the sequence (n/gcd(n,k))_{k=1..n-1}.",
+  "id": "A400082",
+  "mentions": [
+    "A054531",
+    "A397676",
+    "A397783",
+    "A401025"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 50,
+    "source": "oeis-bfile"
+  }
+}

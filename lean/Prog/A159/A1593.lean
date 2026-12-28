@@ -25,6 +25,7 @@ import Seq.B000.C029
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C035
+import Seq.B000.C036
 import Seq.B000.C044
 import Seq.B001.C000
 import Seq.B001.C002
@@ -35,11 +36,12 @@ import Seq.B001.C008
 import Seq.B001.C010
 import Seq.B001.C013
 import Seq.B002.C000
+import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C003
 import Seq.B002.C004
-import Seq.B003.C003
 import Seq.B003.C004
+import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B005.C000
@@ -59,10 +61,11 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
+import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C019
 import Seq.Opaque.C020
-import Seq.Opaque.C022
+import Seq.Opaque.C021
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -296,26 +299,20 @@ end
 
 end A159308.P9114722056987735807
 
-/-! ## A159308.P8864248306098874683
+/-! ## A159308.P164545406546652277
 
-`lt[4, A111523(2*n+1)]*a(n-2)` with `a(0)=1, a(1)=1`
+`A334923(A148425(n))`
 -/
 
-namespace A159308.P8864248306098874683
+namespace A159308.P164545406546652277
 noncomputable section
 
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  4
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A111523 (2 * n + 1)
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [1, 1] fun n a =>
-  SequenceMachineLib.nth (fun j => (f1 j : ℤ) < f2 j) n * a (n - 2)
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A334923 (A148425 n).toNat
 
 end
 
-end A159308.P8864248306098874683
+end A159308.P164545406546652277
 
 /-!
 # A159309: L.g.f.: Sum_{n>=1} a(n)*x^n/n = Sum_{n>=1} (1 + sigma(n)*x)^n * x^n/n.
@@ -323,20 +320,20 @@ end A159308.P8864248306098874683
 The programs for A159309, there is no canonical definition to state claims against.
 -/
 
-/-! ## A159309.P9338615743842558832
+/-! ## A159309.P3195533364678411946
 
-`A184616(n)+A130988(A184175(n+2))`
+`A263977(3^n)`
 -/
 
-namespace A159309.P9338615743842558832
+namespace A159309.P3195533364678411946
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A184616 n + A130988 (A184175 (n + 2)).toNat
+  A263977 (3 ^ n)
 
 end
 
-end A159309.P9338615743842558832
+end A159309.P3195533364678411946
 
 /-!
 # A159310: G.f.: Product_{n>=1} (1 + a(n)*x^n/n!) = Sum_{n>=0} (n+1)^(n-1)*x^n/n! = LambertW(-x)/(-x).
@@ -604,20 +601,20 @@ end
 
 end A159320.P12987113481307229922
 
-/-! ## A159320.P5687196253274940669
+/-! ## A159320.P8084954002578722404
 
-`A364346(xor(2, 2^n))`
+`A325391(A051291(n))`
 -/
 
-namespace A159320.P5687196253274940669
+namespace A159320.P8084954002578722404
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A364346 (Nat.xor 2 (2 ^ n))
+  A325391 (A051291 n).toNat
 
 end
 
-end A159320.P5687196253274940669
+end A159320.P8084954002578722404
 
 /-!
 # A159321: L.g.f.: Sum_{n>=1} a(n)*x^n/n = Sum_{n>=1} (1 + C(2n-1,n-1)*x)^n * x^n/n.

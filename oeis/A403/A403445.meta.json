@@ -1,0 +1,21 @@
+{
+  "description": "Expansion of Product_{k>=1} (1 - x^k)^14 * E_4(x).",
+  "id": "A403445",
+  "mentions": [
+    "A004009",
+    "A010821",
+    "A010828",
+    "A403427",
+    "A403444"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "sign"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 28,
+    "source": "oeis-bfile"
+  }
+}

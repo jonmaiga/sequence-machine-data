@@ -17,11 +17,10 @@ import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
-import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C022
 import Seq.B000.C023
-import Seq.B000.C024
+import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
@@ -37,13 +36,14 @@ import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
-import Seq.B000.C044
+import Seq.B000.C043
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C050
-import Seq.B000.C052
+import Seq.B000.C051
+import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -100,7 +100,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -841,6 +840,24 @@ end
 
 end A218817.P4030750618162411129
 
+/-! ## A218817.P12658700885592092221
+
+`n*A291978(∑[n])`
+-/
+
+namespace A218817.P12658700885592092221
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (n : ℤ) * A291978 (∑ j ∈ Finset.range (n + 1), f1 j)
+
+end
+
+end A218817.P12658700885592092221
+
 /-! ## A218817.P18354167584432919241
 
 `n*A355652(∑[n]+n)`
@@ -979,21 +996,6 @@ end
 
 end A218817.P4009206317179264383
 
-/-! ## A218817.P13451070420442791817
-
-`A052860(n+1)-A007840(n)`
--/
-
-namespace A218817.P13451070420442791817
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A052860 (n + 1) - A007840 n
-
-end
-
-end A218817.P13451070420442791817
-
 /-!
 # A218818: Unmatched value maps: number of n X n binary arrays indicating the locations of corresponding elements not equal to any king-move neighbor in a random 0..2 n X n array.
 
@@ -1110,21 +1112,6 @@ end A218822.P8838094097398120316
 
 The programs for A218823, there is no canonical definition to state claims against.
 -/
-
-/-! ## A218823.P1272303267689654536
-
-`A334966(A218765(n+1)+1)+A259361(A174673(n))`
--/
-
-namespace A218823.P1272303267689654536
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A334966 (A218765 (n + 1) + 1).toNat + A259361 (A174673 n).toNat
-
-end
-
-end A218823.P1272303267689654536
 
 /-! ## A218823.P17761213358799665044
 
@@ -3292,6 +3279,21 @@ end
 
 end A218842.P6203641306075156431
 
+/-! ## A218842.P17672986362859153683
+
+`A216455(A219421(n+1))`
+-/
+
+namespace A218842.P17672986362859153683
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A216455 (A219421 (n + 1)).toNat
+
+end
+
+end A218842.P17672986362859153683
+
 /-!
 # A218843: Unmatched value maps: number of 2 X n binary arrays indicating the locations of corresponding elements not equal to any horizontal or antidiagonal neighbor in a random 0..1 2 X n array.
 
@@ -3561,35 +3563,6 @@ def P16703552172337455806.Spec : Prop :=
 theorem P16703552172337455806.correct : P16703552172337455806.Spec := by
   intro n
   simp only [A218851, Nat.add_sub_cancel]
-
-end A218851
-
-/-! ## A218851.P1774179974587150886
-
-`∑[A329504(∑[A246104(n)])]`
--/
-
-namespace A218851.P1774179974587150886
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A246104 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A329504 (∑ j ∈ Finset.range (n + 1), f2 j).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A218851.P1774179974587150886
-
-namespace A218851
-
-/-- `∑[A329504(∑[A246104(n)])]` -/
-def P1774179974587150886.Spec : Prop :=
-  ∀ n, P1774179974587150886.a n = A218851 (n + 1)
 
 end A218851
 
@@ -3943,24 +3916,6 @@ end
 
 end A218860.P4139374545979934242
 
-/-! ## A218860.P15515958429133844710
-
-`record[A066135(A325326(n+1))]`
--/
-
-namespace A218860.P15515958429133844710
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A066135 (A325326 (n + 1)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A218860.P15515958429133844710
-
 /-! ## A218860.P14643959920571868165
 
 `record[A066135(A071574(n+2))]`
@@ -4042,24 +3997,6 @@ end
 
 end A218861.P11061166340210414874
 
-/-! ## A218861.P1635164419484522969
-
-`∏[A332297(A048640(n+1))]`
--/
-
-namespace A218861.P1635164419484522969
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A332297 (A048640 (n + 1)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∏ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A218861.P1635164419484522969
-
 /-! ## A218861.P8303317864003964358
 
 `∏[A278744(∑[A167546(n+1)])]`
@@ -4080,6 +4017,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A218861.P8303317864003964358
+
+/-! ## A218861.P16099982119522887478
+
+`A324391(A072486(n+1))`
+-/
+
+namespace A218861.P16099982119522887478
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A324391 (A072486 (n + 1)).toNat
+
+end
+
+end A218861.P16099982119522887478
 
 /-!
 # A218864: Numbers of the form 9*k^2 + 8*k, k an integer.
@@ -5270,21 +5222,6 @@ end
 
 end A218878.P11682278502407862402
 
-/-! ## A218878.P11996823755941686208
-
-`A285898(A239934(n+1))+A000188(n+1)`
--/
-
-namespace A218878.P11996823755941686208
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A285898 (A239934 (n + 1)).toNat + A000188 (n + 1)
-
-end
-
-end A218878.P11996823755941686208
-
 /-! ## A218878.P3873038032592390633
 
 `A342007(lcm(A068601(n+2), A178400(n+1)))`
@@ -5299,36 +5236,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A218878.P3873038032592390633
-
-/-! ## A218878.P12685787481065147900
-
-`A374629(A260665(n+1))`
--/
-
-namespace A218878.P12685787481065147900
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A374629 (A260665 (n + 1)).toNat
-
-end
-
-end A218878.P12685787481065147900
-
-/-! ## A218878.P13678382570274124885
-
-`A333381(A342844(n+1))`
--/
-
-namespace A218878.P13678382570274124885
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A333381 (A342844 (n + 1)).toNat
-
-end
-
-end A218878.P13678382570274124885
 
 /-!
 # A218882: Number of snarks of order 2n with circumference 2n-2.
@@ -5559,51 +5466,6 @@ end
 end A218884.P14371438530819874384
 
 /-!
-# A218885: Number of snarks of order 2n with a maximum of 3 components in any 2-factor.
-
-The programs for A218885, there is no canonical definition to state claims against.
--/
-
-/-! ## A218885.P6999481078349937992
-
-`A018016(A072222(n))%A147286(n+1)`
--/
-
-namespace A218885.P6999481078349937992
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A018016 (A072222 n).toNat) (A147286 (n + 1))
-
-end
-
-end A218885.P6999481078349937992
-
-/-!
-# A218886: Number of snarks of order 2n with a maximum of 4 components in any 2-factor.
-
-The programs for A218886, there is no canonical definition to state claims against.
--/
-
-/-! ## A218886.P15815080707769362634
-
-`A341450(∏[floor(n^(1/3))!])`
--/
-
-namespace A218886.P15815080707769362634
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.factorial ⌊(n : ℝ) ^ ((1 : ℚ) / 3 : ℝ)⌋.toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A341450 (∏ j ∈ Finset.range (n + 1), f1 j)
-
-end
-
-end A218886.P15815080707769362634
-
-/-!
 # A218887: Number of snarks of order 2n with a maximum of 5 components in any 2-factor.
 
 The programs for A218887, there is no canonical definition to state claims against.
@@ -5671,21 +5533,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A218887.P321014875532144098
-
-/-! ## A218887.P2174861148356419816
-
-`A355225(A018252(A355158(A002095(A000607(n+1)))))`
--/
-
-namespace A218887.P2174861148356419816
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A355225 (A018252 (A355158 (A002095 (A000607 (n + 1)).toNat).toNat).toNat).toNat
-
-end
-
-end A218887.P2174861148356419816
 
 /-!
 # A218888: Number of cyclically 4-edge-connected cubic graphs on 2n nodes with total chromatic number 5.

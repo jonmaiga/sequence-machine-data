@@ -1,5 +1,5 @@
 {
-  "description": "Triangle read by rows: T(n,k) is the number of permutations of [n] for which k is the maximal number of initial entries whose parities alternate (1 <= k <= n).",
+  "description": "Triangle read by rows: T(n,k) is the number of permutations of [n] for which k is the maximum number of initial entries whose parities alternate (1 <= k <= n).",
   "id": "A152660",
   "mentions": [
     "A000142",

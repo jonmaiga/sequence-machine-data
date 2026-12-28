@@ -1,13 +1,16 @@
 {
-  "description": "n = k^2 - (reversal of k)^2 for two different values of k.",
+  "description": "Numbers m representable as m = k^2 - (reversal of k)^2 for at least two different values of k.",
   "id": "A087672",
-  "mentions": [],
+  "mentions": [
+    "A004086"
+  ],
   "tags": [
+    "base",
     "nonn"
   ],
   "terms": {
     "offset": 0,
-    "size": 32,
-    "source": "oeis-entry"
+    "size": 34,
+    "source": "joeis"
   }
 }

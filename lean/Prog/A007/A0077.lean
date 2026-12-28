@@ -32,8 +32,10 @@ import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
+import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
+import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
@@ -127,7 +129,7 @@ set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
 
 /-!
-# A007700: Numbers n such that n, 2n+1, and 4n+3 all prime.
+# A007700: Numbers k such that k, 2*k+1, and 4*k+3 are all prime.
 
 The programs for A007700, there is no canonical definition to state claims against.
 -/
@@ -2755,21 +2757,6 @@ end
 
 end A007718.P17915449464432749703
 
-/-! ## A007718.P6266905774916054190
-
-`A302594(A000219(n))`
--/
-
-namespace A007718.P6266905774916054190
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A302594 (A000219 n).toNat
-
-end
-
-end A007718.P6266905774916054190
-
 /-! ## A007718.P11342469910993479294
 
 `A305759(A001452(n))`
@@ -4669,6 +4656,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A007733.P12530865182467338249
+
+/-! ## A007733.P518584974551212711
+
+`A204979(A000265(n+1))-1`
+-/
+
+namespace A007733.P518584974551212711
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A204979 (A000265 (n + 1)).toNat - 1
+
+end
+
+end A007733.P518584974551212711
 
 /-! ## A007733.P1301305998383193084
 
@@ -8641,6 +8643,21 @@ end
 
 end A007757.P3796400017379805690
 
+/-! ## A007757.P9920457590650721842
+
+`A131658(2*(n+1))`
+-/
+
+namespace A007757.P9920457590650721842
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A131658 (2 * (n + 1))
+
+end
+
+end A007757.P9920457590650721842
+
 /-!
 # A007758: a(n) = 2^n*n^2.
 
@@ -12162,6 +12179,24 @@ end A007787.P2155876592409986895
 
 The programs for A007788, there is no canonical definition to state claims against.
 -/
+
+/-! ## A007788.P10290751260900898558
+
+`A402550(∑[n+2])`
+-/
+
+namespace A007788.P10290751260900898558
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 2
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A402550 (∑ j ∈ Finset.range (n + 1), f1 j)
+
+end
+
+end A007788.P10290751260900898558
 
 /-! ## A007788.P999504585858882707
 

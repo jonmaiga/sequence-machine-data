@@ -1,0 +1,18 @@
+{
+  "description": "Maximum number of triangles in a graph on n vertices in which every edge lies in exactly one triangle.",
+  "id": "A400028",
+  "mentions": [
+    "A372172"
+  ],
+  "tags": [
+    "formulas",
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 26,
+    "source": "oeis-entry"
+  }
+}

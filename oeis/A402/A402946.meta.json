@@ -1,0 +1,24 @@
+{
+  "description": "Cubefull numbers k such that there exists a nondivisor prime q smaller than the greatest prime factor gpf(k).",
+  "id": "A402946",
+  "mentions": [
+    "A002110",
+    "A005867",
+    "A007947",
+    "A036966",
+    "A055932",
+    "A065483",
+    "A080259",
+    "A402944",
+    "A402945"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 42,
+    "source": "oeis-bfile"
+  }
+}

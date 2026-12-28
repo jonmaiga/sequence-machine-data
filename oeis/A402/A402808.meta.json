@@ -1,0 +1,24 @@
+{
+  "description": "a(n) = A276085(A099308(1+n)), where A276085 is fully additive with a(p) = p#/p, and A099308 lists numbers such that zero or more applications of arithmetic derivative will yield 0.",
+  "id": "A402808",
+  "mentions": [
+    "A048103",
+    "A099302",
+    "A099308",
+    "A276085",
+    "A327969",
+    "A328116",
+    "A395039",
+    "A402807",
+    "A402809"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 39,
+    "source": "oeis-bfile"
+  }
+}

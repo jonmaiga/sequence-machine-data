@@ -6,7 +6,6 @@ import Seq.B000.C002
 import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
-import Seq.B000.C007
 import Seq.B000.C008
 import Seq.B000.C009
 import Seq.B000.C010
@@ -22,6 +21,7 @@ import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
+import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
@@ -36,7 +36,7 @@ import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C043
 import Seq.B000.C045
-import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C050
 import Seq.B001.C000
@@ -63,6 +63,7 @@ import Seq.B003.C003
 import Seq.B004.C000
 import Seq.B005.C000
 import Seq.B005.C001
+import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
@@ -86,7 +87,6 @@ import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
-import Seq.Opaque.C021
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
@@ -2678,6 +2678,92 @@ theorem P9069463418080516675.correct : P9069463418080516675.Spec := by
 
 end A229439
 
+/-! ## A229439.P2744125209718330086
+
+`∑[C(n+2, 3)+2]+2`
+-/
+
+namespace A229439.P2744125209718330086
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Nat.choose (n + 2) 3 + 2
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j + 2
+
+end
+
+end A229439.P2744125209718330086
+
+namespace A229439
+
+/-- `∑[C(n+2, 3)+2]+2` -/
+def P2744125209718330086.Spec : Prop :=
+  ∀ n, (P2744125209718330086.a n : ℤ) = A229439 (n + 1)
+
+/-- Found by the tactic `generating_function`. -/
+theorem P2744125209718330086.correct : P2744125209718330086.Spec := by
+  sequence_tactic Tactics.generating_function [A229439] [A229439.P2744125209718330086.f1, A229439.P2744125209718330086.a, A229439.P2980175891232993443.a] [] {numerator := [4, -13, 18, -10, 2], denominator := [1, -5, 10, -10, 5, -1], expansion := "canonical", features := ["choose", "sum"]}
+
+end A229439
+
+/-! ## A229439.P18025844592748095864
+
+`C(n+3, 4)+2*(n+2)`
+-/
+
+namespace A229439.P18025844592748095864
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Nat.choose (n + 3) 4 + 2 * (n + 2)
+
+end
+
+end A229439.P18025844592748095864
+
+namespace A229439
+
+/-- `C(n+3, 4)+2*(n+2)` -/
+def P18025844592748095864.Spec : Prop :=
+  ∀ n, (P18025844592748095864.a n : ℤ) = A229439 (n + 1)
+
+/-- Found by the tactic `generating_function`. -/
+theorem P18025844592748095864.correct : P18025844592748095864.Spec := by
+  sequence_tactic Tactics.generating_function [A229439] [A229439.P18025844592748095864.a, A229439.P2980175891232993443.a] [] {numerator := [4, -13, 18, -10, 2], denominator := [1, -5, 10, -10, 5, -1], expansion := "canonical", features := ["choose"]}
+
+end A229439
+
+/-! ## A229439.P15686592034817065320
+
+`∑[∑[n]+a(n-1)]+2` with `a(0)=2`
+-/
+
+namespace A229439.P15686592034817065320
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def f1 : ℕ → ℕ := SequenceMachineLib.rec [2] fun n f1 =>
+  ∑ j ∈ Finset.range (n + 1), f2 j + f1 (n - 1)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j + 2
+
+end
+
+end A229439.P15686592034817065320
+
+namespace A229439
+
+/-- `∑[∑[n]+a(n-1)]+2` -/
+def P15686592034817065320.Spec : Prop :=
+  ∀ n, (P15686592034817065320.a n : ℤ) = A229439 (n + 1)
+
+end A229439
+
 /-! ## A229439.P15031334693746340014
 
 `2-∑[a(n-1)-∑[n]]` with `a(0)=-2`
@@ -4247,20 +4333,26 @@ end
 
 end A229461.P4783959648378576471
 
-/-! ## A229461.P18016568689424704995
+/-! ## A229461.P3064795353131567662
 
-`A026501(A032798(n+1)%A122232(n+1))`
+`eq[A280865(n), A360123(n+1)]`
 -/
 
-namespace A229461.P18016568689424704995
+namespace A229461.P3064795353131567662
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A026501 (Int.tmod (A032798 (n + 1)) (A122232 (n + 1))).toNat
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A280865 n
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A360123 (n + 1)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
 
 end
 
-end A229461.P18016568689424704995
+end A229461.P3064795353131567662
 
 /-!
 # A229462: Idoneal numbers (A000926) that are not pentagon exception numbers (A229461).

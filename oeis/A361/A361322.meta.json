@@ -4,7 +4,6 @@
   "mentions": [
     "A057716",
     "A087207",
-    "A360519",
     "A361321"
   ],
   "tags": [
@@ -15,6 +14,6 @@
   "terms": {
     "offset": 1,
     "size": 57,
-    "source": "oeis-entry"
+    "source": "joeis"
   }
 }

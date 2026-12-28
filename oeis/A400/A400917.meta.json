@@ -1,0 +1,20 @@
+{
+  "description": "a(n) = f(p) = Sum_{r} (-1)^floor(r^2/p), where p = A007521(n) and r runs over the quartic residues mod p in the range 1..p-1.",
+  "id": "A400917",
+  "mentions": [
+    "A007521",
+    "A392984",
+    "A401518",
+    "A401820"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "sign"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 66,
+    "source": "oeis-bfile"
+  }
+}

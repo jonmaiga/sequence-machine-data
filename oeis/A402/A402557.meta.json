@@ -1,0 +1,18 @@
+{
+  "description": "Even parts of the solution pairs to Freudenthal problem with lower bound 3, ordered by sum.",
+  "id": "A402557",
+  "mentions": [
+    "A402556",
+    "A402558",
+    "A402559"
+  ],
+  "tags": [
+    "nonn",
+    "unreviewed"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 70,
+    "source": "oeis-entry"
+  }
+}

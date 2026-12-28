@@ -36,9 +36,11 @@ import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
+import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
+import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
@@ -47,7 +49,6 @@ import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C048
 import Seq.B000.C050
-import Seq.B000.C051
 import Seq.B000.C052
 import Seq.B001.C000
 import Seq.B001.C001
@@ -116,7 +117,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -4181,27 +4181,6 @@ end
 end A050419.P12424593984265062865
 
 /-!
-# A050422: Numbers for which in base 2 the least number of digits that can be removed to leave a palindrome (possibly beginning with 0) is 3.
-
-The programs for A050422, there is no canonical definition to state claims against.
--/
-
-/-! ## A050422.P17202999799631225103
-
-`A361867(A299205(n+1)+3)`
--/
-
-namespace A050422.P17202999799631225103
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A361867 (A299205 (n + 1) + 3).toNat
-
-end
-
-end A050422.P17202999799631225103
-
-/-!
 # A050425: Numbers for which in base 2 the least number of digits that can be removed to leave a base 2 palindromic number (beginning with 1) is 1.
 
 The programs for A050425, there is no canonical definition to state claims against.
@@ -4795,21 +4774,6 @@ end
 
 end A050431.P16148684148694598886
 
-/-! ## A050431.P6852152284768382211
-
-`A262048(A059970(n+1))`
--/
-
-namespace A050431.P6852152284768382211
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A262048 (A059970 (n + 1)).toNat
-
-end
-
-end A050431.P6852152284768382211
-
 /-! ## A050431.P2206390506089428255
 
 `A046072(A357917(n+1))`
@@ -4824,6 +4788,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A050431.P2206390506089428255
+
+/-! ## A050431.P801012805178833486
+
+`A384877(A350015(n))`
+-/
+
+namespace A050431.P801012805178833486
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A384877 (A350015 n).toNat
+
+end
+
+end A050431.P801012805178833486
 
 /-!
 # A050432: Length of longest palindromic subword of (n base 4).
@@ -21739,21 +21718,6 @@ end
 
 end A050498.P15599580579164733732
 
-/-! ## A050498.P10692493086543614501
-
-`A039670(A016825(n))-6`
--/
-
-namespace A050498.P10692493086543614501
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A039670 (A016825 n).toNat - 6
-
-end
-
-end A050498.P10692493086543614501
-
 /-! ## A050498.P10292208532280944287
 
 `record[gcd(A039670(n+1), A265514(n))]`
@@ -21771,6 +21735,21 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A050498.P10292208532280944287
+
+/-! ## A050498.P10692493086543614501
+
+`A039670(A016825(n))-6`
+-/
+
+namespace A050498.P10692493086543614501
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A039670 (A016825 n).toNat - 6
+
+end
+
+end A050498.P10692493086543614501
 
 /-!
 # A050499: Nearest integer to n/log(n).

@@ -1,5 +1,5 @@
 {
-  "description": "a[n] =a[a[Abs[n - a[n-1]]]] + a[Abs[n - a[n-4]]].",
+  "description": "a(n) = a(a(abs(n - a(n-1)))) + a(abs(n - a(n-4))).",
   "id": "A087829",
   "mentions": [
     "A005185"
@@ -8,8 +8,8 @@
     "nonn"
   ],
   "terms": {
-    "offset": 0,
+    "offset": 1,
     "size": 76,
-    "source": "oeis-entry"
+    "source": "joeis"
   }
 }

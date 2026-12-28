@@ -1,0 +1,19 @@
+{
+  "description": "Decimal expansion of 1/(4*sqrt(e)).",
+  "id": "A403816",
+  "mentions": [
+    "A001113",
+    "A019774",
+    "A092605",
+    "A369881"
+  ],
+  "tags": [
+    "cons",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 100,
+    "source": "joeis"
+  }
+}

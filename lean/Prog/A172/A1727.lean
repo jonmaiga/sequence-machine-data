@@ -1,8 +1,7 @@
 import SequenceMachineLib.Basic
-import Seq.B000.C040
+import Seq.B000.C041
 import Seq.Opaque.C000
 import Seq.Opaque.C005
-import Seq.Opaque.C011
 import Seq.Opaque.C015
 import Seq.Opaque.C019
 import Seq.Opaque.C020
@@ -64,27 +63,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [0, 0, 0, 1] fun n a =>
 end
 
 end A172732.P7833681722440210053
-
-/-!
-# A172737: Number of n X 7 0..3 arrays with row sums 7 and column sums n.
-
-The programs for A172737, there is no canonical definition to state claims against.
--/
-
-/-! ## A172737.P12847303019840105919
-
-`A202685(n+1)/2-1`
--/
-
-namespace A172737.P12847303019840105919
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A202685 (n + 1) : ℚ) / 2 - 1
-
-end
-
-end A172737.P12847303019840105919
 
 /-!
 # A172743: Number of n X 3 0..3 arrays with row sums 3 and column sums n.

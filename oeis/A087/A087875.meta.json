@@ -1,5 +1,5 @@
 {
-  "description": "a[n] = pi[n-pi[n-1]] + a[n - a[n-2]], where pi(x) = number of primes <= x.",
+  "description": "a(n) = pi(n-pi(n-1)) + a(n - a(n-2)), where pi(x) = number of primes <= x.",
   "id": "A087875",
   "mentions": [
     "A000720",

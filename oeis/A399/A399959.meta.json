@@ -1,0 +1,22 @@
+{
+  "description": "Array read by antidiagonals: T(m,n) = number of perfect matchings of the m X 2n grid graph embedded on the Klein bottle, m >= 2, n >= 1.",
+  "id": "A399959",
+  "mentions": [
+    "A103999",
+    "A162485",
+    "A397309",
+    "A398672",
+    "A399275",
+    "A399311",
+    "A399564"
+  ],
+  "tags": [
+    "nonn",
+    "tabl"
+  ],
+  "terms": {
+    "offset": 2,
+    "size": 45,
+    "source": "oeis-bfile"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "description": "Decimal expansion of the mean area of a triangle formed by three points chosen independently and uniformly in a regular tetrahedron of unit volume.",
+  "id": "A403645",
+  "mentions": [
+    "A403577"
+  ],
+  "tags": [
+    "cons",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 87,
+    "source": "oeis-entry"
+  }
+}

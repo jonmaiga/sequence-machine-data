@@ -19,21 +19,17 @@ import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
-import Seq.B000.C022
 import Seq.B000.C023
-import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
-import Seq.B000.C028
 import Seq.B000.C029
-import Seq.B000.C030
 import Seq.B000.C031
-import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
-import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C041
+import Seq.B000.C042
 import Seq.B000.C044
 import Seq.B000.C050
 import Seq.B000.C051
@@ -68,7 +64,6 @@ import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
-import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
@@ -78,7 +73,6 @@ import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
-import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
@@ -380,26 +374,41 @@ end
 
 end A185407.P13680290479876901675
 
-/-! ## A185407.P13478133362795503572
+/-! ## A185407.P294936868380708397
 
-`A185409(A020752(n+1))`
+`A185409(A141214(n+1))`
 -/
 
-namespace A185407.P13478133362795503572
+namespace A185407.P294936868380708397
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A185409 (A020752 (n + 1)).toNat
+  A185409 (A141214 (n + 1)).toNat
 
 end
 
-end A185407.P13478133362795503572
+end A185407.P294936868380708397
 
 /-!
 # A185408: 1/7 the number of n X 5 0..6 arrays with every element equal to exactly one or two of its horizontal and vertical neighbors.
 
 The programs for A185408, there is no canonical definition to state claims against.
 -/
+
+/-! ## A185408.P10009596794894523208
+
+`A185409(A374005(n+1))`
+-/
+
+namespace A185408.P10009596794894523208
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A185409 (A374005 (n + 1)).toNat
+
+end
+
+end A185408.P10009596794894523208
 
 /-! ## A185408.P8669503344383234282
 
@@ -1204,21 +1213,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A185418.P18275250830835984519
-
-/-! ## A185418.P5236733712706030297
-
-`A143603(n+1)-A324692(A143603(n+1))`
--/
-
-namespace A185418.P5236733712706030297
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A143603 (n + 1) - A324692 (A143603 (n + 1)).toNat
-
-end
-
-end A185418.P5236733712706030297
 
 /-!
 # A185420: Square array, read by antidiagonals, used to recursively calculate the number of minimax trees A080795.

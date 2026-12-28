@@ -1,0 +1,21 @@
+{
+  "description": "a(n) = 1 if n is a composite number whose least prime factor appears with multiplicity 1, otherwise 0.",
+  "id": "A402594",
+  "mentions": [
+    "A066247",
+    "A080364",
+    "A319710",
+    "A391844",
+    "A402596"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 106,
+    "source": "oeis-bfile"
+  }
+}

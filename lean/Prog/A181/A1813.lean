@@ -34,7 +34,6 @@ import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
-import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C041
@@ -91,7 +90,6 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
-import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -546,6 +544,29 @@ def P14201789192356486140.Spec : Prop :=
 
 end A181301
 
+/-! ## A181301.P1799291388814288671
+
+`A181299(A002620(n+1))`
+-/
+
+namespace A181301.P1799291388814288671
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A181299 (A002620 (n + 1)).toNat
+
+end
+
+end A181301.P1799291388814288671
+
+namespace A181301
+
+/-- `A181299(A002620(n+1))` -/
+def P1799291388814288671.Spec : Prop :=
+  ∀ n, P1799291388814288671.a n = A181301 n
+
+end A181301
+
 /-!
 # A181303: Numbers of the form i*7^j-1 (i=1..6, j >= 0).
 
@@ -655,6 +676,32 @@ namespace A181303
 /-- `lt[A242603(n+1), 7]` -/
 def P10775357128942498229.Spec : Prop :=
   ∀ n, (P10775357128942498229.a n : ℤ) = A181303 (n + 1)
+
+end A181303
+
+/-! ## A181303.P8156907750604106839
+
+`fo[A053828(n)]`
+-/
+
+namespace A181303.P8156907750604106839
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A053828 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = (n : ℤ)) 0
+
+end
+
+end A181303.P8156907750604106839
+
+namespace A181303
+
+/-- `fo[A053828(n)]` -/
+def P8156907750604106839.Spec : Prop :=
+  ∀ n, (P8156907750604106839.a n : ℤ) = A181303 (n + 1)
 
 end A181303
 
@@ -1442,6 +1489,32 @@ namespace A181306
 /-- `A011782(n)/∑[A011782(n)]*A077937(n)` -/
 def P10248556231499983180.Spec : Prop :=
   ∀ n, P10248556231499983180.a n = (A181306 n : ℚ)
+
+end A181306
+
+/-! ## A181306.P10922619667765926803
+
+`A181304(∑[n])`
+-/
+
+namespace A181306.P10922619667765926803
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A181304 (∑ j ∈ Finset.range (n + 1), f1 j)
+
+end
+
+end A181306.P10922619667765926803
+
+namespace A181306
+
+/-- `A181304(∑[n])` -/
+def P10922619667765926803.Spec : Prop :=
+  ∀ n, P10922619667765926803.a n = A181306 n
 
 end A181306
 
@@ -3251,6 +3324,21 @@ end
 
 end A181322.P13093967795366577669
 
+/-! ## A181322.P15869654195015814934
+
+`A000120(A089633(A151678(A089633(n+1))))`
+-/
+
+namespace A181322.P15869654195015814934
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000120 (A089633 (A151678 (A089633 (n + 1)).toNat).toNat).toNat
+
+end
+
+end A181322.P15869654195015814934
+
 /-! ## A181322.P286379618953071477
 
 `A390085(A026998(n))`
@@ -3280,21 +3368,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A181322.P16328161278026067231
-
-/-! ## A181322.P9898700329952484385
-
-`A167439(A247306(n+1))`
--/
-
-namespace A181322.P9898700329952484385
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A167439 (A247306 (n + 1)).toNat
-
-end
-
-end A181322.P9898700329952484385
 
 /-!
 # A181324: G.f. 1/(1-sum(n=1,N,x^(n*(3*n-1)/2))).
@@ -7686,7 +7759,7 @@ def P9165917640898888754.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P9165917640898888754.correct : P9165917640898888754.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A181361] [A181361.P9165917640898888754.f1, A181361.P9165917640898888754.a, A181361.P13218759026643542293.a] [A000045, A000045.P11838749114346432762.a, A055012, A055012.P4592185717369733238.f1, A055012.P4592185717369733238.a]
+  sequence_tactic Tactics.keepers_merged_references [A181361] [A181361.P9165917640898888754.f1, A181361.P9165917640898888754.a, A181361.P13218759026643542293.a] [A000045, A000045.P1633355882836688186.a, A055012, A055012.P4592185717369733238.f1, A055012.P4592185717369733238.a]
 
 end A181361
 
@@ -8584,23 +8657,29 @@ end A181367
 /-!
 # A181368: Triangle read by rows: T(n,k) is the number of L-convex polyominoes of semiperimeter n, having k maximal rectangles (n >= 2, 1 <= k <= floor(n/2)). An L-convex polyomino is a convex polyomino in which any two cells can be connected by a path internal to the polyomino and which has at most 1 change of direction (i.e., one of the four orientations of the letter L). A maximal rectangle in an L-convex polyomino P is a rectangle included in P that is maximal with respect to inclusion.
 
-The programs for A181368, there is no canonical definition to state claims against.
+The programs for A181368, the canonical program `A181368.P16278468125073361954` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A181368 has offset 2).
+
+The definition of A181368 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 5035 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A181368.P16278468125073361954
 
 `A210753(2*n+1-floor(n^(1/2)))`
+
+The canonical program, it is in `Seq.B001.C008`.
 -/
 
-namespace A181368.P16278468125073361954
-noncomputable section
+namespace A181368
 
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A210753 ((2 * n + 1 : ℤ) - ⌊(n : ℝ) ^ ((1 : ℚ) / 2 : ℝ)⌋).toNat
+/-- `A210753(2*n+1-floor(n^(1/2)))` -/
+def P16278468125073361954.Spec : Prop :=
+  ∀ n, P16278468125073361954.a n = A181368 (n + 2)
 
-end
+theorem P16278468125073361954.correct : P16278468125073361954.Spec := by
+  intro n
+  simp only [A181368, Nat.add_sub_cancel]
 
-end A181368.P16278468125073361954
+end A181368
 
 /-!
 # A181369: Number of maximal rectangles in all L-convex polyominoes of semiperimeter n. An L-convex polyomino is a convex polyomino where any two cells can be connected by a path internal to the polyomino and which has at most 1 change of direction (i.e., one of the four orientations of the letter L). A maximal rectangle in an L-convex polyomino P is a rectangle included in P that is maximal with respect to inclusion.
@@ -10722,21 +10801,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A181399.P14523307880817145203
-
-/-! ## A181399.P11564525358282202755
-
-`A374744(A008292(n+1))+A003986(n)`
--/
-
-namespace A181399.P11564525358282202755
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A374744 (A008292 (n + 1)).toNat + A003986 n
-
-end
-
-end A181399.P11564525358282202755
 
 /-! ## A181399.P9067690013206376378
 

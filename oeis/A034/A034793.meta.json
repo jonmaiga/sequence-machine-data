@@ -1,5 +1,5 @@
 {
-  "description": "a(1)=1; thereafter a(n+1) is the least k > a(n) such that k is a square mod a(i) for all i<= n.",
+  "description": "a(1)=1; thereafter a(n+1) is the least k > a(n) such that k is a square mod a(i) for all i <= n.",
   "id": "A034793",
   "mentions": [
     "A034903",

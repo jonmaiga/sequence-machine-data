@@ -25,7 +25,6 @@ import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C027
-import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C032
@@ -47,7 +46,7 @@ import Seq.B001.C004
 import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C011
-import Seq.B001.C013
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -82,6 +81,7 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
+import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -92,7 +92,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -5159,27 +5158,6 @@ end
 
 end A270140.P6573197998038485668
 
-/-! ## A270140.P14274197614854154488
-
-`record[and(∏{p}[n+1, #-1], A382913(n+3))]`
--/
-
-namespace A270140.P14274197614854154488
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.land (∏ p ∈ Nat.primeFactors (f2 n), ((p : ℤ) - 1)) (A382913 (n + 3))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A270140.P14274197614854154488
-
 /-! ## A270140.P1836708541047273887
 
 `∑[A037445(A041987(n))]`
@@ -6204,6 +6182,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A270155.P7564105887962521649
+
+/-! ## A270155.P18064607002318984411
+
+`A271308(A062399(n))`
+-/
+
+namespace A270155.P18064607002318984411
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A271308 (A062399 n).toNat
+
+end
+
+end A270155.P18064607002318984411
 
 /-!
 # A270156: Number of active (ON, black) cells in n-th stage of growth of two-dimensional cellular automaton defined by "Rule 99", based on the 5-celled von Neumann neighborhood.
@@ -8573,6 +8566,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A270184.P15465509577103600306
+
+/-! ## A270184.P11856633698216212532
+
+`A270213(A062399(n))`
+-/
+
+namespace A270184.P11856633698216212532
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A270213 (A062399 n).toNat
+
+end
+
+end A270184.P11856633698216212532
 
 /-!
 # A270185: Number of active (ON, black) cells in n-th stage of growth of two-dimensional cellular automaton defined by "Rule 118", based on the 5-celled von Neumann neighborhood.

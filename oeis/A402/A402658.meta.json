@@ -1,0 +1,17 @@
+{
+  "description": "Number of points on the elliptic curve y^2 = x^3 + 7 over GF(p), including the point at infinity, where p = A399358(n).",
+  "id": "A402658",
+  "mentions": [
+    "A000040",
+    "A399358"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 47,
+    "source": "oeis-bfile"
+  }
+}

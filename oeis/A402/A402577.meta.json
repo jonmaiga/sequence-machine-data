@@ -1,0 +1,22 @@
+{
+  "description": "a(n) = (prime(n) + 1)!.",
+  "id": "A402577",
+  "mentions": [
+    "A000142",
+    "A008864",
+    "A039716",
+    "A177771",
+    "A402572"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "less",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 13,
+    "source": "joeis"
+  }
+}

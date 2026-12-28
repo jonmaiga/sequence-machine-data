@@ -1,5 +1,5 @@
 {
-  "description": "Minimal determinant of an n X n Toeplitz matrix using the integers 1 to 2*n - 1.",
+  "description": "Minimum determinant of an n X n Toeplitz matrix using the integers 1 to 2*n - 1.",
   "id": "A350930",
   "mentions": [
     "A322908",

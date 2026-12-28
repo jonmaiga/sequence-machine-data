@@ -1,0 +1,18 @@
+{
+  "description": "a(n) = (Sum_{d|k} omega(d)) / omega(k), where k = A402496(n) and omega = A001221.",
+  "id": "A402552",
+  "mentions": [
+    "A001221",
+    "A062799",
+    "A402496"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 87,
+    "source": "oeis-bfile"
+  }
+}

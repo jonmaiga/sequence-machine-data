@@ -1,9 +1,10 @@
 {
-  "description": "Pseudoperfect numbers k such that there is a subset of divisors of k whose sum is 2*k and for each d in this subset k/d is also in it.",
+  "description": "Strongly pseudoperfect numbers: pseudoperfect numbers k such that there is a subset of divisors of k whose sum is 2*k and for each d in this subset k/d is also in it.",
   "id": "A334405",
   "mentions": [
     "A000396",
-    "A005835"
+    "A005835",
+    "A366172"
   ],
   "tags": [
     "nonn"

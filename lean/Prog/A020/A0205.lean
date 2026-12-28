@@ -37,12 +37,14 @@ import Seq.B000.C034
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
+import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C044
 import Seq.B000.C048
 import Seq.B000.C050
 import Seq.B000.C052
+import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -65,6 +67,7 @@ import Seq.B005.C000
 import Seq.B006.C000
 import Seq.B008.C000
 import Seq.B010.C000
+import Seq.B011.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -81,9 +84,7 @@ import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
-import Seq.Opaque.C018
 import Seq.Opaque.C019
-import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
@@ -8372,6 +8373,21 @@ end
 
 end A020554.P7061628677690937953
 
+/-! ## A020554.P6652263153438275661
+
+`A318360(3^n)`
+-/
+
+namespace A020554.P6652263153438275661
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A318360 (3 ^ n)
+
+end
+
+end A020554.P6652263153438275661
+
 /-!
 # A020555: Number of multigraphs on n labeled edges (with loops). Also number of genetically distinct states amongst n individuals.
 
@@ -8783,29 +8799,29 @@ def P3541880854503670865.Spec : Prop :=
 
 end A020557
 
-/-! ## A020557.P6682085900398653798
+/-! ## A020557.P16467251805489830202
 
-`A343254(∑[2*n])`
+`A173108(∑[2*n])`
 -/
 
-namespace A020557.P6682085900398653798
+namespace A020557.P16467251805489830202
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   2 * n
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A343254 (∑ j ∈ Finset.range (n + 1), f1 j)
+  A173108 (∑ j ∈ Finset.range (n + 1), f1 j)
 
 end
 
-end A020557.P6682085900398653798
+end A020557.P16467251805489830202
 
 namespace A020557
 
-/-- `A343254(∑[2*n])` -/
-def P6682085900398653798.Spec : Prop :=
-  ∀ n, P6682085900398653798.a n = A020557 n
+/-- `A173108(∑[2*n])` -/
+def P16467251805489830202.Spec : Prop :=
+  ∀ n, P16467251805489830202.a n = A020557 n
 
 end A020557
 
@@ -8865,30 +8881,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A020559.P17000404599916287455
-
-/-!
-# A020560: Number of ordered oriented multigraphs on n labeled arcs (without loops).
-
-The programs for A020560, there is no canonical definition to state claims against.
--/
-
-/-! ## A020560.P341918702966490282
-
-`∏{d}[A007716(n), A292050(#)]`
--/
-
-namespace A020560.P341918702966490282
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007716 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∏ d ∈ Nat.divisors (f1 n).natAbs, A292050 d
-
-end
-
-end A020560.P341918702966490282
 
 /-!
 # A020561: Number of ordered oriented multigraphs on n labeled arcs (with loops).
@@ -10964,6 +10956,24 @@ end
 
 end A020588.P16792408079922668488
 
+/-! ## A020588.P483396184724259365
+
+`A227202(∑{digits}[n+1, #])`
+-/
+
+namespace A020588.P483396184724259365
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A227202 ((SequenceMachineLib.digits10 (f1 n)).map fun (x : ℕ) => x).sum
+
+end
+
+end A020588.P483396184724259365
+
 /-!
 # A020589: Smallest nonempty set S containing prime divisors of 4k+3 for each k in S.
 
@@ -11004,28 +11014,6 @@ end
 
 end A020589.P11143163748087284260
 
-/-! ## A020589.P4529667172163801640
-
-`∩[A299760(n+1), A335524(n+1)]`
--/
-
-namespace A020589.P4529667172163801640
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A299760 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A335524 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A020589.P4529667172163801640
-
 /-! ## A020589.P15574085950156384442
 
 `∩[A299760(n+1), A382445(n+1)]`
@@ -11047,6 +11035,27 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A020589.P15574085950156384442
+
+/-! ## A020589.P5291876242406297169
+
+`fp[fp[A002267(n+3)]]`
+-/
+
+namespace A020589.P5291876242406297169
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A002267 (n + 3)
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => (n : ℤ) < f2 j) 0
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => n < f1 j) 0
+
+end
+
+end A020589.P5291876242406297169
 
 /-!
 # A020591: Smallest nonempty set S containing prime divisors of 4k+6 for each k in S.
@@ -11675,27 +11684,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A020596.P7225962143527222476
-
-/-! ## A020596.P3901836257523561557
-
-`eq[A240491(n), A261477(n)]`
--/
-
-namespace A020596.P3901836257523561557
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A240491 n
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A261477 n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
-
-end
-
-end A020596.P3901836257523561557
 
 /-!
 # A020597: Smallest nonempty set S containing prime divisors of 5k+3 for each k in S.

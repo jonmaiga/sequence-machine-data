@@ -1,14 +1,18 @@
 {
   "description": "Number of consecutive integers placed in n bins under a certain packing scheme.",
   "id": "A031506",
-  "mentions": [],
+  "mentions": [
+    "A000032",
+    "A000045"
+  ],
   "tags": [
+    "easy",
     "formulas",
     "nonn"
   ],
   "terms": {
     "offset": 0,
-    "size": 25,
-    "source": "joeis"
+    "size": 30,
+    "source": "oeis-bfile"
   }
 }

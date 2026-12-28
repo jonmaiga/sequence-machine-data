@@ -1,0 +1,19 @@
+{
+  "description": "Number of set partitions of {1,...,n} such that the sum of the elements in blocks containing equally many even and odd elements equals the sum of the elements in all other blocks.",
+  "id": "A403119",
+  "mentions": [
+    "A000110",
+    "A023998",
+    "A400239",
+    "A403115"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 36,
+    "source": "oeis-entry"
+  }
+}

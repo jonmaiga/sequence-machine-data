@@ -2,7 +2,8 @@
   "description": "a(n) = floor(n/3)*(n - floor(n/3))*(n - floor(n/3) - 1).",
   "id": "A307559",
   "mentions": [
-    "A200067"
+    "A200067",
+    "A403605"
   ],
   "tags": [
     "easy",

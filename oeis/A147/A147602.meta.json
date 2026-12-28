@@ -1,18 +1,32 @@
 {
-  "description": "A nonsense sequence.",
+  "description": "Irregular triangle read by rows: T(n, k) is the coefficient of x^k in x^n * p_n(x) * p_n(1/x) for n >= 0, 0 <= k <= 2*n, where p_0(x) = 1, p_1(x) = x - 1, p_2(x) = x^2 - x - 1, and p_n(x) = x^n - x^(n-1) - x^(n-2) + x^2 - 1 for n >= 3.",
   "id": "A147602",
-  "mentions": [],
+  "mentions": [
+    "A001622",
+    "A051940",
+    "A060006",
+    "A086106",
+    "A147592",
+    "A147593",
+    "A147598",
+    "A147600",
+    "A147606",
+    "A147617",
+    "A147620",
+    "A147622",
+    "A228777",
+    "A293508",
+    "A293557"
+  ],
   "tags": [
-    "fini",
-    "full",
+    "formulas",
     "less",
     "sign",
-    "tabf",
-    "uned"
+    "tabf"
   ],
   "terms": {
     "offset": 0,
-    "size": 36,
-    "source": "oeis-entry"
+    "size": 81,
+    "source": "oeis-bfile"
   }
 }

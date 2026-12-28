@@ -1,7 +1,8 @@
 {
-  "description": "Integers of the form phi(n^2+1)/n.",
+  "description": "Integers of the form phi(k^2+1)/k in order of their appearance.",
   "id": "A066820",
   "mentions": [
+    "A000010",
     "A005574",
     "A066852"
   ],
@@ -11,6 +12,6 @@
   "terms": {
     "offset": 1,
     "size": 59,
-    "source": "joeis"
+    "source": "oeis-bfile"
   }
 }

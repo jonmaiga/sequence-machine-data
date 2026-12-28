@@ -15,13 +15,14 @@ import Seq.B000.C012
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
-import Seq.B000.C018
+import Seq.B000.C019
 import Seq.B000.C021
 import Seq.B000.C023
 import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C029
+import Seq.B000.C030
 import Seq.B000.C041
 import Seq.B000.C043
 import Seq.B000.C044
@@ -45,6 +46,7 @@ import Seq.B007.C000
 import Seq.B008.C000
 import Seq.B009.C000
 import Seq.B010.C000
+import Seq.B011.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C003
@@ -1237,7 +1239,7 @@ def P5002854083469313624.Spec : Prop :=
 end A029104
 
 /-!
-# A029105: Expansion of 1/((1-x)(1-x^5)(1-x^11)(1-x^12)).
+# A029105: Expansion of 1/((1-x)*(1-x^5)*(1-x^11)*(1-x^12)).
 
 The programs for A029105, the canonical program `A029105.P17542753174349569294` is in `Seq.B005.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A029105 has offset 0).
 
@@ -2160,7 +2162,7 @@ def P5643506936078412138.Spec : Prop :=
 end A029108
 
 /-!
-# A029109: Expansion of 1/((1-x)(1-x^6)(1-x^7)(1-x^11)).
+# A029109: Expansion of 1/((1-x)*(1-x^6)*(1-x^7)*(1-x^11)).
 
 The programs for A029109, the canonical program `A029109.P6690171496470025602` is in `Seq.B000.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A029109 has offset 0).
 
@@ -2569,7 +2571,7 @@ def P1707844759177733019.Spec : Prop :=
 end A029110
 
 /-!
-# A029111: Expansion of 1/((1-x)(1-x^6)(1-x^8)(1-x^9)).
+# A029111: Expansion of 1/((1-x)*(1-x^6)*(1-x^8)*(1-x^9)).
 
 The programs for A029111, the canonical program `A029111.P5071413095666198425` is in `Seq.B000.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A029111 has offset 0).
 
@@ -2763,7 +2765,7 @@ def P11779450574218993245.Spec : Prop :=
 end A029111
 
 /-!
-# A029112: Expansion of 1/((1-x)(1-x^6)(1-x^8)(1-x^11)).
+# A029112: Expansion of 1/((1-x)*(1-x^6)*(1-x^8)*(1-x^11)).
 
 The programs for A029112, the canonical program `A029112.P17291458355060295252` is in `Seq.B000.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A029112 has offset 0).
 
@@ -14496,7 +14498,7 @@ end A029165
 /-!
 # A029166: Expansion of 1/((1-x^2)*(1-x^3)*(1-x^9)*(1-x^11)).
 
-The programs for A029166, the canonical program `A029166.P2591756859438241884` is in `Seq.B000.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A029166 has offset 0).
+The programs for A029166, the canonical program `A029166.P2591756859438241884` is in `Seq.B000.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A029166 has offset 0).
 
 The definition of A029166 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ogf(1/(1-x^2-x^3+x^5-x^9+x^12+x^13-x^16+x^20-x^22-x^23+x^25))` (program `A029166.P2591756859438241884`, by `A029166.P2591756859438241884.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -14505,7 +14507,7 @@ The definition of A029166 is `verified`: the Lean definition is proven equivalen
 
 `ogf(1/(1-x^2-x^3+x^5-x^9+x^12+x^13-x^16+x^20-x^22-x^23+x^25))`
 
-The canonical program, it is in `Seq.B000.C006`.
+The canonical program, it is in `Seq.B000.C007`.
 -/
 
 namespace A029166
@@ -14641,7 +14643,7 @@ end A029166
 /-!
 # A029167: Expansion of 1/((1-x^2)*(1-x^3)*(1-x^9)*(1-x^12)).
 
-The programs for A029167, the canonical program `A029167.P14010831132567169516` is in `Seq.B000.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A029167 has offset 0).
+The programs for A029167, the canonical program `A029167.P14010831132567169516` is in `Seq.B000.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A029167 has offset 0).
 
 The definition of A029167 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ogf(1/(1-x^2-x^3+x^5-x^9+x^11+x^15-x^17+x^21-x^23-x^24+x^26))` (program `A029167.P14010831132567169516`, by `A029167.P14010831132567169516.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -14650,7 +14652,7 @@ The definition of A029167 is `verified`: the Lean definition is proven equivalen
 
 `ogf(1/(1-x^2-x^3+x^5-x^9+x^11+x^15-x^17+x^21-x^23-x^24+x^26))`
 
-The canonical program, it is in `Seq.B000.C006`.
+The canonical program, it is in `Seq.B000.C007`.
 -/
 
 namespace A029167
@@ -14806,7 +14808,7 @@ end A029167
 /-!
 # A029168: Expansion of 1/((1-x^2)*(1-x^3)*(1-x^10)*(1-x^11)).
 
-The programs for A029168, the canonical program `A029168.P4354835969669188497` is in `Seq.B000.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A029168 has offset 0).
+The programs for A029168, the canonical program `A029168.P4354835969669188497` is in `Seq.B000.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A029168 has offset 0).
 
 The definition of A029168 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ogf(1/(1-x^2-x^3+x^5-x^10-x^11+x^12+2x^13+x^14-x^15-x^16+x^21-x^23-x^24+x^26))` (program `A029168.P4354835969669188497`, by `A029168.P4354835969669188497.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -14815,7 +14817,7 @@ The definition of A029168 is `verified`: the Lean definition is proven equivalen
 
 `ogf(1/(1-x^2-x^3+x^5-x^10-x^11+x^12+2x^13+x^14-x^15-x^16+x^21-x^23-x^24+x^26))`
 
-The canonical program, it is in `Seq.B000.C006`.
+The canonical program, it is in `Seq.B000.C007`.
 -/
 
 namespace A029168
@@ -14974,7 +14976,7 @@ end A029168
 /-!
 # A029169: Expansion of 1/((1-x^2)*(1-x^3)*(1-x^10)*(1-x^12)).
 
-The programs for A029169, the canonical program `A029169.P12032173896707037022` is in `Seq.B000.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A029169 has offset 0).
+The programs for A029169, the canonical program `A029169.P12032173896707037022` is in `Seq.B000.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A029169 has offset 0).
 
 The definition of A029169 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ogf(1/(1-x^2-x^3+x^5-x^10+x^13+x^14-x^17+x^22-x^24-x^25+x^27))` (program `A029169.P12032173896707037022`, by `A029169.P12032173896707037022.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -14983,7 +14985,7 @@ The definition of A029169 is `verified`: the Lean definition is proven equivalen
 
 `ogf(1/(1-x^2-x^3+x^5-x^10+x^13+x^14-x^17+x^22-x^24-x^25+x^27))`
 
-The canonical program, it is in `Seq.B000.C006`.
+The canonical program, it is in `Seq.B000.C007`.
 -/
 
 namespace A029169
@@ -15139,7 +15141,7 @@ end A029169
 /-!
 # A029170: Expansion of 1/((1-x^2)*(1-x^3)*(1-x^11)*(1-x^12)).
 
-The programs for A029170, the canonical program `A029170.P3438943694605470445` is in `Seq.B000.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A029170 has offset 0).
+The programs for A029170, the canonical program `A029170.P3438943694605470445` is in `Seq.B000.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A029170 has offset 0).
 
 The definition of A029170 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ogf(1/(1-x^2-x^3+x^5-x^11-x^12+x^13+2x^14+x^15-x^16-x^17+x^23-x^25-x^26+x^28))` (program `A029170.P3438943694605470445`, by `A029170.P3438943694605470445.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -15148,7 +15150,7 @@ The definition of A029170 is `verified`: the Lean definition is proven equivalen
 
 `ogf(1/(1-x^2-x^3+x^5-x^11-x^12+x^13+2x^14+x^15-x^16-x^17+x^23-x^25-x^26+x^28))`
 
-The canonical program, it is in `Seq.B000.C006`.
+The canonical program, it is in `Seq.B000.C007`.
 -/
 
 namespace A029170
@@ -15353,7 +15355,7 @@ end A029170
 /-!
 # A029171: Expansion of 1/((1-x^2)*(1-x^4)*(1-x^5)*(1-x^6)).
 
-The programs for A029171, the canonical program `A029171.P7490835344484024380` is in `Seq.B000.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A029171 has offset 0).
+The programs for A029171, the canonical program `A029171.P7490835344484024380` is in `Seq.B000.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A029171 has offset 0).
 
 The definition of A029171 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ogf(1/(1-x^2-x^4-x^5+x^7+x^8+x^9+x^10-x^12-x^13-x^15+x^17))` (program `A029171.P7490835344484024380`, by `A029171.P7490835344484024380.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -15362,7 +15364,7 @@ The definition of A029171 is `verified`: the Lean definition is proven equivalen
 
 `ogf(1/(1-x^2-x^4-x^5+x^7+x^8+x^9+x^10-x^12-x^13-x^15+x^17))`
 
-The canonical program, it is in `Seq.B000.C006`.
+The canonical program, it is in `Seq.B000.C007`.
 -/
 
 namespace A029171
@@ -15656,7 +15658,7 @@ end A029171
 /-!
 # A029172: Expansion of 1/((1-x^2)*(1-x^4)*(1-x^5)*(1-x^7)).
 
-The programs for A029172, the canonical program `A029172.P6069783658014050908` is in `Seq.B000.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A029172 has offset 0).
+The programs for A029172, the canonical program `A029172.P6069783658014050908` is in `Seq.B000.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A029172 has offset 0).
 
 The definition of A029172 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ogf(1/(1-x^2-x^4-x^5+x^6+2x^9+x^12-x^13-x^14-x^16+x^18))` (program `A029172.P6069783658014050908`, by `A029172.P6069783658014050908.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -15665,7 +15667,7 @@ The definition of A029172 is `verified`: the Lean definition is proven equivalen
 
 `ogf(1/(1-x^2-x^4-x^5+x^6+2x^9+x^12-x^13-x^14-x^16+x^18))`
 
-The canonical program, it is in `Seq.B000.C006`.
+The canonical program, it is in `Seq.B000.C007`.
 -/
 
 namespace A029172

@@ -1,8 +1,9 @@
 {
-  "description": "Numbers n such that 5*7^n + 2 is prime.",
+  "description": "Numbers k such that 5*7^k + 2 is prime.",
   "id": "A083351",
   "mentions": [],
   "tags": [
+    "more",
     "nonn"
   ],
   "terms": {

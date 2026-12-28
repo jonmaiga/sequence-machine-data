@@ -1,5 +1,5 @@
 {
-  "description": "Maximal permanent of an n X n symmetric matrix using the integers 1 to n*(n + 1)/2.",
+  "description": "Maximum permanent of an n X n symmetric matrix using the integers 1 to n*(n + 1)/2.",
   "id": "A351611",
   "mentions": [
     "A000217",

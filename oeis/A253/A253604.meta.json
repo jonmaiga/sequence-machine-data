@@ -1,5 +1,5 @@
 {
-  "description": "a(n) = (n^(n-1)+1)^n.",
+  "description": "a(n) = (n^(n - 1) +1)^n.",
   "id": "A253604",
   "mentions": [
     "A317905",

@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that 256n+129 is prime.",
+  "description": "Numbers k such that 256*k + 129 is prime.",
   "id": "A105138",
   "mentions": [
     "A002145",

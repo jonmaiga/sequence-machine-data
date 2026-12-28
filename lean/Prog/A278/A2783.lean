@@ -10,7 +10,6 @@ import Seq.B000.C007
 import Seq.B000.C008
 import Seq.B000.C009
 import Seq.B000.C010
-import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
@@ -19,16 +18,13 @@ import Seq.B000.C017
 import Seq.B000.C019
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C026
 import Seq.B000.C027
-import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C035
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
-import Seq.B000.C047
 import Seq.B000.C050
 import Seq.B000.C053
 import Seq.B001.C000
@@ -79,7 +75,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -531,21 +526,6 @@ end A278305.P937103884378512122
 
 The programs for A278306, there is no canonical definition to state claims against.
 -/
-
-/-! ## A278306.P11843745529045275227
-
-`A278309(A155212(n)+13)`
--/
-
-namespace A278306.P11843745529045275227
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A278309 (A155212 n + 13).toNat
-
-end
-
-end A278306.P11843745529045275227
 
 /-! ## A278306.P388349243583421480
 
@@ -1247,27 +1227,6 @@ end
 end A278314.P14846853314017054438
 
 /-!
-# A278315: Composite numbers k such that sum of proper divisors of k divides 2^k-1.
-
-The programs for A278315, there is no canonical definition to state claims against.
--/
-
-/-! ## A278315.P1407253423711667987
-
-`A316856(A023143(n+2)+1)`
--/
-
-namespace A278315.P1407253423711667987
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A316856 (A023143 (n + 2) + 1).toNat
-
-end
-
-end A278315.P1407253423711667987
-
-/-!
 # A278316: Odd numbers n such that q(n)^2 = q(n^2) != 0, where q(n) is the digit product on base 10.
 
 The programs for A278316, there is no canonical definition to state claims against.
@@ -1929,20 +1888,20 @@ end A278321.P7571915107767068308
 The programs for A278322, there is no canonical definition to state claims against.
 -/
 
-/-! ## A278322.P11426895934903080901
+/-! ## A278322.P11351265358146855534
 
-`A278325(A155212(n)+13)`
+`A278325(A374005(n+1))`
 -/
 
-namespace A278322.P11426895934903080901
+namespace A278322.P11351265358146855534
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A278325 (A155212 n + 13).toNat
+  A278325 (A374005 (n + 1)).toNat
 
 end
 
-end A278322.P11426895934903080901
+end A278322.P11351265358146855534
 
 /-! ## A278322.P13108538960024512630
 
@@ -1968,21 +1927,6 @@ end A278322.P13108538960024512630
 The programs for A278323, there is no canonical definition to state claims against.
 -/
 
-/-! ## A278323.P13126185777648573158
-
-`A278325(A166136(n+4))`
--/
-
-namespace A278323.P13126185777648573158
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A278325 (A166136 (n + 4)).toNat
-
-end
-
-end A278323.P13126185777648573158
-
 /-! ## A278323.P4852556845892086543
 
 `A278325(A374007(n+1))`
@@ -2003,21 +1947,6 @@ end A278323.P4852556845892086543
 
 The programs for A278324, there is no canonical definition to state claims against.
 -/
-
-/-! ## A278324.P9400505988813020847
-
-`A278325(A166136(n+5)+1)`
--/
-
-namespace A278324.P9400505988813020847
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A278325 (A166136 (n + 5) + 1).toNat
-
-end
-
-end A278324.P9400505988813020847
 
 /-! ## A278324.P2887316812794221987
 
@@ -2060,27 +1989,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A278328.P13319837369386455811
-
-/-! ## A278328.P2204021381855250288
-
-`lt[A173517(A151949(n)), A335519(n+1)]`
--/
-
-namespace A278328.P2204021381855250288
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A173517 (A151949 n).toNat
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A335519 (n + 1)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
-
-end
-
-end A278328.P2204021381855250288
 
 /-! ## A278328.P12668881502707684674
 
@@ -2362,24 +2270,6 @@ end A278333.P322484659095436281
 
 The programs for A278336, there is no canonical definition to state claims against.
 -/
-
-/-! ## A278336.P14774664078009422106
-
-`record[and(A026584(n+1), A328677(n+3))]`
--/
-
-namespace A278336.P14774664078009422106
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.land (A026584 (n + 1)) (A328677 (n + 3))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A278336.P14774664078009422106
 
 /-! ## A278336.P13693295285388880147
 
@@ -4238,20 +4128,20 @@ end A278358.P2904812140408485605
 The programs for A278359, there is no canonical definition to state claims against.
 -/
 
-/-! ## A278359.P2292115582104888185
+/-! ## A278359.P17696450218029359145
 
-`A278363(A141214(n)+7)`
+`A278363(A374004(n+1))`
 -/
 
-namespace A278359.P2292115582104888185
+namespace A278359.P17696450218029359145
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A278363 (A141214 n + 7).toNat
+  A278363 (A374004 (n + 1)).toNat
 
 end
 
-end A278359.P2292115582104888185
+end A278359.P17696450218029359145
 
 /-! ## A278359.P12267566406949898996
 
@@ -4274,20 +4164,20 @@ end A278359.P12267566406949898996
 The programs for A278360, there is no canonical definition to state claims against.
 -/
 
-/-! ## A278360.P16928882740399615243
+/-! ## A278360.P6628197710267384183
 
-`A278363(A155212(n)+13)`
+`A278363(A374005(n+1))`
 -/
 
-namespace A278360.P16928882740399615243
+namespace A278360.P6628197710267384183
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A278363 (A155212 n + 13).toNat
+  A278363 (A374005 (n + 1)).toNat
 
 end
 
-end A278360.P16928882740399615243
+end A278360.P6628197710267384183
 
 /-! ## A278360.P11815865390677968178
 
@@ -4337,26 +4227,20 @@ end A278361.P10559848965663700945
 The programs for A278362, there is no canonical definition to state claims against.
 -/
 
-/-! ## A278362.P10558479050286116756
+/-! ## A278362.P9648282453071397012
 
-`A278363(eq[11, A066657(n)])`
+`A278363(A374008(n+1))`
 -/
 
-namespace A278362.P10558479050286116756
+namespace A278362.P9648282453071397012
 noncomputable section
 
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  11
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A066657 n
-
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A278363 (SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n)
+  A278363 (A374008 (n + 1)).toNat
 
 end
 
-end A278362.P10558479050286116756
+end A278362.P9648282453071397012
 
 /-! ## A278362.P5242556191702407013
 
@@ -4638,20 +4522,20 @@ end A278367.P5466861305553138452
 The programs for A278368, there is no canonical definition to state claims against.
 -/
 
-/-! ## A278368.P4291144292879525682
+/-! ## A278368.P15380470126513067806
 
-`A278372(A141214(n)+7)`
+`A278372(A374004(n+1))`
 -/
 
-namespace A278368.P4291144292879525682
+namespace A278368.P15380470126513067806
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A278372 (A141214 n + 7).toNat
+  A278372 (A374004 (n + 1)).toNat
 
 end
 
-end A278368.P4291144292879525682
+end A278368.P15380470126513067806
 
 /-! ## A278368.P18104307668218597892
 
@@ -4673,21 +4557,6 @@ end A278368.P18104307668218597892
 
 The programs for A278369, there is no canonical definition to state claims against.
 -/
-
-/-! ## A278369.P793046523865924552
-
-`A278372(A167499(n+3))`
--/
-
-namespace A278369.P793046523865924552
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A278372 (A167499 (n + 3)).toNat
-
-end
-
-end A278369.P793046523865924552
 
 /-! ## A278369.P14952153311028760503
 
@@ -5262,21 +5131,6 @@ end A278387.P4691951404357483642
 The programs for A278390, there is no canonical definition to state claims against.
 -/
 
-/-! ## A278390.P18226196748299973544
-
-`A194975(A138464(n+1))`
--/
-
-namespace A278390.P18226196748299973544
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A194975 (A138464 (n + 1)).toNat
-
-end
-
-end A278390.P18226196748299973544
-
 /-! ## A278390.P11262423556682486212
 
 `A219200(A123175(∑[n]))+A039798(n)`
@@ -5295,21 +5149,6 @@ end
 
 end A278390.P11262423556682486212
 
-/-! ## A278390.P3276257964389651728
-
-`A212619(A340266(n+1))+A039798(n)`
--/
-
-namespace A278390.P3276257964389651728
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A212619 (A340266 (n + 1)).toNat + A039798 n
-
-end
-
-end A278390.P3276257964389651728
-
 /-! ## A278390.P17812930293619839630
 
 `A138464(n+1)-A259100(A304320(n+1))`
@@ -5324,21 +5163,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A278390.P17812930293619839630
-
-/-! ## A278390.P8208298094088833271
-
-`A212619(A340266(n+1))+A039797(A061579(n))`
--/
-
-namespace A278390.P8208298094088833271
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A212619 (A340266 (n + 1)).toNat + A039797 (A061579 n).toNat
-
-end
-
-end A278390.P8208298094088833271
 
 /-!
 # A278391: Number of positive meanders (walks starting at the origin and ending at any altitude > 0 that never touch or go below the x-axis in between) with n steps from {-2,-1,0,1,2}.
@@ -5663,4 +5487,22 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A278399.P9719688811081730217
+
+/-! ## A278399.P498385323519549461
+
+`A292159(∑[n+1]+n)`
+-/
+
+namespace A278399.P498385323519549461
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A292159 (∑ j ∈ Finset.range (n + 1), f1 j + n)
+
+end
+
+end A278399.P498385323519549461
 

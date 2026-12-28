@@ -1,0 +1,18 @@
+{
+  "description": "Number of connected labeled planar geodetic graphs on n vertices.",
+  "id": "A403531",
+  "mentions": [
+    "A337179",
+    "A403525",
+    "A403530"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 21,
+    "source": "joeis"
+  }
+}

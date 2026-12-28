@@ -1,0 +1,22 @@
+{
+  "description": "Triangle of numerators of truncated rational Taylor series of Gamma(x+1).",
+  "id": "A403540",
+  "mentions": [
+    "A005727",
+    "A386678",
+    "A386679",
+    "A403541"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "frac",
+    "sign",
+    "tabl"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 28,
+    "source": "joeis"
+  }
+}

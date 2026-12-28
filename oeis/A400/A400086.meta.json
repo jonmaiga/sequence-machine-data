@@ -1,0 +1,17 @@
+{
+  "description": "Decimal expansion of the positive ring height in the ten-charge Thomson configuration on the unit sphere.",
+  "id": "A400086",
+  "mentions": [
+    "A400087"
+  ],
+  "tags": [
+    "cons",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 87,
+    "source": "oeis-entry"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "description": "Smallest k >= 1 for which the mean gap between prime(n) and its k prime successors is minimal.",
+  "id": "A402228",
+  "mentions": [
+    "A000040",
+    "A001223"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 83,
+    "source": "oeis-bfile"
+  }
+}

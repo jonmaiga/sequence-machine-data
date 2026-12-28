@@ -7,7 +7,6 @@ import Seq.Opaque.C006
 import Seq.Opaque.C009
 import Seq.Opaque.C014
 import Seq.Opaque.C015
-import Seq.Opaque.C017
 import Seq.Opaque.C020
 
 /-!
@@ -93,30 +92,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A172862.P7450597164253781854
-
-/-!
-# A172867: Number of n X 10 0..5 arrays with row sums 10 and column sums n.
-
-The programs for A172867, there is no canonical definition to state claims against.
--/
-
-/-! ## A172867.P16703279258719987375
-
-`A172930(∑[A288580(n)²])`
--/
-
-namespace A172867.P16703279258719987375
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A288580 n ^ 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A172930 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
-
-end
-
-end A172867.P16703279258719987375
 
 /-!
 # A172868: Number of n X 5 0..5 arrays with row sums 5 and column sums n.

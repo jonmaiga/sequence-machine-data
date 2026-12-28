@@ -1,0 +1,21 @@
+{
+  "description": "Number of coreful 3-abundant numbers (A340109) not exceeding 10^n.",
+  "id": "A403848",
+  "mentions": [
+    "A307961",
+    "A308054",
+    "A340109",
+    "A403730",
+    "A403851"
+  ],
+  "tags": [
+    "formulas",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 4,
+    "size": 15,
+    "source": "oeis-entry"
+  }
+}

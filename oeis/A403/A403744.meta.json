@@ -1,0 +1,21 @@
+{
+  "description": "Number of nonisomorphic ordered pairs of partitions of an n-element set with trivial common stabilizer.",
+  "id": "A403744",
+  "mentions": [
+    "A000110",
+    "A049311",
+    "A056156",
+    "A399264"
+  ],
+  "tags": [
+    "formulas",
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 12,
+    "source": "oeis-entry"
+  }
+}

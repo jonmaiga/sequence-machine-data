@@ -1,0 +1,16 @@
+{
+  "description": "Expansion of (Sum_{k>=0} binomial(16*k,k) * x^k)^(1/8).",
+  "id": "A403424",
+  "mentions": [
+    "A403423"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 18,
+    "source": "joeis"
+  }
+}

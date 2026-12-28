@@ -1,0 +1,21 @@
+{
+  "description": "Decimal expansion of the least x > 0 satisfying 6*sec(x) = x.",
+  "id": "A402868",
+  "mentions": [
+    "A133868",
+    "A196612",
+    "A196613",
+    "A196614",
+    "A196615",
+    "A196616"
+  ],
+  "tags": [
+    "cons",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 105,
+    "source": "oeis-entry"
+  }
+}

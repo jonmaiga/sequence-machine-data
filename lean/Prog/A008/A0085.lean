@@ -46,7 +46,7 @@ import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
-import Seq.B000.C048
+import Seq.B000.C049
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -72,6 +72,7 @@ import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C004
+import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
@@ -79,6 +80,7 @@ import Seq.B004.C003
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B006.C000
+import Seq.B006.C001
 import Seq.B007.C000
 import Seq.B008.C000
 import Seq.B009.C000
@@ -102,7 +104,6 @@ import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
-import Seq.Opaque.C020
 import Seq.Opaque.C021
 import SequenceMachineLib.Triangle
 import Tactics.Generated.floor_residues_references
@@ -4656,7 +4657,7 @@ end A008515
 /-!
 # A008516: 6-dimensional centered cube numbers.
 
-The programs for A008516, the canonical program `A008516.P6330670612051404828` is in `Seq.B000.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A008516 has offset 0).
+The programs for A008516, the canonical program `A008516.P6330670612051404828` is in `Seq.B000.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A008516 has offset 0).
 
 The definition of A008516 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4665,7 +4666,7 @@ The definition of A008516 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(n+1)^6+n^6`
 
-The canonical program, it is in `Seq.B000.C001`.
+The canonical program, it is in `Seq.B000.C002`.
 -/
 
 namespace A008516
@@ -4944,7 +4945,7 @@ end A008516
 /-!
 # A008517: Second-order Eulerian triangle T(n,k), 1 <= k <= n.
 
-The programs for A008517, the canonical program `A008517.P16155990344326748114` is in `Seq.B000.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A008517 has offset 1).
+The programs for A008517, the canonical program `A008517.P16155990344326748114` is in `Seq.B000.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A008517 has offset 1).
 
 The definition of A008517 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4953,7 +4954,7 @@ The definition of A008517 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(col(n)+1)*T(n-1,k)+(2*(row(n)+1)-(col(n)+1))*T(n-1,k-1)` with `a(0)=1`
 
-The canonical program, it is in `Seq.B000.C001`.
+The canonical program, it is in `Seq.B000.C002`.
 -/
 
 namespace A008517
@@ -5391,6 +5392,29 @@ def P3072401950493936002.Spec : Prop :=
 
 end A008518
 
+/-! ## A008518.P10656713320880950444
+
+`2*A177984(n)-A060187(n+1)`
+-/
+
+namespace A008518.P10656713320880950444
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  2 * A177984 n - A060187 (n + 1)
+
+end
+
+end A008518.P10656713320880950444
+
+namespace A008518
+
+/-- `2*A177984(n)-A060187(n+1)` -/
+def P10656713320880950444.Spec : Prop :=
+  ∀ n, P10656713320880950444.a n = A008518 n
+
+end A008518
+
 /-!
 # A008523: Numbers that do not contain the letter 't'.
 
@@ -5610,7 +5634,7 @@ end A008526.P10948314701459966116
 /-!
 # A008527: Coordination sequence for body-centered tetragonal lattice.
 
-The programs for A008527, the canonical program `A008527.P465163722049944829` is in `Seq.B000.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A008527 has offset 0).
+The programs for A008527, the canonical program `A008527.P465163722049944829` is in `Seq.B000.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A008527 has offset 0).
 
 The definition of A008527 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -5646,7 +5670,7 @@ end A008527
 
 `3*a(n-1)-3*a(n-2)+a(n-3)` with `a(0)=1, a(1)=10, a(2)=34, a(3)=74`
 
-The canonical program, it is in `Seq.B000.C001`.
+The canonical program, it is in `Seq.B000.C002`.
 -/
 
 namespace A008527
@@ -6103,7 +6127,7 @@ end A008527
 /-!
 # A008528: Coordination sequence for 4-dimensional RR-centered di-isohexagonal orthogonal lattice.
 
-The programs for A008528, the canonical program `A008528.P4334625919242591327` is in `Seq.B000.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A008528 has offset 0).
+The programs for A008528, the canonical program `A008528.P4334625919242591327` is in `Seq.B000.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A008528 has offset 0).
 
 The definition of A008528 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -6112,7 +6136,7 @@ The definition of A008528 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+14x+36x^2+14x^3+x^4)/(1-4x+6x^2-4x^3+x^4))`
 
-The canonical program, it is in `Seq.B000.C001`.
+The canonical program, it is in `Seq.B000.C002`.
 -/
 
 namespace A008528
@@ -8950,6 +8974,27 @@ end
 
 end A008539.P15316347005829188575
 
+/-! ## A008539.P15843200163037906879
+
+`eq[A222249(n), A258069(n+1)]`
+-/
+
+namespace A008539.P15843200163037906879
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A222249 n
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A258069 (n + 1)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
+
+end
+
+end A008539.P15843200163037906879
+
 /-!
 # A008541: Numbers that do not contain the letter `f'.
 
@@ -10397,6 +10442,24 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A008546.P8857834718934939734
+
+/-! ## A008546.P8999281529285606424
+
+`A157404(∑[n+1])`
+-/
+
+namespace A008546.P8999281529285606424
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A157404 (∑ j ∈ Finset.range (n + 1), f1 j)
+
+end
+
+end A008546.P8999281529285606424
 
 /-! ## A008546.P174354706442751103
 
@@ -13359,6 +13422,29 @@ def P8018428590521642153.Spec : Prop :=
 
 end A008578
 
+/-! ## A008578.P1108132214597432740
+
+`A299763(n+1)+A057428(n)`
+-/
+
+namespace A008578.P1108132214597432740
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A299763 (n + 1) + A057428 n
+
+end
+
+end A008578.P1108132214597432740
+
+namespace A008578
+
+/-- `A299763(n+1)+A057428(n)` -/
+def P1108132214597432740.Spec : Prop :=
+  ∀ n, P1108132214597432740.a n = A008578 (n + 1)
+
+end A008578
+
 /-! ## A008578.P15480604202349831949
 
 `A036439(n+1)-A175965(n+1)`
@@ -13402,29 +13488,6 @@ namespace A008578
 /-- `A112773(n+1)%A001747(n+1)` -/
 def P746962818910958675.Spec : Prop :=
   ∀ n, P746962818910958675.a n = A008578 (n + 1)
-
-end A008578
-
-/-! ## A008578.P9798057321135471088
-
-`gcd(A077017(n+1), A112773(n+1))`
--/
-
-namespace A008578.P9798057321135471088
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (A077017 (n + 1)) (A112773 (n + 1))
-
-end
-
-end A008578.P9798057321135471088
-
-namespace A008578
-
-/-- `gcd(A077017(n+1), A112773(n+1))` -/
-def P9798057321135471088.Spec : Prop :=
-  ∀ n, (P9798057321135471088.a n : ℤ) = A008578 (n + 1)
 
 end A008578
 
@@ -14373,21 +14436,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A008582.P15953446721286973275
-
-/-! ## A008582.P14231693903121257013
-
-`A069911(n)-A335520(A302081(n+1))`
--/
-
-namespace A008582.P14231693903121257013
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A069911 n - A335520 (A302081 (n + 1)).toNat
-
-end
-
-end A008582.P14231693903121257013
 
 /-!
 # A008583: Molien series for Weyl group E_7.

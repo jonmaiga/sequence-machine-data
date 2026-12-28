@@ -1,11 +1,12 @@
 {
-  "description": "Numbers n such that 7*n - 23 is prime.",
+  "description": "Numbers k such that 7*k - 23 is prime.",
   "id": "A089079",
   "mentions": [
     "A024901"
   ],
   "tags": [
     "easy",
+    "formulas",
     "nonn"
   ],
   "terms": {

@@ -1,0 +1,23 @@
+{
+  "description": "a(n) is the only m such that (n, m) is a losing position for the player to move in the two-pile game in which a move takes any positive number of tokens from one pile or the same positive square number of tokens from both piles.",
+  "id": "A402666",
+  "mentions": [
+    "A002251",
+    "A026242",
+    "A030193",
+    "A064429",
+    "A100719",
+    "A307300",
+    "A307302"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 77,
+    "source": "oeis-bfile"
+  }
+}

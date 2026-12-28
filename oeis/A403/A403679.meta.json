@@ -1,0 +1,23 @@
+{
+  "description": "Number of n-tuples (p_1, p_2, ..., p_n) of Dyck paths of semilength n touching the x-axis at the same points.",
+  "id": "A403679",
+  "mentions": [
+    "A000108",
+    "A011782",
+    "A036987",
+    "A355400",
+    "A378113",
+    "A391955",
+    "A402331",
+    "A403992"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 13,
+    "source": "oeis-bfile"
+  }
+}

@@ -26,10 +26,9 @@ import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C029
 import Seq.B000.C030
-import Seq.B000.C031
 import Seq.B000.C032
-import Seq.B000.C034
-import Seq.B000.C036
+import Seq.B000.C035
+import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C042
@@ -37,13 +36,12 @@ import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C047
-import Seq.B000.C048
+import Seq.B000.C049
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
-import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
@@ -72,13 +70,13 @@ import Seq.B004.C003
 import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
-import Seq.B005.C002
 import Seq.B006.C001
 import Seq.B006.C002
 import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B009.C000
 import Seq.B010.C000
+import Seq.B011.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -94,9 +92,7 @@ import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
-import Seq.Opaque.C015
 import Seq.Opaque.C016
-import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
@@ -221,29 +217,29 @@ end A092703.P2028379274014273604
 /-!
 # A092707: Ooguri-Vafa invariants of disk degeneracies for brane III in the O(K) -> P^1 x P^1 geometry.
 
-The programs for A092707, there is no canonical definition to state claims against.
+The programs for A092707, the canonical program `A092707.P8248900907991603984` is in `Seq.B001.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A092707 has offset 0).
+
+The definition of A092707 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 696 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A092707.P8248900907991603984
 
 `∑[∑[A000292(n)*C(n, 3)]]`
+
+The canonical program, it is in `Seq.B001.C004`.
 -/
 
-namespace A092707.P8248900907991603984
-noncomputable section
+namespace A092707
 
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000292 n * (Nat.choose n 3 : ℤ)
+/-- `∑[∑[A000292(n)*C(n, 3)]]` -/
+def P8248900907991603984.Spec : Prop :=
+  ∀ n, P8248900907991603984.a n = A092707 n
 
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
+theorem P8248900907991603984.correct : P8248900907991603984.Spec := by
+  intro n
+  simp only [A092707]
 
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A092707.P8248900907991603984
+end A092707
 
 /-! ## A092707.P17566712101757229676
 
@@ -260,26 +256,34 @@ end
 
 end A092707.P17566712101757229676
 
+namespace A092707
+
+/-- `A362284(A229182(n))` -/
+def P17566712101757229676.Spec : Prop :=
+  ∀ n, P17566712101757229676.a n = A092707 n
+
+end A092707
+
 /-!
 # A092708: Ooguri-Vafa invariants of disk degeneracies for brane III in the O(K) -> P^1 x P^1 geometry.
 
 The programs for A092708, there is no canonical definition to state claims against.
 -/
 
-/-! ## A092708.P12744016153405246527
+/-! ## A092708.P9483636226457254081
 
-`A350633(C(2*n, 5))`
+`A108613(A006604(n))`
 -/
 
-namespace A092708.P12744016153405246527
+namespace A092708.P9483636226457254081
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A350633 (Nat.choose (2 * n) 5)
+  A108613 (A006604 n).toNat
 
 end
 
-end A092708.P12744016153405246527
+end A092708.P9483636226457254081
 
 /-!
 # A092709: Ooguri-Vafa invariants of disk degeneracies for brane III in the O(K) -> P^1 x P^1 geometry.
@@ -287,20 +291,20 @@ end A092708.P12744016153405246527
 The programs for A092709, there is no canonical definition to state claims against.
 -/
 
-/-! ## A092709.P7841053267971221480
+/-! ## A092709.P1966624780388991158
 
-`A348325(A042185(n))`
+`A210730(A065220(A340326(A064551(A000126(n+1)))))`
 -/
 
-namespace A092709.P7841053267971221480
+namespace A092709.P1966624780388991158
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A348325 (A042185 n).toNat
+  A210730 (A065220 (A340326 (A064551 (A000126 (n + 1)).toNat).toNat).toNat).toNat
 
 end
 
-end A092709.P7841053267971221480
+end A092709.P1966624780388991158
 
 /-!
 # A092710: Ooguri-Vafa invariants of disk degeneracies for brane III in the O(K) -> P^1 x P^1 geometry.
@@ -683,21 +687,6 @@ end A092721.P7709713687100948706
 The programs for A092723, there is no canonical definition to state claims against.
 -/
 
-/-! ## A092723.P12953027608350422960
-
-`A034851(n)-A291636(A250283(n))`
--/
-
-namespace A092723.P12953027608350422960
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A034851 n - A291636 (A250283 n).toNat
-
-end
-
-end A092723.P12953027608350422960
-
 /-! ## A092723.P14832258985679926497
 
 `A006571(A017936(n+1))*A137361(n)`
@@ -712,51 +701,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A092723.P14832258985679926497
-
-/-! ## A092723.P14557667079984541505
-
-`A147151(n+1)-A147175(A361852(n+1))`
--/
-
-namespace A092723.P14557667079984541505
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A147151 (n + 1) - A147175 (A361852 (n + 1)).toNat
-
-end
-
-end A092723.P14557667079984541505
-
-/-! ## A092723.P14019335544097253114
-
-`A147166(n+1)-A147175(A361852(n+1))`
--/
-
-namespace A092723.P14019335544097253114
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A147166 (n + 1) - A147175 (A361852 (n + 1)).toNat
-
-end
-
-end A092723.P14019335544097253114
-
-/-! ## A092723.P5451469016024776543
-
-`A147182(n+1)-A147175(A361852(n+1))`
--/
-
-namespace A092723.P5451469016024776543
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A147182 (n + 1) - A147175 (A361852 (n + 1)).toNat
-
-end
-
-end A092723.P5451469016024776543
 
 /-!
 # A092724: Ooguri-Vafa invariants of disk degeneracies for brane III in the O(K) -> P^1 x P^1 geometry.
@@ -4280,6 +4224,32 @@ def P1821677987304356746.Spec : Prop :=
 
 end A092769
 
+/-! ## A092769.P17044997053794507294
+
+`p?[A117483(n+1)]²`
+-/
+
+namespace A092769.P17044997053794507294
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A117483 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n) ^ 2
+
+end
+
+end A092769.P17044997053794507294
+
+namespace A092769
+
+/-- `p?[A117483(n+1)]²` -/
+def P17044997053794507294.Spec : Prop :=
+  ∀ n, P17044997053794507294.a n = A092769 (n + 1)
+
+end A092769
+
 /-! ## A092769.P8573853391987534222
 
 `p?[A302596(n+1)]²`
@@ -4303,6 +4273,32 @@ namespace A092769
 /-- `p?[A302596(n+1)]²` -/
 def P8573853391987534222.Spec : Prop :=
   ∀ n, P8573853391987534222.a n = A092769 (n + 1)
+
+end A092769
+
+/-! ## A092769.P17620093471177909169
+
+`p?[A316151(n+1)]²`
+-/
+
+namespace A092769.P17620093471177909169
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A316151 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n) ^ 2
+
+end
+
+end A092769.P17620093471177909169
+
+namespace A092769
+
+/-- `p?[A316151(n+1)]²` -/
+def P17620093471177909169.Spec : Prop :=
+  ∀ n, P17620093471177909169.a n = A092769 (n + 1)
 
 end A092769
 
@@ -4355,6 +4351,32 @@ namespace A092769
 /-- `record[A006450(A133310(n))²]` -/
 def P773536288215012168.Spec : Prop :=
   ∀ n, P773536288215012168.a n = A092769 (n + 1)
+
+end A092769
+
+/-! ## A092769.P11265250329534976147
+
+`p?[A316092(n+1)]²`
+-/
+
+namespace A092769.P11265250329534976147
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A316092 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n) ^ 2
+
+end
+
+end A092769.P11265250329534976147
+
+namespace A092769
+
+/-- `p?[A316092(n+1)]²` -/
+def P11265250329534976147.Spec : Prop :=
+  ∀ n, P11265250329534976147.a n = A092769 (n + 1)
 
 end A092769
 
@@ -4433,78 +4455,6 @@ namespace A092769
 /-- `p?[A076610(n+1)]²` -/
 def P11730854003963743264.Spec : Prop :=
   ∀ n, P11730854003963743264.a n = A092769 (n + 1)
-
-end A092769
-
-/-! ## A092769.P11670237824545073239
-
-`A120426(A008578(n+2))²`
--/
-
-namespace A092769.P11670237824545073239
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A120426 (A008578 (n + 2)).toNat ^ 2
-
-end
-
-end A092769.P11670237824545073239
-
-namespace A092769
-
-/-- `A120426(A008578(n+2))²` -/
-def P11670237824545073239.Spec : Prop :=
-  ∀ n, P11670237824545073239.a n = A092769 (n + 1)
-
-end A092769
-
-/-! ## A092769.P12919735801825462635
-
-`A006450(n+1)*A120426(A000040(n+1))`
--/
-
-namespace A092769.P12919735801825462635
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A006450 (n + 1) * A120426 (A000040 (n + 1)).toNat
-
-end
-
-end A092769.P12919735801825462635
-
-namespace A092769
-
-/-- `A006450(n+1)*A120426(A000040(n+1))` -/
-def P12919735801825462635.Spec : Prop :=
-  ∀ n, P12919735801825462635.a n = A092769 (n + 1)
-
-end A092769
-
-/-! ## A092769.P4260826975205675611
-
-`p?[A302539(n+3)]²`
--/
-
-namespace A092769.P4260826975205675611
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A302539 (n + 3)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n) ^ 2
-
-end
-
-end A092769.P4260826975205675611
-
-namespace A092769
-
-/-- `p?[A302539(n+3)]²` -/
-def P4260826975205675611.Spec : Prop :=
-  ∀ n, P4260826975205675611.a n = A092769 (n + 1)
 
 end A092769
 
@@ -5995,6 +5945,29 @@ def P408332680210755350.Spec : Prop :=
 
 end A092773
 
+/-! ## A092773.P11515388981856096314
+
+`A370760(A176003(n+2))`
+-/
+
+namespace A092773.P11515388981856096314
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A370760 (A176003 (n + 2)).toNat
+
+end
+
+end A092773.P11515388981856096314
+
+namespace A092773
+
+/-- `A370760(A176003(n+2))` -/
+def P11515388981856096314.Spec : Prop :=
+  ∀ n, P11515388981856096314.a n = A092773 (n + 1)
+
+end A092773
+
 /-! ## A092773.P5329746033136788344
 
 `A000982(A006450(n+1))`
@@ -6061,29 +6034,6 @@ namespace A092773
 /-- `A337336(A055003(n+1))` -/
 def P14005649927791569056.Spec : Prop :=
   ∀ n, P14005649927791569056.a n = A092773 (n + 1)
-
-end A092773
-
-/-! ## A092773.P3461786372593612862
-
-`A337339(A175248(n+2))`
--/
-
-namespace A092773.P3461786372593612862
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A337339 (A175248 (n + 2)).toNat
-
-end
-
-end A092773.P3461786372593612862
-
-namespace A092773
-
-/-- `A337339(A175248(n+2))` -/
-def P3461786372593612862.Spec : Prop :=
-  ∀ n, P3461786372593612862.a n = A092773 (n + 1)
 
 end A092773
 
@@ -9331,6 +9281,21 @@ end
 
 end A092789.P4234951797186729201
 
+/-! ## A092789.P9520832161337599753
+
+`A175194(n+1)+A100726(n+1)`
+-/
+
+namespace A092789.P9520832161337599753
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A175194 (n + 1) + A100726 (n + 1)
+
+end
+
+end A092789.P9520832161337599753
+
 /-! ## A092789.P1075119058071385462
 
 `A216883(n+1)+A175194(n+1)`
@@ -9405,21 +9370,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A092789.P6951992020719039210
-
-/-! ## A092789.P15348358330475744853
-
-`A000040(n+1)+A175193(n+1)!`
--/
-
-namespace A092789.P15348358330475744853
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000040 (n + 1) + (Nat.factorial (A175193 (n + 1)).toNat : ℤ)
-
-end
-
-end A092789.P15348358330475744853
 
 /-!
 # A092790: a(n) = (n+1)*phi(n-1)/2.

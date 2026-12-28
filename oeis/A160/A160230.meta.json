@@ -1,5 +1,5 @@
 {
-  "description": "a(n) = A004760(n+1)-A160217(n), n>=1.",
+  "description": "a(n) = A004760(n+2)-A160217(n), n>=1.",
   "id": "A160230",
   "mentions": [
     "A004760",
@@ -13,6 +13,6 @@
   "terms": {
     "offset": 1,
     "size": 77,
-    "source": "oeis-entry"
+    "source": "joeis"
   }
 }

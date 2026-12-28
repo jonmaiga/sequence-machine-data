@@ -1,0 +1,26 @@
+{
+  "description": "Array read by falling antidiagonals: T(n,k) is the coefficient of x^n in the series expansion at x=0 of (1 - sqrt((1 - (k + 3)*x)/(1 - (k - 1)*x)))/(2*x) for n >= 0, k >= 0.",
+  "id": "A399179",
+  "mentions": [
+    "A000108",
+    "A002522",
+    "A005043",
+    "A005491",
+    "A005492",
+    "A007317",
+    "A064613",
+    "A104455",
+    "A104498",
+    "A154623"
+  ],
+  "tags": [
+    "formulas",
+    "nonn",
+    "tabl"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 55,
+    "source": "joeis"
+  }
+}

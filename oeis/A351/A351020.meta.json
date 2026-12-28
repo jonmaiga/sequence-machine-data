@@ -1,5 +1,5 @@
 {
-  "description": "Maximal permanent of an n X n symmetric Toeplitz matrix using the integers 1 to n.",
+  "description": "Maximum permanent of an n X n symmetric Toeplitz matrix using the integers 1 to n.",
   "id": "A351020",
   "mentions": [
     "A204235",

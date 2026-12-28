@@ -1,8 +1,17 @@
 {
-  "description": "Primes with minimal digit = 1.",
+  "description": "Primes with minimum digit = 1.",
   "id": "A106101",
   "mentions": [
-    "A038618"
+    "A020472",
+    "A038618",
+    "A106102",
+    "A106103",
+    "A106104",
+    "A106105",
+    "A106106",
+    "A106107",
+    "A106116",
+    "A208270"
   ],
   "tags": [
     "base",
@@ -10,7 +19,7 @@
   ],
   "terms": {
     "offset": 1,
-    "size": 53,
-    "source": "joeis"
+    "size": 60,
+    "source": "oeis-bfile"
   }
 }

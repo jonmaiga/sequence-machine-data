@@ -1,0 +1,16 @@
+{
+  "description": "Number of partitions of n in which each part is relatively prime to its multiplicity.",
+  "id": "A402097",
+  "mentions": [
+    "A008683"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 54,
+    "source": "oeis-bfile"
+  }
+}

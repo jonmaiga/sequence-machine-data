@@ -1,0 +1,24 @@
+{
+  "description": "Number of S_4-symmetric unrestricted 4-dimensional vector partitions of (n, n, n, n).",
+  "id": "A402498",
+  "mentions": [
+    "A000041",
+    "A001055",
+    "A001400",
+    "A005986",
+    "A144677",
+    "A397811",
+    "A400544",
+    "A402434"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 37,
+    "source": "oeis-bfile"
+  }
+}

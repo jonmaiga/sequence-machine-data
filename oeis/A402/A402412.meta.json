@@ -1,0 +1,19 @@
+{
+  "description": "Instruction-limited Blanking Busy Beaver (BLBi(n)): The maximum number of steps that an n-instruction Turing machine can take before blanking the tape for the first time after writing a non-blank symbol",
+  "id": "A402412",
+  "mentions": [
+    "A060843",
+    "A384629",
+    "A402411"
+  ],
+  "tags": [
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 3,
+    "size": 5,
+    "source": "oeis-entry"
+  }
+}

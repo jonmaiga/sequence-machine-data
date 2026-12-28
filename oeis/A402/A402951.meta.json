@@ -1,0 +1,17 @@
+{
+  "description": "Maximum number of edges in a simple graph on n vertices containing no subgraph isomorphic to the 3-dimensional cube graph Q_3.",
+  "id": "A402951",
+  "mentions": [
+    "A006855"
+  ],
+  "tags": [
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 19,
+    "source": "oeis-entry"
+  }
+}

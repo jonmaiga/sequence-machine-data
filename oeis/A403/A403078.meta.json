@@ -1,0 +1,21 @@
+{
+  "description": "Number of integers k with n^2 <= k < (n+1)^2 such that k has at least 5 divisors.",
+  "id": "A403078",
+  "mentions": [
+    "A000005",
+    "A014085",
+    "A058080",
+    "A130773",
+    "A161182",
+    "A403077"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 68,
+    "source": "joeis"
+  }
+}

@@ -22,6 +22,7 @@ import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
+import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
@@ -33,12 +34,13 @@ import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C036
-import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C041
 import Seq.B000.C042
+import Seq.B000.C043
 import Seq.B000.C047
 import Seq.B000.C048
+import Seq.B000.C049
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -53,7 +55,6 @@ import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
-import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -95,9 +96,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -7334,23 +7333,20 @@ end
 
 end A156171.P11428516093901338327
 
-/-! ## A156171.P16718892741979592277
+/-! ## A156171.P1324206466879896117
 
-`∑[A102824(a(n-1)+n)]` with `a(0)=1, a(1)=0`
+`A008350(A088210(n))`
 -/
 
-namespace A156171.P16718892741979592277
+namespace A156171.P1324206466879896117
 noncomputable section
 
-def f1 : ℕ → ℤ := SequenceMachineLib.rec [1, 0] fun n f1 =>
-  A102824 (f1 (n - 1) + (n : ℤ)).toNat
-
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
+  A008350 (A088210 n).toNat
 
 end
 
-end A156171.P16718892741979592277
+end A156171.P1324206466879896117
 
 /-!
 # A156172: Twice A002437.
@@ -8630,21 +8626,6 @@ end
 
 end A156184.P7166912913014463244
 
-/-! ## A156184.P11616833101562069274
-
-`A360849(n+1)+A334299(A389756(n+4))`
--/
-
-namespace A156184.P11616833101562069274
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A360849 (n + 1) + A334299 (A389756 (n + 4)).toNat
-
-end
-
-end A156184.P11616833101562069274
-
 /-! ## A156184.P180745141403744696
 
 `A092741(A088925(n))`
@@ -8674,6 +8655,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A156184.P4844391303548222741
+
+/-! ## A156184.P9900070719965020932
+
+`A125668(A086629(n))`
+-/
+
+namespace A156184.P9900070719965020932
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A125668 (A086629 n).toNat
+
+end
+
+end A156184.P9900070719965020932
 
 /-!
 # A156185: Numerator of Euler(n, 2/5).
@@ -9299,21 +9295,6 @@ end A156189
 The programs for A156190, there is no canonical definition to state claims against.
 -/
 
-/-! ## A156190.P10899321026307957779
-
-`A000070(n)-A374515(round(2^(n-2)))`
--/
-
-namespace A156190.P10899321026307957779
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000070 n - A374515 (SequenceMachineLib.roundAway ((2 : ℚ) ^ ((n : ℤ) - 2 : ℤ))).toNat
-
-end
-
-end A156190.P10899321026307957779
-
 /-! ## A156190.P4475586691126290599
 
 `A259361(A004523(n)*A158172(n+1))`
@@ -9715,29 +9696,6 @@ def P2965453741691816265.Spec : Prop :=
 theorem P2965453741691816265.correct : P2965453741691816265.Spec := by
   intro n
   simp only [A156195]
-
-end A156195
-
-/-! ## A156195.P17304170557166055122
-
-`A317492(A120304(n)+2)*A360051(n)`
--/
-
-namespace A156195.P17304170557166055122
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A317492 (A120304 n + 2).toNat * A360051 n
-
-end
-
-end A156195.P17304170557166055122
-
-namespace A156195
-
-/-- `A317492(A120304(n)+2)*A360051(n)` -/
-def P17304170557166055122.Spec : Prop :=
-  ∀ n, P17304170557166055122.a n = A156195 n
 
 end A156195
 

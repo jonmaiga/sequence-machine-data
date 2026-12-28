@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of points on a genus-4 curve over a finite field with n elements if n is a power of a prime, else 0.",
+  "description": "Maximum number of points on a genus-4 curve over a finite field with n elements if n is a power of a prime, otherwise 0.",
   "id": "A194592",
   "mentions": [
     "A000961"

@@ -8,21 +8,21 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C017
 import Seq.B000.C019
-import Seq.B000.C020
-import Seq.B000.C022
+import Seq.B000.C021
 import Seq.B000.C023
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C029
+import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C034
 import Seq.B000.C036
-import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B000.C042
-import Seq.B000.C049
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
+import Seq.B001.C002
 import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C008
@@ -30,6 +30,7 @@ import Seq.B001.C012
 import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
+import Seq.B002.C005
 import Seq.B002.C007
 import Seq.B003.C001
 import Seq.B003.C002
@@ -42,7 +43,6 @@ import Seq.B005.C001
 import Seq.B006.C000
 import Seq.B007.C000
 import Seq.B007.C001
-import Seq.B009.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -75,21 +75,6 @@ import SequenceMachineLib.Triangle
 
 The programs for A219900, there is no canonical definition to state claims against.
 -/
-
-/-! ## A219900.P6254572477889166891
-
-`A108437(A171024(n+1))`
--/
-
-namespace A219900.P6254572477889166891
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A108437 (A171024 (n + 1)).toNat
-
-end
-
-end A219900.P6254572477889166891
 
 /-! ## A219900.P11924348466522557004
 
@@ -144,21 +129,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A219901.P3076272247784293765
-
-/-! ## A219901.P5300881963078889029
-
-`A335469(A361275(n+1))`
--/
-
-namespace A219901.P5300881963078889029
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A335469 (A361275 (n + 1)).toNat
-
-end
-
-end A219901.P5300881963078889029
 
 /-! ## A219901.P16747787459550277747
 
@@ -385,36 +355,6 @@ end A219904.P10378598379678250297
 The programs for A219905, there is no canonical definition to state claims against.
 -/
 
-/-! ## A219905.P13028780085195347003
-
-`A106442(C(n+1, 10))`
--/
-
-namespace A219905.P13028780085195347003
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A106442 (Nat.choose (n + 1) 10)
-
-end
-
-end A219905.P13028780085195347003
-
-/-! ## A219905.P12221886196483120169
-
-`A106444(C(n+1, 10))`
--/
-
-namespace A219905.P12221886196483120169
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A106444 (Nat.choose (n + 1) 10)
-
-end
-
-end A219905.P12221886196483120169
-
 /-! ## A219905.P17085493852837988176
 
 `A130446((n²+5)*n/6+1)-((n²+5)*n/6+1)`
@@ -459,6 +399,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A219905.P9565417534586428913
+
+/-! ## A219905.P2110272512227340756
+
+`A022333(A003592(A022334(A054899(A003592(n+1)))))`
+-/
+
+namespace A219905.P2110272512227340756
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A022333 (A003592 (A022334 (A054899 (A003592 (n + 1)).toNat).toNat).toNat).toNat
+
+end
+
+end A219905.P2110272512227340756
 
 /-!
 # A219906: Number of different straight line programs of length n.
@@ -1085,7 +1040,7 @@ end
 end A219915.P11996285101409614334
 
 /-!
-# A219916: Number of 3 X n arrays of the minimum value of corresponding elements and their horizontal, diagonal, diagonal or antidiagonal neighbors in a random, but sorted with lexicographically nondecreasing rows and nonincreasing columns, 0..2 3 X n array.
+# A219916: Number of 3 X n arrays of the minimum value of corresponding elements and their horizontal, vertical, diagonal or antidiagonal neighbors in a random, but sorted with lexicographically nondecreasing rows and nonincreasing columns, 0..2 3 X n array.
 
 The programs for A219916, there is no canonical definition to state claims against.
 -/
@@ -1109,7 +1064,7 @@ end
 end A219916.P1190324040604298937
 
 /-!
-# A219917: Number of 4Xn arrays of the minimum value of corresponding elements and their horizontal, diagonal, diagonal or antidiagonal neighbors in a random, but sorted with lexicographically nondecreasing rows and nonincreasing columns, 0..2 4Xn array.
+# A219917: Number of 4Xn arrays of the minimum value of corresponding elements and their horizontal, vertical, diagonal or antidiagonal neighbors in a random, but sorted with lexicographically nondecreasing rows and nonincreasing columns, 0..2 4Xn array.
 
 The programs for A219917, there is no canonical definition to state claims against.
 -/
@@ -1151,7 +1106,7 @@ end
 end A219917.P17378168488921287673
 
 /-!
-# A219918: Number of 5Xn arrays of the minimum value of corresponding elements and their horizontal, diagonal, diagonal or antidiagonal neighbors in a random, but sorted with lexicographically nondecreasing rows and nonincreasing columns, 0..2 5Xn array.
+# A219918: Number of 5Xn arrays of the minimum value of corresponding elements and their horizontal, vertical, diagonal or antidiagonal neighbors in a random, but sorted with lexicographically nondecreasing rows and nonincreasing columns, 0..2 5Xn array.
 
 The programs for A219918, there is no canonical definition to state claims against.
 -/
@@ -1175,7 +1130,7 @@ end
 end A219918.P17594072319109818607
 
 /-!
-# A219919: Number of 6Xn arrays of the minimum value of corresponding elements and their horizontal, diagonal, diagonal or antidiagonal neighbors in a random, but sorted with lexicographically nondecreasing rows and nonincreasing columns, 0..2 6Xn array.
+# A219919: Number of 6Xn arrays of the minimum value of corresponding elements and their horizontal, vertical, diagonal or antidiagonal neighbors in a random, but sorted with lexicographically nondecreasing rows and nonincreasing columns, 0..2 6Xn array.
 
 The programs for A219919, there is no canonical definition to state claims against.
 -/
@@ -1199,7 +1154,7 @@ end
 end A219919.P6216821413575673753
 
 /-!
-# A219920: Number of 7Xn arrays of the minimum value of corresponding elements and their horizontal, diagonal, diagonal or antidiagonal neighbors in a random, but sorted with lexicographically nondecreasing rows and nonincreasing columns, 0..2 7Xn array.
+# A219920: Number of 7Xn arrays of the minimum value of corresponding elements and their horizontal, vertical, diagonal or antidiagonal neighbors in a random, but sorted with lexicographically nondecreasing rows and nonincreasing columns, 0..2 7Xn array.
 
 The programs for A219920, there is no canonical definition to state claims against.
 -/
@@ -1246,50 +1201,80 @@ end A219923.P15329493981136343827
 The programs for A219924, there is no canonical definition to state claims against.
 -/
 
-/-! ## A219924.P5552692988415965713
+/-! ## A219924.P5948645315061728265
 
-`A049113(A260340(n))`
+`A085516(A226444(n))`
 -/
 
-namespace A219924.P5552692988415965713
+namespace A219924.P5948645315061728265
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A049113 (A260340 n).toNat
+  A085516 (A226444 n).toNat
 
 end
 
-end A219924.P5552692988415965713
+end A219924.P5948645315061728265
 
-/-! ## A219924.P2336323390545519049
+/-! ## A219924.P15384319973938661614
 
-`A097688(A334549(n))`
+`and(A226444(n), A349820(n+1))`
 -/
 
-namespace A219924.P2336323390545519049
+namespace A219924.P15384319973938661614
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A097688 (A334549 n).toNat
+  Int.land (A226444 n) (A349820 (n + 1))
 
 end
 
-end A219924.P2336323390545519049
+end A219924.P15384319973938661614
 
-/-! ## A219924.P11887670494912461406
+/-! ## A219924.P10219838965698008902
 
-`A274011(A220054(n))`
+`gcd(A057743(n), A226444(n))`
 -/
 
-namespace A219924.P11887670494912461406
+namespace A219924.P10219838965698008902
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A057743 n) (A226444 n)
+
+end
+
+end A219924.P10219838965698008902
+
+/-! ## A219924.P5903716885786081106
+
+`A226444(n)%A002762(n)`
+-/
+
+namespace A219924.P5903716885786081106
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A274011 (A220054 n).toNat
+  Int.tmod (A226444 n) (A002762 n)
 
 end
 
-end A219924.P11887670494912461406
+end A219924.P5903716885786081106
+
+/-! ## A219924.P12241118688257104154
+
+`and(A226444(n), A362083(n+1))`
+-/
+
+namespace A219924.P12241118688257104154
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A226444 n) (A362083 (n + 1))
+
+end
+
+end A219924.P12241118688257104154
 
 /-!
 # A219925: Number of tilings of a 6 X n rectangle using integer-sided square tiles.
@@ -1453,20 +1438,50 @@ end
 
 end A219931.P6010988715917999367
 
-/-! ## A219931.P16072088482126789531
+/-! ## A219931.P8547454312291162243
 
-`A193365(n+1)%A158058(n+1)`
+`(2*n+1)*gcd(n+1, (2*n)^n)`
 -/
 
-namespace A219931.P16072088482126789531
+namespace A219931.P8547454312291162243
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A193365 (n + 1)) (A158058 (n + 1))
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  (2 * n + 1) * Nat.gcd (n + 1) ((2 * n) ^ n)
 
 end
 
-end A219931.P16072088482126789531
+end A219931.P8547454312291162243
+
+/-! ## A219931.P14788825389889758238
+
+`A006519(n+1)*A355413(2*n+1)`
+-/
+
+namespace A219931.P14788825389889758238
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A006519 (n + 1) * A355413 (2 * n + 1)
+
+end
+
+end A219931.P14788825389889758238
+
+/-! ## A219931.P18031100356189702012
+
+`(2*n+1)*A309054(A306556(2*n+1))`
+-/
+
+namespace A219931.P18031100356189702012
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (2 * n + 1 : ℤ) * A309054 (A306556 (2 * n + 1)).toNat
+
+end
+
+end A219931.P18031100356189702012
 
 /-!
 # A219932: Number of n X n arrays of the minimum value of corresponding elements and their horizontal or diagonal neighbors in a random, but sorted with lexicographically nondecreasing rows and nonincreasing columns, 0..3 n X n array.
@@ -2958,36 +2973,6 @@ end A219965.P959344083342914537
 The programs for A219967, there is no canonical definition to state claims against.
 -/
 
-/-! ## A219967.P2603568790699579970
-
-`A104607(A168646(n))`
--/
-
-namespace A219967.P2603568790699579970
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A104607 (A168646 n).toNat
-
-end
-
-end A219967.P2603568790699579970
-
-/-! ## A219967.P2737922013109978357
-
-`A097795(A008288(n)+2)`
--/
-
-namespace A219967.P2737922013109978357
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A097795 (A008288 n + 2).toNat
-
-end
-
-end A219967.P2737922013109978357
-
 /-! ## A219967.P18075356358691508084
 
 `A286998(A157275(n)+5)`
@@ -3032,6 +3017,36 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A219967.P7508061546864975315
+
+/-! ## A219967.P4383970604863946307
+
+`A104606(A066094(n))`
+-/
+
+namespace A219967.P4383970604863946307
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A104606 (A066094 n).toNat
+
+end
+
+end A219967.P4383970604863946307
+
+/-! ## A219967.P348913210523443949
+
+`A033800(A157637(n))`
+-/
+
+namespace A219967.P348913210523443949
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A033800 (A157637 n).toNat
+
+end
+
+end A219967.P348913210523443949
 
 /-!
 # A219968: Number of tilings of a 3 X n rectangle using straight (3 X 1) trominoes and 2 X 2 tiles.
@@ -3721,6 +3736,21 @@ end
 
 end A219986.P15902015262962788028
 
+/-! ## A219986.P16546862331588025473
+
+`(A194589(n+1)+A194589(n))*A219670(n)`
+-/
+
+namespace A219986.P16546862331588025473
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (A194589 (n + 1) + A194589 n) * A219670 n
+
+end
+
+end A219986.P16546862331588025473
+
 /-! ## A219986.P6168744380052089218
 
 `(A005773(n+1)-A002426(n))*A219670(n)`
@@ -3771,21 +3801,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A219987.P5086267500779040064
-
-/-! ## A219987.P13121771975349039367
-
-`A121467(A059922(n))`
--/
-
-namespace A219987.P13121771975349039367
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A121467 (A059922 n).toNat
-
-end
-
-end A219987.P13121771975349039367
 
 /-! ## A219987.P15827188060960087460
 

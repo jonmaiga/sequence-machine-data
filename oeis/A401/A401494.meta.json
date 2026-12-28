@@ -1,0 +1,25 @@
+{
+  "description": "Smallest prime whose radix-A013929(n) congruence speed never stabilizes.",
+  "id": "A401494",
+  "mentions": [
+    "A000040",
+    "A013929",
+    "A317905",
+    "A373387",
+    "A379906",
+    "A380031",
+    "A390535",
+    "A390576",
+    "A390597",
+    "A390598"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 85,
+    "source": "oeis-bfile"
+  }
+}

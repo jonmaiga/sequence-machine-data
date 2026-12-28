@@ -1,5 +1,5 @@
 {
-  "description": "a(n) is the minimal positive value of m such that A325433(2m, 2n+1) > A364891(2m, 2n+1).",
+  "description": "a(n) is the minimum positive value of m such that A325433(2m, 2n+1) > A364891(2m, 2n+1).",
   "id": "A364893",
   "mentions": [
     "A000041",

@@ -2,19 +2,22 @@
   "description": "Smallest integer with a constant congruence speed of (exactly) n in the radix-n numeral system.",
   "id": "A390597",
   "mentions": [
+    "A013929",
     "A317905",
     "A337392",
-    "A373387"
+    "A373387",
+    "A390535",
+    "A390576",
+    "A390598",
+    "A392143"
   ],
   "tags": [
     "formulas",
-    "hard",
-    "more",
     "nonn"
   ],
   "terms": {
     "offset": 2,
-    "size": 10,
+    "size": 23,
     "source": "oeis-entry"
   }
 }

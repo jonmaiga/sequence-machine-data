@@ -1,5 +1,5 @@
 {
-  "description": "Nonnegative numbers n such that n^2 - 79n + 1601 is prime.",
+  "description": "Nonnegative numbers k such that k^2 - 79*k + 1601 is prime.",
   "id": "A272813",
   "mentions": [
     "A005846",

@@ -1,21 +1,23 @@
 {
-  "description": "Triangle read by rows: number of monoids of order n with k idempotents, considered to be equivalent when they are isomorphic or anti-isomorphic (by reversal of the operator).",
+  "description": "Triangle read by rows: T(n,k) is the number of monoids of order n with exactly k idempotents (1 <= k <= n), considered to be equivalent when they are isomorphic or anti-isomorphic (by reversal of the operator).",
   "id": "A058147",
   "mentions": [
     "A000001",
     "A002788",
     "A058133",
+    "A058137",
+    "A058144",
     "A058148",
     "A058149"
   ],
   "tags": [
-    "more",
+    "formulas",
     "nonn",
     "tabl"
   ],
   "terms": {
     "offset": 1,
-    "size": 29,
-    "source": "oeis-entry"
+    "size": 45,
+    "source": "oeis-bfile"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "description": "Square array: T(n,k) gives n-th number a such that a^(2^k)+1 is prime (a generalized Fermat).",
+  "description": "Square array: T(n,k) gives n-th number b such that b^(2^k)+1 is prime (a generalized Fermat).",
   "id": "A087738",
   "mentions": [
     "A000068",

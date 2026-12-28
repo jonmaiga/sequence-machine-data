@@ -1,0 +1,20 @@
+{
+  "description": "Sprague-Grundy value of the sieve game on {2, ..., n}: a move crosses out a number not yet crossed out together with all its multiples, and the player who makes the last move wins.",
+  "id": "A400009",
+  "mentions": [
+    "A000040",
+    "A000720",
+    "A051026"
+  ],
+  "tags": [
+    "formulas",
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 65,
+    "source": "oeis-entry"
+  }
+}

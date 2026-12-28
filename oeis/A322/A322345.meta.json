@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of vertices of a convex lattice polygon containing n lattice points in its interior.",
+  "description": "Maximum number of vertices of a convex lattice polygon containing n lattice points in its interior.",
   "id": "A322345",
   "mentions": [
     "A063984",

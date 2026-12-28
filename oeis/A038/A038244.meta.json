@@ -1,7 +1,12 @@
 {
   "description": "Triangle whose (i,j)-th entry is binomial(i,j)*5^(i-j)*2^j.",
   "id": "A038244",
-  "mentions": [],
+  "mentions": [
+    "A000079",
+    "A000351",
+    "A000420",
+    "A007318"
+  ],
   "tags": [
     "easy",
     "formulas",
@@ -10,7 +15,7 @@
   ],
   "terms": {
     "offset": 0,
-    "size": 41,
+    "size": 45,
     "source": "joeis"
   }
 }

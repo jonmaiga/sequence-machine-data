@@ -1,0 +1,18 @@
+{
+  "description": "Triangle read by rows: T(n,k) is the coefficient of x^k in (2+x)^ceiling(n/2) * (1+2x)^floor(n/2) for 0 <= k <= n.",
+  "id": "A403398",
+  "mentions": [
+    "A007318"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn",
+    "tabl"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 66,
+    "source": "oeis-bfile"
+  }
+}

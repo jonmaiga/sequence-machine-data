@@ -1,5 +1,5 @@
 {
-  "description": "Numbers divisible by the maximal exponent in their prime factorization (A051903).",
+  "description": "Numbers divisible by the maximum exponent in their prime factorization (A051903).",
   "id": "A336064",
   "mentions": [
     "A005117",

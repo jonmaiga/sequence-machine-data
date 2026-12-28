@@ -1,5 +1,5 @@
 {
-  "description": "Primes with property that when written in base two complementing any single bit yields a composite number.",
+  "description": "Primes such that, when written in base two, complementing any single bit (including one \"leading bit zero\") yields a composite number.",
   "id": "A065092",
   "mentions": [
     "A137985"

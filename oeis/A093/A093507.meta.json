@@ -1,10 +1,12 @@
 {
-  "description": "Perimeter of primitive Pythagorean triangles sorted on hypotenuse A020882(n).",
+  "description": "Perimeter of primitive Pythagorean triangles sorted on hypotenuse (cf. A020882) then even leg (cf. A231100).",
   "id": "A093507",
   "mentions": [
     "A020882",
     "A024364",
-    "A093508"
+    "A093508",
+    "A180620",
+    "A231100"
   ],
   "tags": [
     "formulas",

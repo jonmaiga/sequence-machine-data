@@ -1,0 +1,20 @@
+{
+  "description": "Square array A(n,k) = n + 1 + k*binomial(n+1,3), n >= 0, k >= 0, read by antidiagonals: A(n,k) is the sum of row n of the generalized Rascal triangle with entries 1 + k*m*(n-m).",
+  "id": "A401440",
+  "mentions": [
+    "A000027",
+    "A000125",
+    "A077028"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn",
+    "tabl"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 78,
+    "source": "oeis-entry"
+  }
+}

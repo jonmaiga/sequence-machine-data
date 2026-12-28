@@ -1,0 +1,20 @@
+{
+  "description": "Number of sets X of binary vectors of length n, counted up to permuting and complementing coordinates and using both values in every coordinate, such that every unanimous rule that combines three or more vectors of X coordinate by coordinate into a vector of X is a dictatorship.",
+  "id": "A402902",
+  "mentions": [
+    "A000616",
+    "A000618",
+    "A131288"
+  ],
+  "tags": [
+    "hard",
+    "more",
+    "nonn",
+    "unreviewed"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 5,
+    "source": "oeis-entry"
+  }
+}

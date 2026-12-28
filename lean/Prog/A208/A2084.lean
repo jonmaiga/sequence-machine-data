@@ -12,22 +12,25 @@ import Seq.B000.C012
 import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
-import Seq.B000.C017
+import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
-import Seq.B000.C026
+import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C032
+import Seq.B000.C033
 import Seq.B000.C034
+import Seq.B000.C035
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C049
 import Seq.B000.C050
 import Seq.B000.C051
@@ -46,6 +49,7 @@ import Seq.B002.C001
 import Seq.B002.C003
 import Seq.B002.C005
 import Seq.B002.C006
+import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
@@ -75,7 +79,6 @@ import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
-import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
@@ -1990,34 +1993,6 @@ end
 end A208435.P16195162537799722165
 
 /-!
-# A208436: Indices of maximal gaps between consecutive nontrivial zeros of the Riemann zeta function.
-
-The programs for A208436, there is no canonical definition to state claims against.
--/
-
-/-! ## A208436.P15930451035945396141
-
-`∩[A329823(n+1), A356930(n+1)]`
--/
-
-namespace A208436.P15930451035945396141
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A329823 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A356930 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A208436.P15930451035945396141
-
-/-!
 # A208438: Number of n X n 0..2 arrays with no element equal the average of immediate neighbors vertically above and horizontally left of it.
 
 The programs for A208438, there is no canonical definition to state claims against.
@@ -2294,27 +2269,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A208444.P5207478893846747890
-
-/-!
-# A208445: T(n,k)=Number of nXk 0..2 arrays with no element equal the average of immediate neighbors vertically above and horizontally left of it.
-
-The programs for A208445, there is no canonical definition to state claims against.
--/
-
-/-! ## A208445.P7556581478044813741
-
-`A326848(A297073(n+1))+A218372(n+1)`
--/
-
-namespace A208445.P7556581478044813741
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A326848 (A297073 (n + 1)).toNat + A218372 (n + 1)
-
-end
-
-end A208445.P7556581478044813741
 
 /-!
 # A208447: Sum of the k-th powers of the numbers of standard Young tableaux over all partitions of n; square array A(n,k), n>=0, k>=0, read by antidiagonals.
@@ -3661,24 +3615,6 @@ end
 
 end A208466.P681902454888730256
 
-/-! ## A208466.P16736153024141868325
-
-`A330994(A001006(∑[1/a(n-4)]))` with `a(0)=1, a(1)=1, a(2)=0, a(3)=1, a(4)=1, a(5)=-1, a(6)=1`
--/
-
-namespace A208466.P16736153024141868325
-noncomputable section
-
-def f1 : ℕ → ℚ := SequenceMachineLib.rec [1, 1, 0, 1, 1, -1, 1] fun n f1 =>
-  1 / f1 (n - 4)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A330994 (A001006 (SequenceMachineLib.roundAway (∑ j ∈ Finset.range (n + 1), f1 j)).toNat).toNat
-
-end
-
-end A208466.P16736153024141868325
-
 /-! ## A208466.P10492648411246490002
 
 `A096443(A089732(n)*A108284(n+1))`
@@ -4111,21 +4047,6 @@ end
 
 end A208478.P8586752663933422423
 
-/-! ## A208478.P8575519095976838812
-
-`gcd(A075158(n), A194447(A308094(n+1)))`
--/
-
-namespace A208478.P8575519095976838812
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (A075158 n) (A194447 (A308094 (n + 1)).toNat)
-
-end
-
-end A208478.P8575519095976838812
-
 /-! ## A208478.P15822256070191484017
 
 `A070548(A223491(n+1))%A100083(n+1)`
@@ -4170,6 +4091,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A208478.P8498762839149187025
+
+/-! ## A208478.P14061605653746207839
+
+`A347708(A329662(n))`
+-/
+
+namespace A208478.P14061605653746207839
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A347708 (A329662 n).toNat
+
+end
+
+end A208478.P14061605653746207839
 
 /-!
 # A208479: Total sum of the numbers of partitions with positive k-th ranks of all partitions of n.
@@ -5039,20 +4975,20 @@ end
 
 end A208494.P12644921553478811650
 
-/-! ## A208494.P9702154077324351686
+/-! ## A208494.P14769208881125268376
 
-`A141286(A273064(n+1))`
+`A097450(A273064(n+1))`
 -/
 
-namespace A208494.P9702154077324351686
+namespace A208494.P14769208881125268376
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A141286 (A273064 (n + 1)).toNat
+  A097450 (A273064 (n + 1)).toNat
 
 end
 
-end A208494.P9702154077324351686
+end A208494.P14769208881125268376
 
 /-! ## A208494.P9876195000571265628
 

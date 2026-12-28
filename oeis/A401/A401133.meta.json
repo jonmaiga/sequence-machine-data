@@ -1,0 +1,18 @@
+{
+  "description": "Areas of primitive Pythagorean triangles that are the sum of a pair of twin primes.",
+  "id": "A401133",
+  "mentions": [
+    "A024365",
+    "A054735",
+    "A401135",
+    "A402209"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 40,
+    "source": "oeis-bfile"
+  }
+}

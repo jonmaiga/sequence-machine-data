@@ -1,0 +1,18 @@
+{
+  "description": "Expansion of Product_{k>=1} (1 - q^(11*k))/((1 - q^(11*k-10))*(1 - q^(11*k-1))).",
+  "id": "A403084",
+  "mentions": [
+    "A000041",
+    "A036485",
+    "A064391"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 76,
+    "source": "oeis-bfile"
+  }
+}

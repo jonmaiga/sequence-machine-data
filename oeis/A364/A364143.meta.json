@@ -1,5 +1,5 @@
 {
-  "description": "a(n) is the minimal number of consecutive squares needed to sum to A216446(n).",
+  "description": "a(n) is the minimum number of consecutive squares needed to sum to A216446(n).",
   "id": "A364143",
   "mentions": [
     "A034705",

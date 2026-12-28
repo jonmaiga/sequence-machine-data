@@ -1,5 +1,5 @@
 {
-  "description": "a(n) = a(n-1) + a(n-2); if a(n) is not prime divide a(n) by its largest prime factor.",
+  "description": "a(n) = a(n-1) + a(n-2); if a(n) is not prime divide a(n) by its largest prime factor; with a(1)=a(2)=1.",
   "id": "A117339",
   "mentions": [
     "A214674"

@@ -2,7 +2,15 @@
   "description": "Smallest multiple of n beginning and ending in n and having a digit sum of n, or 0 if no such number exists.",
   "id": "A077739",
   "mentions": [
-    "A077740"
+    "A002998",
+    "A069035",
+    "A077727",
+    "A077740",
+    "A077754",
+    "A077755",
+    "A084029",
+    "A084030",
+    "A084033"
   ],
   "tags": [
     "base",

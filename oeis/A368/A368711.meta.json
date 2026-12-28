@@ -1,5 +1,5 @@
 {
-  "description": "The maximal exponent in the prime factorization of the exponentially odd numbers (A268335).",
+  "description": "The maximum exponent in the prime factorization of the exponentially odd numbers (A268335).",
   "id": "A368711",
   "mentions": [
     "A033150",

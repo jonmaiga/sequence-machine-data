@@ -22,17 +22,16 @@ import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C023
-import Seq.B000.C025
 import Seq.B000.C026
-import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
-import Seq.B000.C032
 import Seq.B000.C033
+import Seq.B000.C034
 import Seq.B000.C036
 import Seq.B000.C038
-import Seq.B000.C040
+import Seq.B000.C039
 import Seq.B000.C041
+import Seq.B000.C042
 import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
@@ -52,7 +51,6 @@ import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B002.C000
 import Seq.B002.C001
-import Seq.B002.C002
 import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C007
@@ -63,7 +61,6 @@ import Seq.B005.C000
 import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B006.C001
-import Seq.B007.C000
 import Seq.B008.C000
 import Seq.B009.C000
 import Seq.B010.C000
@@ -491,6 +488,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A222108.P4699145637485495828
+
+/-! ## A222108.P17551153504154024455
+
+`A222110(A044913(n+1))`
+-/
+
+namespace A222108.P17551153504154024455
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A222110 (A044913 (n + 1)).toNat
+
+end
+
+end A222108.P17551153504154024455
 
 /-!
 # A222109: Number of binary arrays indicating the locations of trailing edge maxima of a random length-n 0..6 array extended with zeros and convolved with 1,2,2,1.
@@ -2115,6 +2127,51 @@ end
 
 end A222125.P15664840321717713554
 
+/-! ## A222125.P17268205110661154859
+
+`A154470(A222126(n+1))`
+-/
+
+namespace A222125.P17268205110661154859
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A154470 (A222126 (n + 1)).toNat
+
+end
+
+end A222125.P17268205110661154859
+
+/-! ## A222125.P9057559784599259107
+
+`A222126(A077168(n))`
+-/
+
+namespace A222125.P9057559784599259107
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A222126 (A077168 n).toNat
+
+end
+
+end A222125.P9057559784599259107
+
+/-! ## A222125.P5735553004952248824
+
+`A085701(A222126(n+1))`
+-/
+
+namespace A222125.P5735553004952248824
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A085701 (A222126 (n + 1)).toNat
+
+end
+
+end A222125.P5735553004952248824
+
 /-!
 # A222126: Number of binary arrays indicating the locations of trailing edge maxima of a random length-n 0..7 array extended with zeros and convolved with 1,2,1.
 
@@ -3396,6 +3453,51 @@ end
 
 end A222138.P15856114573275228445
 
+/-! ## A222138.P15009991902892985173
+
+`ogf(4/(1-13x))`
+-/
+
+namespace A222138.P15009991902892985173
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [4] [1, -13] n
+
+end
+
+end A222138.P15009991902892985173
+
+/-! ## A222138.P14166371739675701352
+
+`A245481(A016957(n))`
+-/
+
+namespace A222138.P14166371739675701352
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A245481 (A016957 n).toNat
+
+end
+
+end A222138.P14166371739675701352
+
+/-! ## A222138.P5791171012368144390
+
+`A000302(n+1)*A001022(n)/A000302(n)`
+-/
+
+namespace A222138.P5791171012368144390
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A000302 (n + 1) * A001022 n : ℚ) / (A000302 n : ℚ)
+
+end
+
+end A222138.P5791171012368144390
+
 /-!
 # A222139: Number of n X 3 0..4 arrays with no entry increasing mod 5 by 4 rightwards or downwards, starting with upper left zero.
 
@@ -3825,21 +3927,6 @@ end
 
 end A222149.P2116286787677289098
 
-/-! ## A222149.P17695241041261535949
-
-`A255120(A018918(n+1))`
--/
-
-namespace A222149.P17695241041261535949
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A255120 (A018918 (n + 1)).toNat
-
-end
-
-end A222149.P17695241041261535949
-
 /-!
 # A222150: Number of binary arrays indicating the locations of trailing edge maxima of a random length-n 0..5 array extended with zeros and convolved with 1,-2,1.
 
@@ -3939,6 +4026,21 @@ end
 
 end A222152.P11122095580515969540
 
+/-! ## A222152.P1863006301749811099
+
+`A000126(A077168(n+1))`
+-/
+
+namespace A222152.P1863006301749811099
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000126 (A077168 (n + 1)).toNat
+
+end
+
+end A222152.P1863006301749811099
+
 /-! ## A222152.P8894409763351423626
 
 `A222043(A004255(n+1))`
@@ -3953,6 +4055,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A222152.P8894409763351423626
+
+/-! ## A222152.P12869367721962446697
+
+`A154470(A000126(n+2))`
+-/
+
+namespace A222152.P12869367721962446697
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A154470 (A000126 (n + 2)).toNat
+
+end
+
+end A222152.P12869367721962446697
 
 /-! ## A222152.P7250771021091836796
 
@@ -4116,21 +4233,6 @@ end
 
 end A222154.P3484582748883309560
 
-/-! ## A222154.P3649859661877102477
-
-`A107279(A024365(n+1))²*A177021(n+1)`
--/
-
-namespace A222154.P3649859661877102477
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A107279 (A024365 (n + 1)).toNat ^ 2 * A177021 (n + 1)
-
-end
-
-end A222154.P3649859661877102477
-
 /-!
 # A222156: Number of n X 4 arrays with each row a permutation of 1..4 having at least as many downsteps as the preceding row, with rows in lexicographically nondecreasing order.
 
@@ -4157,21 +4259,6 @@ end A222156.P12519055994298272397
 
 The programs for A222159, there is no canonical definition to state claims against.
 -/
-
-/-! ## A222159.P16700793856287468711
-
-`A327146(A294118(n))+A173333(n+1)`
--/
-
-namespace A222159.P16700793856287468711
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A327146 (A294118 n).toNat + A173333 (n + 1)
-
-end
-
-end A222159.P16700793856287468711
 
 /-! ## A222159.P6502067200407964214
 
@@ -6417,6 +6504,24 @@ end
 
 end A222187.P17546613924046801461
 
+/-! ## A222187.P105471583005123560
+
+`A368307(∑[n+1]+2)`
+-/
+
+namespace A222187.P105471583005123560
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A368307 (∑ j ∈ Finset.range (n + 1), f1 j + 2)
+
+end
+
+end A222187.P105471583005123560
+
 /-! ## A222187.P10196949121905937216
 
 `record[A222188(Δ[A003453(n+5)])]`
@@ -6455,45 +6560,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A222187.P1120516318036080238
-
-/-! ## A222187.P17724736559292534765
-
-`record[lcm(A167374(n+1), A222188(n+2))]`
--/
-
-namespace A222187.P17724736559292534765
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.lcm (A167374 (n + 1)) (A222188 (n + 2))
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A222187.P17724736559292534765
-
-/-!
-# A222188: Table read by antidiagonals: number of toroidal m X n binary arrays, allowing rotation and/or reflection of the rows and/or the columns.
-
-The programs for A222188, there is no canonical definition to state claims against.
--/
-
-/-! ## A222188.P12909523777850745167
-
-`A368307(A043317(n+1))`
--/
-
-namespace A222188.P12909523777850745167
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A368307 (A043317 (n + 1)).toNat
-
-end
-
-end A222188.P12909523777850745167
 
 /-!
 # A222189: Number of toroidal n X 3 binary arrays, allowing rotation and/or reflection of the rows and/or the columns.

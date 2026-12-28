@@ -1,14 +1,19 @@
 {
   "description": "Number of even formally self-dual (but not self-dual) binary codes of length 2n that have the highest possible minimal distance.",
   "id": "A110860",
-  "mentions": [],
+  "mentions": [
+    "A110859",
+    "A110861"
+  ],
   "tags": [
+    "formulas",
+    "hard",
     "more",
     "nonn"
   ],
   "terms": {
     "offset": 1,
-    "size": 8,
+    "size": 12,
     "source": "oeis-entry"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "description": "a(n) is the number of ways to partition the binary representation of n into the minimal number of palindromic parts.",
+  "description": "a(n) is the number of ways to partition the binary representation of n into the minimum number of palindromic parts.",
   "id": "A298481",
   "mentions": [
     "A298475"

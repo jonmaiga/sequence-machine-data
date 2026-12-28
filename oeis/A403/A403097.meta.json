@@ -1,0 +1,16 @@
+{
+  "description": "a(n) is the first hypotenuse k of a primitive Pythagorean triangle such that the sum of the 4*n-3 consecutive such hypotenuses starting with k is the square of a prime.",
+  "id": "A403097",
+  "mentions": [
+    "A001248",
+    "A008846"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 46,
+    "source": "joeis"
+  }
+}

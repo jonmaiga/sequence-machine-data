@@ -1,5 +1,5 @@
 {
-  "description": "Number of subpartitions of partitions in Abramowitz and Stegun order.",
+  "description": "Number of subpartitions of the integer partitions, with parts written in nonincreasing order and the partitions of each weight listed in decreasing lexicographic order.",
   "id": "A115728",
   "mentions": [
     "A000041",
@@ -17,6 +17,6 @@
   "terms": {
     "offset": 0,
     "size": 73,
-    "source": "oeis-entry"
+    "source": "joeis"
   }
 }

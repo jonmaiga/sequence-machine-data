@@ -9,11 +9,12 @@
     "A343190"
   ],
   "tags": [
+    "look",
     "sign"
   ],
   "terms": {
     "offset": 1,
     "size": 75,
-    "source": "joeis"
+    "source": "oeis-bfile"
   }
 }

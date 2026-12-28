@@ -29,11 +29,11 @@ import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B006.C001
-import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B009.C000
+import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C003
@@ -164,24 +164,20 @@ end A156407.P783636847942511503
 The programs for A156414, there is no canonical definition to state claims against.
 -/
 
-/-! ## A156414.P3356787559781501651
+/-! ## A156414.P4427123453255847638
 
-`A223033((char[1]+n)!)`
+`A002885(A000117(n))`
 -/
 
-namespace A156414.P3356787559781501651
+namespace A156414.P4427123453255847638
 noncomputable section
 
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1
-
-open Classical in
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A223033 (Nat.factorial ((if ∃ j, f1 j = n then 1 else 0) + n))
+  A002885 (A000117 n).toNat
 
 end
 
-end A156414.P3356787559781501651
+end A156414.P4427123453255847638
 
 /-!
 # A156419: Number of 15 X 15 arrays of squares of integers, symmetric about the diagonal and under 90-degree rotation, with all rows summing to n.
@@ -483,21 +479,6 @@ end A156438.P12887585780937972946
 The programs for A156439, there is no canonical definition to state claims against.
 -/
 
-/-! ## A156439.P18315751076067532848
-
-`A205785(n+1)*A327195(A205774(n))`
--/
-
-namespace A156439.P18315751076067532848
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A205785 (n + 1) * A327195 (A205774 n).toNat
-
-end
-
-end A156439.P18315751076067532848
-
 /-! ## A156439.P11586386399380914330
 
 `A337301(A337287(3*n+4))*A337303(n)`
@@ -602,28 +583,6 @@ end A156448.P4165962194674934340
 
 The programs for A156449, there is no canonical definition to state claims against.
 -/
-
-/-! ## A156449.P3497654045314132450
-
-`∑[A124773(comp[2*n+3]²)]`
--/
-
-namespace A156449.P3497654045314132450
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 * n + 3
-
-open Classical in
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A124773 (SequenceMachineLib.nth (fun x => ∀ j, f2 j ≠ x) n ^ 2)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A156449.P3497654045314132450
 
 /-! ## A156449.P7077251492055786806
 

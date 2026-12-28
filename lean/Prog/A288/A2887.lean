@@ -18,13 +18,11 @@ import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
-import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
@@ -32,22 +30,20 @@ import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
-import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C036
-import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C048
-import Seq.B000.C049
+import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
-import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
@@ -6978,7 +6974,7 @@ end
 end A288742.P17804808540214257097
 
 /-!
-# A288743: Number of Dyck paths of semilength n such that the maximal number of peaks per level equals two.
+# A288743: Number of Dyck paths of semilength n such that the maximum number of peaks per level equals two.
 
 The programs for A288743, there is no canonical definition to state claims against.
 -/
@@ -7017,7 +7013,7 @@ end
 end A288743.P5927648743917200999
 
 /-!
-# A288744: Number of Dyck paths of semilength n such that the maximal number of peaks per level equals three.
+# A288744: Number of Dyck paths of semilength n such that the maximum number of peaks per level equals three.
 
 The programs for A288744, there is no canonical definition to state claims against.
 -/
@@ -7053,7 +7049,7 @@ end
 end A288744.P6614094344899923741
 
 /-!
-# A288745: Number of Dyck paths of semilength n such that the maximal number of peaks per level equals four.
+# A288745: Number of Dyck paths of semilength n such that the maximum number of peaks per level equals four.
 
 The programs for A288745, there is no canonical definition to state claims against.
 -/
@@ -7074,7 +7070,7 @@ end
 end A288745.P6556539439899140636
 
 /-!
-# A288746: Number of Dyck paths of semilength n such that the maximal number of peaks per level equals five.
+# A288746: Number of Dyck paths of semilength n such that the maximum number of peaks per level equals five.
 
 The programs for A288746, there is no canonical definition to state claims against.
 -/
@@ -7095,7 +7091,7 @@ end
 end A288746.P5501672797028676730
 
 /-!
-# A288747: Number of Dyck paths of semilength n such that the maximal number of peaks per level equals six.
+# A288747: Number of Dyck paths of semilength n such that the maximum number of peaks per level equals six.
 
 The programs for A288747, there is no canonical definition to state claims against.
 -/
@@ -7122,7 +7118,7 @@ end
 end A288747.P6246111588440668011
 
 /-!
-# A288748: Number of Dyck paths of semilength n such that the maximal number of peaks per level equals seven.
+# A288748: Number of Dyck paths of semilength n such that the maximum number of peaks per level equals seven.
 
 The programs for A288748, there is no canonical definition to state claims against.
 -/
@@ -7143,7 +7139,7 @@ end
 end A288748.P9994462716258440051
 
 /-!
-# A288749: Number of Dyck paths of semilength n such that the maximal number of peaks per level equals eight.
+# A288749: Number of Dyck paths of semilength n such that the maximum number of peaks per level equals eight.
 
 The programs for A288749, there is no canonical definition to state claims against.
 -/
@@ -7164,7 +7160,7 @@ end
 end A288749.P4209171992623945408
 
 /-!
-# A288750: Number of Dyck paths of semilength n such that the maximal number of peaks per level equals nine.
+# A288750: Number of Dyck paths of semilength n such that the maximum number of peaks per level equals nine.
 
 The programs for A288750, there is no canonical definition to state claims against.
 -/
@@ -7191,7 +7187,7 @@ end
 end A288750.P912801403911236449
 
 /-!
-# A288751: Number of Dyck paths of semilength n such that the maximal number of peaks per level equals ten.
+# A288751: Number of Dyck paths of semilength n such that the maximum number of peaks per level equals ten.
 
 The programs for A288751, there is no canonical definition to state claims against.
 -/
@@ -7620,23 +7616,23 @@ end
 
 end A288753.P13658327383472706838
 
-/-! ## A288753.P8242705675119298001
+/-! ## A288753.P6519269630340873330
 
-`record[n+1-A305418(n*A288752(n+1)+1)]`
+`record[n+1-A228358(n+1)*A288752(n+1)]`
 -/
 
-namespace A288753.P8242705675119298001
+namespace A288753.P6519269630340873330
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n + 1 : ℤ) - A305418 ((n : ℤ) * A288752 (n + 1) + 1).toNat
+  (n + 1 : ℤ) - A228358 (n + 1) * A288752 (n + 1)
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
 
 end
 
-end A288753.P8242705675119298001
+end A288753.P6519269630340873330
 
 /-! ## A288753.P10837558301216164882
 
@@ -7656,23 +7652,23 @@ end
 
 end A288753.P10837558301216164882
 
-/-! ## A288753.P6519269630340873330
+/-! ## A288753.P8242705675119298001
 
-`record[n+1-A228358(n+1)*A288752(n+1)]`
+`record[n+1-A305418(n*A288752(n+1)+1)]`
 -/
 
-namespace A288753.P6519269630340873330
+namespace A288753.P8242705675119298001
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n + 1 : ℤ) - A228358 (n + 1) * A288752 (n + 1)
+  (n + 1 : ℤ) - A305418 ((n : ℤ) * A288752 (n + 1) + 1).toNat
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
 
 end
 
-end A288753.P6519269630340873330
+end A288753.P8242705675119298001
 
 /-!
 # A288754: Positions of 1 in A288752; complement of A288753.
@@ -11937,6 +11933,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A288784.P17761588286362115025
+
+/-! ## A288784.P18136816223327589040
+
+`A392613(A043318(n+2))`
+-/
+
+namespace A288784.P18136816223327589040
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A392613 (A043318 (n + 2)).toNat
+
+end
+
+end A288784.P18136816223327589040
 
 /-!
 # A288785: Number of blocks of size >= three in all set partitions of n.

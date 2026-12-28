@@ -1,0 +1,22 @@
+{
+  "description": "a(n) is the least possible difference between the areas of the largest and smallest pieces in a partition of the regular hexagon of side n into three pairwise noncongruent convex polyiamonds.",
+  "id": "A403340",
+  "mentions": [
+    "A096004",
+    "A122769",
+    "A276523",
+    "A385151",
+    "A390738",
+    "A390739",
+    "A403341"
+  ],
+  "tags": [
+    "nonn",
+    "unreviewed"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 63,
+    "source": "oeis-bfile"
+  }
+}

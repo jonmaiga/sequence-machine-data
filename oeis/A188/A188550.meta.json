@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of divisors d>1 of n-k such that n-d is a multiple of k, when k runs through values 2, 3, ..., floor(sqrt(n)).",
+  "description": "Maximum number of divisors d>1 of n-k such that n-d is a multiple of k, when k runs through values 2, 3, ..., floor(sqrt(n)).",
   "id": "A188550",
   "mentions": [
     "A000005",

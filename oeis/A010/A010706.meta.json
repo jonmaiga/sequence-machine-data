@@ -1,7 +1,10 @@
 {
   "description": "Period 2: repeat (3,8).",
   "id": "A010706",
-  "mentions": [],
+  "mentions": [
+    "A000035",
+    "A176107"
+  ],
   "tags": [
     "easy",
     "formulas",
@@ -9,7 +12,7 @@
   ],
   "terms": {
     "offset": 0,
-    "size": 81,
+    "size": 88,
     "source": "joeis"
   }
 }

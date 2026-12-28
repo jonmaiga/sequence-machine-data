@@ -5,16 +5,16 @@
     "A002416",
     "A088672",
     "A089479",
-    "A089482"
+    "A089482",
+    "A402980"
   ],
   "tags": [
     "formulas",
-    "more",
     "nonn"
   ],
   "terms": {
     "offset": 0,
-    "size": 9,
-    "source": "oeis-entry"
+    "size": 14,
+    "source": "oeis-bfile"
   }
 }

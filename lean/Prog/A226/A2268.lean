@@ -15,29 +15,25 @@ import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
-import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
-import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C026
 import Seq.B000.C027
-import Seq.B000.C028
 import Seq.B000.C029
-import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
-import Seq.B000.C036
 import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B000.C041
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
@@ -48,10 +44,11 @@ import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
+import Seq.B001.C009
 import Seq.B001.C010
-import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -885,21 +882,6 @@ end
 
 end A226807.P8243696362359410577
 
-/-! ## A226807.P10602927543993296828
-
-`A167792(n+1)-A341979(A178866(n+1))`
--/
-
-namespace A226807.P10602927543993296828
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A167792 (n + 1) - A341979 ((A178866 (n + 1)).toNat + 59)
-
-end
-
-end A226807.P10602927543993296828
-
 /-! ## A226807.P3455054946494298787
 
 `A167792(n+1)+A121373(A276087(n+4))`
@@ -1262,32 +1244,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A226813.P15561047099786586205
-
-/-! ## A226813.P17494331638798129232
-
-`∩[comp[A259572(3*n+4)], A226811(n+1)]`
--/
-
-namespace A226813.P17494331638798129232
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A259572 (3 * n + 4)
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f2 j ≠ (x : ℤ)) n
-
-def f3 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A226811 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = x) ∧ ∃ j, f3 j = (x : ℤ)) n
-
-end
-
-end A226813.P17494331638798129232
 
 /-!
 # A226814: Numbers of the form 5^j + 6^k, for j and k >= 0.
@@ -1913,6 +1869,28 @@ end
 
 end A226824.P14423380082820096259
 
+/-! ## A226824.P4315353667910010563
+
+`∩[A226811(n+1), A304501(n)]`
+-/
+
+namespace A226824.P4315353667910010563
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A226811 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A304501 n
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A226824.P4315353667910010563
+
 /-! ## A226824.P12240262848350537494
 
 `∩[A047277(n+1), A226811(n+1)]`
@@ -1979,28 +1957,6 @@ end
 
 end A226824.P8007283558546719183
 
-/-! ## A226824.P16651818546103722270
-
-`∩[A047371(n+1)-3, A226811(n+1)]`
--/
-
-namespace A226824.P16651818546103722270
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A047371 (n + 1) - 3
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A226811 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A226824.P16651818546103722270
-
 /-!
 # A226826: Numbers of the form 2^j + 9^k, for j and k >= 0.
 
@@ -2027,24 +1983,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A226826.P12681497664092476453
-
-/-! ## A226826.P2716470113484235971
-
-`record[A333970(A333942(n)-A333948(n+1))]`
--/
-
-namespace A226826.P2716470113484235971
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A333970 (A333942 n - A333948 (n + 1)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A226826.P2716470113484235971
 
 /-! ## A226826.P8772972516327478251
 
@@ -5917,24 +5855,6 @@ end A226872
 The programs for A226873, there is no canonical definition to state claims against.
 -/
 
-/-! ## A226873.P11209568067151111086
-
-`∑{d}[A214015(n), A320053(#)]`
--/
-
-namespace A226873.P11209568067151111086
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A214015 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f1 n).natAbs, A320053 d
-
-end
-
-end A226873.P11209568067151111086
-
 /-! ## A226873.P4141934632117652236
 
 `A070824(A073388(A320955(n)))`
@@ -5994,6 +5914,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A226873.P2331803540469615924
+
+/-! ## A226873.P2651543167724679243
+
+`A307319(A289481(n))`
+-/
+
+namespace A226873.P2651543167724679243
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A307319 (A289481 n).toNat
+
+end
+
+end A226873.P2651543167724679243
 
 /-!
 # A226874: Number T(n,k) of n-length words w over a k-ary alphabet {a1, a2, ..., ak} such that #(w,a1) >= #(w,a2) >= ... >= #(w,ak) >= 1, where #(w,x) counts the letters x in word w; triangle T(n,k), n >= 0, 0 <= k <= n, read by rows.
@@ -6995,6 +6930,21 @@ end A226890.P8183709528418895114
 The programs for A226891, there is no canonical definition to state claims against.
 -/
 
+/-! ## A226891.P5624525561375675910
+
+`A242360(A055369(n))`
+-/
+
+namespace A226891.P5624525561375675910
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A242360 (A055369 (n + 10)).toNat
+
+end
+
+end A226891.P5624525561375675910
+
 /-! ## A226891.P7821562901802006020
 
 `A379142(A317973(n+1))`
@@ -7009,21 +6959,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A226891.P7821562901802006020
-
-/-! ## A226891.P1097751054632484932
-
-`A296772(A117781(n+1))+C(n², 2)/2`
--/
-
-namespace A226891.P1097751054632484932
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A296772 (A117781 (n + 1)).toNat : ℚ) + (Nat.choose (n ^ 2) 2 : ℚ) / 2
-
-end
-
-end A226891.P1097751054632484932
 
 /-!
 # A226892: Number of squares of size n^2 in all tilings of an (n+2) X (n+2) square using integer-sided square tiles.
@@ -7207,27 +7142,6 @@ end
 
 end A226893.P18259996848345284503
 
-/-! ## A226893.P1218141581664615157
-
-`eq[A349059(n+1), A361639(n+2)]`
--/
-
-namespace A226893.P1218141581664615157
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A349059 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A361639 (n + 2)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
-
-end
-
-end A226893.P1218141581664615157
-
 /-! ## A226893.P12011040533827972040
 
 `eq[A361639(n+2), A383311(n+1)]`
@@ -7252,34 +7166,76 @@ end A226893.P12011040533827972040
 /-!
 # A226894: Position of n-th harmonic number H(n) in the joint ranking of {H(k)} and {log k}, for k >= 1; complement of A226896.
 
-The programs for A226894, the canonical program `A226894.P15450359004584381790` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A226894 has offset 1).
+The programs for A226894, the canonical program `A226894.P12566275988803506414` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A226894 has offset 1).
 
-The definition of A226894 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1002 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A226894 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A226894.P12566275988803506414
 
 `ceil(∏[root(e, n+1)])+n`
+
+The canonical program, it is in `Seq.B000.C037`.
 -/
-
-namespace A226894.P12566275988803506414
-noncomputable section
-
-def f1 : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  Real.exp 1 ^ (1 / (n + 1 : ℝ))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈∏ j ∈ Finset.range (n + 1), f1 j⌉ + (n : ℤ)
-
-end
-
-end A226894.P12566275988803506414
 
 namespace A226894
 
 /-- `ceil(∏[root(e, n+1)])+n` -/
 def P12566275988803506414.Spec : Prop :=
   ∀ n, P12566275988803506414.a n = A226894 (n + 1)
+
+theorem P12566275988803506414.correct : P12566275988803506414.Spec := by
+  intro n
+  simp only [A226894, Nat.add_sub_cancel]
+
+end A226894
+
+/-! ## A226894.P2089758007667441181
+
+`A226895(n)+a(n-1)` with `a(0)=3`
+-/
+
+namespace A226894.P2089758007667441181
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [3] fun n a =>
+  A226895 n + a (n - 1)
+
+end
+
+end A226894.P2089758007667441181
+
+namespace A226894
+
+/-- `A226895(n)+a(n-1)` -/
+def P2089758007667441181.Spec : Prop :=
+  ∀ n, P2089758007667441181.a n = A226894 (n + 1)
+
+end A226894
+
+/-! ## A226894.P16193242552254487978
+
+`∑[A226895(n-n²%(n+1)+1)]`
+-/
+
+namespace A226894.P16193242552254487978
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A226895 ((n : ℤ) - ((n ^ 2 % (n + 1) : ℕ) : ℤ) + 1).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A226894.P16193242552254487978
+
+namespace A226894
+
+/-- `∑[A226895(n-n²%(n+1)+1)]` -/
+def P16193242552254487978.Spec : Prop :=
+  ∀ n, P16193242552254487978.a n = A226894 (n + 1)
 
 end A226894
 
@@ -7338,94 +7294,23 @@ end A226894
 /-! ## A226894.P15450359004584381790
 
 `A020725(A215000(n+1)+n)`
-
-The canonical program, it is in `Seq.B001.C010`.
 -/
+
+namespace A226894.P15450359004584381790
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A020725 (A215000 (n + 1) + (n : ℤ)).toNat
+
+end
+
+end A226894.P15450359004584381790
 
 namespace A226894
 
 /-- `A020725(A215000(n+1)+n)` -/
 def P15450359004584381790.Spec : Prop :=
   ∀ n, P15450359004584381790.a n = A226894 (n + 1)
-
-theorem P15450359004584381790.correct : P15450359004584381790.Spec := by
-  intro n
-  simp only [A226894, Nat.add_sub_cancel]
-
-end A226894
-
-/-! ## A226894.P2089758007667441181
-
-`A226895(n)+a(n-1)` with `a(0)=3`
--/
-
-namespace A226894.P2089758007667441181
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [3] fun n a =>
-  A226895 n + a (n - 1)
-
-end
-
-end A226894.P2089758007667441181
-
-namespace A226894
-
-/-- `A226895(n)+a(n-1)` -/
-def P2089758007667441181.Spec : Prop :=
-  ∀ n, P2089758007667441181.a n = A226894 (n + 1)
-
-end A226894
-
-/-! ## A226894.P16193242552254487978
-
-`∑[A226895(n-n²%(n+1)+1)]`
--/
-
-namespace A226894.P16193242552254487978
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A226895 ((n : ℤ) - ((n ^ 2 % (n + 1) : ℕ) : ℤ) + 1).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A226894.P16193242552254487978
-
-namespace A226894
-
-/-- `∑[A226895(n-n²%(n+1)+1)]` -/
-def P16193242552254487978.Spec : Prop :=
-  ∀ n, P16193242552254487978.a n = A226894 (n + 1)
-
-end A226894
-
-/-! ## A226894.P9128184568685811690
-
-`∑[A226895(A138153(n+1))]`
--/
-
-namespace A226894.P9128184568685811690
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A226895 (A138153 (n + 1)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A226894.P9128184568685811690
-
-namespace A226894
-
-/-- `∑[A226895(A138153(n+1))]` -/
-def P9128184568685811690.Spec : Prop :=
-  ∀ n, P9128184568685811690.a n = A226894 (n + 1)
 
 end A226894
 
@@ -7461,9 +7346,9 @@ end A226894
 /-!
 # A226895: Difference sequence for A226894.
 
-The programs for A226895, the canonical program `A226895.P11214740472914958529` is in `Seq.B002.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A226895 has offset 1).
+The programs for A226895, the canonical program `A226895.P11214740472914958529` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A226895 has offset 1).
 
-The definition of A226895 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A226895 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 9999 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A226895.P10065938230032678390
@@ -7495,11 +7380,40 @@ def P10065938230032678390.Spec : Prop :=
 
 end A226895
 
+/-! ## A226895.P13079557144264095713
+
+`A000040(Δ[floor(∏[root(e, n+1)])])`
+-/
+
+namespace A226895.P13079557144264095713
+noncomputable section
+
+def f2 : ℕ → ℝ := SequenceMachineLib.memo fun n =>
+  Real.exp 1 ^ (1 / (n + 1 : ℝ))
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ⌊∏ j ∈ Finset.range (n + 1), f2 j⌋
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000040 (f1 (n + 1) - f1 n).toNat
+
+end
+
+end A226895.P13079557144264095713
+
+namespace A226895
+
+/-- `A000040(Δ[floor(∏[root(e, n+1)])])` -/
+def P13079557144264095713.Spec : Prop :=
+  ∀ n, P13079557144264095713.a n = A226895 (n + 1)
+
+end A226895
+
 /-! ## A226895.P11214740472914958529
 
 `Δ[A226894(1+n)]`
 
-The canonical program, it is in `Seq.B002.C005`.
+The canonical program, it is in `Seq.B001.C010`.
 -/
 
 namespace A226895
@@ -7566,63 +7480,30 @@ def P7865713342337773623.Spec : Prop :=
 
 end A226895
 
-/-! ## A226895.P13079557144264095713
-
-`A000040(Δ[floor(∏[root(e, n+1)])])`
--/
-
-namespace A226895.P13079557144264095713
-noncomputable section
-
-def f2 : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  Real.exp 1 ^ (1 / (n + 1 : ℝ))
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊∏ j ∈ Finset.range (n + 1), f2 j⌋
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000040 (f1 (n + 1) - f1 n).toNat
-
-end
-
-end A226895.P13079557144264095713
-
-namespace A226895
-
-/-- `A000040(Δ[floor(∏[root(e, n+1)])])` -/
-def P13079557144264095713.Spec : Prop :=
-  ∀ n, P13079557144264095713.a n = A226895 (n + 1)
-
-end A226895
-
 /-!
 # A226896: Position of log n in the joint ranking of harmonic numbers H(k) and {log k}, for k >= 1; complement of A226894.
 
-The programs for A226896, the canonical program `A226896.P11110189977408264189` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A226896 has offset 1).
+The programs for A226896, the canonical program `A226896.P6171140960157064637` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A226896 has offset 1).
 
-The definition of A226896 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A226896 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A226896.P6171140960157064637
 
 `round((1+n)/exp(γ))+n`
+
+The canonical program, it is in `Seq.B000.C037`.
 -/
-
-namespace A226896.P6171140960157064637
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway ((1 + n : ℝ) / Real.exp Real.eulerMascheroniConstant) + (n : ℤ)
-
-end
-
-end A226896.P6171140960157064637
 
 namespace A226896
 
 /-- `round((1+n)/exp(γ))+n` -/
 def P6171140960157064637.Spec : Prop :=
   ∀ n, P6171140960157064637.a n = A226896 (n + 1)
+
+theorem P6171140960157064637.correct : P6171140960157064637.Spec := by
+  intro n
+  simp only [A226896, Nat.add_sub_cancel]
 
 end A226896
 
@@ -7689,19 +7570,23 @@ end A226896
 /-! ## A226896.P11110189977408264189
 
 `A023443(A226190(n+1)+n+1)`
-
-The canonical program, it is in `Seq.B001.C010`.
 -/
+
+namespace A226896.P11110189977408264189
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A023443 (A226190 (n + 1) + (n + 1 : ℤ)).toNat
+
+end
+
+end A226896.P11110189977408264189
 
 namespace A226896
 
 /-- `A023443(A226190(n+1)+n+1)` -/
 def P11110189977408264189.Spec : Prop :=
   ∀ n, P11110189977408264189.a n = A226896 (n + 1)
-
-theorem P11110189977408264189.correct : P11110189977408264189.Spec := by
-  intro n
-  simp only [A226896, Nat.add_sub_cancel]
 
 end A226896
 
@@ -7854,21 +7739,6 @@ end
 
 end A226898.P4046853529276080840
 
-/-! ## A226898.P4060813100804504785
-
-`A335450(gcd(A177769(n+1), A296507(n+1)))`
--/
-
-namespace A226898.P4060813100804504785
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A335450 (Int.gcd (A177769 (n + 1)) (A296507 (n + 1)))
-
-end
-
-end A226898.P4060813100804504785
-
 /-! ## A226898.P17124756014408426159
 
 `A376363(A309906(n+1))`
@@ -7883,6 +7753,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A226898.P17124756014408426159
+
+/-! ## A226898.P17011769144856953979
+
+`A359944(A297182(n+1))`
+-/
+
+namespace A226898.P17011769144856953979
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A359944 (A297182 (n + 1)).toNat
+
+end
+
+end A226898.P17011769144856953979
 
 /-!
 # A226899: Numbers n for which Delta(m) < Delta(n) for all m < n, where Delta is Hooley's Delta function A226898.
@@ -7938,21 +7823,18 @@ end
 
 end A226899.P16963807273500685378
 
-/-! ## A226899.P1775343899665850852
+/-! ## A226899.P2579393121340074266
 
-`filter[A309278(n), A213729(#)]`
+`A130916(A309278(n+1))`
 -/
 
-namespace A226899.P1775343899665850852
+namespace A226899.P2579393121340074266
 noncomputable section
 
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A309278 n
-
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => A213729 (f1 j).toNat = 1) n)
+  A130916 (A309278 (n + 1)).toNat
 
 end
 
-end A226899.P1775343899665850852
+end A226899.P2579393121340074266
 

@@ -2,9 +2,15 @@
   "description": "Triangle read by rows: T(n,k) is the number of bargraphs of semiperimeter n having width k (n>=2, k>=1).",
   "id": "A271942",
   "mentions": [
+    "A001263",
+    "A005408",
+    "A005891",
+    "A063490",
     "A082582",
     "A145904",
-    "A271943"
+    "A160747",
+    "A271943",
+    "A273350"
   ],
   "tags": [
     "formulas",

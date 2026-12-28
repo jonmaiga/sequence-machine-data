@@ -1,0 +1,15 @@
+{
+  "description": "Number of (1,2)-efficient sets in the n X n grid graph up to grid automorphisms.",
+  "id": "A403422",
+  "mentions": [],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 75,
+    "source": "joeis"
+  }
+}

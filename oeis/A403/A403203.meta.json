@@ -1,0 +1,21 @@
+{
+  "description": "Let k = A064771(n) be the n-th pseudoperfect number such that {d_i} is a unique subset of its aliquot divisors that sums to k, a(n) is the least number m such that k * d_i * m - 1 is prime for all i; a(n) = -1 if no such m exists.",
+  "id": "A403203",
+  "mentions": [
+    "A002997",
+    "A006972",
+    "A064771",
+    "A319011",
+    "A403198",
+    "A403200",
+    "A403202"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 49,
+    "source": "oeis-bfile"
+  }
+}

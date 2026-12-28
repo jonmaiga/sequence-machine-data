@@ -3,6 +3,7 @@
   "id": "A396925",
   "mentions": [
     "A000010",
+    "A005382",
     "A014197",
     "A014573"
   ],
@@ -12,6 +13,6 @@
   "terms": {
     "offset": 1,
     "size": 54,
-    "source": "joeis"
+    "source": "oeis-bfile"
   }
 }

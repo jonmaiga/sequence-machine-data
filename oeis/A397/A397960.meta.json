@@ -1,0 +1,22 @@
+{
+  "description": "Maximum number of distinct tape cells scanned by a halting n-state 2-symbol Turing machine started on a blank tape.",
+  "id": "A397960",
+  "mentions": [
+    "A004147",
+    "A028444",
+    "A060843",
+    "A393376",
+    "A395645"
+  ],
+  "tags": [
+    "hard",
+    "more",
+    "nonn",
+    "unreviewed"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 5,
+    "source": "oeis-entry"
+  }
+}

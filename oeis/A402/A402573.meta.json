@@ -1,0 +1,17 @@
+{
+  "description": "Pebble automaton problem (peBBle(n)): Maximum number of steps it takes for any pebble automaton to stabilize, starting from an initial state of n pebbles in a single cell.",
+  "id": "A402573",
+  "mentions": [
+    "A060843"
+  ],
+  "tags": [
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 10,
+    "source": "oeis-entry"
+  }
+}

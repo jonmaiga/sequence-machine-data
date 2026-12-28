@@ -1,0 +1,18 @@
+{
+  "description": "The number of symmetric pairs of primes, p and q, about n>=4 with floor(n/2) <= p < n < q <= ceiling(3n/2) and p+q=2n.",
+  "id": "A398608",
+  "mentions": [
+    "A082467",
+    "A129301",
+    "A129302",
+    "A279792"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 4,
+    "size": 97,
+    "source": "joeis"
+  }
+}

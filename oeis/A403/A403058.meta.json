@@ -1,0 +1,20 @@
+{
+  "description": "Number of nonempty subsets S of {1,...,n} such that gcd(S) = 1 and every nonempty proper subset of S has GCD greater than 1.",
+  "id": "A403058",
+  "mentions": [
+    "A000010",
+    "A000740",
+    "A085945",
+    "A320426",
+    "A343659"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 63,
+    "source": "oeis-bfile"
+  }
+}

@@ -1,7 +1,9 @@
 {
   "description": "Decimal expansion of sqrt(Pi)/19.",
   "id": "A019721",
-  "mentions": [],
+  "mentions": [
+    "A002161"
+  ],
   "tags": [
     "cons",
     "nonn"

@@ -38,14 +38,15 @@ import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
-import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
+import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C049
+import Seq.B000.C050
 import Seq.B000.C051
 import Seq.B000.C052
 import Seq.B001.C000
@@ -57,6 +58,7 @@ import Seq.B001.C005
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C011
+import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C001
@@ -94,6 +96,7 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
+import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C018
@@ -16108,27 +16111,6 @@ end
 
 end A051882.P1870023095111803066
 
-/-! ## A051882.P7985500460630742828
-
-`eq[1, A001222(a(A051907(n)))]` with `a(0)=2, a(1)=4`
--/
-
-namespace A051882.P7985500460630742828
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1
-
-def f2 : ℕ → ℤ := SequenceMachineLib.rec [2, 4] fun n f2 =>
-  A001222 (f2 (A051907 n).toNat).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n
-
-end
-
-end A051882.P7985500460630742828
-
 /-! ## A051882.P17213716721099623613
 
 `comp[A052428(A077028(n))-2]+2`
@@ -16147,6 +16129,27 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A051882.P17213716721099623613
+
+/-! ## A051882.P6389227901792140881
+
+`eq[A000007(n), A339629(n)]`
+-/
+
+namespace A051882.P6389227901792140881
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000007 n
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A339629 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
+
+end
+
+end A051882.P6389227901792140881
 
 /-!
 # A051884: Smallest number larger than the previous term which is not a prime but is relatively prime to the previous term.

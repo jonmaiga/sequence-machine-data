@@ -1,0 +1,15 @@
+{
+  "description": "Maximum number of edges in a simple graph on n vertices with no 3-regular subgraph.",
+  "id": "A403075",
+  "mentions": [],
+  "tags": [
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 18,
+    "source": "oeis-entry"
+  }
+}

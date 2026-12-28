@@ -1,17 +1,24 @@
 {
-  "description": "A nonsense sequence.",
+  "description": "Triangle read by rows: T(n,k) = (-1)^k * (F(k+1)*F(n-k+1) - F(k)*F(k-1)) for n >= 0 and 0 <= k <= n, where F(n) = A000045(n) is the Fibonacci sequence (with F(-1) = 1).",
   "id": "A152462",
-  "mentions": [],
+  "mentions": [
+    "A000045",
+    "A001519",
+    "A001629",
+    "A007598",
+    "A061646",
+    "A103433",
+    "A103434"
+  ],
   "tags": [
+    "formulas",
     "less",
-    "obsc",
     "sign",
-    "tabl",
-    "uned"
+    "tabl"
   ],
   "terms": {
     "offset": 0,
     "size": 66,
-    "source": "oeis-entry"
+    "source": "joeis"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "description": "Smallest nonempty set S containing prime divisors of 6k+7 for each k in S.",
+  "description": "Primes reachable from every vertex in the orbit of the least prime not dividing 7 under the map k -> prime divisors of 6*k+7.",
   "id": "A020604",
   "mentions": [],
   "tags": [

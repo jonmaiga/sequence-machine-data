@@ -1,5 +1,5 @@
 {
-  "description": "E.g.f. A(x) satisfies: A(A(x)) = sinh( arcsin(x) ).",
+  "description": "Let A be the series with A(0)=0 and A'(0)=1 satisfying A(A(x)) = sinh(arcsin(x)). Then a(n) = (2*n-1)! * [x^(2*n-1)] A(x) for n>=1.",
   "id": "A318635",
   "mentions": [
     "A101927",

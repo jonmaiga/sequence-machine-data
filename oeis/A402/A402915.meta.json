@@ -1,0 +1,20 @@
+{
+  "description": "Number of free n-ominoes P for which some n-omino with the same covariogram is neither a translate of P nor a translate of P rotated by 180 degrees.",
+  "id": "A402915",
+  "mentions": [
+    "A000105",
+    "A001168",
+    "A401047"
+  ],
+  "tags": [
+    "hard",
+    "more",
+    "nonn",
+    "unreviewed"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 18,
+    "source": "oeis-entry"
+  }
+}

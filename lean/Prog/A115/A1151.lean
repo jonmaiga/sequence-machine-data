@@ -35,14 +35,15 @@ import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C036
-import Seq.B000.C039
+import Seq.B000.C037
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C050
-import Seq.B000.C052
+import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -94,7 +95,6 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
-import Seq.Opaque.C013
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -1444,35 +1444,6 @@ def P16430968393863973784.Spec : Prop :=
 
 end A115105
 
-/-! ## A115105.P16482167599574787436
-
-`eq[1, A011973(A335519(1+n))]+1`
--/
-
-namespace A115105.P16482167599574787436
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A011973 (A335519 (1 + n)).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n + 1
-
-end
-
-end A115105.P16482167599574787436
-
-namespace A115105
-
-/-- `eq[1, A011973(A335519(1+n))]+1` -/
-def P16482167599574787436.Spec : Prop :=
-  ∀ n, (P16482167599574787436.a n : ℤ) = A115105 (n + 1)
-
-end A115105
-
 /-! ## A115105.P9374408107975348682
 
 `lt[n*A186748(A166974(n)), n]`
@@ -1589,20 +1560,20 @@ end A115105
 The programs for A115106, there is no canonical definition to state claims against.
 -/
 
-/-! ## A115106.P18266665104414726951
+/-! ## A115106.P9382744959225836481
 
-`A274581(A024744(n+1))+A237667(3*n+1)`
+`A305933(A339252(n))`
 -/
 
-namespace A115106.P18266665104414726951
+namespace A115106.P9382744959225836481
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A274581 (A024744 (n + 1)).toNat + A237667 (3 * n + 1)
+  A305933 (A339252 n).toNat
 
 end
 
-end A115106.P18266665104414726951
+end A115106.P9382744959225836481
 
 /-!
 # A115107: Numerator of q_n = -4*n + 2*(1+n)*HarmonicNumber(n).
@@ -1691,20 +1662,20 @@ end A115107.P3856586885865544750
 The programs for A115108, there is no canonical definition to state claims against.
 -/
 
-/-! ## A115108.P16855952961660866313
+/-! ## A115108.P16241087921635299764
 
-`A220501(A050342(n)*A359267(n+1))`
+`A175957(a(n-1))` with `a(0)=1, a(1)=4`
 -/
 
-namespace A115108.P16855952961660866313
+namespace A115108.P16241087921635299764
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A220501 (A050342 n * A359267 (n + 1)).toNat
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 4] fun n a =>
+  A175957 (a (n - 1)).toNat
 
 end
 
-end A115108.P16855952961660866313
+end A115108.P16241087921635299764
 
 /-!
 # A115109: Expansion of (1 -2*x +4*x^2 -22*x^3 +6*x^4 +268*x^5 -854*x^6 +3596*x^7 -3100*x^8)/((1 -2*x)/(1 -2*x -4*x^2)).
@@ -8637,6 +8608,21 @@ end
 
 end A115159.P16173951624830525853
 
+/-! ## A115159.P7802987025619808526
+
+`A262959(A032555(n+2))`
+-/
+
+namespace A115159.P7802987025619808526
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A262959 (A032555 (n + 2)).toNat
+
+end
+
+end A115159.P7802987025619808526
+
 /-!
 # A115162: Positive numbers that are not the sum of a triangular number, a square and a cube, all of them greater than or equal to 1.
 
@@ -10665,49 +10651,6 @@ def P13206827455252427791.Spec : Prop :=
   ∀ n, P13206827455252427791.a n = A115168 (n + 1)
 
 end A115168
-
-/-!
-# A115169: Integers b > 0 for which there exists a positive integer a <= b such that (a^2 + b^2) / (1 + a*b) is an integer.
-
-The programs for A115169, there is no canonical definition to state claims against.
--/
-
-/-! ## A115169.P8786642319429909337
-
-`A335127(or(A000384(n), A024916(n+1)))`
--/
-
-namespace A115169.P8786642319429909337
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A335127 (Int.lor (A000384 n) (A024916 (n + 1))).toNat
-
-end
-
-end A115169.P8786642319429909337
-
-/-! ## A115169.P7325457868242159961
-
-`∪[A052045(n+1), A102823(A052045(n+1))]`
--/
-
-namespace A115169.P7325457868242159961
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A052045 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A102823 (A052045 (n + 1)).toNat
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A115169.P7325457868242159961
 
 /-!
 # A115178: Expansion of c(x^2+x^3), c(x) the g.f. of A000108.

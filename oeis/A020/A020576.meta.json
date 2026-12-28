@@ -1,5 +1,5 @@
 {
-  "description": "Smallest nonempty set S containing prime divisors of 2k+3 for each k in S.",
+  "description": "Primes reachable from every vertex in the orbit of the least prime not dividing 3 under the map k -> prime divisors of 2*k+3.",
   "id": "A020576",
   "mentions": [],
   "tags": [

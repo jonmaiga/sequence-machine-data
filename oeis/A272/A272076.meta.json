@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that abs(7*n^2 - 371*n + 4871) is prime.",
+  "description": "Numbers k such that abs(7*k^2 - 371*k + 4871) is prime.",
   "id": "A272076",
   "mentions": [
     "A005846",

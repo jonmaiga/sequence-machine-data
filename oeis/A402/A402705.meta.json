@@ -1,0 +1,16 @@
+{
+  "description": "Number of properly colored labeled graphs on [n] (as in A240936) such that the set of smallest vertices in each color class forms an independent set.",
+  "id": "A402705",
+  "mentions": [
+    "A240936"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 17,
+    "source": "joeis"
+  }
+}

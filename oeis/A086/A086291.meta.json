@@ -1,5 +1,5 @@
 {
-  "description": "Maximal exponent in prime factorization of 7-smooth numbers.",
+  "description": "Maximum exponent in prime factorization of 7-smooth numbers.",
   "id": "A086291",
   "mentions": [
     "A002473",

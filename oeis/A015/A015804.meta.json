@@ -2,6 +2,8 @@
   "description": "Numbers k such that phi(k) + 11 | sigma(k).",
   "id": "A015804",
   "mentions": [
+    "A000010",
+    "A000203",
     "A015792",
     "A015793",
     "A015796",

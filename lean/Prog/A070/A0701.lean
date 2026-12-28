@@ -20,12 +20,12 @@ import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
-import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C026
-import Seq.B000.C027
+import Seq.B000.C028
 import Seq.B000.C029
+import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C033
 import Seq.B000.C036
@@ -44,6 +44,7 @@ import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -1239,6 +1240,21 @@ end
 
 end A070109.P5245910561362485195
 
+/-! ## A070109.P15752184160579494944
+
+`and(A024155(n+1), A265178(n+1))`
+-/
+
+namespace A070109.P15752184160579494944
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A024155 (n + 1)) (A265178 (n + 1))
+
+end
+
+end A070109.P15752184160579494944
+
 /-! ## A070109.P3146418030811683876
 
 `A015068(n)%A353854(n)`
@@ -1674,6 +1690,21 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A070112.P4600028789261778452
+
+/-! ## A070112.P6622627987616979234
+
+`A070113(A187829(n+1))`
+-/
+
+namespace A070112.P6622627987616979234
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A070113 (A187829 (n + 1)).toNat
+
+end
+
+end A070112.P6622627987616979234
 
 /-!
 # A070113: Numbers k such that [A070080(k), A070081(k), A070082(k)] is a scalene integer triangle with relatively prime side lengths.
@@ -2294,6 +2325,21 @@ end
 
 end A070118.P13733266011494458994
 
+/-! ## A070118.P7926717686204518837
+
+`A070124(A187829(n+1))`
+-/
+
+namespace A070118.P7926717686204518837
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A070124 (A187829 (n + 1)).toNat
+
+end
+
+end A070118.P7926717686204518837
+
 /-!
 # A070119: Numbers k such that [A070080(k), A070081(k), A070082(k)] is an acute integer triangle with relatively prime side lengths.
 
@@ -2365,28 +2411,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A070119.P12821973467752354045
-
-/-! ## A070119.P4852582996259268245
-
-`∪[A070125(n+1), A373948(A114411(3*n+2))]`
--/
-
-namespace A070119.P4852582996259268245
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A070125 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A373948 (A114411 (3 * n + 2)).toNat
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A070119.P4852582996259268245
 
 /-!
 # A070120: Numbers n such that [A070080(n), A070081(n), A070082(n)] is an acute integer triangle with prime side lengths.
@@ -4543,21 +4567,6 @@ end
 
 end A070140.P17429806779207932768
 
-/-! ## A070140.P7635726929671593879
-
-`A340999(A370559(2*(n+2))+A001065(n+1))`
--/
-
-namespace A070140.P7635726929671593879
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A340999 ((A370559 (2 * (n + 2)) + A001065 (n + 1)).toNat + 204)
-
-end
-
-end A070140.P7635726929671593879
-
 /-! ## A070140.P13393115058507027322
 
 `A341594(gcd(A182869(n+1), A353589(n)))`
@@ -4573,95 +4582,35 @@ end
 
 end A070140.P13393115058507027322
 
-/-! ## A070140.P12176589261595004776
+/-! ## A070140.P12194105098389296224
 
-`A076489(and(A046523(n+1), A193960(n)))`
+`A117464(n)%A333748(n+1)`
 -/
 
-namespace A070140.P12176589261595004776
+namespace A070140.P12194105098389296224
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A076489 (Int.land (A046523 (n + 1)) (A193960 n)).toNat
+  Int.tmod (A117464 n) (A333748 (n + 1))
 
 end
 
-end A070140.P12176589261595004776
+end A070140.P12194105098389296224
 
-/-! ## A070140.P4170423357900815699
+/-! ## A070140.P16276132299097855576
 
-`A161062(and(A046523(n+1), A193960(n))+1)`
+`A395053(A396079(n+1))`
 -/
 
-namespace A070140.P4170423357900815699
+namespace A070140.P16276132299097855576
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A161062 (Int.land (A046523 (n + 1)) (A193960 n) + 1).toNat
+  A395053 (A396079 (n + 1)).toNat
 
 end
 
-end A070140.P4170423357900815699
-
-/-! ## A070140.P4851821159847307195
-
-`A245837(and(A046523(n+1), A193960(n))+8)`
--/
-
-namespace A070140.P4851821159847307195
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A245837 (Int.land (A046523 (n + 1)) (A193960 n) + 8).toNat
-
-end
-
-end A070140.P4851821159847307195
-
-/-! ## A070140.P9727879860004539365
-
-`A064834(and(A046523(n+1), A193960(n)))%2`
--/
-
-namespace A070140.P9727879860004539365
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A064834 (Int.land (A046523 (n + 1)) (A193960 n)).toNat) 2
-
-end
-
-end A070140.P9727879860004539365
-
-/-! ## A070140.P16202819041146774671
-
-`and(n, A046080(A112063(n+1)))`
--/
-
-namespace A070140.P16202819041146774671
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.land (n : ℤ) (A046080 (A112063 (n + 1)).toNat)
-
-end
-
-end A070140.P16202819041146774671
-
-/-! ## A070140.P14742830810192971500
-
-`A000035(n)*A046080(A112063(n+1))`
--/
-
-namespace A070140.P14742830810192971500
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000035 n * A046080 (A112063 (n + 1)).toNat
-
-end
-
-end A070140.P14742830810192971500
+end A070140.P16276132299097855576
 
 /-!
 # A070141: Number of obtuse integer triangles with perimeter n having integral area.
@@ -4683,36 +4632,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A070141.P17702127431829708152
-
-/-! ## A070141.P12201898838938497640
-
-`C(A070138(1+n), A194446(A008917(n+1)))`
--/
-
-namespace A070141.P12201898838938497640
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.choose (A070138 (1 + n)).toNat (A194446 (A008917 (n + 1)).toNat).toNat
-
-end
-
-end A070141.P12201898838938497640
-
-/-! ## A070141.P5400989352900586748
-
-`A334234(A334260(n+1))%A193738(A334239(n+1))`
--/
-
-namespace A070141.P5400989352900586748
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A334234 (A334260 (n + 1)).toNat) (A193738 (A334239 (n + 1)).toNat)
-
-end
-
-end A070141.P5400989352900586748
 
 /-! ## A070141.P11217011906264095227
 
@@ -4743,6 +4662,36 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A070141.P16106617395791834608
+
+/-! ## A070141.P2788626046108178211
+
+`A117516(n)%A375120(n+1)`
+-/
+
+namespace A070141.P2788626046108178211
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A117516 n) (A375120 (n + 1))
+
+end
+
+end A070141.P2788626046108178211
+
+/-! ## A070141.P9651190136677307404
+
+`A227879(n+1)%A102641(n+1)`
+-/
+
+namespace A070141.P9651190136677307404
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A227879 (n + 1)) (A102641 (n + 1))
+
+end
+
+end A070141.P9651190136677307404
 
 /-!
 # A070142: Numbers k such that [A070080(k), A070081(k), A070082(k)] is an integer triangle with integer area.
@@ -4777,21 +4726,6 @@ end A070142.P12794065375662375630
 
 The programs for A070143, there is no canonical definition to state claims against.
 -/
-
-/-! ## A070143.P3190285068231442822
-
-`A070142(A138529(n+1)%A187124(3*n+5))`
--/
-
-namespace A070143.P3190285068231442822
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A070142 (Int.tmod (A138529 (n + 1)) (A187124 (3 * n + 5))).toNat
-
-end
-
-end A070143.P3190285068231442822
 
 /-! ## A070143.P1855698066395543859
 
@@ -5795,28 +5729,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A070159.P5647445537051816914
-
-/-! ## A070159.P7309013210900592876
-
-`∪[A000040(n+1), A340105(3*n+2)]`
--/
-
-namespace A070159.P7309013210900592876
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000040 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A340105 (3 * n + 2)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A070159.P7309013210900592876
 
 /-! ## A070159.P1473176030077583116
 
@@ -7215,27 +7127,6 @@ end
 
 end A070168.P10678247872019346721
 
-/-! ## A070168.P6933992691758979161
-
-`A070165(record[∑[A321765(3*n+1)]])`
--/
-
-namespace A070168.P6933992691758979161
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A321765 (3 * n + 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A070165 (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)).toNat
-
-end
-
-end A070168.P6933992691758979161
-
 /-!
 # A070169: Rounded total surface area of a regular tetrahedron with edge length n.
 
@@ -7679,35 +7570,6 @@ def P11058593285808065224.Spec : Prop :=
 
 end A070172
 
-/-! ## A070172.P12745328876519681987
-
-`fp[log(∏{d}[n, exp(#)])]`
--/
-
-namespace A070172.P12745328876519681987
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f1 : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  Real.log (∏ d ∈ Nat.divisors (f2 n), Real.exp (d : ℝ))
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => (n : ℝ) < f1 j) 0
-
-end
-
-end A070172.P12745328876519681987
-
-namespace A070172
-
-/-- `fp[log(∏{d}[n, exp(#)])]` -/
-def P12745328876519681987.Spec : Prop :=
-  ∀ n, (P12745328876519681987.a n : ℤ) = A070172 (n + 1)
-
-end A070172
-
 /-! ## A070172.P4727888774298032088
 
 `fp[A322200(∑[n])]`
@@ -7734,6 +7596,35 @@ namespace A070172
 /-- `fp[A322200(∑[n])]` -/
 def P4727888774298032088.Spec : Prop :=
   ∀ n, (P4727888774298032088.a n : ℤ) = A070172 (n + 1)
+
+end A070172
+
+/-! ## A070172.P12745328876519681987
+
+`fp[log(∏{d}[n, exp(#)])]`
+-/
+
+namespace A070172.P12745328876519681987
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def f1 : ℕ → ℝ := SequenceMachineLib.memo fun n =>
+  Real.log (∏ d ∈ Nat.divisors (f2 n), Real.exp (d : ℝ))
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => (n : ℝ) < f1 j) 0
+
+end
+
+end A070172.P12745328876519681987
+
+namespace A070172
+
+/-- `fp[log(∏{d}[n, exp(#)])]` -/
+def P12745328876519681987.Spec : Prop :=
+  ∀ n, (P12745328876519681987.a n : ℤ) = A070172 (n + 1)
 
 end A070172
 
@@ -8004,6 +7895,42 @@ end
 
 end A070175.P698958080818726684
 
+/-! ## A070175.P7655074309706342685
+
+`filter[A325238(n+1), A353627(#)]`
+-/
+
+namespace A070175.P7655074309706342685
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A325238 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => A353627 (f1 j).toNat = 1) n)
+
+end
+
+end A070175.P7655074309706342685
+
+/-! ## A070175.P7453011432135729799
+
+`filter[A384010(n+1), A353627(#)]`
+-/
+
+namespace A070175.P7453011432135729799
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A384010 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => A353627 (f1 j).toNat = 1) n)
+
+end
+
+end A070175.P7453011432135729799
+
 /-! ## A070175.P14057582605286955931
 
 `filter[A385722(n+1), A353627(#)]`
@@ -8021,24 +7948,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A070175.P14057582605286955931
-
-/-! ## A070175.P11677020899241412918
-
-`filter[A385722(n+1), A353628(#)]`
--/
-
-namespace A070175.P11677020899241412918
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A385722 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => A353628 (f1 j).toNat = 1) n)
-
-end
-
-end A070175.P11677020899241412918
 
 /-!
 # A070176: Let s(n) be smallest number >= n which is a sum of two squares (A001481); sequence gives s(n) - n.
@@ -8838,27 +8747,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A070184.P468493783546628187
-
-/-!
-# A070186: Primes p such that x^10 = 2 has a solution mod p, but x^(10^2) = 2 has no solution mod p.
-
-The programs for A070186, there is no canonical definition to state claims against.
--/
-
-/-! ## A070186.P1468281076075747666
-
-`A219602(2*A304412(n+1))`
--/
-
-namespace A070186.P1468281076075747666
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A219602 (2 * A304412 (n + 1)).toNat
-
-end
-
-end A070186.P1468281076075747666
 
 /-!
 # A070188: Primes p such that x^12 = 2 has a solution mod p, but x^(12^2) = 2 has no solution mod p.

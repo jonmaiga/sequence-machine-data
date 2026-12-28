@@ -1,0 +1,22 @@
+{
+  "description": "Number of numbers k < n not dividing n such that gcd(n,k) is prime.",
+  "id": "A402739",
+  "mentions": [
+    "A000010",
+    "A001221",
+    "A010051",
+    "A109606",
+    "A117494",
+    "A402741"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 86,
+    "source": "oeis-bfile"
+  }
+}

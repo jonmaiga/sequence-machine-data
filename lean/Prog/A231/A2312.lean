@@ -25,13 +25,14 @@ import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C031
 import Seq.B000.C032
+import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
-import Seq.B000.C040
+import Seq.B000.C041
 import Seq.B000.C045
-import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C050
 import Seq.B001.C000
@@ -63,7 +64,7 @@ import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B006.C002
-import Seq.B007.C000
+import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
@@ -89,7 +90,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers_references
@@ -334,29 +334,6 @@ def P11594291845623145946.Spec : Prop :=
 
 end A231204
 
-/-! ## A231204.P4256273073561631128
-
-`A073642(A030101(n))`
--/
-
-namespace A231204.P4256273073561631128
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A073642 (A030101 n).toNat
-
-end
-
-end A231204.P4256273073561631128
-
-namespace A231204
-
-/-- `A073642(A030101(n))` -/
-def P4256273073561631128.Spec : Prop :=
-  ∀ n, P4256273073561631128.a n = A231204 n
-
-end A231204
-
 /-! ## A231204.P15672617337611013021
 
 `A359495(n)+A073642(n)`
@@ -423,29 +400,6 @@ namespace A231204
 /-- `A124757((A145341(n+1)-1)/2)` -/
 def P2076064197172972661.Spec : Prop :=
   ∀ n, P2076064197172972661.a n = A231204 n
-
-end A231204
-
-/-! ## A231204.P6163994337420522402
-
-`A029931(A030101(n))-A000120(n)`
--/
-
-namespace A231204.P6163994337420522402
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A029931 (A030101 n).toNat - A000120 n
-
-end
-
-end A231204.P6163994337420522402
-
-namespace A231204
-
-/-- `A029931(A030101(n))-A000120(n)` -/
-def P6163994337420522402.Spec : Prop :=
-  ∀ n, P6163994337420522402.a n = A231204 n
 
 end A231204
 
@@ -538,6 +492,52 @@ namespace A231204
 /-- `A000120(n)*A029837(n+1)-A029931(n)` -/
 def P3187146354439622219.Spec : Prop :=
   ∀ n, P3187146354439622219.a n = A231204 n
+
+end A231204
+
+/-! ## A231204.P4256273073561631128
+
+`A073642(A030101(n))`
+-/
+
+namespace A231204.P4256273073561631128
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A073642 (A030101 n).toNat
+
+end
+
+end A231204.P4256273073561631128
+
+namespace A231204
+
+/-- `A073642(A030101(n))` -/
+def P4256273073561631128.Spec : Prop :=
+  ∀ n, P4256273073561631128.a n = A231204 n
+
+end A231204
+
+/-! ## A231204.P6163994337420522402
+
+`A029931(A030101(n))-A000120(n)`
+-/
+
+namespace A231204.P6163994337420522402
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A029931 (A030101 n).toNat - A000120 n
+
+end
+
+end A231204.P6163994337420522402
+
+namespace A231204
+
+/-- `A029931(A030101(n))-A000120(n)` -/
+def P6163994337420522402.Spec : Prop :=
+  ∀ n, P6163994337420522402.a n = A231204 n
 
 end A231204
 
@@ -683,7 +683,7 @@ def P15826360091647665612.Spec : Prop :=
 end A231204
 
 /-!
-# A231205: Table of maximal number of guesses required to solve a Mastermind variant, read by columns.
+# A231205: Table of maximum number of guesses required to solve a Mastermind variant, read by columns.
 
 The programs for A231205, there is no canonical definition to state claims against.
 -/
@@ -1853,21 +1853,6 @@ end
 
 end A231227.P18082199521521186991
 
-/-! ## A231227.P540954922329707751
-
-`A231441(n+1)-A212619(A027052(3*n))`
--/
-
-namespace A231227.P540954922329707751
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A231441 (n + 1) - A212619 (A027052 (3 * n)).toNat
-
-end
-
-end A231227.P540954922329707751
-
 /-! ## A231227.P5970680831196797321
 
 `A231441(n+1)-A082784(A036469(2*n+3))`
@@ -1915,6 +1900,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A231227.P13189544176932626541
+
+/-! ## A231227.P8950897791031196841
+
+`A231441(A043320(n+1))`
+-/
+
+namespace A231227.P8950897791031196841
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A231441 (A043320 (n + 1)).toNat
+
+end
+
+end A231227.P8950897791031196841
 
 /-!
 # A231228: Number of permutations of [n] with exactly one occurrence of one of the consecutive patterns 123, 1432, 2431, 3421.
@@ -4068,21 +4068,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A231246.P5817836040763863731
-
-/-! ## A231246.P6120296363300171461
-
-`A325182(A055080(n+1)²)`
--/
-
-namespace A231246.P6120296363300171461
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A325182 (A055080 (n + 1) ^ 2).toNat
-
-end
-
-end A231246.P6120296363300171461
 
 /-! ## A231246.P1440808804547616816
 

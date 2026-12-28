@@ -1,5 +1,5 @@
 {
-  "description": "Irregular triangle read by rows where T(n,k) is the number of integer partitions of n with omega-sequence summing to n.",
+  "description": "Irregular triangle read by rows where T(n,k) is the number of integer partitions of n with omega-sequence summing to k.",
   "id": "A325414",
   "mentions": [
     "A000041",
@@ -28,6 +28,6 @@
   "terms": {
     "offset": 0,
     "size": 87,
-    "source": "oeis-entry"
+    "source": "joeis"
   }
 }

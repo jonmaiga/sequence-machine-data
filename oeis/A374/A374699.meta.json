@@ -38,12 +38,12 @@
     "A375135"
   ],
   "tags": [
-    "more",
+    "formulas",
     "nonn"
   ],
   "terms": {
     "offset": 0,
-    "size": 26,
-    "source": "oeis-entry"
+    "size": 36,
+    "source": "joeis"
   }
 }

@@ -1,0 +1,18 @@
+{
+  "description": "Number of compositions of n such that every part of both the composition and its complement is either 1 or a prime.",
+  "id": "A404005",
+  "mentions": [
+    "A000040",
+    "A011782",
+    "A404004"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 40,
+    "source": "oeis-entry"
+  }
+}

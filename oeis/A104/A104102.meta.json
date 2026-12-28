@@ -1,13 +1,17 @@
 {
   "description": "Number of primes >= p(n)# and < p(n)# + p(n+1)^2 where p(i)=i-th prime, p(i)#=i-th primorial.",
   "id": "A104102",
-  "mentions": [],
+  "mentions": [
+    "A002110",
+    "A005235",
+    "A174023"
+  ],
   "tags": [
     "nonn"
   ],
   "terms": {
     "offset": 1,
-    "size": 14,
-    "source": "oeis-entry"
+    "size": 58,
+    "source": "oeis-bfile"
   }
 }

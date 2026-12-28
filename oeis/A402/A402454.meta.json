@@ -1,0 +1,19 @@
+{
+  "description": "a(n) is the smallest tetrahedral number divisible by the n-th prime.",
+  "id": "A402454",
+  "mentions": [
+    "A000040",
+    "A000292",
+    "A126995"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 39,
+    "source": "joeis"
+  }
+}

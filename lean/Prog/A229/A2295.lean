@@ -27,11 +27,9 @@ import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
-import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
-import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
@@ -44,7 +42,7 @@ import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
-import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C050
 import Seq.B000.C051
 import Seq.B001.C000
@@ -72,7 +70,6 @@ import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
 import Seq.B005.C001
-import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B009.C000
@@ -100,6 +97,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -1292,20 +1290,20 @@ end
 
 end A229510.P7872312515685502048
 
-/-! ## A229510.P1646749484407134813
+/-! ## A229510.P11328864651117794822
 
-`A173066(A182779(n+1))`
+`A217511(A358407(n+1))`
 -/
 
-namespace A229510.P1646749484407134813
+namespace A229510.P11328864651117794822
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A173066 (A182779 (n + 1)).toNat
+  A217511 (A358407 (n + 1)).toNat
 
 end
 
-end A229510.P1646749484407134813
+end A229510.P11328864651117794822
 
 /-!
 # A229511: Numbers k whose arithmetic derivative (k') is a triangular number.
@@ -4533,20 +4531,20 @@ end
 
 end A229541.P5336805712966717690
 
-/-! ## A229541.P15859568931191232669
+/-! ## A229541.P14127412594907769729
 
-`A141736(A310455(n))`
+`A383575(A026647(n))`
 -/
 
-namespace A229541.P15859568931191232669
+namespace A229541.P14127412594907769729
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A141736 (A310455 n).toNat
+  A383575 (A026647 n).toNat
 
 end
 
-end A229541.P15859568931191232669
+end A229541.P14127412594907769729
 
 /-!
 # A229545: Numbers n such that n + (sum of digits of n) is a palindrome.
@@ -5028,26 +5026,26 @@ end
 
 end A229547.P1369849094000689849
 
-/-! ## A229547.P8643690827849322827
+/-! ## A229547.P7202152617479257312
 
-`eq[A007318(A007318(n)), A360257(2*(n+1))]`
+`eq[A061901(n), A172363(n)]`
 -/
 
-namespace A229547.P8643690827849322827
+namespace A229547.P7202152617479257312
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007318 (A007318 n).toNat
+  A061901 n
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A360257 (2 * (n + 1))
+  A172363 n
 
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   SequenceMachineLib.nth (fun j => f1 j = f2 j) n
 
 end
 
-end A229547.P8643690827849322827
+end A229547.P7202152617479257312
 
 /-!
 # A229548: E.g.f. satisfies: A(x) = x + A'(x) * Integral A(x) dx.
@@ -6124,21 +6122,6 @@ end A229564.P2761144733711765490
 
 The programs for A229565, there is no canonical definition to state claims against.
 -/
-
-/-! ## A229565.P13464533673938023541
-
-`A046651(n)-A092707(A291680(n))`
--/
-
-namespace A229565.P13464533673938023541
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A046651 n - A092707 (A291680 n).toNat
-
-end
-
-end A229565.P13464533673938023541
 
 /-! ## A229565.P17156843446966655787
 
@@ -7571,26 +7554,26 @@ theorem P3206840737242883942.correct : P3206840737242883942.Spec := by
 
 end A229581
 
-/-! ## A229581.P12220190829909074105
+/-! ## A229581.P897850373722157179
 
-`2^(n+1)*3^(n-1)*(4*n+3)`
+`2^(n+1)*3^(n-1)*(4*(n+1)-1)`
 -/
 
-namespace A229581.P12220190829909074105
+namespace A229581.P897850373722157179
 noncomputable section
 
 def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (2 ^ (n + 1) : ℚ) * (3 : ℚ) ^ ((n : ℤ) - 1 : ℤ) * (4 * n + 3 : ℚ)
+  (2 ^ (n + 1) : ℚ) * (3 : ℚ) ^ ((n : ℤ) - 1 : ℤ) * ((4 * (n + 1) : ℤ) - 1 : ℚ)
 
 end
 
-end A229581.P12220190829909074105
+end A229581.P897850373722157179
 
 namespace A229581
 
-/-- `2^(n+1)*3^(n-1)*(4*n+3)` -/
-def P12220190829909074105.Spec : Prop :=
-  ∀ n, P12220190829909074105.a n = (A229581 (n + 1) : ℚ)
+/-- `2^(n+1)*3^(n-1)*(4*(n+1)-1)` -/
+def P897850373722157179.Spec : Prop :=
+  ∀ n, P897850373722157179.a n = (A229581 (n + 1) : ℚ)
 
 end A229581
 

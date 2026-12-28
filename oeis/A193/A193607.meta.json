@@ -1,10 +1,11 @@
 {
-  "description": "Augmentation of the triangle A011973. See Comments.",
+  "description": "Augmentation of the triangle A054142 (even-indexed rows of A011973). See Comments.",
   "id": "A193607",
   "mentions": [
     "A000290",
     "A002419",
     "A011973",
+    "A054142",
     "A193091"
   ],
   "tags": [
@@ -14,6 +15,6 @@
   "terms": {
     "offset": 0,
     "size": 45,
-    "source": "oeis-entry"
+    "source": "joeis"
   }
 }

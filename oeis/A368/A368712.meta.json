@@ -1,5 +1,5 @@
 {
-  "description": "The maximal exponent in the prime factorization of the cubefree numbers.",
+  "description": "The maximum exponent in the prime factorization of the cubefree numbers.",
   "id": "A368712",
   "mentions": [
     "A002117",

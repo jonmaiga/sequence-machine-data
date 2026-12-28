@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that 156/101*(10^(4n)-1)-1 is prime.",
+  "description": "Numbers k such that 156*(10^(4*k) - 1)/101 - 1 is prime.",
   "id": "A178322",
   "mentions": [
     "A072394",

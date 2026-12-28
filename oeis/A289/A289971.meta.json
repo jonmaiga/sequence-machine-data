@@ -2,18 +2,20 @@
   "description": "Number of permutations of [n] determined by their antidiagonal sums.",
   "id": "A289971",
   "mentions": [
+    "A000085",
     "A002047",
     "A019589",
     "A290279",
     "A290280"
   ],
   "tags": [
+    "formulas",
     "more",
     "nonn"
   ],
   "terms": {
     "offset": 0,
-    "size": 12,
+    "size": 20,
     "source": "oeis-entry"
   }
 }

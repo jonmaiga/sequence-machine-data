@@ -1,5 +1,5 @@
 {
-  "description": "a(n) is the minimal determinant of an n X n Hankel matrix using the first 2*n - 1 prime numbers.",
+  "description": "a(n) is the minimum determinant of an n X n Hankel matrix using the first 2*n - 1 prime numbers.",
   "id": "A369946",
   "mentions": [
     "A024356",

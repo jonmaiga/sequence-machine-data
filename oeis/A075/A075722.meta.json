@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that 1 + n + n^s is a prime, s = 7.",
+  "description": "Numbers k such that 1 + k + k^7 is prime.",
   "id": "A075722",
   "mentions": [
     "A002384",

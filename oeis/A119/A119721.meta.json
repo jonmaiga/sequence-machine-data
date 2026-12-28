@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that 4*n^4 + 7 is prime.",
+  "description": "Numbers k such that 4*k^4 + 7 is prime.",
   "id": "A119721",
   "mentions": [
     "A118660"

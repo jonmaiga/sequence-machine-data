@@ -36,9 +36,9 @@ import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
+import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
-import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C050
 import Seq.B001.C000
@@ -2063,21 +2063,6 @@ end
 
 end A090323.P4787084383784611872
 
-/-! ## A090323.P1778254249957915036
-
-`A241596(A329905(n+2))`
--/
-
-namespace A090323.P1778254249957915036
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A241596 (A329905 (n + 2)).toNat
-
-end
-
-end A090323.P1778254249957915036
-
 /-! ## A090323.P12879519604680621264
 
 `A320390(A025487(n+2))`
@@ -2092,6 +2077,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A090323.P12879519604680621264
+
+/-! ## A090323.P1778254249957915036
+
+`A241596(A329905(n+2))`
+-/
+
+namespace A090323.P1778254249957915036
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A241596 (A329905 (n + 2)).toNat
+
+end
+
+end A090323.P1778254249957915036
 
 /-!
 # A090324: Second in a series of triangular arrays generating the natural numbers (cf. A079946).
@@ -4732,27 +4732,6 @@ end
 end A090338.P9367058058003620999
 
 /-!
-# A090339: Number of pseudoline arrangements with n curves.
-
-The programs for A090339, there is no canonical definition to state claims against.
--/
-
-/-! ## A090339.P3215030253699974400
-
-`A358724(A094767(n+1))+A090338(n)`
--/
-
-namespace A090339.P3215030253699974400
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A358724 (A094767 (n + 1)).toNat + A090338 n
-
-end
-
-end A090339.P3215030253699974400
-
-/-!
 # A090340: Difference between the sums of the prime factors, including multiplicity, of n and those of n + 1.
 
 The programs for A090340, the canonical program `A090340.P10386058790835216760` is in `Seq.B001.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A090340 has offset 1).
@@ -6635,6 +6614,29 @@ def P10540672065437264972.Spec : Prop :=
 
 end A090344
 
+/-! ## A090344.P5868769334054417867
+
+`A114576(A001840(n))`
+-/
+
+namespace A090344.P5868769334054417867
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A114576 (A001840 n).toNat
+
+end
+
+end A090344.P5868769334054417867
+
+namespace A090344
+
+/-- `A114576(A001840(n))` -/
+def P5868769334054417867.Spec : Prop :=
+  ∀ n, P5868769334054417867.a n = A090344 n
+
+end A090344
+
 /-! ## A090344.P3181287914828768399
 
 `∑{#}[n, (-1)^(n-#)*C(n, #)*A397736(#)]`
@@ -7571,6 +7573,29 @@ def P10499349012500165702.Spec : Prop :=
 
 end A090350
 
+/-! ## A090350.P12197916582637936669
+
+`floor(A062298(n+1)/A000005(A259175(n+1)))`
+-/
+
+namespace A090350.P12197916582637936669
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ⌊(A062298 (n + 1) : ℚ) / (A000005 (A259175 (n + 1)).toNat : ℚ)⌋
+
+end
+
+end A090350.P12197916582637936669
+
+namespace A090350
+
+/-- `floor(A062298(n+1)/A000005(A259175(n+1)))` -/
+def P12197916582637936669.Spec : Prop :=
+  ∀ n, P12197916582637936669.a n = A090350 (n + 1)
+
+end A090350
+
 /-! ## A090350.P2487447166917043056
 
 `A004526(Δ[A095117(n)]*A062298(n+1))`
@@ -7594,29 +7619,6 @@ namespace A090350
 /-- `A004526(Δ[A095117(n)]*A062298(n+1))` -/
 def P2487447166917043056.Spec : Prop :=
   ∀ n, P2487447166917043056.a n = A090350 (n + 1)
-
-end A090350
-
-/-! ## A090350.P12197916582637936669
-
-`floor(A062298(n+1)/A000005(A259175(n+1)))`
--/
-
-namespace A090350.P12197916582637936669
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(A062298 (n + 1) : ℚ) / (A000005 (A259175 (n + 1)).toNat : ℚ)⌋
-
-end
-
-end A090350.P12197916582637936669
-
-namespace A090350
-
-/-- `floor(A062298(n+1)/A000005(A259175(n+1)))` -/
-def P12197916582637936669.Spec : Prop :=
-  ∀ n, P12197916582637936669.a n = A090350 (n + 1)
 
 end A090350
 
@@ -8106,24 +8108,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A090366.P11299040180037607110
-
-/-! ## A090366.P16095335465834335840
-
-`A306203(A055010(n)+(-1)^∑[n])`
--/
-
-namespace A090366.P16095335465834335840
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A306203 (A055010 n + (-1) ^ (∑ j ∈ Finset.range (n + 1), f1 j)).toNat
-
-end
-
-end A090366.P16095335465834335840
 
 /-!
 # A090367: Shifts 1 place left under the INVERT transform of the BINOMIAL transform of the self-convolution cube of this sequence.
@@ -8857,6 +8841,21 @@ end A090369.P16342861628244149462
 The programs for A090370, there is no canonical definition to state claims against.
 -/
 
+/-! ## A090370.P18100639543688132845
+
+`ceil((n+4)/A355249(n+3))`
+-/
+
+namespace A090370.P18100639543688132845
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ⌈(n + 4 : ℚ) / (A355249 (n + 3) : ℚ)⌉
+
+end
+
+end A090370.P18100639543688132845
+
 /-! ## A090370.P2119364492681630503
 
 `A090369(A145051(2+n))+1`
@@ -8920,21 +8919,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A090370.P17672129615675574321
-
-/-! ## A090370.P18100639543688132845
-
-`ceil((n+4)/A355249(n+3))`
--/
-
-namespace A090370.P18100639543688132845
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈(n + 4 : ℚ) / (A355249 (n + 3) : ℚ)⌉
-
-end
-
-end A090370.P18100639543688132845
 
 /-!
 # A090371: Number of unrooted planar 2-constellations with n digons. Also number of n-edge unrooted planar Eulerian maps with bicolored faces.
@@ -9273,21 +9257,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A090379.P7984812477819047360
-
-/-! ## A090379.P18252261866274792648
-
-`abs(1-dr(A358580(A300121(n+1))+1))`
--/
-
-namespace A090379.P18252261866274792648
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |1 - (SequenceMachineLib.digitalRoot (A358580 (A300121 (n + 1)).toNat + 1) : ℤ)|
-
-end
-
-end A090379.P18252261866274792648
 
 /-! ## A090379.P6601015344539335902
 

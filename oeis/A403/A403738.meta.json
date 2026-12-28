@@ -1,0 +1,18 @@
+{
+  "description": "Numbers k such that k! + 1 is divisible by at least two distinct primes.",
+  "id": "A403738",
+  "mentions": [
+    "A001221",
+    "A002981",
+    "A038507",
+    "A403742"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 65,
+    "source": "oeis-entry"
+  }
+}

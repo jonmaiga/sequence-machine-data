@@ -1,5 +1,5 @@
 {
-  "description": "Earliest positive increasing sequence having no 5-term subsequence with constant second differences.",
+  "description": "Earliest nonnegative increasing sequence having no 5-term subsequence with constant second differences.",
   "id": "A267300",
   "mentions": [
     "A003278",
@@ -28,6 +28,6 @@
   "terms": {
     "offset": 1,
     "size": 73,
-    "source": "oeis-entry"
+    "source": "joeis"
   }
 }

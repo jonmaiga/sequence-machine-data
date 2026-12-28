@@ -1,5 +1,5 @@
 {
-  "description": "Maximum halting time across all Wolfram 3-state 2-symbol Turning machines started with n on the tape.",
+  "description": "Maximum halting time across all Wolfram 3-state 2-symbol Turing machines started with n on the tape.",
   "id": "A390016",
   "mentions": [
     "A393317"

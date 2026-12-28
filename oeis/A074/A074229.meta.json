@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that Kronecker(6,n)==mu(gcd(6,n)).",
+  "description": "Numbers n such that Kronecker(6,n) = mu(gcd(6,n)).",
   "id": "A074229",
   "mentions": [
     "A072065"

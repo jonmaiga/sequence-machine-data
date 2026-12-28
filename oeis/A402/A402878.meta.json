@@ -1,0 +1,28 @@
+{
+  "description": "Square array A(n, k), n >= 0, k >= 0, read by antidiagonals downwards: A(n, k) is the number of pairs of integer partitions (lambda, mu) with |lambda| = n + k, |mu| = n and lambda_1 >= mu_1 >= lambda_2 >= mu_2 >= ... >= 0 (equivalently, the skew diagram lambda / mu is a horizontal strip of size k).",
+  "id": "A402878",
+  "mentions": [
+    "A000012",
+    "A000041",
+    "A000070",
+    "A000097",
+    "A000098",
+    "A000710",
+    "A000712",
+    "A008284",
+    "A008951",
+    "A103919",
+    "A344651"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn",
+    "tabl"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 78,
+    "source": "oeis-bfile"
+  }
+}

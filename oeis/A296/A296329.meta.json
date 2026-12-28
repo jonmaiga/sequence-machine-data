@@ -5,12 +5,13 @@
     "A296335"
   ],
   "tags": [
+    "easy",
     "formulas",
     "nonn"
   ],
   "terms": {
     "offset": 1,
-    "size": 28,
+    "size": 30,
     "source": "joeis"
   }
 }

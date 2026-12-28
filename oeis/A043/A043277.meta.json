@@ -1,5 +1,5 @@
 {
-  "description": "Maximal run length in base 3 representation of n.",
+  "description": "Maximum run length in the base-3 representation of n.",
   "id": "A043277",
   "mentions": [
     "A003462",

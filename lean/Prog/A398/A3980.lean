@@ -14,15 +14,18 @@ import Seq.B000.C013
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
+import Seq.B000.C018
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
+import Seq.B000.C024
 import Seq.B000.C026
-import Seq.B000.C028
 import Seq.B000.C029
+import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
+import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
@@ -35,12 +38,13 @@ import Seq.B000.C043
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
+import Seq.B000.C048
 import Seq.B000.C049
-import Seq.B000.C051
 import Seq.B000.C052
 import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
+import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C007
@@ -50,15 +54,18 @@ import Seq.B001.C013
 import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
+import Seq.B002.C005
 import Seq.B002.C006
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C004
+import Seq.B003.C005
 import Seq.B003.C006
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B005.C001
+import Seq.B007.C001
 import Seq.B008.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
@@ -767,6 +774,51 @@ end
 
 end A398026.P390779391696770979
 
+/-! ## A398026.P17964210277409851739
+
+`A004181(A398027(n))`
+-/
+
+namespace A398026.P17964210277409851739
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004181 (A398027 n).toNat
+
+end
+
+end A398026.P17964210277409851739
+
+/-! ## A398026.P4999207035905109805
+
+`A004184(A398028(n))`
+-/
+
+namespace A398026.P4999207035905109805
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004184 (A398028 n).toNat
+
+end
+
+end A398026.P4999207035905109805
+
+/-! ## A398026.P4016568565740424314
+
+`A398027(A024651(n))`
+-/
+
+namespace A398026.P4016568565740424314
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A398027 (A024651 n).toNat
+
+end
+
+end A398026.P4016568565740424314
+
 /-!
 # A398027: Number of fixed 6-convex polyominoes with perimeter 2*n.
 
@@ -787,6 +839,36 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A398027.P15229754299222639197
+
+/-! ## A398027.P15372239409272013539
+
+`A398028(A002998(n))`
+-/
+
+namespace A398027.P15372239409272013539
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A398028 (A002998 n).toNat
+
+end
+
+end A398027.P15372239409272013539
+
+/-! ## A398027.P7381221860041626278
+
+`A245092(A398028(n))`
+-/
+
+namespace A398027.P7381221860041626278
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A245092 (A398028 n).toNat
+
+end
+
+end A398027.P7381221860041626278
 
 /-!
 # A398032: Consider a prime number prime(i) with k digits (d_1, d_2, ..., d_k), where d_k is the units digit. Consider the k preceding prime numbers prime(i-1), prime(i-2), ..., prime(i-k) and the numbers obtained by concatenating [d_1, prime(i-1)], [d_2, prime(i-2)], ..., [d_k, prime(i-k)]. If the latter are all prime, then prime(i) belongs to the sequence.
@@ -8126,6 +8208,21 @@ end
 
 end A398071.P7295842150725970954
 
+/-! ## A398071.P14729174585168188174
+
+`A182395(A000070(2*n)-n)`
+-/
+
+namespace A398071.P14729174585168188174
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A182395 (A000070 (2 * n) - (n : ℤ)).toNat
+
+end
+
+end A398071.P14729174585168188174
+
 /-!
 # A398072: Number of n X n symmetric nonnegative integer matrices with each row sum at most 3.
 
@@ -8169,7 +8266,7 @@ end
 end A398073.P4724516935283786557
 
 /-!
-# A398074: Array read by antidiagonals: T(n,k) is the number of nonisomorphic n X n symmetric nonnegative integer matrices with each row sum nonzero and at most k, under row and column permutations, n >= 0, k >= 0.
+# A398074: Array read by antidiagonals: T(n,k) is the number of equivalence classes of n X n nonnegative integer matrices with each row sum nonzero and at most k that are invariant under transposition, where equivalence is under independent row and column permutations, n >= 0, k >= 0.
 
 The programs for A398074, there is no canonical definition to state claims against.
 -/
@@ -8189,8 +8286,38 @@ end
 
 end A398074.P17563750793235868910
 
+/-! ## A398074.P14285169023682555799
+
+`A381425(A000007(A096000(n))+n)`
+-/
+
+namespace A398074.P14285169023682555799
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A381425 (A000007 (A096000 n).toNat + (n : ℤ)).toNat
+
+end
+
+end A398074.P14285169023682555799
+
+/-! ## A398074.P10330741383790937944
+
+`A381425(n)-A000007(A096000(n))`
+-/
+
+namespace A398074.P10330741383790937944
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A381425 n - A000007 (A096000 n).toNat
+
+end
+
+end A398074.P10330741383790937944
+
 /-!
-# A398075: Number of nonisomorphic n X n symmetric nonnegative integer matrices with each row sum nonzero and at most n, under row and column permutations.
+# A398075: Number of equivalence classes of n X n nonnegative integer matrices with each row sum nonzero and at most n that are invariant under transposition, where equivalence is under independent row and column permutations.
 
 The programs for A398075, there is no canonical definition to state claims against.
 -/
@@ -8624,34 +8751,4 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A398099.P17238161131073206780
-
-/-! ## A398099.P12056411447857027049
-
-`A261780(n)-A191928(A320955(3*(n+1)))`
--/
-
-namespace A398099.P12056411447857027049
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A261780 n - A191928 (A320955 (3 * (n + 1))).toNat
-
-end
-
-end A398099.P12056411447857027049
-
-/-! ## A398099.P6557179842542958277
-
-`A246106(n)*A317245(A343097(n+3))`
--/
-
-namespace A398099.P6557179842542958277
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A246106 n * A317245 (A343097 (n + 3)).toNat
-
-end
-
-end A398099.P6557179842542958277
 

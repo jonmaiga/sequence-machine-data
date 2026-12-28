@@ -1,0 +1,23 @@
+{
+  "description": "Irregular triangle read by rows: T(n, k) is the number of k-element subsets of {1, 2, ..., n} whose elements cannot be the side lengths of a nondegenerate k-gon, where n >= 3 and 3 <= k <= floor((1 + sqrt(8*n + 1))/2).",
+  "id": "A402707",
+  "mentions": [
+    "A000217",
+    "A002623",
+    "A003056",
+    "A007318",
+    "A008289",
+    "A057524"
+  ],
+  "tags": [
+    "formulas",
+    "nonn",
+    "tabf",
+    "unreviewed"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 65,
+    "source": "oeis-bfile"
+  }
+}

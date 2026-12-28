@@ -15,7 +15,6 @@ import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
-import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
@@ -30,16 +29,16 @@ import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
-import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C035
-import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
+import Seq.B000.C041
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C047
+import Seq.B000.C048
 import Seq.B000.C049
 import Seq.B001.C000
 import Seq.B001.C001
@@ -52,7 +51,7 @@ import Seq.B001.C007
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
-import Seq.B001.C013
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -1279,27 +1278,6 @@ theorem P5879964100989457408.correct : P5879964100989457408.Spec := by
   sequence_tactic Tactics.window7_closers_references [A249904] [A249904.P5879964100989457408.a, A249904.P16116295632790744900.a] [A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A004125, A004125.P17154347137318566864.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A111490, A111490.P12273219940558635463.f2, A111490.P12273219940558635463.f1, A111490.P12273219940558635463.a]
 
 end A249904
-
-/-!
-# A249905: Smallest number of vertices supporting a graph with exactly n Hamiltonian cycles up to direction.
-
-The programs for A249905, there is no canonical definition to state claims against.
--/
-
-/-! ## A249905.P4925276828601224300
-
-`A352631(n+1)+A326702(A052330(2*(n+1)))`
--/
-
-namespace A249905.P4925276828601224300
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A352631 (n + 1) + A326702 (A052330 (2 * (n + 1))).toNat
-
-end
-
-end A249905.P4925276828601224300
 
 /-!
 # A249908: G.f. (1-x)/(2*sqrt(5*x^2 + 2*x + 1)) - 1/2.
@@ -3576,27 +3554,6 @@ end
 end A249931.P16788111079449960675
 
 /-!
-# A249932: G.f. A(x) satisfies: 1+x = 2*A(x)^4 - A(x)^7.
-
-The programs for A249932, there is no canonical definition to state claims against.
--/
-
-/-! ## A249932.P8601316636488855309
-
-`A187212(A007564(n))`
--/
-
-namespace A249932.P8601316636488855309
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A187212 (A007564 n).toNat
-
-end
-
-end A249932.P8601316636488855309
-
-/-!
 # A249933: G.f. A(x) satisfies: 3*A(x) - 2*(1+x) = Series_Reversion( x/(2*A(x) - (1+x)) )/x.
 
 The programs for A249933, there is no canonical definition to state claims against.
@@ -3811,21 +3768,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A249937.P11624130936962422414
-
-/-! ## A249937.P365130244399942539
-
-`A130353(C(A000096(n), floor(n/2)))`
--/
-
-namespace A249937.P365130244399942539
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A130353 (Nat.choose (A000096 n).toNat ⌊(n : ℚ) / 2⌋.toNat)
-
-end
-
-end A249937.P365130244399942539
 
 /-!
 # A249938: E.g.f.: Sum_{n>=0} exp(n^2*x) / 2^(n+1).

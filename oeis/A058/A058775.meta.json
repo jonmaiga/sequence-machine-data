@@ -1,9 +1,10 @@
 {
-  "description": "Numbers n such that n * 2^(n/2) - 1 is prime.",
+  "description": "Numbers k such that k * 2^(k/2) - 1 is prime.",
   "id": "A058775",
   "mentions": [],
   "tags": [
-    "easy",
+    "hard",
+    "more",
     "nonn"
   ],
   "terms": {

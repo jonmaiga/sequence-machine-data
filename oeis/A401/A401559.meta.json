@@ -1,0 +1,22 @@
+{
+  "description": "Number of numbers k < n not dividing n such that gcd(n,k) is not a square.",
+  "id": "A401559",
+  "mentions": [
+    "A000005",
+    "A007913",
+    "A049240",
+    "A056595",
+    "A206369",
+    "A344439"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 86,
+    "source": "oeis-bfile"
+  }
+}

@@ -18,12 +18,12 @@ import Seq.B000.C020
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C026
-import Seq.B000.C028
+import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B000.C033
 import Seq.B000.C039
 import Seq.B000.C040
+import Seq.B000.C041
 import Seq.B000.C046
 import Seq.B000.C048
 import Seq.B001.C000
@@ -48,7 +48,6 @@ import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B002.C007
 import Seq.B003.C000
-import Seq.B003.C003
 import Seq.B003.C004
 import Seq.B003.C005
 import Seq.B004.C000
@@ -77,7 +76,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
@@ -508,21 +506,6 @@ end
 
 end A346812.P14137104972227510389
 
-/-! ## A346812.P7690212295662660832
-
-`A124766(A185264(2*n+1))+A123912(n+1)`
--/
-
-namespace A346812.P7690212295662660832
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A124766 (A185264 (2 * n + 1)).toNat + A123912 (n + 1)
-
-end
-
-end A346812.P7690212295662660832
-
 /-! ## A346812.P10922263341772570561
 
 `A123912(n+1)+A085974(A000051(n))`
@@ -609,6 +592,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A346813.P15705205124747440438
+
+/-! ## A346813.P4940059192116744141
+
+`A318286(A020714(n))`
+-/
+
+namespace A346813.P4940059192116744141
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A318286 (A020714 n).toNat
+
+end
+
+end A346813.P4940059192116744141
 
 /-!
 # A346814: Number of partitions of the (n+4)-multiset {0,0,0,0,1,2,...,n} into distinct multisets.
@@ -760,6 +758,21 @@ end
 
 end A346817.P4998835703425970102
 
+/-! ## A346817.P626658809826809840
+
+`A318286(A110287(n))`
+-/
+
+namespace A346817.P626658809826809840
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A318286 (A110287 n).toNat
+
+end
+
+end A346817.P626658809826809840
+
 /-!
 # A346818: Number of partitions of the (n+8)-multiset {0,...,0,1,2,...,n} with eight 0's into distinct multisets.
 
@@ -780,6 +793,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A346818.P5915796272893915761
+
+/-! ## A346818.P5475183345809147906
+
+`A318286(A110288(n))`
+-/
+
+namespace A346818.P5475183345809147906
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A318286 (A110288 n).toNat
+
+end
+
+end A346818.P5475183345809147906
 
 /-!
 # A346819: Number of partitions of the (n+9)-multiset {0,...,0,1,2,...,n} with nine 0's into distinct multisets.
@@ -7093,29 +7121,6 @@ def P11411490343685064438.Spec : Prop :=
 
 end A346890
 
-/-! ## A346890.P16284138588610834456
-
-`A145454(n)%A089875(n)+A145454(n)-C(n, 4)`
--/
-
-namespace A346890.P16284138588610834456
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A145454 n) (A089875 n) + (A145454 n - (Nat.choose n 4 : ℤ))
-
-end
-
-end A346890.P16284138588610834456
-
-namespace A346890
-
-/-- `A145454(n)%A089875(n)+A145454(n)-C(n, 4)` -/
-def P16284138588610834456.Spec : Prop :=
-  ∀ n, P16284138588610834456.a n = A346890 n
-
-end A346890
-
 /-! ## A346890.P11963838752406312594
 
 `A106612(A353882(n))+A000332(n)`
@@ -7433,19 +7438,4 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A346899.P10435672215165196697
-
-/-! ## A346899.P7943977666980497525
-
-`A318286(A223086(n+1))`
--/
-
-namespace A346899.P7943977666980497525
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A318286 (A223086 (n + 1)).toNat
-
-end
-
-end A346899.P7943977666980497525
 

@@ -1,0 +1,20 @@
+{
+  "description": "Number of firings of the leftmost cup at the n-th order for which it fires, when marbles at the positive Farey fractions of each order are stabilized by chip-firing in the same number of equal-width cups with reflecting ends.",
+  "id": "A403051",
+  "mentions": [
+    "A000010",
+    "A002088",
+    "A005728",
+    "A403050"
+  ],
+  "tags": [
+    "formulas",
+    "nonn",
+    "unreviewed"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 37,
+    "source": "oeis-bfile"
+  }
+}

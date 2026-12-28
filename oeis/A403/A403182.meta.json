@@ -1,0 +1,22 @@
+{
+  "description": "Number of divisors of (5^n - 2^n)/3.",
+  "id": "A403182",
+  "mentions": [
+    "A000005",
+    "A016127",
+    "A398834",
+    "A402189",
+    "A403183",
+    "A403184",
+    "A403185"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 62,
+    "source": "joeis"
+  }
+}

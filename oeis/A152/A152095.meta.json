@@ -1,7 +1,9 @@
 {
   "description": "Decimal expansion of (exp(Pi)-log(3))/log(2).",
   "id": "A152095",
-  "mentions": [],
+  "mentions": [
+    "A039661"
+  ],
   "tags": [
     "cons",
     "nonn"

@@ -1,0 +1,17 @@
+{
+  "description": "a(n) is the maximum number of subsets of an n-element set of positive integers that can be written in the form {x, 2x, 3x, 5x} for some positive integer x.",
+  "id": "A402695",
+  "mentions": [
+    "A083920"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 70,
+    "source": "joeis"
+  }
+}

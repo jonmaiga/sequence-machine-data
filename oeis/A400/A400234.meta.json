@@ -2,9 +2,12 @@
   "description": "Number of spanning trees in the 3 X n Klein bottle grid graph.",
   "id": "A400234",
   "mentions": [
+    "A003690",
     "A006235",
     "A020871",
-    "A401537"
+    "A399892",
+    "A401537",
+    "A401989"
   ],
   "tags": [
     "easy",

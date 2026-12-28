@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that 24^n - 23^n is prime or a strong pseudoprime.",
+  "description": "Numbers k such that 24^k - 23^k is prime.",
   "id": "A214658",
   "mentions": [
     "A000043",

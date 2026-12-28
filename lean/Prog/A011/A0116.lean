@@ -4,6 +4,7 @@ import Seq.B000.C001
 import Seq.B000.C002
 import Seq.B000.C004
 import Seq.B000.C005
+import Seq.B000.C006
 import Seq.B000.C007
 import Seq.B000.C008
 import Seq.B000.C009
@@ -11,17 +12,19 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C016
 import Seq.B000.C018
+import Seq.B000.C020
 import Seq.B000.C023
-import Seq.B000.C031
+import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B000.C044
 import Seq.B001.C000
+import Seq.B001.C001
 import Seq.B001.C008
 import Seq.B002.C000
 import Seq.B002.C005
 import Seq.B003.C000
-import Seq.B003.C004
 import Seq.B004.C000
 import Seq.B005.C000
 import Seq.B005.C001
@@ -33,7 +36,6 @@ import Seq.Opaque.C001
 import Seq.Opaque.C002
 import Seq.Opaque.C004
 import Seq.Opaque.C005
-import Seq.Opaque.C006
 import Seq.Opaque.C009
 import Seq.Opaque.C012
 import Seq.Opaque.C013
@@ -267,20 +269,20 @@ end A011609.P16295324733170756504
 The programs for A011610, there is no canonical definition to state claims against.
 -/
 
-/-! ## A011610.P15710958767333549469
+/-! ## A011610.P2265502029093320125
 
-`A324672(A289813(A227140(n))²)`
+`A011614(A006518(n))`
 -/
 
-namespace A011610.P15710958767333549469
+namespace A011610.P2265502029093320125
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A324672 (A289813 (A227140 n).toNat ^ 2).toNat
+  A011614 (A006518 n).toNat
 
 end
 
-end A011610.P15710958767333549469
+end A011610.P2265502029093320125
 
 /-!
 # A011611: Legendre symbol (n,139).
@@ -323,27 +325,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A011612.P4087702048251366965
-
-/-!
-# A011613: Legendre symbol (n,151).
-
-The programs for A011613, there is no canonical definition to state claims against.
--/
-
-/-! ## A011613.P14910721605231543523
-
-`A011601(n)^A294335(A001651(2*n+5))`
--/
-
-namespace A011613.P14910721605231543523
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A011601 n : ℚ) ^ (A294335 (A001651 (2 * n + 5)).toNat : ℤ)
-
-end
-
-end A011613.P14910721605231543523
 
 /-!
 # A011614: Legendre symbol (n,157).
@@ -645,27 +626,6 @@ end
 end A011628.P10977173030961310928
 
 /-!
-# A011629: Legendre symbol (n,239).
-
-The programs for A011629, there is no canonical definition to state claims against.
--/
-
-/-! ## A011629.P14158447403845982758
-
-`A011620(A106443(2*n))*A011620(n)`
--/
-
-namespace A011629.P14158447403845982758
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A011620 (A106443 (2 * n)).toNat * A011620 n
-
-end
-
-end A011629.P14158447403845982758
-
-/-!
 # A011630: Legendre symbol (n,241).
 
 The programs for A011630, there is no canonical definition to state claims against.
@@ -759,6 +719,57 @@ end
 
 end A011634.P377978764845281585
 
+/-! ## A011634.P17118045025254304993
+
+`Δ[Δ[A025859(2*n+1)]]`
+-/
+
+namespace A011634.P17118045025254304993
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A025859 (2 * n + 1)
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f2 (n + 1) - f2 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (n + 1) - f1 n
+
+end
+
+end A011634.P17118045025254304993
+
+/-! ## A011634.P3295303995352177944
+
+`A015094(A024652(n))`
+-/
+
+namespace A011634.P3295303995352177944
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A015094 (A024652 n).toNat
+
+end
+
+end A011634.P3295303995352177944
+
+/-! ## A011634.P1652557609775059950
+
+`A015024(A025484(n))`
+-/
+
+namespace A011634.P1652557609775059950
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A015024 (A025484 n).toNat
+
+end
+
+end A011634.P1652557609775059950
+
 /-!
 # A011636: 45th cyclotomic polynomial.
 
@@ -782,6 +793,66 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A011636.P2866296933378446304
+
+/-! ## A011636.P8388200462162146877
+
+`A014504(A004184(n))`
+-/
+
+namespace A011636.P8388200462162146877
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A014504 (A004184 n).toNat
+
+end
+
+end A011636.P8388200462162146877
+
+/-! ## A011636.P4437522739450526790
+
+`A014594(A004185(n))`
+-/
+
+namespace A011636.P4437522739450526790
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A014594 (A004185 n).toNat
+
+end
+
+end A011636.P4437522739450526790
+
+/-! ## A011636.P1111260293740961290
+
+`A015890(A004086(n))`
+-/
+
+namespace A011636.P1111260293740961290
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A015890 (A004086 n).toNat
+
+end
+
+end A011636.P1111260293740961290
+
+/-! ## A011636.P16410384405018720250
+
+`A014324(A024651(n))`
+-/
+
+namespace A011636.P16410384405018720250
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A014324 (A024651 n).toNat
+
+end
+
+end A011636.P16410384405018720250
 
 /-!
 # A011637: 60th cyclotomic polynomial.
@@ -1027,6 +1098,21 @@ end
 
 end A011639.P5691634972614944182
 
+/-! ## A011639.P4717923850175410269
+
+`A016024(n)%A322348(n)`
+-/
+
+namespace A011639.P4717923850175410269
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A016024 n) (A322348 n)
+
+end
+
+end A011639.P4717923850175410269
+
 /-!
 # A011640: 66th cyclotomic polynomial.
 
@@ -1255,6 +1341,51 @@ end
 
 end A011643.P14048143546968781016
 
+/-! ## A011643.P14673483556381008730
+
+`A016359(A007092(n))`
+-/
+
+namespace A011643.P14673483556381008730
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A016359 (A007092 n).toNat
+
+end
+
+end A011643.P14673483556381008730
+
+/-! ## A011643.P6771816431279088140
+
+`A015101(A025484(n))`
+-/
+
+namespace A011643.P6771816431279088140
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A015101 (A025484 n).toNat
+
+end
+
+end A011643.P6771816431279088140
+
+/-! ## A011643.P13900264179970242063
+
+`A015437(A032513(n))`
+-/
+
+namespace A011643.P13900264179970242063
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A015437 (A032513 n).toNat
+
+end
+
+end A011643.P13900264179970242063
+
 /-!
 # A011644: 85th cyclotomic polynomial.
 
@@ -1359,6 +1490,66 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A011645.P15627511943678270355
+
+/-! ## A011645.P794269050093389430
+
+`A015329(A001959(n))`
+-/
+
+namespace A011645.P794269050093389430
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A015329 (A001959 n).toNat
+
+end
+
+end A011645.P794269050093389430
+
+/-! ## A011645.P6581948792572251670
+
+`A014999(A004178(n))`
+-/
+
+namespace A011645.P6581948792572251670
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A014999 (A004178 n).toNat
+
+end
+
+end A011645.P6581948792572251670
+
+/-! ## A011645.P9250723490591903696
+
+`A015179(A032513(n))`
+-/
+
+namespace A011645.P9250723490591903696
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A015179 (A032513 n).toNat
+
+end
+
+end A011645.P9250723490591903696
+
+/-! ## A011645.P2194918353841527456
+
+`A015539(A032521(n))`
+-/
+
+namespace A011645.P2194918353841527456
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A015539 (A032521 n).toNat
+
+end
+
+end A011645.P2194918353841527456
 
 /-!
 # A011646: 93rd cyclotomic polynomial.

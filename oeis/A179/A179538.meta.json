@@ -1,5 +1,5 @@
 {
-  "description": "Numbers 2n+1 for which A003558(n), n>=1, are record values of A003558.",
+  "description": "Numbers 2k+1 for which A003558(k), k>=1, are record values of A003558.",
   "id": "A179538",
   "mentions": [
     "A003558",

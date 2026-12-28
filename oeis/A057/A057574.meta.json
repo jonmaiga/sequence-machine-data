@@ -1,5 +1,5 @@
 {
-  "description": "Maximal numbers of codewords in mixed code with n binary coordinates and 1 ternary coordinate with Hamming distance 3.",
+  "description": "Maximum number of codewords in a mixed code with n binary coordinates and 1 ternary coordinate with Hamming distance 3.",
   "id": "A057574",
   "mentions": [
     "A050142",

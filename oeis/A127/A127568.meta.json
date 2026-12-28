@@ -3,15 +3,18 @@
   "id": "A127568",
   "mentions": [
     "A000110",
-    "A005001"
+    "A005001",
+    "A087650"
   ],
   "tags": [
+    "easy",
+    "formulas",
     "nonn",
     "tabl"
   ],
   "terms": {
     "offset": 0,
-    "size": 28,
+    "size": 66,
     "source": "oeis-entry"
   }
 }

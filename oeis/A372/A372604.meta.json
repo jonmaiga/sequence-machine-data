@@ -1,5 +1,5 @@
 {
-  "description": "The maximal exponent in the prime factorization of the largest divisor of n whose number of divisors is a power of 2.",
+  "description": "The maximum exponent in the prime factorization of the largest divisor of n whose number of divisors is a power of 2.",
   "id": "A372604",
   "mentions": [
     "A000225",

@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that n divides the (left) concatenation of all numbers <= n written in base 22 (most significant digit on right).",
+  "description": "Numbers k such that k divides the (left) concatenation of all numbers <= k written in base 22 (most significant digit on right).",
   "id": "A061975",
   "mentions": [
     "A029447",
@@ -14,16 +14,16 @@
     "A061931",
     "A061954",
     "A061955",
-    "A061978"
+    "A061978",
+    "A987654"
   ],
   "tags": [
     "base",
-    "more",
     "nonn"
   ],
   "terms": {
     "offset": 1,
-    "size": 18,
-    "source": "oeis-entry"
+    "size": 31,
+    "source": "oeis-bfile"
   }
 }

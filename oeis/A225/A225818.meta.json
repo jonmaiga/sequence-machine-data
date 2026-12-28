@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that (19^n + 18^n)/37 is prime.",
+  "description": "Numbers k such that (19^k + 18^k)/37 is prime.",
   "id": "A225818",
   "mentions": [
     "A221637",

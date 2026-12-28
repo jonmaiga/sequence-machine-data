@@ -1,5 +1,5 @@
 {
-  "description": "Extension of Mahler-Popken complexity to the rationals. The minimal number of 1's required to build the n-th positive rational in the Cantor ordering using only +, /, and *.",
+  "description": "Extension of Mahler-Popken complexity to the rationals. The minimum number of 1's required to build the n-th positive rational in the Cantor ordering using only +, /, and *.",
   "id": "A373701",
   "mentions": [
     "A005245",

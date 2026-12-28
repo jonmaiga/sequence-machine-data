@@ -25,11 +25,9 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C025
-import Seq.B000.C028
+import Seq.B000.C026
 import Seq.B000.C029
 import Seq.B000.C031
-import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C038
@@ -37,7 +35,7 @@ import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C042
 import Seq.B000.C045
-import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C050
 import Seq.B000.C052
@@ -51,7 +49,6 @@ import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
-import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C013
 import Seq.B002.C000
@@ -64,11 +61,9 @@ import Seq.B002.C006
 import Seq.B002.C007
 import Seq.B002.C008
 import Seq.B003.C000
-import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C004
-import Seq.B003.C006
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
@@ -103,7 +98,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -4508,26 +4502,26 @@ end
 
 end A185720.P8785705647736085177
 
-/-! ## A185720.P592802262032236918
+/-! ## A185720.P1949133929932232153
 
-`eq[A117970(n), A298423(n)]`
+`eq[A059126(n), A357618(n)]`
 -/
 
-namespace A185720.P592802262032236918
+namespace A185720.P1949133929932232153
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A117970 n
+  A059126 n
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A298423 n
+  A357618 n
 
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   SequenceMachineLib.nth (fun j => f1 j = f2 j) n
 
 end
 
-end A185720.P592802262032236918
+end A185720.P1949133929932232153
 
 /-!
 # A185721: Arises in the maximum number of C5's in a triangle-free graph.
@@ -4869,7 +4863,7 @@ end A185723.P10631044688493874997
 /-!
 # A185725: Array associated with squares, by antidiagonals.
 
-The programs for A185725, the canonical program `A185725.P11872821372324176057` is in `Seq.B002.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A185725 has offset 1).
+The programs for A185725, the canonical program `A185725.P2360822363520672344` is in `Seq.B003.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A185725 has offset 1).
 
 The definition of A185725 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -4897,24 +4891,16 @@ def P13305320554673553121.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P13305320554673553121.correct : P13305320554673553121.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A185725] [A185725.P13305320554673553121.a, A185725.P11872821372324176057.a] [A003983, A003983.P7727487912887196060.a, A003984, A003984.P8615453586607429040.a, A053616, A053616.P15730649175569513944.a, A068344, A068344.P56134880898199442.a, A375510, A375510.P9338399749928913470.a, A003056, A003056.P5318256527314048597.a, A036561, A036561.P15934191307956815672.a, A049581, A049581.P10108526043471454015.a, A061579, A061579.P7462537595056690109.a, A101688, A101688.P16852833126151798959.a]
+  sequence_tactic Tactics.keepers_merged_references [A185725] [A185725.P13305320554673553121.a, A185725.P2360822363520672344.a] [A003984, A003984.P8615453586607429040.a, A068344, A068344.P56134880898199442.a, A194959, A194959.P7468883608781216461.a, A375510, A375510.P9338399749928913470.a, A003056, A003056.P5318256527314048597.a, A049581, A049581.P10108526043471454015.a, A061579, A061579.P7462537595056690109.a, A101688, A101688.P16852833126151798959.a, A157458, A157458.P16856629470642738053.a, A003982, A003982.P6136202056268562101.a, A157454, A157454.P433853479728180456.a]
 
 end A185725
 
 /-! ## A185725.P2360822363520672344
 
 `A194959(1+n)+A003984(n)²`
+
+The canonical program, it is in `Seq.B003.C003`.
 -/
-
-namespace A185725.P2360822363520672344
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A194959 (1 + n) + A003984 n ^ 2
-
-end
-
-end A185725.P2360822363520672344
 
 namespace A185725
 
@@ -4922,50 +4908,9 @@ namespace A185725
 def P2360822363520672344.Spec : Prop :=
   ∀ n, P2360822363520672344.a n = A185725 (n + 1)
 
-end A185725
-
-/-! ## A185725.P11872821372324176057
-
-`A003983(n+1)+A053616(n)+A003984(n)²`
-
-The canonical program, it is in `Seq.B002.C004`.
--/
-
-namespace A185725
-
-/-- `A003983(n+1)+A053616(n)+A003984(n)²` -/
-def P11872821372324176057.Spec : Prop :=
-  ∀ n, P11872821372324176057.a n = A185725 (n + 1)
-
-theorem P11872821372324176057.correct : P11872821372324176057.Spec := by
+theorem P2360822363520672344.correct : P2360822363520672344.Spec := by
   intro n
   simp only [A185725, Nat.add_sub_cancel]
-
-end A185725
-
-/-! ## A185725.P283182427913849951
-
-`A375510(n)-Δ[A053616(n)]`
--/
-
-namespace A185725.P283182427913849951
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A053616 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A375510 n - (f1 (n + 1) - f1 n)
-
-end
-
-end A185725.P283182427913849951
-
-namespace A185725
-
-/-- `A375510(n)-Δ[A053616(n)]` -/
-def P283182427913849951.Spec : Prop :=
-  ∀ n, P283182427913849951.a n = A185725 (n + 1)
 
 end A185725
 
@@ -5457,23 +5402,29 @@ end A185727
 /-!
 # A185728: Array associated with squares, by antidiagonals.
 
-The programs for A185728, there is no canonical definition to state claims against.
+The programs for A185728, the canonical program `A185728.P9240578338936018561` is in `Seq.B005.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A185728 has offset 1).
+
+The definition of A185728 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 5050 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A185728.P9240578338936018561
 
 `A060734(A064788(A214870(A064788(A214871(n+1)))))`
+
+The canonical program, it is in `Seq.B005.C001`.
 -/
 
-namespace A185728.P9240578338936018561
-noncomputable section
+namespace A185728
 
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A060734 (A064788 (A214870 (A064788 (A214871 (n + 1)).toNat).toNat).toNat).toNat
+/-- `A060734(A064788(A214870(A064788(A214871(n+1)))))` -/
+def P9240578338936018561.Spec : Prop :=
+  ∀ n, P9240578338936018561.a n = A185728 (n + 1)
 
-end
+theorem P9240578338936018561.correct : P9240578338936018561.Spec := by
+  intro n
+  simp only [A185728, Nat.add_sub_cancel]
 
-end A185728.P9240578338936018561
+end A185728
 
 /-!
 # A185731: Array by antidiagonals: T(n,k)=F*(k*n-n+3*k+13), where F = k*(k+1)*(k+2)*n*(n+1)*(n+2)/576.
@@ -7012,41 +6963,23 @@ end
 
 end A185753.P11547427684316818991
 
-/-! ## A185753.P6865722637147565011
+/-! ## A185753.P644001252028771426
 
-`A174480(A285769(∑[∏{p}[n+1, #]]))`
+`A237194(∑[3^n])`
 -/
 
-namespace A185753.P6865722637147565011
+namespace A185753.P644001252028771426
 noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∏ p ∈ Nat.primeFactors (f2 n), p
+  3 ^ n
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A174480 (A285769 (∑ j ∈ Finset.range (n + 1), f1 j)).toNat
+  A237194 (∑ j ∈ Finset.range (n + 1), f1 j)
 
 end
 
-end A185753.P6865722637147565011
-
-/-! ## A185753.P15730026024133519644
-
-`or(A124767(A385427(n)), A385427(n))`
--/
-
-namespace A185753.P15730026024133519644
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (A124767 (A385427 n).toNat) (A385427 n)
-
-end
-
-end A185753.P15730026024133519644
+end A185753.P644001252028771426
 
 /-!
 # A185754: G.f. satisfies: A(x) = x + x*sqrt(A(A(x)) - A(x)).
@@ -7747,7 +7680,7 @@ def P17100778215128959364.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P17100778215128959364.correct : P17100778215128959364.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A185761] [A185761.P17100778215128959364.a, A185761.P10854738246735365749.a] [A183682, A183682.P9077725578486908699.a, A205220, A205220.P7567849375519951530.a]
+  sequence_tactic Tactics.keepers_merged_references [A185761] [A185761.P17100778215128959364.a, A185761.P10854738246735365749.a] [A183682, A183682.P9077725578486908699.a, A205220, A205220.P15684254963987240923.a, A205219, A205219.P10441012288052257025.a]
 
 end A185761
 
@@ -7804,7 +7737,7 @@ def P10849168688643885881.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P10849168688643885881.correct : P10849168688643885881.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A185761] [A185761.P10849168688643885881.f1, A185761.P10849168688643885881.a, A185761.P10854738246735365749.a] [A205220, A205220.P7567849375519951530.a]
+  sequence_tactic Tactics.keepers_merged_references [A185761] [A185761.P10849168688643885881.f1, A185761.P10849168688643885881.a, A185761.P10854738246735365749.a] [A205220, A205220.P15684254963987240923.a, A205219, A205219.P10441012288052257025.a]
 
 end A185761
 
@@ -7890,7 +7823,7 @@ def P15383898331635585765.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P15383898331635585765.correct : P15383898331635585765.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A185761] [A185761.P15383898331635585765.a, A185761.P10854738246735365749.a] [A205219, A205219.P10441012288052257025.a, A205220, A205220.P7567849375519951530.a]
+  sequence_tactic Tactics.keepers_merged_references [A185761] [A185761.P15383898331635585765.a, A185761.P10854738246735365749.a] [A205219, A205219.P10441012288052257025.a, A205220, A205220.P15684254963987240923.a]
 
 end A185761
 

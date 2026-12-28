@@ -1,0 +1,20 @@
+{
+  "description": "Primes p for which pi_{24,23}(p) - pi_{24,1}(p) = -1, where pi_{m,a}(x) is the number of primes <= x which are congruent to a (mod m).",
+  "id": "A403157",
+  "mentions": [
+    "A295356",
+    "A297450",
+    "A298821",
+    "A401958",
+    "A402745",
+    "A402746"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 13,
+    "source": "oeis-bfile"
+  }
+}

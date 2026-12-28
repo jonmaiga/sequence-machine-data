@@ -4,28 +4,27 @@ import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C006
 import Seq.B000.C009
-import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C052
-import Seq.B001.C008
+import Seq.B001.C009
 import Seq.B001.C014
+import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C003
 import Seq.B002.C005
 import Seq.B003.C001
 import Seq.B004.C000
-import Seq.B004.C004
 import Seq.B005.C002
 import Seq.B009.C000
 import Seq.Opaque.C002
 import Seq.Opaque.C004
 import Seq.Opaque.C006
+import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C013
+import Seq.Opaque.C012
 import Seq.Opaque.C014
 import Seq.Opaque.C019
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Tactics.Generated.keepers_merged
 
@@ -198,27 +197,6 @@ end
 
 end A388843.P6003179125568153877
 
-/-! ## A388843.P2027910370473624637
-
-`lt[A359906(A389447(n+1)), A366398(3*n+1)]`
--/
-
-namespace A388843.P2027910370473624637
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A359906 (A389447 (n + 1)).toNat
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A366398 (3 * n + 1)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
-
-end
-
-end A388843.P2027910370473624637
-
 /-!
 # A388846: The smallest start of a run of exactly n consecutive positive integers for which the number of exponential divisors of their factorials is strictly decreasing.
 
@@ -243,7 +221,7 @@ end A388846.P17874331047315853149
 /-!
 # A388847: G.f. A(x) satisfies A(x) = 1 + x*(1-x^2)*A(x)^3.
 
-The programs for A388847, the canonical program `A388847.P2305125992169687665` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A388847 has offset 0).
+The programs for A388847, the canonical program `A388847.P2305125992169687665` is in `Seq.B001.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A388847 has offset 0).
 
 The definition of A388847 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -252,7 +230,7 @@ The definition of A388847 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{#}[floor(n/3), (-1)^#*C(n-2*#, #)*A001764(n-2*#)]`
 
-The canonical program, it is in `Seq.B001.C014`.
+The canonical program, it is in `Seq.B001.C015`.
 -/
 
 namespace A388847
@@ -449,7 +427,7 @@ end A388851.P5100922606179833957
 /-!
 # A388857: G.f. A(x) satisfies A(x) = 1 + x*(1-x^3)*A(x)^3.
 
-The programs for A388857, the canonical program `A388857.P13766880446048329441` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A388857 has offset 0).
+The programs for A388857, the canonical program `A388857.P13766880446048329441` is in `Seq.B001.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A388857 has offset 0).
 
 The definition of A388857 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -458,7 +436,7 @@ The definition of A388857 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{#}[floor(n/4), (-1)^#*C(n-3*#, #)*A001764(n-3*#)]`
 
-The canonical program, it is in `Seq.B001.C014`.
+The canonical program, it is in `Seq.B001.C015`.
 -/
 
 namespace A388857

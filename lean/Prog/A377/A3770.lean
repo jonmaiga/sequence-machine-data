@@ -13,7 +13,6 @@ import Seq.B000.C011
 import Seq.B000.C014
 import Seq.B000.C017
 import Seq.B000.C018
-import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C029
 import Seq.B000.C030
@@ -22,10 +21,10 @@ import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C037
-import Seq.B000.C040
-import Seq.B000.C043
+import Seq.B000.C041
+import Seq.B000.C044
 import Seq.B000.C046
-import Seq.B000.C050
+import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C003
@@ -44,12 +43,12 @@ import Seq.B002.C006
 import Seq.B002.C007
 import Seq.B002.C008
 import Seq.B003.C000
-import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C004
 import Seq.B003.C005
 import Seq.B003.C006
 import Seq.B004.C000
+import Seq.B004.C002
 import Seq.B004.C003
 import Seq.B005.C000
 import Seq.B005.C001
@@ -61,6 +60,7 @@ import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
+import Seq.B008.C001
 import Seq.B009.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
@@ -444,7 +444,7 @@ end A377009.P12669932511341069167
 /-!
 # A377011: a(n) = Sum_{k=0..n} 3^k * binomial(2*n+1,n-k).
 
-The programs for A377011, the canonical program `A377011.P16709542778834572411` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A377011 has offset 0).
+The programs for A377011, the canonical program `A377011.P16709542778834572411` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A377011 has offset 0).
 
 The definition of A377011 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `∑{#}[n, 3^#*C(2*n+1, n-#)]` (program `A377011.P16709542778834572411`, by `A377011.P16709542778834572411.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -479,7 +479,7 @@ end A377011
 
 `∑{#}[n, 3^#*C(2*n+1, n-#)]`
 
-The canonical program, it is in `Seq.B000.C050`.
+The canonical program, it is in `Seq.B000.C051`.
 -/
 
 namespace A377011
@@ -518,7 +518,7 @@ end A377012.P10415269790523565558
 /-!
 # A377013: a(n) = floor(n!*(e - 1/24)).
 
-The programs for A377013, the canonical program `A377013.P341106306071925957` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A377013 has offset 0).
+The programs for A377013, the canonical program `A377013.P341106306071925957` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A377013 has offset 0).
 
 The definition of A377013 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `floor(n!*(e-1/24))` (program `A377013.P341106306071925957`, by `A377013.P341106306071925957.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -527,7 +527,7 @@ The definition of A377013 is `verified`: the Lean definition is proven equivalen
 
 `floor(n!*(e-1/24))`
 
-The canonical program, it is in `Seq.B000.C050`.
+The canonical program, it is in `Seq.B000.C051`.
 -/
 
 namespace A377013
@@ -591,7 +591,7 @@ end A377013
 /-!
 # A377016: Semiperimeter of the unique primitive Pythagorean triple whose short leg is A002315(n) and such that its long leg and its hypotenuse are consecutive natural numbers.
 
-The programs for A377016, the canonical program `A377016.P10841583203617189127` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A377016 has offset 0).
+The programs for A377016, the canonical program `A377016.P10841583203617189127` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A377016 has offset 0).
 
 The definition of A377016 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -600,7 +600,7 @@ The definition of A377016 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1-13x-41x^2+21x^3)/(1-41x+246x^2-246x^3+41x^4-x^5))`
 
-The canonical program, it is in `Seq.B000.C050`.
+The canonical program, it is in `Seq.B000.C051`.
 -/
 
 namespace A377016
@@ -964,7 +964,7 @@ end A377017
 /-!
 # A377018: a(n) is the number of paths of a knight on square a1 to reach a position outside an 8 X 8 chessboard after n steps.
 
-The programs for A377018, the canonical program `A377018.P3530294562275136191` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A377018 has offset 1).
+The programs for A377018, the canonical program `A377018.P3530294562275136191` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A377018 has offset 1).
 
 The definition of A377018 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -973,7 +973,7 @@ The definition of A377018 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((6-14x-142x^2+78x^3+780x^4+188x^5-968x^6-480x^7)/(1-3x-27x^2+29x^3+162x^4-42x^5-276x^6-16x^7+96x^8))`
 
-The canonical program, it is in `Seq.B000.C050`.
+The canonical program, it is in `Seq.B000.C051`.
 -/
 
 namespace A377018
@@ -1365,25 +1365,6 @@ end
 
 end A377021.P18084719392847759928
 
-/-! ## A377021.P9849047184403328027
-
-`comp[A127093(n+1)*(A338898(n+1)+1)^4]`
--/
-
-namespace A377021.P9849047184403328027
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A127093 (n + 1) * (A338898 (n + 1) + 1) ^ 4
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n
-
-end
-
-end A377021.P9849047184403328027
-
 /-! ## A377021.P5308410140860384904
 
 `comp[A082294(n+1)%A005820(n+1)-1]+1`
@@ -1402,6 +1383,21 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A377021.P5308410140860384904
+
+/-! ## A377021.P1596152553511869443
+
+`A209061(A123068(n+2))`
+-/
+
+namespace A377021.P1596152553511869443
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A209061 (A123068 (n + 2)).toNat
+
+end
+
+end A377021.P1596152553511869443
 
 /-!
 # A377022: Numbers whose prime factorization has exponents that have no digit 1 in their factorial-base representation (A255411).
@@ -2219,7 +2215,7 @@ end A377029
 /-!
 # A377030: Period 19: repeat [0, 3, 6, 9, 7, 4, 1, 2, 5, 8, 8, 5, 2, 1, 4, 7, 9, 6, 3].
 
-The programs for A377030, the canonical program `A377030.P11918602390409894196` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A377030 has offset 0).
+The programs for A377030, the canonical program `A377030.P11918602390409894196` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A377030 has offset 0).
 
 The definition of A377030 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2228,7 +2224,7 @@ The definition of A377030 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `min(3*n-19*floor(3*n/19), 19*ceil(3*n/19)-3*n)`
 
-The canonical program, it is in `Seq.B000.C050`.
+The canonical program, it is in `Seq.B000.C051`.
 -/
 
 namespace A377030
@@ -2310,26 +2306,25 @@ end A377034.P7127787121957050319
 /-!
 # A377036: First term of the n-th differences of the composite numbers. Inverse zero-based binomial transform of A002808.
 
-The programs for A377036, there is no canonical definition to state claims against.
+The programs for A377036, the canonical program `A377036.P3503883327367384984` is in `Seq.B005.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A377036 has offset 0).
+
+The definition of A377036 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 272 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A377036.P3503883327367384984
 
 `∑{#}[n, (-1)^(n-#)*C(n, #)*A002808(#+1)]`
+
+The canonical program, it is in `Seq.B005.C003`.
 -/
 
-namespace A377036.P3503883327367384984
-noncomputable section
+namespace A377036
 
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
+/-- `∑{#}[n, (-1)^(n-#)*C(n, #)*A002808(#+1)]` -/
+def P3503883327367384984.Spec : Prop :=
+  ∀ n, P3503883327367384984.a n = (A377036 n : ℚ)
 
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1), (-1 : ℚ) ^ ((n : ℤ) - (k : ℤ) : ℤ) * (Nat.choose n k : ℚ) * (A002808 (k + 1) : ℚ)
-
-end
-
-end A377036.P3503883327367384984
+end A377036
 
 /-! ## A377036.P15070949714152309580
 
@@ -2349,6 +2344,14 @@ end
 
 end A377036.P15070949714152309580
 
+namespace A377036
+
+/-- `∑{#}[n+1, (-1)^(n+1-#)*C(n+1, #)*A053767(#)]` -/
+def P15070949714152309580.Spec : Prop :=
+  ∀ n, P15070949714152309580.a n = (A377036 n : ℚ)
+
+end A377036
+
 /-! ## A377036.P6310901963056070466
 
 `A377033(∑[n]+n)`
@@ -2366,6 +2369,14 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A377036.P6310901963056070466
+
+namespace A377036
+
+/-- `A377033(∑[n]+n)` -/
+def P6310901963056070466.Spec : Prop :=
+  ∀ n, P6310901963056070466.a n = A377036 n
+
+end A377036
 
 /-!
 # A377038: Array read by antidiagonals downward where A(n,k) is the n-th term of the k-th differences of the squarefree numbers.
@@ -2427,80 +2438,25 @@ end A377039.P14501339328588218781
 /-!
 # A377041: First term of the n-th differences of the squarefree numbers. Inverse zero-based binomial transform of A005117.
 
-The programs for A377041, there is no canonical definition to state claims against.
+The programs for A377041, the canonical program `A377041.P17234537914710048874` is in `Seq.B002.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A377041 has offset 0).
+
+The definition of A377041 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 272 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A377041.P17234537914710048874
 
 `∑{#}[n, (-1)^(n-#)*C(n, #)*A005117(#+1)]`
+
+The canonical program, it is in `Seq.B002.C008`.
 -/
 
-namespace A377041.P17234537914710048874
-noncomputable section
+namespace A377041
 
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
+/-- `∑{#}[n, (-1)^(n-#)*C(n, #)*A005117(#+1)]` -/
+def P17234537914710048874.Spec : Prop :=
+  ∀ n, P17234537914710048874.a n = (A377041 n : ℚ)
 
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1), (-1 : ℚ) ^ ((n : ℤ) - (k : ℤ) : ℤ) * (Nat.choose n k : ℚ) * (A005117 (k + 1) : ℚ)
-
-end
-
-end A377041.P17234537914710048874
-
-/-! ## A377041.P13116349182294125733
-
-`∑{#}[n, (-1)^(n-#)*C(n, #)*A077377(#+1)]`
--/
-
-namespace A377041.P13116349182294125733
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1), (-1 : ℚ) ^ ((n : ℤ) - (k : ℤ) : ℤ) * (Nat.choose n k : ℚ) * (A077377 (k + 1) : ℚ)
-
-end
-
-end A377041.P13116349182294125733
-
-/-! ## A377041.P8828415328794019846
-
-`∑{#}[n, (-1)^(n-#)*C(n, #)*A348506(#+1)]`
--/
-
-namespace A377041.P8828415328794019846
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1), (-1 : ℚ) ^ ((n : ℤ) - (k : ℤ) : ℤ) * (Nat.choose n k : ℚ) * (A348506 (k + 1) : ℚ)
-
-end
-
-end A377041.P8828415328794019846
-
-/-! ## A377041.P11546023233226067170
-
-`∑{#}[n, (-1)^(n-#)*C(n, #)*A367801(#+1)]`
--/
-
-namespace A377041.P11546023233226067170
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1), (-1 : ℚ) ^ ((n : ℤ) - (k : ℤ) : ℤ) * (Nat.choose n k : ℚ) * (A367801 (k + 1) : ℚ)
-
-end
-
-end A377041.P11546023233226067170
+end A377041
 
 /-! ## A377041.P21001574855940721
 
@@ -2519,6 +2475,14 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A377041.P21001574855940721
+
+namespace A377041
+
+/-- `A377038(∑[n]+n)` -/
+def P21001574855940721.Spec : Prop :=
+  ∀ n, P21001574855940721.a n = A377041 n
+
+end A377041
 
 /-!
 # A377043: The n-th perfect-power A001597(n) minus the n-th power of a prime A000961(n).
@@ -2921,21 +2885,6 @@ end A377049
 The programs for A377050, there is no canonical definition to state claims against.
 -/
 
-/-! ## A377050.P17647211451170631797
-
-`A329154(A323859(n))-A392666(n+2)`
--/
-
-namespace A377050.P17647211451170631797
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A329154 (A323859 n).toNat - A392666 (n + 2)
-
-end
-
-end A377050.P17647211451170631797
-
 /-! ## A377050.P9543042823710628807
 
 `A053452(A001412(n))-A290460(n+3)`
@@ -3077,80 +3026,25 @@ end A377052.P1085389794423507440
 /-!
 # A377054: First term of the n-th differences of the powers of primes. Inverse zero-based binomial transform of A000961.
 
-The programs for A377054, there is no canonical definition to state claims against.
+The programs for A377054, the canonical program `A377054.P9723890560013389615` is in `Seq.B010.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A377054 has offset 0).
+
+The definition of A377054 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 272 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A377054.P9723890560013389615
 
 `∑{#}[n, (-1)^(n-#)*C(n, #)*A000961(#+1)]`
+
+The canonical program, it is in `Seq.B010.C000`.
 -/
 
-namespace A377054.P9723890560013389615
-noncomputable section
+namespace A377054
 
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
+/-- `∑{#}[n, (-1)^(n-#)*C(n, #)*A000961(#+1)]` -/
+def P9723890560013389615.Spec : Prop :=
+  ∀ n, P9723890560013389615.a n = (A377054 n : ℚ)
 
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1), (-1 : ℚ) ^ ((n : ℤ) - (k : ℤ) : ℤ) * (Nat.choose n k : ℚ) * (A000961 (k + 1) : ℚ)
-
-end
-
-end A377054.P9723890560013389615
-
-/-! ## A377054.P10338282326129852962
-
-`∑{#}[n, (-1)^(n-#)*C(n, #)*A036116(#+1)]`
--/
-
-namespace A377054.P10338282326129852962
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1), (-1 : ℚ) ^ ((n : ℤ) - (k : ℤ) : ℤ) * (Nat.choose n k : ℚ) * (A036116 (k + 1) : ℚ)
-
-end
-
-end A377054.P10338282326129852962
-
-/-! ## A377054.P16671753876041765792
-
-`∑{#}[n, (-1)^(n-#)*C(n, #)*A195943(#+1)]`
--/
-
-namespace A377054.P16671753876041765792
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1), (-1 : ℚ) ^ ((n : ℤ) - (k : ℤ) : ℤ) * (Nat.choose n k : ℚ) * (A195943 (k + 1) : ℚ)
-
-end
-
-end A377054.P16671753876041765792
-
-/-! ## A377054.P17565250503997322634
-
-`∑{#}[n, (-1)^(n-#)*C(n, #)*A399967(#+1)]`
--/
-
-namespace A377054.P17565250503997322634
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1), (-1 : ℚ) ^ ((n : ℤ) - (k : ℤ) : ℤ) * (Nat.choose n k : ℚ) * (A399967 (k + 1) : ℚ)
-
-end
-
-end A377054.P17565250503997322634
+end A377054
 
 /-! ## A377054.P2994072933210647767
 
@@ -3169,6 +3063,14 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A377054.P2994072933210647767
+
+namespace A377054
+
+/-- `A377051(n+∑[n])` -/
+def P2994072933210647767.Spec : Prop :=
+  ∀ n, P2994072933210647767.a n = A377054 n
+
+end A377054
 
 /-!
 # A377056: Antidiagonal-sums of the array A175804(n,k) = n-th term of k-th differences of partition numbers (A000041).
@@ -3318,21 +3220,6 @@ end A377057.P15534528722131733590
 The programs for A377060, there is no canonical definition to state claims against.
 -/
 
-/-! ## A377060.P16210765970917962390
-
-`A347648(A122083(n))`
--/
-
-namespace A377060.P16210765970917962390
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A347648 (A122083 n).toNat
-
-end
-
-end A377060.P16210765970917962390
-
 /-! ## A377060.P1015837592213307078
 
 `A353832(A333159(n)^A333159(n+4))`
@@ -3392,6 +3279,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A377060.P5388584647309229548
+
+/-! ## A377060.P14391306383446769655
+
+`A167439(A395185(n))`
+-/
+
+namespace A377060.P14391306383446769655
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A167439 (A395185 n).toNat
+
+end
+
+end A377060.P14391306383446769655
 
 /-!
 # A377061: Number of inequivalent n X 3 nonnegative integer arrays with row sums 3 and column sums n up to permutations of rows and columns.
@@ -3579,7 +3481,7 @@ end A377066.P17945281090472137929
 /-!
 # A377067: Number of n X 3 0..2 matrices with row sums 3 and column sums n up to permutations of rows.
 
-The programs for A377067, the canonical program `A377067.P16933480983826322669` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A377067 has offset 0).
+The programs for A377067, the canonical program `A377067.P16933480983826322669` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A377067 has offset 0).
 
 The definition of A377067 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3588,7 +3490,7 @@ The definition of A377067 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1-x+x^2)/(1-2x-x^2+3x^3+x^4-x^5-3x^6+x^7+2x^8-x^9))`
 
-The canonical program, it is in `Seq.B000.C050`.
+The canonical program, it is in `Seq.B000.C051`.
 -/
 
 namespace A377067
@@ -3713,21 +3615,6 @@ end A377067
 The programs for A377068, there is no canonical definition to state claims against.
 -/
 
-/-! ## A377068.P13897135462121783377
-
-`A377063(A000217(n+4)+n)`
--/
-
-namespace A377068.P13897135462121783377
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A377063 (A000217 (n + 4) + (n : ℤ)).toNat
-
-end
-
-end A377068.P13897135462121783377
-
 /-! ## A377068.P17919140832216027377
 
 `A377063(eq[4, A249822(n+1)])`
@@ -3752,7 +3639,7 @@ end A377068.P17919140832216027377
 /-!
 # A377069: Triangle read by rows: T(n,k) is the number of (k+1)-vertex dominating sets of the (n+1)-path graph that include the first vertex.
 
-The programs for A377069, the canonical program `A377069.P16290722204881367440` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A377069 has offset 0).
+The programs for A377069, the canonical program `A377069.P16290722204881367440` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A377069 has offset 0).
 
 The definition of A377069 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3761,7 +3648,7 @@ The definition of A377069 is `conjectured`: the Lean definition is a formula tha
 
 `T(row(n)-3, col(n)-1)+T(n-2,k-1)+T(n-1,k-1)` with `a(0)=1, a(1)=1`
 
-The canonical program, it is in `Seq.B000.C050`.
+The canonical program, it is in `Seq.B000.C051`.
 -/
 
 namespace A377069
@@ -4081,21 +3968,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A377072.P8609459762647404651
-
-/-! ## A377072.P3333323071868133775
-
-`A300383(A291441(n+1))+n`
--/
-
-namespace A377072.P3333323071868133775
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A300383 (A291441 (n + 1)).toNat + (n : ℤ)
-
-end
-
-end A377072.P3333323071868133775
 
 /-! ## A377072.P3439642613952777931
 
@@ -4532,21 +4404,6 @@ end A377085.P14545157138056487391
 The programs for A377086, there is no canonical definition to state claims against.
 -/
 
-/-! ## A377086.P5697832506972353699
-
-`A118914(A081848(n+1)+A000081(n))`
--/
-
-namespace A377086.P5697832506972353699
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A118914 (A081848 (n + 1) + A000081 n).toNat
-
-end
-
-end A377086.P5697832506972353699
-
 /-! ## A377086.P12481708741855871021
 
 `A086275(A376193(n+1)+A236961(n))`
@@ -4961,21 +4818,6 @@ end A377096.P11292534007184679973
 
 The programs for A377098, there is no canonical definition to state claims against.
 -/
-
-/-! ## A377098.P8635718698640667373
-
-`A321621(A224340(n))`
--/
-
-namespace A377098.P8635718698640667373
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A321621 (A224340 n).toNat
-
-end
-
-end A377098.P8635718698640667373
 
 /-! ## A377098.P14712726634566445452
 

@@ -1,0 +1,20 @@
+{
+  "description": "Number of exponential 3-nondeficient numbers (A328135) not exceeding 10^n.",
+  "id": "A403847",
+  "mentions": [
+    "A307821",
+    "A307822",
+    "A328135",
+    "A403730"
+  ],
+  "tags": [
+    "formulas",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 9,
+    "size": 10,
+    "source": "oeis-entry"
+  }
+}

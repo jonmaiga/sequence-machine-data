@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that 107*n - 109 is prime.",
+  "description": "Numbers k such that 107*k - 109 is prime.",
   "id": "A107406",
   "mentions": [],
   "tags": [

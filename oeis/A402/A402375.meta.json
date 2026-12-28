@@ -1,0 +1,22 @@
+{
+  "description": "Zeckendorf emirps: primes p such that the reversal of the Zeckendorf representation of p, A349238(p), is a prime different from p.",
+  "id": "A402375",
+  "mentions": [
+    "A006567",
+    "A014417",
+    "A080790",
+    "A095730",
+    "A189920",
+    "A349238"
+  ],
+  "tags": [
+    "base",
+    "easy",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 49,
+    "source": "oeis-bfile"
+  }
+}

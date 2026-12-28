@@ -1,5 +1,5 @@
 {
-  "description": "Composite numbers n such that sigma(n) - reversal(n) = 1.",
+  "description": "Composite numbers k such that sigma(k) - reversal(k) = 1.",
   "id": "A230020",
   "mentions": [
     "A000203",

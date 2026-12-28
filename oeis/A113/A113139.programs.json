@@ -5,7 +5,7 @@
       "a": "Peter Bala",
       "d": "2026-10-29",
       "ix": "A008288(C(row(n)-col(n)+row(n)+1, 2)+row(n))",
-      "mt": 51,
+      "mt": 2556,
       "px": [
         "n",
         "row",

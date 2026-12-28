@@ -1,7 +1,10 @@
 {
   "description": "Decimal expansion of sqrt(Pi*e)/18.",
   "id": "A019662",
-  "mentions": [],
+  "mentions": [
+    "A000796",
+    "A001113"
+  ],
   "tags": [
     "cons",
     "nonn"

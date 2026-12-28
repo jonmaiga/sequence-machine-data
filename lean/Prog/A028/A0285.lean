@@ -14,20 +14,19 @@ import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C016
 import Seq.B000.C017
-import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C025
+import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C030
 import Seq.B000.C033
-import Seq.B000.C035
 import Seq.B000.C036
-import Seq.B000.C038
+import Seq.B000.C039
 import Seq.B000.C046
 import Seq.B000.C049
 import Seq.B001.C000
@@ -483,6 +482,24 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A028506.P7252730367947727470
+
+/-! ## A028506.P7080997176846225198
+
+`∑{d}[n+1, A004207(#-1)*A148381((n+1)/#-1)]`
+-/
+
+namespace A028506.P7080997176846225198
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ d ∈ Nat.divisors (f1 n), A004207 (d - 1) * A148381 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (d : ℚ) - 1)).toNat
+
+end
+
+end A028506.P7080997176846225198
 
 /-!
 # A028508: Continued fraction expansion for log_2(5).
@@ -3570,21 +3587,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A028597.P5957658862816658938
-
-/-! ## A028597.P575534528766799906
-
-`and(A028599(n), A182731(n+1))`
--/
-
-namespace A028597.P575534528766799906
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.land (A028599 n) (A182731 (n + 1))
-
-end
-
-end A028597.P575534528766799906
 
 /-!
 # A028598: Expansion of (theta_3(z)*theta_3(8z)+theta_2(z)*theta_2(8z))^2.

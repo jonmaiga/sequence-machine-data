@@ -1,5 +1,5 @@
 {
-  "description": "Partial sums of A007425: (tau<=)_3(n).",
+  "description": "Partial sums of A007425: a(n) = (tau<=)_3(n).",
   "id": "A061201",
   "mentions": [
     "A000005",
@@ -12,6 +12,7 @@
     "A034695",
     "A034836",
     "A038548",
+    "A048691",
     "A061200",
     "A061202",
     "A061203",

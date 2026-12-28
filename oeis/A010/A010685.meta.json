@@ -2,19 +2,24 @@
   "description": "Period 2: repeat (1,4).",
   "id": "A010685",
   "mentions": [
+    "A000035",
     "A000302",
+    "A010698",
     "A047202",
     "A160700",
+    "A174968",
     "A283393"
   ],
   "tags": [
+    "cofr",
+    "cons",
     "easy",
     "formulas",
     "nonn"
   ],
   "terms": {
     "offset": 0,
-    "size": 81,
+    "size": 88,
     "source": "joeis"
   }
 }

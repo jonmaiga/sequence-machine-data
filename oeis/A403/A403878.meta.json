@@ -1,0 +1,19 @@
+{
+  "description": "Expansion of G(x)*G(x^9), where G(x) = Product_{k>=0} 1/((1 - x^(5*k+1))*(1 - x^(5*k+4))) is the Rogers-Ramanujan function.",
+  "id": "A403878",
+  "mentions": [
+    "A003106",
+    "A003114",
+    "A112194",
+    "A403879"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 58,
+    "source": "oeis-bfile"
+  }
+}

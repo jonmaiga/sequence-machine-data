@@ -1,0 +1,18 @@
+{
+  "description": "Numbers k such that 10*k+6 or 10*k+4 is the square of a number ending in 4 or 8, respectively.",
+  "id": "A402344",
+  "mentions": [
+    "A056865",
+    "A273368"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 48,
+    "source": "joeis"
+  }
+}

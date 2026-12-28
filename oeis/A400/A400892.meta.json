@@ -1,0 +1,21 @@
+{
+  "description": "Number of length-n traces next to an alternating middle column in Rule 30.",
+  "id": "A400892",
+  "mentions": [
+    "A051023",
+    "A094605",
+    "A110240",
+    "A400323"
+  ],
+  "tags": [
+    "formulas",
+    "hard",
+    "nonn",
+    "unreviewed"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 47,
+    "source": "oeis-bfile"
+  }
+}

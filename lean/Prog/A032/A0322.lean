@@ -16,28 +16,24 @@ import Seq.B000.C013
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
-import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
-import Seq.B000.C026
-import Seq.B000.C028
+import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
-import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
-import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C048
-import Seq.B000.C050
+import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -142,21 +138,6 @@ end
 
 end A032200.P4936813098288858882
 
-/-! ## A032200.P8305877661188068895
-
-`A179182(A247293(n))`
--/
-
-namespace A032200.P8305877661188068895
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A179182 (A247293 n).toNat
-
-end
-
-end A032200.P8305877661188068895
-
 /-! ## A032200.P18052753115613690247
 
 `A124455(A239555(n+1))`
@@ -229,21 +210,6 @@ end A032201.P10287191300166985901
 The programs for A032202, there is no canonical definition to state claims against.
 -/
 
-/-! ## A032202.P1741169657018096738
-
-`A316521(A274160(n))+A055641(n+1)`
--/
-
-namespace A032202.P1741169657018096738
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A316521 (A274160 n).toNat + A055641 (n + 1)
-
-end
-
-end A032202.P1741169657018096738
-
 /-! ## A032202.P15791916601881066770
 
 `xor(A007477(n), A318380(A318363(n+1)))`
@@ -304,11 +270,41 @@ end
 
 end A032202.P15796475601115654197
 
+/-! ## A032202.P15016413171957611667
+
+`A118168(A054162(n))`
+-/
+
+namespace A032202.P15016413171957611667
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A118168 (A054162 n).toNat
+
+end
+
+end A032202.P15016413171957611667
+
 /-!
 # A032203: Number of series-reduced planted compound windmills with n leaves.
 
 The programs for A032203, there is no canonical definition to state claims against.
 -/
+
+/-! ## A032203.P16751513731141152424
+
+`A386758(A319558(n+1))`
+-/
+
+namespace A032203.P16751513731141152424
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A386758 (A319558 (n + 1)).toNat
+
+end
+
+end A032203.P16751513731141152424
 
 /-! ## A032203.P6723519273023539593
 
@@ -340,41 +336,26 @@ end
 
 end A032203.P1810217061487093797
 
-/-! ## A032203.P14383988504810979306
-
-`A122281(A148043(n))`
--/
-
-namespace A032203.P14383988504810979306
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A122281 (A148043 n).toNat
-
-end
-
-end A032203.P14383988504810979306
-
 /-!
 # A032204: Number of series-reduced planted compound windmills with n leaves of 2 colors.
 
 The programs for A032204, there is no canonical definition to state claims against.
 -/
 
-/-! ## A032204.P11968318570329545287
+/-! ## A032204.P2585028817358101974
 
-`A357705(A001189(n+1))+A205487(n+1)`
+`A367085(a(n-1)-1)` with `a(0)=2, a(1)=3`
 -/
 
-namespace A032204.P11968318570329545287
+namespace A032204.P2585028817358101974
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A357705 (A001189 (n + 1)).toNat + A205487 (n + 1)
+def a : ℕ → ℤ := SequenceMachineLib.rec [2, 3] fun n a =>
+  A367085 (a (n - 1) - 1).toNat
 
 end
 
-end A032204.P11968318570329545287
+end A032204.P2585028817358101974
 
 /-!
 # A032205: Number of connected functions on n points with a loop of length 9.
@@ -538,6 +519,21 @@ end
 
 end A032210.P7303122813776304716
 
+/-! ## A032210.P11432426555275342097
+
+`A032298(A002998(n))`
+-/
+
+namespace A032210.P11432426555275342097
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A032298 (A002998 n).toNat
+
+end
+
+end A032210.P11432426555275342097
+
 /-!
 # A032215: "DFK" (bracelet, size, unlabeled) transform of 2,1,1,1...
 
@@ -639,6 +635,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A032217.P15755071625348854844
+
+/-! ## A032217.P13095572106839604303
+
+`A085701(A032304(n))`
+-/
+
+namespace A032217.P13095572106839604303
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A085701 (A032304 n).toNat
+
+end
+
+end A032217.P13095572106839604303
 
 /-!
 # A032218: Number of dyslexic rooted compound windmills with n nodes where any 2 submills extending from the same node are different sizes.
@@ -804,27 +815,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A032221.P2706963273772608764
-
-/-!
-# A032222: "DGJ" (bracelet, element, labeled) transform of 2,2,2,2...
-
-The programs for A032222, there is no canonical definition to state claims against.
--/
-
-/-! ## A032222.P17039188020649115676
-
-`A382736(A127782(n))+A047152(n)`
--/
-
-namespace A032222.P17039188020649115676
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A382736 (A127782 n).toNat + A047152 n
-
-end
-
-end A032222.P17039188020649115676
 
 /-!
 # A032223: "DGJ" (bracelet, element, labeled) transform of 2,1,1,1...
@@ -1054,36 +1044,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A032229.P6625777772537283038
-
-/-! ## A032229.P15983354697263943464
-
-`or(A000700(n), A035195(A350945(3*n+4)))`
--/
-
-namespace A032229.P15983354697263943464
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (A000700 n) (A035195 (A350945 (3 * n + 4)).toNat)
-
-end
-
-end A032229.P15983354697263943464
-
-/-! ## A032229.P15107914572962878799
-
-`A000700(n)+A000122(A325372(A325372(n+1)))`
--/
-
-namespace A032229.P15107914572962878799
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000700 n + A000122 (A325372 (A325372 (n + 1)).toNat).toNat
-
-end
-
-end A032229.P15107914572962878799
 
 /-!
 # A032230: Number of ways to partition n elements into pie slices of different sizes of at least 2 allowing the pie to be turned over.
@@ -1571,20 +1531,20 @@ end A032236.P17541571171214132001
 The programs for A032237, there is no canonical definition to state claims against.
 -/
 
-/-! ## A032237.P13448219831154107256
+/-! ## A032237.P7873953036323888295
 
-`A102450(A007560(n+1))`
+`A102452(A007560(n+1))`
 -/
 
-namespace A032237.P13448219831154107256
+namespace A032237.P7873953036323888295
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A102450 (A007560 (n + 1)).toNat
+  A102452 (A007560 (n + 1)).toNat
 
 end
 
-end A032237.P13448219831154107256
+end A032237.P7873953036323888295
 
 /-! ## A032237.P4775415671587242470
 
@@ -2725,36 +2685,6 @@ end
 
 end A032256.P2637716397114938933
 
-/-! ## A032256.P4053226953746265932
-
-`round(sqrt(A365831((1-n)²)+1))`
--/
-
-namespace A032256.P4053226953746265932
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway (Real.sqrt (A365831 ((1 - (n : ℤ)) ^ 2).toNat + 1 : ℝ))
-
-end
-
-end A032256.P4053226953746265932
-
-/-! ## A032256.P11437700021084539517
-
-`A325251(ceil((n-1)*a(n-1)/floor(n/2)))` with `a(0)=1, a(1)=1`
--/
-
-namespace A032256.P11437700021084539517
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1] fun n a =>
-  A325251 ⌈((n : ℤ) - 1 : ℚ) * ((a (n - 1) : ℚ) / (⌊(n : ℚ) / 2⌋ : ℚ))⌉.toNat
-
-end
-
-end A032256.P11437700021084539517
-
 /-! ## A032256.P17216208406278303856
 
 `A206551(A007477(n))`
@@ -2770,26 +2700,41 @@ end
 
 end A032256.P17216208406278303856
 
+/-! ## A032256.P17680704802045345586
+
+`A100617(A296533(n))`
+-/
+
+namespace A032256.P17680704802045345586
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A100617 (A296533 n).toNat
+
+end
+
+end A032256.P17680704802045345586
+
+/-! ## A032256.P14057262817746760184
+
+`A129946(A300442(n))`
+-/
+
+namespace A032256.P14057262817746760184
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A129946 (A300442 n).toNat
+
+end
+
+end A032256.P14057262817746760184
+
 /-!
 # A032257: Number of dyslexic rooted compound windmills with n nodes and leaves of 2 colors with no symmetries.
 
 The programs for A032257, there is no canonical definition to state claims against.
 -/
-
-/-! ## A032257.P3908301338491473215
-
-`A151386(n)+A146634(A146590(n+1))`
--/
-
-namespace A032257.P3908301338491473215
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A151386 n + A146634 (A146590 (n + 1)).toNat
-
-end
-
-end A032257.P3908301338491473215
 
 /-! ## A032257.P6104578777399750225
 
@@ -2857,21 +2802,6 @@ end
 
 end A032258.P11500701128790640571
 
-/-! ## A032258.P2686912438268149101
-
-`A194970(A115868(n+2))`
--/
-
-namespace A032258.P2686912438268149101
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A194970 (A115868 (n + 2)).toNat
-
-end
-
-end A032258.P2686912438268149101
-
 /-! ## A032258.P11453006623129036108
 
 `A175858(A316474(n+2))`
@@ -2922,21 +2852,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A032259.P1999233336230899085
-
-/-! ## A032259.P326520270870802937
-
-`A106447(A351493(n))+A001250(n)`
--/
-
-namespace A032259.P326520270870802937
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A106447 (A351493 n).toNat + A001250 n
-
-end
-
-end A032259.P326520270870802937
 
 /-!
 # A032260: Number of n X n (0,1) matrices such that each row and each column is nondecreasing or nonincreasing.
@@ -4369,21 +4284,6 @@ end A032274.P12912784455620009804
 The programs for A032275, there is no canonical definition to state claims against.
 -/
 
-/-! ## A032275.P12201256625720959092
-
-`(A001868(n+1)+A056486(n+1))/2`
--/
-
-namespace A032275.P12201256625720959092
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A001868 (n + 1) + A056486 (n + 1) : ℚ) / 2
-
-end
-
-end A032275.P12201256625720959092
-
 /-! ## A032275.P7067883519557633143
 
 `A278640(n+1)+A056486(n+1)`
@@ -4413,6 +4313,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A032275.P9996040266810820668
+
+/-! ## A032275.P12201256625720959092
+
+`(A001868(n+1)+A056486(n+1))/2`
+-/
+
+namespace A032275.P12201256625720959092
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A001868 (n + 1) + A056486 (n + 1) : ℚ) / 2
+
+end
+
+end A032275.P12201256625720959092
 
 /-! ## A032275.P17405331758039377536
 
@@ -4507,21 +4422,6 @@ end A032275.P1846553654377024659
 The programs for A032276, there is no canonical definition to state claims against.
 -/
 
-/-! ## A032276.P12727432843223573282
-
-`(A001869(n+1)+A056487(n+2))/2`
--/
-
-namespace A032276.P12727432843223573282
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A001869 (n + 1) + A056487 (n + 2) : ℚ) / 2
-
-end
-
-end A032276.P12727432843223573282
-
 /-! ## A032276.P1779440369880058544
 
 `A001869(n+1)-A278641(n+1)`
@@ -4551,6 +4451,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A032276.P11496351822374416027
+
+/-! ## A032276.P12727432843223573282
+
+`(A001869(n+1)+A056487(n+2))/2`
+-/
+
+namespace A032276.P12727432843223573282
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A001869 (n + 1) + A056487 (n + 2) : ℚ) / 2
+
+end
+
+end A032276.P12727432843223573282
 
 /-! ## A032276.P1190212345130190668
 
@@ -5164,7 +5079,7 @@ end A032282
 
 The programs for A032283, the canonical program `A032283.P14441623129669867853` is in `Seq.B005.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A032283 has offset 1).
 
-The definition of A032283 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 100 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A032283 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 215 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A032283.P14441623129669867853
@@ -5206,6 +5121,29 @@ namespace A032283
 /-- `A023444(A208668(n+1))` -/
 def P2688335450330545546.Spec : Prop :=
   ∀ n, P2688335450330545546.a n = A032283 (n + 1)
+
+end A032283
+
+/-! ## A032283.P1348501623525171351
+
+`A309250(A068787(n+2))`
+-/
+
+namespace A032283.P1348501623525171351
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A309250 (A068787 (n + 2)).toNat
+
+end
+
+end A032283.P1348501623525171351
+
+namespace A032283
+
+/-- `A309250(A068787(n+2))` -/
+def P1348501623525171351.Spec : Prop :=
+  ∀ n, P1348501623525171351.a n = A032283 (n + 1)
 
 end A032283
 
@@ -5596,21 +5534,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A032291.P5531306819193362603
-
-/-! ## A032291.P13407902948916307744
-
-`A342526(A274160(n))`
--/
-
-namespace A032291.P13407902948916307744
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A342526 (A274160 n).toNat
-
-end
-
-end A032291.P13407902948916307744
 
 /-! ## A032291.P9350266039639903907
 

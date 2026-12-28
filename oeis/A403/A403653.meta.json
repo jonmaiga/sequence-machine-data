@@ -1,0 +1,22 @@
+{
+  "description": "Lexicographically earliest sequence of distinct positive integers such that for every n >= 2, the absolute value of the n-th alternating partial sum is positive and not among the first n terms.",
+  "id": "A403653",
+  "mentions": [
+    "A325909",
+    "A328190",
+    "A333400",
+    "A345967",
+    "A377407"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "look",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 67,
+    "source": "oeis-bfile"
+  }
+}

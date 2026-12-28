@@ -1,0 +1,19 @@
+{
+  "description": "Number of exchange structures of simple digraphs with n unlabeled nodes.",
+  "id": "A403331",
+  "mentions": [
+    "A000273",
+    "A001930"
+  ],
+  "tags": [
+    "hard",
+    "more",
+    "nonn",
+    "unreviewed"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 8,
+    "source": "oeis-entry"
+  }
+}

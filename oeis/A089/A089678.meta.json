@@ -1,11 +1,13 @@
 {
-  "description": "Numbers n such that n^n + n! + n^2 + 1 is prime.",
+  "description": "Numbers k such that k^k + k! + k^2 + 1 is prime.",
   "id": "A089678",
   "mentions": [
     "A084852",
     "A084914"
   ],
   "tags": [
+    "hard",
+    "more",
     "nonn"
   ],
   "terms": {

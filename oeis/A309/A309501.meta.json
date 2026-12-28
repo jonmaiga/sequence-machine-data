@@ -1,5 +1,5 @@
 {
-  "description": "a(n) is the minimal number of steps to return to the origin for a self-avoiding walk with step-length n confined to one quadrant of a 2D plane where at each step the walk must go to an unvisited point with integer coordinates as close as possible to the origin.",
+  "description": "a(n) is the minimum number of steps to return to the origin for a self-avoiding walk with step-length n confined to one quadrant of a 2D plane where at each step the walk must go to an unvisited point with integer coordinates as close as possible to the origin.",
   "id": "A309501",
   "mentions": [
     "A009000",

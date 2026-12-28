@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of bonds joining n nodes in simple cubic lattice.",
+  "description": "Maximum number of bonds joining n nodes in simple cubic lattice.",
   "id": "A007818",
   "mentions": [
     "A193416"

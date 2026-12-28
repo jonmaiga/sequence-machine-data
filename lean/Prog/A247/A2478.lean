@@ -13,6 +13,7 @@ import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
+import Seq.B000.C013
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
@@ -22,21 +23,20 @@ import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C024
-import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C030
 import Seq.B000.C031
+import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C035
-import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
-import Seq.B000.C050
+import Seq.B000.C048
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -52,7 +52,6 @@ import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C004
 import Seq.B002.C005
-import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
@@ -90,7 +89,6 @@ import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
-import Seq.Opaque.C021
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
@@ -3467,24 +3465,6 @@ end A247829
 The programs for A247830, there is no canonical definition to state claims against.
 -/
 
-/-! ## A247830.P16736326241711217340
-
-`record[A158358(A348687(n+2)+1)]`
--/
-
-namespace A247830.P16736326241711217340
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A158358 (A348687 (n + 2) + 1).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A247830.P16736326241711217340
-
 /-! ## A247830.P2243107420943440747
 
 `record[A158358(A066099(n+4))]`
@@ -3502,28 +3482,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A247830.P2243107420943440747
-
-/-! ## A247830.P6863173551584047869
-
-`A158358(A375577(∑[char[1]+1+n]))`
--/
-
-namespace A247830.P6863173551584047869
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (if ∃ j, f2 j = n then 1 else 0) + 1 + n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A158358 (A375577 (∑ j ∈ Finset.range (n + 1), f1 j)).toNat
-
-end
-
-end A247830.P6863173551584047869
 
 /-!
 # A247832: Least number k such that u(k) - Pi < 1/5^n, where u is defined using the Borchardt-Pfaff algorithm; see Comments.
@@ -8171,7 +8129,7 @@ theorem P13712135594044562931.correct : P13712135594044562931.Spec := by
 end A247884
 
 /-!
-# A247886: Numbers n such that n!3 + 3^3 is prime.
+# A247886: Numbers k such that k!3 + 3^3 is prime.
 
 The programs for A247886, there is no canonical definition to state claims against.
 -/
@@ -8338,6 +8296,21 @@ end
 
 end A247888.P8087064159710984661
 
+/-! ## A247888.P5374228018246732985
+
+`A243102(A032555(n+1))`
+-/
+
+namespace A247888.P5374228018246732985
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A243102 (A032555 (n + 1)).toNat
+
+end
+
+end A247888.P5374228018246732985
+
 /-!
 # A247890: Number of digits in (R_n)^n.
 
@@ -8404,23 +8377,20 @@ end
 
 end A247890.P8588950506819083408
 
-/-! ## A247890.P6769809817035765779
+/-! ## A247890.P6643097664671882553
 
-`∑[A083912(A321698(2*n+5))!]+n²`
+`A000189((n+1)^3)-n`
 -/
 
-namespace A247890.P6769809817035765779
+namespace A247890.P6643097664671882553
 noncomputable section
 
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.factorial (A083912 (A321698 (2 * n + 5)).toNat).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j + n ^ 2
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000189 ((n + 1) ^ 3) - (n : ℤ)
 
 end
 
-end A247890.P6769809817035765779
+end A247890.P6643097664671882553
 
 /-!
 # A247891: a(n) is Gray-coded in base 4 into n.

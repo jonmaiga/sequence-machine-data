@@ -1,5 +1,5 @@
 {
-  "description": "The greater of maximal exponent and maximal prime index in the prime factorization of n.",
+  "description": "The greater of the maximum exponent and the maximum prime index in the prime factorization of n.",
   "id": "A263323",
   "mentions": [
     "A000169",

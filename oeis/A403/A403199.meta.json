@@ -1,0 +1,21 @@
+{
+  "description": "Numbers k such that 496 * d * k + 1 is prime for d = 1, 2, 4, 8, 16, 31, 62, 124, and 248, the aliquot divisors of 496.",
+  "id": "A403199",
+  "mentions": [
+    "A000396",
+    "A002997",
+    "A006972",
+    "A018487",
+    "A046025",
+    "A067199",
+    "A319008"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 19,
+    "source": "oeis-bfile"
+  }
+}

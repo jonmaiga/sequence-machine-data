@@ -1,5 +1,5 @@
 {
-  "description": "Maximal digit in base-7 expansion of n.",
+  "description": "Maximum digit in the base-7 expansion of n.",
   "id": "A190596",
   "mentions": [
     "A007093",

@@ -11,6 +11,7 @@ import Seq.B000.C007
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
+import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C017
 import Seq.B000.C018
@@ -20,14 +21,14 @@ import Seq.B000.C021
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C025
-import Seq.B000.C026
+import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C038
-import Seq.B000.C039
+import Seq.B000.C040
 import Seq.B000.C045
 import Seq.B000.C051
 import Seq.B001.C000
@@ -45,7 +46,9 @@ import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C003
 import Seq.B002.C005
+import Seq.B002.C006
 import Seq.B002.C007
+import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
@@ -77,7 +80,7 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
-import Seq.Opaque.C013
+import Seq.Opaque.C012
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -349,27 +352,6 @@ end
 end A034610.P2679116956887877006
 
 /-!
-# A034618: Theta series of (putative) extremal 2-modular even lattice in dimension 96.
-
-The programs for A034618, there is no canonical definition to state claims against.
--/
-
-/-! ## A034618.P10376514082089834638
-
-`lcm(A120777(n), A151878(A027934(n)))`
--/
-
-namespace A034618.P10376514082089834638
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.lcm (A120777 n) (A151878 (A027934 n).toNat)
-
-end
-
-end A034618.P10376514082089834638
-
-/-!
 # A034629: Theta series of (putative) extremal 3-modular even lattice in dimension 38.
 
 The programs for A034629, there is no canonical definition to state claims against.
@@ -577,21 +559,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A034643.P14686050014600123929
-
-/-! ## A034643.P4614720019778187563
-
-`lcm(A130644(n), A319759(A005251(n)))`
--/
-
-namespace A034643.P4614720019778187563
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.lcm (A130644 n) (A319759 (A005251 n).toNat)
-
-end
-
-end A034643.P4614720019778187563
 
 /-! ## A034643.P9233783608274070946
 
@@ -6679,72 +6646,6 @@ end
 
 end A034699.P12452476351233866090
 
-/-! ## A034699.P17433525712734686734
-
-`A006530(n+1)+A057110(n+1)+A057108(n+1)`
--/
-
-namespace A034699.P17433525712734686734
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A006530 (n + 1) + (A057110 (n + 1) + A057108 (n + 1))
-
-end
-
-end A034699.P17433525712734686734
-
-/-! ## A034699.P11175764075471851724
-
-`A052128(n+1)+A076388(n+1)-A354995(n+1)`
--/
-
-namespace A034699.P11175764075471851724
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A052128 (n + 1) + (A076388 (n + 1) - A354995 (n + 1))
-
-end
-
-end A034699.P11175764075471851724
-
-/-! ## A034699.P14633521752365081609
-
-`A210208(∑[∑{e}[n+1, #]+1])`
--/
-
-namespace A034699.P14633521752365081609
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ p ∈ Nat.primeFactors (f2 n), Nat.factorization (f2 n) p + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A210208 (∑ j ∈ Finset.range (n + 1), f1 j)
-
-end
-
-end A034699.P14633521752365081609
-
-/-! ## A034699.P3465775627601253324
-
-`A081472(n+1)-(1+n)`
--/
-
-namespace A034699.P3465775627601253324
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A081472 (n + 1) - (1 + n : ℤ)
-
-end
-
-end A034699.P3465775627601253324
-
 /-! ## A034699.P16231727516132456315
 
 `max(A343249(n+1), A343250(n+1))`
@@ -6775,6 +6676,21 @@ end
 
 end A034699.P6974348872873403699
 
+/-! ## A034699.P10997387618865713723
+
+`max(A343249(n+1), A343252(n+1))`
+-/
+
+namespace A034699.P10997387618865713723
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  max (A343249 (n + 1)) (A343252 (n + 1))
+
+end
+
+end A034699.P10997387618865713723
+
 /-! ## A034699.P11086418093876409467
 
 `max(A343250(n+1), A343251(n+1))`
@@ -6789,4 +6705,49 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A034699.P11086418093876409467
+
+/-! ## A034699.P3816523533540390199
+
+`max(A343249(n+1), A343253(n+1))`
+-/
+
+namespace A034699.P3816523533540390199
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  max (A343249 (n + 1)) (A343253 (n + 1))
+
+end
+
+end A034699.P3816523533540390199
+
+/-! ## A034699.P10963888538425381841
+
+`max(A343250(n+1), A343252(n+1))`
+-/
+
+namespace A034699.P10963888538425381841
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  max (A343250 (n + 1)) (A343252 (n + 1))
+
+end
+
+end A034699.P10963888538425381841
+
+/-! ## A034699.P4561037726122972337
+
+`max(A343250(n+1), A343253(n+1))`
+-/
+
+namespace A034699.P4561037726122972337
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  max (A343250 (n + 1)) (A343253 (n + 1))
+
+end
+
+end A034699.P4561037726122972337
 

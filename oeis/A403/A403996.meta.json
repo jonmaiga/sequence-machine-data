@@ -1,0 +1,18 @@
+{
+  "description": "Number of self-conjugate partitions of n in which each part occurs at most twice.",
+  "id": "A403996",
+  "mentions": [
+    "A000700",
+    "A000726",
+    "A010054"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 89,
+    "source": "oeis-entry"
+  }
+}

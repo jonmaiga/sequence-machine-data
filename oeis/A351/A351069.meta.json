@@ -1,5 +1,5 @@
 {
-  "description": "Number of integers in range A002110(n) .. A002110(1+n)-1 such that the maximal digit in their primorial base expansion is not larger than the maximal exponent in their prime factorization, where A002110(n) gives the n-th primorial.",
+  "description": "Number of integers in range A002110(n) .. A002110(1+n)-1 such that the maximum digit in their primorial base expansion is not larger than the maximum exponent in their prime factorization, where A002110(n) gives the n-th primorial.",
   "id": "A351069",
   "mentions": [
     "A002110",

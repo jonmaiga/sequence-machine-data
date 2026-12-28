@@ -2,18 +2,20 @@
   "description": "The number of coreful perfect numbers (A307958) below 10^n.",
   "id": "A307961",
   "mentions": [
+    "A000396",
+    "A008683",
+    "A064549",
     "A307822",
     "A307958",
     "A307960"
   ],
   "tags": [
     "formulas",
-    "more",
     "nonn"
   ],
   "terms": {
     "offset": 1,
-    "size": 12,
+    "size": 23,
     "source": "oeis-entry"
   }
 }

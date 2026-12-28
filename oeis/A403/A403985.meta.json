@@ -1,0 +1,22 @@
+{
+  "description": "Number of integer partitions of n in which each part multiplied by its multiplicity is a perfect square.",
+  "id": "A403985",
+  "mentions": [
+    "A000041",
+    "A001156",
+    "A001221",
+    "A007913",
+    "A019554",
+    "A033461",
+    "A034444"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 77,
+    "source": "oeis-entry"
+  }
+}

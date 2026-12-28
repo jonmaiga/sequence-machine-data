@@ -26,19 +26,18 @@ import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C035
+import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
-import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C007
 import Seq.B001.C008
-import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C012
 import Seq.B002.C000
@@ -57,6 +56,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C013
 import Seq.Opaque.C015
 import Seq.Opaque.C021
+import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
@@ -6845,6 +6845,24 @@ end
 
 end A024283.P17402417066066855881
 
+/-! ## A024283.P5842967304488218068
+
+`A373753(Δ[n²])`
+-/
+
+namespace A024283.P5842967304488218068
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n ^ 2
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A373753 ((f1 (n + 1) : ℤ) - (f1 n : ℤ)).toNat
+
+end
+
+end A024283.P5842967304488218068
+
 /-! ## A024283.P12369561106094674955
 
 `record[-A009567(n)]`
@@ -6895,21 +6913,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A024283.P14801085654524154970
-
-/-! ## A024283.P5862384886225057169
-
-`-A009567(n+n)`
--/
-
-namespace A024283.P5862384886225057169
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  -A009567 (n + n)
-
-end
-
-end A024283.P5862384886225057169
 
 /-!
 # A024284: Expansion of sin(x)*sin(tanh(x))/2.

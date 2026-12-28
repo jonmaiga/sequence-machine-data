@@ -1,5 +1,5 @@
 {
-  "description": "Cototient(n)/totient(n) when this is an integer.",
+  "description": "Quotients cototient(k)/totient(k) when this is an integer.",
   "id": "A054740",
   "mentions": [
     "A000010",
@@ -14,6 +14,6 @@
   "terms": {
     "offset": 1,
     "size": 105,
-    "source": "joeis"
+    "source": "oeis-bfile"
   }
 }

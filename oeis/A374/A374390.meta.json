@@ -1,7 +1,8 @@
 {
-  "description": "a(n) is the maximal permanent of an n X n symmetric Toeplitz matrix having 0 on the main diagonal and all the first n-1 primes off-diagonal.",
+  "description": "a(n) is the maximum permanent of an n X n symmetric Toeplitz matrix having 0 on the main diagonal and all the first n-1 primes off-diagonal.",
   "id": "A374390",
   "mentions": [
+    "A350953",
     "A374068",
     "A374345",
     "A374386",
@@ -16,7 +17,7 @@
   ],
   "terms": {
     "offset": 0,
-    "size": 11,
+    "size": 14,
     "source": "oeis-entry"
   }
 }

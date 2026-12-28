@@ -12,7 +12,8 @@
     "A321738",
     "A321742",
     "A321746",
-    "A321765"
+    "A321765",
+    "A331304"
   ],
   "tags": [
     "formulas",
@@ -20,7 +21,7 @@
   ],
   "terms": {
     "offset": 1,
-    "size": 74,
-    "source": "oeis-entry"
+    "size": 92,
+    "source": "oeis-bfile"
   }
 }

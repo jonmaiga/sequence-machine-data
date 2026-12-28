@@ -25,7 +25,6 @@ import Seq.B000.C029
 import Seq.B000.C031
 import Seq.B000.C033
 import Seq.B000.C037
-import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C047
@@ -757,6 +756,29 @@ theorem P18098798803773817655.correct : P18098798803773817655.Spec := by
 
 end A278217
 
+/-! ## A278217.P16379968684562444480
+
+`A278219(A165199(n))`
+-/
+
+namespace A278217.P16379968684562444480
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A278219 (A165199 n).toNat
+
+end
+
+end A278217.P16379968684562444480
+
+namespace A278217
+
+/-- `A278219(A165199(n))` -/
+def P16379968684562444480.Spec : Prop :=
+  ∀ n, P16379968684562444480.a n = A278217 n
+
+end A278217
+
 /-! ## A278217.P12425554836074424218
 
 `A278222(A180201(n))`
@@ -823,29 +845,6 @@ namespace A278217
 /-- `A278531(xor(n, floor(n/2)))` -/
 def P11209966683870176274.Spec : Prop :=
   ∀ n, P11209966683870176274.a n = A278217 n
-
-end A278217
-
-/-! ## A278217.P16379968684562444480
-
-`A278219(A165199(n))`
--/
-
-namespace A278217.P16379968684562444480
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A278219 (A165199 n).toNat
-
-end
-
-end A278217.P16379968684562444480
-
-namespace A278217
-
-/-- `A278219(A165199(n))` -/
-def P16379968684562444480.Spec : Prop :=
-  ∀ n, P16379968684562444480.a n = A278217 n
 
 end A278217
 
@@ -1094,6 +1093,29 @@ def P7706072815024988676.Spec : Prop :=
 
 end A278219
 
+/-! ## A278219.P17301907099553563334
+
+`A278217(A165199(n))`
+-/
+
+namespace A278219.P17301907099553563334
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A278217 (A165199 n).toNat
+
+end
+
+end A278219.P17301907099553563334
+
+namespace A278219
+
+/-- `A278217(A165199(n))` -/
+def P17301907099553563334.Spec : Prop :=
+  ∀ n, P17301907099553563334.a n = A278219 n
+
+end A278219
+
 /-! ## A278219.P2566440858160539713
 
 `A286601(A234613(n))`
@@ -1183,29 +1205,6 @@ namespace A278219
 /-- `A278524(A286555(n))` -/
 def P18399551448578799259.Spec : Prop :=
   ∀ n, P18399551448578799259.a n = A278219 n
-
-end A278219
-
-/-! ## A278219.P17301907099553563334
-
-`A278217(A165199(n))`
--/
-
-namespace A278219.P17301907099553563334
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A278217 (A165199 n).toNat
-
-end
-
-end A278219.P17301907099553563334
-
-namespace A278219
-
-/-- `A278217(A165199(n))` -/
-def P17301907099553563334.Spec : Prop :=
-  ∀ n, P17301907099553563334.a n = A278219 n
 
 end A278219
 
@@ -1342,6 +1341,29 @@ theorem P14007966457786942325.correct : P14007966457786942325.Spec := by
 
 end A278221
 
+/-! ## A278221.P9186520840630013353
+
+`A181821(A383535(n+1))`
+-/
+
+namespace A278221.P9186520840630013353
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A181821 (A383535 (n + 1)).toNat
+
+end
+
+end A278221.P9186520840630013353
+
+namespace A278221
+
+/-- `A181821(A383535(n+1))` -/
+def P9186520840630013353.Spec : Prop :=
+  ∀ n, P9186520840630013353.a n = A278221 (n + 1)
+
+end A278221
+
 /-! ## A278221.P17890751314237615228
 
 `A279350(A249817(n+1))`
@@ -1385,29 +1407,6 @@ namespace A278221
 /-- `A285334(A048673(n+1))` -/
 def P3047398754397993220.Spec : Prop :=
   ∀ n, P3047398754397993220.a n = A278221 (n + 1)
-
-end A278221
-
-/-! ## A278221.P9186520840630013353
-
-`A181821(A383535(n+1))`
--/
-
-namespace A278221.P9186520840630013353
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A181821 (A383535 (n + 1)).toNat
-
-end
-
-end A278221.P9186520840630013353
-
-namespace A278221
-
-/-- `A181821(A383535(n+1))` -/
-def P9186520840630013353.Spec : Prop :=
-  ∀ n, P9186520840630013353.a n = A278221 (n + 1)
 
 end A278221
 
@@ -1622,6 +1621,29 @@ def P3475103994566972750.Spec : Prop :=
 
 end A278222
 
+/-! ## A278222.P10777013049027263691
+
+`A286580(A233276(n))`
+-/
+
+namespace A278222.P10777013049027263691
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A286580 (A233276 n).toNat
+
+end
+
+end A278222.P10777013049027263691
+
+namespace A278222
+
+/-- `A286580(A233276(n))` -/
+def P10777013049027263691.Spec : Prop :=
+  ∀ n, P10777013049027263691.a n = A278222 n
+
+end A278222
+
 /-! ## A278222.P17182718640732978995
 
 `A286588(A246200(n))`
@@ -1711,29 +1733,6 @@ namespace A278222
 /-- `A286601(A193231(n))` -/
 def P15808315709927453465.Spec : Prop :=
   ∀ n, P15808315709927453465.a n = A278222 n
-
-end A278222
-
-/-! ## A278222.P10777013049027263691
-
-`A286580(A233276(n))`
--/
-
-namespace A278222.P10777013049027263691
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A286580 (A233276 n).toNat
-
-end
-
-end A278222.P10777013049027263691
-
-namespace A278222
-
-/-- `A286580(A233276(n))` -/
-def P10777013049027263691.Spec : Prop :=
-  ∀ n, P10777013049027263691.a n = A278222 n
 
 end A278222
 
@@ -2144,6 +2143,29 @@ def P16439398060825184370.Spec : Prop :=
 
 end A278223
 
+/-! ## A278223.P1663104739200163207
+
+`A283465(A250472(n+1))`
+-/
+
+namespace A278223.P1663104739200163207
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A283465 (A250472 (n + 1)).toNat
+
+end
+
+end A278223.P1663104739200163207
+
+namespace A278223
+
+/-- `A283465(A250472(n+1))` -/
+def P1663104739200163207.Spec : Prop :=
+  ∀ n, P1663104739200163207.a n = A278223 (n + 1)
+
+end A278223
+
 /-! ## A278223.P2991616468385255015
 
 `sqrt(A278254(2*n+1))`
@@ -2240,49 +2262,26 @@ def P2010664645718115836.Spec : Prop :=
 
 end A278223
 
-/-! ## A278223.P1651278990053618123
+/-! ## A278223.P6948691320645204930
 
-`A283465(A250470(2*n+1))`
+`A283466(A266645(2*n+1))`
 -/
 
-namespace A278223.P1651278990053618123
+namespace A278223.P6948691320645204930
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A283465 (A250470 (2 * n + 1)).toNat
+  A283466 (A266645 (2 * n + 1)).toNat
 
 end
 
-end A278223.P1651278990053618123
+end A278223.P6948691320645204930
 
 namespace A278223
 
-/-- `A283465(A250470(2*n+1))` -/
-def P1651278990053618123.Spec : Prop :=
-  ∀ n, P1651278990053618123.a n = A278223 (n + 1)
-
-end A278223
-
-/-! ## A278223.P1663104739200163207
-
-`A283465(A250472(n+1))`
--/
-
-namespace A278223.P1663104739200163207
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A283465 (A250472 (n + 1)).toNat
-
-end
-
-end A278223.P1663104739200163207
-
-namespace A278223
-
-/-- `A283465(A250472(n+1))` -/
-def P1663104739200163207.Spec : Prop :=
-  ∀ n, P1663104739200163207.a n = A278223 (n + 1)
+/-- `A283466(A266645(2*n+1))` -/
+def P6948691320645204930.Spec : Prop :=
+  ∀ n, P6948691320645204930.a n = A278223 (n + 1)
 
 end A278223
 
@@ -2427,7 +2426,7 @@ end A278223
 /-!
 # A278224: a(n) = A046523(A048673(n)).
 
-The programs for A278224, the canonical program `A278224.P4475416140857214934` is in `Seq.B007.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A278224 has offset 1).
+The programs for A278224, the canonical program `A278224.P4475416140857214934` is in `Seq.B007.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A278224 has offset 1).
 
 The definition of A278224 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2436,7 +2435,7 @@ The definition of A278224 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A046523(A048673(n+1))`
 
-The canonical program, it is in `Seq.B007.C000`.
+The canonical program, it is in `Seq.B007.C001`.
 -/
 
 namespace A278224
@@ -2612,7 +2611,7 @@ end A278225.P2199050075991083349
 /-!
 # A278226: The smallest number with same prime signature as A276086(n) has, where A276086 is the primorial base exp-function.
 
-The programs for A278226, the canonical program `A278226.P14461492764368505067` is in `Seq.B007.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A278226 has offset 0).
+The programs for A278226, the canonical program `A278226.P14461492764368505067` is in `Seq.B007.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A278226 has offset 0).
 
 The definition of A278226 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2621,7 +2620,7 @@ The definition of A278226 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A046523(A276086(n))`
 
-The canonical program, it is in `Seq.B007.C000`.
+The canonical program, it is in `Seq.B007.C001`.
 -/
 
 namespace A278226
@@ -2781,7 +2780,7 @@ end A278226
 /-!
 # A278227: Least number with the prime signature of prime(n)-1.
 
-The programs for A278227, the canonical program `A278227.P14688174075192204745` is in `Seq.B007.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A278227 has offset 1).
+The programs for A278227, the canonical program `A278227.P14688174075192204745` is in `Seq.B007.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A278227 has offset 1).
 
 The definition of A278227 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2790,7 +2789,7 @@ The definition of A278227 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A046523(A000040(n+1)-1)`
 
-The canonical program, it is in `Seq.B007.C000`.
+The canonical program, it is in `Seq.B007.C001`.
 -/
 
 namespace A278227
@@ -2909,7 +2908,7 @@ end A278227
 /-!
 # A278228: Least number with the prime signature of prime(n)+1.
 
-The programs for A278228, the canonical program `A278228.P13770631218730897616` is in `Seq.B007.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A278228 has offset 1).
+The programs for A278228, the canonical program `A278228.P13770631218730897616` is in `Seq.B007.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A278228 has offset 1).
 
 The definition of A278228 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2918,7 +2917,7 @@ The definition of A278228 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A046523(A000040(n+1)+1)`
 
-The canonical program, it is in `Seq.B007.C000`.
+The canonical program, it is in `Seq.B007.C001`.
 -/
 
 namespace A278228
@@ -3058,7 +3057,7 @@ end A278228
 /-!
 # A278229: Least number with the prime signature of 2*prime(n) - 1.
 
-The programs for A278229, the canonical program `A278229.P3746984698967317917` is in `Seq.B007.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A278229 has offset 1).
+The programs for A278229, the canonical program `A278229.P3746984698967317917` is in `Seq.B007.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A278229 has offset 1).
 
 The definition of A278229 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3067,7 +3066,7 @@ The definition of A278229 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A046523(2*A000040(n+1)-1)`
 
-The canonical program, it is in `Seq.B007.C000`.
+The canonical program, it is in `Seq.B007.C001`.
 -/
 
 namespace A278229
@@ -3203,7 +3202,7 @@ end A278229
 /-!
 # A278230: Least number with the prime signature of 2*prime(n) + 1.
 
-The programs for A278230, the canonical program `A278230.P13727141212484867497` is in `Seq.B007.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A278230 has offset 1).
+The programs for A278230, the canonical program `A278230.P13727141212484867497` is in `Seq.B007.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A278230 has offset 1).
 
 The definition of A278230 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3212,7 +3211,7 @@ The definition of A278230 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A046523(A072055(n+1))`
 
-The canonical program, it is in `Seq.B007.C000`.
+The canonical program, it is in `Seq.B007.C001`.
 -/
 
 namespace A278230
@@ -3307,7 +3306,7 @@ end A278230
 /-!
 # A278231: Least number with the same prime signature as the n-th number in Blue-code: a(n) = A046523(A193231(n)).
 
-The programs for A278231, the canonical program `A278231.P10685859153057880192` is in `Seq.B007.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A278231 has offset 1).
+The programs for A278231, the canonical program `A278231.P10685859153057880192` is in `Seq.B007.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A278231 has offset 1).
 
 The definition of A278231 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A193231, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -3316,7 +3315,7 @@ The definition of A278231 is `conditional`: the Lean definition is an OEIS formu
 
 `A046523(A193231(n+1))`
 
-The canonical program, it is in `Seq.B007.C000`.
+The canonical program, it is in `Seq.B007.C001`.
 -/
 
 namespace A278231
@@ -3599,7 +3598,7 @@ end A278234
 /-!
 # A278235: Filter-sequence for factorial base (digit levels): Least number with the same prime signature as A275735(n).
 
-The programs for A278235, the canonical program `A278235.P17095255412897891155` is in `Seq.B007.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A278235 has offset 0).
+The programs for A278235, the canonical program `A278235.P17095255412897891155` is in `Seq.B007.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A278235 has offset 0).
 
 The definition of A278235 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A275735, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -3631,7 +3630,7 @@ end A278235
 
 `A046523(A275735(n))`
 
-The canonical program, it is in `Seq.B007.C000`.
+The canonical program, it is in `Seq.B007.C001`.
 -/
 
 namespace A278235
@@ -4220,7 +4219,7 @@ end A278239.P8246240357810722258
 /-!
 # A278240: Least number with the prime signature of 2^n - 1.
 
-The programs for A278240, the canonical program `A278240.P12126906436291017831` is in `Seq.B007.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A278240 has offset 1).
+The programs for A278240, the canonical program `A278240.P12126906436291017831` is in `Seq.B007.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A278240 has offset 1).
 
 The definition of A278240 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4229,7 +4228,7 @@ The definition of A278240 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A046523(2^(n+1)-1)`
 
-The canonical program, it is in `Seq.B007.C000`.
+The canonical program, it is in `Seq.B007.C001`.
 -/
 
 namespace A278240
@@ -4485,7 +4484,7 @@ end A278243.P715292103739728891
 /-!
 # A278244: Least number with the prime signature of the n-th centered square number (A001844(n)).
 
-The programs for A278244, the canonical program `A278244.P9296179218065933584` is in `Seq.B007.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A278244 has offset 0).
+The programs for A278244, the canonical program `A278244.P9296179218065933584` is in `Seq.B007.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A278244 has offset 0).
 
 The definition of A278244 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4494,7 +4493,7 @@ The definition of A278244 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A046523(A001844(n))`
 
-The canonical program, it is in `Seq.B007.C000`.
+The canonical program, it is in `Seq.B007.C001`.
 -/
 
 namespace A278244
@@ -4732,7 +4731,7 @@ end A278244
 /-!
 # A278245: Least number with the same prime signature as the n-th Fibonacci number: a(n) = A046523(A000045(n)).
 
-The programs for A278245, the canonical program `A278245.P2465173959509167705` is in `Seq.B007.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A278245 has offset 1).
+The programs for A278245, the canonical program `A278245.P2465173959509167705` is in `Seq.B007.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A278245 has offset 1).
 
 The definition of A278245 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4741,7 +4740,7 @@ The definition of A278245 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A046523(A000045(n+1))`
 
-The canonical program, it is in `Seq.B007.C000`.
+The canonical program, it is in `Seq.B007.C001`.
 -/
 
 namespace A278245
@@ -4785,7 +4784,7 @@ end A278245
 /-!
 # A278246: a(n) = least number with the same prime signature as n*(n+3)/2.
 
-The programs for A278246, the canonical program `A278246.P6871050853620334944` is in `Seq.B007.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A278246 has offset 1).
+The programs for A278246, the canonical program `A278246.P6871050853620334944` is in `Seq.B007.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A278246 has offset 1).
 
 The definition of A278246 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4794,7 +4793,7 @@ The definition of A278246 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A046523((n+1)*(n+4)/2)`
 
-The canonical program, it is in `Seq.B007.C000`.
+The canonical program, it is in `Seq.B007.C001`.
 -/
 
 namespace A278246
@@ -5127,7 +5126,7 @@ end A278246
 /-!
 # A278247: a(n) = least number with the same prime signature as n + (n+1)^2.
 
-The programs for A278247, the canonical program `A278247.P8748823670060240895` is in `Seq.B007.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A278247 has offset 0).
+The programs for A278247, the canonical program `A278247.P8748823670060240895` is in `Seq.B007.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A278247 has offset 0).
 
 The definition of A278247 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -5136,7 +5135,7 @@ The definition of A278247 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A046523(A028387(n))`
 
-The canonical program, it is in `Seq.B007.C000`.
+The canonical program, it is in `Seq.B007.C001`.
 -/
 
 namespace A278247
@@ -5467,7 +5466,7 @@ end A278248.P6282179048210230857
 /-!
 # A278249: Least number with the prime signature of A000123(n), the number of partitions of 2n into powers of 2.
 
-The programs for A278249, the canonical program `A278249.P17845378470646488298` is in `Seq.B007.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A278249 has offset 0).
+The programs for A278249, the canonical program `A278249.P17845378470646488298` is in `Seq.B007.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A278249 has offset 0).
 
 The definition of A278249 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -5476,7 +5475,7 @@ The definition of A278249 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A046523(A000123(n))`
 
-The canonical program, it is in `Seq.B007.C000`.
+The canonical program, it is in `Seq.B007.C001`.
 -/
 
 namespace A278249
@@ -5559,7 +5558,7 @@ end A278250.P7540388837648373614
 /-!
 # A278251: Least number with the prime signature of the n-th central polygonal number.
 
-The programs for A278251, the canonical program `A278251.P15108954614653064395` is in `Seq.B007.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A278251 has offset 0).
+The programs for A278251, the canonical program `A278251.P15108954614653064395` is in `Seq.B007.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A278251 has offset 0).
 
 The definition of A278251 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -5568,7 +5567,7 @@ The definition of A278251 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A046523(A002061(n))`
 
-The canonical program, it is in `Seq.B007.C000`.
+The canonical program, it is in `Seq.B007.C001`.
 -/
 
 namespace A278251
@@ -5732,7 +5731,7 @@ end A278251
 /-!
 # A278252: Least number with the prime signature of the n-th tetrahedral number, binomial(n+2,3).
 
-The programs for A278252, the canonical program `A278252.P13602657929554570656` is in `Seq.B007.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A278252 has offset 1).
+The programs for A278252, the canonical program `A278252.P13602657929554570656` is in `Seq.B007.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A278252 has offset 1).
 
 The definition of A278252 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -5768,7 +5767,7 @@ end A278252
 
 `A046523(A000292(n+1))`
 
-The canonical program, it is in `Seq.B007.C000`.
+The canonical program, it is in `Seq.B007.C001`.
 -/
 
 namespace A278252
@@ -5858,7 +5857,7 @@ end A278252
 /-!
 # A278253: Least number with the prime signature of the n-th triangular number.
 
-The programs for A278253, the canonical program `A278253.P9301696300299043387` is in `Seq.B007.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A278253 has offset 1).
+The programs for A278253, the canonical program `A278253.P9301696300299043387` is in `Seq.B007.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A278253 has offset 1).
 
 The definition of A278253 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -5867,7 +5866,7 @@ The definition of A278253 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A046523(A000217(n+1))`
 
-The canonical program, it is in `Seq.B007.C000`.
+The canonical program, it is in `Seq.B007.C001`.
 -/
 
 namespace A278253
@@ -6249,7 +6248,7 @@ end A278253
 /-!
 # A278254: Least number with the prime signature of n^2; square of the least number with the prime signature of n.
 
-The programs for A278254, the canonical program `A278254.P3842333853700545452` is in `Seq.B007.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A278254 has offset 1).
+The programs for A278254, the canonical program `A278254.P3842333853700545452` is in `Seq.B007.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A278254 has offset 1).
 
 The definition of A278254 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -6258,7 +6257,7 @@ The definition of A278254 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A046523(n+1)²`
 
-The canonical program, it is in `Seq.B007.C000`.
+The canonical program, it is in `Seq.B007.C001`.
 -/
 
 namespace A278254
@@ -6607,29 +6606,6 @@ def P856973085365107160.Spec : Prop :=
 
 end A278254
 
-/-! ## A278254.P5093354896555828942
-
-`A278231(A193231(n+1))²`
--/
-
-namespace A278254.P5093354896555828942
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A278231 (A193231 (n + 1)).toNat ^ 2
-
-end
-
-end A278254.P5093354896555828942
-
-namespace A278254
-
-/-- `A278231(A193231(n+1))²` -/
-def P5093354896555828942.Spec : Prop :=
-  ∀ n, P5093354896555828942.a n = A278254 (n + 1)
-
-end A278254
-
 /-! ## A278254.P14492905012298707567
 
 `A278233(A091202(n+1))²`
@@ -6650,6 +6626,29 @@ namespace A278254
 /-- `A278233(A091202(n+1))²` -/
 def P14492905012298707567.Spec : Prop :=
   ∀ n, P14492905012298707567.a n = A278254 (n + 1)
+
+end A278254
+
+/-! ## A278254.P5093354896555828942
+
+`A278231(A193231(n+1))²`
+-/
+
+namespace A278254.P5093354896555828942
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A278231 (A193231 (n + 1)).toNat ^ 2
+
+end
+
+end A278254.P5093354896555828942
+
+namespace A278254
+
+/-- `A278231(A193231(n+1))²` -/
+def P5093354896555828942.Spec : Prop :=
+  ∀ n, P5093354896555828942.a n = A278254 (n + 1)
 
 end A278254
 
@@ -6728,7 +6727,7 @@ end A278254
 /-!
 # A278255: Least number with the prime signature of the n-th pentagonal number.
 
-The programs for A278255, the canonical program `A278255.P2717760955972654274` is in `Seq.B007.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A278255 has offset 1).
+The programs for A278255, the canonical program `A278255.P2717760955972654274` is in `Seq.B007.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A278255 has offset 1).
 
 The definition of A278255 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -6737,7 +6736,7 @@ The definition of A278255 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A046523(A000326(n+1))`
 
-The canonical program, it is in `Seq.B007.C000`.
+The canonical program, it is in `Seq.B007.C001`.
 -/
 
 namespace A278255
@@ -7221,7 +7220,7 @@ end A278256
 /-!
 # A278257: Least number with the prime signature of A005187(n).
 
-The programs for A278257, the canonical program `A278257.P2631083577688483102` is in `Seq.B007.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A278257 has offset 1).
+The programs for A278257, the canonical program `A278257.P2631083577688483102` is in `Seq.B007.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A278257 has offset 1).
 
 The definition of A278257 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -7230,7 +7229,7 @@ The definition of A278257 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A046523(A005187(n+1))`
 
-The canonical program, it is in `Seq.B007.C000`.
+The canonical program, it is in `Seq.B007.C001`.
 -/
 
 namespace A278257
@@ -7326,7 +7325,7 @@ end A278257
 /-!
 # A278258: Least number with the prime signature of the n-th Catalan number.
 
-The programs for A278258, the canonical program `A278258.P12544185363711312694` is in `Seq.B007.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A278258 has offset 0).
+The programs for A278258, the canonical program `A278258.P12544185363711312694` is in `Seq.B007.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A278258 has offset 0).
 
 The definition of A278258 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -7335,7 +7334,7 @@ The definition of A278258 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A046523(A000108(n))`
 
-The canonical program, it is in `Seq.B007.C000`.
+The canonical program, it is in `Seq.B007.C001`.
 -/
 
 namespace A278258
@@ -7353,7 +7352,7 @@ end A278258
 /-!
 # A278259: Least number with the prime signature of the n-th quarter-square, a(1) = 0.
 
-The programs for A278259, the canonical program `A278259.P6707205437516840504` is in `Seq.B007.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A278259 has offset 1).
+The programs for A278259, the canonical program `A278259.P6707205437516840504` is in `Seq.B007.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A278259 has offset 1).
 
 The definition of A278259 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 200 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -7385,7 +7384,7 @@ end A278259
 
 `A046523(A076921(n+1))%(n+1)²`
 
-The canonical program, it is in `Seq.B007.C000`.
+The canonical program, it is in `Seq.B007.C001`.
 -/
 
 namespace A278259
@@ -7771,7 +7770,7 @@ end A278259
 /-!
 # A278260: Least number with the same prime signature as {the n-th quarter-square}+1.
 
-The programs for A278260, the canonical program `A278260.P15623927489454411209` is in `Seq.B007.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A278260 has offset 1).
+The programs for A278260, the canonical program `A278260.P15623927489454411209` is in `Seq.B007.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A278260 has offset 1).
 
 The definition of A278260 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -7780,7 +7779,7 @@ The definition of A278260 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A046523(A033638(n+1))`
 
-The canonical program, it is in `Seq.B007.C000`.
+The canonical program, it is in `Seq.B007.C001`.
 -/
 
 namespace A278260
@@ -9238,21 +9237,6 @@ end
 
 end A278287.P5377747200013263452
 
-/-! ## A278287.P10368422285466739953
-
-`A051731(A320924(3*n+4))+(n%3)^(n%2)`
--/
-
-namespace A278287.P10368422285466739953
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A051731 (A320924 (3 * n + 4)).toNat + (((n % 3) ^ (n % 2) : ℕ) : ℤ)
-
-end
-
-end A278287.P10368422285466739953
-
 /-! ## A278287.P816125669435487193
 
 `A261612(n)+A254379(A104882(n))`
@@ -9297,6 +9281,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A278287.P10123067687386991621
+
+/-! ## A278287.P12206596126743104187
+
+`A104273(A298422(n+2))`
+-/
+
+namespace A278287.P12206596126743104187
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A104273 (A298422 (n + 2)).toNat
+
+end
+
+end A278287.P12206596126743104187
 
 /-!
 # A278290: Number of neighbors of each new term in a square array read by antidiagonals.
@@ -10643,6 +10642,36 @@ end
 
 end A278296.P11899863866250394274
 
+/-! ## A278296.P3931802339113901752
+
+`A278297(n)+A067588(n)-(A238131(n)+A090867(n))`
+-/
+
+namespace A278296.P3931802339113901752
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A278297 n + (A067588 n - (A238131 n + A090867 n))
+
+end
+
+end A278296.P3931802339113901752
+
+/-! ## A278296.P3066966879183717016
+
+`A278297(n)+A116676(n)+A116680(n)-A238131(n)`
+-/
+
+namespace A278296.P3066966879183717016
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A278297 n + (A116676 n + (A116680 n - A238131 n))
+
+end
+
+end A278296.P3066966879183717016
+
 /-! ## A278296.P15219473205337606534
 
 `A278297(n)+A210485(∑[n]+1)-A238131(n)`
@@ -10691,36 +10720,6 @@ end
 
 end A278296.P6921239637835719507
 
-/-! ## A278296.P3931802339113901752
-
-`A278297(n)+A067588(n)-(A238131(n)+A090867(n))`
--/
-
-namespace A278296.P3931802339113901752
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A278297 n + (A067588 n - (A238131 n + A090867 n))
-
-end
-
-end A278296.P3931802339113901752
-
-/-! ## A278296.P3066966879183717016
-
-`A278297(n)+A116676(n)+A116680(n)-A238131(n)`
--/
-
-namespace A278296.P3066966879183717016
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A278297 n + (A116676 n + (A116680 n - A238131 n))
-
-end
-
-end A278296.P3066966879183717016
-
 /-!
 # A278297: a(n) = A278296(n) - A238132(n).
 
@@ -10759,6 +10758,36 @@ end
 
 end A278297.P12897655082168623346
 
+/-! ## A278297.P11347223597540462690
+
+`A278296(n)-(A067588(n)-(A238131(n)+A090867(n)))`
+-/
+
+namespace A278297.P11347223597540462690
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A278296 n - (A067588 n - (A238131 n + A090867 n))
+
+end
+
+end A278297.P11347223597540462690
+
+/-! ## A278297.P11353704953591216134
+
+`A278296(n)-(A116676(n)+A116680(n)-A238131(n))`
+-/
+
+namespace A278297.P11353704953591216134
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A278296 n - (A116676 n + (A116680 n - A238131 n))
+
+end
+
+end A278297.P11353704953591216134
+
 /-! ## A278297.P8666820420989536048
 
 `A278296(n)-(A210485(∑[n]+1)-A238131(n))`
@@ -10791,36 +10820,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A278297.P3132069053698166684
-
-/-! ## A278297.P11347223597540462690
-
-`A278296(n)-(A067588(n)-(A238131(n)+A090867(n)))`
--/
-
-namespace A278297.P11347223597540462690
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A278296 n - (A067588 n - (A238131 n + A090867 n))
-
-end
-
-end A278297.P11347223597540462690
-
-/-! ## A278297.P11353704953591216134
-
-`A278296(n)-(A116676(n)+A116680(n)-A238131(n))`
--/
-
-namespace A278297.P11353704953591216134
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A278296 n - (A116676 n + (A116680 n - A238131 n))
-
-end
-
-end A278297.P11353704953591216134
 
 /-!
 # A278298: Expansion of ((sqrt(2);x)_inf + (-sqrt(2);x)_inf - 2)/4, where(a;q)_inf is the q-Pochhammer symbol.
@@ -10945,27 +10944,6 @@ end
 
 end A278299.P8860742646235924949
 
-/-! ## A278299.P11954928997303667533
-
-`eq[A018783(2*n+1), A057226(A195073(2*n+1)+1)]+1`
--/
-
-namespace A278299.P11954928997303667533
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A018783 (2 * n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A057226 (A195073 (2 * n + 1) + 1).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j = f2 j) n + 1
-
-end
-
-end A278299.P11954928997303667533
-
 /-! ## A278299.P1310243261199115912
 
 `A181672(A075552(n+1))`
@@ -10980,4 +10958,19 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A278299.P1310243261199115912
+
+/-! ## A278299.P464094369154187587
+
+`A383709(A077128(n+2))`
+-/
+
+namespace A278299.P464094369154187587
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A383709 (A077128 (n + 2)).toNat
+
+end
+
+end A278299.P464094369154187587
 

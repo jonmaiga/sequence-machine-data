@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that (2730n)^12+488669 is prime.",
+  "description": "Numbers k such that (2730*k)^12 + 488669 is prime.",
   "id": "A126897",
   "mentions": [
     "A066386",
@@ -15,6 +15,6 @@
   "terms": {
     "offset": 1,
     "size": 43,
-    "source": "oeis-entry"
+    "source": "joeis"
   }
 }

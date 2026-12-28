@@ -1,0 +1,19 @@
+{
+  "description": "Number of subsets of {0, 1, ..., n-1} in which every positive difference d occurs at most d-1 times.",
+  "id": "A400045",
+  "mentions": [
+    "A000045",
+    "A392517",
+    "A393905",
+    "A400044"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 41,
+    "source": "oeis-bfile"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of moves required for the n X n generalization of the sliding block 15-puzzle (or fifteen-puzzle).",
+  "description": "Maximum number of moves required for the n X n generalization of the sliding block 15-puzzle (or fifteen-puzzle).",
   "id": "A087725",
   "mentions": [
     "A046164",

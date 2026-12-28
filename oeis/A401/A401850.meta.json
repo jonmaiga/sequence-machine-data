@@ -1,0 +1,18 @@
+{
+  "description": "Number of sets {u, v, w} of vectors in Z^3 with u + v + w = 0 and |u|^2 = |v|^2 = |w|^2 = 2*n.",
+  "id": "A401850",
+  "mentions": [
+    "A003136",
+    "A004016",
+    "A005875"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 79,
+    "source": "joeis"
+  }
+}

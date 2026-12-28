@@ -1,0 +1,14 @@
+{
+  "description": "Coefficient a(n) of z^n in the power series in the normalized squared Peclet number, z=Pe^2/(16*Pi^2), of the normalized Rayleigh number Ra_a/(4*Pi^2) at the onset of absolute instability of the flow in the Darcy-Prats problem on convection in porous media with throughflow.",
+  "id": "A402377",
+  "mentions": [],
+  "tags": [
+    "formulas",
+    "sign"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 24,
+    "source": "oeis-bfile"
+  }
+}

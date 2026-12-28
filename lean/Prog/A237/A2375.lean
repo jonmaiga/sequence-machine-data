@@ -18,18 +18,19 @@ import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
+import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
-import Seq.B000.C028
-import Seq.B000.C031
-import Seq.B000.C036
+import Seq.B000.C029
+import Seq.B000.C032
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
+import Seq.B000.C041
 import Seq.B000.C045
-import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
@@ -52,7 +53,7 @@ import Seq.B003.C005
 import Seq.B003.C006
 import Seq.B004.C000
 import Seq.B004.C001
-import Seq.B004.C002
+import Seq.B004.C003
 import Seq.B005.C000
 import Seq.B006.C000
 import Seq.B006.C001
@@ -61,12 +62,14 @@ import Seq.B009.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
+import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
+import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
@@ -642,21 +645,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A237513.P8196613295477953644
-
-/-! ## A237513.P9688580062240713891
-
-`gcd(A104887(n+1), A174345(A166350(n+1)))`
--/
-
-namespace A237513.P9688580062240713891
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (A104887 (n + 1)) (A174345 (A166350 (n + 1)).toNat)
-
-end
-
-end A237513.P9688580062240713891
 
 /-!
 # A237514: Numbers k such that 2^(k-1) < 3^(m-1) < 2^k < 3^m < 2^(k+1), for some m > 2, a(1) = 1.
@@ -4543,69 +4531,53 @@ end A237584.P9796538232119137540
 The programs for A237586, there is no canonical definition to state claims against.
 -/
 
-/-! ## A237586.P4890549240121435431
+/-! ## A237586.P7589218217901443877
 
-`or((-1)^(n%3)+n, ∑[∑[∑[(n%3)!]]])`
+`A166155(∑[n+1]+n²)`
 -/
 
-namespace A237586.P4890549240121435431
-noncomputable section
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.factorial (n % 3)
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f3 j
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor ((-1) ^ (n % 3) + (n : ℤ)) ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ)
-
-end
-
-end A237586.P4890549240121435431
-
-/-! ## A237586.P8426940519936287180
-
-`A134421(∑[comp[5^n]])`
--/
-
-namespace A237586.P8426940519936287180
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  5 ^ n
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f2 j ≠ x) n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A134421 (∑ j ∈ Finset.range (n + 1), f1 j)
-
-end
-
-end A237586.P8426940519936287180
-
-/-! ## A237586.P7774743350863371105
-
-`A335402(∑[n+1]+1)`
--/
-
-namespace A237586.P7774743350863371105
+namespace A237586.P7589218217901443877
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   n + 1
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A335402 (∑ j ∈ Finset.range (n + 1), f1 j + 1)
+  A166155 (∑ j ∈ Finset.range (n + 1), f1 j + n ^ 2)
 
 end
 
-end A237586.P7774743350863371105
+end A237586.P7589218217901443877
+
+/-! ## A237586.P14115418008367864958
+
+`A196736(A022334(n))`
+-/
+
+namespace A237586.P14115418008367864958
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A196736 (A022334 n).toNat
+
+end
+
+end A237586.P14115418008367864958
+
+/-! ## A237586.P5638277624027671472
+
+`A138007(A039677(n+1))`
+-/
+
+namespace A237586.P5638277624027671472
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A138007 (A039677 (n + 1)).toNat
+
+end
+
+end A237586.P5638277624027671472
 
 /-!
 # A237587: Triangle read by rows in which row n lists the first n odd squares in decreasing order.

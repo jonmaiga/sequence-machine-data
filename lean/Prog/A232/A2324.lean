@@ -12,6 +12,7 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
+import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C017
 import Seq.B000.C018
@@ -20,21 +21,21 @@ import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
+import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
-import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
-import Seq.B000.C039
 import Seq.B000.C040
-import Seq.B000.C044
+import Seq.B000.C041
+import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C050
 import Seq.B001.C000
@@ -47,6 +48,7 @@ import Seq.B001.C008
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C013
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -59,9 +61,10 @@ import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C004
-import Seq.B003.C005
+import Seq.B003.C006
 import Seq.B004.C000
 import Seq.B004.C001
+import Seq.B004.C002
 import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
@@ -71,6 +74,7 @@ import Seq.B006.C001
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
+import Seq.B008.C001
 import Seq.B009.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
@@ -1480,36 +1484,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A232433.P3406622952918852028
-
-/-! ## A232433.P17394973845717730567
-
-`A124772(n)*A124773(A061808(n+1))`
--/
-
-namespace A232433.P17394973845717730567
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A124772 n * A124773 (A061808 (n + 1)).toNat
-
-end
-
-end A232433.P17394973845717730567
-
-/-! ## A232433.P6419138786569349491
-
-`A124773(A061808(n+1))*A126347(n)`
--/
-
-namespace A232433.P6419138786569349491
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A124773 (A061808 (n + 1)).toNat * A126347 n
-
-end
-
-end A232433.P6419138786569349491
 
 /-! ## A232433.P12435123637119410777
 
@@ -3324,21 +3298,6 @@ end
 
 end A232441.P12433510937449932793
 
-/-! ## A232441.P12153611031701183502
-
-`A238598(A103298(n)*A294046(n))`
--/
-
-namespace A232441.P12153611031701183502
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A238598 (A103298 n * A294046 n).toNat
-
-end
-
-end A232441.P12153611031701183502
-
 /-! ## A232441.P10985622696908911300
 
 `A305962(n)+A000520(A232149(n+1))`
@@ -4794,6 +4753,21 @@ end
 
 end A232473.P996874691701035394
 
+/-! ## A232473.P17459049232219269528
+
+`A219374(A167614(n+1))`
+-/
+
+namespace A232473.P17459049232219269528
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A219374 (A167614 (n + 1)).toNat
+
+end
+
+end A232473.P17459049232219269528
+
 /-! ## A232473.P6979336492138053621
 
 `Δ[record[A343583(A286378(n))]]`
@@ -4922,45 +4896,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A232473.P7790009655230833388
-
-/-! ## A232473.P7576424078321323214
-
-`Δ[A052875(n+2)-A076726(n+1)]`
--/
-
-namespace A232473.P7576424078321323214
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A052875 (n + 2) - A076726 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A232473.P7576424078321323214
-
-/-!
-# A232474: 4-Fubini numbers.
-
-The programs for A232474, there is no canonical definition to state claims against.
--/
-
-/-! ## A232474.P6770845799125494603
-
-`A219374(A020752(n+1))`
--/
-
-namespace A232474.P6770845799125494603
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A219374 (A020752 (n + 1)).toNat
-
-end
-
-end A232474.P6770845799125494603
 
 /-!
 # A232475: Number of preferential arrangements of n labeled elements when at least k=4 elements per rank are required.
@@ -5109,20 +5044,20 @@ end
 
 end A232476.P4947285893037225972
 
-/-! ## A232476.P7832287930510308196
+/-! ## A232476.P16910158231555044438
 
-`A356944(A365828(n))`
+`A135660(A153732(n+1))`
 -/
 
-namespace A232476.P7832287930510308196
+namespace A232476.P16910158231555044438
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A356944 (A365828 n).toNat
+  A135660 (A153732 (n + 1)).toNat
 
 end
 
-end A232476.P7832287930510308196
+end A232476.P16910158231555044438
 
 /-!
 # A232477: Number of h-vectors of length n satisfying the weak Lefschetz property.
@@ -5145,20 +5080,20 @@ end
 
 end A232477.P13354829335752389729
 
-/-! ## A232477.P15395063491035493557
+/-! ## A232477.P4636446002722005915
 
-`A368728(A122928(n))`
+`A232478((n+1)*A000009(A357457(n)))`
 -/
 
-namespace A232477.P15395063491035493557
+namespace A232477.P4636446002722005915
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A368728 (A122928 n).toNat
+  A232478 ((n + 1 : ℤ) * A000009 (A357457 n).toNat).toNat
 
 end
 
-end A232477.P15395063491035493557
+end A232477.P4636446002722005915
 
 /-!
 # A232478: Number of unimodal h-vectors of length n.
@@ -5445,21 +5380,6 @@ end
 
 end A232482.P491210495167536950
 
-/-! ## A232482.P4367959165879401732
-
-`floor(A361858(3*n+1)/A250120(2*(n+2)))`
--/
-
-namespace A232482.P4367959165879401732
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(A361858 (3 * n + 1) : ℚ) / (A250120 (2 * (n + 2)) : ℚ)⌋
-
-end
-
-end A232482.P4367959165879401732
-
 /-! ## A232482.P6125542030882560535
 
 `floor(A101268(n+1)/A160755(3*n+4))`
@@ -5489,6 +5409,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A232482.P16184434475352066669
+
+/-! ## A232482.P18061213854282089177
+
+`A121902(A151998(n))`
+-/
+
+namespace A232482.P18061213854282089177
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A121902 (A151998 n).toNat
+
+end
+
+end A232482.P18061213854282089177
 
 /-!
 # A232485: a(1) = 3; thereafter a(n+1) = a(n) + product of digits of a(n).
@@ -6028,21 +5963,6 @@ end A232490.P16059597142157444157
 The programs for A232491, there is no canonical definition to state claims against.
 -/
 
-/-! ## A232491.P17118646702658808758
-
-`A246146(A308845(n))+A017341(n)`
--/
-
-namespace A232491.P17118646702658808758
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A246146 (A308845 n).toNat + A017341 n
-
-end
-
-end A232491.P17118646702658808758
-
 /-! ## A232491.P18204524193435050526
 
 `A017353(n)-A010060(A036617(n))`
@@ -6102,6 +6022,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A232491.P14320980416285488260
+
+/-! ## A232491.P5165461215666203319
+
+`A004234(A202207(n+1))`
+-/
+
+namespace A232491.P5165461215666203319
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004234 (A202207 (n + 1)).toNat
+
+end
+
+end A232491.P5165461215666203319
 
 /-!
 # A232492: Number of symmetry classes of 3-eared triangulations of an n-gon.

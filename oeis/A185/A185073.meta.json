@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that (34^n - 1)/33 is prime.",
+  "description": "Numbers k such that (34^k - 1)/33 is prime.",
   "id": "A185073",
   "mentions": [
     "A004023",

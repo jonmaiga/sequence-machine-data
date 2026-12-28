@@ -9,7 +9,6 @@ import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
-import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C017
 import Seq.B000.C019
@@ -18,10 +17,13 @@ import Seq.B000.C021
 import Seq.B000.C028
 import Seq.B000.C035
 import Seq.B000.C037
+import Seq.B000.C038
+import Seq.B000.C042
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
+import Seq.B001.C007
 import Seq.B001.C009
 import Seq.B001.C011
 import Seq.B001.C013
@@ -33,7 +35,7 @@ import Seq.B003.C004
 import Seq.B004.C000
 import Seq.B004.C003
 import Seq.B005.C000
-import Seq.B005.C002
+import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B008.C000
 import Seq.Opaque.C000
@@ -44,9 +46,7 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
-import Seq.Opaque.C008
-import Seq.Opaque.C010
-import Seq.Opaque.C011
+import Seq.Opaque.C009
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -56,7 +56,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.common_recurrence
@@ -65,48 +64,6 @@ import Tactics.generating_function
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
-
-/-!
-# A019000: Cycle class sequence c(2n) (the number of true cycles of length 2n in which a certain node is included) for zeolite CLO = Cloverite starting with a T4 atom.
-
-The programs for A019000, there is no canonical definition to state claims against.
--/
-
-/-! ## A019000.P4682577795162100694
-
-`A019001(n+2)-A326910(A116540(n))`
--/
-
-namespace A019000.P4682577795162100694
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A019001 (n + 2) - A326910 (A116540 n).toNat
-
-end
-
-end A019000.P4682577795162100694
-
-/-!
-# A019001: Cycle class sequence c(2n) (the number of true cycles of length 2n in which a certain node is included) for zeolite CLO = Cloverite starting with a T3 atom.
-
-The programs for A019001, there is no canonical definition to state claims against.
--/
-
-/-! ## A019001.P9043136145746019842
-
-`A326910(A116540(n))+A019000(n+2)`
--/
-
-namespace A019001.P9043136145746019842
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A326910 (A116540 n).toNat + A019000 (n + 2)
-
-end
-
-end A019001.P9043136145746019842
 
 /-!
 # A019004: Cycle class sequence c(2n) (the number of true cycles of length 2n in which a certain node is included) for zeolite DFO = DAF-1 [Mg14Al52P66O264].7R.40H2O starting with a T2 atom.
@@ -128,27 +85,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A019004.P12890415594989606010
-
-/-!
-# A019005: Cycle class sequence c(2n) (the number of true cycles of length 2n in which a certain node is included) for zeolite DFO = DAF-1 [Mg14Al52P66O264].7R.40 H2O starting with a T3 atom.
-
-The programs for A019005, there is no canonical definition to state claims against.
--/
-
-/-! ## A019005.P6950769900368008889
-
-`A156181(n)+A130351(A002457(n))`
--/
-
-namespace A019005.P6950769900368008889
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A156181 n + A130351 (A002457 n).toNat
-
-end
-
-end A019005.P6950769900368008889
 
 /-!
 # A019008: Cycle class sequence c(2n) (the number of true cycles of length 2n in which a certain node is included) for zeolite DFO = DAF-1 [Mg14Al52P66O264].7R.40H2O starting with a T4 atom.
@@ -999,41 +935,20 @@ end A019045.P14637868834436163574
 The programs for A019046, there is no canonical definition to state claims against.
 -/
 
-/-! ## A019046.P10288588046573458337
+/-! ## A019046.P6243715791926666655
 
-`A049289(3*n+1)+n^3`
+`A271800(A038743(n+6))`
 -/
 
-namespace A019046.P10288588046573458337
+namespace A019046.P6243715791926666655
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A049289 (3 * n + 1) + (n ^ 3 : ℤ)
+  A271800 (A038743 (n + 6)).toNat
 
 end
 
-end A019046.P10288588046573458337
-
-/-!
-# A019047: Cycle class sequence c(2n) (the number of true cycles of length 2n in which a certain node is included) for zeolite PAR = Partheite Ca8[Al16Si16O60(OH)8].16H2O starting with a T2 atom.
-
-The programs for A019047, there is no canonical definition to state claims against.
--/
-
-/-! ## A019047.P14264237899633407852
-
-`A375123(A002318(n+1))+A081671(n)`
--/
-
-namespace A019047.P14264237899633407852
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A375123 (A002318 (n + 1)).toNat + A081671 n
-
-end
-
-end A019047.P14264237899633407852
+end A019046.P6243715791926666655
 
 /-!
 # A019048: Cycle class sequence c(2n) (the number of true cycles of length 2n in which a certain node is included) for zeolite PAR = Partheite Ca8[Al16Si16O60(OH)8].16H2O starting with a T3 atom.
@@ -1234,27 +1149,6 @@ end
 end A019056.P17444456418612532378
 
 /-!
-# A019057: Cycle class sequence c(2n) (the number of true cycles of length 2n in which a certain node is included) for zeolite PHI = Phillipsite K2(Ca,Na2)2[Al6Si10O32].12H2O starting at a T1 atom.
-
-The programs for A019057, there is no canonical definition to state claims against.
--/
-
-/-! ## A019057.P18266921118803278542
-
-`A306203(A317707(2*n+3))+1`
--/
-
-namespace A019057.P18266921118803278542
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A306203 (A317707 (2 * n + 3)).toNat + 1
-
-end
-
-end A019057.P18266921118803278542
-
-/-!
 # A019058: Cycle class sequence c(2n) (the number of true cycles of length 2n in which a certain node is included) for zeolite PHI = Phillipsite K2(Ca,Na2)2[Al6Si10O32].12H2O starting at a T2 atom.
 
 The programs for A019058, there is no canonical definition to state claims against.
@@ -1437,21 +1331,6 @@ end
 
 end A019092.P607114326387037649
 
-/-! ## A019092.P3657377926779046627
-
-`A186107(A342354(n))%A209218(n+1)`
--/
-
-namespace A019092.P3657377926779046627
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A186107 (A342354 n).toNat) (A209218 (n + 1))
-
-end
-
-end A019092.P3657377926779046627
-
 /-! ## A019092.P7019417272960265684
 
 `A127291(A124482(n+1)+A099390(n+1))`
@@ -1538,25 +1417,4 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A019095.P13188142535742173216
-
-/-!
-# A019096: Cycle class sequence c(n) (the number of true cycles of length n in which a certain node is included) for zeolite CON = CIT-1 H2[B2Si54O112] starting with a T6 atom.
-
-The programs for A019096, there is no canonical definition to state claims against.
--/
-
-/-! ## A019096.P15143049908762831613
-
-`A119570(A246868(n))%A078039(n)`
--/
-
-namespace A019096.P15143049908762831613
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A119570 (A246868 n).toNat) (A078039 n)
-
-end
-
-end A019096.P15143049908762831613
 

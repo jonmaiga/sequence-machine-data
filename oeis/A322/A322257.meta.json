@@ -4,7 +4,8 @@
   "mentions": [
     "A005153",
     "A209237",
-    "A273773"
+    "A273773",
+    "A327824"
   ],
   "tags": [
     "formulas",
@@ -13,7 +14,7 @@
   ],
   "terms": {
     "offset": 0,
-    "size": 11,
+    "size": 17,
     "source": "oeis-entry"
   }
 }

@@ -13,12 +13,14 @@ import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
+import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
+import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
@@ -30,10 +32,9 @@ import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
-import Seq.B000.C035
-import Seq.B000.C037
-import Seq.B000.C040
+import Seq.B000.C038
 import Seq.B000.C041
+import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C045
 import Seq.B000.C049
@@ -45,7 +46,6 @@ import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
-import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
@@ -74,6 +74,7 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
+import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -3046,24 +3047,6 @@ end A188832.P4184634890556219728
 The programs for A188833, there is no canonical definition to state claims against.
 -/
 
-/-! ## A188833.P8490186823433474761
-
-`p?[A353443(A158942(n+1))]`
--/
-
-namespace A188833.P8490186823433474761
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A353443 (A158942 (n + 1)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
-
-end
-
-end A188833.P8490186823433474761
-
 /-! ## A188833.P4245324637697865485
 
 `A128824(eq[4, A293444(n+1)])`
@@ -4892,21 +4875,6 @@ end
 
 end A188884.P10285773189260381260
 
-/-! ## A188884.P206306931285468655
-
-`A006530(gcd(A209004(n+1), A212565(n)))`
--/
-
-namespace A188884.P206306931285468655
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A006530 (Int.gcd (A209004 (n + 1)) (A212565 n))
-
-end
-
-end A188884.P206306931285468655
-
 /-! ## A188884.P8675429944800684808
 
 `gcd(A270890(n+4), A331532(A369495(n)))`
@@ -5053,24 +5021,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A188892.P9843845056910507591
-
-/-! ## A188892.P5901876637003521461
-
-`A059100(record[A329504(2*(n+1))+2])`
--/
-
-namespace A188892.P5901876637003521461
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A329504 (2 * (n + 1)) + 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A059100 (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)).toNat
-
-end
-
-end A188892.P5901876637003521461
 
 /-!
 # A188893: The index of the least triangular number greater than 1 that is also an n-gonal number, or 0 if none exists.

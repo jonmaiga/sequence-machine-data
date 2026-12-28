@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that 57^n + 2 is prime.",
+  "description": "Numbers k such that 57^k + 2 is prime.",
   "id": "A247963",
   "mentions": [
     "A247957"

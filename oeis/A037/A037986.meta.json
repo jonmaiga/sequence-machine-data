@@ -1,7 +1,9 @@
 {
-  "description": "Numbers whose maximal base 6 run length is 3.",
+  "description": "Numbers whose maximum base-6 run length is 3.",
   "id": "A037986",
-  "mentions": [],
+  "mentions": [
+    "A043280"
+  ],
   "tags": [
     "base",
     "nonn"

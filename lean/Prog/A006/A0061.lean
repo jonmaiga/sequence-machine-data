@@ -13,6 +13,7 @@ import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
+import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
@@ -24,18 +25,16 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
-import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
-import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
@@ -45,6 +44,7 @@ import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
+import Seq.B000.C048
 import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C002
@@ -96,7 +96,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.induction_first_order
@@ -1851,6 +1850,32 @@ def P7087026896117730164.Spec : Prop :=
 
 end A006117
 
+/-! ## A006117.P2464694199802956018
+
+`A370887(∑[n+1]+n)`
+-/
+
+namespace A006117.P2464694199802956018
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A370887 (∑ j ∈ Finset.range (n + 1), f1 j + n)
+
+end
+
+end A006117.P2464694199802956018
+
+namespace A006117
+
+/-- `A370887(∑[n+1]+n)` -/
+def P2464694199802956018.Spec : Prop :=
+  ∀ n, P2464694199802956018.a n = A006117 n
+
+end A006117
+
 /-! ## A006117.P4408124547693121220
 
 `A061034(3^n)`
@@ -1923,32 +1948,6 @@ namespace A006117
 /-- `record[A061034(A175840(n))]` -/
 def P12549711546118673803.Spec : Prop :=
   ∀ n, P12549711546118673803.a n = A006117 n
-
-end A006117
-
-/-! ## A006117.P15056302104784320630
-
-`record[A061034(A003961(n+1))]`
--/
-
-namespace A006117.P15056302104784320630
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A061034 (A003961 (n + 1)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A006117.P15056302104784320630
-
-namespace A006117
-
-/-- `record[A061034(A003961(n+1))]` -/
-def P15056302104784320630.Spec : Prop :=
-  ∀ n, P15056302104784320630.a n = A006117 n
 
 end A006117
 
@@ -6492,6 +6491,32 @@ def P10164991812777347848.Spec : Prop :=
 
 end A006139
 
+/-! ## A006139.P4278615097669808530
+
+`A110446(∑[n])`
+-/
+
+namespace A006139.P4278615097669808530
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A110446 (∑ j ∈ Finset.range (n + 1), f1 j)
+
+end
+
+end A006139.P4278615097669808530
+
+namespace A006139
+
+/-- `A110446(∑[n])` -/
+def P4278615097669808530.Spec : Prop :=
+  ∀ n, P4278615097669808530.a n = A006139 n
+
+end A006139
+
 /-! ## A006139.P17799268225536795423
 
 `A399337(∑[n]+n)`
@@ -7395,6 +7420,32 @@ def P13101437667711398115.Spec : Prop :=
 
 end A006152
 
+/-! ## A006152.P15995375278667805144
+
+`(n+1)*A373168(∑[n])`
+-/
+
+namespace A006152.P15995375278667805144
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (n + 1 : ℤ) * A373168 (∑ j ∈ Finset.range (n + 1), f1 j)
+
+end
+
+end A006152.P15995375278667805144
+
+namespace A006152
+
+/-- `(n+1)*A373168(∑[n])` -/
+def P15995375278667805144.Spec : Prop :=
+  ∀ n, P15995375278667805144.a n = A006152 (n + 1)
+
+end A006152
+
 /-! ## A006152.P18195812891235826058
 
 `(n+1)*A261764(∑[n]+n)`
@@ -7473,29 +7524,6 @@ def P9768478746045573985.Spec : Prop :=
 
 end A006152
 
-/-! ## A006152.P7423061608027991872
-
-`A002720(n)+(n-1)*a(n-1)` with `a(0)=1`
--/
-
-namespace A006152.P7423061608027991872
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A002720 n + ((n : ℤ) - 1) * a (n - 1)
-
-end
-
-end A006152.P7423061608027991872
-
-namespace A006152
-
-/-- `A002720(n)+(n-1)*a(n-1)` -/
-def P7423061608027991872.Spec : Prop :=
-  ∀ n, P7423061608027991872.a n = A006152 (n + 1)
-
-end A006152
-
 /-!
 # A006153: E.g.f.: 1/(1-x*exp(x)).
 
@@ -7568,6 +7596,32 @@ namespace A006153
 /-- `∑{#}[n, n!/#!*(n-#)^#]` -/
 def P2237351244224225057.Spec : Prop :=
   ∀ n, P2237351244224225057.a n = (A006153 n : ℚ)
+
+end A006153
+
+/-! ## A006153.P5827818016556180337
+
+`A351703(∑[n]+n)`
+-/
+
+namespace A006153.P5827818016556180337
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A351703 (∑ j ∈ Finset.range (n + 1), f1 j + n)
+
+end
+
+end A006153.P5827818016556180337
+
+namespace A006153
+
+/-- `A351703(∑[n]+n)` -/
+def P5827818016556180337.Spec : Prop :=
+  ∀ n, P5827818016556180337.a n = A006153 n
 
 end A006153
 
@@ -7706,32 +7760,6 @@ namespace A006153
 /-- `A126120(A000040(n+1))+A305990(n)-A072597(n)` -/
 def P10623803845112651407.Spec : Prop :=
   ∀ n, P10623803845112651407.a n = A006153 n
-
-end A006153
-
-/-! ## A006153.P8707201911599137831
-
-`A351790(∑[n+2]-1)`
--/
-
-namespace A006153.P8707201911599137831
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A351790 (∑ j ∈ Finset.range (n + 1), f1 j - 1)
-
-end
-
-end A006153.P8707201911599137831
-
-namespace A006153
-
-/-- `A351790(∑[n+2]-1)` -/
-def P8707201911599137831.Spec : Prop :=
-  ∀ n, P8707201911599137831.a n = A006153 n
 
 end A006153
 
@@ -9857,6 +9885,21 @@ end
 
 end A006167.P7803028243411710620
 
+/-! ## A006167.P16462666298057997306
+
+`A117386(A089300(n+1))`
+-/
+
+namespace A006167.P16462666298057997306
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A117386 (A089300 (n + 1)).toNat
+
+end
+
+end A006167.P16462666298057997306
+
 /-! ## A006167.P4939977045597254281
 
 `A260003(A129374(n+1))`
@@ -9886,21 +9929,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A006167.P14294481939488705351
-
-/-! ## A006167.P1724559948247528036
-
-`A123068(A279328(n+1)+1)`
--/
-
-namespace A006167.P1724559948247528036
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A123068 (A279328 (n + 1) + 1).toNat
-
-end
-
-end A006167.P1724559948247528036
 
 /-!
 # A006168: Number of factorization patterns of polynomials of degree n over F_3.
@@ -9943,24 +9971,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A006168.P1746964287754517261
-
-/-! ## A006168.P17387782579910072818
-
-`record[A327042(A106486(n))]`
--/
-
-namespace A006168.P17387782579910072818
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A327042 (A106486 n).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A006168.P17387782579910072818
 
 /-!
 # A006169: Number of factorization patterns of polynomials of degree n over F_4.
@@ -10052,6 +10062,21 @@ end
 
 end A006170.P9577427242150048578
 
+/-! ## A006170.P9578567761571787280
+
+`A115060(A327044(n+1))`
+-/
+
+namespace A006170.P9578567761571787280
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A115060 (A327044 (n + 1)).toNat
+
+end
+
+end A006170.P9578567761571787280
+
 /-!
 # A006171: Number of factorization patterns of polynomials of degree n over integers.
 
@@ -10075,21 +10100,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A006171.P14053185143196761875
-
-/-! ## A006171.P8721533027155785879
-
-`A356939(A097513(n))`
--/
-
-namespace A006171.P8721533027155785879
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A356939 (A097513 n).toNat
-
-end
-
-end A006171.P8721533027155785879
 
 /-!
 # A006172: a(n) = 1 + F(2*n+1) + (-1)^n*L(n).
@@ -10442,21 +10452,6 @@ end
 
 end A006173.P4002653199973448530
 
-/-! ## A006173.P7712294002442626561
-
-`A384175(A385814((n+2)*2*n))`
--/
-
-namespace A006173.P7712294002442626561
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A384175 (A385814 ((n + 2) * (2 * n))).toNat
-
-end
-
-end A006173.P7712294002442626561
-
 /-!
 # A006177: Witt vector *2!/2!.
 
@@ -10477,42 +10472,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A006177.P2175678524260418432
-
-/-! ## A006177.P9495195474341666085
-
-`A383808(n)+A383511(A056354(n))`
--/
-
-namespace A006177.P9495195474341666085
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A383808 n + A383511 (A056354 n).toNat
-
-end
-
-end A006177.P9495195474341666085
-
-/-!
-# A006181: Maximal partial Steiner triple systems of order n.
-
-The programs for A006181, there is no canonical definition to state claims against.
--/
-
-/-! ## A006181.P14174555553451223098
-
-`A324750(A324736(n)+A045778(n+5))`
--/
-
-namespace A006181.P14174555553451223098
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A324750 (A324736 n + A045778 (n + 5)).toNat
-
-end
-
-end A006181.P14174555553451223098
 
 /-!
 # A006182: Deficiencies of partial Steiner triple systems of order n.

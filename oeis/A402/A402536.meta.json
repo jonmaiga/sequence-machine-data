@@ -1,0 +1,30 @@
+{
+  "description": "Array A(n,k), n >= 2, k >= 2, read by antidiagonals: number of unit (n-1)-cubes in the k^n cubic grid.",
+  "id": "A402536",
+  "mentions": [
+    "A005843",
+    "A046092",
+    "A055897",
+    "A120908",
+    "A167667",
+    "A269760",
+    "A269822",
+    "A269895",
+    "A270111",
+    "A270205",
+    "A400505",
+    "A401120",
+    "A401760"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn",
+    "tabl"
+  ],
+  "terms": {
+    "offset": 2,
+    "size": 45,
+    "source": "oeis-bfile"
+  }
+}

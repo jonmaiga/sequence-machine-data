@@ -3,7 +3,9 @@
   "id": "A074974",
   "mentions": [
     "A005100",
-    "A005101"
+    "A005101",
+    "A045503",
+    "A074975"
   ],
   "tags": [
     "base",
@@ -13,6 +15,6 @@
   "terms": {
     "offset": 1,
     "size": 55,
-    "source": "joeis"
+    "source": "oeis-bfile"
   }
 }

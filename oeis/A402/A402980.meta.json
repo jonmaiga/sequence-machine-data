@@ -1,0 +1,20 @@
+{
+  "description": "Triangle read by rows: T(n,k) is the number of n X n binary matrices with term rank k, 0 <= k <= n.",
+  "id": "A402980",
+  "mentions": [
+    "A002416",
+    "A064230",
+    "A088672",
+    "A227414"
+  ],
+  "tags": [
+    "formulas",
+    "nonn",
+    "tabl"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 36,
+    "source": "oeis-bfile"
+  }
+}

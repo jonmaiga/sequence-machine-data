@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of longest common subsequences between any two binary strings of length n (Version 2).",
+  "description": "Maximum number of longest common subsequences between any two binary strings of length n (Version 2).",
   "id": "A094858",
   "mentions": [
     "A094291",

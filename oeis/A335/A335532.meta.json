@@ -1,5 +1,5 @@
 {
-  "description": "Decimal expansion of the asymptotic value of the second raw moment of the maximal exponent in the prime factorizations of n (A051903).",
+  "description": "Decimal expansion of the asymptotic value of the second raw moment of the maximum exponent in the prime factorizations of n (A051903).",
   "id": "A335532",
   "mentions": [
     "A005117",

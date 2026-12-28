@@ -1,5 +1,5 @@
 {
-  "description": "Nonnegative numbers n such that abs(103*n^2 - 4707*n + 50383) is prime.",
+  "description": "Nonnegative numbers k such that abs(103*k^2 - 4707*k + 50383) is prime.",
   "id": "A267069",
   "mentions": [
     "A005846",
@@ -25,6 +25,6 @@
   "terms": {
     "offset": 1,
     "size": 67,
-    "source": "oeis-bfile"
+    "source": "joeis"
   }
 }

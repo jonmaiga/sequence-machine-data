@@ -1,0 +1,18 @@
+{
+  "description": "Column widths k for which there exists a strict double twin-prime eye in a k-column grid.",
+  "id": "A401812",
+  "mentions": [
+    "A007775",
+    "A014574",
+    "A401813",
+    "A401814"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 50,
+    "source": "oeis-entry"
+  }
+}

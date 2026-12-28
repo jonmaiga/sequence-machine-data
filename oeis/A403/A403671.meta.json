@@ -1,0 +1,22 @@
+{
+  "description": "Carmichael numbers c such that c-2, c+2, and c+4 are all primes.",
+  "id": "A403671",
+  "mentions": [
+    "A002997",
+    "A230559",
+    "A258801",
+    "A287591",
+    "A308086",
+    "A403672"
+  ],
+  "tags": [
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 5,
+    "source": "oeis-entry"
+  }
+}

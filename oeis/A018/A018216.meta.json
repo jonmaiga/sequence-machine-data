@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of subgroups in a group with n elements.",
+  "description": "Maximum number of subgroups in a group with n elements.",
   "id": "A018216",
   "mentions": [
     "A000005",

@@ -17,9 +17,9 @@ import Seq.B000.C023
 import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C033
-import Seq.B000.C034
 import Seq.B000.C036
 import Seq.B000.C042
+import Seq.B000.C043
 import Seq.B000.C050
 import Seq.B000.C051
 import Seq.B001.C000
@@ -37,7 +37,6 @@ import Seq.B003.C001
 import Seq.B003.C003
 import Seq.B004.C000
 import Seq.B005.C000
-import Seq.B006.C001
 import Seq.B007.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
@@ -442,21 +441,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A016404.P14161359993101054484
-
-/-! ## A016404.P4850417818082009167
-
-`A016428(n+14)^A209297(A052905(n))`
--/
-
-namespace A016404.P4850417818082009167
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A016428 (n + 14) : ℚ) ^ (A209297 (A052905 n).toNat : ℤ)
-
-end
-
-end A016404.P4850417818082009167
 
 /-! ## A016404.P6398411136744368523
 
@@ -1774,21 +1758,6 @@ end
 
 end A016416.P7981756386586780621
 
-/-! ## A016416.P1909464589639668098
-
-`A014024(n)-A335520(A264762(n+1))`
--/
-
-namespace A016416.P1909464589639668098
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A014024 n - A335520 (A264762 (n + 1)).toNat
-
-end
-
-end A016416.P1909464589639668098
-
 /-!
 # A016417: 469th cyclotomic polynomial.
 
@@ -2992,24 +2961,6 @@ end A016432.P18164384965041894816
 
 The programs for A016433, there is no canonical definition to state claims against.
 -/
-
-/-! ## A016433.P5459313733610942007
-
-`A325131(∑[A307563(n+1)])`
--/
-
-namespace A016433.P5459313733610942007
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A307563 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A325131 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
-
-end
-
-end A016433.P5459313733610942007
 
 /-! ## A016433.P4376360633914813340
 

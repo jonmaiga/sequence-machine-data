@@ -1,0 +1,19 @@
+{
+  "description": "a(n) is the start x > 1 with n odd steps before its first drop whose drop value T^L(x) is closest to x: the largest T^L(x)/x, L = A020914(n), T: x -> x/2 (x even), (3x+1)/2 (x odd).",
+  "id": "A402443",
+  "mentions": [
+    "A020914",
+    "A100982",
+    "A122442",
+    "A400061"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 50,
+    "source": "oeis-bfile"
+  }
+}

@@ -1,16 +1,21 @@
 {
-  "description": "Number of maximal-sized antichains in divisor lattice D(n).",
+  "description": "Number of maximum-sized antichains in divisor lattice D(n).",
   "id": "A096826",
   "mentions": [
     "A000005",
+    "A000372",
+    "A001222",
+    "A002110",
     "A008480",
     "A096825",
     "A096827",
     "A253249",
     "A285572",
-    "A285573"
+    "A285573",
+    "A402079"
   ],
   "tags": [
+    "formulas",
     "nonn"
   ],
   "terms": {

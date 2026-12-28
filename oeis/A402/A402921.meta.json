@@ -1,0 +1,16 @@
+{
+  "description": "Inverse permutation to A402920.",
+  "id": "A402921",
+  "mentions": [
+    "A402920",
+    "A402922"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 70,
+    "source": "oeis-bfile"
+  }
+}

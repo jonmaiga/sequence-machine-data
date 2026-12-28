@@ -13,10 +13,8 @@ import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
-import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
-import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
@@ -31,20 +29,21 @@ import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C036
 import Seq.B000.C037
-import Seq.B000.C040
+import Seq.B000.C038
+import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C044
-import Seq.B000.C047
+import Seq.B000.C048
 import Seq.B000.C049
 import Seq.B001.C000
 import Seq.B001.C001
+import Seq.B001.C003
 import Seq.B001.C005
 import Seq.B001.C007
 import Seq.B001.C012
 import Seq.B002.C002
 import Seq.B004.C001
-import Seq.B004.C003
-import Seq.B005.C000
+import Seq.B004.C004
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C003
@@ -61,11 +60,9 @@ import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
-import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -80,7 +77,7 @@ set_option linter.unreachableTactic false
 /-!
 # A102900: a(n) = 3*a(n-1) + 4*a(n-2), a(0)=a(1)=1.
 
-The programs for A102900, the canonical program `A102900.P3721317090696560239` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102900 has offset 0).
+The programs for A102900, the canonical program `A102900.P3721317090696560239` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102900 has offset 0).
 
 The definition of A102900 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `3*a(n-1)+4*a(n-2)` (program `A102900.P3721317090696560239`, by `A102900.P3721317090696560239.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -162,7 +159,7 @@ end A102900
 
 `3*a(n-1)+4*a(n-2)` with `a(0)=1, a(1)=1`
 
-The canonical program, it is in `Seq.B000.C018`.
+The canonical program, it is in `Seq.B000.C019`.
 -/
 
 namespace A102900
@@ -584,7 +581,7 @@ end A102900
 /-!
 # A102901: a(n) = a(n-1) + 6*a(n-2), a(0)=1, a(1)=0.
 
-The programs for A102901, the canonical program `A102901.P7368539146466770005` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102901 has offset 0).
+The programs for A102901, the canonical program `A102901.P7368539146466770005` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102901 has offset 0).
 
 The definition of A102901 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `a(n-1)+6*a(n-2)` (program `A102901.P7368539146466770005`, by `A102901.P7368539146466770005.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -620,7 +617,7 @@ end A102901
 
 `a(n-1)+6*a(n-2)` with `a(0)=1, a(1)=0`
 
-The canonical program, it is in `Seq.B000.C018`.
+The canonical program, it is in `Seq.B000.C019`.
 -/
 
 namespace A102901
@@ -1130,7 +1127,7 @@ end A102901
 /-!
 # A102902: a(n) = 9*a(n-1) - 16*a(n-2), with a(0) = 1, a(1) = 9.
 
-The programs for A102902, the canonical program `A102902.P7039531879404260944` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102902 has offset 0).
+The programs for A102902, the canonical program `A102902.P7039531879404260944` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102902 has offset 0).
 
 The definition of A102902 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `9*a(n-1)-16*a(n-2)` (program `A102902.P7039531879404260944`, by `A102902.P7039531879404260944.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -1192,7 +1189,7 @@ end A102902
 
 `9*a(n-1)-16*a(n-2)` with `a(0)=1, a(1)=9`
 
-The canonical program, it is in `Seq.B000.C018`.
+The canonical program, it is in `Seq.B000.C019`.
 -/
 
 namespace A102902
@@ -2032,7 +2029,7 @@ end A102907.P533984958515233919
 /-!
 # A102909: a(n) = Sum_{j=0..8} n^j.
 
-The programs for A102909, the canonical program `A102909.P8757218400659356475` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102909 has offset 0).
+The programs for A102909, the canonical program `A102909.P8757218400659356475` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102909 has offset 0).
 
 The definition of A102909 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `∑{#}[8, n^#]` (program `A102909.P8757218400659356475`, by `A102909.P8757218400659356475.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -2041,7 +2038,7 @@ The definition of A102909 is `verified`: the Lean definition is proven equivalen
 
 `∑{#}[8, n^#]`
 
-The canonical program, it is in `Seq.B000.C018`.
+The canonical program, it is in `Seq.B000.C019`.
 -/
 
 namespace A102909
@@ -2814,21 +2811,6 @@ end
 
 end A102917.P12170226291384774607
 
-/-! ## A102917.P453751793161662169
-
-`A383110(A112520(n))`
--/
-
-namespace A102917.P453751793161662169
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A383110 (A112520 n).toNat
-
-end
-
-end A102917.P453751793161662169
-
 /-! ## A102917.P2050177307898204412
 
 `A349257(A119472(n+1))`
@@ -2844,11 +2826,41 @@ end
 
 end A102917.P2050177307898204412
 
+/-! ## A102917.P18241579526984088373
+
+`A362074(A003991(A003990(A003990(A081113(n+1)))))`
+-/
+
+namespace A102917.P18241579526984088373
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A362074 (A003991 (A003990 (A003990 (A081113 (n + 1)).toNat).toNat).toNat).toNat
+
+end
+
+end A102917.P18241579526984088373
+
 /-!
 # A102918: Column 1 of triangle A102916.
 
 The programs for A102918, there is no canonical definition to state claims against.
 -/
+
+/-! ## A102918.P2206214701201015167
+
+`A102916(A000124(n))-floor(acot(n))`
+-/
+
+namespace A102918.P2206214701201015167
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A102916 (A000124 n).toNat - ⌊SequenceMachineLib.acot (n : ℝ)⌋
+
+end
+
+end A102918.P2206214701201015167
 
 /-! ## A102918.P16788645109373801628
 
@@ -2893,39 +2905,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A102918.P18344690262013923408
-
-/-! ## A102918.P3222442981299922715
-
-`record[xor(A102916(n), A141665(n))]`
--/
-
-namespace A102918.P3222442981299922715
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.xor (A102916 n) (A141665 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A102918.P3222442981299922715
-
-/-! ## A102918.P2206214701201015167
-
-`A102916(A000124(n))-floor(acot(n))`
--/
-
-namespace A102918.P2206214701201015167
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A102916 (A000124 n).toNat - ⌊SequenceMachineLib.acot (n : ℝ)⌋
-
-end
-
-end A102918.P2206214701201015167
 
 /-! ## A102918.P9896586765266267004
 
@@ -2995,6 +2974,24 @@ end A102919.P12151311005631779495
 
 The programs for A102921, there is no canonical definition to state claims against.
 -/
+
+/-! ## A102921.P14964885365933607936
+
+`A102920(∑[n])`
+-/
+
+namespace A102921.P14964885365933607936
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A102920 (∑ j ∈ Finset.range (n + 1), f1 j)
+
+end
+
+end A102921.P14964885365933607936
 
 /-! ## A102921.P11867929981403025722
 
@@ -3068,24 +3065,6 @@ end
 
 end A102921.P5229772016830440997
 
-/-! ## A102921.P6720070178981875543
-
-`record[A102917(A028234(n+1))]`
--/
-
-namespace A102921.P6720070178981875543
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A102917 (A028234 (n + 1)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A102921.P6720070178981875543
-
 /-!
 # A102922: Column 1 of triangle A102920, which equals the matrix square of A102098.
 
@@ -3142,24 +3121,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A102922.P8219367345334819762
-
-/-! ## A102922.P18237712282933362734
-
-`record[and(A098986(n), A102918(n))]`
--/
-
-namespace A102922.P18237712282933362734
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.land (A098986 n) (A102918 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A102922.P18237712282933362734
 
 /-!
 # A102927: Partial products of A102926.
@@ -3292,26 +3253,26 @@ def P6504381683505604571.Spec : Prop :=
 
 end A102928
 
-/-! ## A102928.P13630245445921223035
+/-! ## A102928.P14948675436961439975
 
-`A002805(n+1)*A363619(A000040(n+1))`
+`(n+1)*A265392(2^n)`
 -/
 
-namespace A102928.P13630245445921223035
+namespace A102928.P14948675436961439975
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A002805 (n + 1) * A363619 (A000040 (n + 1)).toNat
+  (n + 1 : ℤ) * A265392 (2 ^ n)
 
 end
 
-end A102928.P13630245445921223035
+end A102928.P14948675436961439975
 
 namespace A102928
 
-/-- `A002805(n+1)*A363619(A000040(n+1))` -/
-def P13630245445921223035.Spec : Prop :=
-  ∀ n, P13630245445921223035.a n = A102928 (n + 1)
+/-- `(n+1)*A265392(2^n)` -/
+def P14948675436961439975.Spec : Prop :=
+  ∀ n, P14948675436961439975.a n = A102928 (n + 1)
 
 end A102928
 
@@ -3630,21 +3591,6 @@ end
 
 end A102935.P15205924190096343149
 
-/-! ## A102935.P11986597982951699526
-
-`A249822(A270831(2*n+1))+n`
--/
-
-namespace A102935.P11986597982951699526
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A249822 (A270831 (2 * n + 1)).toNat + (n : ℤ)
-
-end
-
-end A102935.P11986597982951699526
-
 /-!
 # A102936: Numbers k such that 10^k + 5*R_k - 2 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
@@ -3952,7 +3898,7 @@ end
 end A102945.P3930033924740970689
 
 /-!
-# A102946: Numbers n such that 2*10^n - 7 is prime.
+# A102946: Numbers k such that 2*10^k - 7 is prime.
 
 The programs for A102946, there is no canonical definition to state claims against.
 -/
@@ -4031,7 +3977,7 @@ end
 end A102946.P8747924695372481635
 
 /-!
-# A102947: Numbers n such that 2*10^n-3 is prime.
+# A102947: Numbers k such that 2*10^k - 3 is prime.
 
 The programs for A102947, there is no canonical definition to state claims against.
 -/
@@ -4262,7 +4208,7 @@ end
 end A102953.P8370765326291377741
 
 /-!
-# A102954: Numbers n such that 2*10^n + 4*R_n + 3 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A102954: Numbers k such that 2*10^k + 4*R_k + 3 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A102954, there is no canonical definition to state claims against.
 -/
@@ -4298,7 +4244,7 @@ end
 end A102954.P5737194782621954568
 
 /-!
-# A102955: Numbers n such that 2*10^n + 4*R_n + 5 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A102955: Numbers k such that 2*10^k + 4*R_k + 5 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A102955, there is no canonical definition to state claims against.
 -/
@@ -4319,7 +4265,7 @@ end
 end A102955.P4112912360507203259
 
 /-!
-# A102956: Numbers n such that 2*10^n + 5*R_n + 4 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A102956: Numbers k such that 2*10^k + 5*R_k + 4 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A102956, there is no canonical definition to state claims against.
 -/
@@ -4355,7 +4301,7 @@ end
 end A102956.P2447736214693611608
 
 /-!
-# A102957: Numbers n such that 2*10^n + 6*R_n + 3 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A102957: Numbers k such that 2*10^k + 6*R_k + 3 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A102957, there is no canonical definition to state claims against.
 -/
@@ -4410,7 +4356,7 @@ end
 end A102957.P10658606649792142722
 
 /-!
-# A102958: Numbers n such that 2*10^n + 7*R_n - 4 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A102958: Numbers k such that 2*10^k + 7*R_k - 4 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A102958, there is no canonical definition to state claims against.
 -/
@@ -4446,7 +4392,7 @@ end
 end A102958.P6641752035084966622
 
 /-!
-# A102959: Numbers n such that 2*10^n + 7*R_n + 2 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A102959: Numbers k such that 2*10^k + 7*R_k + 2 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A102959, there is no canonical definition to state claims against.
 -/
@@ -4467,7 +4413,7 @@ end
 end A102959.P2504492273451469052
 
 /-!
-# A102960: Numbers n such that 2*10^n + 8*R_n - 7 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A102960: Numbers k such that 2*10^k + 8*R_k - 7 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A102960, there is no canonical definition to state claims against.
 -/
@@ -4539,7 +4485,7 @@ end
 end A102961.P10457330111654020230
 
 /-!
-# A102962: Numbers n such that 2*10^n + 8*R_n - 1 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A102962: Numbers k such that 2*10^k + 8*R_k - 1 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A102962, there is no canonical definition to state claims against.
 -/
@@ -4575,7 +4521,7 @@ end
 end A102962.P14920831168201981537
 
 /-!
-# A102963: Numbers n such that 2*10^n + 8*R_n + 1 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A102963: Numbers k such that 2*10^k + 8*R_k + 1 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A102963, there is no canonical definition to state claims against.
 -/
@@ -4656,7 +4602,7 @@ end
 end A102963.P4039774848343537703
 
 /-!
-# A102964: Numbers n such that 3*10^n-7 is prime.
+# A102964: Numbers k such that 3*10^k - 7 is prime.
 
 The programs for A102964, there is no canonical definition to state claims against.
 -/
@@ -4677,7 +4623,7 @@ end
 end A102964.P11945691943983108125
 
 /-!
-# A102965: Numbers n such that 3*10^n + R_n + 8 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A102965: Numbers k such that 3*10^k + R_k + 8 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A102965, there is no canonical definition to state claims against.
 -/
@@ -4698,7 +4644,7 @@ end
 end A102965.P7517989129597218565
 
 /-!
-# A102966: Numbers n such that 3*10^n + 2*R_n - 1 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A102966: Numbers k such that 3*10^k + 2*R_k - 1 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A102966, there is no canonical definition to state claims against.
 -/
@@ -4785,7 +4731,7 @@ end
 end A102968.P10902539612049709013
 
 /-!
-# A102969: Numbers n such that 3*10^n + 4*R_n + 3 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A102969: Numbers k such that 3*10^k + 4*R_k + 3 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A102969, there is no canonical definition to state claims against.
 -/
@@ -5158,7 +5104,7 @@ end
 end A102978.P11139927168737315769
 
 /-!
-# A102980: Numbers n such that 3*10^n + 8*R_n + 1 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A102980: Numbers k such that 3*10^k + 8*R_k + 1 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A102980, there is no canonical definition to state claims against.
 -/
@@ -5194,7 +5140,7 @@ end
 end A102980.P11124323057639842962
 
 /-!
-# A102981: Numbers n such that 4*10^n + R_n + 2 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A102981: Numbers k such that 4*10^k + R_k + 2 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A102981, there is no canonical definition to state claims against.
 -/
@@ -5230,7 +5176,7 @@ end
 end A102981.P3346928501255101437
 
 /-!
-# A102982: Numbers n such that 4*10^n + R_n + 6 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A102982: Numbers k such that 4*10^k + R_k + 6 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A102982, there is no canonical definition to state claims against.
 -/
@@ -5266,7 +5212,7 @@ end
 end A102982.P18070982262400309522
 
 /-!
-# A102983: Numbers n such that 4*10^n + R_n + 8 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A102983: Numbers k such that 4*10^k + R_k + 8 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A102983, there is no canonical definition to state claims against.
 -/
@@ -5302,7 +5248,7 @@ end
 end A102983.P732331067480042076
 
 /-!
-# A102984: Numbers n such that 4*10^n + 2*R_n - 1 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A102984: Numbers k such that 4*10^k + 2*R_k - 1 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A102984, there is no canonical definition to state claims against.
 -/
@@ -5390,7 +5336,7 @@ end
 end A102984.P10761566158149652028
 
 /-!
-# A102985: Numbers n such that 4*10^n + 2*R_n + 1 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A102985: Numbers k such that 4*10^k + 2*R_k + 1 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A102985, there is no canonical definition to state claims against.
 -/
@@ -5475,7 +5421,7 @@ end
 end A102985.P2535105193429779189
 
 /-!
-# A102986: Numbers n such that 4*10^n + 2*R_n + 5 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A102986: Numbers k such that 4*10^k + 2*R_k + 5 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A102986, there is no canonical definition to state claims against.
 -/
@@ -5496,7 +5442,7 @@ end
 end A102986.P9915913639650519225
 
 /-!
-# A102988: Numbers n such that 4*10^n + 3*R_n - 2 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A102988: Numbers k such that 4*10^k + 3*R_k - 2 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A102988, there is no canonical definition to state claims against.
 -/
@@ -5531,24 +5477,6 @@ end
 
 end A102988.P11854774762990678232
 
-/-! ## A102988.P3290559335665916994
-
-`∑[A335519(A323433(n)-A074795(n+1))]`
--/
-
-namespace A102988.P3290559335665916994
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A335519 (A323433 n - A074795 (n + 1)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A102988.P3290559335665916994
-
 /-! ## A102988.P4299647579502267132
 
 `A227507(record[A227507(n+1)])+A170886(n)`
@@ -5568,7 +5496,7 @@ end
 end A102988.P4299647579502267132
 
 /-!
-# A102989: Numbers n such that 4*10^n + 3*R_n + 4 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A102989: Numbers k such that 4*10^k + 3*R_k + 4 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A102989, there is no canonical definition to state claims against.
 -/
@@ -5589,7 +5517,7 @@ end
 end A102989.P2310506018289767301
 
 /-!
-# A102990: Numbers n such that 4*10^n + 3*R_n + 6 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A102990: Numbers k such that 4*10^k + 3*R_k + 6 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A102990, there is no canonical definition to state claims against.
 -/
@@ -5625,7 +5553,7 @@ end
 end A102990.P2371270232213417646
 
 /-!
-# A102991: Numbers n such that 4*10^n + 5*R_n - 2 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A102991: Numbers k such that 4*10^k + 5*R_k - 2 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A102991, there is no canonical definition to state claims against.
 -/
@@ -5710,7 +5638,7 @@ end
 end A102991.P15548387691439873300
 
 /-!
-# A102992: Numbers n such that 4*10^n + 5*R_n + 2 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A102992: Numbers k such that 4*10^k + 5*R_k + 2 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A102992, there is no canonical definition to state claims against.
 -/
@@ -5731,7 +5659,7 @@ end
 end A102992.P15251109455330022495
 
 /-!
-# A102993: Numbers n such that 4*10^n + 5*R_n + 4 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A102993: Numbers k such that 4*10^k + 5*R_k + 4 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A102993, there is no canonical definition to state claims against.
 -/
@@ -5767,7 +5695,7 @@ end
 end A102993.P1433449332292126477
 
 /-!
-# A102994: Numbers n such that 4*10^n + 6*R_n - 5 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A102994: Numbers k such that 4*10^k + 6*R_k - 5 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A102994, there is no canonical definition to state claims against.
 -/
@@ -5788,7 +5716,7 @@ end
 end A102994.P10257564024041723250
 
 /-!
-# A102995: Numbers n such that 4*10^n + 7*R_n - 6 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A102995: Numbers k such that 4*10^k + 7*R_k - 6 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A102995, there is no canonical definition to state claims against.
 -/
@@ -5809,7 +5737,7 @@ end
 end A102995.P9254822102675653756
 
 /-!
-# A102996: Numbers n such that 4*10^n + 7*R_n + 2 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A102996: Numbers k such that 4*10^k + 7*R_k + 2 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A102996, there is no canonical definition to state claims against.
 -/
@@ -5845,7 +5773,7 @@ end
 end A102996.P11146869331545566495
 
 /-!
-# A102998: Numbers n such that 4*10^n + 8*R_n - 5 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A102998: Numbers k such that 4*10^k + 8*R_k - 5 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A102998, there is no canonical definition to state claims against.
 -/
@@ -5866,7 +5794,7 @@ end
 end A102998.P507060870603930580
 
 /-!
-# A102999: Numbers n such that 4*10^n + 8*R_n - 1 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+# A102999: Numbers k such that 4*10^k + 8*R_k - 1 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
 
 The programs for A102999, there is no canonical definition to state claims against.
 -/

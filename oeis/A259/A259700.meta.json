@@ -1,18 +1,20 @@
 {
-  "description": "a(n) = Sum_{k=2..n-1} k*A259698(n,k).",
+  "description": "Number of ascending and descending runs in all permutations of {1,...,n} starting with 1 and without overlaps.",
   "id": "A259700",
   "mentions": [
     "A000108",
     "A000682",
-    "A259698"
+    "A259698",
+    "A259699"
   ],
   "tags": [
+    "formulas",
     "more",
     "nonn"
   ],
   "terms": {
     "offset": 2,
-    "size": 11,
+    "size": 24,
     "source": "oeis-entry"
   }
 }

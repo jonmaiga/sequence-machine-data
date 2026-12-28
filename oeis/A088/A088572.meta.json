@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that (2n+1)^2 - 2 is prime.",
+  "description": "Numbers k such that (2*k+1)^2 - 2 is prime.",
   "id": "A088572",
   "mentions": [
     "A028870",

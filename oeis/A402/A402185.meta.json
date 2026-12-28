@@ -1,0 +1,20 @@
+{
+  "description": "Number of Dyck paths of semilength n in which every positive level, up to and including the highest level, contains either one peak or one valley, while level 0 contains neither.",
+  "id": "A402185",
+  "mentions": [
+    "A000108",
+    "A281874",
+    "A287846",
+    "A399890",
+    "A402129"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 43,
+    "source": "oeis-bfile"
+  }
+}

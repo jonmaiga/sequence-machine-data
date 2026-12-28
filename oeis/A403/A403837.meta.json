@@ -1,0 +1,21 @@
+{
+  "description": "Expansion of G(x)/Product_{k>=1} (1 + x^k), where G(x) = Product_{k>=0} 1/((1 - x^(5*k+1))*(1 - x^(5*k+4))) is the Rogers-Ramanujan function.",
+  "id": "A403837",
+  "mentions": [
+    "A000009",
+    "A003106",
+    "A003114",
+    "A122129",
+    "A122134",
+    "A403838"
+  ],
+  "tags": [
+    "formulas",
+    "sign"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 58,
+    "source": "oeis-bfile"
+  }
+}

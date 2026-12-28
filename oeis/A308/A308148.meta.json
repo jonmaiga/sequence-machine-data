@@ -5,12 +5,11 @@
     "A296184"
   ],
   "tags": [
-    "more",
     "nonn"
   ],
   "terms": {
     "offset": 0,
-    "size": 28,
+    "size": 39,
     "source": "oeis-entry"
   }
 }

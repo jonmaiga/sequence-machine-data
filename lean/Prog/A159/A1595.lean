@@ -14,28 +14,25 @@ import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C022
-import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C025
-import Seq.B000.C026
 import Seq.B000.C027
+import Seq.B000.C028
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C035
-import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B000.C045
 import Seq.B001.C000
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
-import Seq.B001.C005
 import Seq.B001.C007
 import Seq.B001.C011
 import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C003
-import Seq.B002.C005
 import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C001
@@ -82,21 +79,6 @@ set_option linter.unreachableTactic false
 
 The programs for A159547, there is no canonical definition to state claims against.
 -/
-
-/-! ## A159547.P1818646634687286603
-
-`A352598(n+1)+A208879(A079218(n))`
--/
-
-namespace A159547.P1818646634687286603
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A352598 (n + 1) + A208879 (A079218 n).toNat
-
-end
-
-end A159547.P1818646634687286603
 
 /-! ## A159547.P15689972787854755954
 
@@ -731,27 +713,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A159560.P16278516167516310832
-
-/-! ## A159560.P13607269679354448468
-
-`lt[A135220(n+1), A224976(A118302(2*(n+2)))]`
--/
-
-namespace A159560.P13607269679354448468
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A135220 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A224976 (A118302 (2 * (n + 2))).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
-
-end
-
-end A159560.P13607269679354448468
 
 /-! ## A159560.P7387384738211854337
 

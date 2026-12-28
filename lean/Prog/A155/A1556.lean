@@ -9,7 +9,6 @@ import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C007
 import Seq.B000.C008
-import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
@@ -41,6 +40,7 @@ import Seq.B000.C047
 import Seq.B001.C000
 import Seq.B001.C002
 import Seq.B001.C003
+import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C008
 import Seq.B002.C000
@@ -64,7 +64,6 @@ import Seq.Opaque.C014
 import Seq.Opaque.C016
 import Seq.Opaque.C018
 import Seq.Opaque.C020
-import Seq.Opaque.C021
 import SequenceMachineLib.Triangle
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
@@ -18776,29 +18775,6 @@ def P14183853285181202633.Spec : Prop :=
 theorem P14183853285181202633.correct : P14183853285181202633.Spec := by
   intro n
   simp only [A155698, Nat.add_sub_cancel]
-
-end A155698
-
-/-! ## A155698.P14877512600165671237
-
-`A347572(a(n-1)+a(floor(n/2)))` with `a(0)=1, a(1)=1, a(2)=1`
--/
-
-namespace A155698.P14877512600165671237
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1, 1] fun n a =>
-  A347572 ((a (n - 1) + a ⌊(n : ℚ) / 2⌋.toNat).toNat + 15)
-
-end
-
-end A155698.P14877512600165671237
-
-namespace A155698
-
-/-- `A347572(a(n-1)+a(floor(n/2)))` -/
-def P14877512600165671237.Spec : Prop :=
-  ∀ n, P14877512600165671237.a n = A155698 (n + 1)
 
 end A155698
 

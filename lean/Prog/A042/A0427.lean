@@ -1,4 +1,4 @@
-import SequenceMachineLib
+import SequenceMachineLib.Basic
 import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
@@ -2396,20 +2396,20 @@ end A042781.P922132619330685380
 The programs for A042783, there is no canonical definition to state claims against.
 -/
 
-/-! ## A042783.P17744360962755095759
+/-! ## A042783.P3422583299719935637
 
-`A193917(2^n)+floor((n+1)/ϕ)`
+`A104739(A064669(n+1))`
 -/
 
-namespace A042783.P17744360962755095759
+namespace A042783.P3422583299719935637
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A193917 (2 ^ n) + ⌊(n + 1 : ℝ) / Real.goldenRatio⌋
+  A104739 (A064669 (n + 1)).toNat
 
 end
 
-end A042783.P17744360962755095759
+end A042783.P3422583299719935637
 
 /-!
 # A042789: Denominators of continued fraction convergents to sqrt(925).

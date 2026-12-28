@@ -1,16 +1,15 @@
 {
   "description": "a(n) is the smallest number k > 1 such that k^(2^m) + 1 is prime for all m = 1 to n, but not for m=n+1.",
   "id": "A391385",
-  "mentions": [
-    "A389254"
-  ],
+  "mentions": [],
   "tags": [
+    "hard",
     "more",
     "nonn"
   ],
   "terms": {
     "offset": 1,
-    "size": 5,
+    "size": 7,
     "source": "oeis-entry"
   }
 }

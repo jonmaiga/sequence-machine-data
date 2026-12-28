@@ -1,0 +1,22 @@
+{
+  "description": "Numbers whose powerful part (A057521) is an Achilles number (A052486).",
+  "id": "A402677",
+  "mentions": [
+    "A008683",
+    "A013661",
+    "A013929",
+    "A052486",
+    "A057521",
+    "A072412",
+    "A398824"
+  ],
+  "tags": [
+    "easy",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 48,
+    "source": "oeis-bfile"
+  }
+}

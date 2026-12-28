@@ -2,10 +2,15 @@
   "description": "The greedy sequence of integers which avoids 3-term geometric progressions.",
   "id": "A000452",
   "mentions": [
+    "A003278",
     "A005117",
-    "A005836"
+    "A005836",
+    "A177880",
+    "A177899",
+    "A381137"
   ],
   "tags": [
+    "easy",
     "nice",
     "nonn"
   ],

@@ -1,0 +1,20 @@
+{
+  "description": "a(n) is the number of integers k such that k - reversal of k in base 4 = 3*n.",
+  "id": "A400010",
+  "mentions": [
+    "A030103",
+    "A055949",
+    "A104348",
+    "A400011",
+    "A402038"
+  ],
+  "tags": [
+    "base",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 89,
+    "source": "oeis-bfile"
+  }
+}

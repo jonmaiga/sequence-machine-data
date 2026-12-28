@@ -1,5 +1,5 @@
 {
-  "description": "Minimal number of vertices in 1-1 deficient regular graph where minimal degree is 1 and maximal degree is n.",
+  "description": "Minimum number of vertices in 1-1 deficient regular graph where minimal degree is 1 and maximal degree is n.",
   "id": "A033691",
   "mentions": [],
   "tags": [

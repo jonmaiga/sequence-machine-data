@@ -12,6 +12,7 @@ import Seq.B000.C008
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
+import Seq.B000.C013
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
@@ -22,13 +23,11 @@ import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
-import Seq.B000.C031
-import Seq.B000.C037
+import Seq.B000.C032
 import Seq.B000.C038
-import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
-import Seq.B000.C048
+import Seq.B000.C049
 import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
@@ -47,7 +46,6 @@ import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C004
 import Seq.B002.C006
-import Seq.B002.C007
 import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C002
@@ -82,7 +80,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.unfold_grind_references
@@ -2256,23 +2253,20 @@ end
 
 end A000837.P8019894186174371916
 
-/-! ## A000837.P1424899210627680814
+/-! ## A000837.P5247765006549965000
 
-`A168532(∑[abs(n-1)])`
+`A328221(n)+A328171(n)-A018783(n)`
 -/
 
-namespace A000837.P1424899210627680814
+namespace A000837.P5247765006549965000
 noncomputable section
 
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |(n : ℤ) - 1|
-
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A168532 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
+  A328221 n + A328171 n - A018783 n
 
 end
 
-end A000837.P1424899210627680814
+end A000837.P5247765006549965000
 
 /-!
 # A000840: Number of cubic bicolored graphs on n unlabeled nodes admitting an automorphism exchanging the colors.

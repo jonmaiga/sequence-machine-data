@@ -1,0 +1,19 @@
+{
+  "description": "Lexicographically earliest increasing sequence of positive integers with a(1)=1, a(2)=2 such that no term equals -4*a(k) + 5*a(k+2) for any k >= 1.",
+  "id": "A401761",
+  "mentions": [
+    "A394576",
+    "A394676",
+    "A403651"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 72,
+    "source": "oeis-bfile"
+  }
+}

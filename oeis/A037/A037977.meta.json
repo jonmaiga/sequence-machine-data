@@ -1,5 +1,5 @@
 {
-  "description": "Numbers whose maximal base 4 run length is 2.",
+  "description": "Numbers whose maximum base-4 run length is 2.",
   "id": "A037977",
   "mentions": [
     "A043278"

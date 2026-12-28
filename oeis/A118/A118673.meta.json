@@ -1,5 +1,5 @@
 {
-  "description": "Positive solutions x to the equation x^2 + (x+71)^2 = y^2.",
+  "description": "Nonnegative solutions x to the equation x^2 + (x+71)^2 = y^2.",
   "id": "A118673",
   "mentions": [
     "A066049",
@@ -7,6 +7,8 @@
     "A076296",
     "A118120",
     "A118674",
+    "A118675",
+    "A129288",
     "A129836",
     "A129991",
     "A129992",

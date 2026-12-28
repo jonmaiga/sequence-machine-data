@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of edges in a doubly linear graph with n nodes.",
+  "description": "Maximum number of edges in a doubly linear graph with n nodes.",
   "id": "A124157",
   "mentions": [],
   "tags": [

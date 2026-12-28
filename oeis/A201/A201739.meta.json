@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that 90*n + 29 is prime.",
+  "description": "Numbers k such that 90*k + 29 is prime.",
   "id": "A201739",
   "mentions": [
     "A142327",

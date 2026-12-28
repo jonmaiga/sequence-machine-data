@@ -4,6 +4,8 @@
   "mentions": [
     "A000016",
     "A000041",
+    "A008284",
+    "A026820",
     "A065795",
     "A067538",
     "A238478",
@@ -19,11 +21,12 @@
   "tags": [
     "easy",
     "formulas",
+    "look",
     "nonn"
   ],
   "terms": {
     "offset": 1,
     "size": 58,
-    "source": "joeis"
+    "source": "oeis-bfile"
   }
 }

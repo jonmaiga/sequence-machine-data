@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that n - 2^k is a prime or 1 for all k satisfying 0 < k, 2^k < n.",
+  "description": "Numbers m such that m - 2^k is a prime or 1 for all k satisfying 0 < k, 2^k < m.",
   "id": "A067526",
   "mentions": [
     "A039669"

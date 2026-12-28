@@ -11,11 +11,12 @@
   ],
   "tags": [
     "formulas",
-    "nonn"
+    "nonn",
+    "tabl"
   ],
   "terms": {
     "offset": 1,
     "size": 84,
-    "source": "oeis-bfile"
+    "source": "joeis"
   }
 }

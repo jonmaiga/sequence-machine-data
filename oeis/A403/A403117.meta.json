@@ -1,0 +1,20 @@
+{
+  "description": "a(n) is the smallest highly factorable number (A033833) which is divisible by prime(n).",
+  "id": "A403117",
+  "mentions": [
+    "A000005",
+    "A001055",
+    "A025487",
+    "A033833"
+  ],
+  "tags": [
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 7,
+    "source": "oeis-entry"
+  }
+}

@@ -2,7 +2,8 @@
   "description": "Maximal sum of inverse squares of the singular values of symmetric anti-Hadamard matrices of order n.",
   "id": "A005312",
   "mentions": [
-    "A005313"
+    "A005313",
+    "A351984"
   ],
   "tags": [
     "hard",
@@ -11,7 +12,7 @@
   ],
   "terms": {
     "offset": 1,
-    "size": 7,
+    "size": 10,
     "source": "oeis-entry"
   }
 }

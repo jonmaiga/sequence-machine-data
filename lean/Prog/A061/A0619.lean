@@ -22,13 +22,11 @@ import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
-import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C033
-import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
@@ -50,7 +48,7 @@ import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C008
 import Seq.B001.C009
-import Seq.B001.C013
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C003
@@ -61,6 +59,7 @@ import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C004
+import Seq.B003.C006
 import Seq.B004.C000
 import Seq.B004.C002
 import Seq.B005.C000
@@ -658,21 +657,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A061901.P1161757032930797427
-
-/-! ## A061901.P5640518801497282200
-
-`A347627(A123895(n))`
--/
-
-namespace A061901.P5640518801497282200
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A347627 (A123895 n).toNat
-
-end
-
-end A061901.P5640518801497282200
 
 /-! ## A061901.P15568348046836571331
 
@@ -1617,6 +1601,27 @@ end
 
 end A061909.P4904047481134491970
 
+/-! ## A061909.P15111190658252109085
+
+`eq[n², A169908(n)]`
+-/
+
+namespace A061909.P15111190658252109085
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n ^ 2
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A169908 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n
+
+end
+
+end A061909.P15111190658252109085
+
 /-! ## A061909.P7654303560643677122
 
 `lt[A069912(n), char[A007094(n)]]`
@@ -2401,6 +2406,27 @@ end
 
 end A061917.P779227623692411388
 
+/-! ## A061917.P9437331755989205657
+
+`lt[A338827(A004086(n)), A165074(n)]`
+-/
+
+namespace A061917.P9437331755989205657
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A338827 (A004086 n).toNat
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A165074 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
+
+end
+
+end A061917.P9437331755989205657
+
 /-! ## A061917.P7870957555327306618
 
 `lt[A338827(A004086(n)), A176895(n)]`
@@ -2464,27 +2490,6 @@ end
 
 end A061917.P12672178140171561657
 
-/-! ## A061917.P8950059815861382668
-
-`lt[A338827(A004086(n)), A165093(n)]`
--/
-
-namespace A061917.P8950059815861382668
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A338827 (A004086 n).toNat
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A165093 n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
-
-end
-
-end A061917.P8950059815861382668
-
 /-! ## A061917.P18100037289072501094
 
 `eq[1, A061674(n)]`
@@ -2505,27 +2510,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A061917.P18100037289072501094
-
-/-! ## A061917.P9437331755989205657
-
-`lt[A338827(A004086(n)), A165074(n)]`
--/
-
-namespace A061917.P9437331755989205657
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A338827 (A004086 n).toNat
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A165074 n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
-
-end
-
-end A061917.P9437331755989205657
 
 /-! ## A061917.P7503632881003466815
 
@@ -2613,24 +2597,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A061920.P14934867541552193462
-
-/-! ## A061920.P17933712577171342877
-
-`∑[dr(A317081(A000927(n+1)))]`
--/
-
-namespace A061920.P17933712577171342877
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.digitalRoot (A317081 (A000927 (n + 1)).toNat)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A061920.P17933712577171342877
 
 /-! ## A061920.P8933301522893083286
 
@@ -3513,21 +3479,6 @@ end
 
 end A061926.P17516049228231861875
 
-/-! ## A061926.P9545614664692139371
-
-`A357705(A118349(n+1))`
--/
-
-namespace A061926.P9545614664692139371
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A357705 (A118349 (n + 1)).toNat
-
-end
-
-end A061926.P9545614664692139371
-
 /-! ## A061926.P9985410928433369762
 
 `A257992(A066119(n+1))`
@@ -3557,6 +3508,36 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A061926.P14107724147906886185
+
+/-! ## A061926.P15656346059472917509
+
+`A117479(A384718(n+1))`
+-/
+
+namespace A061926.P15656346059472917509
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A117479 (A384718 (n + 1)).toNat
+
+end
+
+end A061926.P15656346059472917509
+
+/-! ## A061926.P7544473227165491548
+
+`A378985(A221125(n+1))`
+-/
+
+namespace A061926.P7544473227165491548
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A378985 (A221125 (n + 1)).toNat
+
+end
+
+end A061926.P7544473227165491548
 
 /-!
 # A061927: a(n) = n*(n+1)*(2*n+1)*(n^2+n+3)/30.
@@ -4620,21 +4601,6 @@ end A061930.P16620932190850285159
 The programs for A061931, there is no canonical definition to state claims against.
 -/
 
-/-! ## A061931.P8309236464446639434
-
-`or(2*n+1, A130575(A103529(n+1)))`
--/
-
-namespace A061931.P8309236464446639434
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (2 * n + 1 : ℤ) (A130575 (A103529 (n + 1)).toNat)
-
-end
-
-end A061931.P8309236464446639434
-
 /-! ## A061931.P13947295110247300908
 
 `or(A000009(n), A124132(A239453(n)))`
@@ -4651,7 +4617,7 @@ end
 end A061931.P13947295110247300908
 
 /-!
-# A061932: Numbers n such that n divides the (right) concatenation of all numbers <= n written in base 3 (most significant digit on right, least significant zeros not written).
+# A061932: Numbers k such that k divides the (right) concatenation of all numbers <= k written in base 3 (most significant digit on right, least significant zeros not written).
 
 The programs for A061932, there is no canonical definition to state claims against.
 -/
@@ -4672,7 +4638,7 @@ end
 end A061932.P17022078340839541829
 
 /-!
-# A061933: Numbers n such that n divides the (right) concatenation of all numbers <= n written in base 4 (most significant digit on right, least significant zeros not written).
+# A061933: Numbers k such that k divides the (right) concatenation of all numbers <= k written in base 4 (most significant digit on right, least significant zeros not written).
 
 The programs for A061933, there is no canonical definition to state claims against.
 -/
@@ -4738,7 +4704,7 @@ end
 end A061933.P16093755676707563771
 
 /-!
-# A061938: Numbers n such that n divides the (right) concatenation of all numbers <= n written in base 9 (most significant digit on right).
+# A061938: Numbers k such that k divides the (right) concatenation of all numbers <= k written in base 9 (most significant digit on right).
 
 The programs for A061938, there is no canonical definition to state claims against.
 -/
@@ -4762,7 +4728,7 @@ end
 end A061938.P3553377900769035723
 
 /-!
-# A061939: Numbers n such that n divides the (right) concatenation of all numbers <= n written in base 10 (most significant digit on right).
+# A061939: Numbers k such that k divides the (right) concatenation of all numbers <= k written in base 10 (most significant digit on right).
 
 The programs for A061939, there is no canonical definition to state claims against.
 -/
@@ -5017,7 +4983,7 @@ end
 end A061968.P6262606375049465505
 
 /-!
-# A061974: Numbers n such that n divides the (left) concatenation of all numbers <= n written in base 21 (most significant digit on right).
+# A061974: Numbers k such that k divides the (left) concatenation of all numbers <= k written in base 21 (most significant digit on right).
 
 The programs for A061974, there is no canonical definition to state claims against.
 -/
@@ -5041,7 +5007,7 @@ end
 end A061974.P13476760905922676897
 
 /-!
-# A061976: Numbers n such that n divides the (left) concatenation of all numbers <= n written in base 23 (most significant digit on right).
+# A061976: Numbers k such that k divides the (left) concatenation of all numbers <= k written in base 23 (most significant digit on right).
 
 The programs for A061976, there is no canonical definition to state claims against.
 -/
@@ -6177,6 +6143,29 @@ theorem P5136821688072794600.correct : P5136821688072794600.Spec := by
 
 end A061982
 
+/-! ## A061982.P9882226802197690383
+
+`(A061983(n+1)-n)/3`
+-/
+
+namespace A061982.P9882226802197690383
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A061983 (n + 1) - (n : ℤ) : ℚ) / 3
+
+end
+
+end A061982.P9882226802197690383
+
+namespace A061982
+
+/-- `(A061983(n+1)-n)/3` -/
+def P9882226802197690383.Spec : Prop :=
+  ∀ n, P9882226802197690383.a n = (A061982 n : ℚ)
+
+end A061982
+
 /-!
 # A061983: a(n) = 3^n - (3*n^2 + n + 2)/2.
 
@@ -6484,27 +6473,27 @@ theorem P8056404739143879037.correct : P8056404739143879037.Spec := by
 end A061983
 
 /-!
-# A061984: a(n) = 1 + a([n/2]) + a([n/3]) with a(0) = 0.
+# A061984: a(n) = 1 + a(floor(n/2)) + a(floor(n/3)) with a(0) = 0.
 
-The programs for A061984, the canonical program `A061984.P13230106018589773693` is in `Seq.B000.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A061984 has offset 0).
+The programs for A061984, the canonical program `A061984.P4448979974447375768` is in `Seq.B000.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A061984 has offset 0).
 
-The definition of A061984 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A061984 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `1+a(floor(n/2))+a(floor(n/3))` (program `A061984.P4448979974447375768`, by `A061984.P4448979974447375768.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
-/-! ## A061984.P13230106018589773693
+/-! ## A061984.P4448979974447375768
 
-`a(floor(n/2))+a(floor(n/3))+1` with `a(0)=0`
+`1+a(floor(n/2))+a(floor(n/3))` with `a(0)=0`
 
 The canonical program, it is in `Seq.B000.C012`.
 -/
 
 namespace A061984
 
-/-- `a(floor(n/2))+a(floor(n/3))+1` -/
-def P13230106018589773693.Spec : Prop :=
-  ∀ n, (P13230106018589773693.a n : ℤ) = A061984 n
+/-- `1+a(floor(n/2))+a(floor(n/3))` -/
+def P4448979974447375768.Spec : Prop :=
+  ∀ n, (P4448979974447375768.a n : ℤ) = A061984 n
 
-theorem P13230106018589773693.correct : P13230106018589773693.Spec := by
+theorem P4448979974447375768.correct : P4448979974447375768.Spec := by
   intro n
   simp only [A061984]
 
@@ -7622,6 +7611,29 @@ namespace A061990
 /-- `A053186(A272395(n))` -/
 def P15531899308757214158.Spec : Prop :=
   ∀ n, P15531899308757214158.a n = A061990 n
+
+end A061990
+
+/-! ## A061990.P4838785474654346023
+
+`A180601(A213293(n))`
+-/
+
+namespace A061990.P4838785474654346023
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A180601 (A213293 n).toNat
+
+end
+
+end A061990.P4838785474654346023
+
+namespace A061990
+
+/-- `A180601(A213293(n))` -/
+def P4838785474654346023.Spec : Prop :=
+  ∀ n, P4838785474654346023.a n = A061990 n
 
 end A061990
 

@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that (17^n + 16^n)/33 is prime.",
+  "description": "Numbers k such that (17^k + 16^k)/33 is prime.",
   "id": "A228573",
   "mentions": [
     "A221637",

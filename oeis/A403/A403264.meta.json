@@ -1,0 +1,19 @@
+{
+  "description": "Primes p in the odd Ulam spiral such that the numbers at the four diagonal positions around p are also prime.",
+  "id": "A403264",
+  "mentions": [
+    "A016754",
+    "A215470",
+    "A341542",
+    "A383596",
+    "A396052"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 35,
+    "source": "joeis"
+  }
+}

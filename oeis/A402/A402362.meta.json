@@ -1,0 +1,15 @@
+{
+  "description": "Indices at which psi(x) - x reaches new record values, starting at x = 2, where psi(x) = Sum_{p^k <= x} log p is the 2nd Chebyshev or cumulative von Mangoldt function log(A014963).",
+  "id": "A402362",
+  "mentions": [
+    "A014963"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 51,
+    "source": "oeis-entry"
+  }
+}

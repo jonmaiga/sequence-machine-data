@@ -1,0 +1,22 @@
+{
+  "description": "Number of labeled forests on 4*n vertices in which the trees of sizes occurring with even multiplicity and those of sizes occurring with odd multiplicity contain equal numbers of vertices.",
+  "id": "A403171",
+  "mentions": [
+    "A000272",
+    "A001858",
+    "A401774",
+    "A403115",
+    "A403166",
+    "A403169",
+    "A403170"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 11,
+    "source": "oeis-entry"
+  }
+}

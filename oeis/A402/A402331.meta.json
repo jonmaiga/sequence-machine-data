@@ -1,0 +1,25 @@
+{
+  "description": "A(n,k) is the total number of k-tuples of Dyck paths of semilength n summed over all sets of paths that touch the x-axis at the same points; square array A(n,k), n>=0, k>=0, read by antidiagonals.",
+  "id": "A402331",
+  "mentions": [
+    "A000012",
+    "A000108",
+    "A007395",
+    "A011782",
+    "A027336",
+    "A062709",
+    "A391955",
+    "A403679",
+    "A403992"
+  ],
+  "tags": [
+    "formulas",
+    "nonn",
+    "tabl"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 66,
+    "source": "oeis-bfile"
+  }
+}

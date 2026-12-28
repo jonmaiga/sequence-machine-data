@@ -1,0 +1,17 @@
+{
+  "description": "Numbers k such that A349607(k+1) < A349607(k).",
+  "id": "A403004",
+  "mentions": [
+    "A000005",
+    "A004394",
+    "A349607"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 52,
+    "source": "oeis-bfile"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "description": "The number of non-isomorphic n-node graphs with the maximal number of edges, and containing no three-cycles or four-cycles.",
+  "description": "The number of non-isomorphic n-node graphs with the maximum number of edges, and containing no three-cycles or four-cycles.",
   "id": "A159847",
   "mentions": [
     "A006856"

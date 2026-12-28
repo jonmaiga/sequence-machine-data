@@ -12,7 +12,6 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
-import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
@@ -21,12 +20,14 @@ import Seq.B000.C020
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C026
+import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
+import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C033
 import Seq.B000.C034
-import Seq.B000.C035
+import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C040
@@ -43,7 +44,6 @@ import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
-import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
@@ -91,7 +91,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -415,26 +414,41 @@ end
 
 end A287904.P12216103736903281250
 
+/-! ## A287904.P10015013497739269439
+
+`A154443(A287946(n))`
+-/
+
+namespace A287904.P10015013497739269439
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A154443 (A287946 n).toNat
+
+end
+
+end A287904.P10015013497739269439
+
 /-!
 # A287905: Decimal representation of the diagonal from the origin to the corner of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 371", based on the 5-celled von Neumann neighborhood.
 
 The programs for A287905, there is no canonical definition to state claims against.
 -/
 
-/-! ## A287905.P17434210264728380816
+/-! ## A287905.P6014329003897487094
 
-`A359897(A185647(n+1))`
+`A065668(A287947(n))`
 -/
 
-namespace A287905.P17434210264728380816
+namespace A287905.P6014329003897487094
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A359897 (A185647 (n + 1)).toNat
+  A065668 (A287947 n).toNat
 
 end
 
-end A287905.P17434210264728380816
+end A287905.P6014329003897487094
 
 /-!
 # A287906: Binary representation of the diagonal from the corner to the origin of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 374", based on the 5-celled von Neumann neighborhood.
@@ -727,21 +741,6 @@ end
 
 end A287912.P8636052622467889347
 
-/-! ## A287912.P15176558971892826893
-
-`A288648(n)+A101030(A344110(n))`
--/
-
-namespace A287912.P15176558971892826893
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A288648 n + A101030 (A344110 n).toNat
-
-end
-
-end A287912.P15176558971892826893
-
 /-! ## A287912.P12016568968514092567
 
 `or(A285797(A287789(n)), A285827(n))`
@@ -762,21 +761,6 @@ end A287912.P12016568968514092567
 
 The programs for A287913, there is no canonical definition to state claims against.
 -/
-
-/-! ## A287913.P10846647992570950815
-
-`or(A051049(n), A250248(A287789(n)))`
--/
-
-namespace A287913.P10846647992570950815
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (A051049 n) (A250248 (A287789 n).toNat)
-
-end
-
-end A287913.P10846647992570950815
 
 /-! ## A287913.P5689538548668563257
 
@@ -925,24 +909,6 @@ end A287914.P5142784857444905307
 The programs for A287917, there is no canonical definition to state claims against.
 -/
 
-/-! ## A287917.P9355377118931976861
-
-`A095734(p?[xor(2, A073291(n))])`
--/
-
-namespace A287917.P9355377118931976861
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.xor 2 (A073291 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A095734 (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)).toNat
-
-end
-
-end A287917.P9355377118931976861
-
 /-! ## A287917.P287215387418271124
 
 `A336691(∑[A057661(n+1)²])`
@@ -1005,6 +971,21 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A287917.P1974208006948928124
+
+/-! ## A287917.P1953561935457901303
+
+`A353854(A301597(n))`
+-/
+
+namespace A287917.P1953561935457901303
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A353854 (A301597 n).toNat
+
+end
+
+end A287917.P1953561935457901303
 
 /-!
 # A287918: Union of nonprime 1 <= t <= m for m in A036913, with gcd(t,m) = 1.
@@ -3202,21 +3183,6 @@ end
 
 end A287946.P6713894436125708188
 
-/-! ## A287946.P2784395203640396324
-
-`or(A135282(A147220(n+1)), A287904(n))`
--/
-
-namespace A287946.P2784395203640396324
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (A135282 (A147220 (n + 1)).toNat) (A287904 n)
-
-end
-
-end A287946.P2784395203640396324
-
 /-! ## A287946.P12453587493502892981
 
 `or(A024155(A061978(n+1)), A287904(n))`
@@ -4893,6 +4859,21 @@ end
 
 end A287974.P14482898080498477946
 
+/-! ## A287974.P8258930581466686160
+
+`A052410(A291825(n))`
+-/
+
+namespace A287974.P8258930581466686160
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A052410 (A291825 n).toNat
+
+end
+
+end A287974.P8258930581466686160
+
 /-!
 # A287975: Binary representation of the diagonal from the corner to the origin of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 389", based on the 5-celled von Neumann neighborhood.
 
@@ -5671,7 +5652,7 @@ end
 end A287996.P16871891524506395777
 
 /-!
-# A287997: Expansion of 1/((1-x)(1-x^3)(1-x^5) ... (1-x^13)).
+# A287997: Expansion of 1/((1-x)*(1-x^3)*(1-x^5)*...*(1-x^13)).
 
 The programs for A287997, there is no canonical definition to state claims against.
 -/

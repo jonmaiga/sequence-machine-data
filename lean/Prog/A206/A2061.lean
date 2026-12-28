@@ -7,19 +7,17 @@ import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C010
 import Seq.B000.C011
-import Seq.B000.C015
+import Seq.B000.C017
 import Seq.B000.C020
 import Seq.B000.C023
-import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C029
-import Seq.B000.C030
 import Seq.B000.C031
-import Seq.B000.C032
+import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C038
-import Seq.B000.C039
 import Seq.B000.C040
+import Seq.B000.C041
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C004
@@ -37,10 +35,10 @@ import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C005
-import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
+import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
@@ -71,20 +69,50 @@ set_option linter.unreachableTactic false
 The programs for A206100, there is no canonical definition to state claims against.
 -/
 
-/-! ## A206100.P14180333234366921985
+/-! ## A206100.P10763575280841323797
 
-`A167520(A079289(n))`
+`A178940(A002998(n))`
 -/
 
-namespace A206100.P14180333234366921985
+namespace A206100.P10763575280841323797
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A167520 (A079289 n).toNat
+  A178940 (A002998 n).toNat
 
 end
 
-end A206100.P14180333234366921985
+end A206100.P10763575280841323797
+
+/-! ## A206100.P3630931524216826621
+
+`A216455(A178940(n))`
+-/
+
+namespace A206100.P3630931524216826621
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A216455 (A178940 n).toNat
+
+end
+
+end A206100.P3630931524216826621
+
+/-! ## A206100.P5153389596615472698
+
+`A072088(A178940(n))`
+-/
+
+namespace A206100.P5153389596615472698
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A072088 (A178940 n).toNat
+
+end
+
+end A206100.P5153389596615472698
 
 /-! ## A206100.P3800646324842443959
 
@@ -115,21 +143,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A206100.P7582886352139724136
-
-/-! ## A206100.P12298454335590121615
-
-`A232753(A151261(n))`
--/
-
-namespace A206100.P12298454335590121615
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A232753 (A151261 n).toNat
-
-end
-
-end A206100.P12298454335590121615
 
 /-!
 # A206101: Number of (n+1) X (n+1) 0..3 arrays with the number of clockwise edge increases in 2 X 2 subblocks nondecreasing, and counterclockwise edge increases nonincreasing, rightwards and downwards.
@@ -325,24 +338,6 @@ def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
 end
 
 end A206103.P17458257582929033991
-
-/-! ## A206103.P17070800426850868388
-
-`record[A206109(A198453(n+1))]`
--/
-
-namespace A206103.P17070800426850868388
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A206109 (A198453 (n + 1)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A206103.P17070800426850868388
 
 /-!
 # A206104: Number of (n+1) X 4 0..3 arrays with the number of clockwise edge increases in 2 X 2 subblocks nondecreasing, and counterclockwise edge increases nonincreasing, rightwards and downwards.
@@ -1816,21 +1811,6 @@ end
 
 end A206138.P9332287316933825518
 
-/-! ## A206138.P10649898091124994294
-
-`A126796(n)+A115861(A298730(n))`
--/
-
-namespace A206138.P10649898091124994294
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A126796 n + A115861 (A298730 n).toNat
-
-end
-
-end A206138.P10649898091124994294
-
 /-!
 # A206139: G.f.: A(x) = Sum_{n>=0} x^(n*(n+1)/2) / Product_{k=1..n} (1-x^k)^(n-k+1).
 
@@ -1902,21 +1882,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A206141.P4670920279833765514
-
-/-! ## A206141.P1151420596722435382
-
-`A305052(A176643(n))+A305049(n)`
--/
-
-namespace A206141.P1151420596722435382
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A305052 (A176643 n).toNat + A305049 n
-
-end
-
-end A206141.P1151420596722435382
 
 /-! ## A206141.P14521346734122155430
 
@@ -2747,20 +2712,20 @@ end A206152
 The programs for A206153, there is no canonical definition to state claims against.
 -/
 
-/-! ## A206153.P12937426683630839467
+/-! ## A206153.P3191191908109686628
 
-`A211861((n^3+n)/2)+n`
+`A181807(A092880(n))`
 -/
 
-namespace A206153.P12937426683630839467
+namespace A206153.P3191191908109686628
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A211861 (SequenceMachineLib.roundAway ((n ^ 3 + n : ℚ) / 2)).toNat + (n : ℤ)
+  A181807 (A092880 n).toNat
 
 end
 
-end A206153.P12937426683630839467
+end A206153.P3191191908109686628
 
 /-!
 # A206154: a(n) = Sum_{k=0..n} binomial(n,k)^(k+2).
@@ -2788,27 +2753,6 @@ theorem P10004109561649497429.correct : P10004109561649497429.Spec := by
   simp only [A206154]
 
 end A206154
-
-/-!
-# A206155: G.f.: exp( Sum_{n>=1} A206156(n)*x^n/n ), where A206156(n) = Sum_{k=0..n} binomial(n,k)^(2*k).
-
-The programs for A206155, there is no canonical definition to state claims against.
--/
-
-/-! ## A206155.P13823100535345315650
-
-`A371794(A090977(n))`
--/
-
-namespace A206155.P13823100535345315650
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A371794 (A090977 n).toNat
-
-end
-
-end A206155.P13823100535345315650
 
 /-!
 # A206156: a(n) = Sum_{k=0..n} binomial(n,k)^(2*k).

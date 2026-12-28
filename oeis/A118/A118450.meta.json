@@ -2,16 +2,18 @@
   "description": "Number of rooted n-edge one-vertex one-face maps on a non-orientable surface (of genus n).",
   "id": "A118450",
   "mentions": [
+    "A001147",
     "A035319",
-    "A267180"
+    "A267180",
+    "A347951"
   ],
   "tags": [
-    "more",
+    "formulas",
     "nonn"
   ],
   "terms": {
     "offset": 1,
-    "size": 8,
-    "source": "oeis-entry"
+    "size": 19,
+    "source": "oeis-bfile"
   }
 }

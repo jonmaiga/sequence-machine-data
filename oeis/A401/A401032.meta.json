@@ -1,0 +1,18 @@
+{
+  "description": "The smallest integer k greater than n such that c(k) is divisible by c(n), where c(n) is A000422(n), formed by concatenating n, n-1, n-2, ..., 3, 2, 1.",
+  "id": "A401032",
+  "mentions": [
+    "A000422",
+    "A400666"
+  ],
+  "tags": [
+    "base",
+    "hard",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 19,
+    "source": "oeis-entry"
+  }
+}

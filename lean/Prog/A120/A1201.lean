@@ -13,29 +13,29 @@ import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
+import Seq.B000.C013
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
-import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C026
-import Seq.B000.C028
+import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C036
-import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C042
 import Seq.B000.C045
-import Seq.B000.C046
 import Seq.B000.C047
-import Seq.B000.C051
+import Seq.B000.C048
+import Seq.B000.C052
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -2632,24 +2632,6 @@ end
 
 end A120116.P13338906639270148293
 
-/-! ## A120116.P3964251049919949272
-
-`record[gcd(A001694(2*n+5), A319073(n+1))]`
--/
-
-namespace A120116.P3964251049919949272
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (A001694 (2 * n + 5)) (A319073 (n + 1))
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A120116.P3964251049919949272
-
 /-! ## A120116.P12932254506106835388
 
 `A281624(A281624(n+1)+A277193(n))`
@@ -3151,6 +3133,39 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A120125.P3812979491338596744
+
+/-! ## A120125.P210086358812201417
+
+`fo[A120126(n)]`
+-/
+
+namespace A120125.P210086358812201417
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A120126 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = (n : ℤ)) 0
+
+end
+
+end A120125.P210086358812201417
+
+/-! ## A120125.P5918543264948637524
+
+`A072088(A095204(n))`
+-/
+
+namespace A120125.P5918543264948637524
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A072088 (A095204 n).toNat
+
+end
+
+end A120125.P5918543264948637524
 
 /-!
 # A120126: Index of first occurrence of n in A120125, or 0 if not present.
@@ -14146,29 +14161,6 @@ def P2224630589589808147.Spec : Prop :=
 
 end A120197
 
-/-! ## A120197.P449484723047300140
-
-`A000194(A370592(3*n+1)+A000404(2*n+5))`
--/
-
-namespace A120197.P449484723047300140
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000194 (A370592 (3 * n + 1) + A000404 (2 * n + 5)).toNat
-
-end
-
-end A120197.P449484723047300140
-
-namespace A120197
-
-/-- `A000194(A370592(3*n+1)+A000404(2*n+5))` -/
-def P449484723047300140.Spec : Prop :=
-  ∀ n, P449484723047300140.a n = A120197 (n + 1)
-
-end A120197
-
 /-!
 # A120198: a(1)=5; a(n)=floor((44+sum(a(1) to a(n-1)))/8).
 
@@ -14282,21 +14274,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A120199.P14932772992976518169
-
-/-! ## A120199.P5257846400457002617
-
-`A316843(A211856(2*(n+1)))+5`
--/
-
-namespace A120199.P5257846400457002617
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A316843 (A211856 (2 * (n + 1))).toNat + 5
-
-end
-
-end A120199.P5257846400457002617
 
 /-! ## A120199.P6589179392030224684
 

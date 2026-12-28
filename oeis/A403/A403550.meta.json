@@ -1,0 +1,24 @@
+{
+  "description": "Expansion of (Sum_{k>=0} binomial(2*k,k)^10 * x^k)^(1/2).",
+  "id": "A403550",
+  "mentions": [
+    "A004981",
+    "A089624",
+    "A127776",
+    "A403545",
+    "A403546",
+    "A403547",
+    "A403548",
+    "A403549",
+    "A403551"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 11,
+    "source": "joeis"
+  }
+}

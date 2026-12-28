@@ -1,5 +1,5 @@
 {
-  "description": "Minimal determinant of an n X n symmetric Toeplitz matrix using the integers 1 to n.",
+  "description": "Minimum determinant of an n X n symmetric Toeplitz matrix using the integers 1 to n.",
   "id": "A350953",
   "mentions": [
     "A307887",
@@ -14,7 +14,7 @@
   ],
   "terms": {
     "offset": 0,
-    "size": 13,
+    "size": 16,
     "source": "oeis-entry"
   }
 }

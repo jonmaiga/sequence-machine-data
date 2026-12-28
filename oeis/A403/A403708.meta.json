@@ -1,0 +1,25 @@
+{
+  "description": "Numbers k such that sigma_{-3}(k) > sigma_{-3}(m) for all m < k, where sigma_{-3}(k) is the sum of the inverse cubes of the divisors of k.",
+  "id": "A403708",
+  "mentions": [
+    "A001158",
+    "A002117",
+    "A002182",
+    "A004394",
+    "A095848",
+    "A208767",
+    "A403709",
+    "A403710",
+    "A403711",
+    "A403712"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 38,
+    "source": "oeis-bfile"
+  }
+}

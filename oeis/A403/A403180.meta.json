@@ -1,0 +1,18 @@
+{
+  "description": "Number of partitions of [n] into alternating lists of length 1 or even length.",
+  "id": "A403180",
+  "mentions": [
+    "A000111",
+    "A000364",
+    "A403178"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 25,
+    "source": "oeis-bfile"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "description": "a(n) = min_{B subset of {2*n+1, ..., 4*n-1}} (|B| + max{|C| : C subset of {n+1, ..., 2*n-1}, c1 + c2 not in B for all distinct c1, c2 in C}).",
+  "id": "A401830",
+  "mentions": [],
+  "tags": [
+    "formulas",
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 40,
+    "source": "oeis-entry"
+  }
+}

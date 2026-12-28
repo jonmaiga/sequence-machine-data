@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of points that can be placed on a triangular grid of side n so that there is no pair of adjacent points.",
+  "description": "Maximum number of points that can be placed on a triangular grid of side n so that there is no pair of adjacent points.",
   "id": "A239438",
   "mentions": [
     "A007997",

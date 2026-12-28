@@ -15,6 +15,7 @@ import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
+import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C018
 import Seq.B000.C019
@@ -22,7 +23,6 @@ import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
-import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
@@ -30,6 +30,7 @@ import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
+import Seq.B000.C035
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
@@ -37,11 +38,10 @@ import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C045
-import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
-import Seq.B001.C003
 import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C009
@@ -81,6 +81,7 @@ import Seq.Opaque.C001
 import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
+import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
@@ -1951,7 +1952,7 @@ def P5528502625243726455.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P5528502625243726455.correct : P5528502625243726455.Spec := by
-  sequence_tactic Tactics.unfold_references [A207620] [A207620.P5528502625243726455.a, A207620.P8400348042117848326.a] [A061885, A061885.P4567764245783084005.a, A085478, A085478.P11759972136797087667.a, A102426, A102426.P776678391830445668.a, A207606, A207606.P2309420890397332701.a, A207607, A207607.P17994554777475316426.a, A258993, A258993.P8890602103032291010.a, A000007, A000007.P6599383543502402472.a, A057944, A057944.P16851463738746886639.a, A098925, A098925.P12998610641323261996.a, A000217, A000217.P10269402890581615239.a, A003056, A003056.P5318256527314048597.a, A092865, A092865.P9800871042429563602.a, A007318, A007318.P11755526479805562006.a, A033999, A033999.P17703899380244199787.a, A091995, A091995.P16558306300262697301.a, A322832, A322832.P4257575422464920388.a] {features := ["choose", "sqrt"]}
+  sequence_tactic Tactics.unfold_references [A207620] [A207620.P5528502625243726455.a, A207620.P8400348042117848326.a] [A061885, A061885.P4567764245783084005.a, A085478, A085478.P11759972136797087667.a, A102426, A102426.P776678391830445668.a, A207606, A207606.P2309420890397332701.a, A207607, A207607.P17994554777475316426.a, A258993, A258993.P8890602103032291010.a, A000007, A000007.P6599383543502402472.a, A057944, A057944.P16851463738746886639.a, A098925, A098925.P12998610641323261996.a, A000217, A000217.P10269402890581615239.a, A003056, A003056.P5318256527314048597.a, A092865, A092865.P9800871042429563602.a, A007318, A007318.P11755526479805562006.a, A033999, A033999.P17703899380244199787.a, A091995, A091995.P16558306300262697301.a, A322832, A322832.P14969581339340410687.a] {features := ["choose", "sqrt"]}
 
 end A207620
 
@@ -4536,24 +4537,6 @@ end A207641.P6855689743537011888
 The programs for A207644, there is no canonical definition to state claims against.
 -/
 
-/-! ## A207644.P7401160245409679874
-
-`A002635(A182634(∑[n])+2)`
--/
-
-namespace A207644.P7401160245409679874
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A002635 (A182634 (∑ j ∈ Finset.range (n + 1), f1 j) + 2).toNat
-
-end
-
-end A207644.P7401160245409679874
-
 /-! ## A207644.P11894202160351474890
 
 `A067595(A234042(n)+A000108(n))`
@@ -4932,6 +4915,21 @@ end
 
 end A207652.P460256648607471836
 
+/-! ## A207652.P3896944999326031133
+
+`A091309(A352853(n+1))`
+-/
+
+namespace A207652.P3896944999326031133
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A091309 (A352853 (n + 1)).toNat
+
+end
+
+end A207652.P3896944999326031133
+
 /-!
 # A207653: G.f.: Sum_{n>=0} Product_{k=1..n} (1 - (1-x)^(2*k-1))/(1 - x^(2*k-1)).
 
@@ -5298,6 +5296,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A207661.P2295734781700287783
+
+/-! ## A207661.P12876970741661619148
+
+`A207774(A077168(n))`
+-/
+
+namespace A207661.P12876970741661619148
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A207774 (A077168 n).toNat
+
+end
+
+end A207661.P12876970741661619148
 
 /-!
 # A207662: Number of 4Xn 0..1 arrays avoiding 0 0 0 and 1 1 1 horizontally and 0 0 1 and 1 0 0 vertically.
@@ -5675,6 +5688,25 @@ end A207669.P6601624683402337706
 The programs for A207670, there is no canonical definition to state claims against.
 -/
 
+/-! ## A207670.P5077144490439468203
+
+`comp[A207669(1+n)-1]+1`
+-/
+
+namespace A207670.P5077144490439468203
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A207669 (1 + n) - 1
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n + 1
+
+end
+
+end A207670.P5077144490439468203
+
 /-! ## A207670.P1757173707578426063
 
 `comp[n*char[A207669(n+1)]]`
@@ -5697,25 +5729,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A207670.P1757173707578426063
-
-/-! ## A207670.P5077144490439468203
-
-`comp[A207669(1+n)-1]+1`
--/
-
-namespace A207670.P5077144490439468203
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A207669 (1 + n) - 1
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n + 1
-
-end
-
-end A207670.P5077144490439468203
 
 /-! ## A207670.P17221355347698288378
 
@@ -6356,28 +6369,6 @@ end
 
 end A207675.P92380414387464293
 
-/-! ## A207675.P3650091655272838182
-
-`∩[A177733(n+1), A379313(n+1)]`
--/
-
-namespace A207675.P3650091655272838182
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A177733 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A379313 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A207675.P3650091655272838182
-
 /-! ## A207675.P10189329742816942728
 
 `∩[A140509(n+1), A177733(n+1)]`
@@ -6399,6 +6390,21 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A207675.P10189329742816942728
+
+/-! ## A207675.P13265231229961905807
+
+`A177733(A062399(n+1))`
+-/
+
+namespace A207675.P13265231229961905807
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A177733 (A062399 (n + 1)).toNat
+
+end
+
+end A207675.P13265231229961905807
 
 /-!
 # A207676: Nonlinearities of 3-variable Boolean functions ordered lexicographically.
@@ -6695,21 +6701,6 @@ end
 
 end A207682.P744662773727776566
 
-/-! ## A207682.P15729739706329389890
-
-`A207879(n+1)+A069517(A334584(3*(n+1)))`
--/
-
-namespace A207682.P15729739706329389890
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A207879 (n + 1) + A069517 (A334584 (3 * (n + 1))).toNat
-
-end
-
-end A207682.P15729739706329389890
-
 /-! ## A207682.P8959664928045526185
 
 `A207514(A187829(n+1))`
@@ -6724,6 +6715,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A207682.P8959664928045526185
+
+/-! ## A207682.P4304047661904631491
+
+`A207514(A077168(n))`
+-/
+
+namespace A207682.P4304047661904631491
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A207514 (A077168 n).toNat
+
+end
+
+end A207682.P4304047661904631491
 
 /-!
 # A207683: Number of 3 X n 0..1 arrays avoiding 0 0 0 and 1 0 1 horizontally and 0 0 1 and 1 1 1 vertically.
@@ -7370,6 +7376,36 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A207693.P13495861188746647178
+
+/-! ## A207693.P4517918422238660083
+
+`A209224(A187829(n+1))`
+-/
+
+namespace A207693.P4517918422238660083
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A209224 (A187829 (n + 1)).toNat
+
+end
+
+end A207693.P4517918422238660083
+
+/-! ## A207693.P14137022574803061731
+
+`A209224(A077168(n))`
+-/
+
+namespace A207693.P14137022574803061731
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A209224 (A077168 n).toNat
+
+end
+
+end A207693.P14137022574803061731
 
 /-!
 # A207694: Number of 3 X n 0..1 arrays avoiding 0 0 0 and 0 1 0 horizontally and 0 0 1 and 1 1 1 vertically.

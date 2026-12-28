@@ -1,5 +1,5 @@
 {
-  "description": "a(n) is the minimal absolute value of the determinant of a nonsingular n X n Hermitian Toeplitz matrix using all the integers 1, 2, ..., n and with off-diagonal elements purely imaginary.",
+  "description": "a(n) is the minimum absolute value of the determinant of a nonsingular n X n Hermitian Toeplitz matrix using all the integers 1, 2, ..., n and with off-diagonal elements purely imaginary.",
   "id": "A359618",
   "mentions": [
     "A348891",

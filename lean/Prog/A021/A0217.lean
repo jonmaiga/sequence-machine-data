@@ -5,7 +5,6 @@ import Seq.B000.C003
 import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
-import Seq.B000.C038
 import Seq.B000.C039
 import Seq.Opaque.C001
 import Tactics.Generated.keepers_merged_references

@@ -29,24 +29,22 @@ import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C031
 import Seq.B000.C033
-import Seq.B000.C037
-import Seq.B000.C039
+import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
-import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C048
-import Seq.B000.C051
+import Seq.B000.C052
 import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C005
 import Seq.B001.C008
-import Seq.B001.C010
+import Seq.B001.C011
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C004
@@ -76,8 +74,8 @@ import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
+import Seq.Opaque.C019
 import Seq.Opaque.C020
-import Seq.Opaque.C021
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
@@ -1757,6 +1755,21 @@ end
 
 end A056418.P13443905984148203693
 
+/-! ## A056418.P9817646552884097215
+
+`A004182(A056427(n+1))`
+-/
+
+namespace A056418.P9817646552884097215
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004182 (A056427 (n + 1)).toNat
+
+end
+
+end A056418.P9817646552884097215
+
 /-!
 # A056419: Number of step cyclic shifted sequences using exactly six different symbols.
 
@@ -1795,6 +1808,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A056419.P12033024558587814174
+
+/-! ## A056419.P4877471587847989929
+
+`A171181(A052769(n))`
+-/
+
+namespace A056419.P4877471587847989929
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A171181 (A052769 n).toNat
+
+end
+
+end A056419.P4877471587847989929
 
 /-!
 # A056420: Number of primitive (period n) step cyclic shifted sequences using a maximum of three different symbols.
@@ -2341,24 +2369,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A056428.P2585392273711524881
-
-/-! ## A056428.P14669933603970302588
-
-`∑{d}[n+1, A056419(#)*A352953((n+1)/#)]`
--/
-
-namespace A056428.P14669933603970302588
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f1 n), A056419 d * A352953 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (d : ℚ))).toNat
-
-end
-
-end A056428.P14669933603970302588
 
 /-!
 # A056429: Number of step cyclic shifted sequence structures using a maximum of two different symbols.
@@ -8569,6 +8579,32 @@ def P11934939422819539479.Spec : Prop :=
 
 end A056458
 
+/-! ## A056458.P17554874737020309699
+
+`A284823(∑[n+2])`
+-/
+
+namespace A056458.P17554874737020309699
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 2
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A284823 (∑ j ∈ Finset.range (n + 1), f1 j)
+
+end
+
+end A056458.P17554874737020309699
+
+namespace A056458
+
+/-- `A284823(∑[n+2])` -/
+def P17554874737020309699.Spec : Prop :=
+  ∀ n, P17554874737020309699.a n = A056458 (n + 1)
+
+end A056458
+
 /-!
 # A056459: Number of primitive (aperiodic) palindromes using a maximum of three different symbols.
 
@@ -9288,6 +9324,29 @@ def P9793802811627468950.Spec : Prop :=
 
 end A056463
 
+/-! ## A056463.P8425802342376858881
+
+`and(A056458(n+1), A153010(n))`
+-/
+
+namespace A056463.P8425802342376858881
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A056458 (n + 1)) (A153010 n)
+
+end
+
+end A056463.P8425802342376858881
+
+namespace A056463
+
+/-- `and(A056458(n+1), A153010(n))` -/
+def P8425802342376858881.Spec : Prop :=
+  ∀ n, P8425802342376858881.a n = A056463 (n + 1)
+
+end A056463
+
 /-! ## A056463.P1094457361315845476
 
 `and(A000225(n), A056458(n+1))`
@@ -9308,29 +9367,6 @@ namespace A056463
 /-- `and(A000225(n), A056458(n+1))` -/
 def P1094457361315845476.Spec : Prop :=
   ∀ n, P1094457361315845476.a n = A056463 (n + 1)
-
-end A056463
-
-/-! ## A056463.P2075910595070223339
-
-`and(A056458(n+1), A141023(n))`
--/
-
-namespace A056463.P2075910595070223339
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.land (A056458 (n + 1)) (A141023 n)
-
-end
-
-end A056463.P2075910595070223339
-
-namespace A056463
-
-/-- `and(A056458(n+1), A141023(n))` -/
-def P2075910595070223339.Spec : Prop :=
-  ∀ n, P2075910595070223339.a n = A056463 (n + 1)
 
 end A056463
 
@@ -11787,29 +11823,6 @@ namespace A056478
 /-- `A056479(n)-A056484(A233583(n+1))` -/
 def P91007786010566930.Spec : Prop :=
   ∀ n, P91007786010566930.a n = A056478 n
-
-end A056478
-
-/-! ## A056478.P18287866250625278559
-
-`A102823(A056477(n))`
--/
-
-namespace A056478.P18287866250625278559
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A102823 (A056477 n).toNat
-
-end
-
-end A056478.P18287866250625278559
-
-namespace A056478
-
-/-- `A102823(A056477(n))` -/
-def P18287866250625278559.Spec : Prop :=
-  ∀ n, P18287866250625278559.a n = A056478 n
 
 end A056478
 
@@ -15365,6 +15378,32 @@ def P17720223526261670828.Spec : Prop :=
 
 end A056493
 
+/-! ## A056493.P15897338061685973957
+
+`A284856(∑[n+2])`
+-/
+
+namespace A056493.P15897338061685973957
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 2
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A284856 (∑ j ∈ Finset.range (n + 1), f1 j)
+
+end
+
+end A056493.P15897338061685973957
+
+namespace A056493
+
+/-- `A284856(∑[n+2])` -/
+def P15897338061685973957.Spec : Prop :=
+  ∀ n, P15897338061685973957.a n = A056493 (n + 1)
+
+end A056493
+
 /-! ## A056493.P368984116188556087
 
 `A181314(n+1)+A001511(A006530(n²+2))`
@@ -15464,26 +15503,26 @@ def P16692695927640216768.Spec : Prop :=
 
 end A056494
 
-/-! ## A056494.P14360318469763450180
+/-! ## A056494.P517029648354082407
 
-`A328168(A079967(n))`
+`A290943(A047103(n+1))`
 -/
 
-namespace A056494.P14360318469763450180
+namespace A056494.P517029648354082407
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A328168 (A079967 n).toNat
+  A290943 (A047103 (n + 1)).toNat
 
 end
 
-end A056494.P14360318469763450180
+end A056494.P517029648354082407
 
 namespace A056494
 
-/-- `A328168(A079967(n))` -/
-def P14360318469763450180.Spec : Prop :=
-  ∀ n, P14360318469763450180.a n = A056494 (n + 1)
+/-- `A290943(A047103(n+1))` -/
+def P517029648354082407.Spec : Prop :=
+  ∀ n, P517029648354082407.a n = A056494 (n + 1)
 
 end A056494
 

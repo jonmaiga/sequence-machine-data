@@ -18,17 +18,15 @@ import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
-import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
-import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
+import Seq.B000.C032
 import Seq.B000.C035
-import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C041
@@ -44,8 +42,9 @@ import Seq.B001.C003
 import Seq.B001.C005
 import Seq.B001.C008
 import Seq.B001.C009
-import Seq.B001.C010
+import Seq.B001.C011
 import Seq.B001.C012
+import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -4967,21 +4966,6 @@ end A293850.P9075212949016700369
 The programs for A293854, there is no canonical definition to state claims against.
 -/
 
-/-! ## A293854.P1004296131546084500
-
-`floor(root(A336525(n+1), 3))`
--/
-
-namespace A293854.P1004296131546084500
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(A336525 (n + 1) : ℝ) ^ (1 / (3 : ℝ))⌋
-
-end
-
-end A293854.P1004296131546084500
-
 /-! ## A293854.P933428227892015758
 
 `A401118(A114507(n))`
@@ -5036,21 +5020,6 @@ end
 
 end A293855.P13402252277663690049
 
-/-! ## A293855.P12020256867897485699
-
-`floor(A135519(n+1)/A370583(3*n+1))`
--/
-
-namespace A293855.P12020256867897485699
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(A135519 (n + 1) : ℚ) / (A370583 (3 * n + 1) : ℚ)⌋
-
-end
-
-end A293855.P12020256867897485699
-
 /-! ## A293855.P5975317485451838615
 
 `A276581(A148088(n))`
@@ -5095,6 +5064,21 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A293855.P4523590920097949980
+
+/-! ## A293855.P5706989153600485648
+
+`A100617(A092566(n))`
+-/
+
+namespace A293855.P5706989153600485648
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A100617 (A092566 n).toNat
+
+end
+
+end A293855.P5706989153600485648
 
 /-!
 # A293856: Numbers k such that (32*10^k + 319)/9 is prime.
@@ -5917,21 +5901,6 @@ end A293867.P10661374771955089151
 The programs for A293868, there is no canonical definition to state claims against.
 -/
 
-/-! ## A293868.P13121991134547764437
-
-`A350356(A215930(n))+2^n`
--/
-
-namespace A293868.P13121991134547764437
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A350356 (A215930 n).toNat + (2 ^ n : ℤ)
-
-end
-
-end A293868.P13121991134547764437
-
 /-! ## A293868.P6813585622012296792
 
 `A048621(A054341(n)+A001700(n))`
@@ -6081,28 +6050,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A293871.P5375013015677471863
-
-/-! ## A293871.P2404210305418262766
-
-`∩[A171901(n+1), A366207(n+1)]`
--/
-
-namespace A293871.P2404210305418262766
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A171901 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A366207 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A293871.P2404210305418262766
 
 /-!
 # A293872: Numbers having '12' as a substring of their digits.

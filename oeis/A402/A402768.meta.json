@@ -1,0 +1,22 @@
+{
+  "description": "Sum of the numbers k in [1..n] such that gcd(n,k) is divisible by a square > 1.",
+  "id": "A402768",
+  "mentions": [
+    "A000010",
+    "A000217",
+    "A008683",
+    "A162296",
+    "A390806",
+    "A402766"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 84,
+    "source": "oeis-bfile"
+  }
+}

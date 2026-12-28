@@ -13,12 +13,10 @@ import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
-import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
-import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
@@ -29,9 +27,9 @@ import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B000.C030
-import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
+import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C038
@@ -39,7 +37,6 @@ import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C045
-import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C050
 import Seq.B001.C000
@@ -51,7 +48,6 @@ import Seq.B001.C005
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C010
-import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C001
@@ -100,7 +96,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged_references
 import Tactics.common_recurrence
 import Tactics.generating_function
@@ -1582,27 +1577,6 @@ end
 
 end A238616.P16540748771489308512
 
-/-! ## A238616.P14456305733129923060
-
-`A239223(∑[∑[A267043(n)]])`
--/
-
-namespace A238616.P14456305733129923060
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A267043 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A239223 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
-
-end
-
-end A238616.P14456305733129923060
-
 /-! ## A238616.P7467248263470850458
 
 `A238617(n+1)-A238618(n+1)`
@@ -1633,6 +1607,21 @@ end
 
 end A238616.P16067448986019589801
 
+/-! ## A238616.P4128191400353598454
+
+`A238662(n+1)+A238658(n+1)-A238620(n+1)`
+-/
+
+namespace A238616.P4128191400353598454
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A238662 (n + 1) + A238658 (n + 1) - A238620 (n + 1)
+
+end
+
+end A238616.P4128191400353598454
+
 /-! ## A238616.P13428162242304756012
 
 `A000041(n+1)-(A238619(n+1)+A238618(n+1))`
@@ -1647,6 +1636,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A238616.P13428162242304756012
+
+/-! ## A238616.P15953762766783009983
+
+`A238619(n+1)+A238617(n+1)-A238620(n+1)`
+-/
+
+namespace A238616.P15953762766783009983
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A238619 (n + 1) + A238617 (n + 1) - A238620 (n + 1)
+
+end
+
+end A238616.P15953762766783009983
+
+/-! ## A238616.P14456305733129923060
+
+`A239223(∑[∑[A267043(n)]])`
+-/
+
+namespace A238616.P14456305733129923060
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A267043 n
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f2 j
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A239223 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
+
+end
+
+end A238616.P14456305733129923060
 
 /-!
 # A238617: Number of partitions of n having standard deviation σ <= 1.
@@ -1668,6 +1693,51 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A238617.P17572959956391782706
+
+/-! ## A238617.P8004874990543475500
+
+`A238618(n+1)+A000041(n+1)-A238620(n+1)`
+-/
+
+namespace A238617.P8004874990543475500
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A238618 (n + 1) + A000041 (n + 1) - A238620 (n + 1)
+
+end
+
+end A238617.P8004874990543475500
+
+/-! ## A238617.P8526341800791811714
+
+`A000041(n+1)-A238619(n+1)`
+-/
+
+namespace A238617.P8526341800791811714
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000041 (n + 1) - A238619 (n + 1)
+
+end
+
+end A238617.P8526341800791811714
+
+/-! ## A238617.P17275553377071855110
+
+`A238620(n+1)+A238616(n+1)-A238619(n+1)`
+-/
+
+namespace A238617.P17275553377071855110
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A238620 (n + 1) + A238616 (n + 1) - A238619 (n + 1)
+
+end
+
+end A238617.P17275553377071855110
 
 /-! ## A238617.P9472903182442918189
 
@@ -1765,20 +1835,20 @@ end
 
 end A238618.P10354826004896199161
 
-/-! ## A238618.P4983595326901660213
+/-! ## A238618.P17705103716676780965
 
-`A000041(n+1)-(A238619(n+1)+A238616(n+1))`
+`A238620(n+1)+A238617(n+1)-A000041(n+1)`
 -/
 
-namespace A238618.P4983595326901660213
+namespace A238618.P17705103716676780965
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000041 (n + 1) - (A238619 (n + 1) + A238616 (n + 1))
+  A238620 (n + 1) + A238617 (n + 1) - A000041 (n + 1)
 
 end
 
-end A238618.P4983595326901660213
+end A238618.P17705103716676780965
 
 /-! ## A238618.P11430155805249177713
 
@@ -1795,20 +1865,20 @@ end
 
 end A238618.P11430155805249177713
 
-/-! ## A238618.P17705103716676780965
+/-! ## A238618.P4983595326901660213
 
-`A238620(n+1)+A238617(n+1)-A000041(n+1)`
+`A000041(n+1)-(A238619(n+1)+A238616(n+1))`
 -/
 
-namespace A238618.P17705103716676780965
+namespace A238618.P4983595326901660213
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A238620 (n + 1) + A238617 (n + 1) - A000041 (n + 1)
+  A000041 (n + 1) - (A238619 (n + 1) + A238616 (n + 1))
 
 end
 
-end A238618.P17705103716676780965
+end A238618.P4983595326901660213
 
 /-!
 # A238619: Number of partitions of n having population standard deviation > 1.
@@ -1903,6 +1973,51 @@ end
 
 end A238619.P15131548419567843206
 
+/-! ## A238619.P1373369801170039945
+
+`A238620(n+1)-A238618(n+1)`
+-/
+
+namespace A238619.P1373369801170039945
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A238620 (n + 1) - A238618 (n + 1)
+
+end
+
+end A238619.P1373369801170039945
+
+/-! ## A238619.P4507333268972097273
+
+`A000041(n+1)-(A238618(n+1)+A238616(n+1))`
+-/
+
+namespace A238619.P4507333268972097273
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000041 (n + 1) - (A238618 (n + 1) + A238616 (n + 1))
+
+end
+
+end A238619.P4507333268972097273
+
+/-! ## A238619.P14528775903737883697
+
+`A238620(n+1)+A238616(n+1)-A238617(n+1)`
+-/
+
+namespace A238619.P14528775903737883697
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A238620 (n + 1) + A238616 (n + 1) - A238617 (n + 1)
+
+end
+
+end A238619.P14528775903737883697
+
 /-!
 # A238620: Number of partitions of n having population standard deviation >= 1.
 
@@ -1995,6 +2110,81 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A238620.P6624810221631917020
+
+/-! ## A238620.P4873632637239629847
+
+`A238618(n+1)+A000041(n+1)-A238617(n+1)`
+-/
+
+namespace A238620.P4873632637239629847
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A238618 (n + 1) + A000041 (n + 1) - A238617 (n + 1)
+
+end
+
+end A238620.P4873632637239629847
+
+/-! ## A238620.P2107302203326095130
+
+`A238662(n+1)+A238658(n+1)-A238616(n+1)`
+-/
+
+namespace A238620.P2107302203326095130
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A238662 (n + 1) + A238658 (n + 1) - A238616 (n + 1)
+
+end
+
+end A238620.P2107302203326095130
+
+/-! ## A238620.P7791462276072518321
+
+`A238619(n+1)+A238618(n+1)`
+-/
+
+namespace A238620.P7791462276072518321
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A238619 (n + 1) + A238618 (n + 1)
+
+end
+
+end A238620.P7791462276072518321
+
+/-! ## A238620.P13720334295052865419
+
+`A238619(n+1)+A238617(n+1)-A238616(n+1)`
+-/
+
+namespace A238620.P13720334295052865419
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A238619 (n + 1) + A238617 (n + 1) - A238616 (n + 1)
+
+end
+
+end A238620.P13720334295052865419
+
+/-! ## A238620.P3040421910809655221
+
+`A238661(n+1)+A238659(n+1)-A238616(n+1)`
+-/
+
+namespace A238620.P3040421910809655221
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A238661 (n + 1) + A238659 (n + 1) - A238616 (n + 1)
+
+end
+
+end A238620.P3040421910809655221
 
 /-!
 # A238622: Number of partitions of n such that floor(n/2) or ceiling(n/2) is a part.
@@ -2129,21 +2319,6 @@ end
 
 end A238622.P10734082589713530939
 
-/-! ## A238622.P10114562383189730588
-
-`A000041(n+1)-A238623(n+1)`
--/
-
-namespace A238622.P10114562383189730588
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000041 (n + 1) - A238623 (n + 1)
-
-end
-
-end A238622.P10114562383189730588
-
 /-! ## A238622.P8416659785575874540
 
 `A035363(n)+abs(1-Δ[A238628(n+1)])`
@@ -2161,6 +2336,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A238622.P8416659785575874540
+
+/-! ## A238622.P10114562383189730588
+
+`A000041(n+1)-A238623(n+1)`
+-/
+
+namespace A238622.P10114562383189730588
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000041 (n + 1) - A238623 (n + 1)
+
+end
+
+end A238622.P10114562383189730588
 
 /-!
 # A238623: Number of partitions of n such that neither floor(n/2) nor ceiling(n/2) is a part.
@@ -4922,6 +5112,66 @@ end
 
 end A238658.P81826441221796442
 
+/-! ## A238658.P7404686318844724825
+
+`A238620(n+1)+A238616(n+1)-A238662(n+1)`
+-/
+
+namespace A238658.P7404686318844724825
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A238620 (n + 1) + A238616 (n + 1) - A238662 (n + 1)
+
+end
+
+end A238658.P7404686318844724825
+
+/-! ## A238658.P16770788846543732909
+
+`A000041(n+1)-(A238661(n+1)+A238660(n+1))`
+-/
+
+namespace A238658.P16770788846543732909
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000041 (n + 1) - (A238661 (n + 1) + A238660 (n + 1))
+
+end
+
+end A238658.P16770788846543732909
+
+/-! ## A238658.P10977623198966523570
+
+`A238619(n+1)+A238617(n+1)-A238662(n+1)`
+-/
+
+namespace A238658.P10977623198966523570
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A238619 (n + 1) + A238617 (n + 1) - A238662 (n + 1)
+
+end
+
+end A238658.P10977623198966523570
+
+/-! ## A238658.P17587056160733390693
+
+`A238661(n+1)+A238659(n+1)-A238662(n+1)`
+-/
+
+namespace A238658.P17587056160733390693
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A238661 (n + 1) + A238659 (n + 1) - A238662 (n + 1)
+
+end
+
+end A238658.P17587056160733390693
+
 /-!
 # A238659: Number of partitions of n having standard deviation σ <= 2.
 
@@ -4942,6 +5192,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A238659.P5528523720308733866
+
+/-! ## A238659.P1224067016330462854
+
+`A238660(n+1)+A000041(n+1)-A238662(n+1)`
+-/
+
+namespace A238659.P1224067016330462854
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A238660 (n + 1) + A000041 (n + 1) - A238662 (n + 1)
+
+end
+
+end A238659.P1224067016330462854
 
 /-! ## A238659.P2300364375343576695
 
@@ -5012,6 +5277,36 @@ end
 
 end A238659.P12804129834659927246
 
+/-! ## A238659.P3430098478509219357
+
+`A238620(n+1)+A238616(n+1)-A238661(n+1)`
+-/
+
+namespace A238659.P3430098478509219357
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A238620 (n + 1) + A238616 (n + 1) - A238661 (n + 1)
+
+end
+
+end A238659.P3430098478509219357
+
+/-! ## A238659.P3760435297513679512
+
+`A238662(n+1)+A238658(n+1)-A238661(n+1)`
+-/
+
+namespace A238659.P3760435297513679512
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A238662 (n + 1) + A238658 (n + 1) - A238661 (n + 1)
+
+end
+
+end A238659.P3760435297513679512
+
 /-!
 # A238660: Number of partitions of n having population standard deviation = 2.
 
@@ -5048,6 +5343,39 @@ end
 
 end A238660.P17076900160757985332
 
+/-! ## A238660.P629772977782760105
+
+`A238662(n+1)-(Δ[A000070(n)]-A238659(n+1))`
+-/
+
+namespace A238660.P629772977782760105
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000070 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A238662 (n + 1) - (f1 (n + 1) - f1 n - A238659 (n + 1))
+
+end
+
+end A238660.P629772977782760105
+
+/-! ## A238660.P8774665612090053614
+
+`A238662(n+1)+A238659(n+1)-A000041(n+1)`
+-/
+
+namespace A238660.P8774665612090053614
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A238662 (n + 1) + A238659 (n + 1) - A000041 (n + 1)
+
+end
+
+end A238660.P8774665612090053614
+
 /-! ## A238660.P13088104352213301651
 
 `A238662(n+1)-A238661(n+1)`
@@ -5081,23 +5409,20 @@ end
 
 end A238660.P5781373968990113575
 
-/-! ## A238660.P629772977782760105
+/-! ## A238660.P3115724780703787636
 
-`A238662(n+1)-(Δ[A000070(n)]-A238659(n+1))`
+`A000041(n+1)-(A238661(n+1)+A238658(n+1))`
 -/
 
-namespace A238660.P629772977782760105
+namespace A238660.P3115724780703787636
 noncomputable section
 
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000070 n
-
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A238662 (n + 1) - (f1 (n + 1) - f1 n - A238659 (n + 1))
+  A000041 (n + 1) - (A238661 (n + 1) + A238658 (n + 1))
 
 end
 
-end A238660.P629772977782760105
+end A238660.P3115724780703787636
 
 /-!
 # A238661: Number of partitions of n having standard deviation σ > 2.
@@ -5189,6 +5514,36 @@ end
 
 end A238661.P13736090415467400522
 
+/-! ## A238661.P2272648810059101388
+
+`A000041(n+1)-(A238660(n+1)+A238658(n+1))`
+-/
+
+namespace A238661.P2272648810059101388
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000041 (n + 1) - (A238660 (n + 1) + A238658 (n + 1))
+
+end
+
+end A238661.P2272648810059101388
+
+/-! ## A238661.P16207244831087977698
+
+`A238662(n+1)+A238658(n+1)-A238659(n+1)`
+-/
+
+namespace A238661.P16207244831087977698
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A238662 (n + 1) + A238658 (n + 1) - A238659 (n + 1)
+
+end
+
+end A238661.P16207244831087977698
+
 /-!
 # A238662: Number of partitions of n having population standard deviation >= 2.
 
@@ -5212,21 +5567,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A238662.P5987021445818243131
-
-/-! ## A238662.P14383556020236434469
-
-`A238661(n+1)+A238660(n+1)`
--/
-
-namespace A238662.P14383556020236434469
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A238661 (n + 1) + A238660 (n + 1)
-
-end
-
-end A238662.P14383556020236434469
 
 /-! ## A238662.P11660557015744979984
 
@@ -5272,6 +5612,51 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A238662.P4582309987590182327
+
+/-! ## A238662.P8818150612166241158
+
+`A238660(n+1)+A000041(n+1)-A238659(n+1)`
+-/
+
+namespace A238662.P8818150612166241158
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A238660 (n + 1) + A000041 (n + 1) - A238659 (n + 1)
+
+end
+
+end A238662.P8818150612166241158
+
+/-! ## A238662.P14383556020236434469
+
+`A238661(n+1)+A238660(n+1)`
+-/
+
+namespace A238662.P14383556020236434469
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A238661 (n + 1) + A238660 (n + 1)
+
+end
+
+end A238662.P14383556020236434469
+
+/-! ## A238662.P15240285429364773411
+
+`A238661(n+1)+A238659(n+1)-A238658(n+1)`
+-/
+
+namespace A238662.P15240285429364773411
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A238661 (n + 1) + A238659 (n + 1) - A238658 (n + 1)
+
+end
+
+end A238662.P15240285429364773411
 
 /-!
 # A238663: n-th prime p such that (p+n)^2+n is prime but (p+j)^2+j is not prime for all 0<j<n.
@@ -6128,21 +6513,6 @@ end
 
 end A238686.P5535248829250845496
 
-/-! ## A238686.P14035718127373714014
-
-`A162425(A181600(n)-1)`
--/
-
-namespace A238686.P14035718127373714014
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A162425 (A181600 n - 1).toNat
-
-end
-
-end A238686.P14035718127373714014
-
 /-! ## A238686.P3975188526773493596
 
 `A024317(A052952(n)²)+1`
@@ -6190,6 +6560,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A238686.P4557742038580921271
+
+/-! ## A238686.P8857615118973061194
+
+`A175084(A048811(n+7))`
+-/
+
+namespace A238686.P8857615118973061194
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A175084 (A048811 (n + 7)).toNat
+
+end
+
+end A238686.P8857615118973061194
 
 /-!
 # A238688: Triangle read by rows: T(n,k) = A059381(n)/(A059381(k)*A059381(n-k)).

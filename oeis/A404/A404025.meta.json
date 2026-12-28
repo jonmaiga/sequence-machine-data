@@ -1,0 +1,16 @@
+{
+  "description": "Decimal expansion of the side length of the smallest known square containing 17 unit squares.",
+  "id": "A404025",
+  "mentions": [],
+  "tags": [
+    "cons",
+    "formulas",
+    "nonn",
+    "unreviewed"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 87,
+    "source": "oeis-bfile"
+  }
+}

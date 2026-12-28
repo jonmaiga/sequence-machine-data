@@ -10,23 +10,26 @@ import Seq.B000.C008
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C013
+import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
+import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C026
 import Seq.B000.C027
-import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
-import Seq.B000.C034
+import Seq.B000.C031
+import Seq.B000.C035
 import Seq.B000.C038
-import Seq.B000.C041
+import Seq.B000.C042
 import Seq.B000.C045
 import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
@@ -63,7 +66,7 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
-import Seq.Opaque.C014
+import Seq.Opaque.C013
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -285,21 +288,6 @@ end
 
 end A299807.P6346700683457679331
 
-/-! ## A299807.P3953186624532374051
-
-`A209349(A242095(n))+A014473(n)`
--/
-
-namespace A299807.P3953186624532374051
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A209349 (A242095 n).toNat + A014473 n
-
-end
-
-end A299807.P3953186624532374051
-
 /-! ## A299807.P4548860839541112569
 
 `A007318(n)-A025468(A018795(n))`
@@ -329,6 +317,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A299807.P9810258403469993801
+
+/-! ## A299807.P13286633097666585601
+
+`A082860(A098568(n))`
+-/
+
+namespace A299807.P13286633097666585601
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A082860 (A098568 n).toNat
+
+end
+
+end A299807.P13286633097666585601
 
 /-!
 # A299808: Number of n X n 0..1 arrays with every element equal to 0, 1, 3, 4, 5, 6 or 8 king-move adjacent elements, with upper left element zero.
@@ -1394,6 +1397,21 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A299824.P1862351820529111604
+
+/-! ## A299824.P7046788261317724334
+
+`A350256(A034856(n+2))`
+-/
+
+namespace A299824.P7046788261317724334
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A350256 (A034856 (n + 2)).toNat
+
+end
+
+end A299824.P7046788261317724334
 
 /-! ## A299824.P3863985177014278574
 

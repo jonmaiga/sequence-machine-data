@@ -1,0 +1,26 @@
+{
+  "description": "a(n) = A007325(5*n+3), where A007325 gives the coefficients of the reciprocal of the Rogers-Ramanujan continued fraction 1 + x/(1 + x^2/(1 + x^3/(1 + ...))).",
+  "id": "A403783",
+  "mentions": [
+    "A003823",
+    "A007325",
+    "A403775",
+    "A403776",
+    "A403777",
+    "A403778",
+    "A403779",
+    "A403780",
+    "A403781",
+    "A403782",
+    "A403784"
+  ],
+  "tags": [
+    "formulas",
+    "sign"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 47,
+    "source": "oeis-bfile"
+  }
+}

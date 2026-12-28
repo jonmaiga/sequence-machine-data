@@ -1,8 +1,8 @@
 {
-  "description": "Integer values of 10*n-122+360/n for n >= 7 (see A169926).",
+  "description": "Integer values of 10*n-122+360/n for n >= 7 (see A169928).",
   "id": "A169929",
   "mentions": [
-    "A169926"
+    "A169928"
   ],
   "tags": [
     "fini",

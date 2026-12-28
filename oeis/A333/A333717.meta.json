@@ -1,5 +1,5 @@
 {
-  "description": "a(n) is the minimal number of vertices in a simple graph with exactly n cycles.",
+  "description": "a(n) is the minimum number of vertices in a simple graph with exactly n cycles.",
   "id": "A333717",
   "mentions": [],
   "tags": [

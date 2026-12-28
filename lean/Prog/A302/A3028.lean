@@ -19,14 +19,13 @@ import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C031
-import Seq.B000.C032
-import Seq.B000.C037
+import Seq.B000.C033
 import Seq.B000.C038
-import Seq.B000.C040
 import Seq.B000.C041
+import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C045
-import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C049
 import Seq.B000.C050
 import Seq.B001.C000
@@ -57,7 +56,6 @@ import Seq.Opaque.C001
 import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
-import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
@@ -519,24 +517,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A302814.P15484307900709143240
-
-/-! ## A302814.P13157911064946287279
-
-`∑{digits}[n, A302820(A001844(#))]`
--/
-
-namespace A302814.P13157911064946287279
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((SequenceMachineLib.digits10 (f1 n)).map fun (x : ℕ) => A302820 (A001844 x).toNat).sum
-
-end
-
-end A302814.P13157911064946287279
 
 /-! ## A302814.P2373715877235827398
 
@@ -2251,6 +2231,21 @@ end A302835.P14462581818862669175
 The programs for A302836, there is no canonical definition to state claims against.
 -/
 
+/-! ## A302836.P9391646001646460045
+
+`A265570(n^n)`
+-/
+
+namespace A302836.P9391646001646460045
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A265570 (n ^ n)
+
+end
+
+end A302836.P9391646001646460045
+
 /-! ## A302836.P10719917285524565986
 
 `abs(C(n, 2)-A183296(n^n)-n)-n`
@@ -2265,21 +2260,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A302836.P10719917285524565986
-
-/-! ## A302836.P7193254829587507285
-
-`A055266(A360775(n))`
--/
-
-namespace A302836.P7193254829587507285
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A055266 (A360775 n).toNat
-
-end
-
-end A302836.P7193254829587507285
 
 /-!
 # A302837: a(n) = [x^n] Product_{k>=1} 1/(1 - n*x^prime(k)).
@@ -3006,6 +2986,21 @@ end A302850.P17552773781358825813
 The programs for A302851, there is no canonical definition to state claims against.
 -/
 
+/-! ## A302851.P4175247139718102626
+
+`A225901(A302852(A225901(n)))`
+-/
+
+namespace A302851.P4175247139718102626
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A225901 (A302852 (A225901 n).toNat).toNat
+
+end
+
+end A302851.P4175247139718102626
+
 /-! ## A302851.P17420606490983769951
 
 `fo[A302852(n)]`
@@ -3023,21 +3018,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A302851.P17420606490983769951
-
-/-! ## A302851.P4175247139718102626
-
-`A225901(A302852(A225901(n)))`
--/
-
-namespace A302851.P4175247139718102626
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A225901 (A302852 (A225901 n).toNat).toNat
-
-end
-
-end A302851.P4175247139718102626
 
 /-!
 # A302852: Permutation of nonnegative integers: a(0) = 0; for n >= 1, a(n) = 1+A225901(A225901(n)-1).
@@ -4217,21 +4197,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A302877.P16699152921362000577
-
-/-! ## A302877.P12548734441610668614
-
-`A303525(n+1)-A124763(A099594(n))`
--/
-
-namespace A302877.P12548734441610668614
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A303525 (n + 1) - A124763 (A099594 n).toNat
-
-end
-
-end A302877.P12548734441610668614
 
 /-! ## A302877.P7899102515753075535
 

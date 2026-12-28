@@ -1,0 +1,19 @@
+{
+  "description": "Number of partitions of 4*n in which the parts of even multiplicity and the parts of odd multiplicity have equal sums.",
+  "id": "A403166",
+  "mentions": [
+    "A000041",
+    "A035363",
+    "A249914",
+    "A403115"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 39,
+    "source": "oeis-entry"
+  }
+}

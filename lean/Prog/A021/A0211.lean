@@ -17,8 +17,6 @@ import Seq.B003.C001
 import Seq.Opaque.C001
 import Seq.Opaque.C003
 import Seq.Opaque.C008
-import Seq.Opaque.C012
-import Seq.Opaque.C013
 import Seq.Opaque.C016
 import Seq.Opaque.C021
 import Tactics.Generated.keepers_merged_references
@@ -88,21 +86,6 @@ end A021100
 
 The programs for A021103, there is no canonical definition to state claims against.
 -/
-
-/-! ## A021103.P7893276191923550803
-
-`A239143(A224747(n)+n)`
--/
-
-namespace A021103.P7893276191923550803
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A239143 (A224747 n + (n : ℤ)).toNat
-
-end
-
-end A021103.P7893276191923550803
 
 /-! ## A021103.P10822069013764759598
 

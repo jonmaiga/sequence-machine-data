@@ -12,6 +12,7 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C014
+import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C019
@@ -19,22 +20,20 @@ import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
-import Seq.B000.C025
 import Seq.B000.C026
-import Seq.B000.C028
+import Seq.B000.C027
 import Seq.B000.C029
-import Seq.B000.C032
+import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
-import Seq.B000.C038
-import Seq.B000.C040
+import Seq.B000.C039
+import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C048
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
-import Seq.B001.C004
 import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
@@ -60,6 +59,7 @@ import Seq.Opaque.C001
 import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
+import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
@@ -70,13 +70,13 @@ import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
+import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -795,34 +795,6 @@ end
 end A214123.P2998589098531848611
 
 /-!
-# A214124: Indices of consecutive maxima in A214123.
-
-The programs for A214124, there is no canonical definition to state claims against.
--/
-
-/-! ## A214124.P5581666171234045495
-
-`∪[A351360(2*(n+2)), A161207(A351360(2*(n+2)))]`
--/
-
-namespace A214124.P5581666171234045495
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A351360 (2 * (n + 2))
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A161207 (A351360 (2 * (n + 2))).toNat
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A214124.P5581666171234045495
-
-/-!
 # A214125: Consecutive maxima in A214123.
 
 The programs for A214125, there is no canonical definition to state claims against.
@@ -1352,21 +1324,6 @@ end
 
 end A214131.P3602400721746758768
 
-/-! ## A214131.P7861324381990831345
-
-`round(A345196(2*n)/A003114(2*n+3))`
--/
-
-namespace A214131.P7861324381990831345
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway ((A345196 (2 * n) : ℚ) / (A003114 (2 * n + 3) : ℚ))
-
-end
-
-end A214131.P7861324381990831345
-
 /-!
 # A214135: Number of 0..4 colorings on an nX3 array circular in the 3 direction with new values 0..4 introduced in row major order.
 
@@ -1492,6 +1449,21 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A214135.P8718422576269529091
+
+/-! ## A214135.P17615770229778112122
+
+`A081342(2*n)/A016116(2*n)`
+-/
+
+namespace A214135.P17615770229778112122
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A081342 (2 * n) : ℚ) / (A016116 (2 * n) : ℚ)
+
+end
+
+end A214135.P17615770229778112122
 
 /-!
 # A214136: Number of 0..4 colorings on an nX4 array circular in the 4 direction with new values 0..4 introduced in row major order.
@@ -2505,27 +2477,6 @@ end
 end A214154.P6901943503765681881
 
 /-!
-# A214157: Expansion of (1/x) * (f(-x^2, -x^11) * f(-x^5, -x^8) * f(-x^6, -x^7)) / (f(-x, -x^12) * f(-x^3, -x^10) * f(-x^4, -x^9)) in powers of x where f(, ) is Ramanujan's general theta function.
-
-The programs for A214157, there is no canonical definition to state claims against.
--/
-
-/-! ## A214157.P4956328149107749769
-
-`A246144(A210791(2*(n+1)))-A292594(n+1)`
--/
-
-namespace A214157.P4956328149107749769
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A246144 (A210791 (2 * (n + 1))).toNat - A292594 (n + 1)
-
-end
-
-end A214157.P4956328149107749769
-
-/-!
 # A214159: Number of n X 3 nonconsecutive tableaux.
 
 The programs for A214159, there is no canonical definition to state claims against.
@@ -3018,24 +2969,6 @@ end
 
 end A214168.P13397982986500796128
 
-/-! ## A214168.P14551256589048590682
-
-`record[root(A214166(n+3), A085478(n+1))]`
--/
-
-namespace A214168.P14551256589048590682
-noncomputable section
-
-def f1 : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  (A214166 (n + 3) : ℝ) ^ (1 / (A085478 (n + 1) : ℝ))
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A214168.P14551256589048590682
-
 /-! ## A214168.P6522942895582633813
 
 `record[root(A214166(n+3), A338131(n))]`
@@ -3053,6 +2986,24 @@ def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
 end
 
 end A214168.P6522942895582633813
+
+/-! ## A214168.P14551256589048590682
+
+`record[root(A214166(n+3), A085478(n+1))]`
+-/
+
+namespace A214168.P14551256589048590682
+noncomputable section
+
+def f1 : ℕ → ℝ := SequenceMachineLib.memo fun n =>
+  (A214166 (n + 3) : ℝ) ^ (1 / (A085478 (n + 1) : ℝ))
+
+def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+
+end
+
+end A214168.P14551256589048590682
 
 /-! ## A214168.P3833263150666876578
 
@@ -3515,21 +3466,6 @@ end
 
 end A214179.P11654517630861829881
 
-/-! ## A214179.P7632839502019336727
-
-`A265771(A184902(n+1))`
--/
-
-namespace A214179.P7632839502019336727
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A265771 (A184902 (n + 1)).toNat
-
-end
-
-end A214179.P7632839502019336727
-
 /-!
 # A214180: Least m>0 such that 2^n-m and 5^n-m are relatively prime.
 
@@ -3838,21 +3774,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A214187.P14766297191779946228
-
-/-! ## A214187.P11840128678187918948
-
-`A214238(n+1)-A327302(A052403(n+1))`
--/
-
-namespace A214187.P11840128678187918948
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A214238 (n + 1) - A327302 (A052403 (n + 1)).toNat
-
-end
-
-end A214187.P11840128678187918948
 
 /-! ## A214187.P13869893467397830280
 

@@ -1,0 +1,19 @@
+{
+  "description": "Number of fixed points of the radius-2 majority cellular automaton on a ring of n cells.",
+  "id": "A403727",
+  "mentions": [
+    "A000930",
+    "A007039",
+    "A395933"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 42,
+    "source": "oeis-bfile"
+  }
+}

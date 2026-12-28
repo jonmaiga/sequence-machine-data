@@ -2,8 +2,10 @@
   "description": "Prime numbers p such that p = prime(n) and n = product of the digits of p.",
   "id": "A097223",
   "mentions": [
+    "A007954",
     "A097220",
-    "A097221"
+    "A097221",
+    "A100409"
   ],
   "tags": [
     "base",

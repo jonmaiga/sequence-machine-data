@@ -1,0 +1,19 @@
+{
+  "description": "Numbers k such that 5^k - 4^k is squarefree.",
+  "id": "A403682",
+  "mentions": [
+    "A398834",
+    "A403681",
+    "A403683",
+    "A403684"
+  ],
+  "tags": [
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 49,
+    "source": "joeis"
+  }
+}

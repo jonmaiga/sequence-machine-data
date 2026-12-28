@@ -24,11 +24,13 @@ import Seq.B000.C030
 import Seq.B000.C032
 import Seq.B000.C034
 import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B000.C044
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
+import Seq.B001.C004
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C010
@@ -36,18 +38,18 @@ import Seq.B001.C012
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
-import Seq.B002.C003
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C003
-import Seq.B003.C005
+import Seq.B003.C006
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
 import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
+import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B007.C001
 import Seq.B008.C000
@@ -75,7 +77,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 
@@ -3000,21 +3001,6 @@ end
 
 end A070669.P7535329181198915683
 
-/-! ## A070669.P1464061382906065229
-
-`A070673(n+1)^A014963(A220478(2*n+1))`
--/
-
-namespace A070669.P1464061382906065229
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A070673 (n + 1) : ℚ) ^ (A014963 (A220478 (2 * n + 1)).toNat : ℤ)
-
-end
-
-end A070669.P1464061382906065229
-
 /-! ## A070669.P7380635992220844771
 
 `A070673(n+1)+col(A328062(A218577(n+1)))`
@@ -3059,6 +3045,21 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A070669.P17535270841360522288
+
+/-! ## A070669.P6560727892229217
+
+`A070673(A187829(n+1))`
+-/
+
+namespace A070669.P6560727892229217
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A070673 (A187829 (n + 1)).toNat
+
+end
+
+end A070669.P6560727892229217
 
 /-!
 # A070670: Smallest m in range 2..n-1 such that m^5 == 1 mod n, or 1 if no such number exists.
@@ -3110,21 +3111,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A070670.P5516290027371730737
-
-/-! ## A070670.P11951162592528932922
-
-`gcd(A139316(n+1), A146937(n+1))`
--/
-
-namespace A070670.P11951162592528932922
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (A139316 (n + 1)) (A146937 (n + 1))
-
-end
-
-end A070670.P11951162592528932922
 
 /-! ## A070670.P10779377746913952392
 
@@ -3183,21 +3169,6 @@ end
 
 end A070672.P17704570071584314286
 
-/-! ## A070672.P9300429386890595006
-
-`A000288(A079071(n)%A121420(n))`
--/
-
-namespace A070672.P9300429386890595006
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000288 (Int.tmod (A079071 n) (A121420 n)).toNat
-
-end
-
-end A070672.P9300429386890595006
-
 /-! ## A070672.P4736528091781264261
 
 `A182535(A319101(n+1)^A182535(n+1))`
@@ -3227,6 +3198,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A070672.P9921865544518807333
+
+/-! ## A070672.P16002631299482288931
+
+`A342459(A168003(n+2))`
+-/
+
+namespace A070672.P16002631299482288931
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A342459 (A168003 (n + 2)).toNat
+
+end
+
+end A070672.P16002631299482288931
 
 /-!
 # A070673: Smallest m in range 2..n-1 such that m^8 == 1 mod n, or 1 if no such number exists.
@@ -3614,6 +3600,21 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A070677.P11214324706996772333
+
+/-! ## A070677.P3301447231816184128
+
+`A103491(A084351(n+1))`
+-/
+
+namespace A070677.P3301447231816184128
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A103491 (A084351 (n + 1)).toNat
+
+end
+
+end A070677.P3301447231816184128
 
 /-! ## A070677.P14860612095463551945
 
@@ -4475,6 +4476,21 @@ end
 
 end A070682.P8363981189454672387
 
+/-! ## A070682.P190272312861673432
+
+`and(A086225(n), A216415(n+1))`
+-/
+
+namespace A070682.P190272312861673432
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A086225 n) (A216415 (n + 1))
+
+end
+
+end A070682.P190272312861673432
+
 /-!
 # A070683: Smallest m in range 1..phi(2n+1) such that 12^m == 1 mod 2n+1, or 0 if no such number exists.
 
@@ -4594,7 +4610,7 @@ theorem P15363693857418800498.correct : P15363693857418800498.Spec := by
 end A070684
 
 /-!
-# A070685: n^6 mod 45.
+# A070685: a(n) = n^6 mod 45.
 
 The programs for A070685, the canonical program `A070685.P359627259987455179` is in `Seq.B000.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A070685 has offset 0).
 
@@ -4648,7 +4664,7 @@ theorem P1552370197948955069.correct : P1552370197948955069.Spec := by
 end A070686
 
 /-!
-# A070687: n^6 mod 47.
+# A070687: a(n) = n^6 mod 47.
 
 The programs for A070687, the canonical program `A070687.P4975730223566079817` is in `Seq.B000.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A070687 has offset 0).
 

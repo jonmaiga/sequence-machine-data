@@ -1,21 +1,28 @@
 {
-  "description": "Triangle read by rows: monoids of order n with k idempotents.",
+  "description": "Triangle read by rows: T(n,k) is the number of nonisomorphic monoids of order n with exactly k idempotents (1 <= k <= n).",
   "id": "A058137",
   "mentions": [
     "A000001",
+    "A058108",
     "A058112",
     "A058129",
     "A058138",
-    "A058139"
+    "A058139",
+    "A058140",
+    "A058142",
+    "A058144",
+    "A058147",
+    "A058157",
+    "A058158"
   ],
   "tags": [
-    "more",
+    "formulas",
     "nonn",
     "tabl"
   ],
   "terms": {
     "offset": 1,
-    "size": 29,
-    "source": "oeis-entry"
+    "size": 45,
+    "source": "oeis-bfile"
   }
 }

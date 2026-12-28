@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that the central point of the square n X n lattice sees the minimal number of points.",
+  "description": "Numbers k such that the central point of the square k X k lattice sees the minimum number of points.",
   "id": "A141249",
   "mentions": [
     "A141226",

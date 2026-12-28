@@ -1,0 +1,36 @@
+{
+  "description": "Square roots of the central entries in a six-square 3 X 3 magic-square construction from Pythagorean primes using fourth powers of the hypotenuse and the difference of the legs, for the primes where all nine entries are positive.",
+  "id": "A402463",
+  "mentions": [
+    "A002144",
+    "A002365",
+    "A002366",
+    "A400363",
+    "A400364",
+    "A400365",
+    "A401002",
+    "A401003",
+    "A401004",
+    "A401444",
+    "A401445",
+    "A401446",
+    "A401740",
+    "A401741",
+    "A401742",
+    "A402006",
+    "A402007",
+    "A402008",
+    "A402461",
+    "A402462"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 20,
+    "source": "joeis"
+  }
+}

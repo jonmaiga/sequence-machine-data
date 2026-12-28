@@ -1,13 +1,16 @@
 {
-  "description": "x->x/2 if x even, x->3x-1 if x odd.",
+  "description": "Trajectory of 89 under the map x -> x/2 if x even, x -> 3*x - 1 if x odd.",
   "id": "A008900",
-  "mentions": [],
+  "mentions": [
+    "A008901"
+  ],
   "tags": [
+    "easy",
     "nonn"
   ],
   "terms": {
     "offset": 0,
-    "size": 51,
+    "size": 66,
     "source": "joeis"
   }
 }

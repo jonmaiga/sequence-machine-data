@@ -1,0 +1,25 @@
+{
+  "description": "Irregular table: row n is a sorted list of numbers k that are products of multisets s that result from replacing the i-th term p_i in row n of A027746 with 1 or p_(i-j), 0 = j < i.",
+  "id": "A400535",
+  "mentions": [
+    "A000005",
+    "A008578",
+    "A010846",
+    "A027746",
+    "A027750",
+    "A071364",
+    "A162306",
+    "A238690",
+    "A400536"
+  ],
+  "tags": [
+    "formulas",
+    "nonn",
+    "tabf"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 85,
+    "source": "oeis-bfile"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "description": "Denominators of the partial numerators in the Stieltjes continued fraction expansion of 2F1(-1/2, -1/2; 1; x) - 1.",
+  "id": "A400037",
+  "mentions": [
+    "A056981",
+    "A056982",
+    "A400036"
+  ],
+  "tags": [
+    "frac",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 15,
+    "source": "joeis"
+  }
+}

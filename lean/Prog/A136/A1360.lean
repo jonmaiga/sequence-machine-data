@@ -24,7 +24,6 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
@@ -40,9 +39,11 @@ import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
+import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C046
 import Seq.B000.C049
+import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -55,7 +56,6 @@ import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
-import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B001.C014
 import Seq.B002.C000
@@ -79,6 +79,7 @@ import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
+import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B006.C002
@@ -111,7 +112,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.induction_first_order
@@ -3639,6 +3639,50 @@ end A136013
 The programs for A136014, there is no canonical definition to state claims against.
 -/
 
+/-! ## A136014.P12193437140607969435
+
+`∩[A002328(n+1), A002328(n+2)-2]`
+-/
+
+namespace A136014.P12193437140607969435
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A002328 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A002328 (n + 2) - 2
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A136014.P12193437140607969435
+
+/-! ## A136014.P6172282982532580712
+
+`∩[A002328(n+1), A089362(n+1)]-2`
+-/
+
+namespace A136014.P6172282982532580712
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A002328 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A089362 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n : ℤ) - 2
+
+end
+
+end A136014.P6172282982532580712
+
 /-! ## A136014.P8361381607182765218
 
 `∩[A002328(n+1), A094210(n+1)]`
@@ -3727,28 +3771,6 @@ end
 
 end A136014.P990154923503537730
 
-/-! ## A136014.P6172282982532580712
-
-`∩[A002328(n+1), A089362(n+1)]-2`
--/
-
-namespace A136014.P6172282982532580712
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A002328 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A089362 (n + 1)
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n : ℤ) - 2
-
-end
-
-end A136014.P6172282982532580712
-
 /-! ## A136014.P9249063058022144427
 
 `∩[A089362(n+1)-2, A094210(n+1)]`
@@ -3792,28 +3814,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A136014.P14507430457885666146
-
-/-! ## A136014.P12193437140607969435
-
-`∩[A002328(n+1), A002328(n+2)-2]`
--/
-
-namespace A136014.P12193437140607969435
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A002328 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A002328 (n + 2) - 2
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A136014.P12193437140607969435
 
 /-! ## A136014.P15772723303990431494
 
@@ -5660,21 +5660,6 @@ end A136028.P8019692820640586621
 The programs for A136029, there is no canonical definition to state claims against.
 -/
 
-/-! ## A136029.P10699722935081405795
-
-`A202252(A179865(n+1))`
--/
-
-namespace A136029.P10699722935081405795
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A202252 (A179865 (n + 1)).toNat
-
-end
-
-end A136029.P10699722935081405795
-
 /-! ## A136029.P10369171109390878128
 
 `A136018(∑[n])`
@@ -5710,6 +5695,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A136029.P8105133040444058759
+
+/-! ## A136029.P10699722935081405795
+
+`A202252(A179865(n+1))`
+-/
+
+namespace A136029.P10699722935081405795
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A202252 (A179865 (n + 1)).toNat
+
+end
+
+end A136029.P10699722935081405795
 
 /-! ## A136029.P5566771315348477504
 
@@ -5872,21 +5872,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A136033.P772034107446465847
-
-/-! ## A136033.P1623878636011005731
-
-`A353504(n+4)*A353506(A155480(n+1))`
--/
-
-namespace A136033.P1623878636011005731
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A353504 (n + 4) * A353506 (A155480 (n + 1)).toNat
-
-end
-
-end A136033.P1623878636011005731
 
 /-!
 # A136034: a(n) = smallest number k such that number of distinct prime factors of 2^k-1 is exactly n.
@@ -20414,21 +20399,6 @@ end A136093.P1692716169089744530
 
 The programs for A136096, there is no canonical definition to state claims against.
 -/
-
-/-! ## A136096.P17150435441137869341
-
-`C(A020639(n+2), A341970(A273344(n+2)))`
--/
-
-namespace A136096.P17150435441137869341
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.choose (A020639 (n + 2)).toNat (A341970 (A273344 (n + 2)).toNat).toNat
-
-end
-
-end A136096.P17150435441137869341
 
 /-! ## A136096.P5406700119662425292
 

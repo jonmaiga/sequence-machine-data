@@ -2,10 +2,12 @@
   "description": "Number of permutations of [n] with distinct cycle lengths whose GCD is 1.",
   "id": "A383878",
   "mentions": [
+    "A008683",
     "A079128",
     "A382781"
   ],
   "tags": [
+    "formulas",
     "nonn"
   ],
   "terms": {

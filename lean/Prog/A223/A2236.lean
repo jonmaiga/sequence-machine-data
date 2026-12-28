@@ -5,20 +5,21 @@ import Seq.B000.C002
 import Seq.B000.C005
 import Seq.B000.C010
 import Seq.B000.C011
-import Seq.B000.C012
+import Seq.B000.C013
 import Seq.B000.C020
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C026
-import Seq.B000.C028
+import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B000.C030
-import Seq.B000.C034
+import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C038
-import Seq.B000.C040
 import Seq.B000.C041
+import Seq.B000.C042
 import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C050
 import Seq.B001.C000
@@ -41,6 +42,7 @@ import Seq.Opaque.C012
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
+import Seq.Opaque.C019
 import Seq.Opaque.C022
 import Tactics.generating_function
 
@@ -2499,6 +2501,36 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A223663.P2435717100146870212
+
+/-! ## A223663.P18261173982578322389
+
+`A316437(A224113(n+1))`
+-/
+
+namespace A223663.P18261173982578322389
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A316437 (A224113 (n + 1)).toNat
+
+end
+
+end A223663.P18261173982578322389
+
+/-! ## A223663.P5794923667379831187
+
+`A004182(A224113(n+1))`
+-/
+
+namespace A223663.P5794923667379831187
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004182 (A224113 (n + 1)).toNat
+
+end
+
+end A223663.P5794923667379831187
 
 /-!
 # A223664: Number of n X n 0..1 arrays with rows, diagonals and antidiagonals unimodal.

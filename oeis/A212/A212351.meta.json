@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of \"good\" manifolds in an n-nice polytope.",
+  "description": "Maximum number of \"good\" manifolds in an n-nice polytope.",
   "id": "A212351",
   "mentions": [
     "A000079",

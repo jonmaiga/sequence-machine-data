@@ -1,5 +1,5 @@
 {
-  "description": "Minimal number of knights needed to cover an n X n board.",
+  "description": "Minimum number of knights needed to cover an n X n board.",
   "id": "A006075",
   "mentions": [
     "A006076",

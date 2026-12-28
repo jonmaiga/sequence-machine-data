@@ -1,5 +1,5 @@
 {
-  "description": "N-equivalence classes of threshold functions of n or fewer variables.",
+  "description": "Number of N-equivalence classes of threshold functions of n or fewer variables.",
   "id": "A002078",
   "mentions": [
     "A000371",
@@ -16,7 +16,7 @@
   ],
   "terms": {
     "offset": 0,
-    "size": 9,
+    "size": 11,
     "source": "oeis-entry"
   }
 }

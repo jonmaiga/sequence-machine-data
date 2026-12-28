@@ -1,0 +1,28 @@
+{
+  "description": "Pythagorean primes p for which one generalized Lucas recurrence step (u, v) -> (2*v, 3*(u+v)) on the longer leg u and shorter leg v of the primitive Pythagorean triangle with hypotenuse p gives another Pythagorean prime q = (4*v^2 + 9*(u+v)^2)/gcd(3,v)^2.",
+  "id": "A403222",
+  "mentions": [
+    "A002144",
+    "A002365",
+    "A002366",
+    "A083858",
+    "A400363",
+    "A401002",
+    "A401444",
+    "A401740",
+    "A402006",
+    "A402461",
+    "A402763",
+    "A403223",
+    "A403224"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 49,
+    "source": "joeis"
+  }
+}

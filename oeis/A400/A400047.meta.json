@@ -1,0 +1,23 @@
+{
+  "description": "Array read by antidiagonals: T(n,k) is the number of primes in the k-th maximal cluster of primes with consecutive gaps at most 2*n, n,k >= 1.",
+  "id": "A400047",
+  "mentions": [
+    "A144309",
+    "A251092",
+    "A399819",
+    "A399821",
+    "A400046",
+    "A401908",
+    "A401909",
+    "A402276"
+  ],
+  "tags": [
+    "nonn",
+    "tabl"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 78,
+    "source": "oeis-bfile"
+  }
+}

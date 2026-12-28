@@ -1,5 +1,5 @@
 {
-  "description": "a(n) = 1 if the exponent of 2 in their canonical prime factorization is equal to the maximal exponent, otherwise 0.",
+  "description": "a(n) = 1 if the exponent of 2 in their canonical prime factorization is equal to the maximum exponent, otherwise 0.",
   "id": "A373252",
   "mentions": [
     "A007814",

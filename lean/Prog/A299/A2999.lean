@@ -31,15 +31,16 @@ import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
+import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C038
 import Seq.B000.C039
-import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C045
 import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
@@ -47,7 +48,6 @@ import Seq.B001.C002
 import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C008
-import Seq.B001.C009
 import Seq.B001.C012
 import Seq.B002.C000
 import Seq.B002.C001
@@ -59,6 +59,7 @@ import Seq.B003.C000
 import Seq.B003.C002
 import Seq.B003.C004
 import Seq.B003.C005
+import Seq.B003.C006
 import Seq.B004.C000
 import Seq.B004.C002
 import Seq.B004.C003
@@ -66,6 +67,7 @@ import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B006.C001
+import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B008.C000
 import Seq.Opaque.C000
@@ -92,7 +94,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.window7_closers_references
@@ -994,29 +995,6 @@ def P1472550520581753030.Spec : Prop :=
 theorem P1472550520581753030.correct : P1472550520581753030.Spec := by
   intro n
   simp only [A299911]
-
-end A299911
-
-/-! ## A299911.P13872850442937538548
-
-`A325770(A198285(n+3))+A301680(n)`
--/
-
-namespace A299911.P13872850442937538548
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A325770 (A198285 (n + 3)).toNat + A301680 n
-
-end
-
-end A299911.P13872850442937538548
-
-namespace A299911
-
-/-- `A325770(A198285(n+3))+A301680(n)` -/
-def P13872850442937538548.Spec : Prop :=
-  ∀ n, P13872850442937538548.a n = A299911 n
 
 end A299911
 
@@ -3188,6 +3166,29 @@ def P11339449881512737441.Spec : Prop :=
 
 end A299920
 
+/-! ## A299920.P447337461079519403
+
+`A186097(n)%6`
+-/
+
+namespace A299920.P447337461079519403
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A186097 n) 6
+
+end
+
+end A299920.P447337461079519403
+
+namespace A299920
+
+/-- `A186097(n)%6` -/
+def P447337461079519403.Spec : Prop :=
+  ∀ n, P447337461079519403.a n = A299920 n
+
+end A299920
+
 /-! ## A299920.P6655290961368382631
 
 `A064645(∑[n])%6`
@@ -3536,26 +3537,20 @@ end
 
 end A299927.P11272683660684929
 
-/-! ## A299927.P17204224207293255663
+/-! ## A299927.P13280416367706853234
 
-`Δ[record[A103372(n+1)-A376657(3*n+1)]]`
+`A072660(A162975(n))`
 -/
 
-namespace A299927.P17204224207293255663
+namespace A299927.P13280416367706853234
 noncomputable section
 
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A103372 (n + 1) - A376657 (3 * n + 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (SequenceMachineLib.nth (fun j => ∀ l < j, f2 l < f2 j) n)
-
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
+  A072660 (A162975 n).toNat
 
 end
 
-end A299927.P17204224207293255663
+end A299927.P13280416367706853234
 
 /-!
 # A299929: Prime numbers represented by a cyclotomic binary form f(x, y) with x and y prime numbers and 0 < y < x.
@@ -4248,27 +4243,6 @@ end
 
 end A299956.P6907758617833863874
 
-/-! ## A299956.P16365002313075546890
-
-`eq[A003415(n), A055088(A358169(n+2))]`
--/
-
-namespace A299956.P16365002313075546890
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003415 n
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A055088 (A358169 (n + 2)).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
-
-end
-
-end A299956.P16365002313075546890
-
 /-! ## A299956.P14127337347712420206
 
 `∩[A078668(n+1), A092875(n+1)]`
@@ -4327,26 +4301,26 @@ end
 
 end A299956.P5953851991368450145
 
-/-!
-# A299959: Least prime factor of (4^(2n+1)+1)/5, a(0) = 1.
+/-! ## A299956.P8434293133088343667
 
-The programs for A299959, there is no canonical definition to state claims against.
+`eq[A321452(n), A382966(n+1)]`
 -/
 
-/-! ## A299959.P9602726504646864570
-
-`A212008(a(n-1))` with `a(0)=1, a(1)=13, a(2)=5, a(3)=29, a(4)=13`
--/
-
-namespace A299959.P9602726504646864570
+namespace A299956.P8434293133088343667
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 13, 5, 29, 13] fun n a =>
-  A212008 (a (n - 1)).toNat
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A321452 n
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A382966 (n + 1)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
 
 end
 
-end A299959.P9602726504646864570
+end A299956.P8434293133088343667
 
 /-!
 # A299960: a(n) = (4^(2*n+1) + 1) / 5.
@@ -5230,21 +5204,6 @@ end A299971.P18248681179530399765
 The programs for A299977, there is no canonical definition to state claims against.
 -/
 
-/-! ## A299977.P8170204215224010505
-
-`A299987(n)+A118404(A000096(n))`
--/
-
-namespace A299977.P8170204215224010505
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A299987 n + A118404 (A000096 n).toNat
-
-end
-
-end A299977.P8170204215224010505
-
 /-! ## A299977.P15736148243536124098
 
 `A299987(n)+A009001(A117862(n))`
@@ -5356,36 +5315,6 @@ end
 
 end A299978.P2674003993789414734
 
-/-! ## A299978.P10363027584489138274
-
-`xor(A146914(A146919(n+1)), A146951(n))`
--/
-
-namespace A299978.P10363027584489138274
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.xor (A146914 (A146919 (n + 1)).toNat) (A146951 n)
-
-end
-
-end A299978.P10363027584489138274
-
-/-! ## A299978.P15532052677968463855
-
-`xor(A146951(n), A147007(A146986(n+2)))`
--/
-
-namespace A299978.P15532052677968463855
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.xor (A146951 n) (A147007 (A146986 (n + 2)).toNat)
-
-end
-
-end A299978.P15532052677968463855
-
 /-!
 # A299979: Lexicographic first sequence of positive integers such that a(n) + a(n+1) has a digit 9, and no term occurs twice.
 
@@ -5472,21 +5401,6 @@ end A299979.P13791402729956996995
 
 The programs for A299987, there is no canonical definition to state claims against.
 -/
-
-/-! ## A299987.P11862396577706792809
-
-`A299977(n+1)-A118404(A000096(n))`
--/
-
-namespace A299987.P11862396577706792809
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A299977 (n + 1) - A118404 (A000096 n).toNat
-
-end
-
-end A299987.P11862396577706792809
 
 /-! ## A299987.P16021328702859149560
 

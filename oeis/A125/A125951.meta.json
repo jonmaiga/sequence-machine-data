@@ -2,6 +2,7 @@
   "description": "Exponents f(n), n = 1, 2, ..., in the infinite product 1 - z - z^2 - z^3 = Product_{n>=1} (1-z^n)^f(n).",
   "id": "A125951",
   "mentions": [
+    "A001644",
     "A006206",
     "A113788"
   ],

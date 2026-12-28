@@ -18,14 +18,14 @@ import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C021
+import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
-import Seq.B000.C027
+import Seq.B000.C028
 import Seq.B000.C030
-import Seq.B000.C034
+import Seq.B000.C035
 import Seq.B000.C038
-import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C045
 import Seq.B000.C046
@@ -36,6 +36,7 @@ import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C005
 import Seq.B001.C006
+import Seq.B001.C007
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
@@ -84,7 +85,6 @@ import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C014
 import Seq.Opaque.C015
-import Seq.Opaque.C016
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
@@ -4114,33 +4114,50 @@ end
 
 end A045315.P13480194799533960111
 
-/-!
-# A045316: Primes p such that x^8 = 2 has no solution mod p.
+/-! ## A045315.P3240802079212365523
 
-The programs for A045316, there is no canonical definition to state claims against.
+`A080744(A049564(n+1))`
 -/
 
-/-! ## A045316.P9269856399215404583
-
-`∪[A014754(3*(n+1)), A040100(n+1)]%A325068(n+1)`
--/
-
-namespace A045316.P9269856399215404583
+namespace A045315.P3240802079212365523
 noncomputable section
 
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A014754 (3 * (n + 1))
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A040100 (n + 1)
-
-open Classical in
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n : ℤ) (A325068 (n + 1))
+  A080744 (A049564 (n + 1)).toNat
 
 end
 
-end A045316.P9269856399215404583
+end A045315.P3240802079212365523
+
+/-! ## A045315.P15715631585251369741
+
+`A049564(A187829(n+1))`
+-/
+
+namespace A045315.P15715631585251369741
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A049564 (A187829 (n + 1)).toNat
+
+end
+
+end A045315.P15715631585251369741
+
+/-! ## A045315.P16797591896925855038
+
+`A049564(A077168(n))`
+-/
+
+namespace A045315.P16797591896925855038
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A049564 (A077168 n).toNat
+
+end
+
+end A045315.P16797591896925855038
 
 /-!
 # A045318: Primes p such that x^8 = 3 has no solution mod p.
@@ -4163,47 +4180,86 @@ end
 
 end A045318.P9037956451570098527
 
-/-! ## A045318.P5688012232391561886
+/-! ## A045318.P14247182171675054864
 
-`eq[A060420(n+1), A112991(n)]`
+`A085308(A301916(n+2))`
 -/
 
-namespace A045318.P5688012232391561886
+namespace A045318.P14247182171675054864
 noncomputable section
 
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A060420 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A112991 n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A085308 (A301916 (n + 2)).toNat
 
 end
 
-end A045318.P5688012232391561886
+end A045318.P14247182171675054864
 
-/-! ## A045318.P12202414621269250127
+/-! ## A045318.P2471954804807852334
 
-`eq[A092335(n+1), A144926(n)]`
+`∩[A301916(n+1), A403682(n+1)]`
 -/
 
-namespace A045318.P12202414621269250127
+namespace A045318.P2471954804807852334
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A092335 (n + 1)
+  A301916 (n + 1)
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A144926 n
+  A403682 (n + 1)
 
+open Classical in
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
 
 end
 
-end A045318.P12202414621269250127
+end A045318.P2471954804807852334
+
+/-! ## A045318.P718585898194887258
+
+`∩[A137922(n+1), A301916(n+1)]`
+-/
+
+namespace A045318.P718585898194887258
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A137922 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A301916 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A045318.P718585898194887258
+
+/-! ## A045318.P3440747992542558999
+
+`∩[A160656(n+1), A301916(n+1)]`
+-/
+
+namespace A045318.P3440747992542558999
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A160656 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A301916 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A045318.P3440747992542558999
 
 /-!
 # A045319: Primes congruent to {1, 2, 3, 4} (mod 5).
@@ -7060,7 +7116,7 @@ end A045323
 /-!
 # A045324: Primes congruent to {0, 1, 2, 3, 4} (mod 7).
 
-The programs for A045324, the canonical program `A045324.P9998922166184512069` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045324 has offset 1).
+The programs for A045324, the canonical program `A045324.P9998922166184512069` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045324 has offset 1).
 
 The definition of A045324 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -7189,7 +7245,7 @@ end A045324
 
 `∪[A033207(n+1), A045337(n+1)]`
 
-The canonical program, it is in `Seq.B001.C002`.
+The canonical program, it is in `Seq.B001.C001`.
 -/
 
 namespace A045324
@@ -7636,7 +7692,7 @@ end A045324
 /-!
 # A045325: Primes congruent to {0, 2, 3, 4} (mod 7).
 
-The programs for A045325, the canonical program `A045325.P14618448312147087089` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045325 has offset 1).
+The programs for A045325, the canonical program `A045325.P14618448312147087089` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045325 has offset 1).
 
 The definition of A045325 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -7795,7 +7851,7 @@ end A045325
 
 `∪[A045338(n+1), A045383(n+1)]`
 
-The canonical program, it is in `Seq.B001.C002`.
+The canonical program, it is in `Seq.B001.C001`.
 -/
 
 namespace A045325
@@ -17035,7 +17091,7 @@ end A045342
 /-!
 # A045343: Primes congruent to {2, 3} mod 7.
 
-The programs for A045343, the canonical program `A045343.P9147972898033998412` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045343 has offset 1).
+The programs for A045343, the canonical program `A045343.P9147972898033998412` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045343 has offset 1).
 
 The definition of A045343 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 9999 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -17070,7 +17126,7 @@ end A045343
 
 `A045333(A326178(n+1))`
 
-The canonical program, it is in `Seq.B001.C002`.
+The canonical program, it is in `Seq.B001.C001`.
 -/
 
 namespace A045343
@@ -17614,7 +17670,7 @@ end A045343
 /-!
 # A045344: Primes congruent to {1, 2} mod 3.
 
-The programs for A045344, the canonical program `A045344.P8697885089310436463` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045344 has offset 1).
+The programs for A045344, the canonical program `A045344.P8697885089310436463` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045344 has offset 1).
 
 The definition of A045344 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -17623,7 +17679,7 @@ The definition of A045344 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A000040(A065475(n+1))`
 
-The canonical program, it is in `Seq.B001.C002`.
+The canonical program, it is in `Seq.B001.C001`.
 -/
 
 namespace A045344
@@ -18142,7 +18198,7 @@ end A045345.P7214422287956751231
 /-!
 # A045346: Primes congruent to {0, 1, 2, 4, 5, 6} mod 7.
 
-The programs for A045346, the canonical program `A045346.P12730195783305823303` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045346 has offset 1).
+The programs for A045346, the canonical program `A045346.P12730195783305823303` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045346 has offset 1).
 
 The definition of A045346 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -18331,7 +18387,7 @@ end A045346
 
 `∪[A023216(n+1), A045360(n+1)]`
 
-The canonical program, it is in `Seq.B001.C002`.
+The canonical program, it is in `Seq.B001.C001`.
 -/
 
 namespace A045346
@@ -19961,7 +20017,7 @@ end A045348
 /-!
 # A045349: Primes congruent to {0, 1, 2} mod 5.
 
-The programs for A045349, the canonical program `A045349.P8697413805804324630` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045349 has offset 1).
+The programs for A045349, the canonical program `A045349.P8697413805804324630` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045349 has offset 1).
 
 The definition of A045349 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -20360,7 +20416,7 @@ end A045349
 
 `∪[A045380(n+1), A045453(n+1)]`
 
-The canonical program, it is in `Seq.B001.C002`.
+The canonical program, it is in `Seq.B001.C001`.
 -/
 
 namespace A045349
@@ -20550,7 +20606,7 @@ end A045349
 /-!
 # A045350: Primes congruent to {0, 1, 2, 4, 5} mod 7.
 
-The programs for A045350, the canonical program `A045350.P1189957675346467507` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045350 has offset 1).
+The programs for A045350, the canonical program `A045350.P1189957675346467507` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045350 has offset 1).
 
 The definition of A045350 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -20739,7 +20795,7 @@ end A045350
 
 `∪[A033207(n+1), A045362(n+1)]`
 
-The canonical program, it is in `Seq.B001.C002`.
+The canonical program, it is in `Seq.B001.C001`.
 -/
 
 namespace A045350
@@ -21142,7 +21198,7 @@ end A045350
 /-!
 # A045351: Primes congruent to {0, 2, 4, 5} mod 7.
 
-The programs for A045351, the canonical program `A045351.P17271682602247666905` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045351 has offset 1).
+The programs for A045351, the canonical program `A045351.P17271682602247666905` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045351 has offset 1).
 
 The definition of A045351 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -21331,7 +21387,7 @@ end A045351
 
 `∪[A045383(n+1), A045363(n+1)]`
 
-The canonical program, it is in `Seq.B001.C002`.
+The canonical program, it is in `Seq.B001.C001`.
 -/
 
 namespace A045351
@@ -22877,7 +22933,7 @@ end A045353
 /-!
 # A045354: Primes congruent to {0, 2, 5, 6} mod 7.
 
-The programs for A045354, the canonical program `A045354.P11219334509013955432` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045354 has offset 1).
+The programs for A045354, the canonical program `A045354.P11219334509013955432` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045354 has offset 1).
 
 The definition of A045354 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -23036,7 +23092,7 @@ end A045354
 
 `∪[A045359(n+1), A045365(n+1)]`
 
-The canonical program, it is in `Seq.B001.C002`.
+The canonical program, it is in `Seq.B001.C001`.
 -/
 
 namespace A045354
@@ -23994,7 +24050,7 @@ end A045355
 /-!
 # A045356: Primes congruent to {0, 2, 4} mod 5.
 
-The programs for A045356, the canonical program `A045356.P10006111849364483286` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045356 has offset 1).
+The programs for A045356, the canonical program `A045356.P10006111849364483286` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045356 has offset 1).
 
 The definition of A045356 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -24120,7 +24176,7 @@ end A045356
 
 `∪[A045378(n+1), A045457(n+1)]`
 
-The canonical program, it is in `Seq.B001.C002`.
+The canonical program, it is in `Seq.B001.C001`.
 -/
 
 namespace A045356
@@ -32891,6 +32947,36 @@ def P7139926760655270976.Spec : Prop :=
 
 end A045371
 
+/-! ## A045371.P8216538816161111461
+
+`∩[A045348(n+1), A173135(n+1)]`
+-/
+
+namespace A045371.P8216538816161111461
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A045348 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A173135 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A045371.P8216538816161111461
+
+namespace A045371
+
+/-- `∩[A045348(n+1), A173135(n+1)]` -/
+def P8216538816161111461.Spec : Prop :=
+  ∀ n, (P8216538816161111461.a n : ℤ) = A045371 (n + 1)
+
+end A045371
+
 /-! ## A045371.P17531132777449537954
 
 `∩[A045319(n+1), A045348(n+1)]`
@@ -33232,36 +33318,6 @@ namespace A045371
 /-- `∩[A032793(n+1), A045344(n+1)]` -/
 def P10502601825813741772.Spec : Prop :=
   ∀ n, (P10502601825813741772.a n : ℤ) = A045371 (n + 1)
-
-end A045371
-
-/-! ## A045371.P4195670706086474937
-
-`∩[A032793(n+1), A045348(n+1)]`
--/
-
-namespace A045371.P4195670706086474937
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A032793 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A045348 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A045371.P4195670706086474937
-
-namespace A045371
-
-/-- `∩[A032793(n+1), A045348(n+1)]` -/
-def P4195670706086474937.Spec : Prop :=
-  ∀ n, (P4195670706086474937.a n : ℤ) = A045371 (n + 1)
 
 end A045371
 
@@ -37229,6 +37285,29 @@ namespace A045379
 /-- `∑{#}[n, C(n, #)*A005494(#)]` -/
 def P3680386698572633389.Spec : Prop :=
   ∀ n, P3680386698572633389.a n = A045379 n
+
+end A045379
+
+/-! ## A045379.P7378540229117124160
+
+`A321738(A005009(n))`
+-/
+
+namespace A045379.P7378540229117124160
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A321738 (A005009 n).toNat
+
+end
+
+end A045379.P7378540229117124160
+
+namespace A045379
+
+/-- `A321738(A005009(n))` -/
+def P7378540229117124160.Spec : Prop :=
+  ∀ n, P7378540229117124160.a n = A045379 n
 
 end A045379
 

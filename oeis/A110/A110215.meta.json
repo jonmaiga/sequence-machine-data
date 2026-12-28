@@ -1,5 +1,5 @@
 {
-  "description": "Inequivalent coverings of a cubic board with the minimal number of knights.",
+  "description": "Inequivalent coverings of a cubic board with the minimum number of knights.",
   "id": "A110215",
   "mentions": [
     "A006076",

@@ -2,6 +2,7 @@
   "description": "Triangle read by rows: n-th row contains the first n n-digit multiples of n with digit sum n. If there are fewer than n such numbers, the rest of the row is filled with 0's.",
   "id": "A084029",
   "mentions": [
+    "A077757",
     "A084030",
     "A084031",
     "A084032",

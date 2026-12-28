@@ -1,5 +1,5 @@
 {
-  "description": "a(n) is the minimal number of river crossings necessary to solve the missionaries and cannibals problem for n missionaries and n cannibals where the boat capacity is the minimum necessary to allow a solution.",
+  "description": "a(n) is the minimum number of river crossings necessary to solve the missionaries and cannibals problem for n missionaries and n cannibals where the boat capacity is the minimum necessary to allow a solution.",
   "id": "A356480",
   "mentions": [
     "A060747",

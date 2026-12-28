@@ -1,0 +1,17 @@
+{
+  "description": "Number of arrangements of n non-attacking rooks on a right triangular board with every square controlled by at least one rook.",
+  "id": "A402885",
+  "mentions": [
+    "A290724",
+    "A402886"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 21,
+    "source": "oeis-bfile"
+  }
+}

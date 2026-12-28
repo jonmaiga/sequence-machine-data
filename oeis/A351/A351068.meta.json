@@ -1,5 +1,5 @@
 {
-  "description": "Number of integers less than the (n+1)-th primorial such that the maximal exponent in their prime factorization is larger than the maximal digit in their primorial base expansion.",
+  "description": "Number of integers less than the (n+1)-th primorial such that the maximum exponent in their prime factorization is larger than the maximum digit in their primorial base expansion.",
   "id": "A351068",
   "mentions": [
     "A002110",

@@ -1,0 +1,19 @@
+{
+  "description": "Expansion of 1/B(q)^2, where B(q) = 2*E_2(q^2) - E_2(q) = 1 + 24*Sum_{k>=1} k*q^k/(1 + q^k).",
+  "id": "A403415",
+  "mentions": [
+    "A004011",
+    "A006352",
+    "A403416",
+    "A403417"
+  ],
+  "tags": [
+    "formulas",
+    "sign"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 17,
+    "source": "oeis-bfile"
+  }
+}

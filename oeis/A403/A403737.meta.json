@@ -1,0 +1,20 @@
+{
+  "description": "Number of nonisomorphic asymmetric connected loopless multigraphs with n edges.",
+  "id": "A403737",
+  "mentions": [
+    "A050535",
+    "A275867",
+    "A403735"
+  ],
+  "tags": [
+    "formulas",
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 20,
+    "source": "oeis-entry"
+  }
+}

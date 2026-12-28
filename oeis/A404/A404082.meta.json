@@ -1,0 +1,20 @@
+{
+  "description": "Decimal expansion of the observed dilation factor alpha in the Ulam numbers A002858.",
+  "id": "A404082",
+  "mentions": [
+    "A002858",
+    "A307331",
+    "A404083"
+  ],
+  "tags": [
+    "cons",
+    "formulas",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 15,
+    "source": "oeis-entry"
+  }
+}
