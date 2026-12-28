@@ -1,0 +1,19 @@
+{
+  "description": "Number of integer partitions of n in which the sum of each part and its multiplicity is the same.",
+  "id": "A403990",
+  "mentions": [
+    "A000005",
+    "A000041",
+    "A047966",
+    "A403988"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 81,
+    "source": "oeis-bfile"
+  }
+}

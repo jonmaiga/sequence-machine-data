@@ -1,5 +1,5 @@
 {
-  "description": "Smallest k such that n*k+1 is a prime and (n-1)/k is noncomposite, or 0 if no such number exists.",
+  "description": "Smallest divisor k of n-1 such that n*k+1 is a prime and (n-1)/k is noncomposite, or 0 if no such number exists.",
   "id": "A086545",
   "mentions": [],
   "tags": [
@@ -8,6 +8,6 @@
   "terms": {
     "offset": 2,
     "size": 94,
-    "source": "joeis"
+    "source": "oeis-bfile"
   }
 }

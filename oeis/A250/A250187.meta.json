@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that Phi(38,n) is prime, where Phi is the cyclotomic polynomial.",
+  "description": "Numbers k such that Phi(38,k) is prime, where Phi is the cyclotomic polynomial.",
   "id": "A250187",
   "mentions": [
     "A246392"

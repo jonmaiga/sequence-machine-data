@@ -26,14 +26,12 @@ import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
-import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C037
-import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C043
-import Seq.B000.C044
+import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C048
@@ -900,24 +898,6 @@ end
 
 end A333614.P13826563162654737936
 
-/-! ## A333614.P3067985788086535727
-
-`record[A321803(n)]-A066568(n)`
--/
-
-namespace A333614.P3067985788086535727
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A321803 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n) - A066568 n
-
-end
-
-end A333614.P3067985788086535727
-
 /-! ## A333614.P5760256804645893065
 
 `A343444(n+1)+A112765(A337504(n))`
@@ -968,21 +948,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A333615.P17577713769646161604
-
-/-! ## A333615.P14364377345130853225
-
-`A213172(n)+A213126(A001037(n))`
--/
-
-namespace A333615.P14364377345130853225
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A213172 n + A213126 (A001037 n).toNat
-
-end
-
-end A333615.P14364377345130853225
 
 /-! ## A333615.P15601700958881318677
 
@@ -1526,32 +1491,6 @@ def P17717142619151590601.Spec : Prop :=
 
 end A333618
 
-/-! ## A333618.P1456483072692384959
-
-`∑{d}[A044916(n+1), A342739(#)]`
--/
-
-namespace A333618.P1456483072692384959
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A044916 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f1 n).natAbs, A342739 d
-
-end
-
-end A333618.P1456483072692384959
-
-namespace A333618
-
-/-- `∑{d}[A044916(n+1), A342739(#)]` -/
-def P1456483072692384959.Spec : Prop :=
-  ∀ n, P1456483072692384959.a n = A333618 (n + 1)
-
-end A333618
-
 /-!
 # A333619: Numbers that are divisible by the total number of 1's in the Zeckendorf representations of all their divisors (A300837).
 
@@ -1606,28 +1545,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A333621.P16298891178290114162
-
-/-! ## A333621.P11045794256602379673
-
-`∩[A333620(A348553(n)), A333619(n+1)]`
--/
-
-namespace A333621.P11045794256602379673
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A333620 (A348553 n).toNat
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A333619 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A333621.P11045794256602379673
 
 /-!
 # A333622: Numbers k such that k is divisible by the sum of digits of all the divisors of k in factorial base (A319712).
@@ -2928,6 +2845,28 @@ end
 
 end A333635.P11388338252007939070
 
+/-! ## A333635.P16809059579194163337
+
+`∪[A085722(n+1), A389572(n+1)]`
+-/
+
+namespace A333635.P16809059579194163337
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A085722 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A389572 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A333635.P16809059579194163337
+
 /-! ## A333635.P9829391624254367232
 
 `eq[1, A353788(n²+1)]`
@@ -4051,21 +3990,6 @@ end
 
 end A333650.P15988588129040041804
 
-/-! ## A333650.P14971867358204945356
-
-`A339659(A006723(n))+A097750(n)`
--/
-
-namespace A333650.P14971867358204945356
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A339659 (A006723 n).toNat + A097750 n
-
-end
-
-end A333650.P14971867358204945356
-
 /-! ## A333650.P3936408488879169210
 
 `A119026(A193702(n+1)+A157221(n))`
@@ -4975,27 +4899,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A333665.P477825336845825352
-
-/-! ## A333665.P12099783910232353142
-
-`A002182(lt[A345428(n+1), A247666(3*n)])`
--/
-
-namespace A333665.P12099783910232353142
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A345428 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A247666 (3 * n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A002182 (SequenceMachineLib.nth (fun j => f1 j < f2 j) n)
-
-end
-
-end A333665.P12099783910232353142
 
 /-!
 # A333666: Smallest k > 0 with gcd(k, rev(k)) = n, where rev(k) is digit reversal of k and with sum of digits of k = n, or 0 if no such k exists.
@@ -5965,29 +5868,20 @@ end A333690.P13952967391628906965
 The programs for A333691, there is no canonical definition to state claims against.
 -/
 
-/-! ## A333691.P4108577265810216250
+/-! ## A333691.P10396870643816699355
 
-`∏[A113648(∏[∏{p}[n+1, #]])]`
+`A334567(A283109(n+1))`
 -/
 
-namespace A333691.P4108577265810216250
+namespace A333691.P10396870643816699355
 noncomputable section
 
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∏ p ∈ Nat.primeFactors (f3 n), p
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A113648 (∏ j ∈ Finset.range (n + 1), f2 j)
-
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∏ j ∈ Finset.range (n + 1), f1 j
+  A334567 (A283109 (n + 1)).toNat
 
 end
 
-end A333691.P4108577265810216250
+end A333691.P10396870643816699355
 
 /-!
 # A333692: Scan the binary representation of n from left to right; at each 1, reverse the bits to the left and including this 1. The resulting binary representation is that of a(n).
@@ -6070,7 +5964,7 @@ end A333692
 
 The programs for A333693, the canonical program `A333693.P16877404435158331988` is in `Seq.B008.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A333693 has offset 0).
 
-The definition of A333693 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 8193 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A333693 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 8195 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A333693.P16877404435158331988
@@ -6121,26 +6015,20 @@ end A333693
 The programs for A333694, there is no canonical definition to state claims against.
 -/
 
-/-! ## A333694.P15439066064424224290
+/-! ## A333694.P8334544260305540813
 
-`A073180(lt[A323092(n), A358137(3*n+2)]+1)+n`
+`A183096(A091050(A330873(n+1)))+n+1`
 -/
 
-namespace A333694.P15439066064424224290
+namespace A333694.P8334544260305540813
 noncomputable section
 
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A323092 n
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A358137 (3 * n + 2)
-
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A073180 (SequenceMachineLib.nth (fun j => f1 j < f2 j) n + 1) + (n : ℤ)
+  A183096 (A091050 (A330873 (n + 1)).toNat).toNat + (n + 1 : ℤ)
 
 end
 
-end A333694.P15439066064424224290
+end A333694.P8334544260305540813
 
 /-! ## A333694.P10480124555860228567
 
@@ -6309,32 +6197,6 @@ namespace A333695
 /-- `A057660(n+1)/gcd(A057660(n+1), A131738(n))` -/
 def P5374651597828278122.Spec : Prop :=
   ∀ n, P5374651597828278122.a n = (A333695 (n + 1) : ℚ)
-
-end A333695
-
-/-! ## A333695.P11093230126043857786
-
-`A294649(record[A194055(n+1)²])`
--/
-
-namespace A333695.P11093230126043857786
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A194055 (n + 1) ^ 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A294649 (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)).toNat
-
-end
-
-end A333695.P11093230126043857786
-
-namespace A333695
-
-/-- `A294649(record[A194055(n+1)²])` -/
-def P11093230126043857786.Spec : Prop :=
-  ∀ n, P11093230126043857786.a n = A333695 (n + 1)
 
 end A333695
 

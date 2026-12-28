@@ -2,7 +2,6 @@
   "description": "Positions of 0 in the infinite palindromic word at A260455.",
   "id": "A260479",
   "mentions": [
-    "A240455",
     "A260390",
     "A260455",
     "A260480"

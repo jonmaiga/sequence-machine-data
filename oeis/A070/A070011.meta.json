@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that number of prime factors divided by the number of distinct prime factors is not an integer.",
+  "description": "Numbers k such that number of prime factors divided by the number of distinct prime factors is not an integer.",
   "id": "A070011",
   "mentions": [
     "A001221",

@@ -1,5 +1,5 @@
 {
-  "description": "a(0)=1, a(1)=a(2)=1 and a(3k)=a(k), a(3k+1) = a(3k+2) = 2a(k) for k >= 1.",
+  "description": "a(0)=0, a(1)=a(2)=1 and a(3*k)=a(k), a(3*k+1) = a(3*k+2) = 2*a(k) for k >= 1.",
   "id": "A178305",
   "mentions": [
     "A002487"
@@ -11,6 +11,6 @@
   "terms": {
     "offset": 0,
     "size": 105,
-    "source": "oeis-entry"
+    "source": "joeis"
   }
 }

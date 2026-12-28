@@ -15,7 +15,6 @@ import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
-import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
@@ -24,6 +23,7 @@ import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
+import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
@@ -31,7 +31,9 @@ import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
+import Seq.B000.C033
 import Seq.B000.C035
+import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C040
@@ -39,15 +41,16 @@ import Seq.B000.C041
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
+import Seq.B000.C049
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
-import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C009
+import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B002.C000
@@ -62,7 +65,7 @@ import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C004
-import Seq.B003.C005
+import Seq.B003.C006
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
@@ -70,7 +73,6 @@ import Seq.B004.C003
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B006.C000
-import Seq.B006.C001
 import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B008.C000
@@ -2240,66 +2242,6 @@ end
 
 end A000615.P6721844204974696434
 
-/-! ## A000615.P10197793792142479419
-
-`A002079(n)*A086066(n)`
--/
-
-namespace A000615.P10197793792142479419
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A002079 n * A086066 n
-
-end
-
-end A000615.P10197793792142479419
-
-/-! ## A000615.P3142580616840222476
-
-`A002079(n)*A126605(n)`
--/
-
-namespace A000615.P3142580616840222476
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A002079 n * A126605 n
-
-end
-
-end A000615.P3142580616840222476
-
-/-! ## A000615.P8610087534513786773
-
-`A002079(n)*A208849(n)`
--/
-
-namespace A000615.P8610087534513786773
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A002079 n * A208849 n
-
-end
-
-end A000615.P8610087534513786773
-
-/-! ## A000615.P6155001181568562953
-
-`A002079(n)*A234591(n)`
--/
-
-namespace A000615.P6155001181568562953
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A002079 n * A234591 n
-
-end
-
-end A000615.P6155001181568562953
-
 /-!
 # A000616: a(-1)=1 by convention; for n >= 0, a(n) = number of irreducible Boolean functions of n variables.
 
@@ -2384,44 +2326,26 @@ end
 
 end A000617.P1634207489577775174
 
-/-! ## A000617.P1636985503602518962
+/-! ## A000617.P7401506632395590995
 
-`A277191(a(n-2)²)` with `a(0)=2, a(1)=3`
+`A354361(a(n-1))+n` with `a(0)=2`
 -/
 
-namespace A000617.P1636985503602518962
+namespace A000617.P7401506632395590995
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.rec [2, 3] fun n a =>
-  A277191 (a (n - 2) ^ 2).toNat
+def a : ℕ → ℤ := SequenceMachineLib.rec [2] fun n a =>
+  A354361 (a (n - 1)).toNat + (n : ℤ)
 
 end
 
-end A000617.P1636985503602518962
+end A000617.P7401506632395590995
 
 /-!
 # A000619: NP-equivalence classes of threshold functions of exactly n variables.
 
 The programs for A000619, there is no canonical definition to state claims against.
 -/
-
-/-! ## A000619.P1708521962655427788
-
-`Δ[A000617(A235049(n))%A000617(n)]`
--/
-
-namespace A000619.P1708521962655427788
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A000617 (A235049 n).toNat) (A000617 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A000619.P1708521962655427788
 
 /-! ## A000619.P7609548667165531005
 
@@ -2762,24 +2686,6 @@ end
 
 end A000622.P1143174232408438298
 
-/-! ## A000622.P2720154678104210262
-
-`Δ[A000620(n+1)]-A250301(A047178(n+1))`
--/
-
-namespace A000622.P2720154678104210262
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000620 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n - A250301 (A047178 (n + 1)).toNat
-
-end
-
-end A000622.P2720154678104210262
-
 /-! ## A000622.P17897104299821656406
 
 `Δ[A000620(n+1)]-A141553(A174300(n+1))`
@@ -2870,20 +2776,20 @@ end
 
 end A000623.P6294379540236596777
 
-/-! ## A000623.P5271538628070284006
+/-! ## A000623.P10917240288081109474
 
-`A193908(A008346(n))%A000041(A212804(n))`
+`A308771(A350880(n))`
 -/
 
-namespace A000623.P5271538628070284006
+namespace A000623.P10917240288081109474
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A193908 (A008346 n).toNat) (A000041 (A212804 n).toNat)
+  A308771 (A350880 n).toNat
 
 end
 
-end A000623.P5271538628070284006
+end A000623.P10917240288081109474
 
 /-!
 # A000624: Number of monosubstituted alkanes C(n)H(2n+1)-X of the form shown in the Comments lines that are not stereoisomers.
@@ -2962,24 +2868,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A000624.P10053995134395649682
-
-/-! ## A000624.P15032816671981505714
-
-`∑[A240607(n)%A319558(n)]`
--/
-
-namespace A000624.P15032816671981505714
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A240607 n) (A319558 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A000624.P15032816671981505714
 
 /-!
 # A000625: Number of n-node steric rooted ternary trees; number of n carbon alkyl radicals C(n)H(2n+1) taking stereoisomers into account.
@@ -3319,36 +3207,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A000628.P13636313627875358288
-
-/-! ## A000628.P15706265855820535566
-
-`A328335(A002991(n))`
--/
-
-namespace A000628.P15706265855820535566
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A328335 (A002991 n).toNat
-
-end
-
-end A000628.P15706265855820535566
-
-/-! ## A000628.P571226945907260937
-
-`A130573(A273755(n))`
--/
-
-namespace A000628.P571226945907260937
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A130573 (A273755 n).toNat
-
-end
-
-end A000628.P571226945907260937
 
 /-!
 # A000629: Number of necklaces of partitions of n+1 labeled beads.
@@ -3889,6 +3747,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A000635.P6901813901149409836
+
+/-! ## A000635.P11436740434848218517
+
+`A357849(A200408(n+1))`
+-/
+
+namespace A000635.P11436740434848218517
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A357849 (A200408 (n + 1)).toNat
+
+end
+
+end A000635.P11436740434848218517
 
 /-! ## A000635.P1646624643332310
 
@@ -4454,21 +4327,6 @@ end A000643
 The programs for A000644, there is no canonical definition to state claims against.
 -/
 
-/-! ## A000644.P2260156509101482603
-
-`A162888(a(n-1)+37)` with `a(0)=1, a(1)=1, a(2)=3, a(3)=7`
--/
-
-namespace A000644.P2260156509101482603
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1, 3, 7] fun n a =>
-  A162888 (a (n - 1) + 37).toNat
-
-end
-
-end A000644.P2260156509101482603
-
 /-! ## A000644.P11646337823502297969
 
 `A128932(a(n-2)+2^n)+a(n-2)+2^n` with `a(0)=1, a(1)=1, a(2)=3, a(3)=7`
@@ -4484,56 +4342,26 @@ end
 
 end A000644.P11646337823502297969
 
+/-! ## A000644.P13179968425427788623
+
+`A078129(A148745(n))`
+-/
+
+namespace A000644.P13179968425427788623
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A078129 (A148745 n).toNat
+
+end
+
+end A000644.P13179968425427788623
+
 /-!
 # A000645: Number of alkyls X^{II} C_n H_{2n+1} Y with n carbon atoms.
 
 The programs for A000645, there is no canonical definition to state claims against.
 -/
-
-/-! ## A000645.P14496356719511805697
-
-`A125005(A000598(n))+A026269(n+2)`
--/
-
-namespace A000645.P14496356719511805697
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A125005 (A000598 n).toNat + A026269 (n + 2)
-
-end
-
-end A000645.P14496356719511805697
-
-/-! ## A000645.P16422996861188857367
-
-`A125005(A036375(n))+A026269(n+2)`
--/
-
-namespace A000645.P16422996861188857367
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A125005 (A036375 n).toNat + A026269 (n + 2)
-
-end
-
-end A000645.P16422996861188857367
-
-/-! ## A000645.P8888337802236691534
-
-`A125005(A036376(n))+A026269(n+2)`
--/
-
-namespace A000645.P8888337802236691534
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A125005 (A036376 n).toNat + A026269 (n + 2)
-
-end
-
-end A000645.P8888337802236691534
 
 /-! ## A000645.P1170529307435082266
 
@@ -4640,20 +4468,20 @@ end A000646.P16628128257738963092
 The programs for A000647, there is no canonical definition to state claims against.
 -/
 
-/-! ## A000647.P4176874399946366228
+/-! ## A000647.P17634455933461673874
 
-`A088239(A281500(n))*A336990(n)`
+`(n+1)*A066783(a(n-1))` with `a(0)=1, a(1)=2`
 -/
 
-namespace A000647.P4176874399946366228
+namespace A000647.P17634455933461673874
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A088239 (A281500 n).toNat * A336990 n
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2] fun n a =>
+  (n + 1 : ℤ) * A066783 (a (n - 1)).toNat
 
 end
 
-end A000647.P4176874399946366228
+end A000647.P17634455933461673874
 
 /-!
 # A000648: Number of alkyls C_{n+15} H_{2n+10} (Anthr.) with n carbon atoms.
@@ -5613,6 +5441,24 @@ end
 
 end A000667.P8494234946165575706
 
+/-! ## A000667.P18023143806987739846
+
+`A322268(∑[n+1]+n)`
+-/
+
+namespace A000667.P18023143806987739846
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A322268 (∑ j ∈ Finset.range (n + 1), f1 j + n)
+
+end
+
+end A000667.P18023143806987739846
+
 /-! ## A000667.P6611165885363265812
 
 `A348580(n-1)+a(n-1)` with `a(0)=1`
@@ -5660,24 +5506,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A000667.P18295787864447166881
-
-/-! ## A000667.P7077483517260505789
-
-`∑{#}[n, (-1)^(n-#)*C(n, #)*A000752(#)]`
--/
-
-namespace A000667.P7077483517260505789
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1), (-1 : ℚ) ^ ((n : ℤ) - (k : ℤ) : ℤ) * (Nat.choose n k : ℚ) * (A000752 k : ℚ)
-
-end
-
-end A000667.P7077483517260505789
 
 /-!
 # A000668: Mersenne primes (primes of the form 2^n - 1).
@@ -6220,6 +6048,32 @@ def P14532749819811203574.Spec : Prop :=
 
 end A000670
 
+/-! ## A000670.P35417176514755366
+
+`A292915(∑[n]+n)`
+-/
+
+namespace A000670.P35417176514755366
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A292915 (∑ j ∈ Finset.range (n + 1), f1 j + n)
+
+end
+
+end A000670.P35417176514755366
+
+namespace A000670
+
+/-- `A292915(∑[n]+n)` -/
+def P35417176514755366.Spec : Prop :=
+  ∀ n, P35417176514755366.a n = A000670 n
+
+end A000670
+
 /-! ## A000670.P1649953256408000137
 
 `A355666(∑[n]+n)`
@@ -6243,29 +6097,6 @@ namespace A000670
 /-- `A355666(∑[n]+n)` -/
 def P1649953256408000137.Spec : Prop :=
   ∀ n, P1649953256408000137.a n = A000670 n
-
-end A000670
-
-/-! ## A000670.P11910091866684118346
-
-`2*A032109(n)-1`
--/
-
-namespace A000670.P11910091866684118346
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  2 * A032109 n - 1
-
-end
-
-end A000670.P11910091866684118346
-
-namespace A000670
-
-/-- `2*A032109(n)-1` -/
-def P11910091866684118346.Spec : Prop :=
-  ∀ n, P11910091866684118346.a n = A000670 n
 
 end A000670
 
@@ -7044,30 +6875,6 @@ end
 end A000677.P3847268001004023062
 
 /-!
-# A000678: Number of carbon (rooted) trees with n carbon atoms = unordered 4-tuples of ternary trees.
-
-The programs for A000678, there is no canonical definition to state claims against.
--/
-
-/-! ## A000678.P6290111959434094072
-
-`floor(∑[A331873(A007562(n+1))]/2)`
--/
-
-namespace A000678.P6290111959434094072
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A331873 (A007562 (n + 1)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊((∑ j ∈ Finset.range (n + 1), f1 j : ℤ) : ℚ) / 2⌋
-
-end
-
-end A000678.P6290111959434094072
-
-/-!
 # A000679: Number of groups of order 2^n.
 
 The programs for A000679, there is no canonical definition to state claims against.
@@ -7382,6 +7189,21 @@ end A000681
 The programs for A000682, there is no canonical definition to state claims against.
 -/
 
+/-! ## A000682.P7197391768416921318
+
+`2*a(n-1)+A301620(n-1)` with `a(0)=1, a(1)=1`
+-/
+
+namespace A000682.P7197391768416921318
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1] fun n a =>
+  2 * a (n - 1) + A301620 (n - 1)
+
+end
+
+end A000682.P7197391768416921318
+
 /-! ## A000682.P9704186637008532648
 
 `A000136(n+1)/(n+1)`
@@ -7426,21 +7248,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1] fun n a =>
 end
 
 end A000682.P17307626711438864948
-
-/-! ## A000682.P7197391768416921318
-
-`2*a(n-1)+A301620(n-1)` with `a(0)=1, a(1)=1`
--/
-
-namespace A000682.P7197391768416921318
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1] fun n a =>
-  2 * a (n - 1) + A301620 (n - 1)
-
-end
-
-end A000682.P7197391768416921318
 
 /-! ## A000682.P9900197412233685303
 
@@ -8245,6 +8052,21 @@ end
 
 end A000688.P8358828139699262513
 
+/-! ## A000688.P8766423027359379397
+
+`A101871(A108228(n+1))`
+-/
+
+namespace A000688.P8766423027359379397
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A101871 (A108228 (n + 1)).toNat
+
+end
+
+end A000688.P8766423027359379397
+
 /-! ## A000688.P8787946119539632880
 
 `A066295(n+1)+A060689(n+1)`
@@ -8292,21 +8114,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A000688.P14365262308927418775
-
-/-! ## A000688.P2678554003199752936
-
-`A000001(n+1)-A238877(2*(n+1))`
--/
-
-namespace A000688.P2678554003199752936
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000001 (n + 1) - A238877 (2 * (n + 1))
-
-end
-
-end A000688.P2678554003199752936
 
 /-!
 # A000689: Final decimal digit of 2^n.
@@ -8610,21 +8417,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A000693.P10599268418151594392
-
-/-! ## A000693.P10158720352066716722
-
-`A018076(n)-A347440(A018062(n))`
--/
-
-namespace A000693.P10158720352066716722
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A018076 n - A347440 (A018062 n).toNat
-
-end
-
-end A000693.P10158720352066716722
 
 /-! ## A000693.P15218202171075556433
 
@@ -9335,6 +9127,21 @@ end
 
 end A000698.P2094824544410519211
 
+/-! ## A000698.P13708364759684992948
+
+`A105615(C(n, 2))`
+-/
+
+namespace A000698.P13708364759684992948
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A105615 (Nat.choose n 2)
+
+end
+
+end A000698.P13708364759684992948
+
 /-! ## A000698.P721323443866317999
 
 `A286781(C(n, 2))`
@@ -9349,6 +9156,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A000698.P721323443866317999
+
+/-! ## A000698.P4549695318909661931
+
+`abs(A105620(∑[n]))`
+-/
+
+namespace A000698.P4549695318909661931
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  |A105620 (∑ j ∈ Finset.range (n + 1), f1 j)|
+
+end
+
+end A000698.P4549695318909661931
+
+/-! ## A000698.P7805021648877221876
+
+`A105623(∑[n]+1)`
+-/
+
+namespace A000698.P7805021648877221876
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A105623 (∑ j ∈ Finset.range (n + 1), f1 j + 1)
+
+end
+
+end A000698.P7805021648877221876
 
 /-! ## A000698.P3855426043068560552
 
@@ -9427,21 +9270,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A000698.P15750490442165429085
-
-/-! ## A000698.P7579023032985748118
-
-`A258222(A054254(n+1))`
--/
-
-namespace A000698.P7579023032985748118
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A258222 (A054254 (n + 1)).toNat
-
-end
-
-end A000698.P7579023032985748118
 
 /-!
 # A000699: Number of irreducible chord diagrams with 2n nodes.

@@ -4,6 +4,8 @@
   "mentions": [
     "A008472",
     "A010051",
+    "A056169",
+    "A069359",
     "A369744",
     "A369911",
     "A369912",
@@ -17,6 +19,6 @@
   "terms": {
     "offset": 1,
     "size": 65,
-    "source": "joeis"
+    "source": "oeis-bfile"
   }
 }

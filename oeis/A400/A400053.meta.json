@@ -1,0 +1,20 @@
+{
+  "description": "3-color off-diagonal Rado number R(3-AP, 3-AP, x + n*y = z): the smallest N such that every 3-coloring of {1..N} contains a monochromatic 3-term arithmetic progression in color 1 or 2, or a monochromatic solution to x + n*y = z (with x = y allowed) in color 3.",
+  "id": "A400053",
+  "mentions": [
+    "A005346",
+    "A030126",
+    "A135415"
+  ],
+  "tags": [
+    "formulas",
+    "more",
+    "nonn",
+    "unreviewed"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 6,
+    "source": "oeis-entry"
+  }
+}

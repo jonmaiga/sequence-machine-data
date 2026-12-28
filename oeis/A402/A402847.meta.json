@@ -1,0 +1,31 @@
+{
+  "description": "Sum of the greatest common divisor of k and n that is a square for integers k from 1 to n.",
+  "id": "A402847",
+  "mentions": [
+    "A000010",
+    "A008833",
+    "A018804",
+    "A082020",
+    "A176345",
+    "A267092",
+    "A368736",
+    "A402848",
+    "A402849",
+    "A402850",
+    "A402851",
+    "A402852",
+    "A402853",
+    "A402854"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "mult",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 66,
+    "source": "oeis-bfile"
+  }
+}

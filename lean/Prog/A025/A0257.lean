@@ -21,6 +21,7 @@ import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
+import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
@@ -90,6 +91,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C023
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.unfold_ring
 import Tactics.common_recurrence
@@ -755,6 +757,29 @@ def P15439949850307240384.Spec : Prop :=
 
 end A025703
 
+/-! ## A025703.P14602508865868570654
+
+`A025709(n)%A002189(n)`
+-/
+
+namespace A025703.P14602508865868570654
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A025709 n) (A002189 n)
+
+end
+
+end A025703.P14602508865868570654
+
+namespace A025703
+
+/-- `A025709(n)%A002189(n)` -/
+def P14602508865868570654.Spec : Prop :=
+  ∀ n, P14602508865868570654.a n = A025703 n
+
+end A025703
+
 /-!
 # A025704: Index of 4^n within the sequence of the numbers of the form 4^i*7^j.
 
@@ -1365,29 +1390,49 @@ def P8005182435993859382.Spec : Prop :=
 
 end A025706
 
-/-! ## A025706.P17698289376658384467
+/-! ## A025706.P10086112393928088141
 
-`filter[A036405(2*n), A154104(#)]`
+`lcm(A025730(n), A123271(n+2))`
 -/
 
-namespace A025706.P17698289376658384467
+namespace A025706.P10086112393928088141
 noncomputable section
 
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A036405 (2 * n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => A154104 (f1 j).toNat = 1) n)
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm (A025730 n) (A123271 (n + 2))
 
 end
 
-end A025706.P17698289376658384467
+end A025706.P10086112393928088141
 
 namespace A025706
 
-/-- `filter[A036405(2*n), A154104(#)]` -/
-def P17698289376658384467.Spec : Prop :=
-  ∀ n, P17698289376658384467.a n = A025706 n
+/-- `lcm(A025730(n), A123271(n+2))` -/
+def P10086112393928088141.Spec : Prop :=
+  ∀ n, (P10086112393928088141.a n : ℤ) = A025706 n
+
+end A025706
+
+/-! ## A025706.P341532677050444838
+
+`and(A025730(n), A387418(n+1))`
+-/
+
+namespace A025706.P341532677050444838
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A025730 n) (A387418 (n + 1))
+
+end
+
+end A025706.P341532677050444838
+
+namespace A025706
+
+/-- `and(A025730(n), A387418(n+1))` -/
+def P341532677050444838.Spec : Prop :=
+  ∀ n, P341532677050444838.a n = A025706 n
 
 end A025706
 
@@ -1470,6 +1515,55 @@ def P6962692642239313162.Spec : Prop :=
 theorem P6962692642239313162.correct : P6962692642239313162.Spec := by
   intro n
   simp only [A025707]
+
+end A025707
+
+/-! ## A025707.P9478538394537241346
+
+`A025677(A025733(A025733(n+1)-(n+1)))`
+-/
+
+namespace A025707.P9478538394537241346
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A025677 (A025733 (A025733 (n + 1) - (n + 1 : ℤ)).toNat).toNat
+
+end
+
+end A025707.P9478538394537241346
+
+namespace A025707
+
+/-- `A025677(A025733(A025733(n+1)-(n+1)))` -/
+def P9478538394537241346.Spec : Prop :=
+  ∀ n, P9478538394537241346.a n = A025707 n
+
+end A025707
+
+/-! ## A025707.P5842817140656474880
+
+`∑[A029835(2^(n+1))]`
+-/
+
+namespace A025707.P5842817140656474880
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A029835 (2 ^ (n + 1))
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A025707.P5842817140656474880
+
+namespace A025707
+
+/-- `∑[A029835(2^(n+1))]` -/
+def P5842817140656474880.Spec : Prop :=
+  ∀ n, P5842817140656474880.a n = A025707 n
 
 end A025707
 
@@ -5553,6 +5647,21 @@ end
 
 end A025726.P9194922126235755735
 
+/-! ## A025726.P1648603010297298215
+
+`A025651(A025707(A025707(n+1)-(n+1)))`
+-/
+
+namespace A025726.P1648603010297298215
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A025651 (A025707 (A025707 (n + 1) - (n + 1 : ℤ)).toNat).toNat
+
+end
+
+end A025726.P1648603010297298215
+
 /-!
 # A025727: Index of 7^n within the sequence of the numbers of the form 7^i*10^j.
 
@@ -8628,32 +8737,6 @@ The programs for A025744, the canonical program `A025744.P4861181896630295727` i
 
 The definition of A025744 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 141 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
-
-/-! ## A025744.P3658468803601495285
-
-`∑[A057357(3*n+2)%A108569(2*n+1)]+1`
--/
-
-namespace A025744.P3658468803601495285
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A057357 (3 * n + 2)) (A108569 (2 * n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j + 1
-
-end
-
-end A025744.P3658468803601495285
-
-namespace A025744
-
-/-- `∑[A057357(3*n+2)%A108569(2*n+1)]+1` -/
-def P3658468803601495285.Spec : Prop :=
-  ∀ n, P3658468803601495285.a n = A025744 n
-
-end A025744
 
 /-! ## A025744.P4861181896630295727
 

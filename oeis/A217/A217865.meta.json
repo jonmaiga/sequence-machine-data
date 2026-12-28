@@ -2,7 +2,9 @@
   "description": "First differences of A050504.",
   "id": "A217865",
   "mentions": [
-    "A050504"
+    "A050504",
+    "A217866",
+    "A217976"
   ],
   "tags": [
     "formulas",

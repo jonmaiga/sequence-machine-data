@@ -23,7 +23,8 @@ import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B000.C031
-import Seq.B000.C041
+import Seq.B000.C032
+import Seq.B000.C042
 import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
@@ -41,6 +42,7 @@ import Seq.B002.C006
 import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C001
+import Seq.B003.C003
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C003
@@ -48,7 +50,6 @@ import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B006.C000
 import Seq.B006.C001
-import Seq.B006.C002
 import Seq.B007.C001
 import Seq.B009.C000
 import Seq.B010.C000
@@ -63,6 +64,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C011
+import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -5060,21 +5062,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A025355.P568686761401550393
-
-/-! ## A025355.P7508776581943847257
-
-`A294715(A329135(n+4)^A123245(n))`
--/
-
-namespace A025355.P7508776581943847257
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A294715 (SequenceMachineLib.roundAway ((A329135 (n + 4) : ℚ) ^ (A123245 n : ℤ))).toNat
-
-end
-
-end A025355.P7508776581943847257
 
 /-!
 # A025356: Numbers that are the sum of 3 distinct nonzero squares in 10 or more ways.
@@ -10935,42 +10922,6 @@ end A025395.P5670438968113319929
 
 The programs for A025397, there is no canonical definition to state claims against.
 -/
-
-/-! ## A025397.P2205428760824522594
-
-`A025398(∑[A127568(A348496(n+1))])`
--/
-
-namespace A025397.P2205428760824522594
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A127568 (A348496 (n + 1)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A025398 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
-
-end
-
-end A025397.P2205428760824522594
-
-/-! ## A025397.P14311321725089425697
-
-`record[A025398(n+1)/A127568(A348496(n+1))]`
--/
-
-namespace A025397.P14311321725089425697
-noncomputable section
-
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A025398 (n + 1) : ℚ) / (A127568 (A348496 (n + 1)).toNat : ℚ)
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A025397.P14311321725089425697
 
 /-! ## A025397.P16239076806593678442
 

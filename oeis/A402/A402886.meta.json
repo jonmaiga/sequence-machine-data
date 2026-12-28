@@ -1,0 +1,16 @@
+{
+  "description": "Number of arrangements of n rooks on a right triangular board with every square controlled by at least one rook.",
+  "id": "A402886",
+  "mentions": [
+    "A290941",
+    "A402885"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 21,
+    "source": "oeis-entry"
+  }
+}

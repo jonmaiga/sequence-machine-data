@@ -1,5 +1,5 @@
 {
-  "description": "Numbers k such that k and k+1 have the same maximal exponent in their prime factorization.",
+  "description": "Numbers k such that k and k+1 have the same maximum exponent in their prime factorization.",
   "id": "A369020",
   "mentions": [
     "A007674",

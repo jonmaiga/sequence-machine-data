@@ -1,0 +1,15 @@
+{
+  "description": "Numbers of the form 3*x*y - x - y with x, y >= 1.",
+  "id": "A402649",
+  "mentions": [
+    "A402647"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 64,
+    "source": "joeis"
+  }
+}

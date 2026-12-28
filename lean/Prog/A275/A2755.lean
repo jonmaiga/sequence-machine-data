@@ -24,6 +24,7 @@ import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C026
+import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
@@ -34,7 +35,7 @@ import Seq.B000.C040
 import Seq.B000.C042
 import Seq.B000.C044
 import Seq.B000.C046
-import Seq.B000.C048
+import Seq.B000.C049
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -44,7 +45,10 @@ import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
+import Seq.B001.C010
 import Seq.B001.C011
+import Seq.B001.C012
+import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -353,6 +357,29 @@ namespace A275505
 /-- `4*A110526(n+2)` -/
 def P12922647000294600519.Spec : Prop :=
   ∀ n, P12922647000294600519.a n = A275505 (n + 1)
+
+end A275505
+
+/-! ## A275505.P2032462578470738040
+
+`A247051(9*(n+3))`
+-/
+
+namespace A275505.P2032462578470738040
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A247051 (9 * (n + 3))
+
+end
+
+end A275505.P2032462578470738040
+
+namespace A275505
+
+/-- `A247051(9*(n+3))` -/
+def P2032462578470738040.Spec : Prop :=
+  ∀ n, P2032462578470738040.a n = A275505 (n + 1)
 
 end A275505
 
@@ -725,33 +752,6 @@ def P13707250764232536579.Spec : Prop :=
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P13707250764232536579.correct : P13707250764232536579.Spec := by
   sequence_tactic Tactics.keepers_merged_references [A275505] [A275505.P13707250764232536579.f2, A275505.P13707250764232536579.f1, A275505.P13707250764232536579.a, A275505.P14987469937065214546.a] [A000034, A000034.P10773112074177680709.a, A049652, A049652.P15292321905598915633.a]
-
-end A275505
-
-/-! ## A275505.P3220717098558087350
-
-`A001077(n+1)+A110528(n)+A048878(n+1)`
--/
-
-namespace A275505.P3220717098558087350
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001077 (n + 1) + (A110528 n + A048878 (n + 1))
-
-end
-
-end A275505.P3220717098558087350
-
-namespace A275505
-
-/-- `A001077(n+1)+A110528(n)+A048878(n+1)` -/
-def P3220717098558087350.Spec : Prop :=
-  ∀ n, P3220717098558087350.a n = A275505 (n + 1)
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P3220717098558087350.correct : P3220717098558087350.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A275505] [A275505.P3220717098558087350.a, A275505.P14987469937065214546.a] [A001077, A001077.P9735676340896861968.a, A048878, A048878.P1357133484344244206.a, A110528, A110528.P118056775620788616.a]
 
 end A275505
 
@@ -1214,24 +1214,6 @@ end
 
 end A275516.P11856272297895987101
 
-/-! ## A275516.P16638495276176708114
-
-`p?[A345435(n+1)+A246146(3*n+1)]`
--/
-
-namespace A275516.P16638495276176708114
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A345435 (n + 1) + A246146 (3 * n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
-
-end
-
-end A275516.P16638495276176708114
-
 /-!
 # A275517: Number of n-block bicoverings of an n-set.
 
@@ -1576,6 +1558,66 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A275531.P16919357150053581991
+
+/-! ## A275531.P10676068152515202201
+
+`and(A275532(n+1), A387415(n+1))`
+-/
+
+namespace A275531.P10676068152515202201
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A275532 (n + 1)) (A387415 (n + 1))
+
+end
+
+end A275531.P10676068152515202201
+
+/-! ## A275531.P16491144365653869046
+
+`and(A275532(n+1), A387418(n+1))`
+-/
+
+namespace A275531.P16491144365653869046
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A275532 (n + 1)) (A387418 (n + 1))
+
+end
+
+end A275531.P16491144365653869046
+
+/-! ## A275531.P3306917817039877161
+
+`A275532(n+1)%A002762(n)`
+-/
+
+namespace A275531.P3306917817039877161
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A275532 (n + 1)) (A002762 n)
+
+end
+
+end A275531.P3306917817039877161
+
+/-! ## A275531.P16650083173421362459
+
+`and(A275532(n+1), A359082(n+1))`
+-/
+
+namespace A275531.P16650083173421362459
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A275532 (n + 1)) (A359082 (n + 1))
+
+end
+
+end A275531.P16650083173421362459
 
 /-!
 # A275532: Possible values for sum of numbers in Collatz trajectory (A033493), sorted into ascending order.
@@ -3246,21 +3288,6 @@ end
 
 end A275544.P14699301021094182559
 
-/-! ## A275544.P6698920295510698057
-
-`A000078(n+4)-A089859(A324098(n+1))`
--/
-
-namespace A275544.P6698920295510698057
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000078 (n + 4) - A089859 (A324098 (n + 1)).toNat
-
-end
-
-end A275544.P6698920295510698057
-
 /-! ## A275544.P16482962411005395057
 
 `A194640(2*(a(n-1)+a(n-2)))` with `a(0)=1, a(1)=2`
@@ -3293,6 +3320,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A275544.P11457954562429965016
+
+/-! ## A275544.P6627964321666773131
+
+`A351656(A005015(n+1))`
+-/
+
+namespace A275544.P6627964321666773131
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A351656 (A005015 (n + 1)).toNat
+
+end
+
+end A275544.P6627964321666773131
 
 /-!
 # A275545: Number of new duplicate terms at a given iteration of the Collatz (or 3x+1) map starting with 0.
@@ -3618,20 +3660,20 @@ end
 
 end A275551.P6609578759644525274
 
-/-! ## A275551.P12932701770010586016
+/-! ## A275551.P16058922535965292027
 
-`n*A384879(a(n-1))` with `a(0)=1`
+`A338546(A186998(n))`
 -/
 
-namespace A275551.P12932701770010586016
+namespace A275551.P16058922535965292027
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  (n : ℤ) * A384879 (a (n - 1)).toNat
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A338546 (A186998 n).toNat
 
 end
 
-end A275551.P12932701770010586016
+end A275551.P16058922535965292027
 
 /-!
 # A275552: Number of classes of endofunctions of [n] under vertical translation mod n and complement to n+1.
@@ -3729,27 +3771,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A275553.P1248703885135448070
-
-/-!
-# A275555: Number of classes of endofunctions of [n] under vertical translation mod n, rotation and reversal.
-
-The programs for A275555, there is no canonical definition to state claims against.
--/
-
-/-! ## A275555.P16547665445866892447
-
-`A212218(A112306(n)-A033264(n+1))`
--/
-
-namespace A275555.P16547665445866892447
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A212218 (A112306 n - A033264 (n + 1)).toNat
-
-end
-
-end A275555.P16547665445866892447
 
 /-!
 # A275556: Number of classes of endofunctions of [n] under vertical translation mod n, rotation, complement to n+1 and reversal.
@@ -6184,21 +6205,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A275592.P1878566965663407837
-
-/-! ## A275592.P2789356144635835394
-
-`A335235(A000041(n))+A100771(n+2)`
--/
-
-namespace A275592.P2789356144635835394
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A335235 (A000041 n).toNat + A100771 (n + 2)
-
-end
-
-end A275592.P2789356144635835394
 
 /-!
 # A275593: Shifts 2 places left under MNL transform.

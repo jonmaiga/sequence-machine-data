@@ -1,0 +1,21 @@
+{
+  "description": "Number of centered series-reduced trees with n nodes.",
+  "id": "A403234",
+  "mentions": [
+    "A000014",
+    "A000055",
+    "A000676",
+    "A000677",
+    "A001678"
+  ],
+  "tags": [
+    "formulas",
+    "nonn",
+    "unreviewed"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 41,
+    "source": "oeis-bfile"
+  }
+}

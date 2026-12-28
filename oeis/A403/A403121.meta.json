@@ -1,0 +1,18 @@
+{
+  "description": "Number of solutions to +-1 +-2 +-3 +- ... +-4*n = 0 with exactly 2*n sign changes when the signs are considered cyclically.",
+  "id": "A403121",
+  "mentions": [
+    "A058377",
+    "A063074",
+    "A063865"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 23,
+    "source": "oeis-bfile"
+  }
+}

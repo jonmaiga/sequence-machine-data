@@ -10,6 +10,7 @@ import Seq.B000.C008
 import Seq.B000.C009
 import Seq.B000.C011
 import Seq.B000.C012
+import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C016
 import Seq.B000.C017
@@ -20,14 +21,12 @@ import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
-import Seq.B000.C030
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C041
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
-import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C008
 import Seq.B002.C000
@@ -56,7 +55,6 @@ import Seq.Opaque.C015
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers_references
 import Tactics.Generated.window7_closers_references
@@ -1578,27 +1576,6 @@ end
 end A041329.P17021323501461991864
 
 /-!
-# A041331: Denominators of continued fraction convergents to sqrt(179).
-
-The programs for A041331, there is no canonical definition to state claims against.
--/
-
-/-! ## A041331.P10105166676793092003
-
-`A342516(A176777(n))`
--/
-
-namespace A041331.P10105166676793092003
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A342516 (A176777 n).toNat
-
-end
-
-end A041331.P10105166676793092003
-
-/-!
 # A041332: Numerators of continued fraction convergents to sqrt(180).
 
 The programs for A041332, the canonical program `A041332.P8305530343199949759` is in `Seq.B000.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A041332 has offset 0).
@@ -2164,29 +2141,6 @@ theorem P10750379506597526706.correct : P10750379506597526706.Spec := by
 
 end A041336
 
-/-! ## A041336.P18058907063089992808
-
-`A042402(n)/A090270(A020639(3*(n+1)))`
--/
-
-namespace A041336.P18058907063089992808
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A042402 n : ℚ) / (A090270 (A020639 (3 * (n + 1))).toNat : ℚ)
-
-end
-
-end A041336.P18058907063089992808
-
-namespace A041336
-
-/-- `A042402(n)/A090270(A020639(3*(n+1)))` -/
-def P18058907063089992808.Spec : Prop :=
-  ∀ n, P18058907063089992808.a n = (A041336 n : ℚ)
-
-end A041336
-
 /-! ## A041336.P16362450081742998469
 
 `A042402(n)/A155997(A000217(n))`
@@ -2207,6 +2161,29 @@ namespace A041336
 /-- `A042402(n)/A155997(A000217(n))` -/
 def P16362450081742998469.Spec : Prop :=
   ∀ n, P16362450081742998469.a n = (A041336 n : ℚ)
+
+end A041336
+
+/-! ## A041336.P18058907063089992808
+
+`A042402(n)/A090270(A020639(3*(n+1)))`
+-/
+
+namespace A041336.P18058907063089992808
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A042402 n : ℚ) / (A090270 (A020639 (3 * (n + 1))).toNat : ℚ)
+
+end
+
+end A041336.P18058907063089992808
+
+namespace A041336
+
+/-- `A042402(n)/A090270(A020639(3*(n+1)))` -/
+def P18058907063089992808.Spec : Prop :=
+  ∀ n, P18058907063089992808.a n = (A041336 n : ℚ)
 
 end A041336
 
@@ -3781,27 +3758,6 @@ def P12118253612746017865.Spec : Prop :=
   ∀ n, P12118253612746017865.a n = A041367 n
 
 end A041367
-
-/-!
-# A041369: Denominators of continued fraction convergents to sqrt(199).
-
-The programs for A041369, there is no canonical definition to state claims against.
--/
-
-/-! ## A041369.P1773263207286666414
-
-`a(n-2)+a(n-1)*A328855(a(n-1))` with `a(0)=1, a(1)=9`
--/
-
-namespace A041369.P1773263207286666414
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 9] fun n a =>
-  a (n - 2) + a (n - 1) * A328855 (a (n - 1)).toNat
-
-end
-
-end A041369.P1773263207286666414
 
 /-!
 # A041370: Numerators of continued fraction convergents to sqrt(200).

@@ -2,6 +2,7 @@
   "description": "Number of partitions of n such that the largest part is >= n/2 and if the partition has k parts then the smallest part is >= k.",
   "id": "A387737",
   "mentions": [
+    "A003106",
     "A387735",
     "A387736",
     "A387738",

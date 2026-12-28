@@ -1,0 +1,19 @@
+{
+  "description": "a(0) = 0, a(1) = 1; for n >= 2, if n mod 5 = 0 then a(n) = a(n/5), and if n mod 5 != 0 then a(n) = a(floor(n/5)) + a(floor(n/5) + 1).",
+  "id": "A403251",
+  "mentions": [
+    "A002487",
+    "A117535",
+    "A403250"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 101,
+    "source": "oeis-bfile"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "description": "Number of primitive 3 X 3 magic squares of nine distinct positive integers with central entry A403641(n)^2, exactly six square entries and two complete lines of squares through the center, up to rotation and reflection.",
+  "id": "A403642",
+  "mentions": [
+    "A221669",
+    "A403641",
+    "A403643"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 87,
+    "source": "oeis-bfile"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "description": "Number of labeled connected well-covered simple graphs on n vertices.",
+  "id": "A403872",
+  "mentions": [
+    "A001187",
+    "A222625",
+    "A222626",
+    "A403871"
+  ],
+  "tags": [
+    "formulas",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 12,
+    "source": "oeis-entry"
+  }
+}

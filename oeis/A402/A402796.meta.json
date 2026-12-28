@@ -1,0 +1,20 @@
+{
+  "description": "a(n) = p(13*n + 6), where p(k) is the number of partitions of k.",
+  "id": "A402796",
+  "mentions": [
+    "A000041",
+    "A010819",
+    "A213256",
+    "A213260",
+    "A213261"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 21,
+    "source": "oeis-bfile"
+  }
+}

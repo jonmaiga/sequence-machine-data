@@ -1,5 +1,5 @@
 {
-  "description": "Difference between the maximal digit in the primorial base expansion of n and the maximal exponent in the prime factorization of n.",
+  "description": "Difference between the maximum digit in the primorial base expansion of n and the maximum exponent in the prime factorization of n.",
   "id": "A350074",
   "mentions": [
     "A051903",

@@ -1,0 +1,19 @@
+{
+  "description": "Number of monotone Boolean functions of n variables that are incomparable with their duals.",
+  "id": "A403566",
+  "mentions": [
+    "A000372",
+    "A001206"
+  ],
+  "tags": [
+    "formulas",
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 9,
+    "source": "oeis-entry"
+  }
+}

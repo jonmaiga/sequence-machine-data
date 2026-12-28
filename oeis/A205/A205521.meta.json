@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that 4*11^n - 1 is prime.",
+  "description": "Numbers k such that 4*11^k - 1 is prime.",
   "id": "A205521",
   "mentions": [
     "A005540",
@@ -8,6 +8,7 @@
     "A199020"
   ],
   "tags": [
+    "more",
     "nonn"
   ],
   "terms": {

@@ -1,0 +1,20 @@
+{
+  "description": "Number of monotone Boolean functions of n variables that are strictly less than their duals.",
+  "id": "A403567",
+  "mentions": [
+    "A000372",
+    "A001206",
+    "A403566"
+  ],
+  "tags": [
+    "formulas",
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 9,
+    "source": "oeis-entry"
+  }
+}

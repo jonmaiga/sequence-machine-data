@@ -17,18 +17,16 @@ import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
-import Seq.B000.C021
+import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C026
 import Seq.B000.C027
-import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C033
 import Seq.B000.C034
-import Seq.B000.C036
+import Seq.B000.C037
 import Seq.B000.C040
-import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B001.C000
 import Seq.B001.C001
@@ -37,6 +35,8 @@ import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C009
 import Seq.B002.C000
+import Seq.B002.C006
+import Seq.B004.C003
 import Seq.Opaque.C000
 import Seq.Opaque.C004
 import Seq.Opaque.C006
@@ -1628,29 +1628,32 @@ theorem P18352417879070812044.correct : P18352417879070812044.Spec := by
 
 end A013711
 
-/-! ## A013711.P12120148412433738113
+/-! ## A013711.P8833236302889503676
 
-`record[A091097(n+1)]`
+`record[ratio[A304255(n)]]`
 -/
 
-namespace A013711.P12120148412433738113
+namespace A013711.P8833236302889503676
 noncomputable section
 
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A091097 (n + 1)
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A304255 n
 
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (f2 (n + 1) : ℚ) / (f2 n : ℚ)
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
   f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
 
 end
 
-end A013711.P12120148412433738113
+end A013711.P8833236302889503676
 
 namespace A013711
 
-/-- `record[A091097(n+1)]` -/
-def P12120148412433738113.Spec : Prop :=
-  ∀ n, P12120148412433738113.a n = A013711 n
+/-- `record[ratio[A304255(n)]]` -/
+def P8833236302889503676.Spec : Prop :=
+  ∀ n, P8833236302889503676.a n = (A013711 n : ℚ)
 
 end A013711
 
@@ -1877,57 +1880,55 @@ theorem P7537084259109741933.correct : P7537084259109741933.Spec := by
 
 end A013712
 
-/-! ## A013712.P2318150188157447792
+/-! ## A013712.P17229666032118085347
 
-`7*A000420(n)²`
+`record[ratio[A317014(n)]]`
 -/
 
-namespace A013712.P2318150188157447792
+namespace A013712.P17229666032118085347
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  7 * A000420 n ^ 2
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A317014 n
+
+def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (f2 (n + 1) : ℚ) / (f2 n : ℚ)
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
 
 end
 
-end A013712.P2318150188157447792
+end A013712.P17229666032118085347
 
 namespace A013712
 
-/-- `7*A000420(n)²` -/
-def P2318150188157447792.Spec : Prop :=
-  ∀ n, P2318150188157447792.a n = A013712 n
-
-/-- Found by the tactic `unfold_references`. -/
-theorem P2318150188157447792.correct : P2318150188157447792.Spec := by
-  sequence_tactic Tactics.unfold_references [A013712] [A013712.P2318150188157447792.a, A013712.P6679868428762462317.a] [A000420, A000420.P3695589171832359676.a] {features := []}
+/-- `record[ratio[A317014(n)]]` -/
+def P17229666032118085347.Spec : Prop :=
+  ∀ n, P17229666032118085347.a n = (A013712 n : ℚ)
 
 end A013712
 
-/-! ## A013712.P10424426181251621196
+/-! ## A013712.P17608911151288093978
 
-`A087752(n+1)/7`
+`A317014((n+1)²)`
 -/
 
-namespace A013712.P10424426181251621196
+namespace A013712.P17608911151288093978
 noncomputable section
 
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A087752 (n + 1) : ℚ) / 7
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A317014 ((n + 1) ^ 2)
 
 end
 
-end A013712.P10424426181251621196
+end A013712.P17608911151288093978
 
 namespace A013712
 
-/-- `A087752(n+1)/7` -/
-def P10424426181251621196.Spec : Prop :=
-  ∀ n, P10424426181251621196.a n = (A013712 n : ℚ)
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P10424426181251621196.correct : P10424426181251621196.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A013712] [A013712.P10424426181251621196.a, A013712.P6679868428762462317.a] [A087752, A087752.P9313098847540107125.a]
+/-- `A317014((n+1)²)` -/
+def P17608911151288093978.Spec : Prop :=
+  ∀ n, P17608911151288093978.a n = A013712 n
 
 end A013712
 

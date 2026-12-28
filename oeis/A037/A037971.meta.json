@@ -1,5 +1,5 @@
 {
-  "description": "Numbers whose maximal base-2 run length is 4.",
+  "description": "Numbers whose maximum base-2 run length is 4.",
   "id": "A037971",
   "mentions": [
     "A043276"
@@ -10,7 +10,7 @@
   ],
   "terms": {
     "offset": 1,
-    "size": 49,
+    "size": 56,
     "source": "joeis"
   }
 }

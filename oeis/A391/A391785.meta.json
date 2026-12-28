@@ -1,5 +1,5 @@
 {
-  "description": "Decimal expansion of zeta(2) * Product_{p prime} (1 - 2/p^2 + 1/p^(2/5) - 1/p^(3/2) + 1/p^4).",
+  "description": "Decimal expansion of zeta(2) * Product_{p prime} (1 - 2/p^2 + 1/p^(5/2) - 1/p^(7/2) + 1/p^4).",
   "id": "A391785",
   "mentions": [
     "A013661"
@@ -11,6 +11,6 @@
   "terms": {
     "offset": 0,
     "size": 105,
-    "source": "oeis-entry"
+    "source": "joeis"
   }
 }

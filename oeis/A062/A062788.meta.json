@@ -1,5 +1,5 @@
 {
-  "description": "Squares of the form 5n*(n-1)+1.",
+  "description": "Squares of the form 5k*(k-1)+1.",
   "id": "A062788",
   "mentions": [
     "A049683",
@@ -13,6 +13,6 @@
   "terms": {
     "offset": 1,
     "size": 13,
-    "source": "joeis"
+    "source": "oeis-bfile"
   }
 }

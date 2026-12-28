@@ -1,0 +1,19 @@
+{
+  "description": "a(n) is the least number which is the end of an arithmetic progression of exactly n odd squarefree semiprimes (A046388).",
+  "id": "A403701",
+  "mentions": [
+    "A046388",
+    "A398685",
+    "A398686",
+    "A403702"
+  ],
+  "tags": [
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 32,
+    "source": "oeis-entry"
+  }
+}

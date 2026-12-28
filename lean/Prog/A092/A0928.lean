@@ -31,6 +31,7 @@ import Seq.B000.C029
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
+import Seq.B000.C034
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
@@ -97,7 +98,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
@@ -4102,6 +4102,21 @@ end
 
 end A092820.P18084315750955427670
 
+/-! ## A092820.P11735318185921182800
+
+`ceil((A035016(2*n)+2*A007331(4*n))/15)`
+-/
+
+namespace A092820.P11735318185921182800
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ⌈(A035016 (2 * n) + 2 * A007331 (4 * n) : ℚ) / 15⌉
+
+end
+
+end A092820.P11735318185921182800
+
 /-! ## A092820.P10582197683197566943
 
 `ceil(A023920(9*n)/15)`
@@ -4116,21 +4131,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A092820.P10582197683197566943
-
-/-! ## A092820.P18126344036760675555
-
-`ceil(A028579(16*n)/15)`
--/
-
-namespace A092820.P18126344036760675555
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈(A028579 (16 * n) : ℚ) / 15⌉
-
-end
-
-end A092820.P18126344036760675555
 
 /-! ## A092820.P8605941140908270492
 
@@ -4147,20 +4147,20 @@ end
 
 end A092820.P8605941140908270492
 
-/-! ## A092820.P11735318185921182800
+/-! ## A092820.P18126344036760675555
 
-`ceil((A035016(2*n)+2*A007331(4*n))/15)`
+`ceil(A028579(16*n)/15)`
 -/
 
-namespace A092820.P11735318185921182800
+namespace A092820.P18126344036760675555
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈(A035016 (2 * n) + 2 * A007331 (4 * n) : ℚ) / 15⌉
+  ⌈(A028579 (16 * n) : ℚ) / 15⌉
 
 end
 
-end A092820.P11735318185921182800
+end A092820.P18126344036760675555
 
 /-!
 # A092821: Table read by rows: T(n,k)= z (z') or product of z with its complex conjugate, with z=Sum[binomial[n,t] I^t, {t,0,k}].
@@ -4182,21 +4182,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A092821.P16798336271064282658
-
-/-! ## A092821.P10615618592567392359
-
-`A204330(A030237(n+1)*A091351(n))`
--/
-
-namespace A092821.P10615618592567392359
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A204330 (A030237 (n + 1) * A091351 n).toNat
-
-end
-
-end A092821.P10615618592567392359
 
 /-! ## A092821.P1436874897817335106
 

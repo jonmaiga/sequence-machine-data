@@ -3,6 +3,7 @@
   "id": "A056881",
   "mentions": [
     "A000104",
+    "A006724",
     "A006748"
   ],
   "tags": [
@@ -11,6 +12,6 @@
   "terms": {
     "offset": 1,
     "size": 40,
-    "source": "oeis-entry"
+    "source": "oeis-bfile"
   }
 }

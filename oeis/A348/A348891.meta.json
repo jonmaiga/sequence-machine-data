@@ -1,5 +1,5 @@
 {
-  "description": "Minimal absolute value of determinant of a nonsingular n X n symmetric Toeplitz matrix using the first n prime numbers.",
+  "description": "Minimum absolute value of determinant of a nonsingular n X n symmetric Toeplitz matrix using the first n prime numbers.",
   "id": "A348891",
   "mentions": [
     "A350932",

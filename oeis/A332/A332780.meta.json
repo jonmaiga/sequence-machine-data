@@ -9,11 +9,12 @@
   "tags": [
     "base",
     "formulas",
+    "look",
     "nonn"
   ],
   "terms": {
     "offset": 0,
     "size": 80,
-    "source": "joeis"
+    "source": "oeis-bfile"
   }
 }

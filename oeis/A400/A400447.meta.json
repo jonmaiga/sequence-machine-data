@@ -1,0 +1,17 @@
+{
+  "description": "Maximum difference between successive terms in the subsequence of integers which are divisible by exactly one of the first n primes.",
+  "id": "A400447",
+  "mentions": [
+    "A002110",
+    "A048670"
+  ],
+  "tags": [
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 10,
+    "source": "oeis-entry"
+  }
+}

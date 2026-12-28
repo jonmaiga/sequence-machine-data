@@ -32,14 +32,15 @@ import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C041
+import Seq.B000.C043
 import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B001.C000
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
-import Seq.B001.C012
 import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
@@ -47,16 +48,19 @@ import Seq.B002.C002
 import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C005
-import Seq.B002.C006
 import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C004
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B005.C000
+import Seq.B005.C001
 import Seq.B005.C002
+import Seq.B005.C003
 import Seq.B006.C000
+import Seq.B006.C001
 import Seq.B006.C002
+import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
@@ -79,7 +83,7 @@ import Seq.Opaque.C017
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
+import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
@@ -99,21 +103,6 @@ set_option linter.unreachableTactic false
 
 The programs for A114700, there is no canonical definition to state claims against.
 -/
-
-/-! ## A114700.P3408092842557185775
-
-`A143200(n)^A128568(A351978(n))`
--/
-
-namespace A114700.P3408092842557185775
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A143200 n : ℚ) ^ (A128568 (A351978 n).toNat : ℤ)
-
-end
-
-end A114700.P3408092842557185775
 
 /-! ## A114700.P16149967180735770487
 
@@ -145,21 +134,6 @@ end
 
 end A114700.P11385870775614746722
 
-/-! ## A114700.P10061941067975252059
-
-`A143200(n)^A325797(A268232(n+1))`
--/
-
-namespace A114700.P10061941067975252059
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A143200 n : ℚ) ^ (A325797 (A268232 (n + 1)).toNat : ℤ)
-
-end
-
-end A114700.P10061941067975252059
-
 /-! ## A114700.P8301204909006446215
 
 `A143200(n)^A337371(A143201(2*(n+2)))`
@@ -174,6 +148,36 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A114700.P8301204909006446215
+
+/-! ## A114700.P4047875192155256422
+
+`A091337(A219206(n))`
+-/
+
+namespace A114700.P4047875192155256422
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A091337 (A219206 n).toNat
+
+end
+
+end A114700.P4047875192155256422
+
+/-! ## A114700.P6757808437528279059
+
+`A166698(A166962(n+1))`
+-/
+
+namespace A114700.P6757808437528279059
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A166698 (A166962 (n + 1)).toNat
+
+end
+
+end A114700.P6757808437528279059
 
 /-!
 # A114701: Number of sets {p, p'}, where p is a partition of n and p' is conjugate partition of p such that p and p' have no common parts.
@@ -726,27 +730,6 @@ def P2900987658467191500.Spec : Prop :=
 end A114705
 
 /-!
-# A114706: Triangle read by rows: T(n,k) is the number of hill-free Schroeder paths of length 2n and having k ascents (n>=1; 0<=k<=n-1). A Schroeder path of length 2n is a lattice path from (0,0) to (2n,0) consisting of U=(1,1), D=(1,-1) and H=(2,0) steps and never going below the x-axis. A hill is a peak at height 1. An ascent in a Schroeder path is a maximal sequence of consecutive U steps.
-
-The programs for A114706, there is no canonical definition to state claims against.
--/
-
-/-! ## A114706.P5433820365087450506
-
-`A353847(A046740(n+2))`
--/
-
-namespace A114706.P5433820365087450506
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A353847 (A046740 (n + 2)).toNat
-
-end
-
-end A114706.P5433820365087450506
-
-/-!
 # A114707: a(1)=1. For n>1, a(n) = a(n-1) + (number of distinct primes dividing n but not a(n-1)).
 
 The programs for A114707, the canonical program `A114707.P3298939068066820916` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A114707 has offset 1).
@@ -848,26 +831,26 @@ def P8166037852144089592.Spec : Prop :=
 
 end A114707
 
-/-! ## A114707.P14323556071853245282
+/-! ## A114707.P6358012695080462309
 
-`A363741(A323642(n+2))+n`
+`A001227(A125911(A290479(n+1)))+n`
 -/
 
-namespace A114707.P14323556071853245282
+namespace A114707.P6358012695080462309
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A363741 (A323642 (n + 2)).toNat + (n : ℤ)
+  A001227 (A125911 (A290479 (n + 1)).toNat).toNat + (n : ℤ)
 
 end
 
-end A114707.P14323556071853245282
+end A114707.P6358012695080462309
 
 namespace A114707
 
-/-- `A363741(A323642(n+2))+n` -/
-def P14323556071853245282.Spec : Prop :=
-  ∀ n, P14323556071853245282.a n = A114707 (n + 1)
+/-- `A001227(A125911(A290479(n+1)))+n` -/
+def P6358012695080462309.Spec : Prop :=
+  ∀ n, P6358012695080462309.a n = A114707 (n + 1)
 
 end A114707
 
@@ -986,26 +969,26 @@ def P14387720703568055324.Spec : Prop :=
 
 end A114708
 
-/-! ## A114708.P7358589887668073193
+/-! ## A114708.P8419053478651346231
 
-`A353506(A355653(n+1))`
+`A033772(A282418(n))`
 -/
 
-namespace A114708.P7358589887668073193
+namespace A114708.P8419053478651346231
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A353506 (A355653 (n + 1)).toNat
+  A033772 (A282418 n).toNat
 
 end
 
-end A114708.P7358589887668073193
+end A114708.P8419053478651346231
 
 namespace A114708
 
-/-- `A353506(A355653(n+1))` -/
-def P7358589887668073193.Spec : Prop :=
-  ∀ n, P7358589887668073193.a n = A114708 (n + 2)
+/-- `A033772(A282418(n))` -/
+def P8419053478651346231.Spec : Prop :=
+  ∀ n, P8419053478651346231.a n = A114708 (n + 2)
 
 end A114708
 
@@ -1133,21 +1116,6 @@ end A114710
 
 The programs for A114711, there is no canonical definition to state claims against.
 -/
-
-/-! ## A114711.P14313385782120832139
-
-`A182880(n)/A023134(n+1)`
--/
-
-namespace A114711.P14313385782120832139
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A182880 n : ℚ) / (A023134 (n + 1) : ℚ)
-
-end
-
-end A114711.P14313385782120832139
 
 /-! ## A114711.P15179921683259261737
 
@@ -1434,20 +1402,20 @@ end
 
 end A114717.P6308217955407424441
 
-/-! ## A114717.P1781267800546574154
+/-! ## A114717.P5735989463213084610
 
-`A095788(A173675(n+1))`
+`A105109(A173675(n+1))`
 -/
 
-namespace A114717.P1781267800546574154
+namespace A114717.P5735989463213084610
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A095788 (A173675 (n + 1)).toNat
+  A105109 (A173675 (n + 1)).toNat
 
 end
 
-end A114717.P1781267800546574154
+end A114717.P5735989463213084610
 
 /-! ## A114717.P15054369761489394104
 
@@ -4269,6 +4237,29 @@ theorem P3570042180189453089.correct : P3570042180189453089.Spec := by
 
 end A114761
 
+/-! ## A114761.P8151485099617276399
+
+`A126981(2*n)`
+-/
+
+namespace A114761.P8151485099617276399
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A126981 (2 * n)
+
+end
+
+end A114761.P8151485099617276399
+
+namespace A114761
+
+/-- `A126981(2*n)` -/
+def P8151485099617276399.Spec : Prop :=
+  ∀ n, P8151485099617276399.a n = A114761 n
+
+end A114761
+
 /-! ## A114761.P7994711869080932506
 
 `A011547(n)^2`
@@ -5394,27 +5385,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A114783.P3056821591711505891
-
-/-!
-# A114784: Smallest prime of the form: all twos followed by prime(n). a(n) > prime(n). 0 if no such prime exists.
-
-The programs for A114784, there is no canonical definition to state claims against.
--/
-
-/-! ## A114784.P2121107329029447905
-
-`A138306(A305491(2*(n+2))+A185643(n+2))`
--/
-
-namespace A114784.P2121107329029447905
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A138306 (A305491 (2 * (n + 2)) + A185643 (n + 2)).toNat
-
-end
-
-end A114784.P2121107329029447905
 
 /-!
 # A114785: Smallest prime of the form: all threes followed by prime(n). a(n) >prime(n). 0 if no such prime exists.

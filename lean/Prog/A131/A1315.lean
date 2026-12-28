@@ -29,9 +29,8 @@ import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
-import Seq.B000.C034
+import Seq.B000.C032
 import Seq.B000.C035
-import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
@@ -41,8 +40,9 @@ import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C046
 import Seq.B000.C047
-import Seq.B000.C049
-import Seq.B000.C052
+import Seq.B000.C048
+import Seq.B000.C050
+import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -63,10 +63,11 @@ import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B004.C000
-import Seq.B004.C002
+import Seq.B004.C003
 import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
+import Seq.B005.C002
 import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B007.C000
@@ -95,7 +96,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
@@ -3876,39 +3876,6 @@ end A131511.P45990275948345990
 The programs for A131512, there is no canonical definition to state claims against.
 -/
 
-/-! ## A131512.P12430348891793359145
-
-`A195841(record[A355366(2*(n+3))])+A002522(n)`
--/
-
-namespace A131512.P12430348891793359145
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A355366 (2 * (n + 3))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A195841 (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)).toNat + A002522 n
-
-end
-
-end A131512.P12430348891793359145
-
-/-! ## A131512.P10616494133314169063
-
-`A356944(n²+2)`
--/
-
-namespace A131512.P10616494133314169063
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A356944 (n ^ 2 + 2)
-
-end
-
-end A131512.P10616494133314169063
-
 /-! ## A131512.P1770417837849291546
 
 `A256827(a(n-1))+n` with `a(0)=2, a(1)=3`
@@ -6100,6 +6067,10 @@ namespace A131528
 def P2058890092935058443.Spec : Prop :=
   ∀ n, P2058890092935058443.a n = (A131528 n : ℚ)
 
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P2058890092935058443.correct : P2058890092935058443.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A131528] [A131528.P2058890092935058443.a, A131528.P18170660430909250051.a] [A131683, A131683.P6941666482806603844.a]
+
 end A131528
 
 /-! ## A131528.P18258742047471139963
@@ -6713,27 +6684,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A131537.P15750841695492225108
-
-/-!
-# A131538: Exponent of least power of 2 having exactly n consecutive 4's in its decimal representation.
-
-The programs for A131538, there is no canonical definition to state claims against.
--/
-
-/-! ## A131538.P16376642830100925251
-
-`A160124(A282913(n))`
--/
-
-namespace A131538.P16376642830100925251
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A160124 (A282913 n).toNat
-
-end
-
-end A131538.P16376642830100925251
 
 /-!
 # A131540: Exponent of least power of 2 having exactly n consecutive 6's in its decimal representation.
@@ -8370,28 +8320,6 @@ end
 
 end A131573.P7636256508238054250
 
-/-! ## A131573.P2363333501744721003
-
-`∪[A346891(n+1), A346940(n+1)]`
--/
-
-namespace A131573.P2363333501744721003
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A346891 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A346940 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A131573.P2363333501744721003
-
 /-! ## A131573.P4916373573697702750
 
 `record[A346891(A318126(n))]`
@@ -8409,6 +8337,51 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A131573.P4916373573697702750
+
+/-! ## A131573.P8243487150809927802
+
+`A286956(A346891(n+1))`
+-/
+
+namespace A131573.P8243487150809927802
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A286956 (A346891 (n + 1)).toNat
+
+end
+
+end A131573.P8243487150809927802
+
+/-! ## A131573.P14578067909002471848
+
+`A346891(A187829(n+1))`
+-/
+
+namespace A131573.P14578067909002471848
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A346891 (A187829 (n + 1)).toNat
+
+end
+
+end A131573.P14578067909002471848
+
+/-! ## A131573.P15745946382065080634
+
+`A346891(A077168(n))`
+-/
+
+namespace A131573.P15745946382065080634
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A346891 (A077168 n).toNat
+
+end
+
+end A131573.P15745946382065080634
 
 /-!
 # A131574: Numbers k that are the product of two distinct odd primes and x^2 + y^2 = k has integer solutions.
@@ -9645,6 +9618,21 @@ end
 
 end A131576.P14542384238691344484
 
+/-! ## A131576.P5687777860208569252
+
+`A079247(n+1)-A336305(n+1)`
+-/
+
+namespace A131576.P5687777860208569252
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A079247 (n + 1) - A336305 (n + 1)
+
+end
+
+end A131576.P5687777860208569252
+
 /-! ## A131576.P7395790706884902985
 
 `A001227(n+1)-A333805(2*(n+1))`
@@ -9797,21 +9785,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A131576.P979599009248862146
-
-/-! ## A131576.P2110345350965279812
-
-`A139354(A347266(n+1))`
--/
-
-namespace A131576.P2110345350965279812
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A139354 (A347266 (n + 1)).toNat
-
-end
-
-end A131576.P2110345350965279812
 
 /-!
 # A131577: Zero followed by powers of 2 (cf. A000079).

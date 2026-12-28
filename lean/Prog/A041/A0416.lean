@@ -11,15 +11,15 @@ import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
+import Seq.B000.C013
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C023
 import Seq.B000.C025
-import Seq.B000.C026
+import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C046
-import Seq.B000.C047
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C012
@@ -36,16 +36,13 @@ import Seq.Opaque.C001
 import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C006
-import Seq.Opaque.C008
 import Seq.Opaque.C010
-import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
-import Seq.Opaque.C017
+import Seq.Opaque.C016
 import Seq.Opaque.C018
 import Seq.Opaque.C019
-import Seq.Opaque.C020
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.window7_closers_references
 import Tactics.generating_function
@@ -58,7 +55,7 @@ set_option linter.unreachableTactic false
 /-!
 # A041600: Numerators of continued fraction convergents to sqrt(318).
 
-The programs for A041600, the canonical program `A041600.P3389583934065174211` is in `Seq.B000.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A041600 has offset 0).
+The programs for A041600, the canonical program `A041600.P3389583934065174211` is in `Seq.B000.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A041600 has offset 0).
 
 The definition of A041600 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041600.anchor (n : ℕ) : (A041600 n : ℝ) = (GenContFract.of (√318 : ℝ)).nums n` in `Proof.A041.A041600`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -67,7 +64,7 @@ The definition of A041600 is `verified`: an anchor theorem with a hand-written p
 
 `ogf((17+18x+89x^2+107x^3+89x^4-18x^5+17x^6-x^7)/(1-214x^4+x^8))`
 
-The canonical program, it is in `Seq.B000.C008`.
+The canonical program, it is in `Seq.B000.C009`.
 -/
 
 namespace A041600
@@ -85,7 +82,7 @@ end A041600
 /-!
 # A041601: Denominators of continued fraction convergents to sqrt(318).
 
-The programs for A041601, the canonical program `A041601.P8580655492511443023` is in `Seq.B000.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A041601 has offset 0).
+The programs for A041601, the canonical program `A041601.P8580655492511443023` is in `Seq.B000.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A041601 has offset 0).
 
 The definition of A041601 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041601.anchor (n : ℕ) : (A041601 n : ℝ) = (GenContFract.of (√318 : ℝ)).dens n` in `Proof.A041.A041601`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -94,7 +91,7 @@ The definition of A041601 is `verified`: an anchor theorem with a hand-written p
 
 `ogf((1+x+5x^2+6x^3-5x^4+x^5-x^6)/(1-214x^4+x^8))`
 
-The canonical program, it is in `Seq.B000.C008`.
+The canonical program, it is in `Seq.B000.C009`.
 -/
 
 namespace A041601
@@ -179,7 +176,7 @@ end A041603.P7364511345833668324
 /-!
 # A041604: Numerators of continued fraction convergents to sqrt(320).
 
-The programs for A041604, the canonical program `A041604.P15022431847190820657` is in `Seq.B000.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A041604 has offset 0).
+The programs for A041604, the canonical program `A041604.P15022431847190820657` is in `Seq.B000.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A041604 has offset 0).
 
 The definition of A041604 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041604.anchor (n : ℕ) : (A041604 n : ℝ) = (GenContFract.of (√320 : ℝ)).nums n` in `Proof.A041.A041604`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -188,7 +185,7 @@ The definition of A041604 is `verified`: an anchor theorem with a hand-written p
 
 `ogf((17+18x+143x^2+161x^3+143x^4-18x^5+17x^6-x^7)/(1-322x^4+x^8))`
 
-The canonical program, it is in `Seq.B000.C008`.
+The canonical program, it is in `Seq.B000.C009`.
 -/
 
 namespace A041604
@@ -206,7 +203,7 @@ end A041604
 /-!
 # A041605: Denominators of continued fraction convergents to sqrt(320).
 
-The programs for A041605, the canonical program `A041605.P3762365479791126084` is in `Seq.B000.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A041605 has offset 0).
+The programs for A041605, the canonical program `A041605.P3762365479791126084` is in `Seq.B000.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A041605 has offset 0).
 
 The definition of A041605 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041605.anchor (n : ℕ) : (A041605 n : ℝ) = (GenContFract.of (√320 : ℝ)).dens n` in `Proof.A041.A041605`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -215,7 +212,7 @@ The definition of A041605 is `verified`: an anchor theorem with a hand-written p
 
 `ogf((1+x+8x^2+9x^3-8x^4+x^5-x^6)/(1-322x^4+x^8))`
 
-The canonical program, it is in `Seq.B000.C008`.
+The canonical program, it is in `Seq.B000.C009`.
 -/
 
 namespace A041605
@@ -233,7 +230,7 @@ end A041605
 /-!
 # A041606: Numerators of continued fraction convergents to sqrt(321).
 
-The programs for A041606, the canonical program `A041606.P15046462279665403279` is in `Seq.B000.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A041606 has offset 0).
+The programs for A041606, the canonical program `A041606.P15046462279665403279` is in `Seq.B000.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A041606 has offset 0).
 
 The definition of A041606 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041606.anchor (n : ℕ) : (A041606 n : ℝ) = (GenContFract.of (√321 : ℝ)).nums n` in `Proof.A041.A041606`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -242,7 +239,7 @@ The definition of A041606 is `verified`: an anchor theorem with a hand-written p
 
 `ogf((17+18x+197x^2+215x^3+197x^4-18x^5+17x^6-x^7)/(1-430x^4+x^8))`
 
-The canonical program, it is in `Seq.B000.C008`.
+The canonical program, it is in `Seq.B000.C009`.
 -/
 
 namespace A041606
@@ -260,7 +257,7 @@ end A041606
 /-!
 # A041607: Denominators of continued fraction convergents to sqrt(321).
 
-The programs for A041607, the canonical program `A041607.P17559577156879771660` is in `Seq.B000.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A041607 has offset 0).
+The programs for A041607, the canonical program `A041607.P17559577156879771660` is in `Seq.B000.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A041607 has offset 0).
 
 The definition of A041607 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041607.anchor (n : ℕ) : (A041607 n : ℝ) = (GenContFract.of (√321 : ℝ)).dens n` in `Proof.A041.A041607`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -269,7 +266,7 @@ The definition of A041607 is `verified`: an anchor theorem with a hand-written p
 
 `ogf((1+x+11x^2+12x^3-11x^4+x^5-x^6)/(1-430x^4+x^8))`
 
-The canonical program, it is in `Seq.B000.C008`.
+The canonical program, it is in `Seq.B000.C009`.
 -/
 
 namespace A041607
@@ -287,7 +284,7 @@ end A041607
 /-!
 # A041608: Numerators of continued fraction convergents to sqrt(322).
 
-The programs for A041608, the canonical program `A041608.P6571989644758806238` is in `Seq.B000.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A041608 has offset 0).
+The programs for A041608, the canonical program `A041608.P6571989644758806238` is in `Seq.B000.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A041608 has offset 0).
 
 The definition of A041608 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041608.anchor (n : ℕ) : (A041608 n : ℝ) = (GenContFract.of (√322 : ℝ)).nums n` in `Proof.A041.A041608`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -296,7 +293,7 @@ The definition of A041608 is `verified`: an anchor theorem with a hand-written p
 
 `ogf((17+18x+305x^2+323x^3+305x^4-18x^5+17x^6-x^7)/(1-646x^4+x^8))`
 
-The canonical program, it is in `Seq.B000.C008`.
+The canonical program, it is in `Seq.B000.C009`.
 -/
 
 namespace A041608
@@ -314,7 +311,7 @@ end A041608
 /-!
 # A041609: Denominators of continued fraction convergents to sqrt(322).
 
-The programs for A041609, the canonical program `A041609.P648749359779937243` is in `Seq.B000.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A041609 has offset 0).
+The programs for A041609, the canonical program `A041609.P648749359779937243` is in `Seq.B000.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A041609 has offset 0).
 
 The definition of A041609 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041609.anchor (n : ℕ) : (A041609 n : ℝ) = (GenContFract.of (√322 : ℝ)).dens n` in `Proof.A041.A041609`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -323,7 +320,7 @@ The definition of A041609 is `verified`: an anchor theorem with a hand-written p
 
 `ogf((1+x+17x^2+18x^3-17x^4+x^5-x^6)/(1-646x^4+x^8))`
 
-The canonical program, it is in `Seq.B000.C008`.
+The canonical program, it is in `Seq.B000.C009`.
 -/
 
 namespace A041609
@@ -341,7 +338,7 @@ end A041609
 /-!
 # A041610: Numerators of continued fraction convergents to sqrt(323).
 
-The programs for A041610, the canonical program `A041610.P5935948347332347874` is in `Seq.B000.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A041610 has offset 0).
+The programs for A041610, the canonical program `A041610.P5935948347332347874` is in `Seq.B000.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A041610 has offset 0).
 
 The definition of A041610 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041610.anchor (n : ℕ) : (A041610 n : ℝ) = (GenContFract.of (√323 : ℝ)).nums n` in `Proof.A041.A041610`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -350,7 +347,7 @@ The definition of A041610 is `verified`: an anchor theorem with a hand-written p
 
 `ogf((17+18x+17x^2-x^3)/(1-36x^2+x^4))`
 
-The canonical program, it is in `Seq.B000.C008`.
+The canonical program, it is in `Seq.B000.C009`.
 -/
 
 namespace A041610
@@ -401,7 +398,7 @@ end A041610
 /-!
 # A041611: Denominators of continued fraction convergents to sqrt(323).
 
-The programs for A041611, the canonical program `A041611.P12058786132409492038` is in `Seq.B000.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A041611 has offset 0).
+The programs for A041611, the canonical program `A041611.P12058786132409492038` is in `Seq.B000.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A041611 has offset 0).
 
 The definition of A041611 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041611.anchor (n : ℕ) : (A041611 n : ℝ) = (GenContFract.of (√323 : ℝ)).dens n` in `Proof.A041.A041611`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -437,7 +434,7 @@ end A041611
 
 `36*a(n-2)-a(n-4)` with `a(0)=1, a(1)=1, a(2)=35, a(3)=36`
 
-The canonical program, it is in `Seq.B000.C008`.
+The canonical program, it is in `Seq.B000.C009`.
 -/
 
 namespace A041611
@@ -455,7 +452,7 @@ end A041611
 /-!
 # A041612: Numerators of continued fraction convergents to sqrt(325).
 
-The programs for A041612, the canonical program `A041612.P6957339945434818278` is in `Seq.B000.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A041612 has offset 0).
+The programs for A041612, the canonical program `A041612.P6957339945434818278` is in `Seq.B000.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A041612 has offset 0).
 
 The definition of A041612 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041612.anchor (n : ℕ) : (A041612 n : ℝ) = (GenContFract.of (√325 : ℝ)).nums n` in `Proof.A041.A041612`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -491,7 +488,7 @@ end A041612
 
 `36*a(n-1)+a(n-2)` with `a(0)=18, a(1)=649`
 
-The canonical program, it is in `Seq.B000.C008`.
+The canonical program, it is in `Seq.B000.C009`.
 -/
 
 namespace A041612
@@ -588,7 +585,7 @@ end A041612
 /-!
 # A041613: Denominators of continued fraction convergents to sqrt(325).
 
-The programs for A041613, the canonical program `A041613.P2403638931395594304` is in `Seq.B000.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A041613 has offset 0).
+The programs for A041613, the canonical program `A041613.P2403638931395594304` is in `Seq.B000.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A041613 has offset 0).
 
 The definition of A041613 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041613.anchor (n : ℕ) : (A041613 n : ℝ) = (GenContFract.of (√325 : ℝ)).dens n` in `Proof.A041.A041613`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -624,7 +621,7 @@ end A041613
 
 `36*a(n-1)+a(n-2)` with `a(0)=1, a(1)=36`
 
-The canonical program, it is in `Seq.B000.C008`.
+The canonical program, it is in `Seq.B000.C009`.
 -/
 
 namespace A041613
@@ -714,7 +711,7 @@ end A041613
 /-!
 # A041614: Numerators of continued fraction convergents to sqrt(326).
 
-The programs for A041614, the canonical program `A041614.P766505394003163839` is in `Seq.B000.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A041614 has offset 0).
+The programs for A041614, the canonical program `A041614.P766505394003163839` is in `Seq.B000.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A041614 has offset 0).
 
 The definition of A041614 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041614.anchor (n : ℕ) : (A041614 n : ℝ) = (GenContFract.of (√326 : ℝ)).nums n` in `Proof.A041.A041614`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -723,7 +720,7 @@ The definition of A041614 is `verified`: an anchor theorem with a hand-written p
 
 `ogf((18+325x+18x^2-x^3)/(1-650x^2+x^4))`
 
-The canonical program, it is in `Seq.B000.C008`.
+The canonical program, it is in `Seq.B000.C009`.
 -/
 
 namespace A041614
@@ -741,7 +738,7 @@ end A041614
 /-!
 # A041615: Denominators of continued fraction convergents to sqrt(326).
 
-The programs for A041615, the canonical program `A041615.P3677515370216185125` is in `Seq.B000.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A041615 has offset 0).
+The programs for A041615, the canonical program `A041615.P3677515370216185125` is in `Seq.B000.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A041615 has offset 0).
 
 The definition of A041615 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041615.anchor (n : ℕ) : (A041615 n : ℝ) = (GenContFract.of (√326 : ℝ)).dens n` in `Proof.A041.A041615`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -750,7 +747,7 @@ The definition of A041615 is `verified`: an anchor theorem with a hand-written p
 
 `ogf((1+18x-x^2)/(1-650x^2+x^4))`
 
-The canonical program, it is in `Seq.B000.C008`.
+The canonical program, it is in `Seq.B000.C009`.
 -/
 
 namespace A041615
@@ -1757,21 +1754,6 @@ end A041629
 
 The programs for A041631, there is no canonical definition to state claims against.
 -/
-
-/-! ## A041631.P15131062487768508332
-
-`a(n-2)+a(n-1)*A216338(a(n-1))` with `a(0)=1, a(1)=3`
--/
-
-namespace A041631.P15131062487768508332
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 3] fun n a =>
-  a (n - 2) + a (n - 1) * A216338 (a (n - 1)).toNat
-
-end
-
-end A041631.P15131062487768508332
 
 /-! ## A041631.P6852485406760106219
 
@@ -3011,27 +2993,6 @@ def P14044443562347739987.Spec : Prop :=
   ∀ n, P14044443562347739987.a n = A041663 n
 
 end A041663
-
-/-!
-# A041665: Denominators of continued fraction convergents to sqrt(351).
-
-The programs for A041665, there is no canonical definition to state claims against.
--/
-
-/-! ## A041665.P2546285731491202268
-
-`A332023(A332835(n)-A144118(n+1))`
--/
-
-namespace A041665.P2546285731491202268
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A332023 (A332835 n - A144118 (n + 1)).toNat
-
-end
-
-end A041665.P2546285731491202268
 
 /-!
 # A041667: Denominators of continued fraction convergents to sqrt(352).

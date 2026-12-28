@@ -1,5 +1,5 @@
 {
-  "description": "Table of maximal number of guesses required to solve a Mastermind variant, read by columns.",
+  "description": "Table of maximum number of guesses required to solve a Mastermind variant, read by columns.",
   "id": "A231205",
   "mentions": [
     "A004523"

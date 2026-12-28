@@ -1,0 +1,20 @@
+{
+  "description": "Least common denominator of the probabilities of the number of piles after n moves from one pile of two counters, where each move adds a counter to the pile of a uniformly chosen counter and splits any resulting pile of four into two pairs.",
+  "id": "A402989",
+  "mentions": [
+    "A063902",
+    "A103221",
+    "A274342",
+    "A274343",
+    "A381359"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 38,
+    "source": "oeis-bfile"
+  }
+}

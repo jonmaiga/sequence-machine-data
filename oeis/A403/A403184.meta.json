@@ -1,0 +1,21 @@
+{
+  "description": "Least prime factor of (5^n - 2^n)/3.",
+  "id": "A403184",
+  "mentions": [
+    "A016127",
+    "A020639",
+    "A398834",
+    "A403182",
+    "A403185",
+    "A493183"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 2,
+    "size": 57,
+    "source": "joeis"
+  }
+}

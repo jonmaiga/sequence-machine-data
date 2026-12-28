@@ -1,0 +1,21 @@
+{
+  "description": "Sum of the numbers k in [1..n] such that gcd(n,k) is semiprime.",
+  "id": "A403582",
+  "mentions": [
+    "A000010",
+    "A001358",
+    "A064911",
+    "A076290",
+    "A403583"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 77,
+    "source": "joeis"
+  }
+}

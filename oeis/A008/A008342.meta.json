@@ -1,5 +1,5 @@
 {
-  "description": "Minimal number of shift, add and subtract operations to multiply by n.",
+  "description": "Minimum number of shift, add and subtract operations to multiply by n.",
   "id": "A008342",
   "mentions": [],
   "tags": [

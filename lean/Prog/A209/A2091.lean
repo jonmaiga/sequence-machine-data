@@ -16,6 +16,7 @@ import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
+import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C019
 import Seq.B000.C020
@@ -23,21 +24,22 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C025
 import Seq.B000.C026
+import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C031
-import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C043
 import Seq.B000.C045
 import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -187,7 +189,7 @@ end A209100.P16585289464433022384
 /-!
 # A209101: Number of 2 X n 0..2 arrays with new values 0..2 introduced in row major order and no element equal to more than one of its immediate leftward or upward or right-upward antidiagonal neighbors.
 
-The programs for A209101, the canonical program `A209101.P11173671810188518875` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209101 has offset 1).
+The programs for A209101, the canonical program `A209101.P11173671810188518875` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209101 has offset 1).
 
 The definition of A209101 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 120 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -223,7 +225,7 @@ end A209101
 
 `8*a(n-1)-8*a(n-2)` with `a(0)=2, a(1)=11, a(2)=76`
 
-The canonical program, it is in `Seq.B000.C034`.
+The canonical program, it is in `Seq.B000.C035`.
 -/
 
 namespace A209101
@@ -544,28 +546,6 @@ end
 
 end A209108.P14018129561545857439
 
-/-! ## A209108.P4085480255566029921
-
-`A209115(∑[comp[22*n]])%A007272(n)`
--/
-
-namespace A209108.P4085480255566029921
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  22 * n
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f2 j ≠ x) n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A209115 (∑ j ∈ Finset.range (n + 1), f1 j)) (A007272 n)
-
-end
-
-end A209108.P4085480255566029921
-
 /-!
 # A209109: Number of n-bead necklaces labeled with numbers -2..2 not allowing reversal, with sum zero and avoiding the patterns z z+1 z+2 and z z-1 z-2.
 
@@ -832,21 +812,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A209115.P17051693417476762523
-
-/-! ## A209115.P2215546585724521857
-
-`A294142(A294105(n+3))+A294099(n+1)`
--/
-
-namespace A209115.P2215546585724521857
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A294142 (A294105 (n + 3)).toNat + A294099 (n + 1)
-
-end
-
-end A209115.P2215546585724521857
 
 /-! ## A209115.P16384887762392342384
 
@@ -1165,7 +1130,7 @@ end A209116
 /-!
 # A209117: Number of 5-bead necklaces labeled with numbers -n..n not allowing reversal, with sum zero and avoiding the patterns z z+1 z+2 and z z-1 z-2.
 
-The programs for A209117, the canonical program `A209117.P5530710580226521922` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209117 has offset 1).
+The programs for A209117, the canonical program `A209117.P5530710580226521922` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209117 has offset 1).
 
 The definition of A209117 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1174,7 +1139,7 @@ The definition of A209117 is `conjectured`: the Lean definition is a formula tha
 
 `ogf((5+48x+87x^2+137x^3+127x^4+103x^5+39x^6+5x^7+2x^8-x^9)/(1-3x+3x^2-2x^3+2x^4-2x^6+2x^7-3x^8+3x^9-x^10))`
 
-The canonical program, it is in `Seq.B000.C034`.
+The canonical program, it is in `Seq.B000.C035`.
 -/
 
 namespace A209117
@@ -1284,7 +1249,7 @@ end A209119.P5665817127979502171
 /-!
 # A209121: Recursive sequence: a(n) = 1+mod(abs(n-2+a(n-2)),n) + mod(abs(n-1+a(n-1)),n-1), a(0) = 1, a(1) = 1, a(2) = 1, a(3)=1, a(4)=2.
 
-The programs for A209121, the canonical program `A209121.P14756897796740105894` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209121 has offset 0).
+The programs for A209121, the canonical program `A209121.P14756897796740105894` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209121 has offset 0).
 
 The definition of A209121 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `1+abs(n-2+a(n-2))%n+abs(n-1+a(n-1))%(n-1)` (program `A209121.P14756897796740105894`, by `A209121.P14756897796740105894.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -1293,7 +1258,7 @@ The definition of A209121 is `verified`: the Lean definition is proven equivalen
 
 `1+abs(n-2+a(n-2))%n+abs(n-1+a(n-1))%(n-1)` with `a(0)=1, a(1)=1, a(2)=1, a(3)=1, a(4)=2`
 
-The canonical program, it is in `Seq.B000.C034`.
+The canonical program, it is in `Seq.B000.C035`.
 -/
 
 namespace A209121
@@ -1445,7 +1410,7 @@ end A209123.P4492049307549141256
 /-!
 # A209125: Triangle of coefficients of polynomials u(n,x) jointly generated with A164975; see the Formula section.
 
-The programs for A209125, the canonical program `A209125.P11860134007593482387` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209125 has offset 1).
+The programs for A209125, the canonical program `A209125.P11860134007593482387` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209125 has offset 1).
 
 The definition of A209125 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1454,7 +1419,7 @@ The definition of A209125 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `T(n-1,k)+2*T(n-1,k-1)+T(n-2,k)-T(n-2,k-1)` with `a(0)=1, a(1)=2, a(2)=1`
 
-The canonical program, it is in `Seq.B000.C034`.
+The canonical program, it is in `Seq.B000.C035`.
 -/
 
 namespace A209125
@@ -1568,7 +1533,7 @@ end A209125
 /-!
 # A209126: Triangle of coefficients of polynomials u(n,x) jointly generated with A209127; see the Formula section.
 
-The programs for A209126, the canonical program `A209126.P13924381217313319081` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209126 has offset 1).
+The programs for A209126, the canonical program `A209126.P13924381217313319081` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209126 has offset 1).
 
 The definition of A209126 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1577,7 +1542,7 @@ The definition of A209126 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `T(n-1,k)+T(n-1,k-1)+T(row(n)-2, col(n)-2)` with `a(0)=1, a(1)=2`
 
-The canonical program, it is in `Seq.B000.C034`.
+The canonical program, it is in `Seq.B000.C035`.
 -/
 
 namespace A209126
@@ -1786,7 +1751,7 @@ end A209126
 /-!
 # A209127: Triangle of coefficients of polynomials v(n,x) jointly generated with A209126; see the Formula section.
 
-The programs for A209127, the canonical program `A209127.P3442223085145704089` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209127 has offset 1).
+The programs for A209127, the canonical program `A209127.P3442223085145704089` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209127 has offset 1).
 
 The definition of A209127 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1795,7 +1760,7 @@ The definition of A209127 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `T(n-1,k)+T(n-1,k-1)+T(row(n)-2, col(n)-2)` with `a(0)=1, a(1)=0, a(2)=2`
 
-The canonical program, it is in `Seq.B000.C034`.
+The canonical program, it is in `Seq.B000.C035`.
 -/
 
 namespace A209127
@@ -2059,7 +2024,7 @@ end A209128
 /-!
 # A209129: Triangle of coefficients of polynomials v(n,x) jointly generated with A209128; see the Formula section.
 
-The programs for A209129, the canonical program `A209129.P5779824986213914757` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209129 has offset 1).
+The programs for A209129, the canonical program `A209129.P5779824986213914757` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209129 has offset 1).
 
 The definition of A209129 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2068,7 +2033,7 @@ The definition of A209129 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `T(n-1,k)+2*T(n-1,k-1)-T(n-2,k-1)+T(row(n)-2, col(n)-2)` with `a(0)=1, a(1)=0, a(2)=3`
 
-The canonical program, it is in `Seq.B000.C034`.
+The canonical program, it is in `Seq.B000.C035`.
 -/
 
 namespace A209129
@@ -2189,7 +2154,7 @@ end A209129
 /-!
 # A209130: Triangle of coefficients of polynomials v(n,x) jointly generated with A102756; see the Formula section.
 
-The programs for A209130, the canonical program `A209130.P4626027190206492877` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209130 has offset 1).
+The programs for A209130, the canonical program `A209130.P4626027190206492877` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209130 has offset 1).
 
 The definition of A209130 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2198,7 +2163,7 @@ The definition of A209130 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `2*T(n-1,k)+T(n-1,k-1)-T(n-2,k)+T(row(n)-2, col(n)-2)` with `a(0)=1, a(1)=1, a(2)=2`
 
-The canonical program, it is in `Seq.B000.C034`.
+The canonical program, it is in `Seq.B000.C035`.
 -/
 
 namespace A209130
@@ -2233,35 +2198,6 @@ namespace A209130
 /-- `A290726(3*A144696(n+2))` -/
 def P3604676222899270024.Spec : Prop :=
   ∀ n, P3604676222899270024.a n = A209130 (n + 1)
-
-end A209130
-
-/-! ## A209130.P14063629806018394271
-
-`A240192(n+1)+A212619(∑[∑{d}[n, #]]+1)`
--/
-
-namespace A209130.P14063629806018394271
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f2 n), d
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A240192 (n + 1) + A212619 (∑ j ∈ Finset.range (n + 1), f1 j + 1)
-
-end
-
-end A209130.P14063629806018394271
-
-namespace A209130
-
-/-- `A240192(n+1)+A212619(∑[∑{d}[n, #]]+1)` -/
-def P14063629806018394271.Spec : Prop :=
-  ∀ n, P14063629806018394271.a n = A209130 (n + 1)
 
 end A209130
 
@@ -2314,7 +2250,7 @@ end A209130
 /-!
 # A209131: Triangle of coefficients of polynomials u(n,x) jointly generated with A209132; see the Formula section.
 
-The programs for A209131, the canonical program `A209131.P3514612165003283278` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209131 has offset 1).
+The programs for A209131, the canonical program `A209131.P3514612165003283278` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209131 has offset 1).
 
 The definition of A209131 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2323,7 +2259,7 @@ The definition of A209131 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `T(n-1,k)+T(n-1,k-1)+T(n-2,k-1)+2*T(row(n)-2, col(n)-2)` with `a(0)=1, a(1)=2`
 
-The canonical program, it is in `Seq.B000.C034`.
+The canonical program, it is in `Seq.B000.C035`.
 -/
 
 namespace A209131
@@ -2459,7 +2395,7 @@ end A209131
 /-!
 # A209132: Triangle of coefficients of polynomials v(n,x) jointly generated with A209131; see the Formula section.
 
-The programs for A209132, the canonical program `A209132.P10469472920156970506` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209132 has offset 1).
+The programs for A209132, the canonical program `A209132.P10469472920156970506` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209132 has offset 1).
 
 The definition of A209132 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2468,7 +2404,7 @@ The definition of A209132 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `T(n-1,k)+T(n-1,k-1)+T(n-2,k-1)+2*T(row(n)-2, col(n)-2)` with `a(0)=1, a(1)=0, a(2)=3`
 
-The canonical program, it is in `Seq.B000.C034`.
+The canonical program, it is in `Seq.B000.C035`.
 -/
 
 namespace A209132
@@ -2610,7 +2546,7 @@ end A209132
 /-!
 # A209133: Triangle of coefficients of polynomials u(n,x) jointly generated with A209134; see the Formula section.
 
-The programs for A209133, the canonical program `A209133.P9211093350270897131` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209133 has offset 1).
+The programs for A209133, the canonical program `A209133.P9211093350270897131` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209133 has offset 1).
 
 The definition of A209133 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2619,7 +2555,7 @@ The definition of A209133 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `T(n-1,k)+2*T(n-1,k-1)+2*T(row(n)-2, col(n)-2)` with `a(0)=1, a(1)=2, a(2)=1`
 
-The canonical program, it is in `Seq.B000.C034`.
+The canonical program, it is in `Seq.B000.C035`.
 -/
 
 namespace A209133
@@ -2664,7 +2600,7 @@ end A209133
 /-!
 # A209134: Triangle of coefficients of polynomials v(n,x) jointly generated with A209133; see the Formula section.
 
-The programs for A209134, the canonical program `A209134.P16982424245230213877` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209134 has offset 1).
+The programs for A209134, the canonical program `A209134.P16982424245230213877` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209134 has offset 1).
 
 The definition of A209134 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2673,7 +2609,7 @@ The definition of A209134 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `T(n-1,k)+2*T(n-1,k-1)+2*T(row(n)-2, col(n)-2)` with `a(0)=1, a(1)=0, a(2)=4`
 
-The canonical program, it is in `Seq.B000.C034`.
+The canonical program, it is in `Seq.B000.C035`.
 -/
 
 namespace A209134
@@ -2717,7 +2653,7 @@ end A209134
 /-!
 # A209135: Triangle of coefficients of polynomials u(n,x) jointly generated with A209136; see the Formula section.
 
-The programs for A209135, the canonical program `A209135.P3722806028542428745` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209135 has offset 1).
+The programs for A209135, the canonical program `A209135.P3722806028542428745` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209135 has offset 1).
 
 The definition of A209135 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2726,7 +2662,7 @@ The definition of A209135 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `2*T(n-1,k)+T(n-1,k-1)-T(n-2,k)+T(n-2,k-1)+2*T(row(n)-2, col(n)-2)` with `a(0)=1`
 
-The canonical program, it is in `Seq.B000.C034`.
+The canonical program, it is in `Seq.B000.C035`.
 -/
 
 namespace A209135
@@ -2844,7 +2780,7 @@ end A209135
 /-!
 # A209136: Triangle of coefficients of polynomials v(n,x) jointly generated with A209135; see the Formula section.
 
-The programs for A209136, the canonical program `A209136.P6736290272433366201` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209136 has offset 1).
+The programs for A209136, the canonical program `A209136.P6736290272433366201` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209136 has offset 1).
 
 The definition of A209136 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2853,7 +2789,7 @@ The definition of A209136 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `2*T(n-1,k)+T(n-1,k-1)-T(n-2,k)+T(n-2,k-1)+2*T(row(n)-2, col(n)-2)` with `a(0)=1, a(1)=1, a(2)=3`
 
-The canonical program, it is in `Seq.B000.C034`.
+The canonical program, it is in `Seq.B000.C035`.
 -/
 
 namespace A209136
@@ -2894,7 +2830,7 @@ end A209136
 /-!
 # A209137: Triangle of coefficients of polynomials u(n,x) jointly generated with A209138; see the Formula section.
 
-The programs for A209137, the canonical program `A209137.P1244537498734719081` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209137 has offset 1).
+The programs for A209137, the canonical program `A209137.P1244537498734719081` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209137 has offset 1).
 
 The definition of A209137 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2903,7 +2839,7 @@ The definition of A209137 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `T(n-1,k)+T(n-1,k-1)+T(n-2,k)+T(n-2,k-1)+T(row(n)-2, col(n)-2)` with `a(0)=1, a(1)=2`
 
-The canonical program, it is in `Seq.B000.C034`.
+The canonical program, it is in `Seq.B000.C035`.
 -/
 
 namespace A209137
@@ -3073,7 +3009,7 @@ end A209137
 /-!
 # A209138: Triangle of coefficients of polynomials v(n,x) jointly generated with A209137; see the Formula section.
 
-The programs for A209138, the canonical program `A209138.P3389930194062250695` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209138 has offset 1).
+The programs for A209138, the canonical program `A209138.P3389930194062250695` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209138 has offset 1).
 
 The definition of A209138 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3082,7 +3018,7 @@ The definition of A209138 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `T(n-1,k)+T(n-1,k-1)+T(n-2,k)+T(n-2,k-1)+T(row(n)-2, col(n)-2)` with `a(0)=1, a(1)=1, a(2)=2`
 
-The canonical program, it is in `Seq.B000.C034`.
+The canonical program, it is in `Seq.B000.C035`.
 -/
 
 namespace A209138
@@ -3215,7 +3151,7 @@ end A209138
 /-!
 # A209139: Triangle of coefficients of polynomials u(n,x) jointly generated with A209140; see the Formula section.
 
-The programs for A209139, the canonical program `A209139.P6783330833926084428` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209139 has offset 1).
+The programs for A209139, the canonical program `A209139.P6783330833926084428` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209139 has offset 1).
 
 The definition of A209139 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3224,7 +3160,7 @@ The definition of A209139 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `T(n-1,k)+2*T(n-1,k-1)+T(n-2,k)+T(row(n)-2, col(n)-2)` with `a(0)=1, a(1)=2, a(2)=1`
 
-The canonical program, it is in `Seq.B000.C034`.
+The canonical program, it is in `Seq.B000.C035`.
 -/
 
 namespace A209139
@@ -3269,7 +3205,7 @@ end A209139
 /-!
 # A209140: Triangle of coefficients of polynomials v(n,x) jointly generated with A209139; see the Formula section.
 
-The programs for A209140, the canonical program `A209140.P13921750237864515925` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209140 has offset 1).
+The programs for A209140, the canonical program `A209140.P13921750237864515925` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209140 has offset 1).
 
 The definition of A209140 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3278,7 +3214,7 @@ The definition of A209140 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `T(n-1,k)+2*T(n-1,k-1)+T(n-2,k)+T(row(n)-2, col(n)-2)` with `a(0)=1, a(1)=1, a(2)=3`
 
-The canonical program, it is in `Seq.B000.C034`.
+The canonical program, it is in `Seq.B000.C035`.
 -/
 
 namespace A209140
@@ -3296,7 +3232,7 @@ end A209140
 /-!
 # A209141: Triangle of coefficients of polynomials u(n,x) jointly generated with A209142; see the Formula section.
 
-The programs for A209141, the canonical program `A209141.P15494776354899447955` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209141 has offset 1).
+The programs for A209141, the canonical program `A209141.P15494776354899447955` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209141 has offset 1).
 
 The definition of A209141 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3305,7 +3241,7 @@ The definition of A209141 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `2*T(n-1,k)+T(n-1,k-1)+T(n-2,k-1)+T(row(n)-2, col(n)-2)` with `a(0)=1`
 
-The canonical program, it is in `Seq.B000.C034`.
+The canonical program, it is in `Seq.B000.C035`.
 -/
 
 namespace A209141
@@ -3406,7 +3342,7 @@ end A209141
 /-!
 # A209142: Triangle of coefficients of polynomials v(n,x) jointly generated with A209141; see the Formula section.
 
-The programs for A209142, the canonical program `A209142.P692590932978695816` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209142 has offset 1).
+The programs for A209142, the canonical program `A209142.P692590932978695816` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209142 has offset 1).
 
 The definition of A209142 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3415,7 +3351,7 @@ The definition of A209142 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `2*T(n-1,k)+T(n-1,k-1)+T(n-2,k-1)+T(row(n)-2, col(n)-2)` with `a(0)=1, a(1)=2, a(2)=2`
 
-The canonical program, it is in `Seq.B000.C034`.
+The canonical program, it is in `Seq.B000.C035`.
 -/
 
 namespace A209142
@@ -3681,7 +3617,7 @@ end A209145
 /-!
 # A209147: Triangle of coefficients of polynomials v(n,x) jointly generated with A209146; see the Formula section.
 
-The programs for A209147, the canonical program `A209147.P2065933926638694855` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209147 has offset 1).
+The programs for A209147, the canonical program `A209147.P2065933926638694855` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209147 has offset 1).
 
 The definition of A209147 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3690,7 +3626,7 @@ The definition of A209147 is `conjectured`: the Lean definition is a formula tha
 
 `T(n-1,k)+2*T(n-1,k-1)+T(n-2,k)-T(n-2,k-1)` with `a(0)=1, a(1)=2`
 
-The canonical program, it is in `Seq.B000.C034`.
+The canonical program, it is in `Seq.B000.C035`.
 -/
 
 namespace A209147
@@ -3899,7 +3835,7 @@ end A209147
 /-!
 # A209148: Triangle of coefficients of polynomials u(n,x) jointly generated with A209149; see the Formula section.
 
-The programs for A209148, the canonical program `A209148.P12395643079432860352` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209148 has offset 1).
+The programs for A209148, the canonical program `A209148.P12395643079432860352` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209148 has offset 1).
 
 The definition of A209148 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3908,7 +3844,7 @@ The definition of A209148 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `3*T(n-1,k)+T(n-1,k-1)-2*T(n-2,k)-T(n-2,k-1)` with `a(0)=1, a(1)=2, a(2)=1, a(3)=5, a(4)=5`
 
-The canonical program, it is in `Seq.B000.C034`.
+The canonical program, it is in `Seq.B000.C035`.
 -/
 
 namespace A209148
@@ -4048,7 +3984,7 @@ end A209148
 /-!
 # A209149: Triangle of coefficients of polynomials v(n,x) jointly generated with A209146; see the Formula section.
 
-The programs for A209149, the canonical program `A209149.P11454977017558481505` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209149 has offset 1).
+The programs for A209149, the canonical program `A209149.P11454977017558481505` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209149 has offset 1).
 
 The definition of A209149 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4057,7 +3993,7 @@ The definition of A209149 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `2*T(n-1,k)+T(n-1,k-1)` with `a(0)=1, a(1)=3`
 
-The canonical program, it is in `Seq.B000.C034`.
+The canonical program, it is in `Seq.B000.C035`.
 -/
 
 namespace A209149
@@ -4788,7 +4724,7 @@ end A209156.P12870988359848868080
 /-!
 # A209157: Triangle of coefficients of polynomials v(n,x) jointly generated with A209154; see the Formula section.
 
-The programs for A209157, the canonical program `A209157.P15459129639409580674` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209157 has offset 1).
+The programs for A209157, the canonical program `A209157.P15459129639409580674` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209157 has offset 1).
 
 The definition of A209157 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -4797,7 +4733,7 @@ The definition of A209157 is `conjectured`: the Lean definition is a formula tha
 
 `2*T(n-1,k)-T(n-2,k)+2*T(n-2,k-1)+2*T(row(n)-2, col(n)-2)` with `a(0)=1, a(1)=2, a(2)=2`
 
-The canonical program, it is in `Seq.B000.C034`.
+The canonical program, it is in `Seq.B000.C035`.
 -/
 
 namespace A209157
@@ -5442,30 +5378,9 @@ def P6260072515090706510.Spec : Prop :=
 end A209163
 
 /-!
-# A209164: Triangle of coefficients of polynomials u(n,x) jointly generated with A209165; see the Formula section.
-
-The programs for A209164, there is no canonical definition to state claims against.
--/
-
-/-! ## A209164.P10885481569658841649
-
-`A209148(n+1)-A213722(A342985(n))`
--/
-
-namespace A209164.P10885481569658841649
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A209148 (n + 1) - A213722 (A342985 n).toNat
-
-end
-
-end A209164.P10885481569658841649
-
-/-!
 # A209165: Triangle of coefficients of polynomials v(n,x) jointly generated with A209164; see the Formula section.
 
-The programs for A209165, the canonical program `A209165.P6716963054560605515` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209165 has offset 1).
+The programs for A209165, the canonical program `A209165.P6716963054560605515` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209165 has offset 1).
 
 The definition of A209165 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -5474,7 +5389,7 @@ The definition of A209165 is `conjectured`: the Lean definition is a formula tha
 
 `T(row(n)-2, col(n)-2)+2*(T(n-2,k-1)+T(n-1,k))` with `a(0)=1, a(1)=3, a(2)=1`
 
-The canonical program, it is in `Seq.B000.C034`.
+The canonical program, it is in `Seq.B000.C035`.
 -/
 
 namespace A209165
@@ -5749,7 +5664,7 @@ end A209167
 /-!
 # A209169: Triangle of coefficients of polynomials v(n,x) jointly generated with A209168; see the Formula section.
 
-The programs for A209169, the canonical program `A209169.P6757168458647328851` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209169 has offset 1).
+The programs for A209169, the canonical program `A209169.P6757168458647328851` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209169 has offset 1).
 
 The definition of A209169 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -5758,7 +5673,7 @@ The definition of A209169 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `T(n-1,k)+2*T(n-1,k-1)+T(n-2,k)+T(row(n)-2, col(n)-2)` with `a(0)=1, a(1)=2, a(2)=3`
 
-The canonical program, it is in `Seq.B000.C034`.
+The canonical program, it is in `Seq.B000.C035`.
 -/
 
 namespace A209169
@@ -5799,7 +5714,7 @@ end A209169
 /-!
 # A209171: Triangle of coefficients of polynomials v(n,x) jointly generated with A209170; see the Formula section.
 
-The programs for A209171, the canonical program `A209171.P15068537238133119135` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209171 has offset 1).
+The programs for A209171, the canonical program `A209171.P15068537238133119135` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209171 has offset 1).
 
 The definition of A209171 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -5808,7 +5723,7 @@ The definition of A209171 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `2*T(n-1,k)+T(n-1,k-1)+T(n-2,k-1)+T(row(n)-2, col(n)-2)` with `a(0)=1, a(1)=3, a(2)=2`
 
-The canonical program, it is in `Seq.B000.C034`.
+The canonical program, it is in `Seq.B000.C035`.
 -/
 
 namespace A209171
@@ -5849,7 +5764,7 @@ end A209171
 /-!
 # A209172: Triangle of coefficients of polynomials u(n,x) jointly generated with A209413; see the Formula section.
 
-The programs for A209172, the canonical program `A209172.P18300842118399150066` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209172 has offset 1).
+The programs for A209172, the canonical program `A209172.P18300842118399150066` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209172 has offset 1).
 
 The definition of A209172 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -5858,7 +5773,7 @@ The definition of A209172 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `3*T(n-1,k-1)+T(n-2,k)-2*T(row(n)-2, col(n)-2)` with `a(0)=1, a(1)=1, a(2)=1`
 
-The canonical program, it is in `Seq.B000.C034`.
+The canonical program, it is in `Seq.B000.C035`.
 -/
 
 namespace A209172
@@ -6242,53 +6157,50 @@ end
 
 end A209178.P6519692028510961604
 
-/-! ## A209178.P13728098174696505990
+/-! ## A209178.P4290421581246038825
 
-`A209054(Δ[A121295(n)])`
+`A209054(A381225(n))`
 -/
 
-namespace A209178.P13728098174696505990
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A121295 (n + 10)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A209054 (f1 (n + 1) - f1 n).toNat
-
-end
-
-end A209178.P13728098174696505990
-
-/-! ## A209178.P11761254820786994831
-
-`A209218(A023106(n+1))`
--/
-
-namespace A209178.P11761254820786994831
+namespace A209178.P4290421581246038825
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A209218 (A023106 (n + 1)).toNat
+  A209054 (A381225 n).toNat
 
 end
 
-end A209178.P11761254820786994831
+end A209178.P4290421581246038825
 
-/-! ## A209178.P15843003092473595796
+/-! ## A209178.P9336816052514232945
 
-`A209720(A024660(n+1))`
+`A209218(A001104(n+1))`
 -/
 
-namespace A209178.P15843003092473595796
+namespace A209178.P9336816052514232945
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A209720 (A024660 (n + 1)).toNat
+  A209218 (A001104 (n + 1)).toNat
 
 end
 
-end A209178.P15843003092473595796
+end A209178.P9336816052514232945
+
+/-! ## A209178.P10016148250142383553
+
+`A209720(A023106(n+1))`
+-/
+
+namespace A209178.P10016148250142383553
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A209720 (A023106 (n + 1)).toNat
+
+end
+
+end A209178.P10016148250142383553
 
 /-!
 # A209179: Number of nX1 1..6 arrays with no element with value z exactly a city block distance of z from another element with value z.
@@ -6488,51 +6400,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A209183.P4123887495291104922
-
-/-! ## A209183.P12823537505369218299
-
-`record[A208879(A313851(n))]`
--/
-
-namespace A209183.P12823537505369218299
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A208879 (A313851 n).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A209183.P12823537505369218299
-
-/-!
-# A209184: Number of words, either empty or beginning with the first letter of the cyclic 5-ary alphabet, where each letter of the alphabet occurs n times and letters of neighboring word positions are equal or neighbors in the alphabet.
-
-The programs for A209184, there is no canonical definition to state claims against.
--/
-
-/-! ## A209184.P10476322207711696438
-
-`record[A208879(∑[ceil((13*n-6)/47)])]`
--/
-
-namespace A209184.P10476322207711696438
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈((13 * n : ℤ) - 6 : ℚ) / 47⌉
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A208879 (∑ j ∈ Finset.range (n + 1), f2 j).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A209184.P10476322207711696438
 
 /-!
 # A209187: Sum of divisors of n minus cototient of n.
@@ -8060,21 +7927,6 @@ end
 
 end A209196.P18328516455237833731
 
-/-! ## A209196.P5553015366579843908
-
-`A353848(A255494(n))`
--/
-
-namespace A209196.P5553015366579843908
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A353848 (A255494 n).toNat
-
-end
-
-end A209196.P5553015366579843908
-
 /-! ## A209196.P9240281855356309825
 
 `A167831(2^A285192(n))`
@@ -8104,6 +7956,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A209196.P12048830875960622240
+
+/-! ## A209196.P7663193635740810855
+
+`A040266(A261451(n))`
+-/
+
+namespace A209196.P7663193635740810855
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A040266 (A261451 n).toNat
+
+end
+
+end A209196.P7663193635740810855
 
 /-!
 # A209197: Column 1 of triangle A209196.
@@ -8201,7 +8068,7 @@ end A209197.P11763042784347812857
 /-!
 # A209198: a(n) = 1 if n not == 2 (mod 4) and relatively prime to 63 otherwise 0.
 
-The programs for A209198, the canonical program `A209198.P2237083971532073653` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209198 has offset 1).
+The programs for A209198, the canonical program `A209198.P2237083971532073653` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209198 has offset 1).
 
 The definition of A209198 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -8210,7 +8077,7 @@ The definition of A209198 is `conjectured`: the Lean definition is a formula tha
 
 `floor(1/gcd(n+1, ∑[n²]+63))`
 
-The canonical program, it is in `Seq.B000.C034`.
+The canonical program, it is in `Seq.B000.C035`.
 -/
 
 namespace A209198

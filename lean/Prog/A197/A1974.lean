@@ -11,19 +11,19 @@ import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
-import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C019
 import Seq.B000.C021
-import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C033
+import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C041
-import Seq.B000.C046
+import Seq.B000.C042
+import Seq.B000.C047
 import Seq.B000.C050
 import Seq.B000.C053
 import Seq.B001.C000
@@ -46,28 +46,23 @@ import Seq.B003.C006
 import Seq.B004.C000
 import Seq.B005.C000
 import Seq.B006.C001
-import Seq.Opaque.C000
 import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
-import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
-import Seq.Opaque.C012
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
-import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_ring
@@ -136,21 +131,6 @@ end
 
 end A197401.P138995793894170998
 
-/-! ## A197401.P4295688608235981339
-
-`A197350(n+1)-A124763(A099594(n))`
--/
-
-namespace A197401.P4295688608235981339
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A197350 (n + 1) - A124763 (A099594 n).toNat
-
-end
-
-end A197401.P4295688608235981339
-
 /-! ## A197401.P5072922422512486163
 
 `A197350(n+1)-A107846(A154336(n))`
@@ -166,20 +146,20 @@ end
 
 end A197401.P5072922422512486163
 
-/-! ## A197401.P17854111376059633856
+/-! ## A197401.P9017923634114303014
 
-`A197350(n+1)-A124763(A174545(n))`
+`A261017(A197350(n+1))`
 -/
 
-namespace A197401.P17854111376059633856
+namespace A197401.P9017923634114303014
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A197350 (n + 1) - A124763 (A174545 n).toNat
+  A261017 (A197350 (n + 1)).toNat
 
 end
 
-end A197401.P17854111376059633856
+end A197401.P9017923634114303014
 
 /-!
 # A197402: Number of n X n 0..4 arrays with each element x equal to the number of its horizontal and vertical neighbors equal to 3,0,1,1,1 for x=0,1,2,3,4.
@@ -496,21 +476,6 @@ end A197408.P4665860119193572367
 The programs for A197409, there is no canonical definition to state claims against.
 -/
 
-/-! ## A197409.P7057155488871620749
-
-`A197431(n+1)-A182635(A334709(n+1))`
--/
-
-namespace A197409.P7057155488871620749
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A197431 (n + 1) - A182635 (A334709 (n + 1)).toNat
-
-end
-
-end A197409.P7057155488871620749
-
 /-! ## A197409.P16675309580869099191
 
 `A197431(n+1)-A248394(A184614(n+1))`
@@ -570,6 +535,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A197409.P752301468079042873
+
+/-! ## A197409.P1410686469604628867
+
+`A197431(A043317(n+1))`
+-/
+
+namespace A197409.P1410686469604628867
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A197431 (A043317 (n + 1)).toNat
+
+end
+
+end A197409.P1410686469604628867
 
 /-!
 # A197410: Product of cumulative sums of divisors of n.
@@ -1446,21 +1426,6 @@ end A197430.P1171314943035572013
 
 The programs for A197431, there is no canonical definition to state claims against.
 -/
-
-/-! ## A197431.P15519372410480063070
-
-`A197409(n+1)+A182635(A334709(n+1))`
--/
-
-namespace A197431.P15519372410480063070
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A197409 (n + 1) + A182635 (A334709 (n + 1)).toNat
-
-end
-
-end A197431.P15519372410480063070
 
 /-! ## A197431.P14510407732342716439
 
@@ -2725,21 +2690,6 @@ end
 
 end A197450.P7577907147054985721
 
-/-! ## A197450.P2953187810848349126
-
-`A193404(A219310(n+1))*A300138(n+1)`
--/
-
-namespace A197450.P2953187810848349126
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A193404 (A219310 (n + 1)).toNat * A300138 (n + 1)
-
-end
-
-end A197450.P2953187810848349126
-
 /-!
 # A197451: Number of n X n 0..4 arrays with each element x equal to the number of its horizontal and vertical neighbors equal to 3,3,0,2,2 for x=0,1,2,3,4.
 
@@ -3039,21 +2989,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A197461.P3903927617369308951
-
-/-! ## A197461.P6617563340594785053
-
-`A327426(A000700(3*n))+A007689(n)`
--/
-
-namespace A197461.P6617563340594785053
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A327426 (A000700 (3 * n)).toNat + A007689 n
-
-end
-
-end A197461.P6617563340594785053
 
 /-! ## A197461.P2997825068632747436
 

@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that 10^n*(5+3*10^n)+3 is prime.",
+  "description": "Numbers k such that 10^k*(5 + 3*10^k) + 3 is prime.",
   "id": "A171629",
   "mentions": [],
   "tags": [

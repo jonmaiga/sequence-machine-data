@@ -2,6 +2,7 @@
   "description": "Decimal expansion of log_9 (2).",
   "id": "A152747",
   "mentions": [
+    "A020861",
     "A153205",
     "A153495",
     "A153619",

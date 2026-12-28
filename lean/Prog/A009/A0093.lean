@@ -8,6 +8,7 @@ import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C007
 import Seq.B000.C008
+import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
@@ -21,11 +22,11 @@ import Seq.B000.C023
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
-import Seq.B000.C037
 import Seq.B000.C038
-import Seq.B000.C042
+import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B001.C000
 import Seq.B001.C002
 import Seq.B001.C008
@@ -37,7 +38,9 @@ import Seq.B003.C002
 import Seq.B004.C000
 import Seq.B004.C003
 import Seq.B005.C003
+import Seq.B007.C000
 import Seq.B008.C000
+import Seq.B009.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
@@ -118,42 +121,6 @@ end A009300.P5165167053821665392
 
 The programs for A009302, there is no canonical definition to state claims against.
 -/
-
-/-! ## A009302.P11111650485682730539
-
-`A327426(A327405(n+1))+(C(5*n+3, 2)+2)/5`
--/
-
-namespace A009302.P11111650485682730539
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A327426 (A327405 (n + 1)).toNat : ℚ) + (Nat.choose (5 * n + 3) 2 + 2 : ℚ) / 5
-
-end
-
-end A009302.P11111650485682730539
-
-/-! ## A009302.P10159538583114154874
-
-`A293606(∑{d}[n+1, #]-∏{p}[n+1, 1+#])+A005891(n)`
--/
-
-namespace A009302.P10159538583114154874
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A293606 (∑ d ∈ Nat.divisors (f1 n), d - ∏ p ∈ Nat.primeFactors (f2 n), (1 + p)) + A005891 n
-
-end
-
-end A009302.P10159538583114154874
 
 /-! ## A009302.P6631611827072199879
 
@@ -713,26 +680,23 @@ end
 
 end A009331.P13346864402674633309
 
-/-! ## A009331.P1973297015944559877
+/-! ## A009331.P7623397751558192406
 
-`A016873(eq[A061395(2*(n+2)), A305936(n+2)])`
+`A117004(Δ[4^n])`
 -/
 
-namespace A009331.P1973297015944559877
+namespace A009331.P7623397751558192406
 noncomputable section
 
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A061395 (2 * (n + 2))
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A305936 (n + 2)
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  4 ^ n
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A016873 (SequenceMachineLib.nth (fun j => f1 j = f2 j) n)
+  A117004 ((f1 (n + 1) : ℤ) - (f1 n : ℤ)).toNat
 
 end
 
-end A009331.P1973297015944559877
+end A009331.P7623397751558192406
 
 /-!
 # A009333: Expansion of log(1+sin(x))*cosh(x).
@@ -882,27 +846,6 @@ end
 end A009341.P3417705826239770003
 
 /-!
-# A009343: Expansion of e.g.f. log(1+sin(x)/exp(x)).
-
-The programs for A009343, there is no canonical definition to state claims against.
--/
-
-/-! ## A009343.P5967540945594626121
-
-`A321928(A148306(n))-A353611(n+1)`
--/
-
-namespace A009343.P5967540945594626121
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A321928 (A148306 n).toNat - A353611 (n + 1)
-
-end
-
-end A009343.P5967540945594626121
-
-/-!
 # A009344: Expansion of log(1 + sin(x)^2).
 
 The programs for A009344, there is no canonical definition to state claims against.
@@ -1007,21 +950,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A009345.P4158051681279414674
-
-/-! ## A009345.P1916035893239227738
-
-`A302196(n)+-A302190(n)%A067299(n)`
--/
-
-namespace A009345.P1916035893239227738
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A302196 n + Int.tmod (-A302190 n) (A067299 n)
-
-end
-
-end A009345.P1916035893239227738
 
 /-! ## A009345.P18029772011527481634
 
@@ -1382,21 +1310,6 @@ end A009360.P1663560822553317667
 
 The programs for A009361, there is no canonical definition to state claims against.
 -/
-
-/-! ## A009361.P8571527408055017004
-
-`A259356(A255487(n))+A009411(n)`
--/
-
-namespace A009361.P8571527408055017004
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A259356 (A255487 n).toNat + A009411 n
-
-end
-
-end A009361.P8571527408055017004
 
 /-! ## A009361.P10538770784105912464
 

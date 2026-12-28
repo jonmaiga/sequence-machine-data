@@ -1,14 +1,18 @@
 {
-  "description": "Primes with maximal digit = 5.",
+  "description": "Primes with maximum digit = 5.",
   "id": "A106097",
   "mentions": [
+    "A036958",
     "A106093",
     "A106094",
     "A106095",
     "A106096",
     "A106098",
     "A106099",
-    "A106100"
+    "A106100",
+    "A106121",
+    "A106122",
+    "A257667"
   ],
   "tags": [
     "base",
@@ -16,7 +20,7 @@
   ],
   "terms": {
     "offset": 1,
-    "size": 33,
+    "size": 46,
     "source": "oeis-bfile"
   }
 }

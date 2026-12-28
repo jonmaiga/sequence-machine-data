@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of zero digits in square of number with n digits not divisible by 10.",
+  "description": "Maximum number of zero digits in a square of number with n digits that is not divisible by 10.",
   "id": "A135251",
   "mentions": [
     "A058992",

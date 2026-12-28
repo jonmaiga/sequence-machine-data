@@ -1,0 +1,17 @@
+{
+  "description": "a(n) = length of shortest binary string with n different nonempty subsequences.",
+  "id": "A402914",
+  "mentions": [
+    "A001911"
+  ],
+  "tags": [
+    "easy",
+    "look",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 100,
+    "source": "oeis-bfile"
+  }
+}

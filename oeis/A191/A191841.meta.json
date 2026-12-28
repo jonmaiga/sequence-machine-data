@@ -1,5 +1,5 @@
 {
-  "description": "Ordered sequence of nonnegative differences c*f-d*f where f and g are positive Fibonacci numbers (A000045) and {c,d}={1,2}.",
+  "description": "Ordered sequence of nonnegative differences c*f-d*g where f and g are positive Fibonacci numbers (A000045) and {c,d}={1,2}.",
   "id": "A191841",
   "mentions": [
     "A000045",
@@ -13,6 +13,6 @@
   "terms": {
     "offset": 1,
     "size": 63,
-    "source": "oeis-entry"
+    "source": "joeis"
   }
 }

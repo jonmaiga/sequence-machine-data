@@ -30,6 +30,7 @@ import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
+import Seq.B000.C032
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C037
@@ -41,7 +42,8 @@ import Seq.B000.C042
 import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
-import Seq.B000.C048
+import Seq.B000.C047
+import Seq.B000.C049
 import Seq.B000.C050
 import Seq.B000.C051
 import Seq.B001.C000
@@ -53,6 +55,7 @@ import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
+import Seq.B001.C009
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
@@ -62,6 +65,7 @@ import Seq.B002.C002
 import Seq.B002.C005
 import Seq.B002.C006
 import Seq.B002.C007
+import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
@@ -80,6 +84,7 @@ import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B006.C002
 import Seq.B007.C000
+import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
@@ -1666,24 +1671,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A052210.P6180385168235290731
-
-/-! ## A052210.P2841399619361548095
-
-`record[A178501(A053735(n))%A248975(n)]`
--/
-
-namespace A052210.P2841399619361548095
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A178501 (A053735 n).toNat) (A248975 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A052210.P2841399619361548095
 
 /-!
 # A052211: Numbers k such that k^4 starts with k itself (in base 10).
@@ -7472,21 +7459,6 @@ end
 
 end A052231.P11539213655338105991
 
-/-! ## A052231.P2739529928627814045
-
-`A130796(3*A270613(n+1))`
--/
-
-namespace A052231.P2739529928627814045
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A130796 (3 * A270613 (n + 1)).toNat
-
-end
-
-end A052231.P2739529928627814045
-
 /-!
 # A052232: Primes p from A031924 such that A052180(primepi(p)) = 11.
 
@@ -8118,7 +8090,7 @@ def P15295397284426718158.Spec : Prop :=
 end A052244
 
 /-!
-# A052245: Expansion of 10*x / ((1 - x) * (1 - 10*x)^2) in powers of x.
+# A052245: Expansion of g.f. 10*x / ((1 - x) * (1 - 10*x)^2) in powers of x.
 
 The programs for A052245, the canonical program `A052245.P3033656965618323098` is in `Seq.B000.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A052245 has offset 0).
 
@@ -8609,21 +8581,6 @@ end
 
 end A052249.P14729657591691855475
 
-/-! ## A052249.P16671519239194368850
-
-`abs(A030528(n+1)-A184159(A099594(n)))`
--/
-
-namespace A052249.P16671519239194368850
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |A030528 (n + 1) - A184159 (A099594 n).toNat|
-
-end
-
-end A052249.P16671519239194368850
-
 /-! ## A052249.P4740476158180666595
 
 `A258850(n+1)+A000007(A221609(n+1))`
@@ -8638,6 +8595,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A052249.P4740476158180666595
+
+/-! ## A052249.P4231505086401290974
+
+`A117170(A319564(n+1))`
+-/
+
+namespace A052249.P4231505086401290974
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A117170 (A319564 (n + 1)).toNat
+
+end
+
+end A052249.P4231505086401290974
 
 /-!
 # A052250: Triangle T(n,k) (n >= 1, k >= 1) giving dimension of bigrading of Hopf algebra of rooted trees.
@@ -8659,6 +8631,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A052250.P17920888382799413671
+
+/-! ## A052250.P12191137483363404294
+
+`A202191(A187829(n+1))`
+-/
+
+namespace A052250.P12191137483363404294
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A202191 (A187829 (n + 1)).toNat
+
+end
+
+end A052250.P12191137483363404294
 
 /-! ## A052250.P12232130568751796632
 
@@ -11062,7 +11049,7 @@ end
 end A052275.P3384313862356856093
 
 /-!
-# A052276: Nonnegative numbers of the form n^3 (+/ -) 3, n >= 0.
+# A052276: Nonnegative numbers of the form k^3 +/ - 3, k >= 0.
 
 The programs for A052276, the canonical program `A052276.P4857902829603959832` is in `Seq.B000.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A052276 has offset 1).
 
@@ -11738,23 +11725,23 @@ end
 
 end A052280.P10013064628591642853
 
-/-! ## A052280.P9929159574713689549
+/-! ## A052280.P2495929087932773505
 
-`A122348(A294840(n))`
+`A369829(A190139(n))`
 -/
 
-namespace A052280.P9929159574713689549
+namespace A052280.P2495929087932773505
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A122348 (A294840 n).toNat
+  A369829 (A190139 n).toNat
 
 end
 
-end A052280.P9929159574713689549
+end A052280.P2495929087932773505
 
 /-!
-# A052281: Number of 4 X 4 symmetric stochastic matrices under row and column permutations.
+# A052281: Number of equivalence classes of 4 X 4 nonnegative integer matrices with all row and column sums equal to n, under independent row and column permutations, whose lexicographically least representative is symmetric.
 
 The programs for A052281, there is no canonical definition to state claims against.
 -/
@@ -11788,21 +11775,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A052281.P10394450890380144595
-
-/-! ## A052281.P16542938300485869807
-
-`A343377(A139054(n+1))+A027423(n)`
--/
-
-namespace A052281.P16542938300485869807
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A343377 (A139054 (n + 1)).toNat + A027423 n
-
-end
-
-end A052281.P16542938300485869807
 
 /-!
 # A052282: Number of 3 X 3 stochastic matrices under row and column permutations.
@@ -14595,7 +14567,7 @@ end
 end A052297.P5477292858948073730
 
 /-!
-# A052298: Maximal number of distinct prime factors of any composite number between n-th and (n+1)-st primes.
+# A052298: Maximum number of distinct prime factors of any composite number between n-th and (n+1)-st primes.
 
 The programs for A052298, there is no canonical definition to state claims against.
 -/
@@ -14644,21 +14616,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A052298.P2470613530279407064
-
-/-! ## A052298.P11919331704074353712
-
-`A131840(or(n, A085050(n+1)))`
--/
-
-namespace A052298.P11919331704074353712
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A131840 (Int.lor (n : ℤ) (A085050 (n + 1))).toNat
-
-end
-
-end A052298.P11919331704074353712
 
 /-!
 # A052299: Minimal number of distinct prime factors of any composite number between n-th and (n+1)-st primes.

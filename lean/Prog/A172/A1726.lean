@@ -8,11 +8,9 @@ import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C015
 import Seq.B000.C016
-import Seq.B000.C026
-import Seq.B000.C028
-import Seq.B000.C031
-import Seq.B001.C001
-import Seq.B001.C002
+import Seq.B000.C027
+import Seq.B000.C029
+import Seq.B000.C032
 import Seq.B001.C008
 import Seq.B001.C012
 import Seq.B002.C000
@@ -28,11 +26,9 @@ import Seq.Opaque.C003
 import Seq.Opaque.C005
 import Seq.Opaque.C008
 import Seq.Opaque.C009
-import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C015
 import Seq.Opaque.C016
-import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
@@ -415,77 +411,6 @@ def P10739557967722795831.Spec : Prop :=
 
 end A172624
 
-/-! ## A172624.P667401717108935860
-
-`eq[A032741(n), A276625(A061142(n+1))]`
--/
-
-namespace A172624.P667401717108935860
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A032741 n
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A276625 (A061142 (n + 1)).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
-
-end
-
-end A172624.P667401717108935860
-
-namespace A172624
-
-/-- `eq[A032741(n), A276625(A061142(n+1))]` -/
-def P667401717108935860.Spec : Prop :=
-  ∀ n, (P667401717108935860.a n : ℤ) = A172624 (n + 1)
-
-end A172624
-
-/-!
-# A172628: Number of n X n 0..2 arrays with row sums 7 and column sums 7.
-
-The programs for A172628, there is no canonical definition to state claims against.
--/
-
-/-! ## A172628.P16489153639964549885
-
-`n*A222275(A027994(n))`
--/
-
-namespace A172628.P16489153639964549885
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n : ℤ) * A222275 (A027994 n).toNat
-
-end
-
-end A172628.P16489153639964549885
-
-/-!
-# A172629: Number of n X n 0..2 arrays with row sums 8 and column sums 8.
-
-The programs for A172629, there is no canonical definition to state claims against.
--/
-
-/-! ## A172629.P1561711381954960289
-
-`A145880(4*ceil(2^(n-1)))`
--/
-
-namespace A172629.P1561711381954960289
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A145880 (4 * ⌈(2 : ℚ) ^ ((n : ℤ) - 1 : ℤ)⌉).toNat
-
-end
-
-end A172629.P1561711381954960289
-
 /-!
 # A172631: Number of n X n 0..2 arrays with row sums 16 and column sums 16.
 
@@ -691,21 +616,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A172636.P1997112585600764703
-
-/-! ## A172636.P16976216598871423681
-
-`A203563(n+1)-2`
--/
-
-namespace A172636.P16976216598871423681
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A203563 (n + 1) - 2
-
-end
-
-end A172636.P16976216598871423681
 
 /-!
 # A172638: Number of n X 8 0..2 arrays with row sums 8 and column sums n.

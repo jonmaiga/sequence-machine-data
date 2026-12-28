@@ -1,0 +1,18 @@
+{
+  "description": "Array read by falling antidiagonals: T(n, k) is the coefficient of z^n in the series expansion at z=0 of ((1 - k^2*z)^2 - 4*k^2*z)^(-1/(2*k)) for n >= 0, k >= 1.",
+  "id": "A403138",
+  "mentions": [
+    "A001850",
+    "A008585"
+  ],
+  "tags": [
+    "formulas",
+    "nonn",
+    "tabl"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 45,
+    "source": "joeis"
+  }
+}

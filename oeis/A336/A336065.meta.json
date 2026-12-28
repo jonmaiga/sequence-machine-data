@@ -1,5 +1,5 @@
 {
-  "description": "Decimal expansion of the asymptotic density of the numbers divisible by the maximal exponent in their prime factorization (A336064).",
+  "description": "Decimal expansion of the asymptotic density of the numbers divisible by the maximum exponent in their prime factorization (A336064).",
   "id": "A336065",
   "mentions": [
     "A051903",

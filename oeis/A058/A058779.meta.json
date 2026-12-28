@@ -1,8 +1,9 @@
 {
-  "description": "Even numbers n such that n^2*2^n + 1 is prime.",
+  "description": "Even numbers k such that k^2*2^k + 1 is prime.",
   "id": "A058779",
   "mentions": [],
   "tags": [
+    "more",
     "nonn"
   ],
   "terms": {

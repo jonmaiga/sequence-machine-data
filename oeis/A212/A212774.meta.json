@@ -1,5 +1,5 @@
 {
-  "description": "Amounts (in cents) of coins in denominations 1, 5, 10, 25, and 50 (cents) which, when using the minimal number of coins, have equal numbers of all denominations used.",
+  "description": "Amounts (in cents) of coins in denominations 1, 5, 10, 25, and 50 (cents) which, when using the minimum number of coins, have equal numbers of all denominations used.",
   "id": "A212774",
   "mentions": [
     "A001300",

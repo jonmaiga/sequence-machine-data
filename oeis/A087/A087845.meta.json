@@ -1,5 +1,5 @@
 {
-  "description": "a[n] =a[Min[n-1,Abs[n - a[n-1]]]] + a[a[a[Abs[n - a[n-3]]]]].",
+  "description": "a(n) = a(min(n-1,abs(n - a(n-1)))) + a(a(a(abs(n - a(n-3))))).",
   "id": "A087845",
   "mentions": [
     "A005185",
@@ -11,6 +11,6 @@
   "terms": {
     "offset": 1,
     "size": 85,
-    "source": "oeis-entry"
+    "source": "joeis"
   }
 }

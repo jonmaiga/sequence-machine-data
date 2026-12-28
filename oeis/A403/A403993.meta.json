@@ -1,0 +1,16 @@
+{
+  "description": "Largest k such that every simple graph with n edges has a subgraph with k edges and no cycle of length 4.",
+  "id": "A403993",
+  "mentions": [
+    "A006855"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 67,
+    "source": "oeis-entry"
+  }
+}

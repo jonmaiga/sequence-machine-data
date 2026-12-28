@@ -1,0 +1,24 @@
+{
+  "description": "Number of nonisomorphic disconnected simple graphs G such that G is word-representable by a word of length n with no two adjacent letters equal.",
+  "id": "A403196",
+  "mentions": [
+    "A000110",
+    "A001349",
+    "A290814",
+    "A319489",
+    "A319490",
+    "A403132",
+    "A403194",
+    "A403195"
+  ],
+  "tags": [
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 16,
+    "source": "oeis-entry"
+  }
+}

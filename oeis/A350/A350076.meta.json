@@ -1,5 +1,5 @@
 {
-  "description": "Numbers k for which the maximal digit in their primorial base expansion (A328114) is greater than or equal to the maximal exponent in the prime factorization of k (A051903).",
+  "description": "Numbers k for which the maximum digit in their primorial base expansion (A328114) is greater than or equal to the maximum exponent in the prime factorization of k (A051903).",
   "id": "A350076",
   "mentions": [
     "A051903",

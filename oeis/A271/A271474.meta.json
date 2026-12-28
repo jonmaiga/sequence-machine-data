@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of flips required to sort a stack of n unburnt pancakes using the big-3 flips.",
+  "description": "Maximum number of flips required to sort a stack of n unburnt pancakes using the big-3 flips.",
   "id": "A271474",
   "mentions": [
     "A058986"

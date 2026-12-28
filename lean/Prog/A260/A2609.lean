@@ -13,17 +13,15 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
-import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C018
-import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
-import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
+import Seq.B000.C031
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C037
@@ -68,6 +66,7 @@ import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B007.C000
+import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B009.C000
 import Seq.B010.C000
@@ -391,6 +390,29 @@ namespace A260905
 /-- `A103222(2*A016105(n+1))` -/
 def P12367502565546661565.Spec : Prop :=
   ∀ n, P12367502565546661565.a n = A260905 (n + 1)
+
+end A260905
+
+/-! ## A260905.P3759600951094731285
+
+`A380165(2*A016105(n+1))`
+-/
+
+namespace A260905.P3759600951094731285
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A380165 (2 * A016105 (n + 1)).toNat
+
+end
+
+end A260905.P3759600951094731285
+
+namespace A260905
+
+/-- `A380165(2*A016105(n+1))` -/
+def P3759600951094731285.Spec : Prop :=
+  ∀ n, P3759600951094731285.a n = A260905 (n + 1)
 
 end A260905
 
@@ -823,21 +845,6 @@ end
 
 end A260911.P3501928723543826034
 
-/-! ## A260911.P9815976313502542655
-
-`A014192(n+1)*A341027(A029984(n+2))`
--/
-
-namespace A260911.P9815976313502542655
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A014192 (n + 1) * A341027 ((A029984 (n + 2)).toNat + 220)
-
-end
-
-end A260911.P9815976313502542655
-
 /-!
 # A260912: Sum over the genera g of the number of immersions of an unoriented circle with n crossings in an unoriented surface of genus g.
 
@@ -882,24 +889,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A260913.P9056345994132619849
-
-/-! ## A260913.P1800660999612082067
-
-`A370592(A187210(n))-record[A026741(n)]`
--/
-
-namespace A260913.P1800660999612082067
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A026741 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A370592 (A187210 n).toNat - f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A260913.P1800660999612082067
 
 /-!
 # A260916: Expansion of Product_{k>=1} ((1+x^k)/(1-x^k))^(Fibonacci(k)).
@@ -4758,77 +4747,6 @@ end
 end A260982.P16984622180346243907
 
 /-!
-# A260985: Numbers k such that A001222(k) - A001221(k) is an odd prime.
-
-The programs for A260985, there is no canonical definition to state claims against.
--/
-
-/-! ## A260985.P17695868043746574416
-
-`lt[2, A327540(A351347(n+1))]+1`
--/
-
-namespace A260985.P17695868043746574416
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A327540 (A351347 (n + 1)).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => (f1 j : ℤ) < f2 j) n + 1
-
-end
-
-end A260985.P17695868043746574416
-
-/-! ## A260985.P16179712517894262802
-
-`∩[A162645(n+1), A325261(n+1)]`
--/
-
-namespace A260985.P16179712517894262802
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A162645 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A325261 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A260985.P16179712517894262802
-
-/-! ## A260985.P660334284629727662
-
-`∩[A325261(n+1), A377816(n+1)]`
--/
-
-namespace A260985.P660334284629727662
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A325261 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A377816 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A260985.P660334284629727662
-
-/-!
 # A260986: Numbers n such that H(n)/H(n^2) is a new record, where H(n) = A000120(n) is the sum of the binary digits of n.
 
 The programs for A260986, there is no canonical definition to state claims against.
@@ -4848,6 +4766,21 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A260986.P5837741053588684907
+
+/-! ## A260986.P15363683647752631892
+
+`A028310(A356877(n))`
+-/
+
+namespace A260986.P15363683647752631892
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (A356877 n).toNat
+
+end
+
+end A260986.P15363683647752631892
 
 /-!
 # A260987: Record values in A008480.
@@ -5528,27 +5461,6 @@ end
 
 end A260998.P5046823528009830710
 
-/-! ## A260998.P5985233864077057600
-
-`A103586(eq[A122315(n), A122317(n)])`
--/
-
-namespace A260998.P5985233864077057600
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A122315 n
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A122317 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A103586 (SequenceMachineLib.nth (fun j => f1 j = f2 j) n)
-
-end
-
-end A260998.P5985233864077057600
-
 /-! ## A260998.P403556869329442326
 
 `A070939(eq[A206437(n+1), A236000(n+1)])`
@@ -5603,26 +5515,26 @@ end
 
 end A260998.P18130079176074945622
 
+/-! ## A260998.P186151929384985519
+
+`A171626(A081451(n+1))`
+-/
+
+namespace A260998.P186151929384985519
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A171626 (A081451 (n + 1)).toNat
+
+end
+
+end A260998.P186151929384985519
+
 /-!
 # A260999: Maximal size of a subset of Z_n with distinct sums of any two elements.
 
 The programs for A260999, there is no canonical definition to state claims against.
 -/
-
-/-! ## A260999.P4586901857771672845
-
-`A000196(A333381(2*(n+1))+A000002(2*(n+1))+n)`
--/
-
-namespace A260999.P4586901857771672845
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000196 (A333381 (2 * (n + 1)) + A000002 (2 * (n + 1)) + (n : ℤ)).toNat
-
-end
-
-end A260999.P4586901857771672845
 
 /-! ## A260999.P3083138696162671350
 

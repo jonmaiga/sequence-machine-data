@@ -1,5 +1,5 @@
 {
-  "description": "Maximal permanent of an n X n matrix whose elements are a permutation of the first n^2 prime numbers.",
+  "description": "Maximum permanent of an n X n matrix whose elements are a permutation of the first n^2 prime numbers.",
   "id": "A350859",
   "mentions": [
     "A114533",

@@ -33,14 +33,15 @@ import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
+import Seq.B000.C034
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
+import Seq.B000.C040
 import Seq.B000.C042
 import Seq.B000.C044
 import Seq.B000.C045
-import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B001.C000
 import Seq.B001.C001
@@ -78,6 +79,7 @@ import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B009.C000
 import Seq.B010.C000
+import Seq.B011.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -98,7 +100,6 @@ import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
-import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
@@ -123,7 +124,7 @@ set_option linter.unreachableTactic false
 
 The programs for A104001, the canonical program `A104001.P9718303881426163210` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A104001 has offset 3).
 
-The definition of A104001 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1176 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A104001 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2410 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A104001.P4702054036869404961
@@ -824,7 +825,7 @@ def P194881169287195683.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P194881169287195683.correct : P194881169287195683.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A104004] [A104004.P194881169287195683.a, A104004.P7340394545924989123.a] [A221719, A221719.P12211535061211735157.a, A000045, A000045.P11838749114346432762.a]
+  sequence_tactic Tactics.keepers_merged_references [A104004] [A104004.P194881169287195683.a, A104004.P7340394545924989123.a] [A221719, A221719.P12211535061211735157.a, A000045, A000045.P1633355882836688186.a]
 
 end A104004
 
@@ -851,7 +852,7 @@ def P6045000146736239705.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P6045000146736239705.correct : P6045000146736239705.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A104004] [A104004.P6045000146736239705.a, A104004.P7340394545924989123.a] [A000045, A000045.P11838749114346432762.a]
+  sequence_tactic Tactics.keepers_merged_references [A104004] [A104004.P6045000146736239705.a, A104004.P7340394545924989123.a] [A000045, A000045.P1633355882836688186.a]
 
 end A104004
 
@@ -1013,7 +1014,7 @@ def P16868664574009921445.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P16868664574009921445.correct : P16868664574009921445.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A104004] [A104004.P16868664574009921445.a, A104004.P7340394545924989123.a] [A000045, A000045.P11838749114346432762.a]
+  sequence_tactic Tactics.keepers_merged_references [A104004] [A104004.P16868664574009921445.a, A104004.P7340394545924989123.a] [A000045, A000045.P1633355882836688186.a]
 
 end A104004
 
@@ -1070,7 +1071,7 @@ def P43426671191714180.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P43426671191714180.correct : P43426671191714180.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A104004] [A104004.P43426671191714180.f1, A104004.P43426671191714180.a, A104004.P7340394545924989123.a] [A000045, A000045.P11838749114346432762.a]
+  sequence_tactic Tactics.keepers_merged_references [A104004] [A104004.P43426671191714180.f1, A104004.P43426671191714180.a, A104004.P7340394545924989123.a] [A000045, A000045.P1633355882836688186.a]
 
 end A104004
 
@@ -1124,7 +1125,7 @@ def P9117589159254640142.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P9117589159254640142.correct : P9117589159254640142.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A104004] [A104004.P9117589159254640142.a, A104004.P7340394545924989123.a] [A175660, A175660.P12416501163198751155.a, A227200, A227200.P9264526407839763535.a, A000032, A000032.P8352177345629330861.a, A000045, A000045.P11838749114346432762.a]
+  sequence_tactic Tactics.keepers_merged_references [A104004] [A104004.P9117589159254640142.a, A104004.P7340394545924989123.a] [A175660, A175660.P12416501163198751155.a, A227200, A227200.P9264526407839763535.a, A000032, A000032.P8352177345629330861.a, A000045, A000045.P1633355882836688186.a]
 
 end A104004
 
@@ -1178,7 +1179,7 @@ def P6434546737834696679.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P6434546737834696679.correct : P6434546737834696679.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A104004] [A104004.P6434546737834696679.a, A104004.P7340394545924989123.a] [A001911, A001911.P2299546665043418976.a, A033484, A033484.P10856640375789116383.a, A000045, A000045.P11838749114346432762.a]
+  sequence_tactic Tactics.keepers_merged_references [A104004] [A104004.P6434546737834696679.a, A104004.P7340394545924989123.a] [A001911, A001911.P2299546665043418976.a, A033484, A033484.P10856640375789116383.a, A000045, A000045.P1633355882836688186.a]
 
 end A104004
 
@@ -1312,7 +1313,7 @@ def P8534271204884446678.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P8534271204884446678.correct : P8534271204884446678.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A104004] [A104004.P8534271204884446678.a, A104004.P7340394545924989123.a] [A008466, A008466.P13225017953189168160.a, A099036, A099036.P3170140726151309437.a, A000045, A000045.P11838749114346432762.a]
+  sequence_tactic Tactics.keepers_merged_references [A104004] [A104004.P8534271204884446678.a, A104004.P7340394545924989123.a] [A008466, A008466.P13225017953189168160.a, A099036, A099036.P3170140726151309437.a, A000045, A000045.P1633355882836688186.a]
 
 end A104004
 
@@ -4261,21 +4262,6 @@ end A104026.P6678107524153012456
 The programs for A104027, there is no canonical definition to state claims against.
 -/
 
-/-! ## A104027.P10213845901027769391
-
-`A348040(A112840(n))+A103364(n+1)`
--/
-
-namespace A104027.P10213845901027769391
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A348040 (A112840 n).toNat + A103364 (n + 1)
-
-end
-
-end A104027.P10213845901027769391
-
 /-! ## A104027.P16772029096990057603
 
 `A326637(A029967(n+1))+A103364(n+1)`
@@ -4318,23 +4304,29 @@ end A104028.P4595003697649903292
 /-!
 # A104029: Triangle, read by rows, of pairwise sums of trinomial coefficients (A027907).
 
-The programs for A104029, there is no canonical definition to state claims against.
+The programs for A104029, the canonical program `A104029.P14108067483954244755` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A104029 has offset 0).
+
+The definition of A104029 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A104029.P14108067483954244755
 
 `2*T(n-1,k)+2*T(n-1,k-1)-T(n-2,k)-T(n-2,k-1)-T(row(n)-2, col(n)-2)` with `a(0)=1, a(1)=2, a(2)=1`
+
+The canonical program, it is in `Seq.B000.C019`.
 -/
 
-namespace A104029.P14108067483954244755
-noncomputable section
+namespace A104029
 
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2, 1] fun n a =>
-  2 * SequenceMachineLib.triUp a n + 2 * SequenceMachineLib.triUpLeft a n - SequenceMachineLib.triUp2 a n - SequenceMachineLib.triUp2Left a n - SequenceMachineLib.triAt a ((SequenceMachineLib.triRow n : ℤ) - 2) ((SequenceMachineLib.triCol n : ℤ) - 2)
+/-- `2*T(n-1,k)+2*T(n-1,k-1)-T(n-2,k)-T(n-2,k-1)-T(row(n)-2, col(n)-2)` -/
+def P14108067483954244755.Spec : Prop :=
+  ∀ n, P14108067483954244755.a n = A104029 n
 
-end
+theorem P14108067483954244755.correct : P14108067483954244755.Spec := by
+  intro n
+  simp only [A104029]
 
-end A104029.P14108067483954244755
+end A104029
 
 /-! ## A104029.P13859761391629199373
 
@@ -4361,6 +4353,14 @@ end
 
 end A104029.P13859761391629199373
 
+namespace A104029
+
+/-- `A330381(∑[char[∑[n]]]²-n-1)` -/
+def P13859761391629199373.Spec : Prop :=
+  ∀ n, P13859761391629199373.a n = A104029 n
+
+end A104029
+
 /-! ## A104029.P12365211647651740853
 
 `A169623(2*n+∑[char[∑[n]]]²+1)`
@@ -4386,6 +4386,14 @@ end
 
 end A104029.P12365211647651740853
 
+namespace A104029
+
+/-- `A169623(2*n+∑[char[∑[n]]]²+1)` -/
+def P12365211647651740853.Spec : Prop :=
+  ∀ n, P12365211647651740853.a n = A104029 n
+
+end A104029
+
 /-! ## A104029.P8803839726367430279
 
 `A123149(eq[0, A051159(n)])`
@@ -4407,6 +4415,14 @@ end
 
 end A104029.P8803839726367430279
 
+namespace A104029
+
+/-- `A123149(eq[0, A051159(n)])` -/
+def P8803839726367430279.Spec : Prop :=
+  ∀ n, P8803839726367430279.a n = A104029 n
+
+end A104029
+
 /-! ## A104029.P4132406843789604115
 
 `A330510(n)-A330381(n)`
@@ -4421,6 +4437,14 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A104029.P4132406843789604115
+
+namespace A104029
+
+/-- `A330510(n)-A330381(n)` -/
+def P4132406843789604115.Spec : Prop :=
+  ∀ n, P4132406843789604115.a n = A104029 n
+
+end A104029
 
 /-!
 # A104031: Column 1 of triangle A104030, which is the matrix inverse of the triangle of pairwise sums of trinomial coefficients.
@@ -5258,6 +5282,29 @@ theorem P3787147189356145890.correct : P3787147189356145890.Spec := by
 
 end A104039
 
+/-! ## A104039.P1940831182936167689
+
+`A000010(A000010(A000040(n+1)²))`
+-/
+
+namespace A104039.P1940831182936167689
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000010 (A000010 (A000040 (n + 1) ^ 2).toNat).toNat
+
+end
+
+end A104039.P1940831182936167689
+
+namespace A104039
+
+/-- `A000010(A000010(A000040(n+1)²))` -/
+def P1940831182936167689.Spec : Prop :=
+  ∀ n, P1940831182936167689.a n = A104039 (n + 1)
+
+end A104039
+
 /-! ## A104039.P12765683370428158077
 
 `(A000040(n+1)-1)*A008330(n+1)`
@@ -5282,6 +5329,33 @@ def P12765683370428158077.Spec : Prop :=
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P12765683370428158077.correct : P12765683370428158077.Spec := by
   sequence_tactic Tactics.keepers_merged_references [A104039] [A104039.P12765683370428158077.a, A104039.P17593394278328231830.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A006093, A006093.P2906174024863549003.a, A008330, A008330.P4237937900296338691.a, A000010, A000010.P4673923239450215316.a, A003557, A003557.P6364735403900941810.a, A173557, A173557.P308518469657070908.f1, A173557.P308518469657070908.a, A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a]
+
+end A104039
+
+/-! ## A104039.P5878376305715835393
+
+`(A219028(n+1)+A008330(n+1))*A008330(n+1)`
+-/
+
+namespace A104039.P5878376305715835393
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (A219028 (n + 1) + A008330 (n + 1)) * A008330 (n + 1)
+
+end
+
+end A104039.P5878376305715835393
+
+namespace A104039
+
+/-- `(A219028(n+1)+A008330(n+1))*A008330(n+1)` -/
+def P5878376305715835393.Spec : Prop :=
+  ∀ n, P5878376305715835393.a n = A104039 (n + 1)
+
+/-- Found by the tactic `unfold_references`. -/
+theorem P5878376305715835393.correct : P5878376305715835393.Spec := by
+  sequence_tactic Tactics.unfold_references [A104039] [A104039.P5878376305715835393.a, A104039.P17593394278328231830.a] [A006093, A006093.P2906174024863549003.a, A008330, A008330.P4237937900296338691.a, A219028, A219028.P9370346288553610949.a, A000010, A000010.P4673923239450215316.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A003557, A003557.P6364735403900941810.a, A173557, A173557.P308518469657070908.f1, A173557.P308518469657070908.a, A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a] {features := []}
 
 end A104039
 
@@ -5536,29 +5610,6 @@ def P347813585393995262.Spec : Prop :=
 
 end A104039
 
-/-! ## A104039.P5878376305715835393
-
-`(A219028(n+1)+A008330(n+1))*A008330(n+1)`
--/
-
-namespace A104039.P5878376305715835393
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (A219028 (n + 1) + A008330 (n + 1)) * A008330 (n + 1)
-
-end
-
-end A104039.P5878376305715835393
-
-namespace A104039
-
-/-- `(A219028(n+1)+A008330(n+1))*A008330(n+1)` -/
-def P5878376305715835393.Spec : Prop :=
-  ∀ n, P5878376305715835393.a n = A104039 (n + 1)
-
-end A104039
-
 /-! ## A104039.P13439676007573393932
 
 `A396255(A079552(n+1))`
@@ -5632,6 +5683,32 @@ theorem P12788215023208824795.correct : P12788215023208824795.Spec := by
 
 end A104040
 
+/-! ## A104040.P16705976998691823146
+
+`abs(A053118(n+1)-Δ[A180870(n)])`
+-/
+
+namespace A104040.P16705976998691823146
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A180870 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  |A053118 (n + 1) - (f1 (n + 1) - f1 n)|
+
+end
+
+end A104040.P16705976998691823146
+
+namespace A104040
+
+/-- `abs(A053118(n+1)-Δ[A180870(n)])` -/
+def P16705976998691823146.Spec : Prop :=
+  ∀ n, P16705976998691823146.a n = A104040 n
+
+end A104040
+
 /-! ## A104040.P13071132552461522269
 
 `gcd(A053118(n)-A228565(n), A081265(n))`
@@ -5698,32 +5775,6 @@ namespace A104040
 /-- `lcm(A033999(n), A123956(A061579(n)))` -/
 def P15799826438132134533.Spec : Prop :=
   ∀ n, (P15799826438132134533.a n : ℤ) = A104040 n
-
-end A104040
-
-/-! ## A104040.P16705976998691823146
-
-`abs(A053118(n+1)-Δ[A180870(n)])`
--/
-
-namespace A104040.P16705976998691823146
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A180870 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |A053118 (n + 1) - (f1 (n + 1) - f1 n)|
-
-end
-
-end A104040.P16705976998691823146
-
-namespace A104040
-
-/-- `abs(A053118(n+1)-Δ[A180870(n)])` -/
-def P16705976998691823146.Spec : Prop :=
-  ∀ n, P16705976998691823146.a n = A104040 n
 
 end A104040
 
@@ -5805,23 +5856,29 @@ end A104040
 /-!
 # A104041: Triangular matrix T, read by rows, such that column k is equal (in absolute value) to row (k-1) in the matrix inverse T^-1 (with extrapolated zeros) for k>0, with T(n,n)=1 (n>=0) and T(n,n-1)=-n (n>=1).
 
-The programs for A104041, there is no canonical definition to state claims against.
+The programs for A104041, the canonical program `A104041.P1289075788727279043` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A104041 has offset 0).
+
+The definition of A104041 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A104041.P1289075788727279043
 
 `(row(n)-(2*col(n)+2))*T(n-1,k)+(col(n)+1-row(n))*T(n-1,k-1)` with `a(0)=1`
+
+The canonical program, it is in `Seq.B000.C019`.
 -/
 
-namespace A104041.P1289075788727279043
-noncomputable section
+namespace A104041
 
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  ((SequenceMachineLib.triRow n : ℤ) - (2 * SequenceMachineLib.triCol n + 2 : ℤ)) * SequenceMachineLib.triUp a n + ((SequenceMachineLib.triCol n + 1 : ℤ) - (SequenceMachineLib.triRow n : ℤ)) * SequenceMachineLib.triUpLeft a n
+/-- `(row(n)-(2*col(n)+2))*T(n-1,k)+(col(n)+1-row(n))*T(n-1,k-1)` -/
+def P1289075788727279043.Spec : Prop :=
+  ∀ n, P1289075788727279043.a n = A104041 n
 
-end
+theorem P1289075788727279043.correct : P1289075788727279043.Spec := by
+  intro n
+  simp only [A104041]
 
-end A104041.P1289075788727279043
+end A104041
 
 /-! ## A104041.P7209809628789255009
 
@@ -5838,6 +5895,14 @@ end
 
 end A104041.P7209809628789255009
 
+namespace A104041
+
+/-- `and(A027641(A046716(n+1)), A285864(n))` -/
+def P7209809628789255009.Spec : Prop :=
+  ∀ n, P7209809628789255009.a n = A104041 n
+
+end A104041
+
 /-! ## A104041.P8709763363718632111
 
 `A285864(n)%A166045(A110112(n))`
@@ -5852,6 +5917,14 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A104041.P8709763363718632111
+
+namespace A104041
+
+/-- `A285864(n)%A166045(A110112(n))` -/
+def P8709763363718632111.Spec : Prop :=
+  ∀ n, P8709763363718632111.a n = A104041 n
+
+end A104041
 
 /-! ## A104041.P17350500358145601561
 
@@ -5868,6 +5941,14 @@ end
 
 end A104041.P17350500358145601561
 
+namespace A104041
+
+/-- `A285865(n)^A157811(n+4)*A285864(n)` -/
+def P17350500358145601561.Spec : Prop :=
+  ∀ n, P17350500358145601561.a n = (A104041 n : ℚ)
+
+end A104041
+
 /-! ## A104041.P2457201557930966021
 
 `A023532(A228151(n))*A285864(n)`
@@ -5882,6 +5963,14 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A104041.P2457201557930966021
+
+namespace A104041
+
+/-- `A023532(A228151(n))*A285864(n)` -/
+def P2457201557930966021.Spec : Prop :=
+  ∀ n, P2457201557930966021.a n = A104041 n
+
+end A104041
 
 /-!
 # A104043: Primes p equal to the sum of two successive sexy primes + 1 such that p + 6 is also prime.
@@ -6702,29 +6791,6 @@ def P13373307306890873564.Spec : Prop :=
 
 end A104055
 
-/-! ## A104055.P8953177281820581202
-
-`A085501(A377468(n+1))`
--/
-
-namespace A104055.P8953177281820581202
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A085501 (A377468 (n + 1)).toNat
-
-end
-
-end A104055.P8953177281820581202
-
-namespace A104055
-
-/-- `A085501(A377468(n+1))` -/
-def P8953177281820581202.Spec : Prop :=
-  ∀ n, P8953177281820581202.a n = A104055 n
-
-end A104055
-
 /-!
 # A104065: Primes of the form 7^k + 4.
 
@@ -7167,33 +7233,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A104072.P9594840332737847438
-
-/-!
-# A104074: a(1)=1. a(n) = a(n-1) + (number of terms, from among terms a(1) through a(n-1), which divide Sum_{k=1..n-1} a(k)).
-
-The programs for A104074, there is no canonical definition to state claims against.
--/
-
-/-! ## A104074.P17609835073077794778
-
-`eq[A221171(A002328(n+1)), A257685(2*n)]`
--/
-
-namespace A104074.P17609835073077794778
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A221171 (A002328 (n + 1)).toNat
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A257685 (2 * n)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
-
-end
-
-end A104074.P17609835073077794778
 
 /-!
 # A104075: Repdigits, the squares of which are palindromes.

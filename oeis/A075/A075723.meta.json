@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that 1 + n + n^6 is a prime.",
+  "description": "Numbers k such that 1 + k + k^6 is prime.",
   "id": "A075723",
   "mentions": [
     "A002384",

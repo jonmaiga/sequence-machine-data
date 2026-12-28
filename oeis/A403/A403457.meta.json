@@ -1,0 +1,23 @@
+{
+  "description": "a(n) is the least number which is the end of an arithmetic progression of exactly n numbers that are the sums of two squares (A001481).",
+  "id": "A403457",
+  "mentions": [
+    "A000404",
+    "A001481",
+    "A093365",
+    "A093366",
+    "A398603",
+    "A398604",
+    "A403458",
+    "A403459",
+    "A403460"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 40,
+    "source": "oeis-entry"
+  }
+}

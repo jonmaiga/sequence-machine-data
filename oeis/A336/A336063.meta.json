@@ -1,5 +1,5 @@
 {
-  "description": "Numbers divisible by the minimal exponent in their prime factorization (A051904).",
+  "description": "Numbers divisible by the minimum exponent in their prime factorization (A051904).",
   "id": "A336063",
   "mentions": [
     "A005117",

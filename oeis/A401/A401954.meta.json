@@ -1,0 +1,20 @@
+{
+  "description": "Number of key comparisons to sort all n! permutations of n elements by Yaroslavskiy's dual-pivot quicksort.",
+  "id": "A401954",
+  "mentions": [
+    "A001008",
+    "A002805",
+    "A288964",
+    "A288965",
+    "A402263"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 23,
+    "source": "joeis"
+  }
+}

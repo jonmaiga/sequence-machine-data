@@ -1,5 +1,5 @@
 {
-  "description": "a(n) = 1 if the maximal digit in the primorial base expansion of n is less than or equal to the maximal exponent in the prime factorization of n.",
+  "description": "a(n) = 1 if the maximum digit in the primorial base expansion of n is less than or equal to the maximum exponent in the prime factorization of n.",
   "id": "A351039",
   "mentions": [
     "A051903",

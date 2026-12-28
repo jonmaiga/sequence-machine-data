@@ -1,0 +1,15 @@
+{
+  "description": "Number of billiard (light) paths in a regular hexagon from a fixed corner to a corner, meeting no corner in between, with exactly n reflections.",
+  "id": "A402534",
+  "mentions": [
+    "A000010"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 63,
+    "source": "joeis"
+  }
+}

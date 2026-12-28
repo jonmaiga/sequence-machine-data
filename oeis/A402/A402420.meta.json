@@ -1,0 +1,16 @@
+{
+  "description": "Integers w such that the Diophantine equation x^2 + y^3 + z^4 = w^5 with x,y,z,w pairwise distinct has no positive integer solutions.",
+  "id": "A402420",
+  "mentions": [
+    "A386521"
+  ],
+  "tags": [
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 19,
+    "source": "oeis-entry"
+  }
+}

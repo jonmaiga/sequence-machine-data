@@ -1,5 +1,5 @@
 {
-  "description": "a(n) = 1 if the maximal digit in the primorial base representation of n' is less than the maximal exponent in the prime factorization of n, where n' stands for the arithmetic derivative of n, A003415.",
+  "description": "a(n) = 1 if the maximum digit in the primorial base representation of n' is less than the maximum exponent in the prime factorization of n, where n' stands for the arithmetic derivative of n, A003415.",
   "id": "A369637",
   "mentions": [
     "A003415",

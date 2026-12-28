@@ -1,0 +1,22 @@
+{
+  "description": "Decimal expansion of Pi*(1 + gamma)/32, where gamma is Euler's constant A001620.",
+  "id": "A399321",
+  "mentions": [
+    "A001620",
+    "A019675",
+    "A191898",
+    "A215722",
+    "A336308",
+    "A384541"
+  ],
+  "tags": [
+    "cons",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 105,
+    "source": "joeis"
+  }
+}

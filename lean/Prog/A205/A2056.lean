@@ -20,7 +20,6 @@ import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
-import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
@@ -29,10 +28,9 @@ import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C037
 import Seq.B000.C038
-import Seq.B000.C040
 import Seq.B000.C041
-import Seq.B000.C044
-import Seq.B000.C046
+import Seq.B000.C045
+import Seq.B000.C047
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
@@ -43,8 +41,8 @@ import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C009
-import Seq.B001.C011
 import Seq.B001.C014
+import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -78,7 +76,7 @@ import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C014
 import Seq.Opaque.C015
-import Seq.Opaque.C017
+import Seq.Opaque.C016
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
@@ -1445,6 +1443,29 @@ def P7098200584786867192.Spec : Prop :=
 
 end A205633
 
+/-! ## A205633.P849369964576734487
+
+`A161528(n)%2`
+-/
+
+namespace A205633.P849369964576734487
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A161528 n) 2
+
+end
+
+end A205633.P849369964576734487
+
+namespace A205633
+
+/-- `A161528(n)%2` -/
+def P849369964576734487.Spec : Prop :=
+  ∀ n, P849369964576734487.a n = A205633 n
+
+end A205633
+
 /-! ## A205633.P6602156179623499521
 
 `A053866(5*n+1)`
@@ -1681,29 +1702,6 @@ def P6583011059674083955.Spec : Prop :=
 
 end A205633
 
-/-! ## A205633.P8949017159435802163
-
-`A266326(5*n)`
--/
-
-namespace A205633.P8949017159435802163
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A266326 (5 * n)
-
-end
-
-end A205633.P8949017159435802163
-
-namespace A205633
-
-/-- `A266326(5*n)` -/
-def P8949017159435802163.Spec : Prop :=
-  ∀ n, P8949017159435802163.a n = A205633 n
-
-end A205633
-
 /-!
 # A205634: Number of (n+1)X(n+1) 0..3 arrays with every 2 X 2 subblock having the number of clockwise edge increases equal to the number of counterclockwise edge increases in its adjacent leftward and upward neighbors.
 
@@ -1886,24 +1884,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A205636.P17317800319288240421
-
-/-! ## A205636.P352598378268613360
-
-`record[A205642(A198453(n+1))]`
--/
-
-namespace A205636.P352598378268613360
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A205642 (A198453 (n + 1)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A205636.P352598378268613360
 
 /-!
 # A205637: Number of (n+1)X4 0..3 arrays with every 2 X 2 subblock having the number of clockwise edge increases equal to the number of counterclockwise edge increases in its adjacent leftward and upward neighbors.
@@ -2359,6 +2339,33 @@ def P2722095708437183176.Spec : Prop :=
 
 end A205649
 
+/-! ## A205649.P1708497924028023872
+
+`val(A129297(n+5), 2)`
+-/
+
+namespace A205649.P1708497924028023872
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.valuation (A129297 (n + 5)).toNat 2
+
+end
+
+end A205649.P1708497924028023872
+
+namespace A205649
+
+/-- `val(A129297(n+5), 2)` -/
+def P1708497924028023872.Spec : Prop :=
+  ∀ n, (P1708497924028023872.a n : ℤ) = A205649 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P1708497924028023872.correct : P1708497924028023872.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A205649] [A205649.P1708497924028023872.a, A205649.P5637511936881667301.a] [A014574, A014574.P4587706211531852143.a, A129297, A129297.P6596998359982084627.f1, A129297.P6596998359982084627.f2, A129297.P6596998359982084627.a, A000010, A000010.P4673923239450215316.a, A063919, A063919.P11181265949704613022.a, A166597, A166597.P946268539703227290.a, A000007, A000007.P6599383543502402472.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a, A001223, A001223.P5034056745985311719.a, A003557, A003557.P6364735403900941810.a, A034460, A034460.P1958235575820581513.a, A173557, A173557.P308518469657070908.f1, A173557.P308518469657070908.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a, A034448, A034448.P10900256174600810407.f1, A034448.P10900256174600810407.a]
+
+end A205649
+
 /-! ## A205649.P16051177283670489041
 
 `val(A077800(2*n+1)+1, 2)`
@@ -2523,33 +2530,6 @@ namespace A205649
 /-- `val(A000010(A006512(n+1)), 2)` -/
 def P8494886838147535285.Spec : Prop :=
   ∀ n, (P8494886838147535285.a n : ℤ) = A205649 (n + 1)
-
-end A205649
-
-/-! ## A205649.P1708497924028023872
-
-`val(A129297(n+5), 2)`
--/
-
-namespace A205649.P1708497924028023872
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.valuation (A129297 (n + 5)).toNat 2
-
-end
-
-end A205649.P1708497924028023872
-
-namespace A205649
-
-/-- `val(A129297(n+5), 2)` -/
-def P1708497924028023872.Spec : Prop :=
-  ∀ n, (P1708497924028023872.a n : ℤ) = A205649 (n + 1)
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P1708497924028023872.correct : P1708497924028023872.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A205649] [A205649.P1708497924028023872.a, A205649.P5637511936881667301.a] [A014574, A014574.P4587706211531852143.a, A129297, A129297.P6596998359982084627.f1, A129297.P6596998359982084627.f2, A129297.P6596998359982084627.a, A000010, A000010.P4673923239450215316.a, A063919, A063919.P11181265949704613022.a, A166597, A166597.P946268539703227290.a, A000007, A000007.P6599383543502402472.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a, A001223, A001223.P5034056745985311719.a, A003557, A003557.P6364735403900941810.a, A034460, A034460.P1958235575820581513.a, A173557, A173557.P308518469657070908.f1, A173557.P308518469657070908.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a, A034448, A034448.P10900256174600810407.f1, A034448.P10900256174600810407.a]
 
 end A205649
 

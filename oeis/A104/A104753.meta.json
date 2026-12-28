@@ -1,5 +1,5 @@
 {
-  "description": "Decimal expansion of solution to x^(5^x)=5.",
+  "description": "Decimal expansion of solution to x^(5^x) = 5.",
   "id": "A104753",
   "mentions": [
     "A103561",

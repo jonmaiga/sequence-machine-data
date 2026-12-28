@@ -1,5 +1,5 @@
 {
-  "description": "Triangle read by rows: row n lists number of unordered partitions of n into k parts which are partition numbers (members of A000041).",
+  "description": "Triangle read by rows: T(n,k) is the sum over partitions of n into k parts of the product of p(j) over the parts j, counting repetitions, where p(j) = A000041(j).",
   "id": "A119442",
   "mentions": [
     "A000041",
@@ -25,6 +25,6 @@
   "terms": {
     "offset": 0,
     "size": 74,
-    "source": "oeis-entry"
+    "source": "joeis"
   }
 }

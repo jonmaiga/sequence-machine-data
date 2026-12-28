@@ -1,0 +1,22 @@
+{
+  "description": "a(n) is the minimum determinant of an n X n Hessenberg-Toeplitz matrix using the integers 1 to n + 1.",
+  "id": "A403326",
+  "mentions": [
+    "A003480",
+    "A008785",
+    "A403267",
+    "A403325",
+    "A403328",
+    "A403329"
+  ],
+  "tags": [
+    "hard",
+    "more",
+    "sign"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 17,
+    "source": "oeis-entry"
+  }
+}

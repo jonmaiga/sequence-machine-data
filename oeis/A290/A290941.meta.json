@@ -1,8 +1,12 @@
 {
-  "description": "Number of dominating sets in the triangular honeycomb bishop graph.",
+  "description": "Number of dominating sets in the n-triangular honeycomb bishop graph.",
   "id": "A290941",
   "mentions": [
-    "A290875"
+    "A290615",
+    "A290875",
+    "A304553",
+    "A381559",
+    "A381795"
   ],
   "tags": [
     "nonn"

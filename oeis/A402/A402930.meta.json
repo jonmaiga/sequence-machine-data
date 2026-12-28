@@ -1,0 +1,26 @@
+{
+  "description": "Greatest common divisor of the counts of histories ending with each possible number of black balls after n moves from one white ball, where choosing one particular white ball turns it black and choosing one particular black ball replaces it with three distinct white balls.",
+  "id": "A402930",
+  "mentions": [
+    "A002145",
+    "A104203",
+    "A144853",
+    "A159600",
+    "A159601",
+    "A170819",
+    "A193543",
+    "A283831",
+    "A286306",
+    "A289695"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 32,
+    "source": "oeis-bfile"
+  }
+}

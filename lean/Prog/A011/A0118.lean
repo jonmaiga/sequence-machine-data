@@ -25,11 +25,13 @@ import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
+import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
+import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C037
 import Seq.B000.C038
@@ -40,7 +42,6 @@ import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
-import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C052
 import Seq.B000.C053
@@ -86,7 +87,6 @@ import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
-import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
@@ -174,6 +174,21 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A011801.P544627725128083691
+
+/-! ## A011801.P12619903676878040588
+
+`A144267(A024647(n+1))`
+-/
+
+namespace A011801.P12619903676878040588
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A144267 (A024647 (n + 1)).toNat
+
+end
+
+end A011801.P12619903676878040588
 
 /-!
 # A011804: M-sequences from multicomplexes on at most 7 variables with no monomial of degree more than n-1.
@@ -574,21 +589,6 @@ end
 
 end A011815.P11125805616377966552
 
-/-! ## A011815.P9643244557878898289
-
-`A363226(or(1, C(n, 6)))`
--/
-
-namespace A011815.P9643244557878898289
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A363226 (Nat.lor 1 (Nat.choose n 6))
-
-end
-
-end A011815.P9643244557878898289
-
 /-! ## A011815.P4908949387477830598
 
 `∑[C(A001222(n!), 8)]`
@@ -636,6 +636,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A011815.P7709957725470501494
+
+/-! ## A011815.P3534265517764353043
+
+`A051516(A155948(n))`
+-/
+
+namespace A011815.P3534265517764353043
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A051516 (A155948 n).toNat
+
+end
+
+end A011815.P3534265517764353043
 
 /-!
 # A011816: M-sequences from multicomplexes on 4 variables with all monomials of degree 8 but none of degree larger than n.
@@ -1080,7 +1095,7 @@ def P13453448060254576621.Spec : Prop :=
 end A011819
 
 /-!
-# A011820: Number of M-sequences m_0,...,m_4 with m_1 < n.
+# A011820: Number of M-sequences m_0, ..., m_4 with m_1 < n.
 
 The programs for A011820, there is no canonical definition to state claims against.
 -/
@@ -2275,30 +2290,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A011834.P10995332233827516760
-
-/-!
-# A011835: f-vectors for 3-neighborly simplicial complexes on n+2 vertices.
-
-The programs for A011835, there is no canonical definition to state claims against.
--/
-
-/-! ## A011835.P13587306080457345018
-
-`∑[n]*A347457(a(n-1))+1` with `a(0)=1`
--/
-
-namespace A011835.P13587306080457345018
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ) * A347457 (a (n - 1)).toNat + 1
-
-end
-
-end A011835.P13587306080457345018
 
 /-!
 # A011836: f-vectors for 4-neighborly simplicial complexes on n+3 vertices.
@@ -16609,35 +16600,6 @@ namespace A011899
 /-- `floor(6*C(n, 3)/17)` -/
 def P6940648710542128229.Spec : Prop :=
   ∀ n, P6940648710542128229.a n = A011899 n
-
-end A011899
-
-/-! ## A011899.P11854901235559567385
-
-`∑[∑[A206483(A186085(n))]]`
--/
-
-namespace A011899.P11854901235559567385
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A206483 (A186085 n).toNat
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A011899.P11854901235559567385
-
-namespace A011899
-
-/-- `∑[∑[A206483(A186085(n))]]` -/
-def P11854901235559567385.Spec : Prop :=
-  ∀ n, P11854901235559567385.a n = A011899 n
 
 end A011899
 

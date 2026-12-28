@@ -253,6 +253,21 @@ end
 
 end A169452.P576800358301269827
 
+/-! ## A169452.P15897077596316551414
+
+`A237711(A055010(n))`
+-/
+
+namespace A169452.P15897077596316551414
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A237711 (A055010 n).toNat
+
+end
+
+end A169452.P15897077596316551414
+
 /-!
 # A169496: Number of reduced words of length n in Coxeter group on 3 generators S_i with relations (S_i)^2 = (S_i S_j)^34 = I.
 

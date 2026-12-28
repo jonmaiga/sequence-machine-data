@@ -2,8 +2,8 @@ import SequenceMachineLib.Basic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C008
-import Seq.B000.C019
 import Seq.B000.C020
+import Seq.B000.C048
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C006
@@ -26,7 +26,6 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
-import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -187,34 +186,6 @@ end
 end A020208.P15162431798471843175
 
 /-!
-# A020209: Pseudoprimes to base 81.
-
-The programs for A020209, there is no canonical definition to state claims against.
--/
-
-/-! ## A020209.P7947572035689149849
-
-`A111624(∩[A001651(n+1), A231571(n+1)])`
--/
-
-namespace A020209.P7947572035689149849
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001651 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A231571 (n + 1)
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A111624 (SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n)
-
-end
-
-end A020209.P7947572035689149849
-
-/-!
 # A020216: Pseudoprimes to base 88.
 
 The programs for A020216, there is no canonical definition to state claims against.
@@ -357,50 +328,6 @@ end
 
 end A020229.P12392114660494428678
 
-/-! ## A020229.P3554727643731198854
-
-`∩[A020138(n+1), A020253(n+1)]`
--/
-
-namespace A020229.P3554727643731198854
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A020138 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A020253 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A020229.P3554727643731198854
-
-/-! ## A020229.P17950637773132337213
-
-`∩[A020209(n+1), A020253(n+1)]`
--/
-
-namespace A020229.P17950637773132337213
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A020209 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A020253 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A020229.P17950637773132337213
-
 /-! ## A020229.P3223105121357591043
 
 `∩[A020235(n+1), A020253(n+1)]`
@@ -422,28 +349,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A020229.P3223105121357591043
-
-/-! ## A020229.P5492803734244143225
-
-`∩[A020253(n+1), A020307(n+1)]`
--/
-
-namespace A020229.P5492803734244143225
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A020253 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A020307 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A020229.P5492803734244143225
 
 /-! ## A020229.P3021701611367224339
 
@@ -467,50 +372,6 @@ end
 
 end A020229.P3021701611367224339
 
-/-! ## A020229.P264087384563726035
-
-`∩[A020253(n+1), A122780(n+1)]`
--/
-
-namespace A020229.P264087384563726035
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A020253 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A122780 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A020229.P264087384563726035
-
-/-! ## A020229.P11182839547555406175
-
-`∩[A020253(n+1), A122786(n+1)]`
--/
-
-namespace A020229.P11182839547555406175
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A020253 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A122786 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A020229.P11182839547555406175
-
 /-! ## A020229.P1301965591097140617
 
 `∩[A020253(n+1), A262051(n+1)]`
@@ -532,6 +393,28 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A020229.P1301965591097140617
+
+/-! ## A020229.P264087384563726035
+
+`∩[A020253(n+1), A122780(n+1)]`
+-/
+
+namespace A020229.P264087384563726035
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A020253 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A122780 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A020229.P264087384563726035
 
 /-! ## A020229.P2810061958152401668
 
@@ -576,6 +459,94 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A020229.P5234843832727990156
+
+/-! ## A020229.P3554727643731198854
+
+`∩[A020138(n+1), A020253(n+1)]`
+-/
+
+namespace A020229.P3554727643731198854
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A020138 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A020253 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A020229.P3554727643731198854
+
+/-! ## A020229.P11182839547555406175
+
+`∩[A020253(n+1), A122786(n+1)]`
+-/
+
+namespace A020229.P11182839547555406175
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A020253 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A122786 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A020229.P11182839547555406175
+
+/-! ## A020229.P17950637773132337213
+
+`∩[A020209(n+1), A020253(n+1)]`
+-/
+
+namespace A020229.P17950637773132337213
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A020209 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A020253 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A020229.P17950637773132337213
+
+/-! ## A020229.P5492803734244143225
+
+`∩[A020253(n+1), A020307(n+1)]`
+-/
+
+namespace A020229.P5492803734244143225
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A020253 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A020307 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A020229.P5492803734244143225
 
 /-!
 # A020230: Strong pseudoprimes to base 4.
@@ -1066,33 +1037,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A020262.P16275313843549171298
-
-/-!
-# A020265: Strong pseudoprimes to base 39.
-
-The programs for A020265, there is no canonical definition to state claims against.
--/
-
-/-! ## A020265.P6424015808216337112
-
-`A020167(lt[A104445(3*n), A106800(2*n+1)])`
--/
-
-namespace A020265.P6424015808216337112
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A104445 (3 * n)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A106800 (2 * n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A020167 (SequenceMachineLib.nth (fun j => f1 j < f2 j) n)
-
-end
-
-end A020265.P6424015808216337112
 
 /-!
 # A020273: Strong pseudoprimes to base 47.

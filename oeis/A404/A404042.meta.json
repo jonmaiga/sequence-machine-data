@@ -1,0 +1,14 @@
+{
+  "description": "a(n) = |Q_n|, where Q_0 = {3, 5, 7, 11} and Q_{n+1} is obtained from Q_n by adjoining all primes that are sums of three distinct elements of Q_n.",
+  "id": "A404042",
+  "mentions": [],
+  "tags": [
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 27,
+    "source": "oeis-entry"
+  }
+}

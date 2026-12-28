@@ -27,8 +27,8 @@ import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
+import Seq.B000.C028
 import Seq.B000.C029
-import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
@@ -37,15 +37,15 @@ import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
-import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C048
-import Seq.B000.C052
+import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -82,7 +82,6 @@ import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B005.C003
 import Seq.B006.C000
-import Seq.B006.C001
 import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
@@ -100,6 +99,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -109,6 +109,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
@@ -1749,6 +1750,29 @@ def P3948423155934865989.Spec : Prop :=
 
 end A060806
 
+/-! ## A060806.P15940294443833464431
+
+`A402350(n+3)-A230074(n+1)`
+-/
+
+namespace A060806.P15940294443833464431
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A402350 (n + 3) - A230074 (n + 1)
+
+end
+
+end A060806.P15940294443833464431
+
+namespace A060806
+
+/-- `A402350(n+3)-A230074(n+1)` -/
+def P15940294443833464431.Spec : Prop :=
+  ∀ n, P15940294443833464431.a n = A060806 (n + 1)
+
+end A060806
+
 /-! ## A060806.P17033255715157372468
 
 `abs(∑[A134430(n+1)])`
@@ -1795,29 +1819,6 @@ namespace A060806
 /-- `A110657(n+1)+A030451(A030451(n+1))` -/
 def P1137874094073539588.Spec : Prop :=
   ∀ n, P1137874094073539588.a n = A060806 (n + 1)
-
-end A060806
-
-/-! ## A060806.P11737295235970947633
-
-`A028242(n+1)+A271324(n+1)-A271324(n)`
--/
-
-namespace A060806.P11737295235970947633
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A028242 (n + 1) + (A271324 (n + 1) - A271324 n)
-
-end
-
-end A060806.P11737295235970947633
-
-namespace A060806
-
-/-- `A028242(n+1)+A271324(n+1)-A271324(n)` -/
-def P11737295235970947633.Spec : Prop :=
-  ∀ n, P11737295235970947633.a n = A060806 (n + 1)
 
 end A060806
 
@@ -2762,7 +2763,7 @@ end A060817.P13499458922122938356
 /-!
 # A060818: a(n) = 2^(n - HammingWeight(n)) = 2^(n - BitCount(n)) = 2^(n - A000120(n)).
 
-The programs for A060818, the canonical program `A060818.P15252789731358603356` is in `Seq.B003.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A060818 has offset 0).
+The programs for A060818, the canonical program `A060818.P15252789731358603356` is in `Seq.B003.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A060818 has offset 0).
 
 The definition of A060818 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2771,7 +2772,7 @@ The definition of A060818 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `2^A011371(n)`
 
-The canonical program, it is in `Seq.B003.C000`.
+The canonical program, it is in `Seq.B003.C001`.
 -/
 
 namespace A060818
@@ -12775,7 +12776,7 @@ def P2104731787176391094.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P2104731787176391094.correct : P2104731787176391094.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A060865] [A060865.P2104731787176391094.a, A060865.P5933490346264711898.a] [A000045, A000045.P11838749114346432762.a, A006519, A006519.P10435570611646570274.a, A060901, A060901.P2200091392654414110.a, A081320, A081320.P2919973011229880739.a, A038500, A038500.P18314557775098268376.a, A065331, A065331.P8774004989157438008.a, A171977, A171977.P14092944863121073856.a, A038712, A038712.P3404197303190209645.a]
+  sequence_tactic Tactics.keepers_merged_references [A060865] [A060865.P2104731787176391094.a, A060865.P5933490346264711898.a] [A000045, A000045.P1633355882836688186.a, A006519, A006519.P10435570611646570274.a, A060901, A060901.P2200091392654414110.a, A081320, A081320.P2919973011229880739.a, A038500, A038500.P18314557775098268376.a, A065331, A065331.P8774004989157438008.a, A171977, A171977.P14092944863121073856.a, A038712, A038712.P3404197303190209645.a]
 
 end A060865
 
@@ -15819,6 +15820,29 @@ def P13023599213129628254.Spec : Prop :=
 
 end A060872
 
+/-! ## A060872.P17262217731892431401
+
+`(n+1)*A033676(A337174(n+1))`
+-/
+
+namespace A060872.P17262217731892431401
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (n + 1 : ℤ) * A033676 (A337174 (n + 1)).toNat
+
+end
+
+end A060872.P17262217731892431401
+
+namespace A060872
+
+/-- `(n+1)*A033676(A337174(n+1))` -/
+def P17262217731892431401.Spec : Prop :=
+  ∀ n, P17262217731892431401.a n = A060872 (n + 1)
+
+end A060872
+
 /-! ## A060872.P12927760539614281928
 
 `(n+1)*A004526(A000005(n+1)+1)`
@@ -15839,32 +15863,6 @@ namespace A060872
 /-- `(n+1)*A004526(A000005(n+1)+1)` -/
 def P12927760539614281928.Spec : Prop :=
   ∀ n, P12927760539614281928.a n = A060872 (n + 1)
-
-end A060872
-
-/-! ## A060872.P5376907890024868802
-
-`∑{d}[n+1, A000010(#)*A318676((n+1)/#)]`
--/
-
-namespace A060872.P5376907890024868802
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f1 n), A000010 d * A318676 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (d : ℚ))).toNat
-
-end
-
-end A060872.P5376907890024868802
-
-namespace A060872
-
-/-- `∑{d}[n+1, A000010(#)*A318676((n+1)/#)]` -/
-def P5376907890024868802.Spec : Prop :=
-  ∀ n, P5376907890024868802.a n = A060872 (n + 1)
 
 end A060872
 

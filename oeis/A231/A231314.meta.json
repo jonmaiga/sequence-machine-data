@@ -1,5 +1,5 @@
 {
-  "description": "Number of (n+1) X (5+1) 0..2 arrays with no element equal to a strict majority of its horizontal, vertical, diagonal and diagonal neighbors, with values 0..2 introduced in row major order.",
+  "description": "Number of (n+1) X (5+1) 0..2 arrays with no element equal to a strict majority of its horizontal, vertical, diagonal and antidiagonal neighbors, with values 0..2 introduced in row major order.",
   "id": "A231314",
   "mentions": [
     "A231315"
@@ -10,6 +10,6 @@
   "terms": {
     "offset": 1,
     "size": 10,
-    "source": "oeis-bfile"
+    "source": "joeis"
   }
 }

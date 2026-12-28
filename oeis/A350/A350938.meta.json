@@ -1,5 +1,5 @@
 {
-  "description": "Maximal permanent of an n X n Toeplitz matrix using the integers 1 to 2*n - 1.",
+  "description": "Maximum permanent of an n X n Toeplitz matrix using the integers 1 to 2*n - 1.",
   "id": "A350938",
   "mentions": [
     "A322908",

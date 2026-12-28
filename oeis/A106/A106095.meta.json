@@ -1,7 +1,13 @@
 {
-  "description": "Primes with maximal digit = 7.",
+  "description": "Primes with maximum digit = 7.",
   "id": "A106095",
-  "mentions": [],
+  "mentions": [
+    "A036962",
+    "A106100",
+    "A106123",
+    "A106124",
+    "A257668"
+  ],
   "tags": [
     "base",
     "nonn"

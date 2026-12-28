@@ -31,14 +31,15 @@ import Seq.B000.C031
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
+import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C041
-import Seq.B000.C042
 import Seq.B000.C043
-import Seq.B000.C044
+import Seq.B000.C045
 import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -2369,21 +2370,6 @@ end A082237.P2969734805160992103
 
 The programs for A082238, there is no canonical definition to state claims against.
 -/
-
-/-! ## A082238.P12230489639444362912
-
-`or(A089755(n+1), A341026(n²))`
--/
-
-namespace A082238.P12230489639444362912
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (A089755 (n + 1)) (A341026 (n ^ 2 + 165))
-
-end
-
-end A082238.P12230489639444362912
 
 /-! ## A082238.P17810906694741301543
 
@@ -4893,28 +4879,6 @@ end A082273.P11941304804794522660
 The programs for A082274, there is no canonical definition to state claims against.
 -/
 
-/-! ## A082274.P13639855490727147413
-
-`A239138(comp[record[A231929(n)]])`
--/
-
-namespace A082274.P13639855490727147413
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A231929 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (SequenceMachineLib.nth (fun j => ∀ l < j, f2 l < f2 j) n)
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A239138 (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n)
-
-end
-
-end A082274.P13639855490727147413
-
 /-! ## A082274.P3967852917478561646
 
 `A344486(A037405(n+1))`
@@ -4980,6 +4944,24 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A082274.P9087342666510266192
+
+/-! ## A082274.P5266310068031003448
+
+`filter[A239138(n+1), A179775(#)]`
+-/
+
+namespace A082274.P5266310068031003448
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A239138 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => A179775 (f1 j).toNat = 1) n)
+
+end
+
+end A082274.P5266310068031003448
 
 /-!
 # A082275: Palindromes k such that k + 11 is also a palindrome.

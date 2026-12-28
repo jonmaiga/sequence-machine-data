@@ -1,0 +1,21 @@
+{
+  "description": "Expansion of Product_{k>=1} (1 - x^k)^20 * E_6(x).",
+  "id": "A403452",
+  "mentions": [
+    "A010826",
+    "A013973",
+    "A403429",
+    "A403432",
+    "A403454"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "sign"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 25,
+    "source": "oeis-bfile"
+  }
+}

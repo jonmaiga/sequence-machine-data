@@ -1,5 +1,5 @@
 {
-  "description": "a(n) is the minimal number of successive OFF cells that appears in n-th generation of rule-30 1D cellular automaton started from a single ON cell.",
+  "description": "a(n) is the minimum number of successive OFF cells that appears in n-th generation of rule-30 1D cellular automaton started from a single ON cell.",
   "id": "A319610",
   "mentions": [
     "A100053"

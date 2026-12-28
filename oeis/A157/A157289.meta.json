@@ -1,5 +1,5 @@
 {
-  "description": "Decimal expansion of Zeta(3)/Zeta(6).",
+  "description": "Decimal expansion of zeta(3)/zeta(6).",
   "id": "A157289",
   "mentions": [
     "A000040",

@@ -3,7 +3,6 @@ import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
-import Seq.B000.C003
 import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
@@ -13,23 +12,26 @@ import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C013
+import Seq.B000.C014
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C023
+import Seq.B000.C024
 import Seq.B000.C025
+import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
+import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C036
 import Seq.B000.C037
-import Seq.B000.C038
-import Seq.B000.C042
+import Seq.B000.C039
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
@@ -97,11 +99,11 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged_references
-import Tactics.Generated.offset_window_closers_references
 import Tactics.common_recurrence
 import Tactics.generating_function
 
@@ -461,32 +463,6 @@ def P12428322597305287498.Spec : Prop :=
 
 end A307205
 
-/-! ## A307205.P4599571599850038079
-
-`∑[A358372(A358354(3*n+1))]`
--/
-
-namespace A307205.P4599571599850038079
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A358372 (A358354 (3 * n + 1)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A307205.P4599571599850038079
-
-namespace A307205
-
-/-- `∑[A358372(A358354(3*n+1))]` -/
-def P4599571599850038079.Spec : Prop :=
-  ∀ n, P4599571599850038079.a n = A307205 n
-
-end A307205
-
 /-! ## A307205.P8881293663023237168
 
 `∑[A000120(A247021(∑{d}[n+1, #]))]`
@@ -761,27 +737,6 @@ theorem P3788025686198505047.correct : P3788025686198505047.Spec := by
   simp only [A307208, Nat.add_sub_cancel]
 
 end A307208
-
-/-!
-# A307211: a(n) = the "maximum first open number" for prime(n).
-
-The programs for A307211, there is no canonical definition to state claims against.
--/
-
-/-! ## A307211.P60329217133520899
-
-`A359267(A014284(n+1))+A248565(n+1)`
--/
-
-namespace A307211.P60329217133520899
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A359267 (A014284 (n + 1)).toNat + A248565 (n + 1)
-
-end
-
-end A307211.P60329217133520899
 
 /-!
 # A307213: Divide the natural numbers into sets of successive sizes 3,4,5,6,7,...,, starting with {1,2,3}. Cycle through each set until you reach a prime; if the prime was the n-th element in its set, jump to the n-th element of the next set.
@@ -1185,47 +1140,44 @@ end
 
 end A307225.P7674580690259908067
 
-/-! ## A307225.P6436350774423241076
+/-! ## A307225.P5321595292949494867
 
-`eq[A079559(n), A265517(n)]`
+`eq[A113517(n+2), A213723(n)]`
 -/
 
-namespace A307225.P6436350774423241076
+namespace A307225.P5321595292949494867
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A079559 n
+  A113517 (n + 2)
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A265517 n
+  A213723 n
 
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   SequenceMachineLib.nth (fun j => f1 j = f2 j) n
 
 end
 
-end A307225.P6436350774423241076
+end A307225.P5321595292949494867
 
-/-! ## A307225.P129544282654897895
+/-! ## A307225.P16447034256764088252
 
-`eq[A070440(n), A357237(n)]`
+`filter[A105360(3*n+1), A322585(#)]`
 -/
 
-namespace A307225.P129544282654897895
+namespace A307225.P16447034256764088252
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A070440 n
+  A105360 (3 * n + 1)
 
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A357237 n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => A322585 (f1 j).toNat = 1) n)
 
 end
 
-end A307225.P129544282654897895
+end A307225.P16447034256764088252
 
 /-!
 # A307226: Triangle read by rows: drop and bounce.
@@ -1250,6 +1202,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A307226.P13513969037961944391
+
+/-! ## A307226.P12443217444046553840
+
+`A263390(A077168(n))`
+-/
+
+namespace A307226.P12443217444046553840
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A263390 (A077168 n).toNat
+
+end
+
+end A307226.P12443217444046553840
 
 /-! ## A307226.P9391610805373909298
 
@@ -1620,20 +1587,20 @@ end
 
 end A307231.P5126807180643274366
 
-/-! ## A307231.P18025076590527201466
+/-! ## A307231.P3486583839350445466
 
-`A356316(A030038(n))`
+`A368887(A145062(n))`
 -/
 
-namespace A307231.P18025076590527201466
+namespace A307231.P3486583839350445466
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A356316 (A030038 n).toNat
+  A368887 (A145062 n).toNat
 
 end
 
-end A307231.P18025076590527201466
+end A307231.P3486583839350445466
 
 /-!
 # A307232: a(n) is the number of n X n {0,1}-matrices (over the reals) that contain no zeros when squared.
@@ -2040,21 +2007,6 @@ end
 
 end A307241.P16057867133683875729
 
-/-! ## A307241.P18276367259741894781
-
-`A325367(A298338(n))+A284792(n+1)`
--/
-
-namespace A307241.P18276367259741894781
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A325367 (A298338 n).toNat + A284792 (n + 1)
-
-end
-
-end A307241.P18276367259741894781
-
 /-!
 # A307242: a(0) = 1; a(n) = Sum_{k=1..n} (-1)^(k+1)*sigma_2(k+1)*a(n-k), where sigma_2() is the sum of squares of divisors (A001157).
 
@@ -2100,21 +2052,6 @@ end
 
 end A307243.P17487302602401736407
 
-/-! ## A307243.P5082973607950872998
-
-`A005614((A053742(n)-A016777(n))%A105848(2*n+1))`
--/
-
-namespace A307243.P5082973607950872998
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005614 (Int.tmod (A053742 n - A016777 n) (A105848 (2 * n + 1))).toNat
-
-end
-
-end A307243.P5082973607950872998
-
 /-! ## A307243.P15475802100829376378
 
 `A010060(A003100(A302029(2*(n+2))+A003100(n+8)))`
@@ -2159,6 +2096,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A307243.P16214400484713021996
+
+/-! ## A307243.P4855158112202518548
+
+`A181632(A335171(n+1))`
+-/
+
+namespace A307243.P4855158112202518548
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A181632 (A335171 (n + 1)).toNat
+
+end
+
+end A307243.P4855158112202518548
 
 /-!
 # A307245: First occurrence of n in A306722.
@@ -4187,10 +4139,6 @@ namespace A307268
 /-- `A049651(n)+A033887(n+1)` -/
 def P6864016667475738197.Spec : Prop :=
   ∀ n, P6864016667475738197.a n = A307268 n
-
-/-- Found by the tactic `offset_window_closers_references`. -/
-theorem P6864016667475738197.correct : P6864016667475738197.Spec := by
-  sequence_tactic Tactics.offset_window_closers_references [A307268] [A307268.P6864016667475738197.a, A307268.P11715760634184223182.a] [A033887, A033887.P8258866833648781459.a, A049651, A049651.P13896596399977477955.a, A000045, A000045.P11838749114346432762.a]
 
 end A307268
 
@@ -7074,6 +7022,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A307298.P14183766427801403028
+
+/-! ## A307298.P813155125236542883
+
+`A307299(A055644(n))`
+-/
+
+namespace A307298.P813155125236542883
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A307299 (A055644 n).toNat
+
+end
+
+end A307298.P813155125236542883
 
 /-!
 # A307299: Array read by antidiagonals: Sprague-Grundy values for the game NimHof with 4 rules [1,0], [1,1], [1,2], [0,1].

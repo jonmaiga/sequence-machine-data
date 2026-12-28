@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of complex spherical realizations among all minimally rigid graphs on n vertices.",
+  "description": "Maximum number of complex spherical realizations among all minimally rigid graphs on n vertices.",
   "id": "A389159",
   "mentions": [
     "A227117",

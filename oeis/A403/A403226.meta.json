@@ -1,0 +1,21 @@
+{
+  "description": "Number of integer partitions of 2*n whose sum of distinct multiplicities is n.",
+  "id": "A403226",
+  "mentions": [
+    "A000041",
+    "A001620",
+    "A232697",
+    "A373104",
+    "A373273",
+    "A403228"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 54,
+    "source": "oeis-bfile"
+  }
+}

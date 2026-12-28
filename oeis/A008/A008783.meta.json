@@ -1,7 +1,9 @@
 {
   "description": "Period of continued fraction representation of (sqrt(4n+1)+1)/2=sqrt(n+sqrt(n+sqrt(n+...))).",
   "id": "A008783",
-  "mentions": [],
+  "mentions": [
+    "A002378"
+  ],
   "tags": [
     "easy",
     "nonn"

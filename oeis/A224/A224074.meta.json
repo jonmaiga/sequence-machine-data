@@ -2,16 +2,16 @@
   "description": "Number of root classes of words in F_2 whose minimal words have length n.",
   "id": "A224074",
   "mentions": [
+    "A000172",
     "A224073"
   ],
   "tags": [
-    "hard",
-    "more",
+    "formulas",
     "nonn"
   ],
   "terms": {
     "offset": 0,
-    "size": 24,
-    "source": "oeis-entry"
+    "size": 56,
+    "source": "oeis-bfile"
   }
 }

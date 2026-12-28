@@ -1,12 +1,10 @@
 {
-  "description": "Numbers n such that there exists a connected 4-valent half-arc-transitive graph with n vertices.",
+  "description": "Numbers k such that there exists a connected 4-valent half-arc-transitive graph with k vertices.",
   "id": "A398352",
   "mentions": [
     "A398351"
   ],
   "tags": [
-    "hard",
-    "more",
     "nonn"
   ],
   "terms": {

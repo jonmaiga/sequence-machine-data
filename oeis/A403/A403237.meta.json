@@ -1,0 +1,17 @@
+{
+  "description": "Maximum number of edges in a connected simple graph G on n vertices such that R(K_3,G) = 2*n - 1, where R is the graph Ramsey number.",
+  "id": "A403237",
+  "mentions": [
+    "A403238"
+  ],
+  "tags": [
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 12,
+    "source": "oeis-entry"
+  }
+}

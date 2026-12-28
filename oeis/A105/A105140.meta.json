@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that 1024n+513 is prime.",
+  "description": "Numbers k such that 1024*k + 513 is prime.",
   "id": "A105140",
   "mentions": [
     "A002145",

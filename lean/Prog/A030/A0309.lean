@@ -14,11 +14,9 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C016
-import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
-import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C026
 import Seq.B000.C028
@@ -28,6 +26,7 @@ import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C038
 import Seq.B000.C039
+import Seq.B000.C040
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C046
@@ -40,7 +39,6 @@ import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C005
 import Seq.B001.C006
-import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C012
@@ -62,10 +60,9 @@ import Seq.B004.C003
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B006.C000
-import Seq.B008.C000
+import Seq.B008.C001
 import Seq.B009.C000
 import Seq.B010.C000
-import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
 import Seq.Opaque.C003
@@ -1060,21 +1057,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A030921.P5075107912367810637
-
-/-! ## A030921.P3364011318574741391
-
-`A302540(A184018(n))`
--/
-
-namespace A030921.P3364011318574741391
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A302540 (A184018 n).toNat
-
-end
-
-end A030921.P3364011318574741391
 
 /-!
 # A030922: [ exp(12/13)*n! ].
@@ -3444,21 +3426,6 @@ end
 
 end A030975.P6952368039054557007
 
-/-! ## A030975.P15070245854468826397
-
-`A275847(A007446(n)+n)`
--/
-
-namespace A030975.P15070245854468826397
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A275847 (A007446 n + (n : ℤ)).toNat
-
-end
-
-end A030975.P15070245854468826397
-
 /-!
 # A030976: a(n) = floor(exp(2/3)*n!).
 
@@ -3554,7 +3521,7 @@ end
 end A030977.P4365641890770014202
 
 /-!
-# A030978: Maximal number of non-attacking knights on an n X n board.
+# A030978: Maximum number of non-attacking knights on an n X n board.
 
 The programs for A030978, the canonical program `A030978.P15669279191537745132` is in `Seq.B000.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A030978 has offset 0).
 
@@ -4128,21 +4095,6 @@ end
 
 end A030980.P5010134116061399173
 
-/-! ## A030980.P5728938349085560380
-
-`A101449(A000124(n))%A097801(n)-A030982(n+1)`
--/
-
-namespace A030980.P5728938349085560380
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A101449 (A000124 n).toNat) (A097801 n) - A030982 (n + 1)
-
-end
-
-end A030980.P5728938349085560380
-
 /-! ## A030980.P11992937874944088772
 
 `A101452(∑[n+1])-A030982(n+1)`
@@ -4160,6 +4112,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A030980.P11992937874944088772
+
+/-! ## A030980.P5728938349085560380
+
+`A101449(A000124(n))%A097801(n)-A030982(n+1)`
+-/
+
+namespace A030980.P5728938349085560380
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A101449 (A000124 n).toNat) (A097801 n) - A030982 (n + 1)
+
+end
+
+end A030980.P5728938349085560380
 
 /-!
 # A030981: Number of noncrossing bushes with n nodes; i.e., rooted noncrossing trees with n nodes and no nonroot nodes of degree 1.
@@ -4302,21 +4269,6 @@ end
 
 end A030982.P6113940380644824022
 
-/-! ## A030982.P14375170509300392842
-
-`A101449(A000124(n))%A097801(n)-A030980(n+1)`
--/
-
-namespace A030982.P14375170509300392842
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A101449 (A000124 n).toNat) (A097801 n) - A030980 (n + 1)
-
-end
-
-end A030982.P14375170509300392842
-
 /-! ## A030982.P10564265637645616329
 
 `A101452(∑[n+1])-A030980(n+1)`
@@ -4334,6 +4286,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A030982.P10564265637645616329
+
+/-! ## A030982.P14375170509300392842
+
+`A101449(A000124(n))%A097801(n)-A030980(n+1)`
+-/
+
+namespace A030982.P14375170509300392842
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A101449 (A000124 n).toNat) (A097801 n) - A030980 (n + 1)
+
+end
+
+end A030982.P14375170509300392842
 
 /-!
 # A030983: Number of rooted noncrossing trees with n nodes such that root has degree 1 and the child of the root has degree at least 2.

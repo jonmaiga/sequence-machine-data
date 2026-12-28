@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that n^512 + (n+1)^512 is a prime.",
+  "description": "Numbers k such that k^512 + (k+1)^512 is prime.",
   "id": "A215433",
   "mentions": [
     "A027861",
@@ -13,6 +13,7 @@
   ],
   "tags": [
     "easy",
+    "more",
     "nonn"
   ],
   "terms": {

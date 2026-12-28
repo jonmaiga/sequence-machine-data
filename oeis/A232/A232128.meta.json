@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of digits that can be appended to n such that each step yields a prime.",
+  "description": "Maximum number of digits that can be appended to n such that each step yields a prime.",
   "id": "A232128",
   "mentions": [
     "A232125",

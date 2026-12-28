@@ -1,0 +1,18 @@
+{
+  "description": "a(n) = n * k, where k is the least positive integer such that A033677(n * k) = n.",
+  "id": "A402953",
+  "mentions": [
+    "A033677",
+    "A075362",
+    "A075383",
+    "A075384"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 60,
+    "source": "joeis"
+  }
+}

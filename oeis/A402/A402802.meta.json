@@ -1,0 +1,19 @@
+{
+  "description": "Signature permutation of Catalan bijection: a(n) = A082358(A082358(n)).",
+  "id": "A402802",
+  "mentions": [
+    "A082358",
+    "A402801",
+    "A402810",
+    "A402811"
+  ],
+  "tags": [
+    "easy",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 80,
+    "source": "oeis-bfile"
+  }
+}

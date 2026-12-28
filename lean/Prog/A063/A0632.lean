@@ -47,7 +47,7 @@ import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C048
-import Seq.B000.C051
+import Seq.B000.C052
 import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
@@ -74,18 +74,15 @@ import Seq.B003.C006
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B005.C000
-import Seq.B007.C000
-import Seq.B009.C000
+import Seq.B006.C001
+import Seq.B007.C001
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
 import Seq.Opaque.C003
-import Seq.Opaque.C004
 import Seq.Opaque.C005
-import Seq.Opaque.C007
 import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -7071,26 +7068,26 @@ def P3623410051258098456.Spec : Prop :=
 
 end A063213
 
-/-! ## A063213.P3526371743414597924
+/-! ## A063213.P7023480320732654033
 
-`A063107(n+1)%A271114(n)`
+`xor(A011655(n), A297464(n))`
 -/
 
-namespace A063213.P3526371743414597924
+namespace A063213.P7023480320732654033
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A063107 (n + 1)) (A271114 n)
+  Int.xor (A011655 n) (A297464 n)
 
 end
 
-end A063213.P3526371743414597924
+end A063213.P7023480320732654033
 
 namespace A063213
 
-/-- `A063107(n+1)%A271114(n)` -/
-def P3526371743414597924.Spec : Prop :=
-  ∀ n, P3526371743414597924.a n = A063213 (n + 1)
+/-- `xor(A011655(n), A297464(n))` -/
+def P7023480320732654033.Spec : Prop :=
+  ∀ n, P7023480320732654033.a n = A063213 (n + 1)
 
 end A063213
 
@@ -24084,54 +24081,6 @@ end
 end A063251.P219152267768808983
 
 /-!
-# A063252: Numbers for which a mixed L/R binary rotation sequence will reach a fixed point sooner than either a pure only-left or only-right iteration.
-
-The programs for A063252, there is no canonical definition to state claims against.
--/
-
-/-! ## A063252.P11144784320358838566
-
-`A004773(lt[A230093(n+3), A332671(n+1)])`
--/
-
-namespace A063252.P11144784320358838566
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A230093 (n + 3)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A332671 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A004773 (SequenceMachineLib.nth (fun j => f1 j < f2 j) n)
-
-end
-
-end A063252.P11144784320358838566
-
-/-! ## A063252.P9772542117361740526
-
-`eq[A066839(A075477(2*n+3)), A124761(n)]`
--/
-
-namespace A063252.P9772542117361740526
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A066839 (A075477 (2 * n + 3)).toNat
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A124761 n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
-
-end
-
-end A063252.P9772542117361740526
-
-/-!
 # A063253: Values of A063178 on folding point positions of the spiral.
 
 The programs for A063253, there is no canonical definition to state claims against.
@@ -26887,21 +26836,6 @@ end
 
 end A063274.P8925962612738175826
 
-/-! ## A063274.P6789023521327228142
-
-`A274459(n+1)/A232439(A325770(n+1))`
--/
-
-namespace A063274.P6789023521327228142
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A274459 (n + 1) : ℚ) / (A232439 (A325770 (n + 1)).toNat : ℚ)
-
-end
-
-end A063274.P6789023521327228142
-
 /-! ## A063274.P14038240901132524924
 
 `A274459(n+1)/gcd(A112622(n+1), A335516(n+1))`
@@ -26931,6 +26865,51 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A063274.P5501585300378312452
+
+/-! ## A063274.P5519764003552002235
+
+`and(A002223(n+1), A274459(n+1))`
+-/
+
+namespace A063274.P5519764003552002235
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A002223 (n + 1)) (A274459 (n + 1))
+
+end
+
+end A063274.P5519764003552002235
+
+/-! ## A063274.P4575074833922153804
+
+`and(A045535(n), A274459(n+1))`
+-/
+
+namespace A063274.P4575074833922153804
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A045535 n) (A274459 (n + 1))
+
+end
+
+end A063274.P4575074833922153804
+
+/-! ## A063274.P1351330125964181355
+
+`and(A176500(n+1), A274459(n+1))`
+-/
+
+namespace A063274.P1351330125964181355
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A176500 (n + 1)) (A274459 (n + 1))
+
+end
+
+end A063274.P1351330125964181355
 
 /-!
 # A063275: Numbers that require three powerful numbers (definition 1) to sum to them.

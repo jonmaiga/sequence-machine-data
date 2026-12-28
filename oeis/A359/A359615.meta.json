@@ -1,5 +1,5 @@
 {
-  "description": "a(n) is the maximal determinant of an n X n Hermitian Toeplitz matrix using all the integers 1, 2, ..., n and with all off-diagonal elements purely imaginary.",
+  "description": "a(n) is the maximum determinant of an n X n Hermitian Toeplitz matrix using all the integers 1, 2, ..., n and with all off-diagonal elements purely imaginary.",
   "id": "A359615",
   "mentions": [
     "A350954",

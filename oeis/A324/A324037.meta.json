@@ -1,5 +1,5 @@
 {
-  "description": "The minimal number of iterations to reach 1 of the modified reduced Collatz function, defined for odd numbers 1 + 2*n in A324036 (assuming the Collatz conjecture).",
+  "description": "The minimum number of iterations to reach 1 of the modified reduced Collatz function, defined for odd numbers 1 + 2*n in A324036 (assuming the Collatz conjecture).",
   "id": "A324037",
   "mentions": [
     "A075677",

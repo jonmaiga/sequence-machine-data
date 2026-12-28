@@ -8,6 +8,7 @@ import Seq.B000.C007
 import Seq.B000.C008
 import Seq.B000.C010
 import Seq.B000.C011
+import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
@@ -16,11 +17,10 @@ import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
-import Seq.B000.C022
+import Seq.B000.C021
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
-import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
@@ -29,16 +29,15 @@ import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C036
-import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C043
 import Seq.B000.C045
 import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C050
-import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -71,11 +70,9 @@ import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
-import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
@@ -353,27 +350,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A183406.P14451961038454765418
-
-/-!
-# A183407: T(n,k)=Number of nXk binary arrays with each sum of a(1..i,1..j) no greater than i*j/2.
-
-The programs for A183407, there is no canonical definition to state claims against.
--/
-
-/-! ## A183407.P6160617707516034695
-
-`A380305(A368219(n+1))+A368219(n+1)`
--/
-
-namespace A183407.P6160617707516034695
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A380305 (A368219 (n + 1)).toNat + A368219 (n + 1)
-
-end
-
-end A183407.P6160617707516034695
 
 /-!
 # A183408: Number of n X n binary arrays with each sum of a(1..i,1..j) no greater than i*j/2 and rows and columns in nondecreasing order.
@@ -3351,21 +3327,6 @@ end A183441.P13770175737472201802
 The programs for A183442, there is no canonical definition to state claims against.
 -/
 
-/-! ## A183442.P15670516043707077972
-
-`A296019(n+1)-A184159(A099594(n))`
--/
-
-namespace A183442.P15670516043707077972
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A296019 (n + 1) - A184159 (A099594 n).toNat
-
-end
-
-end A183442.P15670516043707077972
-
 /-! ## A183442.P967374711249316000
 
 `A296019(n+1)-A037800(A189111(n+1))`
@@ -3583,6 +3544,29 @@ def P4445023718686898105.Spec : Prop :=
 
 end A183444
 
+/-! ## A183444.P16310355714200454679
+
+`A296128(A034856(n+2))`
+-/
+
+namespace A183444.P16310355714200454679
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A296128 (A034856 (n + 2)).toNat
+
+end
+
+end A183444.P16310355714200454679
+
+namespace A183444
+
+/-- `A296128(A034856(n+2))` -/
+def P16310355714200454679.Spec : Prop :=
+  ∀ n, P16310355714200454679.a n = A183444 (n + 1)
+
+end A183444
+
 /-!
 # A183445: Number of n X 4 binary arrays with every 1 having exactly two king-move neighbors equal to 1.
 
@@ -3775,6 +3759,36 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A183450.P452549627625365040
+
+/-! ## A183450.P5115375837973683112
+
+`A089867(A296128(n+1))`
+-/
+
+namespace A183450.P5115375837973683112
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A089867 (A296128 (n + 1)).toNat
+
+end
+
+end A183450.P5115375837973683112
+
+/-! ## A183450.P11196310616615456073
+
+`A296128(A242474(n+1))`
+-/
+
+namespace A183450.P11196310616615456073
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A296128 (A242474 (n + 1)).toNat
+
+end
+
+end A183450.P11196310616615456073
 
 /-!
 # A183451: Number of n X n binary arrays with every 1 having exactly three king-move neighbors equal to 1.
@@ -5210,21 +5224,6 @@ end A183482.P3061848035053677810
 The programs for A183483, there is no canonical definition to state claims against.
 -/
 
-/-! ## A183483.P559643950643642752
-
-`or(A220259(n+1), A327041(A168293(n)))`
--/
-
-namespace A183483.P559643950643642752
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (A220259 (n + 1)) (A327041 (A168293 n).toNat)
-
-end
-
-end A183483.P559643950643642752
-
 /-! ## A183483.P14367266186677810986
 
 `or(A220259(n+1), A351835(A220242(n+1)))`
@@ -6009,32 +6008,6 @@ def P8598436149036923016.Spec : Prop :=
 
 end A183495
 
-/-! ## A183495.P14796459823868062230
-
-`record[A183501(n+2)/A060538(n+1)]`
--/
-
-namespace A183495.P14796459823868062230
-noncomputable section
-
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A183501 (n + 2) : ℚ) / (A060538 (n + 1) : ℚ)
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A183495.P14796459823868062230
-
-namespace A183495
-
-/-- `record[A183501(n+2)/A060538(n+1)]` -/
-def P14796459823868062230.Spec : Prop :=
-  ∀ n, P14796459823868062230.a n = (A183495 (n + 1) : ℚ)
-
-end A183495
-
 /-! ## A183495.P13095991076343697922
 
 `record[A183501(Δ[A003453(n+5)])]`
@@ -6061,6 +6034,32 @@ namespace A183495
 /-- `record[A183501(Δ[A003453(n+5)])]` -/
 def P13095991076343697922.Spec : Prop :=
   ∀ n, P13095991076343697922.a n = A183495 (n + 1)
+
+end A183495
+
+/-! ## A183495.P14796459823868062230
+
+`record[A183501(n+2)/A060538(n+1)]`
+-/
+
+namespace A183495.P14796459823868062230
+noncomputable section
+
+def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A183501 (n + 2) : ℚ) / (A060538 (n + 1) : ℚ)
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+
+end
+
+end A183495.P14796459823868062230
+
+namespace A183495
+
+/-- `record[A183501(n+2)/A060538(n+1)]` -/
+def P14796459823868062230.Spec : Prop :=
+  ∀ n, P14796459823868062230.a n = (A183495 (n + 1) : ℚ)
 
 end A183495
 
@@ -6108,21 +6107,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A183497.P8136543127351293493
-
-/-! ## A183497.P16253597335870433943
-
-`A183501(A141214(n+1))`
--/
-
-namespace A183497.P16253597335870433943
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A183501 (A141214 (n + 1)).toNat
-
-end
-
-end A183497.P16253597335870433943
 
 /-!
 # A183498: Half the number of nX5 0..2 arrays with no element equal to the sum mod 3 of its horizontal and vertical neighbors.

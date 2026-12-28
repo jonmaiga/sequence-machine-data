@@ -1,5 +1,5 @@
 {
-  "description": "a(n) is the smallest k such that (Z/kZ)* contains C_(2n) X C_(2n) as a subgroup, where (Z/kZ)* is the multiplicative group of integers modulo n.",
+  "description": "a(n) is the smallest k such that (Z/kZ)* contains C_(2n) X C_(2n) as a subgroup, where (Z/kZ)* is the multiplicative group of integers modulo k.",
   "id": "A307436",
   "mentions": [
     "A307437"
@@ -10,6 +10,6 @@
   "terms": {
     "offset": 1,
     "size": 41,
-    "source": "oeis-bfile"
+    "source": "joeis"
   }
 }

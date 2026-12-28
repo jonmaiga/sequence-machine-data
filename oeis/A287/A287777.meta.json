@@ -1,5 +1,5 @@
 {
-  "description": "Positions of 1 in A287773; complement of A287774.",
+  "description": "Positions of 1s in A287773, the {0 -> 010, 1 -> 101}-transform of the Fibonacci word A003849; complement of A287774.",
   "id": "A287777",
   "mentions": [
     "A003849",
@@ -9,6 +9,7 @@
   ],
   "tags": [
     "easy",
+    "formulas",
     "nonn"
   ],
   "terms": {

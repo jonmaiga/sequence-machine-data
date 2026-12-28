@@ -1,0 +1,17 @@
+{
+  "description": "Maximum number of edges in a simple graph on n vertices containing no 1-subdivision of K_4 (the graph obtained from K_4 by subdividing every edge once).",
+  "id": "A403869",
+  "mentions": [
+    "A402872"
+  ],
+  "tags": [
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 19,
+    "source": "oeis-entry"
+  }
+}

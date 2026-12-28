@@ -1,5 +1,5 @@
 {
-  "description": "Maximal determinant of an n X n Toeplitz matrix using the integers 1 to 2*n - 1.",
+  "description": "Maximum determinant of an n X n Toeplitz matrix using the integers 1 to 2*n - 1.",
   "id": "A350931",
   "mentions": [
     "A322908",

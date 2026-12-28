@@ -1,0 +1,24 @@
+{
+  "description": "Numbers of the form 2^m * (2^(m_1)-1) * ... * (2^(m_k)-1) with m >= 0, k >= 0 and all m_i >= 2; equivalently, numbers k such that some topological space has exactly k dense subsets.",
+  "id": "A403191",
+  "mentions": [
+    "A000041",
+    "A000079",
+    "A000225",
+    "A000265",
+    "A000668",
+    "A282572",
+    "A296241"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn",
+    "unreviewed"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 61,
+    "source": "oeis-entry"
+  }
+}

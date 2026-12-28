@@ -1,0 +1,19 @@
+{
+  "description": "Nonnegative integers whose representation in the Dumont-Thomas numeration system of the substitution a -> ac, b -> d, c -> ab, d -> aad ends in 0.",
+  "id": "A403573",
+  "mentions": [
+    "A003153",
+    "A278039",
+    "A403086",
+    "A403092"
+  ],
+  "tags": [
+    "easy",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 75,
+    "source": "joeis"
+  }
+}

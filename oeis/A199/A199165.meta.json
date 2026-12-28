@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that (6^n-11)/5 is prime.",
+  "description": "Numbers k such that (6^k - 11)/5 is prime.",
   "id": "A199165",
   "mentions": [
     "A004062",

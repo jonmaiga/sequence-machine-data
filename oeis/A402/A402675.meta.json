@@ -1,0 +1,19 @@
+{
+  "description": "Perfect powers of the form m^k where m is a cubefree number and k >= 2.",
+  "id": "A402675",
+  "mentions": [
+    "A001597",
+    "A004709",
+    "A005117"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 54,
+    "source": "oeis-bfile"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of distinct rooted trees obtained from the rooted tree with Matula-Goebel number n by adding one pendant edge at one of its vertices.",
+  "description": "Maximum number of distinct rooted trees obtained from the rooted tree with Matula-Goebel number n by adding one pendant edge at one of its vertices.",
   "id": "A214567",
   "mentions": [
     "A000107",

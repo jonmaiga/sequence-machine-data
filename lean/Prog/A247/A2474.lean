@@ -13,23 +13,24 @@ import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
+import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
-import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
-import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C029
+import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
+import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C037
 import Seq.B000.C038
@@ -48,14 +49,15 @@ import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C009
 import Seq.B001.C010
-import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B002.C000
 import Seq.B002.C002
 import Seq.B002.C003
+import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B002.C006
 import Seq.B002.C007
+import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
@@ -98,7 +100,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.generating_function
@@ -590,21 +592,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A247415.P14402059456539688839
-
-/-! ## A247415.P4751494117344931900
-
-`A287276(n+2)-A382877(A000213(n+2))`
--/
-
-namespace A247415.P4751494117344931900
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A287276 (n + 2) - A382877 (A000213 (n + 2)).toNat
-
-end
-
-end A247415.P4751494117344931900
 
 /-!
 # A247416: Number of friezes of type B_n.
@@ -2531,58 +2518,6 @@ def P16338745634303188429.Spec : Prop :=
 
 end A247426
 
-/-! ## A247426.P3921246590972857782
-
-`∑[A245920(n+3)+1]`
--/
-
-namespace A247426.P3921246590972857782
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A245920 (n + 3) + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A247426.P3921246590972857782
-
-namespace A247426
-
-/-- `∑[A245920(n+3)+1]` -/
-def P3921246590972857782.Spec : Prop :=
-  ∀ n, P3921246590972857782.a n = A247426 (n + 1)
-
-end A247426
-
-/-! ## A247426.P17941883414201406817
-
-`∑[3-A241422(n+3)]`
--/
-
-namespace A247426.P17941883414201406817
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  3 - A241422 (n + 3)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A247426.P17941883414201406817
-
-namespace A247426
-
-/-- `∑[3-A241422(n+3)]` -/
-def P17941883414201406817.Spec : Prop :=
-  ∀ n, P17941883414201406817.a n = A247426 (n + 1)
-
-end A247426
-
 /-! ## A247426.P17656591964257110305
 
 `round(log2(A015541(n+2)))`
@@ -3237,27 +3172,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A247430.P2817058373905366227
-
-/-! ## A247430.P3854276298349426192
-
-`eq[2, A245920(A001950(n+1)+2)]+n+2`
--/
-
-namespace A247430.P3854276298349426192
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A245920 (A001950 (n + 1) + 2).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n + (n + 2)
-
-end
-
-end A247430.P3854276298349426192
 
 /-! ## A247430.P6733582675625685426
 
@@ -5616,21 +5530,6 @@ end
 
 end A247461.P17102953403925881414
 
-/-! ## A247461.P3301896506836649693
-
-`A304382(A008864(n+1)+A002202(n+1))`
--/
-
-namespace A247461.P3301896506836649693
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A304382 (A008864 (n + 1) + A002202 (n + 1)).toNat
-
-end
-
-end A247461.P3301896506836649693
-
 /-!
 # A247462: Number of iterations needed in A058977 to reach a result.
 
@@ -5875,7 +5774,7 @@ def P15960251044897608591.Spec : Prop :=
 end A247462
 
 /-!
-# A247464: Numbers n such that n!!! - 3^4 is prime.
+# A247464: Numbers k such that k!!! - 3^4 is prime.
 
 The programs for A247464, there is no canonical definition to state claims against.
 -/
@@ -5902,31 +5801,10 @@ end
 end A247464.P5361296815350367600
 
 /-!
-# A247467: Numbers n such that n!3 + 3^6 is prime.
+# A247467: Numbers k such that k!3 + 3^6 is prime.
 
 The programs for A247467, there is no canonical definition to state claims against.
 -/
-
-/-! ## A247467.P8522914106670096538
-
-`eq[A133265(A039708(n)), A235125(n+2)]`
--/
-
-namespace A247467.P8522914106670096538
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A133265 (A039708 n).toNat
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A235125 (n + 2)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
-
-end
-
-end A247467.P8522914106670096538
 
 /-! ## A247467.P11151943224186097392
 
@@ -6169,21 +6047,6 @@ end
 
 end A247472.P3457395357793634027
 
-/-! ## A247472.P10820620609141056680
-
-`A224295(n)-(A264669(n+1)%5)%2`
--/
-
-namespace A247472.P10820620609141056680
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A224295 n - Int.tmod (Int.tmod (A264669 (n + 1)) 5) 2
-
-end
-
-end A247472.P10820620609141056680
-
 /-! ## A247472.P6834109434900910757
 
 `A224295(n)+A178798(A001911(n))`
@@ -6395,20 +6258,20 @@ end
 
 end A247477.P9126128800319984954
 
-/-! ## A247477.P8280869749839807966
+/-! ## A247477.P18231705472419544674
 
-`and(A324198(n), A358522(n+1))`
+`and(A180621(n+1), A353756(n+1))`
 -/
 
-namespace A247477.P8280869749839807966
+namespace A247477.P18231705472419544674
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.land (A324198 n) (A358522 (n + 1))
+  Int.land (A180621 (n + 1)) (A353756 (n + 1))
 
 end
 
-end A247477.P8280869749839807966
+end A247477.P18231705472419544674
 
 /-!
 # A247478: Primes p such that (p^4 + 5)/6 is prime.
@@ -6810,6 +6673,29 @@ namespace A247485
 /-- `A027434(A000040(n+1))` -/
 def P15369894481773733672.Spec : Prop :=
   ∀ n, P15369894481773733672.a n = A247485 (n + 1)
+
+end A247485
+
+/-! ## A247485.P7665894318607100247
+
+`A143939(A008864(n+1))`
+-/
+
+namespace A247485.P7665894318607100247
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A143939 (A008864 (n + 1)).toNat
+
+end
+
+end A247485.P7665894318607100247
+
+namespace A247485
+
+/-- `A143939(A008864(n+1))` -/
+def P7665894318607100247.Spec : Prop :=
+  ∀ n, P7665894318607100247.a n = A247485 (n + 1)
 
 end A247485
 
@@ -7264,26 +7150,26 @@ def P12331626747710242946.Spec : Prop :=
 
 end A247490
 
-/-! ## A247490.P1610690354793132156
+/-! ## A247490.P17841558272587673711
 
-`A004525(A139600(n)%A264638(2*n+5))`
+`A400943(A356626(n))`
 -/
 
-namespace A247490.P1610690354793132156
+namespace A247490.P17841558272587673711
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A004525 (Int.tmod (A139600 n) (A264638 (2 * n + 5))).toNat
+  A400943 (A356626 n).toNat
 
 end
 
-end A247490.P1610690354793132156
+end A247490.P17841558272587673711
 
 namespace A247490
 
-/-- `A004525(A139600(n)%A264638(2*n+5))` -/
-def P1610690354793132156.Spec : Prop :=
-  ∀ n, P1610690354793132156.a n = A247490 n
+/-- `A400943(A356626(n))` -/
+def P17841558272587673711.Spec : Prop :=
+  ∀ n, P17841558272587673711.a n = A247490 n
 
 end A247490
 
@@ -7856,27 +7742,6 @@ def P12543287668260268079.Spec : Prop :=
   ∀ n, P12543287668260268079.a n = A247494 n
 
 end A247494
-
-/-!
-# A247495: Generalized Motzkin numbers: Square array read by descending antidiagonals, T(n, k) = k!*[x^k](exp(n*x)* BesselI_{1}(2*x)/x), n>=0, k>=0.
-
-The programs for A247495, there is no canonical definition to state claims against.
--/
-
-/-! ## A247495.P2724524488542504508
-
-`A335460(n+1)+A335460(A154921(n))+A059260(n)`
--/
-
-namespace A247495.P2724524488542504508
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A335460 (n + 1) + (A335460 (A154921 n).toNat + A059260 n)
-
-end
-
-end A247495.P2724524488542504508
 
 /-!
 # A247496: a(n) = n!*[x^n](exp(n*x)*BesselI_{1}(2*x)/x), n>=0, main diagonal of A247495.

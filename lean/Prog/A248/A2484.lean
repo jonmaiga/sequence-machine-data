@@ -22,7 +22,6 @@ import Seq.B000.C020
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
@@ -30,17 +29,17 @@ import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
+import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C037
-import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
-import Seq.B000.C044
+import Seq.B000.C043
+import Seq.B000.C045
 import Seq.B001.C000
 import Seq.B001.C001
-import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C006
@@ -169,33 +168,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A248400.P14777595341904807187
-
-/-!
-# A248403: Noncongruent squarefree numbers n with A248395(n)/d(n) = 1, where d(n) = A000005(n).
-
-The programs for A248403, there is no canonical definition to state claims against.
--/
-
-/-! ## A248403.P11082404755167318955
-
-`lt[A266640(n+1), A347658(A135481(n+1))]`
--/
-
-namespace A248403.P11082404755167318955
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A266640 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A347658 (A135481 (n + 1)).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
-
-end
-
-end A248403.P11082404755167318955
 
 /-!
 # A248404: Noncongruent squarefree numbers n with A248395(n)/d(n) = -1, where d(n) = A000005(n).
@@ -557,6 +529,21 @@ end
 
 end A248418.P2532444773341211931
 
+/-! ## A248418.P6558918235845313754
+
+`A199769(A350602(n+1))`
+-/
+
+namespace A248418.P6558918235845313754
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A199769 (A350602 (n + 1)).toNat
+
+end
+
+end A248418.P6558918235845313754
+
 /-!
 # A248419: Numbers k such that A248418(k+1) = A248418(k).
 
@@ -666,32 +653,32 @@ def P18019647155212028498.Spec : Prop :=
 
 end A248419
 
-/-! ## A248419.P4364146730497224510
+/-! ## A248419.P7539164589932626703
 
-`eq[1, A267084(A318775(n))]-2`
+`eq[A015156(n), A132088(n+1)]`
 -/
 
-namespace A248419.P4364146730497224510
+namespace A248419.P7539164589932626703
 noncomputable section
 
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A015156 n
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A267084 (A318775 n).toNat
+  A132088 (n + 1)
 
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n : ℤ) - 2
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
 
 end
 
-end A248419.P4364146730497224510
+end A248419.P7539164589932626703
 
 namespace A248419
 
-/-- `eq[1, A267084(A318775(n))]-2` -/
-def P4364146730497224510.Spec : Prop :=
-  ∀ n, P4364146730497224510.a n = A248419 (n + 1)
+/-- `eq[A015156(n), A132088(n+1)]` -/
+def P7539164589932626703.Spec : Prop :=
+  ∀ n, (P7539164589932626703.a n : ℤ) = A248419 (n + 1)
 
 end A248419
 
@@ -1054,32 +1041,32 @@ def P16112680272485846772.Spec : Prop :=
 
 end A248421
 
-/-! ## A248421.P6110629017719058936
+/-! ## A248421.P14699712858639147896
 
-`eq[1, A318775(n)]`
+`eq[A059024(n+5), A262079(n+1)]`
 -/
 
-namespace A248421.P6110629017719058936
+namespace A248421.P14699712858639147896
 noncomputable section
 
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A059024 (n + 5)
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A318775 n
+  A262079 (n + 1)
 
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n
+  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
 
 end
 
-end A248421.P6110629017719058936
+end A248421.P14699712858639147896
 
 namespace A248421
 
-/-- `eq[1, A318775(n)]` -/
-def P6110629017719058936.Spec : Prop :=
-  ∀ n, (P6110629017719058936.a n : ℤ) = A248421 (n + 3)
+/-- `eq[A059024(n+5), A262079(n+1)]` -/
+def P14699712858639147896.Spec : Prop :=
+  ∀ n, (P14699712858639147896.a n : ℤ) = A248421 (n + 3)
 
 end A248421
 
@@ -5688,27 +5675,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A248480.P7828347362205086218
-
-/-!
-# A248481: y-values in the solutions to x^2 + 999 = y^3.
-
-The programs for A248481, there is no canonical definition to state claims against.
--/
-
-/-! ## A248481.P17579039863934631883
-
-`A345925(A078373(n+1))+A336619(n)`
--/
-
-namespace A248481.P17579039863934631883
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A345925 (A078373 (n + 1)).toNat + A336619 n
-
-end
-
-end A248481.P17579039863934631883
 
 /-!
 # A248482: Consider two consecutive primes {p,q} such that P=2p+q and Q=2q+p are both prime. The sequence gives primes P.

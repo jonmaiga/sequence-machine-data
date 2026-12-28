@@ -1,7 +1,10 @@
 {
   "description": "Numbers divisible only by primes congruent to 1 mod 8.",
   "id": "A004625",
-  "mentions": [],
+  "mentions": [
+    "A008846",
+    "A058529"
+  ],
   "tags": [
     "nonn"
   ],

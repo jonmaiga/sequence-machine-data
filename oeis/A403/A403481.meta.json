@@ -1,0 +1,20 @@
+{
+  "description": "a(n) = (2^n - 2)*(2^n - 1) + 1.",
+  "id": "A403481",
+  "mentions": [
+    "A000043",
+    "A000396",
+    "A000668",
+    "A054569"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 26,
+    "source": "oeis-bfile"
+  }
+}

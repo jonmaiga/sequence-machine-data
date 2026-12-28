@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of pairwise non-orthogonal 1-dimensional subspaces over F_3^n.",
+  "description": "Maximum number of pairwise non-orthogonal 1-dimensional subspaces over F_3^n.",
   "id": "A364649",
   "mentions": [],
   "tags": [

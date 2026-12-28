@@ -1,5 +1,5 @@
 {
-  "description": "Numbers k such that A065642(k) = A081761(k).",
+  "description": "Numbers k > 1 such that A065642(k) = A081761(k).",
   "id": "A340306",
   "mentions": [
     "A065642",
@@ -13,6 +13,6 @@
   "terms": {
     "offset": 1,
     "size": 33,
-    "source": "oeis-entry"
+    "source": "joeis"
   }
 }

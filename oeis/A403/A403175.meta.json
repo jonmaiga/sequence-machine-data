@@ -1,0 +1,18 @@
+{
+  "description": "Decimal expansion of the area of the biggest little dodecagon.",
+  "id": "A403175",
+  "mentions": [
+    "A111969",
+    "A381252",
+    "A383173"
+  ],
+  "tags": [
+    "cons",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 105,
+    "source": "oeis-entry"
+  }
+}

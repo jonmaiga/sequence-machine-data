@@ -1,0 +1,19 @@
+{
+  "description": "Number of partitions of n in which the sum of the parts occurring exactly once equals the number of parts occurring more than once (counted with multiplicity).",
+  "id": "A403176",
+  "mentions": [
+    "A007690",
+    "A103628",
+    "A264403",
+    "A264405"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 64,
+    "source": "oeis-entry"
+  }
+}

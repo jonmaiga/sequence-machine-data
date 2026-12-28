@@ -1,0 +1,27 @@
+{
+  "description": "Cubefull k that are not products of primorials, yet rad(k) is a primorial (in A002110), where rad = A007947.",
+  "id": "A402944",
+  "mentions": [
+    "A002110",
+    "A005843",
+    "A007947",
+    "A025487",
+    "A036966",
+    "A053191",
+    "A055932",
+    "A056808",
+    "A286708",
+    "A377854",
+    "A400039",
+    "A402943"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 34,
+    "source": "oeis-bfile"
+  }
+}

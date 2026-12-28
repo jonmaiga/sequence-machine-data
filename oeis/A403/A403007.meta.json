@@ -1,0 +1,18 @@
+{
+  "description": "Numbers that are area + hypotenuse of a primitive Pythagorean triple.",
+  "id": "A403007",
+  "mentions": [
+    "A008846",
+    "A009112",
+    "A400805",
+    "A403111"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 51,
+    "source": "oeis-bfile"
+  }
+}

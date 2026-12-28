@@ -22,7 +22,7 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C026
+import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C031
@@ -30,11 +30,11 @@ import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C037
-import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
-import Seq.B000.C043
+import Seq.B000.C042
+import Seq.B000.C044
 import Seq.B000.C048
 import Seq.B001.C000
 import Seq.B001.C001
@@ -58,13 +58,12 @@ import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
 import Seq.B004.C004
-import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C002
 import Seq.B007.C000
-import Seq.B008.C000
+import Seq.B008.C001
 import Seq.B009.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
@@ -90,6 +89,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -214,7 +214,7 @@ end A193702.P9800104407569930364
 /-!
 # A193703: Number of arrays of -1..1 integers x(1..n) with every x(i) in a subsequence of length 1, 2, 3 or 4 with sum zero.
 
-The programs for A193703, the canonical program `A193703.P12265291394221060254` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193703 has offset 1).
+The programs for A193703, the canonical program `A193703.P12265291394221060254` is in `Seq.B000.C033`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193703 has offset 1).
 
 The definition of A193703 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 237 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -223,7 +223,7 @@ The definition of A193703 is `conjectured`: the Lean definition is a formula tha
 
 `ogf((1+x+2x^2+4x^3+5x^4+7x^5+4x^6)/(1-2x-x^2-2x^3+x^4-3x^6-4x^7))`
 
-The canonical program, it is in `Seq.B000.C032`.
+The canonical program, it is in `Seq.B000.C033`.
 -/
 
 namespace A193703
@@ -625,21 +625,6 @@ end
 
 end A193710.P16392613945042419669
 
-/-! ## A193710.P11573745939513818322
-
-`A349339(A193842(n)+2)`
--/
-
-namespace A193710.P11573745939513818322
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A349339 (A193842 n + 2).toNat
-
-end
-
-end A193710.P11573745939513818322
-
 /-! ## A193710.P9941232037091005192
 
 `A193702(n+1)+A070139(A307264(n))`
@@ -669,6 +654,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A193710.P4801712806701633484
+
+/-! ## A193710.P15961094647925264742
+
+`A038372(A193842(n))`
+-/
+
+namespace A193710.P15961094647925264742
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A038372 (A193842 n).toNat
+
+end
+
+end A193710.P15961094647925264742
 
 /-!
 # A193711: Partial sums of the union of squares and triangular numbers.
@@ -1294,7 +1294,7 @@ end A193715
 /-!
 # A193722: Triangular array: the fusion of (x+1)^n and (x+2)^n; see Comments for the definition of fusion.
 
-The programs for A193722, the canonical program `A193722.P17641466338086153155` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193722 has offset 0).
+The programs for A193722, the canonical program `A193722.P17641466338086153155` is in `Seq.B000.C033`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193722 has offset 0).
 
 The definition of A193722 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1303,7 +1303,7 @@ The definition of A193722 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `3*T(n-1,k-1)+T(n-1,k)` with `a(0)=1, a(1)=1, a(2)=2`
 
-The canonical program, it is in `Seq.B000.C032`.
+The canonical program, it is in `Seq.B000.C033`.
 -/
 
 namespace A193722
@@ -1467,7 +1467,7 @@ end A193722
 /-!
 # A193723: Mirror of the fusion triangle A193722.
 
-The programs for A193723, the canonical program `A193723.P9321591250898106811` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193723 has offset 0).
+The programs for A193723, the canonical program `A193723.P9321591250898106811` is in `Seq.B000.C033`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193723 has offset 0).
 
 The definition of A193723 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1476,7 +1476,7 @@ The definition of A193723 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `T(n-1,k-1)+3*T(n-1,k)` with `a(0)=1, a(1)=2`
 
-The canonical program, it is in `Seq.B000.C032`.
+The canonical program, it is in `Seq.B000.C033`.
 -/
 
 namespace A193723
@@ -1623,7 +1623,7 @@ end A193723
 /-!
 # A193724: Triangular array: the fusion of polynomial sequences P and Q given by p(n,x)=(x+2)^n and q(n,x)=(x+1)^n.
 
-The programs for A193724, the canonical program `A193724.P4273244623331356182` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193724 has offset 0).
+The programs for A193724, the canonical program `A193724.P4273244623331356182` is in `Seq.B000.C033`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193724 has offset 0).
 
 The definition of A193724 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1632,7 +1632,7 @@ The definition of A193724 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `3*T(n-1,k-1)+2*T(n-1,k)` with `a(0)=1, a(1)=1, a(2)=1`
 
-The canonical program, it is in `Seq.B000.C032`.
+The canonical program, it is in `Seq.B000.C033`.
 -/
 
 namespace A193724
@@ -1746,7 +1746,7 @@ end A193724
 /-!
 # A193725: Mirror of the triangle A193724.
 
-The programs for A193725, the canonical program `A193725.P16993124865302032133` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193725 has offset 0).
+The programs for A193725, the canonical program `A193725.P16993124865302032133` is in `Seq.B000.C033`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193725 has offset 0).
 
 The definition of A193725 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1755,7 +1755,7 @@ The definition of A193725 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `2*T(n-1,k-1)+3*T(n-1,k)` with `a(0)=1, a(1)=1, a(2)=1`
 
-The canonical program, it is in `Seq.B000.C032`.
+The canonical program, it is in `Seq.B000.C033`.
 -/
 
 namespace A193725
@@ -2007,7 +2007,7 @@ end A193725
 /-!
 # A193726: Triangular array: the fusion of polynomial sequences P and Q given by p(n,x)=(x+2)^n and q(n,x)=(x+2)^n.
 
-The programs for A193726, the canonical program `A193726.P16722150253372667413` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193726 has offset 0).
+The programs for A193726, the canonical program `A193726.P16722150253372667413` is in `Seq.B000.C033`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193726 has offset 0).
 
 The definition of A193726 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2016,7 +2016,7 @@ The definition of A193726 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `5*T(n-1,k-1)+2*T(n-1,k)` with `a(0)=1, a(1)=1, a(2)=2`
 
-The canonical program, it is in `Seq.B000.C032`.
+The canonical program, it is in `Seq.B000.C033`.
 -/
 
 namespace A193726
@@ -2057,7 +2057,7 @@ end A193726
 /-!
 # A193727: Mirror of the triangle A193726.
 
-The programs for A193727, the canonical program `A193727.P13646280353157627052` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193727 has offset 0).
+The programs for A193727, the canonical program `A193727.P13646280353157627052` is in `Seq.B000.C033`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193727 has offset 0).
 
 The definition of A193727 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2066,7 +2066,7 @@ The definition of A193727 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `2*T(n-1,k-1)+5*T(n-1,k)` with `a(0)=1, a(1)=2, a(2)=1`
 
-The canonical program, it is in `Seq.B000.C032`.
+The canonical program, it is in `Seq.B000.C033`.
 -/
 
 namespace A193727
@@ -2107,7 +2107,7 @@ end A193727
 /-!
 # A193728: Triangular array: the fusion of polynomial sequences P and Q given by p(n,x) = (x+2)^n and q(n,x) = (2*x+1)^n.
 
-The programs for A193728, the canonical program `A193728.P10760343288366630317` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193728 has offset 0).
+The programs for A193728, the canonical program `A193728.P10760343288366630317` is in `Seq.B000.C033`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193728 has offset 0).
 
 The definition of A193728 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2116,7 +2116,7 @@ The definition of A193728 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `3*T(n-1,k-1)+4*T(n-1,k)` with `a(0)=1, a(1)=2, a(2)=1`
 
-The canonical program, it is in `Seq.B000.C032`.
+The canonical program, it is in `Seq.B000.C033`.
 -/
 
 namespace A193728
@@ -5797,21 +5797,6 @@ end
 
 end A193746.P13164531712293959477
 
-/-! ## A193746.P9561329704826794385
-
-`A076943(n+1)/A285573(A000079(n))`
--/
-
-namespace A193746.P9561329704826794385
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A076943 (n + 1) : ℚ) / (A285573 (A000079 n).toNat : ℚ)
-
-end
-
-end A193746.P9561329704826794385
-
 /-!
 # A193749: Number of partitions of n into distinct parts that are squares or triangular numbers (A005214).
 
@@ -6253,45 +6238,6 @@ end
 
 end A193761.P4388288673763240985
 
-/-! ## A193761.P10097691708651418586
-
-`p?[A240834(2*(n+1))+n-2]`
--/
-
-namespace A193761.P10097691708651418586
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A240834 (2 * (n + 1)) + (n : ℤ) - 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
-
-end
-
-end A193761.P10097691708651418586
-
-/-! ## A193761.P8136503667742845675
-
-`p?[abs(2-A240834(Δ[n²]+1)-n)]`
--/
-
-namespace A193761.P8136503667742845675
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n ^ 2
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |2 - A240834 ((f2 (n + 1) : ℤ) - (f2 n : ℤ) + 1).toNat - (n : ℤ)|
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
-
-end
-
-end A193761.P8136503667742845675
-
 /-! ## A193761.P15257701088465952081
 
 `A000040(∑[gcd(3, A286317(n+1))])`
@@ -6330,6 +6276,50 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A193761.P16958150649758913588
+
+/-! ## A193761.P5101257221592739727
+
+`∩[A028770(n+1), A231474(n+1)]`
+-/
+
+namespace A193761.P5101257221592739727
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028770 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A231474 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A193761.P5101257221592739727
+
+/-! ## A193761.P1950477644227897168
+
+`∩[A127051(n+1), A182942(n+1)]`
+-/
+
+namespace A193761.P1950477644227897168
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A127051 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A182942 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A193761.P1950477644227897168
 
 /-!
 # A193763: Number of signed permutations of length n avoiding (-2, 1) and (2, -1).
@@ -8003,6 +7993,29 @@ def P9314811233795156247.Spec : Prop :=
 
 end A193773
 
+/-! ## A193773.P4011471215133316421
+
+`A394694(A103517(n))`
+-/
+
+namespace A193773.P4011471215133316421
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A394694 (A103517 n).toNat
+
+end
+
+end A193773.P4011471215133316421
+
+namespace A193773
+
+/-- `A394694(A103517(n))` -/
+def P4011471215133316421.Spec : Prop :=
+  ∀ n, P4011471215133316421.a n = A193773 n
+
+end A193773
+
 /-! ## A193773.P18202604134485598496
 
 `A065033(A000005(2*n+1))`
@@ -8118,29 +8131,6 @@ namespace A193773
 /-- `A220400(Δ[n²])+1` -/
 def P11497301734742147455.Spec : Prop :=
   ∀ n, P11497301734742147455.a n = A193773 n
-
-end A193773
-
-/-! ## A193773.P3307315530917389129
-
-`A038548(A064216(n+1))`
--/
-
-namespace A193773.P3307315530917389129
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A038548 (A064216 (n + 1)).toNat
-
-end
-
-end A193773.P3307315530917389129
-
-namespace A193773
-
-/-- `A038548(A064216(n+1))` -/
-def P3307315530917389129.Spec : Prop :=
-  ∀ n, P3307315530917389129.a n = A193773 n
 
 end A193773
 
@@ -9170,21 +9160,6 @@ end
 
 end A193792.P10476295682976098568
 
-/-! ## A193792.P13073391305262148934
-
-`A193795(A352520(1+n))`
--/
-
-namespace A193792.P13073391305262148934
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A193795 (A352520 (1 + n)).toNat
-
-end
-
-end A193792.P13073391305262148934
-
 /-! ## A193792.P15693459231018579639
 
 `A193794(Δ[A004247(n)]+n)`
@@ -9202,6 +9177,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A193792.P15693459231018579639
+
+/-! ## A193792.P13073391305262148934
+
+`A193795(A352520(1+n))`
+-/
+
+namespace A193792.P13073391305262148934
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A193795 (A352520 (1 + n)).toNat
+
+end
+
+end A193792.P13073391305262148934
 
 /-!
 # A193793: Mirror of the triangle A193792.
@@ -9223,6 +9213,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A193793.P3605811548193236032
+
+/-! ## A193793.P3553735709018448266
+
+`A193795(A167407(n)+A061579(n))`
+-/
+
+namespace A193793.P3553735709018448266
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A193795 (A167407 n + A061579 n).toNat
+
+end
+
+end A193793.P3553735709018448266
 
 /-! ## A193793.P13896655483512388291
 
@@ -9263,21 +9268,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A193793.P15926572577383445934
-
-/-! ## A193793.P3553735709018448266
-
-`A193795(A167407(n)+A061579(n))`
--/
-
-namespace A193793.P3553735709018448266
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A193795 (A167407 n + A061579 n).toNat
-
-end
-
-end A193793.P3553735709018448266
 
 /-!
 # A193794: Triangular array: the fusion of polynomial sequences P and Q given by p(n,x)=(3x+1)^n and q(n,x)=1+x^n.
@@ -9339,6 +9329,21 @@ end A193794.P2120314930827571709
 The programs for A193795, there is no canonical definition to state claims against.
 -/
 
+/-! ## A193795.P10935669163943125606
+
+`A193793(A167407(n)+A061579(n))`
+-/
+
+namespace A193795.P10935669163943125606
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A193793 (A167407 n + A061579 n).toNat
+
+end
+
+end A193795.P10935669163943125606
+
 /-! ## A193795.P15674930905845616624
 
 `A193794(∑[2*n]%comp[∑[n]])`
@@ -9379,21 +9384,6 @@ end
 
 end A193795.P16858026108947969603
 
-/-! ## A193795.P10935669163943125606
-
-`A193793(A167407(n)+A061579(n))`
--/
-
-namespace A193795.P10935669163943125606
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A193793 (A167407 n + A061579 n).toNat
-
-end
-
-end A193795.P10935669163943125606
-
 /-! ## A193795.P7664416147251323121
 
 `A193792(A194038(n+1))`
@@ -9415,21 +9405,6 @@ end A193795.P7664416147251323121
 The programs for A193796, there is no canonical definition to state claims against.
 -/
 
-/-! ## A193796.P11278640534799789970
-
-`A193799(A352520(n+1))`
--/
-
-namespace A193796.P11278640534799789970
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A193799 (A352520 (n + 1)).toNat
-
-end
-
-end A193796.P11278640534799789970
-
 /-! ## A193796.P12802145982890529408
 
 `A193797(A061579(n))`
@@ -9444,6 +9419,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A193796.P12802145982890529408
+
+/-! ## A193796.P11278640534799789970
+
+`A193799(A352520(n+1))`
+-/
+
+namespace A193796.P11278640534799789970
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A193799 (A352520 (n + 1)).toNat
+
+end
+
+end A193796.P11278640534799789970
 
 /-!
 # A193797: Mirror of the triangle A193796.
@@ -9515,21 +9505,6 @@ end A193797.P13062027276551021168
 The programs for A193798, there is no canonical definition to state claims against.
 -/
 
-/-! ## A193798.P17492750023439250631
-
-`A193797(A352520(n+1))`
--/
-
-namespace A193798.P17492750023439250631
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A193797 (A352520 (n + 1)).toNat
-
-end
-
-end A193798.P17492750023439250631
-
 /-! ## A193798.P4051124302274907404
 
 `A193799(A061579(n))`
@@ -9544,6 +9519,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A193798.P4051124302274907404
+
+/-! ## A193798.P17492750023439250631
+
+`A193797(A352520(n+1))`
+-/
+
+namespace A193798.P17492750023439250631
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A193797 (A352520 (n + 1)).toNat
+
+end
+
+end A193798.P17492750023439250631
 
 /-!
 # A193799: Mirror of the triangle A193798.

@@ -1,0 +1,22 @@
+{
+  "description": "a(n) = J_n(6)/A079612(n), where J_n is the n-th Jordan function (A059379 and A059380).",
+  "id": "A403269",
+  "mentions": [
+    "A059379",
+    "A059380",
+    "A079612",
+    "A403268",
+    "A403270",
+    "A403271"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 25,
+    "source": "oeis-bfile"
+  }
+}

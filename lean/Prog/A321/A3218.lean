@@ -22,18 +22,18 @@ import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
-import Seq.B000.C023
-import Seq.B000.C026
+import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C032
+import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C037
 import Seq.B000.C038
+import Seq.B000.C039
 import Seq.B000.C041
 import Seq.B000.C043
-import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C049
@@ -42,7 +42,6 @@ import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C006
-import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
@@ -242,50 +241,20 @@ end
 
 end A321800.P17359622921274095165
 
-/-! ## A321800.P6006595199089764026
+/-! ## A321800.P13908124240889721877
 
-`and(A321804(A004185(n)), A321804(n))`
+`A321804(n)%A002189(n)`
 -/
 
-namespace A321800.P6006595199089764026
+namespace A321800.P13908124240889721877
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.land (A321804 (A004185 n).toNat) (A321804 n)
+  Int.tmod (A321804 n) (A002189 n)
 
 end
 
-end A321800.P6006595199089764026
-
-/-! ## A321800.P3555540160835130733
-
-`and(A321804(A321797(n)), A321804(n))`
--/
-
-namespace A321800.P3555540160835130733
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.land (A321804 (A321797 n).toNat) (A321804 n)
-
-end
-
-end A321800.P3555540160835130733
-
-/-! ## A321800.P17473920938090181161
-
-`A321804(A004186(n))`
--/
-
-namespace A321800.P17473920938090181161
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A321804 (A004186 n).toNat
-
-end
-
-end A321800.P17473920938090181161
+end A321800.P13908124240889721877
 
 /-!
 # A321801: Delete all consecutive identical decimal digits of n; write 0 if all digits disappear.
@@ -357,181 +326,6 @@ end
 end A321801.P9722664025061080294
 
 /-!
-# A321803: Keep only consecutive identical decimal digits of n; write 0 if all digits disappear.
-
-The programs for A321803, there is no canonical definition to state claims against.
--/
-
-/-! ## A321803.P14162274073924691098
-
-`A178358(A321537(n))`
--/
-
-namespace A321803.P14162274073924691098
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A178358 (A321537 n).toNat
-
-end
-
-end A321803.P14162274073924691098
-
-/-! ## A321803.P6374541684973083563
-
-`A182324(10*A321537(n))`
--/
-
-namespace A321803.P6374541684973083563
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A182324 (10 * A321537 n).toNat
-
-end
-
-end A321803.P6374541684973083563
-
-/-! ## A321803.P10244327636925185913
-
-`A262038(10*A321537(n))`
--/
-
-namespace A321803.P10244327636925185913
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A262038 (10 * A321537 n).toNat
-
-end
-
-end A321803.P10244327636925185913
-
-/-! ## A321803.P11786922350959688963
-
-`A265558(10*A321537(n))`
--/
-
-namespace A321803.P11786922350959688963
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A265558 (10 * A321537 n).toNat
-
-end
-
-end A321803.P11786922350959688963
-
-/-! ## A321803.P15280357412647516462
-
-`A355222(10*A321537(n))`
--/
-
-namespace A321803.P15280357412647516462
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A355222 (10 * A321537 n).toNat
-
-end
-
-end A321803.P15280357412647516462
-
-/-! ## A321803.P13430283736734899093
-
-`A355221(11*A321537(n))`
--/
-
-namespace A321803.P13430283736734899093
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A355221 (11 * A321537 n).toNat
-
-end
-
-end A321803.P13430283736734899093
-
-/-! ## A321803.P3658212868147370991
-
-`A355223(11*A321537(n))`
--/
-
-namespace A321803.P3658212868147370991
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A355223 (11 * A321537 n).toNat
-
-end
-
-end A321803.P3658212868147370991
-
-/-! ## A321803.P17667471882161354522
-
-`char[A056967(n)]*A321797(n)`
--/
-
-namespace A321803.P17667471882161354522
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A056967 n
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ) * A321797 n
-
-end
-
-end A321803.P17667471882161354522
-
-/-! ## A321803.P1223910937448024879
-
-`(1-A196368(n))*A321797(n)`
--/
-
-namespace A321803.P1223910937448024879
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (1 - A196368 n) * A321797 n
-
-end
-
-end A321803.P1223910937448024879
-
-/-! ## A321803.P13477781306091595442
-
-`(1-A196368(n))*A321800(n)`
--/
-
-namespace A321803.P13477781306091595442
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (1 - A196368 n) * A321800 n
-
-end
-
-end A321803.P13477781306091595442
-
-/-! ## A321803.P6448942281439253420
-
-`A321797(gcd(n, C(A351868(n), n)))`
--/
-
-namespace A321803.P6448942281439253420
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A321797 (Nat.gcd n (Nat.choose (A351868 n).toNat n))
-
-end
-
-end A321803.P6448942281439253420
-
-/-!
 # A321804: Keep only consecutive identical decimal digits of n; write -1 if all digits disappear.
 
 The programs for A321804, there is no canonical definition to state claims against.
@@ -567,50 +361,39 @@ end
 
 end A321804.P1560319022479214775
 
-/-! ## A321804.P17608348538673186847
+/-! ## A321804.P32666940924499032
 
-`A321800(gcd(n, A355223(n)))`
+`A321538(n)-char[A043096(n+1)]`
 -/
 
-namespace A321804.P17608348538673186847
+namespace A321804.P32666940924499032
 noncomputable section
 
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A043096 (n + 1)
+
+open Classical in
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A321800 (Int.gcd (n : ℤ) (A355223 n))
+  A321538 n - ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
 
 end
 
-end A321804.P17608348538673186847
+end A321804.P32666940924499032
 
-/-! ## A321804.P3861892627960298488
+/-! ## A321804.P486188780686444039
 
-`or(-A196368(n), A321797(n))`
+`A321536(A321537(n))-A196368(n)`
 -/
 
-namespace A321804.P3861892627960298488
+namespace A321804.P486188780686444039
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (-A196368 n) (A321797 n)
+  A321536 (A321537 n).toNat - A196368 n
 
 end
 
-end A321804.P3861892627960298488
-
-/-! ## A321804.P1545022501957369055
-
-`or(-A196368(n), A321800(n))`
--/
-
-namespace A321804.P1545022501957369055
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (-A196368 n) (A321800 n)
-
-end
-
-end A321804.P1545022501957369055
+end A321804.P486188780686444039
 
 /-! ## A321804.P754672295085794227
 
@@ -655,70 +438,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A321804.P5669399454412191250
-
-/-! ## A321804.P32666940924499032
-
-`A321538(n)-char[A043096(n+1)]`
--/
-
-namespace A321804.P32666940924499032
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A043096 (n + 1)
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A321538 n - ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
-
-end
-
-end A321804.P32666940924499032
-
-/-! ## A321804.P12486378422614344928
-
-`A321538(n)-A188642(A139337(n))`
--/
-
-namespace A321804.P12486378422614344928
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A321538 n - A188642 (A139337 n).toNat
-
-end
-
-end A321804.P12486378422614344928
-
-/-! ## A321804.P486188780686444039
-
-`A321536(A321537(n))-A196368(n)`
--/
-
-namespace A321804.P486188780686444039
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A321536 (A321537 n).toNat - A196368 n
-
-end
-
-end A321804.P486188780686444039
-
-/-! ## A321804.P534087936470509729
-
-`or(A131851(A139337(n)), A321800(n))`
--/
-
-namespace A321804.P534087936470509729
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (A131851 (A139337 n).toNat) (A321800 n)
-
-end
-
-end A321804.P534087936470509729
 
 /-!
 # A321806: Number of zeros in palindromic strings of the form '123456789'|'1...0...1'|'987654321' whose decimal expansions are primes (palindromic).
@@ -900,7 +619,7 @@ end A321809
 /-!
 # A321810: Sum of 6th powers of odd divisors of n.
 
-The programs for A321810, the canonical program `A321810.P12349094334803389434` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A321810 has offset 1).
+The programs for A321810, the canonical program `A321810.P12349094334803389434` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A321810 has offset 1).
 
 The definition of A321810 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A013954, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -909,7 +628,7 @@ The definition of A321810 is `conditional`: the Lean definition is an OEIS formu
 
 `A013954(A000265(n+1))`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A321810
@@ -1248,7 +967,7 @@ end A321810
 /-!
 # A321811: Sum of 7th powers of odd divisors of n.
 
-The programs for A321811, the canonical program `A321811.P8939995854044414177` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A321811 has offset 1).
+The programs for A321811, the canonical program `A321811.P8939995854044414177` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A321811 has offset 1).
 
 The definition of A321811 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A013955, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -1257,7 +976,7 @@ The definition of A321811 is `conditional`: the Lean definition is an OEIS formu
 
 `A013955(A000265(n+1))`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A321811
@@ -1596,7 +1315,7 @@ end A321811
 /-!
 # A321812: Sum of 8th powers of odd divisors of n.
 
-The programs for A321812, the canonical program `A321812.P13373836646123341388` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A321812 has offset 1).
+The programs for A321812, the canonical program `A321812.P13373836646123341388` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A321812 has offset 1).
 
 The definition of A321812 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A013956, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -1605,7 +1324,7 @@ The definition of A321812 is `conditional`: the Lean definition is an OEIS formu
 
 `A013956(A000265(n+1))`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A321812
@@ -1912,7 +1631,7 @@ end A321812
 /-!
 # A321813: Sum of 9th powers of odd divisors of n.
 
-The programs for A321813, the canonical program `A321813.P7308859813220665967` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A321813 has offset 1).
+The programs for A321813, the canonical program `A321813.P7308859813220665967` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A321813 has offset 1).
 
 The definition of A321813 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A013957, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -1921,7 +1640,7 @@ The definition of A321813 is `conditional`: the Lean definition is an OEIS formu
 
 `A013957(A000265(n+1))`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A321813
@@ -2205,7 +1924,7 @@ end A321813
 /-!
 # A321814: Sum of 10th powers of odd divisors of n.
 
-The programs for A321814, the canonical program `A321814.P1566758576426474649` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A321814 has offset 1).
+The programs for A321814, the canonical program `A321814.P1566758576426474649` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A321814 has offset 1).
 
 The definition of A321814 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A013958, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -2214,7 +1933,7 @@ The definition of A321814 is `conditional`: the Lean definition is an OEIS formu
 
 `A013958(A000265(n+1))`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A321814
@@ -2503,7 +2222,7 @@ end A321814
 /-!
 # A321815: Sum of 11th powers of odd divisors of n.
 
-The programs for A321815, the canonical program `A321815.P3885244428543788558` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A321815 has offset 1).
+The programs for A321815, the canonical program `A321815.P3885244428543788558` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A321815 has offset 1).
 
 The definition of A321815 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A013959, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -2512,7 +2231,7 @@ The definition of A321815 is `conditional`: the Lean definition is an OEIS formu
 
 `A013959(A000265(n+1))`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A321815
@@ -2776,7 +2495,7 @@ end A321815
 /-!
 # A321816: Sum of 12th powers of odd divisors of n.
 
-The programs for A321816, the canonical program `A321816.P6005944185191397818` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A321816 has offset 1).
+The programs for A321816, the canonical program `A321816.P6005944185191397818` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A321816 has offset 1).
 
 The definition of A321816 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A013960, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -2785,7 +2504,7 @@ The definition of A321816 is `conditional`: the Lean definition is an OEIS formu
 
 `A013960(A000265(n+1))`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A321816
@@ -3000,7 +2719,7 @@ end A321816
 /-!
 # A321817: a(n) = Sum_{d|n, n/d odd} d^6 for n > 0.
 
-The programs for A321817, the canonical program `A321817.P15016838120887643165` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A321817 has offset 1).
+The programs for A321817, the canonical program `A321817.P15016838120887643165` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A321817 has offset 1).
 
 The definition of A321817 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3062,7 +2781,7 @@ end A321817
 
 `∑{d}[n+1, ((n+1)%A005843(#))^6]`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A321817
@@ -4612,7 +4331,7 @@ end A321825
 /-!
 # A321826: a(n) = Sum_{d|n, d==1 mod 4} d^10 - Sum_{d|n, d==3 mod 4} d^10.
 
-The programs for A321826, the canonical program `A321826.P12390080085549705837` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A321826 has offset 1).
+The programs for A321826, the canonical program `A321826.P12390080085549705837` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A321826 has offset 1).
 
 The definition of A321826 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -4621,7 +4340,7 @@ The definition of A321826 is `conjectured`: the Lean definition is a formula tha
 
 `Δ[xor(n, 2*n)]%2*A321834((n+1)/2^val(n+1, 2))`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A321826
@@ -6112,7 +5831,7 @@ end A321837
 /-!
 # A321838: Number of words w of length n such that each letter of the binary alphabet is used at least once and for every prefix z of w we have #(z,a_i) = 0 or #(z,a_i) >= #(z,a_j) for all j>i and #(z,a_i) counts the occurrences of the i-th letter in z.
 
-The programs for A321838, the canonical program `A321838.P15303114718293139769` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A321838 has offset 2).
+The programs for A321838, the canonical program `A321838.P15303114718293139769` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A321838 has offset 2).
 
 The definition of A321838 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -6121,7 +5840,7 @@ The definition of A321838 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A001405(n+2)+A001405(n)-1`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A321838
@@ -7625,7 +7344,7 @@ end A321856
 /-!
 # A321857: a(n) = Pi(5,2)(n) + Pi(5,3)(n) - Pi(5,1)(n) - Pi(5,4)(n) where Pi(a,b)(x) denotes the number of primes in the arithmetic progression a*k + b less than or equal to x.
 
-The programs for A321857, the canonical program `A321857.P2619691618955025817` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A321857 has offset 1).
+The programs for A321857, the canonical program `A321857.P2619691618955025817` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A321857 has offset 1).
 
 The definition of A321857 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -7634,7 +7353,7 @@ The definition of A321857 is `conjectured`: the Lean definition is a formula tha
 
 `∑[-A080891(∑{p}[n+1, C(#, n)])]`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A321857
@@ -7864,7 +7583,7 @@ end A321857
 /-!
 # A321858: a(n) = Pi(12,5)(n) + Pi(12,7)(n) - Pi(12,1)(n) - Pi(12,11)(n) where Pi(a,b)(x) denotes the number of primes in the arithmetic progression a*k + b less than or equal to x.
 
-The programs for A321858, the canonical program `A321858.P14293789477340498982` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A321858 has offset 1).
+The programs for A321858, the canonical program `A321858.P14293789477340498982` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A321858 has offset 1).
 
 The definition of A321858 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -7873,7 +7592,7 @@ The definition of A321858 is `conjectured`: the Lean definition is a formula tha
 
 `∑[-A110161(∑{p}[n+1, C(#, n)])]`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A321858
@@ -8001,7 +7720,7 @@ end A321858
 /-!
 # A321859: Number of primes congruent to 3, 5, 6 modulo 7 and <= n minus number of primes congruent to 1, 2, 4 modulo 7 and <= n.
 
-The programs for A321859, the canonical program `A321859.P11466113994403305771` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A321859 has offset 1).
+The programs for A321859, the canonical program `A321859.P11466113994403305771` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A321859 has offset 1).
 
 The definition of A321859 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -8010,7 +7729,7 @@ The definition of A321859 is `conjectured`: the Lean definition is a formula tha
 
 `∑[-A175629(∑{p}[n+1, C(#, n)])]`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A321859
@@ -8129,7 +7848,7 @@ end A321859
 /-!
 # A321860: Number of primes congruent to 2, 6, 7, 8, 10 modulo 11 and <= n minus number of primes congruent to 1, 3, 4, 5, 9 modulo 11 and <= n.
 
-The programs for A321860, the canonical program `A321860.P17563916367894010708` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A321860 has offset 1).
+The programs for A321860, the canonical program `A321860.P17563916367894010708` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A321860 has offset 1).
 
 The definition of A321860 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -8138,7 +7857,7 @@ The definition of A321860 is `conjectured`: the Lean definition is a formula tha
 
 `∑[-A011582(∑{p}[n+1, C(#, n)])]`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A321860
@@ -10432,21 +10151,6 @@ end
 
 end A321877.P1001212267090512116
 
-/-! ## A321877.P3372154295145250425
-
-`A144048(n)+A115861(A144034(n+1))`
--/
-
-namespace A321877.P3372154295145250425
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A144048 n + A115861 (A144034 (n + 1)).toNat
-
-end
-
-end A321877.P3372154295145250425
-
 /-! ## A321877.P5861113832428368073
 
 `A053735(A156885(n)+2)`
@@ -10483,21 +10187,6 @@ end A321877.P12009370116599911977
 The programs for A321878, there is no canonical definition to state claims against.
 -/
 
-/-! ## A321878.P8015813624058887599
-
-`A092921(A322847(2*n+3)%A058952(3*(n+1)))`
--/
-
-namespace A321878.P8015813624058887599
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A092921 (Int.tmod (A322847 (2 * n + 3)) (A058952 (3 * (n + 1)))).toNat
-
-end
-
-end A321878.P8015813624058887599
-
 /-! ## A321878.P2086061790268824810
 
 `A060502(A291929(n)^4)`
@@ -10531,7 +10220,7 @@ end A321878.P3352027144097814169
 /-!
 # A321879: Partial sums of the Jordan function J_2(k), for 1 <= k <= n.
 
-The programs for A321879, the canonical program `A321879.P11142000719731595214` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A321879 has offset 0).
+The programs for A321879, the canonical program `A321879.P11142000719731595214` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A321879 has offset 0).
 
 The definition of A321879 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A002321, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -10540,7 +10229,7 @@ The definition of A321879 is `conditional`: the Lean definition is an OEIS formu
 
 `∑{#}[n-1, (#+1)²*A002321(floor(n/(#+1)))]`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A321879
@@ -10945,25 +10634,25 @@ end
 
 end A321884.P12928998381585334890
 
-/-! ## A321884.P9372712008157129592
+/-! ## A321884.P8883982464177035282
 
-`A374758(A320253(n))`
+`A178489(A322231(n))`
 -/
 
-namespace A321884.P9372712008157129592
+namespace A321884.P8883982464177035282
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A374758 (A320253 n).toNat
+  A178489 (A322231 n).toNat
 
 end
 
-end A321884.P9372712008157129592
+end A321884.P8883982464177035282
 
 /-!
 # A321885: a(1) = 1, a(n) = n + d(a(n-1)).
 
-The programs for A321885, the canonical program `A321885.P14494806622824550803` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A321885 has offset 1).
+The programs for A321885, the canonical program `A321885.P14494806622824550803` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A321885 has offset 1).
 
 The definition of A321885 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -10995,7 +10684,7 @@ end A321885
 
 `A212356(a(n-1))+n` with `a(0)=1, a(1)=3`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A321885
@@ -11200,21 +10889,6 @@ end A321885
 The programs for A321886, there is no canonical definition to state claims against.
 -/
 
-/-! ## A321886.P7628130058466929159
-
-`A321888(A066570(n+1)%A016897(n))`
--/
-
-namespace A321886.P7628130058466929159
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A321888 (Int.tmod (A066570 (n + 1)) (A016897 n)).toNat
-
-end
-
-end A321886.P7628130058466929159
-
 /-! ## A321886.P17257888892009356354
 
 `A195969(A001009(n+1))*A321899(n+1)`
@@ -11259,57 +10933,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A321886.P8912925831081563664
-
-/-! ## A321886.P11192743576382777601
-
-`A321899(n+1)*A334441(A183092(n+1))`
--/
-
-namespace A321886.P11192743576382777601
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A321899 (n + 1) * A334441 (A183092 (n + 1)).toNat
-
-end
-
-end A321886.P11192743576382777601
-
-/-!
-# A321888: Irregular triangle read by rows where T(H(u),H(v)) is the coefficient of f(v) in p(u), where H is Heinz number, p is power sum symmetric functions, and f is forgotten symmetric functions.
-
-The programs for A321888, there is no canonical definition to state claims against.
--/
-
-/-! ## A321888.P14097322526177351682
-
-`A321750(1+n)*A321753(A000267(n))`
--/
-
-namespace A321888.P14097322526177351682
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A321750 (1 + n) * A321753 (A000267 n).toNat
-
-end
-
-end A321888.P14097322526177351682
-
-/-! ## A321888.P6750004704298111527
-
-`A321750(n+1)/A321753(A000267(n))`
--/
-
-namespace A321888.P6750004704298111527
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A321750 (n + 1) : ℚ) / (A321753 (A000267 n).toNat : ℚ)
-
-end
-
-end A321888.P6750004704298111527
 
 /-!
 # A321889: Sum of coefficients of forgotten symmetric functions in the power sum symmetric function of the integer partition with Heinz number n.
@@ -11542,28 +11165,6 @@ end A321890.P8484655460482097767
 The programs for A321891, there is no canonical definition to state claims against.
 -/
 
-/-! ## A321891.P13513316643357754970
-
-`∪[2*A088764(n+1)+5, A048636(n+1)]`
--/
-
-namespace A321891.P13513316643357754970
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  2 * A088764 (n + 1) + 5
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A048636 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A321891.P13513316643357754970
-
 /-! ## A321891.P8949206083569706545
 
 `∪[A048636(n+1), A092402(n+1)]`
@@ -11586,26 +11187,27 @@ end
 
 end A321891.P8949206083569706545
 
-/-! ## A321891.P15548825136937510642
+/-! ## A321891.P13513316643357754970
 
-`p?[record[A106316(n+1)+9]]`
+`∪[2*A088764(n+1)+5, A048636(n+1)]`
 -/
 
-namespace A321891.P15548825136937510642
+namespace A321891.P13513316643357754970
 noncomputable section
 
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A106316 (n + 1) + 9
-
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (SequenceMachineLib.nth (fun j => ∀ l < j, f2 l < f2 j) n)
+  2 * A088764 (n + 1) + 5
 
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A048636 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
 
 end
 
-end A321891.P15548825136937510642
+end A321891.P13513316643357754970
 
 /-! ## A321891.P5075586427986431453
 
@@ -11627,30 +11229,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A321891.P5075586427986431453
-
-/-! ## A321891.P7777035917455341409
-
-`p?[eq[A131736(n), A317552(n+1)]]`
--/
-
-namespace A321891.P7777035917455341409
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A131736 n
-
-def f3 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A317552 (n + 1)
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f2 j = f3 j) n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => (f1 j).Prime) n)
-
-end
-
-end A321891.P7777035917455341409
 
 /-!
 # A321892: Irregular triangle read by rows where T(H(u),H(v)) is the coefficient of f(v) in s(u), where H is Heinz number, f is forgotten symmetric functions, and s is Schur functions.
@@ -11687,24 +11265,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A321892.P5951866031761043322
-
-/-! ## A321892.P18220945063295557209
-
-`ceil(A321742(n+1)/p?[A319226(n+1)])`
--/
-
-namespace A321892.P18220945063295557209
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A319226 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈(A321742 (n + 1) : ℚ) / (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n) : ℚ)⌉
-
-end
-
-end A321892.P18220945063295557209
 
 /-! ## A321892.P1987555694648922977
 
@@ -11964,20 +11524,20 @@ end
 
 end A321895.P4193312371750606012
 
-/-! ## A321895.P16589245031785870058
+/-! ## A321895.P6293551642623757132
 
-`A321758(A219209(n+1))`
+`A016235(A333098(n))`
 -/
 
-namespace A321895.P16589245031785870058
+namespace A321895.P6293551642623757132
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A321758 (A219209 (n + 1)).toNat
+  A016235 (A333098 n).toNat
 
 end
 
-end A321895.P16589245031785870058
+end A321895.P6293551642623757132
 
 /-!
 # A321897: Irregular triangle read by rows where T(H(u),H(v)) is the coefficient of p(v) in h(u) * Product_i u_i!, where H is Heinz number, h is homogeneous symmetric functions, and p is power sum symmetric functions.

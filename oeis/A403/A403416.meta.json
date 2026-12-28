@@ -1,0 +1,19 @@
+{
+  "description": "Expansion of E_2(q)/E_6(q).",
+  "id": "A403416",
+  "mentions": [
+    "A006352",
+    "A013973",
+    "A403415",
+    "A403417"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 13,
+    "source": "oeis-bfile"
+  }
+}

@@ -19,14 +19,14 @@ import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C021
+import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
-import Seq.B000.C032
 import Seq.B000.C033
-import Seq.B000.C035
+import Seq.B000.C034
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C040
@@ -42,9 +42,7 @@ import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C007
-import Seq.B001.C008
 import Seq.B001.C009
-import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B001.C014
 import Seq.B002.C000
@@ -58,7 +56,7 @@ import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
-import Seq.B003.C005
+import Seq.B003.C006
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
@@ -66,11 +64,12 @@ import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
+import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
-import Seq.B008.C000
+import Seq.B008.C001
 import Seq.B009.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
@@ -337,7 +336,7 @@ end A371515
 /-!
 # A371516: G.f. A(x) satisfies A(x) = (1 + x*A(x) / (1-x))^3.
 
-The programs for A371516, the canonical program `A371516.P6230533101897372256` is in `Seq.B003.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A371516 has offset 0).
+The programs for A371516, the canonical program `A371516.P6230533101897372256` is in `Seq.B003.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A371516 has offset 0).
 
 The definition of A371516 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 116 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -376,7 +375,7 @@ end A371516
 
 `A000007(n)+Δ[A307678(n)]`
 
-The canonical program, it is in `Seq.B003.C005`.
+The canonical program, it is in `Seq.B003.C006`.
 -/
 
 namespace A371516
@@ -2823,21 +2822,6 @@ end
 
 end A371571.P5012338724663023050
 
-/-! ## A371571.P5498071842357806240
-
-`A333628(A244052(n+1)+2)`
--/
-
-namespace A371571.P5498071842357806240
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A333628 (A244052 (n + 1) + 2).toNat
-
-end
-
-end A371571.P5498071842357806240
-
 /-!
 # A371572: Irregular triangle read by rows: row n lists the 1-based positions (starting from the left) of ones in the binary expansion of n, with row 0 = 0.
 
@@ -2861,21 +2845,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A371572.P12229204852325568637
-
-/-! ## A371572.P10459241408975693305
-
-`A357180((n+3)*A163352(n))`
--/
-
-namespace A371572.P10459241408975693305
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A357180 ((n + 3 : ℤ) * A163352 n).toNat
-
-end
-
-end A371572.P10459241408975693305
 
 /-! ## A371572.P1807837302510984794
 
@@ -2907,20 +2876,35 @@ end
 
 end A371572.P577958457745390104
 
-/-! ## A371572.P11794661320040076566
+/-! ## A371572.P14936407735586759157
 
-`A357137(A029931(n)*A295935(n+1))`
+`A122811(A046523(A122810(A122819(n+2))))`
 -/
 
-namespace A371572.P11794661320040076566
+namespace A371572.P14936407735586759157
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A357137 (A029931 n * A295935 (n + 1)).toNat
+  A122811 (A046523 (A122810 (A122819 (n + 2)).toNat).toNat).toNat
 
 end
 
-end A371572.P11794661320040076566
+end A371572.P14936407735586759157
+
+/-! ## A371572.P4599660437733098638
+
+`A285718(A157904(n))`
+-/
+
+namespace A371572.P4599660437733098638
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A285718 (A157904 n).toNat
+
+end
+
+end A371572.P4599660437733098638
 
 /-!
 # A371573: a(n) = lcm(A020639(n), A032742(n)).
@@ -3440,27 +3424,6 @@ def P11981800318908504997.Spec : Prop :=
   ∀ n, P11981800318908504997.a n = (A371580 n : ℚ)
 
 end A371580
-
-/-!
-# A371581: G.f. satisfies A(x) = ( 1 + x*A(x)^(5/2) / (1 - x*A(x)) )^2.
-
-The programs for A371581, there is no canonical definition to state claims against.
--/
-
-/-! ## A371581.P15337729468403878108
-
-`A194963(A143363(2*n+1)-n)`
--/
-
-namespace A371581.P15337729468403878108
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A194963 (A143363 (2 * n + 1) - (n : ℤ)).toNat
-
-end
-
-end A371581.P15337729468403878108
 
 /-!
 # A371582: G.f. satisfies A(x) = ( 1 + x*A(x)^3 / (1 - x*A(x)) )^2.
@@ -4676,28 +4639,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A371599.P10434045129935622688
-
-/-! ## A371599.P15699829239230152864
-
-`∩[A187039(n+1), A358526(n+1)]`
--/
-
-namespace A371599.P15699829239230152864
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A187039 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A358526 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A371599.P15699829239230152864
 
 /-! ## A371599.P2634945550188428675
 

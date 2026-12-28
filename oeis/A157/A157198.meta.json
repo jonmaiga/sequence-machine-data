@@ -1,5 +1,5 @@
 {
-  "description": "Integers n such that by inserting between their digits + or - or * or / or ^ or nothing (i.e., concatenate two digits) you recover n back in a nontrivial way.",
+  "description": "Integers k such that by inserting between their digits + or - or * or / or ^ or nothing (i.e., concatenate two digits) you recover k back in a nontrivial way.",
   "id": "A157198",
   "mentions": [],
   "tags": [
@@ -8,7 +8,7 @@
   ],
   "terms": {
     "offset": 1,
-    "size": 30,
-    "source": "oeis-entry"
+    "size": 43,
+    "source": "oeis-bfile"
   }
 }

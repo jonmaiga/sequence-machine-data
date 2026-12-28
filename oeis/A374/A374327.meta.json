@@ -1,5 +1,5 @@
 {
-  "description": "The maximal exponent in the prime factorization of the numbers whose maximal exponent in their prime factorization is a power of 2.",
+  "description": "The maximum exponent in the prime factorization of the numbers whose maximum exponent in their prime factorization is a power of 2.",
   "id": "A374327",
   "mentions": [
     "A051903",

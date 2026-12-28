@@ -1,7 +1,11 @@
 {
   "description": "Primes with primitive root 32.",
   "id": "A019358",
-  "mentions": [],
+  "mentions": [
+    "A001122",
+    "A005596",
+    "A307628"
+  ],
   "tags": [
     "easy",
     "nonn"

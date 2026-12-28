@@ -1,5 +1,5 @@
 {
-  "description": "a(n) = a([n/2]) + a([n/3]) + a([n/5]).",
+  "description": "a(n) = a(floor(n/2)) + a(floor(n/3)) + a(floor(n/5)), with a(0) = 1.",
   "id": "A165704",
   "mentions": [
     "A007731",
@@ -10,6 +10,7 @@
     "A165706"
   ],
   "tags": [
+    "easy",
     "nonn"
   ],
   "terms": {

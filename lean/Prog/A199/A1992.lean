@@ -23,6 +23,7 @@ import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
+import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C031
@@ -78,8 +79,7 @@ import Seq.Opaque.C015
 import Seq.Opaque.C017
 import Seq.Opaque.C019
 import Seq.Opaque.C020
-import Seq.Opaque.C021
-import Seq.Opaque.C024
+import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
@@ -217,6 +217,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A199202.P7744937994830038301
+
+/-! ## A199202.P2112208018820348354
+
+`A224985(A089243(n+1))`
+-/
+
+namespace A199202.P2112208018820348354
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A224985 (A089243 (n + 1)).toNat
+
+end
+
+end A199202.P2112208018820348354
 
 /-!
 # A199204: Irregular triangle read by rows: the n-th row being a probability distribution based on n!.
@@ -5795,21 +5810,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A199231.P10721218891909532645
-
-/-! ## A199231.P6863648241255002664
-
-`A350395(A025591(A054925(n)+n+1))`
--/
-
-namespace A199231.P6863648241255002664
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A350395 (A025591 (A054925 n + (n + 1 : ℤ)).toNat).toNat
-
-end
-
-end A199231.P6863648241255002664
 
 /-!
 # A199232: Number of nX3 0..2 arrays with values 0..2 introduced in row major order, the number of instances of each value within one of each other, and every element equal to at least one horizontal or vertical neighbor.

@@ -1,0 +1,27 @@
+{
+  "description": "Expansion of g.f. Phi^7*F, where Phi = g.f. for A028930 and F = g.f. for A028959.",
+  "id": "A401474",
+  "mentions": [
+    "A028930",
+    "A028959",
+    "A328527",
+    "A328528",
+    "A328529",
+    "A328530",
+    "A328531",
+    "A328532",
+    "A328533",
+    "A328534",
+    "A328535",
+    "A328536",
+    "A401430"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 33,
+    "source": "joeis"
+  }
+}

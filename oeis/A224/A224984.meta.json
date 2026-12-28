@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that (14^n + 13^n)/27 is prime.",
+  "description": "Numbers k such that (14^k + 13^k)/27 is prime.",
   "id": "A224984",
   "mentions": [
     "A057180",

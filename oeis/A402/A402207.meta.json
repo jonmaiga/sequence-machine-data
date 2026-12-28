@@ -1,0 +1,21 @@
+{
+  "description": "a(n) = 4*sigma(n) - n*tau(n).",
+  "id": "A402207",
+  "mentions": [
+    "A000005",
+    "A000203",
+    "A001599",
+    "A001600",
+    "A038040"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "sign"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 64,
+    "source": "joeis"
+  }
+}

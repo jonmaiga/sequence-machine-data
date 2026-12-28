@@ -2,7 +2,19 @@
   "description": "T(n,k)=Number of zero-sum -k..k arrays of n elements with adjacent element differences also in -k..k.",
   "id": "A202252",
   "mentions": [
-    "A136029"
+    "A136029",
+    "A201042",
+    "A202246",
+    "A202247",
+    "A202248",
+    "A202249",
+    "A202250",
+    "A202251",
+    "A202253",
+    "A202254",
+    "A202255",
+    "A202256",
+    "A202257"
   ],
   "tags": [
     "nonn",

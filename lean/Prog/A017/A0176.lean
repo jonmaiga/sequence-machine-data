@@ -15,8 +15,8 @@ import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
+import Seq.B000.C019
 import Seq.B000.C020
-import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
@@ -26,12 +26,10 @@ import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C031
-import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C038
-import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C044
 import Seq.B000.C045
@@ -55,7 +53,7 @@ import Seq.B002.C005
 import Seq.B002.C007
 import Seq.B002.C008
 import Seq.B003.C000
-import Seq.B003.C002
+import Seq.B003.C003
 import Seq.B003.C004
 import Seq.B003.C005
 import Seq.B004.C000
@@ -79,7 +77,6 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
-import Seq.Opaque.C008
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C013
@@ -91,7 +88,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -18308,30 +18304,30 @@ theorem P15419323084430854487.correct : P15419323084430854487.Spec := by
 
 end A017647
 
-/-! ## A017647.P4070981401052026636
+/-! ## A017647.P1449114147578266748
 
-`A016959(2*n+1)*A016960(2*n+1)`
+`A016962(2*n+1)*A017641(n)`
 -/
 
-namespace A017647.P4070981401052026636
+namespace A017647.P1449114147578266748
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A016959 (2 * n + 1) * A016960 (2 * n + 1)
+  A016962 (2 * n + 1) * A017641 n
 
 end
 
-end A017647.P4070981401052026636
+end A017647.P1449114147578266748
 
 namespace A017647
 
-/-- `A016959(2*n+1)*A016960(2*n+1)` -/
-def P4070981401052026636.Spec : Prop :=
-  ∀ n, P4070981401052026636.a n = A017647 n
+/-- `A016962(2*n+1)*A017641(n)` -/
+def P1449114147578266748.Spec : Prop :=
+  ∀ n, P1449114147578266748.a n = A017647 n
 
 /-- Found by the tactic `unfold_references`. -/
-theorem P4070981401052026636.correct : P4070981401052026636.Spec := by
-  sequence_tactic Tactics.unfold_references [A017647] [A017647.P4070981401052026636.a, A017647.P15512805353568125059.a] [A016959, A016959.P14858127207788600241.a, A016960, A016960.P14442042451729592915.a] {features := []}
+theorem P1449114147578266748.correct : P1449114147578266748.Spec := by
+  sequence_tactic Tactics.unfold_references [A017647] [A017647.P1449114147578266748.a, A017647.P15512805353568125059.a] [A016962, A016962.P16474642828663356160.a, A017641, A017641.P7179824184075428685.a] {features := []}
 
 end A017647
 
@@ -25570,6 +25566,29 @@ def P5426659771206833862.Spec : Prop :=
 
 end A017670
 
+/-! ## A017670.P5422898599634041838
+
+`(n+1)^A103585(3^n)`
+-/
+
+namespace A017670.P5422898599634041838
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (n + 1 : ℚ) ^ (A103585 (3 ^ n) : ℤ)
+
+end
+
+end A017670.P5422898599634041838
+
+namespace A017670
+
+/-- `(n+1)^A103585(3^n)` -/
+def P5422898599634041838.Spec : Prop :=
+  ∀ n, P5422898599634041838.a n = (A017670 (n + 1) : ℚ)
+
+end A017670
+
 /-! ## A017670.P746701568079578415
 
 `(n+1)^A106049(3^n)`
@@ -26317,29 +26336,6 @@ def P15418228656228494307.Spec : Prop :=
 
 end A017679
 
-/-! ## A017679.P13102490576808475651
-
-`A013956(n+1)/A358105(A339320(n+1))`
--/
-
-namespace A017679.P13102490576808475651
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A013956 (n + 1) : ℚ) / (A358105 (A339320 (n + 1)).toNat : ℚ)
-
-end
-
-end A017679.P13102490576808475651
-
-namespace A017679
-
-/-- `A013956(n+1)/A358105(A339320(n+1))` -/
-def P13102490576808475651.Spec : Prop :=
-  ∀ n, P13102490576808475651.a n = (A017679 (n + 1) : ℚ)
-
-end A017679
-
 /-!
 # A017680: Denominator of sum of -8th powers of divisors of n.
 
@@ -26805,27 +26801,6 @@ end
 
 end A017687.P14832954083307093275
 
-/-! ## A017687.P13330538728000068135
-
-`∑{d}[n+1, #^12]/A318809(lcm(1-(4/2+n), ∏{p}[n+1, #²]))`
--/
-
-namespace A017687.P13330538728000068135
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ((∑ d ∈ Nat.divisors (f1 n), d ^ 12 : ℕ) : ℚ) / (A318809 (Int.lcm (SequenceMachineLib.roundAway (1 - ((4 : ℚ) / 2 + (n : ℚ)))) ((∏ p ∈ Nat.primeFactors (f2 n), p ^ 2 : ℕ) : ℤ)) : ℚ)
-
-end
-
-end A017687.P13330538728000068135
-
 /-! ## A017687.P18099633351027818929
 
 `∑{d}[n+1, #^12]/A046951(A051295(n))`
@@ -26945,21 +26920,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A017689.P9567234968842584309
-
-/-! ## A017689.P1810870584963772960
-
-`A013961(n+1)/A157383(A350010(n+1))`
--/
-
-namespace A017689.P1810870584963772960
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A013961 (n + 1) : ℚ) / (A157383 (A350010 (n + 1)).toNat : ℚ)
-
-end
-
-end A017689.P1810870584963772960
 
 /-!
 # A017690: Denominator of sum of -13th powers of divisors of n.
@@ -27108,21 +27068,6 @@ end
 
 end A017691.P2607471259166922481
 
-/-! ## A017691.P3782330312945248046
-
-`A013962(n+1)/A111616(A133900(n+1))`
--/
-
-namespace A017691.P3782330312945248046
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A013962 (n + 1) : ℚ) / (A111616 (A133900 (n + 1)).toNat : ℚ)
-
-end
-
-end A017691.P3782330312945248046
-
 /-! ## A017691.P9003440493426203138
 
 `A013962(n+1)/A329314(A001037(n+1))`
@@ -27235,27 +27180,6 @@ end
 end A017692.P16986498203823569366
 
 /-!
-# A017693: Numerator of sum of -15th powers of divisors of n.
-
-The programs for A017693, there is no canonical definition to state claims against.
--/
-
-/-! ## A017693.P16815800655213006452
-
-`A013963(n+1)/A191525(A111297(n))`
--/
-
-namespace A017693.P16815800655213006452
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A013963 (n + 1) : ℚ) / (A191525 (A111297 n).toNat : ℚ)
-
-end
-
-end A017693.P16815800655213006452
-
-/-!
 # A017694: Denominator of sum of -15th powers of divisors of n.
 
 The programs for A017694, there is no canonical definition to state claims against.
@@ -27327,24 +27251,6 @@ end A017694.P18283025701922947748
 The programs for A017695, there is no canonical definition to state claims against.
 -/
 
-/-! ## A017695.P13404243087043060141
-
-`record[A351314(n+1)/A111616(n+1)]`
--/
-
-namespace A017695.P13404243087043060141
-noncomputable section
-
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A351314 (n + 1) : ℚ) / (A111616 (n + 1) : ℚ)
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A017695.P13404243087043060141
-
 /-! ## A017695.P17739188297568981779
 
 `A013964(n+1)/A051903(A237930(n))`
@@ -27359,27 +27265,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A017695.P17739188297568981779
-
-/-! ## A017695.P644163835731840994
-
-`∑{d}[n+1, #^16]/A318809(lcm(1-(4/2+n), ∏{p}[n+1, #²]))`
--/
-
-namespace A017695.P644163835731840994
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ((∑ d ∈ Nat.divisors (f1 n), d ^ 16 : ℕ) : ℚ) / (A318809 (Int.lcm (SequenceMachineLib.roundAway (1 - ((4 : ℚ) / 2 + (n : ℚ)))) ((∏ p ∈ Nat.primeFactors (f2 n), p ^ 2 : ℕ) : ℤ)) : ℚ)
-
-end
-
-end A017695.P644163835731840994
 
 /-! ## A017695.P9612438579781779692
 

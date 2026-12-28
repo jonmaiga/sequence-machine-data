@@ -1,0 +1,19 @@
+{
+  "description": "Numbers k such that every invertible residue modulo k, except 1, has a positive power congruent to k-1 modulo k.",
+  "id": "A402033",
+  "mentions": [
+    "A002322",
+    "A019434",
+    "A033948"
+  ],
+  "tags": [
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 13,
+    "source": "oeis-entry"
+  }
+}

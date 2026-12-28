@@ -1,0 +1,23 @@
+{
+  "description": "a(n) is the least positive integer having exactly n unordered factorizations into squarefree integers greater than 1.",
+  "id": "A402360",
+  "mentions": [
+    "A000110",
+    "A001222",
+    "A002110",
+    "A025487",
+    "A050320",
+    "A050325",
+    "A330973",
+    "A402361"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 31,
+    "source": "oeis-bfile"
+  }
+}

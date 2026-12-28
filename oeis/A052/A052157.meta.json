@@ -1,7 +1,14 @@
 {
   "description": "Least positive integer r such that there exists an integer s, 0 <= s < r gcd(r-i, s-j) > 1 for all integers i, j with 0 <= i, j < n.",
   "id": "A052157",
-  "mentions": [],
+  "mentions": [
+    "A325602",
+    "A325603",
+    "A325604",
+    "A325605",
+    "A325606",
+    "A325607"
+  ],
   "tags": [
     "formulas",
     "more",
@@ -10,7 +17,7 @@
   ],
   "terms": {
     "offset": 1,
-    "size": 4,
+    "size": 5,
     "source": "oeis-entry"
   }
 }

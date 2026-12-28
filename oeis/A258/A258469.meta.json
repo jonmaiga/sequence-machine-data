@@ -1,5 +1,5 @@
 {
-  "description": "Numbers m such that A062234(m) != A062234(m+1).",
+  "description": "Indices of terms belonging to runs of length 1 in A062234.",
   "id": "A258469",
   "mentions": [
     "A062234",

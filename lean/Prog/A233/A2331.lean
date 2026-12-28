@@ -8,14 +8,13 @@ import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C007
 import Seq.B000.C008
-import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C019
-import Seq.B000.C022
 import Seq.B000.C023
+import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
@@ -24,7 +23,6 @@ import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C037
 import Seq.B000.C038
-import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C050
 import Seq.B000.C053
@@ -42,7 +40,6 @@ import Seq.B002.C003
 import Seq.B002.C005
 import Seq.B002.C006
 import Seq.B003.C001
-import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C004
 import Seq.B004.C000
@@ -62,7 +59,6 @@ import Seq.Opaque.C001
 import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
-import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
@@ -72,11 +68,10 @@ import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
+import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C019
-import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Tactics.Generated.keepers_merged
 import Tactics.generating_function
@@ -233,7 +228,7 @@ end A233105.P10926437173040527841
 /-!
 # A233106: Number of n X 1 0..5 arrays with no element x(i,j) adjacent to value 5-x(i,j) horizontally or vertically, top left element zero, and 1 appearing before 2 3 and 4, and 2 appearing before 3 in row major order.
 
-The programs for A233106, the canonical program `A233106.P12902737924150097618` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A233106 has offset 1).
+The programs for A233106, the canonical program `A233106.P12902737924150097618` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A233106 has offset 1).
 
 The definition of A233106 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 142 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -288,7 +283,7 @@ end A233106
 
 `(75+10*3^(n+1)+3*5^(n+1))/120`
 
-The canonical program, it is in `Seq.B000.C037`.
+The canonical program, it is in `Seq.B000.C038`.
 -/
 
 namespace A233106
@@ -1116,6 +1111,51 @@ end
 
 end A233123.P5993502787218221794
 
+/-! ## A233123.P11366649120106821185
+
+`A000302(n)*A007051(n)`
+-/
+
+namespace A233123.P11366649120106821185
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000302 n * A007051 n
+
+end
+
+end A233123.P11366649120106821185
+
+/-! ## A233123.P8352342983467013318
+
+`A081294(n)*A103457(n)`
+-/
+
+namespace A233123.P8352342983467013318
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A081294 n * A103457 n
+
+end
+
+end A233123.P8352342983467013318
+
+/-! ## A233123.P17034840057665609918
+
+`A107906(n)*A167205(n)`
+-/
+
+namespace A233123.P17034840057665609918
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A107906 n * A167205 n
+
+end
+
+end A233123.P17034840057665609918
+
 /-! ## A233123.P14264319173592221599
 
 `lcm(A007051(n), A107906(n))`
@@ -1852,35 +1892,35 @@ end
 
 end A233136.P15093798544846893097
 
-/-! ## A233136.P17644771055346387902
+/-! ## A233136.P14981079675124356757
 
-`A025142(A306323(n+1)*A324842(2*(n+1)))`
+`A245511(A247381(n+1))`
 -/
 
-namespace A233136.P17644771055346387902
+namespace A233136.P14981079675124356757
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A025142 (A306323 (n + 1) * A324842 (2 * (n + 1))).toNat
+  A245511 (A247381 (n + 1)).toNat
 
 end
 
-end A233136.P17644771055346387902
+end A233136.P14981079675124356757
 
-/-! ## A233136.P17387708617565339221
+/-! ## A233136.P15095430160572549932
 
-`A246127(A237354(n+5)*A361666(n+1))`
+`A245225(A059985(n+1))`
 -/
 
-namespace A233136.P17387708617565339221
+namespace A233136.P15095430160572549932
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A246127 (A237354 (n + 5) * A361666 (n + 1)).toNat
+  A245225 (A059985 (n + 1)).toNat
 
 end
 
-end A233136.P17387708617565339221
+end A233136.P15095430160572549932
 
 /-!
 # A233137: Reversed shortest (x+1,2x)-code of n.
@@ -2029,7 +2069,7 @@ end A233138.P9775674876136722662
 /-!
 # A233139: Number of tilings of a 4 X n rectangle using T and Z tetrominoes.
 
-The programs for A233139, the canonical program `A233139.P12112664299954791325` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A233139 has offset 0).
+The programs for A233139, the canonical program `A233139.P12112664299954791325` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A233139 has offset 0).
 
 The definition of A233139 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2065,7 +2105,7 @@ end A233139
 
 `2*a(n-1)+a(n-3)+2*a(n-4)` with `a(0)=1, a(1)=0, a(2)=0, a(3)=0`
 
-The canonical program, it is in `Seq.B000.C037`.
+The canonical program, it is in `Seq.B000.C038`.
 -/
 
 namespace A233139
@@ -2104,29 +2144,6 @@ def P6063794543733605951.Spec : Prop :=
 /-- Found by the tactic `keepers_merged`. -/
 theorem P6063794543733605951.correct : P6063794543733605951.Spec := by
   sequence_tactic Tactics.keepers_merged [A233139] [A233139.P6063794543733605951.a, A233139.P12112664299954791325.a] []
-
-end A233139
-
-/-! ## A233139.P3817078538070060108
-
-`A195109(round(2^n/5)+1)-n`
--/
-
-namespace A233139.P3817078538070060108
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A195109 (SequenceMachineLib.roundAway ((2 ^ n : ℚ) / 5) + 1).toNat - (n : ℤ)
-
-end
-
-end A233139.P3817078538070060108
-
-namespace A233139
-
-/-- `A195109(round(2^n/5)+1)-n` -/
-def P3817078538070060108.Spec : Prop :=
-  ∀ n, P3817078538070060108.a n = A233139 n
 
 end A233139
 
@@ -2820,7 +2837,7 @@ end A233155.P3749308032670777101
 /-!
 # A233156: Number of 3 X n 0..2 arrays with no element x(i,j) adjacent to value 2-x(i,j) horizontally or antidiagonally.
 
-The programs for A233156, the canonical program `A233156.P5749543198967936971` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A233156 has offset 1).
+The programs for A233156, the canonical program `A233156.P5749543198967936971` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A233156 has offset 1).
 
 The definition of A233156 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 150 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2829,7 +2846,7 @@ The definition of A233156 is `conjectured`: the Lean definition is a formula tha
 
 `ogf((27-39x+6x^2-24x^3)/(1-5x+2x^2))`
 
-The canonical program, it is in `Seq.B000.C037`.
+The canonical program, it is in `Seq.B000.C038`.
 -/
 
 namespace A233156
@@ -2993,7 +3010,7 @@ end A233161.P5299720149265242599
 /-!
 # A233162: Number of n X 1 0..7 arrays with no element x(i,j) adjacent to itself or value 7-x(i,j) horizontally, diagonally, antidiagonally or vertically, top left element zero, and 1 appearing before 2 3 4 5 and 6, 2 appearing before 3 4 and 5, and 3 appearing before 4 in row major order (unlabeled 8-colorings with no clashing color pairs).
 
-The programs for A233162, the canonical program `A233162.P8274408616495409963` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A233162 has offset 1).
+The programs for A233162, the canonical program `A233162.P8274408616495409963` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A233162 has offset 1).
 
 The definition of A233162 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 131 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3029,7 +3046,7 @@ end A233162
 
 `12*a(n-1)-44*a(n-2)+48*a(n-3)` with `a(0)=1, a(1)=1, a(2)=3, a(3)=11`
 
-The canonical program, it is in `Seq.B000.C037`.
+The canonical program, it is in `Seq.B000.C038`.
 -/
 
 namespace A233162
@@ -4173,7 +4190,7 @@ end A233189.P8205505074802886752
 /-!
 # A233191: Number of tilings of a 4 X n rectangle using L and T tetrominoes.
 
-The programs for A233191, the canonical program `A233191.P13020868033604333870` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A233191 has offset 0).
+The programs for A233191, the canonical program `A233191.P13020868033604333870` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A233191 has offset 0).
 
 The definition of A233191 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4182,7 +4199,7 @@ The definition of A233191 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1-2x^2-x^4-2x^6)/(1-4x^2-4x^3-5x^4+8x^5-4x^6-12x^7+18x^8+8x^9+8x^12))`
 
-The canonical program, it is in `Seq.B000.C037`.
+The canonical program, it is in `Seq.B000.C038`.
 -/
 
 namespace A233191

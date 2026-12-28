@@ -10,21 +10,22 @@ import Seq.B000.C006
 import Seq.B000.C007
 import Seq.B000.C010
 import Seq.B000.C011
-import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C023
-import Seq.B000.C026
-import Seq.B000.C028
+import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B000.C032
+import Seq.B000.C034
 import Seq.B000.C036
-import Seq.B000.C039
+import Seq.B000.C037
 import Seq.B000.C040
+import Seq.B000.C041
 import Seq.B000.C045
-import Seq.B000.C046
+import Seq.B000.C047
+import Seq.B000.C049
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
@@ -37,13 +38,15 @@ import Seq.B002.C001
 import Seq.B002.C003
 import Seq.B002.C005
 import Seq.B003.C000
+import Seq.B003.C005
+import Seq.B004.C000
+import Seq.B006.C000
 import Seq.B008.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
-import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
@@ -2184,20 +2187,20 @@ end
 
 end A223853.P10862539657842263758
 
-/-! ## A223853.P14452529887074419242
+/-! ## A223853.P13856667337657615139
 
-`A108955(2^(n+1))+1-A036378(n+1)`
+`A078083(A200661(n+2))`
 -/
 
-namespace A223853.P14452529887074419242
+namespace A223853.P13856667337657615139
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A108955 (2 ^ (n + 1)) + 1 - A036378 (n + 1)
+  A078083 (A200661 (n + 2)).toNat
 
 end
 
-end A223853.P14452529887074419242
+end A223853.P13856667337657615139
 
 /-!
 # A223858: Number of n X n 0..3 arrays with rows and antidiagonals unimodal and columns nondecreasing.
@@ -3194,6 +3197,21 @@ end
 
 end A223885.P17965766850151447641
 
+/-! ## A223885.P10080612723938647611
+
+`A004151(A223892(n+1))`
+-/
+
+namespace A223885.P10080612723938647611
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004151 (A223892 (n + 1)).toNat
+
+end
+
+end A223885.P10080612723938647611
+
 /-!
 # A223887: Number of 4-colored labeled graphs on n vertices.
 
@@ -3747,6 +3765,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A223897.P2540150621583568180
+
+/-! ## A223897.P7310822583206860094
+
+`A356989(A358990(n)+1)`
+-/
+
+namespace A223897.P7310822583206860094
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A356989 (A358990 n + 1).toNat
+
+end
+
+end A223897.P7310822583206860094
 
 /-!
 # A223898: E.g.f.: A(x) = Sum_{n>=0} (-log(1 - sin(n*x)))^n/n!.

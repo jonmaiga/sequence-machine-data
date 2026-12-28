@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that the central point of the square n x n lattice sees the maximal number of points.",
+  "description": "Numbers k such that the central point of the square k X k lattice sees the maximum number of points.",
   "id": "A141226",
   "mentions": [
     "A141225",

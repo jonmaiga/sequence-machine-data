@@ -1,0 +1,25 @@
+{
+  "description": "Continued fraction expansion of Sum_{k>=0} 1/2^Fibonacci(2*k) (A403130).",
+  "id": "A402755",
+  "mentions": [
+    "A000045",
+    "A001511",
+    "A001519",
+    "A001906",
+    "A014577",
+    "A157196",
+    "A336810",
+    "A387398",
+    "A403130"
+  ],
+  "tags": [
+    "cofr",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 80,
+    "source": "joeis"
+  }
+}

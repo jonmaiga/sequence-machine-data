@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of 1's in an n X n {0,1} Toeplitz matrix with property that no four 1's form a square with sides parallel to the edges of the matrix.",
+  "description": "Maximum number of 1's in an n X n {0,1} Toeplitz matrix with property that no four 1's form a square with sides parallel to the edges of the matrix.",
   "id": "A269745",
   "mentions": [
     "A003002",

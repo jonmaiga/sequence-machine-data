@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that n!3 - 3^6 is prime.",
+  "description": "Numbers k such that k!3 - 3^6 is prime.",
   "id": "A247466",
   "mentions": [
     "A007661",

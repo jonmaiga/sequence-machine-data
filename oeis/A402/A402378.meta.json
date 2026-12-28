@@ -1,0 +1,22 @@
+{
+  "description": "Number of permutations of {1..n} such that all primes are in nonprime positions.",
+  "id": "A402378",
+  "mentions": [
+    "A000142",
+    "A000720",
+    "A062298",
+    "A401790",
+    "A401831",
+    "A401847"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 24,
+    "source": "oeis-bfile"
+  }
+}

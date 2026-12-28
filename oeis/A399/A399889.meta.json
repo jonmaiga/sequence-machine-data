@@ -1,0 +1,19 @@
+{
+  "description": "Number of permutations of {1..n} whose fixed points are exactly the prime numbers.",
+  "id": "A399889",
+  "mentions": [
+    "A000166",
+    "A000720",
+    "A062298",
+    "A247978"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 31,
+    "source": "joeis"
+  }
+}

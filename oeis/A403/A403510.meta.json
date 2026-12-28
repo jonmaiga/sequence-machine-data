@@ -1,0 +1,22 @@
+{
+  "description": "Number of sporadic dissections of a triangle into n similar copies of itself.",
+  "id": "A403510",
+  "mentions": [
+    "A299705",
+    "A399765",
+    "A399770",
+    "A399999",
+    "A400510",
+    "A400511"
+  ],
+  "tags": [
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 3,
+    "size": 9,
+    "source": "oeis-entry"
+  }
+}

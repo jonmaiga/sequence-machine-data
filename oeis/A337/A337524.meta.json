@@ -3,15 +3,18 @@
   "id": "A337524",
   "mentions": [
     "A000005",
-    "A066446"
+    "A063647",
+    "A066446",
+    "A394997"
   ],
   "tags": [
     "easy",
+    "formulas",
     "nonn"
   ],
   "terms": {
     "offset": 1,
     "size": 76,
-    "source": "joeis"
+    "source": "oeis-bfile"
   }
 }

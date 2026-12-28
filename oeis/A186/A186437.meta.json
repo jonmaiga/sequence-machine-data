@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of squarings in an evaluation scheme for x^n achieving the minimal number of operations.",
+  "description": "Maximum number of squarings in an evaluation scheme for x^n achieving the minimum number of operations.",
   "id": "A186437",
   "mentions": [
     "A003313"

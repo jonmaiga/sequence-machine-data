@@ -10,39 +10,43 @@ import Seq.B000.C008
 import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
+import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
+import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
+import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C024
 import Seq.B000.C028
+import Seq.B000.C029
 import Seq.B000.C032
 import Seq.B000.C033
-import Seq.B000.C034
+import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
+import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C047
-import Seq.B000.C048
+import Seq.B000.C049
 import Seq.B000.C050
 import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
-import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
+import Seq.B001.C010
 import Seq.B001.C011
-import Seq.B001.C012
 import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
@@ -52,12 +56,10 @@ import Seq.B002.C006
 import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C001
-import Seq.B003.C003
+import Seq.B003.C004
 import Seq.B004.C000
 import Seq.B004.C001
-import Seq.B004.C002
 import Seq.B004.C003
-import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B006.C000
 import Seq.B006.C001
@@ -88,7 +90,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 /-!
@@ -111,6 +112,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A357300.P8908827998832092870
+
+/-! ## A357300.P8240720770556333801
+
+`A355592(A100793(n))`
+-/
+
+namespace A357300.P8240720770556333801
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A355592 (A100793 n).toNat
+
+end
+
+end A357300.P8240720770556333801
 
 /-!
 # A357301: a(n) is the number of distinct radii of circles passing through at least three points in a square grid of n X n points.
@@ -409,7 +425,7 @@ end
 end A357309.P17722855829199621262
 
 /-!
-# A357310: a(n) is the number of j in the range 1 <= j <= n with the same maximal exponent in prime factorization as n.
+# A357310: a(n) is the number of j in the range 1 <= j <= n with the same maximum exponent in their prime factorization as n.
 
 The programs for A357310, there is no canonical definition to state claims against.
 -/
@@ -1263,23 +1279,20 @@ end A357336.P10412019039428180725
 The programs for A357337, there is no canonical definition to state claims against.
 -/
 
-/-! ## A357337.P15029234739701412743
+/-! ## A357337.P4734342516945007334
 
-`A352129(Δ[n^3]-n)`
+`A220496(A192816(n))`
 -/
 
-namespace A357337.P15029234739701412743
+namespace A357337.P4734342516945007334
 noncomputable section
 
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n ^ 3
-
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A352129 ((f1 (n + 1) : ℤ) - (f1 n : ℤ) - (n : ℤ)).toNat
+  A220496 (A192816 n).toNat
 
 end
 
-end A357337.P15029234739701412743
+end A357337.P4734342516945007334
 
 /-!
 # A357338: E.g.f. satisfies A(x) = log(1 + x) * exp(3 * A(x)).
@@ -1415,27 +1428,6 @@ end
 end A357344.P18098863678165537947
 
 /-!
-# A357345: E.g.f. satisfies A(x) = -log(1 - x * exp(A(x))) * exp(3 * A(x)).
-
-The programs for A357345, there is no canonical definition to state claims against.
--/
-
-/-! ## A357345.P15391074225354649200
-
-`A371737(A000142(n))+A357348(n)`
--/
-
-namespace A357345.P15391074225354649200
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A371737 (A000142 n).toNat + A357348 n
-
-end
-
-end A357345.P15391074225354649200
-
-/-!
 # A357346: E.g.f. satisfies A(x) = (exp(x * exp(A(x))) - 1) * exp(A(x)).
 
 The programs for A357346, there is no canonical definition to state claims against.
@@ -1500,27 +1492,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A357348.P9856804914090766057
-
-/-!
-# A357349: E.g.f. satisfies A(x) = log(1 + x * exp(A(x))) * exp(A(x)).
-
-The programs for A357349, there is no canonical definition to state claims against.
--/
-
-/-! ## A357349.P8396074016298126997
-
-`A345912(a(n-1))` with `a(0)=0, a(1)=1, a(2)=3`
--/
-
-namespace A357349.P8396074016298126997
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0, 1, 3] fun n a =>
-  A345912 (a (n - 1)).toNat
-
-end
-
-end A357349.P8396074016298126997
 
 /-!
 # A357350: E.g.f. satisfies A(x) = log(1 + x * exp(A(x))) * exp(2 * A(x)).
@@ -1588,21 +1559,6 @@ end
 
 end A357352.P16866755008558894013
 
-/-! ## A357352.P4080802618267670597
-
-`(A327320(n+1)%2)^n+A307598(n)`
--/
-
-namespace A357352.P4080802618267670597
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A327320 (n + 1)) 2 ^ n + A307598 n
-
-end
-
-end A357352.P4080802618267670597
-
 /-! ## A357352.P7139588984194655916
 
 `A307598(n)+A063524(A166350(n+1))`
@@ -1647,6 +1603,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A357352.P1121814282063826879
+
+/-! ## A357352.P1033395861129197702
+
+`A339376(A339417(A339441(n))+n)`
+-/
+
+namespace A357352.P1033395861129197702
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A339376 (A339417 (A339441 n).toNat + (n : ℤ)).toNat
+
+end
+
+end A357352.P1033395861129197702
 
 /-!
 # A357354: Number of partitions of n into distinct positive squares such that the number of parts is a square.
@@ -1714,24 +1685,20 @@ end
 
 end A357354.P12919501003136563641
 
-/-! ## A357354.P4367501452953496421
+/-! ## A357354.P10501067323781239062
 
-`A379678(2*n+1)+char[1]`
+`and(A125952(n), A240025(n))`
 -/
 
-namespace A357354.P4367501452953496421
+namespace A357354.P10501067323781239062
 noncomputable section
 
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1
-
-open Classical in
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A379678 (2 * n + 1) + ((if ∃ j, f1 j = n then 1 else 0 : ℕ) : ℤ)
+  Int.land (A125952 n) (A240025 n)
 
 end
 
-end A357354.P4367501452953496421
+end A357354.P10501067323781239062
 
 /-!
 # A357355: Number of nonempty subsets of {1..n} whose elements have an odd average.
@@ -2637,21 +2604,6 @@ end A357372
 The programs for A357374, there is no canonical definition to state claims against.
 -/
 
-/-! ## A357374.P180125263542505530
-
-`A333381(A353318(n+3)*A353337(n+1))`
--/
-
-namespace A357374.P180125263542505530
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A333381 (A353318 (n + 3) * A353337 (n + 1)).toNat
-
-end
-
-end A357374.P180125263542505530
-
 /-! ## A357374.P16975812017539604641
 
 `A007376(A353337(n+1)^A209566(n+1))`
@@ -2682,56 +2634,26 @@ end
 
 end A357374.P7169426172443276373
 
-/-! ## A357374.P11961825479490147503
+/-! ## A357374.P725830686350134707
 
-`A373832(lcm(A001222(2*(n+1)), A103585(3*n+2)))`
+`A381886(A112623(n+1))`
 -/
 
-namespace A357374.P11961825479490147503
+namespace A357374.P725830686350134707
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A373832 (Int.lcm (A001222 (2 * (n + 1))) (A103585 (3 * n + 2)))
+  A381886 (A112623 (n + 1)).toNat
 
 end
 
-end A357374.P11961825479490147503
-
-/-! ## A357374.P1710357926204485148
-
-`ceil(A329484(n+1)/A135580(2*n+3))`
--/
-
-namespace A357374.P1710357926204485148
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈(A329484 (n + 1) : ℚ) / (A135580 (2 * n + 3) : ℚ)⌉
-
-end
-
-end A357374.P1710357926204485148
+end A357374.P725830686350134707
 
 /-!
 # A357375: Number of ordered factorizations of n into numbers > 1 with an even number of distinct prime divisors.
 
 The programs for A357375, there is no canonical definition to state claims against.
 -/
-
-/-! ## A357375.P14025135557692759742
-
-`A374247(1+n)+A339661(n+1)`
--/
-
-namespace A357375.P14025135557692759742
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A374247 (1 + n) + A339661 (n + 1)
-
-end
-
-end A357375.P14025135557692759742
 
 /-! ## A357375.P7463705357724260014
 
@@ -3709,20 +3631,20 @@ end
 
 end A357397.P12657667457913479358
 
-/-! ## A357397.P13988023122330534631
+/-! ## A357397.P5212225802927430585
 
-`A347662(A305577(n))`
+`A347046(A169631(n+1))`
 -/
 
-namespace A357397.P13988023122330534631
+namespace A357397.P5212225802927430585
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A347662 (A305577 n).toNat
+  A347046 (A169631 (n + 1)).toNat
 
 end
 
-end A357397.P13988023122330534631
+end A357397.P5212225802927430585
 
 /-!
 # A357398: a(n) = coefficient of x^n/n!, n >= 0, in A(x) such that: 0 = Sum_{n>=1} exp(-n^2*x) * (exp(n*x) - A(x))^n.

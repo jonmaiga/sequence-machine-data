@@ -1,5 +1,5 @@
 {
-  "description": "Kobon triangles: maximal number of nonoverlapping triangles that can be formed from n lines drawn in the plane.",
+  "description": "Kobon triangles: maximum number of nonoverlapping triangles that can be formed from n lines drawn in the plane.",
   "id": "A006066",
   "mentions": [
     "A005130",
@@ -16,7 +16,7 @@
   ],
   "terms": {
     "offset": 1,
-    "size": 10,
+    "size": 15,
     "source": "oeis-entry"
   }
 }

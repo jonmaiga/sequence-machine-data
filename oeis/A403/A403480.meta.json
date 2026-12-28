@@ -1,0 +1,17 @@
+{
+  "description": "Number of labeled digraphs with n vertices that are both self-complementary and self-converse.",
+  "id": "A403480",
+  "mentions": [
+    "A403479"
+  ],
+  "tags": [
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 16,
+    "source": "oeis-entry"
+  }
+}

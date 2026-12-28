@@ -18,7 +18,7 @@ import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C019
 import Seq.B000.C021
-import Seq.B000.C022
+import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C027
@@ -26,9 +26,9 @@ import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C033
 import Seq.B000.C034
-import Seq.B000.C037
-import Seq.B000.C040
+import Seq.B000.C038
 import Seq.B000.C041
+import Seq.B000.C042
 import Seq.B000.C047
 import Seq.B000.C050
 import Seq.B001.C000
@@ -63,9 +63,9 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
-import Seq.Opaque.C015
+import Seq.Opaque.C014
 import Seq.Opaque.C016
-import Seq.Opaque.C018
+import Seq.Opaque.C017
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C023
@@ -495,6 +495,27 @@ end
 
 end A201434.P9073727736270011435
 
+/-! ## A201434.P5779627316232227101
+
+`record[A201439(record[A195108(n+1)])]`
+-/
+
+namespace A201434.P5779627316232227101
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A195108 (n + 1)
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A201439 (f2 (SequenceMachineLib.nth (fun j => ∀ l < j, f2 l < f2 j) n)).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+
+end
+
+end A201434.P5779627316232227101
+
 /-! ## A201434.P5175594781634902694
 
 `record[A201439(n+1)/A201453(n+3)]`
@@ -530,27 +551,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A201434.P7344963394949585393
-
-/-! ## A201434.P5779627316232227101
-
-`record[A201439(record[A195108(n+1)])]`
--/
-
-namespace A201434.P5779627316232227101
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A195108 (n + 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A201439 (f2 (SequenceMachineLib.nth (fun j => ∀ l < j, f2 l < f2 j) n)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A201434.P5779627316232227101
 
 /-!
 # A201435: Number of zero-sum -4..4 arrays of n elements with first through fourth differences also in -4..4.
@@ -1460,6 +1460,29 @@ theorem P15060642789857487320.correct : P15060642789857487320.Spec := by
 
 end A201461
 
+/-! ## A201461.P10816606180440011680
+
+`A085478(A130053(n))`
+-/
+
+namespace A201461.P10816606180440011680
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A085478 (A130053 n).toNat
+
+end
+
+end A201461.P10816606180440011680
+
+namespace A201461
+
+/-- `A085478(A130053(n))` -/
+def P10816606180440011680.Spec : Prop :=
+  ∀ n, P10816606180440011680.a n = A201461 n
+
+end A201461
+
 /-! ## A201461.P15108943645261738982
 
 `A165253(A065562(∑[n+1]+1)+1)`
@@ -1483,29 +1506,6 @@ namespace A201461
 /-- `A165253(A065562(∑[n+1]+1)+1)` -/
 def P15108943645261738982.Spec : Prop :=
   ∀ n, P15108943645261738982.a n = A201461 n
-
-end A201461
-
-/-! ## A201461.P10816606180440011680
-
-`A085478(A130053(n))`
--/
-
-namespace A201461.P10816606180440011680
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A085478 (A130053 n).toNat
-
-end
-
-end A201461.P10816606180440011680
-
-namespace A201461
-
-/-- `A085478(A130053(n))` -/
-def P10816606180440011680.Spec : Prop :=
-  ∀ n, P10816606180440011680.a n = A201461 n
 
 end A201461
 
@@ -4308,24 +4308,6 @@ end A201498
 The programs for A201499, there is no canonical definition to state claims against.
 -/
 
-/-! ## A201499.P11926436429562000767
-
-`A201503(∑[4*n]+1)`
--/
-
-namespace A201499.P11926436429562000767
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  4 * n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A201503 (∑ j ∈ Finset.range (n + 1), f1 j + 1)
-
-end
-
-end A201499.P11926436429562000767
-
 /-! ## A201499.P8124053548229468595
 
 `gcd(2, n)*A029895(n+1)`
@@ -4388,4 +4370,22 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A201499.P18162062841647399269
+
+/-! ## A201499.P11926436429562000767
+
+`A201503(∑[4*n]+1)`
+-/
+
+namespace A201499.P11926436429562000767
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  4 * n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A201503 (∑ j ∈ Finset.range (n + 1), f1 j + 1)
+
+end
+
+end A201499.P11926436429562000767
 

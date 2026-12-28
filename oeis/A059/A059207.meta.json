@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that n^6 reversed is a prime.",
+  "description": "Numbers k such that k^6 reversed is a prime.",
   "id": "A059207",
   "mentions": [],
   "tags": [

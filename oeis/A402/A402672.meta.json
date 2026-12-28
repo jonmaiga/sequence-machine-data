@@ -1,0 +1,22 @@
+{
+  "description": "Perfect powers of the form m^k, where m is an exponentially odd number and k >= 2.",
+  "id": "A402672",
+  "mentions": [
+    "A001597",
+    "A008683",
+    "A072777",
+    "A076292",
+    "A268335",
+    "A374458"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 53,
+    "source": "oeis-bfile"
+  }
+}

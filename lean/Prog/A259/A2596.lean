@@ -27,7 +27,6 @@ import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
-import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C032
 import Seq.B000.C037
@@ -71,9 +70,9 @@ import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
+import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
-import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B010.C000
@@ -99,7 +98,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
@@ -987,6 +985,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A259613.P1564492818703921665
+
+/-! ## A259613.P254560829942031132
+
+`A108426(A084849(n))`
+-/
+
+namespace A259613.P254560829942031132
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A108426 (A084849 n).toNat
+
+end
+
+end A259613.P254560829942031132
 
 /-!
 # A259614: Numbers congruent to {17,29} mod 36.
@@ -3381,6 +3394,35 @@ def P1646785147387811794.Spec : Prop :=
 
 end A259626
 
+/-! ## A259626.P4656646182586263912
+
+`record[Δ[A191918(n+1)]]`
+-/
+
+namespace A259626.P4656646182586263912
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A191918 (n + 1)
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f2 (n + 1) - f2 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+
+end
+
+end A259626.P4656646182586263912
+
+namespace A259626
+
+/-- `record[Δ[A191918(n+1)]]` -/
+def P4656646182586263912.Spec : Prop :=
+  ∀ n, P4656646182586263912.a n = A259626 (n + 1)
+
+end A259626
+
 /-!
 # A259627: List of numbers L - 1, L, and L+1, where L = A000032, the Lucas numbers, sorted into increasing order and duplicates removed.
 
@@ -3761,21 +3803,6 @@ end A259632.P1644823194903021002
 The programs for A259634, there is no canonical definition to state claims against.
 -/
 
-/-! ## A259634.P7200401139420903940
-
-`A260130(n+1)/2`
--/
-
-namespace A259634.P7200401139420903940
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A260130 (n + 1) : ℚ) / 2
-
-end
-
-end A259634.P7200401139420903940
-
 /-! ## A259634.P2198241292624752185
 
 `A259642(∑[4*n]+1)`
@@ -3793,21 +3820,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A259634.P2198241292624752185
-
-/-! ## A259634.P3302321255211476506
-
-`A260138(2*n*(n+1)+1)/2`
--/
-
-namespace A259634.P3302321255211476506
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A260138 (2 * n * (n + 1) + 1) : ℚ) / 2
-
-end
-
-end A259634.P3302321255211476506
 
 /-! ## A259634.P325130011228010073
 
@@ -3844,6 +3856,36 @@ def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
 end
 
 end A259634.P17711692084875582495
+
+/-! ## A259634.P7200401139420903940
+
+`A260130(n+1)/2`
+-/
+
+namespace A259634.P7200401139420903940
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A260130 (n + 1) : ℚ) / 2
+
+end
+
+end A259634.P7200401139420903940
+
+/-! ## A259634.P3302321255211476506
+
+`A260138(2*n*(n+1)+1)/2`
+-/
+
+namespace A259634.P3302321255211476506
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A260138 (2 * n * (n + 1) + 1) : ℚ) / 2
+
+end
+
+end A259634.P3302321255211476506
 
 /-!
 # A259635: Number of (n+2) X (1+2) 0..1 arrays with each 3 X 3 subblock having clockwise perimeter pattern 00000000 or 00000001.
@@ -4651,6 +4693,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A259645.P12204149492067595352
+
+/-! ## A259645.P17445881943301270206
+
+`A389572(A342951(n+1))`
+-/
+
+namespace A259645.P17445881943301270206
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A389572 (A342951 (n + 1)).toNat
+
+end
+
+end A259645.P17445881943301270206
 
 /-! ## A259645.P1047853475440061876
 
@@ -6436,21 +6493,6 @@ end A259658.P11048689288515108100
 
 The programs for A259660, there is no canonical definition to state claims against.
 -/
-
-/-! ## A259660.P9317339136204707229
-
-`A056594(A247573(n+2)%A247571(n+2))`
--/
-
-namespace A259660.P9317339136204707229
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A056594 (Int.tmod (A247573 (n + 2)) (A247571 (n + 2))).toNat
-
-end
-
-end A259660.P9317339136204707229
 
 /-! ## A259660.P17674861093027615840
 

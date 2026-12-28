@@ -17,7 +17,7 @@
       ]
     },
     {
-      "a": "N. J. A. Sloane",
+      "a": "Michael De Vlieger",
       "d": "2026-10-19",
       "ix": "C(n, floor(n/2))%3",
       "mt": 272,

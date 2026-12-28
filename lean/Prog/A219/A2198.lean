@@ -3,11 +3,11 @@ import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
+import Seq.B000.C003
 import Seq.B000.C006
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
-import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
@@ -18,23 +18,24 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C025
 import Seq.B000.C026
+import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C034
+import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C038
-import Seq.B000.C039
 import Seq.B000.C040
+import Seq.B000.C041
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C048
-import Seq.B000.C049
+import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -2468,6 +2469,33 @@ theorem P110997184061072061.correct : P110997184061072061.Spec := by
 
 end A219846
 
+/-! ## A219846.P11559493307386000769
+
+`C(n+3, 4)+(n+1)²+2`
+-/
+
+namespace A219846.P11559493307386000769
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Nat.choose (n + 3) 4 + (n + 1) ^ 2 + 2
+
+end
+
+end A219846.P11559493307386000769
+
+namespace A219846
+
+/-- `C(n+3, 4)+(n+1)²+2` -/
+def P11559493307386000769.Spec : Prop :=
+  ∀ n, (P11559493307386000769.a n : ℤ) = A219846 (n + 1)
+
+/-- Found by the tactic `generating_function`. -/
+theorem P11559493307386000769.correct : P11559493307386000769.Spec := by
+  sequence_tactic Tactics.generating_function [A219846] [A219846.P11559493307386000769.a, A219846.P12989938083581417158.a] [] {numerator := [3, -8, 11, -7, 2], denominator := [1, -5, 10, -10, 5, -1], expansion := "canonical", features := ["choose"]}
+
+end A219846
+
 /-! ## A219846.P10939080560719824858
 
 `∑[∑[∑[n]+2%(n+1)]+3]`
@@ -2497,6 +2525,90 @@ namespace A219846
 /-- `∑[∑[∑[n]+2%(n+1)]+3]` -/
 def P10939080560719824858.Spec : Prop :=
   ∀ n, (P10939080560719824858.a n : ℤ) = A219846 (n + 1)
+
+end A219846
+
+/-! ## A219846.P6132234537533455958
+
+`∑[∑[C(n+1, 2)+2]]-(n-1)`
+-/
+
+namespace A219846.P6132234537533455958
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Nat.choose (n + 1) 2 + 2
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f2 j
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ) - ((n : ℤ) - 1)
+
+end
+
+end A219846.P6132234537533455958
+
+namespace A219846
+
+/-- `∑[∑[C(n+1, 2)+2]]-(n-1)` -/
+def P6132234537533455958.Spec : Prop :=
+  ∀ n, P6132234537533455958.a n = A219846 (n + 1)
+
+end A219846
+
+/-! ## A219846.P3789440429528607391
+
+`∑[∑[a(n-1)+n]]-(n-1)` with `a(0)=2`
+-/
+
+namespace A219846.P3789440429528607391
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.rec [2] fun n f2 =>
+  f2 (n - 1) + n
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f2 j
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ) - ((n : ℤ) - 1)
+
+end
+
+end A219846.P3789440429528607391
+
+namespace A219846
+
+/-- `∑[∑[a(n-1)+n]]-(n-1)` -/
+def P3789440429528607391.Spec : Prop :=
+  ∀ n, P3789440429528607391.a n = A219846 (n + 1)
+
+end A219846
+
+/-! ## A219846.P14219568971424890857
+
+`∑[C(n+2, 3)+2*n+1]+2`
+-/
+
+namespace A219846.P14219568971424890857
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Nat.choose (n + 2) 3 + (2 * n + 1)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j + 2
+
+end
+
+end A219846.P14219568971424890857
+
+namespace A219846
+
+/-- `∑[C(n+2, 3)+2*n+1]+2` -/
+def P14219568971424890857.Spec : Prop :=
+  ∀ n, (P14219568971424890857.a n : ℤ) = A219846 (n + 1)
 
 end A219846
 
@@ -3134,42 +3246,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A219863.P15921979123517626247
-
-/-!
-# A219864: Number of ways to write n as p+q with p and 2pq+1 both prime.
-
-The programs for A219864, there is no canonical definition to state claims against.
--/
-
-/-! ## A219864.P2474459144430402094
-
-`A321728(n)%(A061775(n+1)+1)`
--/
-
-namespace A219864.P2474459144430402094
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A321728 n) (A061775 (n + 1) + 1)
-
-end
-
-end A219864.P2474459144430402094
-
-/-! ## A219864.P17137508433602737194
-
-`A321728(n)%A070941(A005408(n))`
--/
-
-namespace A219864.P17137508433602737194
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A321728 n) (A070941 (A005408 n).toNat)
-
-end
-
-end A219864.P17137508433602737194
 
 /-!
 # A219865: First differences of A219795.

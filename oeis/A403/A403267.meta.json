@@ -1,0 +1,18 @@
+{
+  "description": "a(n) is the permanent of an n X n upper Hessenberg-Toeplitz matrix whose first row consists of n, n-1, ..., 1 and whose first column consists of n, n+1, 0, ..., 0.",
+  "id": "A403267",
+  "mentions": [
+    "A000217",
+    "A000290",
+    "A005563",
+    "A008785"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 19,
+    "source": "oeis-entry"
+  }
+}

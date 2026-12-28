@@ -1,8 +1,9 @@
 {
-  "description": "a(n) is the minimal absolute value of the determinant of a nonsingular n X n symmetric Toeplitz matrix having 1 on the main diagonal and all the first n-1 primes off-diagonal.",
+  "description": "a(n) is the minimum absolute value of the determinant of a nonsingular n X n symmetric Toeplitz matrix having 1 on the main diagonal and all the first n-1 primes off-diagonal.",
   "id": "A374343",
   "mentions": [
     "A071078",
+    "A350953",
     "A374067",
     "A374242",
     "A374340",
@@ -17,7 +18,7 @@
   ],
   "terms": {
     "offset": 0,
-    "size": 10,
+    "size": 17,
     "source": "oeis-entry"
   }
 }

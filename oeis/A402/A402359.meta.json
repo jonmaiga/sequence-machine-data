@@ -1,0 +1,27 @@
+{
+  "description": "a(n) is the number of subsets of the proper divisors of m(n) whose sum is divisible by m(n), where m = A005101.",
+  "id": "A402359",
+  "mentions": [
+    "A000005",
+    "A000203",
+    "A000396",
+    "A001065",
+    "A005100",
+    "A005101",
+    "A006037",
+    "A007691",
+    "A033630",
+    "A065205",
+    "A166069",
+    "A402358"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 71,
+    "source": "oeis-bfile"
+  }
+}

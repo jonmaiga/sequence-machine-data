@@ -1,5 +1,5 @@
 {
-  "description": "Square array of sunflower numbers Sun(m,n) = minimal number of distinct sets of cardinality <= m such that there is a sunflower with at least n sets among them, read by falling antidiagonals; m, n >= 1.",
+  "description": "Square array of sunflower numbers Sun(m,n) = minimum number of distinct sets of cardinality <= m such that there is a sunflower with at least n sets among them, read by falling antidiagonals; m, n >= 1.",
   "id": "A332077",
   "mentions": [
     "A236397",

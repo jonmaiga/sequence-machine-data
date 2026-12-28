@@ -1,0 +1,19 @@
+{
+  "description": "Sum over necklaces with 2n red and 2n blue beads and exactly one fair diameter of the number of unordered pairs of distinct adjacent bead swaps that each create a second fair diameter when performed alone.",
+  "id": "A403344",
+  "mentions": [
+    "A000108",
+    "A000891",
+    "A001246"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 20,
+    "source": "oeis-bfile"
+  }
+}

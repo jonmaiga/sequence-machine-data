@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that 1009*n + 10007 is prime.",
+  "description": "Numbers k such that 1009*k + 10007 is prime.",
   "id": "A101567",
   "mentions": [],
   "tags": [

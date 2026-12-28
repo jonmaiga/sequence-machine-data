@@ -5,18 +5,20 @@
     "A000372",
     "A003182",
     "A245079",
+    "A304996",
     "A304997",
     "A372495",
     "A373697"
   ],
   "tags": [
+    "formulas",
     "hard",
     "more",
     "nonn"
   ],
   "terms": {
     "offset": 0,
-    "size": 7,
+    "size": 10,
     "source": "oeis-entry"
   }
 }

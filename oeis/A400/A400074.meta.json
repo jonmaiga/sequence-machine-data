@@ -1,0 +1,21 @@
+{
+  "description": "Prime powers (A246655) congruent to 1 or 4 mod 5.",
+  "id": "A400074",
+  "mentions": [
+    "A045468",
+    "A085759",
+    "A246655",
+    "A327752",
+    "A327753",
+    "A814793"
+  ],
+  "tags": [
+    "easy",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 56,
+    "source": "oeis-bfile"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that n^128+(n+1)^128 is a prime.",
+  "description": "Numbers k such that k^128 + (k+1)^128 is prime.",
   "id": "A215431",
   "mentions": [
     "A027861",

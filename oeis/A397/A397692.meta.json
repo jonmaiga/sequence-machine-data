@@ -1,0 +1,25 @@
+{
+  "description": "Irregular three-dimensional array of doubling exponents from A401638, with columns indexed by integer partitions.",
+  "id": "A397692",
+  "mentions": [
+    "A000005",
+    "A000032",
+    "A000041",
+    "A000079",
+    "A000225",
+    "A001610",
+    "A157000",
+    "A382250",
+    "A401638"
+  ],
+  "tags": [
+    "formulas",
+    "nonn",
+    "tabf"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 80,
+    "source": "oeis-entry"
+  }
+}

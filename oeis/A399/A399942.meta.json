@@ -1,0 +1,16 @@
+{
+  "description": "a(1) = 1; for n > 1, a(n) is the least number > a(n-1) such that the radicals (A007947) of the sums a(i) + a(j), 1 <= i <= j <= n, are pairwise distinct.",
+  "id": "A399942",
+  "mentions": [
+    "A005282",
+    "A007947"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 47,
+    "source": "joeis"
+  }
+}

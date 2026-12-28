@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that primorial(n)/2 - 4 is prime.",
+  "description": "Numbers k such that primorial(k)/2 - 4 is prime.",
   "id": "A139440",
   "mentions": [
     "A067026",
@@ -9,6 +9,7 @@
     "A139457"
   ],
   "tags": [
+    "more",
     "nonn"
   ],
   "terms": {

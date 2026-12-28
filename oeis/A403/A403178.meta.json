@@ -1,0 +1,20 @@
+{
+  "description": "Number of partitions of [n] into lists of length 1 or even length, with each list of even length alternating and starting with a descent.",
+  "id": "A403178",
+  "mentions": [
+    "A000111",
+    "A000364",
+    "A217502",
+    "A305710",
+    "A403180"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 26,
+    "source": "oeis-bfile"
+  }
+}

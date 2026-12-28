@@ -1,0 +1,25 @@
+{
+  "description": "Square array S(n,q), n >= 1, q >= 1, read by descending antidiagonals: S(n,q) = q^n * Product_{i=1..n} (q^i + 1).",
+  "id": "A399295",
+  "mentions": [
+    "A000040",
+    "A000079",
+    "A002378",
+    "A028362",
+    "A290000",
+    "A323716",
+    "A353196",
+    "A401691"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn",
+    "tabl"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 36,
+    "source": "oeis-bfile"
+  }
+}

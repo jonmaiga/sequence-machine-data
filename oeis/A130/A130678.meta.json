@@ -1,14 +1,16 @@
 {
   "description": "Number of reduced BDDs (binary decision diagrams) with two nodes on each level except the top.",
   "id": "A130678",
-  "mentions": [],
+  "mentions": [
+    "A062392"
+  ],
   "tags": [
-    "more",
+    "formulas",
     "nonn"
   ],
   "terms": {
     "offset": 1,
-    "size": 8,
-    "source": "oeis-entry"
+    "size": 14,
+    "source": "oeis-bfile"
   }
 }

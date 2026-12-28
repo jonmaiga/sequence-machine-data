@@ -2,7 +2,7 @@ import SequenceMachineLib.Basic
 import Seq.B000.C002
 import Seq.B000.C005
 import Seq.B000.C022
-import Seq.B000.C032
+import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B001.C011
 import Seq.B006.C000
@@ -10,31 +10,10 @@ import Seq.B010.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
 import Seq.Opaque.C003
-import Seq.Opaque.C007
+import Seq.Opaque.C005
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C019
-
-/-!
-# A019129: Cycle class sequence c(n) (the number of true cycles of length n in which a certain node is included) for zeolite EUO = EU-1 Nan[AlnSi112-nO224] starting with a T10 atom.
-
-The programs for A019129, there is no canonical definition to state claims against.
--/
-
-/-! ## A019129.P6878021602202287609
-
-`A019208(n+3)-A182635(A324088(n+1))`
--/
-
-namespace A019129.P6878021602202287609
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A019208 (n + 3) - A182635 (A324088 (n + 1)).toNat
-
-end
-
-end A019129.P6878021602202287609
 
 /-!
 # A019138: Cycle class sequence c(n) (the number of true cycles of length n in which a certain node is included) for zeolite HEU = Heulandite Ca4[Al8Si28O72].24H2O starting with a T1 atom.
@@ -198,21 +177,6 @@ end
 
 end A019189.P334519048024909156
 
-/-! ## A019189.P1172165081246372470
-
-`A130891(A019244(n+3))`
--/
-
-namespace A019189.P1172165081246372470
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A130891 (A019244 (n + 3)).toNat
-
-end
-
-end A019189.P1172165081246372470
-
 /-!
 # A019192: Cycle class sequence c(n) (the number of true cycles of length n in which a certain node is included) for zeolite MTT = ZSM-23 Nan[AlnSi24-nO48] starting with a T7 atom.
 
@@ -233,4 +197,19 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A019192.P629264887860485185
+
+/-! ## A019192.P11000338872506882922
+
+`A094716(A019246(n+3))`
+-/
+
+namespace A019192.P11000338872506882922
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A094716 (A019246 (n + 3)).toNat
+
+end
+
+end A019192.P11000338872506882922
 

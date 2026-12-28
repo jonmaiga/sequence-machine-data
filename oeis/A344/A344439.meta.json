@@ -1,12 +1,15 @@
 {
-  "description": "a(n) = n - A206369(n).",
+  "description": "a(n) = n - rho(n), where rho = A206369.",
   "id": "A344439",
   "mentions": [
+    "A000010",
+    "A049240",
     "A206369",
     "A344440",
     "A344441"
   ],
   "tags": [
+    "easy",
     "formulas",
     "nonn"
   ],

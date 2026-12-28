@@ -17,11 +17,10 @@ import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C017
-import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
-import Seq.B000.C026
+import Seq.B000.C022
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
@@ -29,10 +28,8 @@ import Seq.B000.C030
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C038
-import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C044
-import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C053
@@ -51,7 +48,7 @@ import Seq.B002.C002
 import Seq.B002.C003
 import Seq.B002.C005
 import Seq.B002.C006
-import Seq.B002.C007
+import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
@@ -78,6 +75,7 @@ import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
+import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C019
@@ -175,20 +173,20 @@ end
 
 end A058105.P18177503978054726739
 
-/-! ## A058105.P16914390140044830185
+/-! ## A058105.P16411731130533759180
 
-`3*A325362(a(n-1))` with `a(0)=1, a(1)=1`
+`A173854(A149803(n))`
 -/
 
-namespace A058105.P16914390140044830185
+namespace A058105.P16411731130533759180
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1] fun n a =>
-  3 * A325362 (a (n - 1)).toNat
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A173854 (A149803 n).toNat
 
 end
 
-end A058105.P16914390140044830185
+end A058105.P16411731130533759180
 
 /-!
 # A058106: Number of self-converse asymmetric semigroups of order n.
@@ -431,24 +429,6 @@ end A058111.P2522921879390820316
 The programs for A058112, there is no canonical definition to state claims against.
 -/
 
-/-! ## A058112.P7455189452945726360
-
-`A058108(∑[n]+floor(acot(n)))`
--/
-
-namespace A058112.P7455189452945726360
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A058108 (((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ) + ⌊SequenceMachineLib.acot (n : ℝ)⌋).toNat
-
-end
-
-end A058112.P7455189452945726360
-
 /-! ## A058112.P5961320568197299160
 
 `A058137(∑[n+1])`
@@ -466,6 +446,24 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A058112.P5961320568197299160
+
+/-! ## A058112.P7455189452945726360
+
+`A058108(∑[n]+floor(acot(n)))`
+-/
+
+namespace A058112.P7455189452945726360
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A058108 (((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ) + ⌊SequenceMachineLib.acot (n : ℝ)⌋).toNat
+
+end
+
+end A058112.P7455189452945726360
 
 /-!
 # A058113: Triangle: Number of asymmetric semigroups of order n with k idempotents.
@@ -845,6 +843,24 @@ end A058121.P10567380119259713228
 The programs for A058122, there is no canonical definition to state claims against.
 -/
 
+/-! ## A058122.P7300346799492899078
+
+`A058144(∑[n+1])`
+-/
+
+namespace A058122.P7300346799492899078
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A058144 (∑ j ∈ Finset.range (n + 1), f1 j)
+
+end
+
+end A058122.P7300346799492899078
+
 /-! ## A058122.P15837327520410628947
 
 `round(sqrt(2*A177447(n)))`
@@ -892,21 +908,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A058122.P17558178958992944958
-
-/-! ## A058122.P14949678868195144799
-
-`A164087(floor(3^(n²/10)))`
--/
-
-namespace A058122.P14949678868195144799
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A164087 ⌊(3 : ℝ) ^ ((n ^ 2 : ℚ) / 10 : ℝ)⌋.toNat
-
-end
-
-end A058122.P14949678868195144799
 
 /-!
 # A058123: Triangle read by rows: semigroups of order n with k idempotents, considered to be equivalent when they are isomorphic or anti-isomorphic (by reversal of the operator).
@@ -1875,10 +1876,25 @@ end
 end A058136.P1072087290841154200
 
 /-!
-# A058137: Triangle read by rows: monoids of order n with k idempotents.
+# A058137: Triangle read by rows: T(n,k) is the number of nonisomorphic monoids of order n with exactly k idempotents (1 <= k <= n).
 
 The programs for A058137, there is no canonical definition to state claims against.
 -/
+
+/-! ## A058137.P12207297747158992408
+
+`2*A058147(C(row(n)+1, 2)+col(n)+1)-A058144(C(row(n)+1, 2)+col(n)+1)`
+-/
+
+namespace A058137.P12207297747158992408
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  2 * A058147 (Nat.choose (SequenceMachineLib.triRow n + 1) 2 + SequenceMachineLib.triCol n + 1) - A058144 (Nat.choose (SequenceMachineLib.triRow n + 1) 2 + SequenceMachineLib.triCol n + 1)
+
+end
+
+end A058137.P12207297747158992408
 
 /-! ## A058137.P5014782917061808774
 
@@ -1911,10 +1927,25 @@ end
 end A058137.P2683442208825366677
 
 /-!
-# A058138: Monoids of order n with 2 idempotents.
+# A058138: Number of nonisomorphic monoids of order n with exactly 2 idempotents.
 
 The programs for A058138, there is no canonical definition to state claims against.
 -/
+
+/-! ## A058138.P3884402830303904192
+
+`2*A058148(n+2)-A058145(n+2)`
+-/
+
+namespace A058138.P3884402830303904192
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  2 * A058148 (n + 2) - A058145 (n + 2)
+
+end
+
+end A058138.P3884402830303904192
 
 /-! ## A058138.P895325769717859119
 
@@ -2100,10 +2131,25 @@ end
 end A058143.P11063765424549145201
 
 /-!
-# A058144: Triangle: Number of self-converse monoids of order n with k idempotents.
+# A058144: Triangle read by rows: T(n,k) is the number of self-converse monoids of order n with exactly k idempotents (1 <= k <= n).
 
 The programs for A058144, there is no canonical definition to state claims against.
 -/
+
+/-! ## A058144.P11954110532733257415
+
+`2*A058147(C(row(n)+1, 2)+col(n)+1)-A058137(C(row(n)+1, 2)+col(n)+1)`
+-/
+
+namespace A058144.P11954110532733257415
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  2 * A058147 (Nat.choose (SequenceMachineLib.triRow n + 1) 2 + SequenceMachineLib.triCol n + 1) - A058137 (Nat.choose (SequenceMachineLib.triRow n + 1) 2 + SequenceMachineLib.triCol n + 1)
+
+end
+
+end A058144.P11954110532733257415
 
 /-! ## A058144.P12418107484549373395
 
@@ -2136,10 +2182,25 @@ end
 end A058144.P10530805274791625160
 
 /-!
-# A058145: Number of self-converse monoids of order n with 2 idempotents.
+# A058145: Number of self-converse monoids of order n with exactly 2 idempotents.
 
 The programs for A058145, there is no canonical definition to state claims against.
 -/
+
+/-! ## A058145.P5306273264927224791
+
+`2*A058148(n+2)-A058138(n+2)`
+-/
+
+namespace A058145.P5306273264927224791
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  2 * A058148 (n + 2) - A058138 (n + 2)
+
+end
+
+end A058145.P5306273264927224791
 
 /-! ## A058145.P17655834252776684518
 
@@ -2184,10 +2245,25 @@ end
 end A058146.P2596760088179080228
 
 /-!
-# A058147: Triangle read by rows: number of monoids of order n with k idempotents, considered to be equivalent when they are isomorphic or anti-isomorphic (by reversal of the operator).
+# A058147: Triangle read by rows: T(n,k) is the number of monoids of order n with exactly k idempotents (1 <= k <= n), considered to be equivalent when they are isomorphic or anti-isomorphic (by reversal of the operator).
 
 The programs for A058147, there is no canonical definition to state claims against.
 -/
+
+/-! ## A058147.P15276251540959540759
+
+`(A058137(C(row(n)+1, 2)+col(n)+1)+A058144(C(row(n)+1, 2)+col(n)+1))/2`
+-/
+
+namespace A058147.P15276251540959540759
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A058137 (Nat.choose (SequenceMachineLib.triRow n + 1) 2 + SequenceMachineLib.triCol n + 1) + A058144 (Nat.choose (SequenceMachineLib.triRow n + 1) 2 + SequenceMachineLib.triCol n + 1) : ℚ) / 2
+
+end
+
+end A058147.P15276251540959540759
 
 /-! ## A058147.P1635336041606043366
 
@@ -2249,26 +2325,26 @@ end
 
 end A058147.P16299380842549298504
 
-/-! ## A058147.P562554211670991894
-
-`A014682(A058144(n+1)+A058137(n+1))`
--/
-
-namespace A058147.P562554211670991894
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A014682 (A058144 (n + 1) + A058137 (n + 1)).toNat
-
-end
-
-end A058147.P562554211670991894
-
 /-!
-# A058148: Monoids of order n with 2 idempotents, considered to be equivalent when they are isomorphic or anti-isomorphic (by reversal of the operator).
+# A058148: Number of monoids of order n with exactly 2 idempotents, considered to be equivalent when they are isomorphic or anti-isomorphic (by reversal of the operator).
 
 The programs for A058148, there is no canonical definition to state claims against.
 -/
+
+/-! ## A058148.P3626943450093442090
+
+`(A058138(n+2)+A058145(n+2))/2`
+-/
+
+namespace A058148.P3626943450093442090
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A058138 (n + 2) + A058145 (n + 2) : ℚ) / 2
+
+end
+
+end A058148.P3626943450093442090
 
 /-! ## A058148.P5299262124565514284
 
@@ -3719,36 +3795,6 @@ end A058174.P6875182677216091159
 The programs for A058177, there is no canonical definition to state claims against.
 -/
 
-/-! ## A058177.P12500780315447317466
-
-`and(A110180(n), A274821(A241510(n)))`
--/
-
-namespace A058177.P12500780315447317466
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.land (A110180 n) (A274821 (A241510 n).toNat)
-
-end
-
-end A058177.P12500780315447317466
-
-/-! ## A058177.P10658431278798804630
-
-`and(A132729(n), A274821(A241510(n)))`
--/
-
-namespace A058177.P10658431278798804630
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.land (A132729 n) (A274821 (A241510 n).toNat)
-
-end
-
-end A058177.P10658431278798804630
-
 /-! ## A058177.P12934327375722852087
 
 `A322530(A279329(A126286(n+1)²))`
@@ -3793,6 +3839,36 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A058177.P1406349881655034075
+
+/-! ## A058177.P3287169211974633911
+
+`A157424(A007604(n+1))`
+-/
+
+namespace A058177.P3287169211974633911
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A157424 (A007604 (n + 1)).toNat
+
+end
+
+end A058177.P3287169211974633911
+
+/-! ## A058177.P15069870201487598332
+
+`A264620(A211868(n+2))`
+-/
+
+namespace A058177.P15069870201487598332
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A264620 (A211868 (n + 2)).toNat
+
+end
+
+end A058177.P15069870201487598332
 
 /-!
 # A058178: Triangle: Self-converse quasigroups of order n with k idempotents.
@@ -5167,36 +5243,6 @@ def P9140038636420179161.Spec : Prop :=
 
 end A058186
 
-/-! ## A058186.P13909719891569841963
-
-`∩[A007092(n)-1, A024644(n)]`
--/
-
-namespace A058186.P13909719891569841963
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007092 n - 1
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A024644 n
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A058186.P13909719891569841963
-
-namespace A058186
-
-/-- `∩[A007092(n)-1, A024644(n)]` -/
-def P13909719891569841963.Spec : Prop :=
-  ∀ n, (P13909719891569841963.a n : ℤ) = A058186 (n + 1)
-
-end A058186
-
 /-! ## A058186.P3799242661287357371
 
 `∩[A135210(n+1), A024635(n)]`
@@ -5254,6 +5300,36 @@ namespace A058186
 /-- `∩[A135210(n+1), A024644(n)]` -/
 def P130370373249549878.Spec : Prop :=
   ∀ n, (P130370373249549878.a n : ℤ) = A058186 (n + 1)
+
+end A058186
+
+/-! ## A058186.P13909719891569841963
+
+`∩[A007092(n)-1, A024644(n)]`
+-/
+
+namespace A058186.P13909719891569841963
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007092 n - 1
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A024644 n
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A058186.P13909719891569841963
+
+namespace A058186
+
+/-- `∩[A007092(n)-1, A024644(n)]` -/
+def P13909719891569841963.Spec : Prop :=
+  ∀ n, (P13909719891569841963.a n : ℤ) = A058186 (n + 1)
 
 end A058186
 
@@ -6968,6 +7044,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A058197.P2377560363289408751
+
+/-! ## A058197.P16263529019670579
+
+`A326391(n+1)%A058198(n+1)`
+-/
+
+namespace A058197.P16263529019670579
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A326391 (n + 1)) (A058198 (n + 1))
+
+end
+
+end A058197.P16263529019670579
 
 /-! ## A058197.P13758684053187503403
 

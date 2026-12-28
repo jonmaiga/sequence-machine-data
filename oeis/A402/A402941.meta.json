@@ -1,0 +1,20 @@
+{
+  "description": "Number of polytrees on n labeled nodes in which every node has in-degree at most 3.",
+  "id": "A402941",
+  "mentions": [
+    "A000169",
+    "A097629",
+    "A397712",
+    "A402465",
+    "A402940"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 19,
+    "source": "oeis-bfile"
+  }
+}

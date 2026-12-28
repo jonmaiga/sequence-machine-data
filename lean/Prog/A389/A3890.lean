@@ -12,18 +12,17 @@ import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C036
-import Seq.B000.C047
+import Seq.B000.C048
 import Seq.B000.C051
 import Seq.B000.C052
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C003
 import Seq.B001.C004
-import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C011
-import Seq.B001.C014
+import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -52,6 +51,7 @@ import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B008.C001
 import Seq.B009.C000
+import Seq.B010.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
 import Seq.Opaque.C003
@@ -325,21 +325,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A389006.P15382911598918404010
-
-/-! ## A389006.P6593525106147106009
-
-`xor(n, A101637(A075324(n+1)))`
--/
-
-namespace A389006.P6593525106147106009
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.xor (n : ℤ) (A101637 (A075324 (n + 1)).toNat)
-
-end
-
-end A389006.P6593525106147106009
 
 /-! ## A389006.P16297174885118717119
 
@@ -899,7 +884,7 @@ def P13514485214633663689.Spec : Prop :=
 end A389064
 
 /-!
-# A389065: Numbers that are neither prime powers nor powerful.
+# A389065: Numbers that are neither powers of primes nor powerful.
 
 The programs for A389065, the canonical program `A389065.P13740932971405314391` is in `Seq.B005.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A389065 has offset 1).
 
@@ -1262,6 +1247,36 @@ def P2049635028213820989.Spec : Prop :=
 
 end A389065
 
+/-! ## A389065.P8443930248167396717
+
+`∩[A052485(n+1), A111774(n+1)]`
+-/
+
+namespace A389065.P8443930248167396717
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A052485 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A111774 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A389065.P8443930248167396717
+
+namespace A389065
+
+/-- `∩[A052485(n+1), A111774(n+1)]` -/
+def P8443930248167396717.Spec : Prop :=
+  ∀ n, (P8443930248167396717.a n : ℤ) = A389065 (n + 1)
+
+end A389065
+
 /-! ## A389065.P6954763588701893104
 
 `∩[A052485(n+1), A139118(n+1)]`
@@ -1436,35 +1451,6 @@ namespace A389065
 /-- `lt[A384050(n+1), n]+1` -/
 def P10068485308521572664.Spec : Prop :=
   ∀ n, (P10068485308521572664.a n : ℤ) = A389065 (n + 1)
-
-end A389065
-
-/-! ## A389065.P6127749164348296085
-
-`lt[n+3, A363289(n+1)]+1`
--/
-
-namespace A389065.P6127749164348296085
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 3
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A363289 (n + 1)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => (f1 j : ℤ) < f2 j) n + 1
-
-end
-
-end A389065.P6127749164348296085
-
-namespace A389065
-
-/-- `lt[n+3, A363289(n+1)]+1` -/
-def P6127749164348296085.Spec : Prop :=
-  ∀ n, (P6127749164348296085.a n : ℤ) = A389065 (n + 1)
 
 end A389065
 
@@ -2602,6 +2588,32 @@ def P13789518282978987308.Spec : Prop :=
 
 end A389079
 
+/-! ## A389079.P7507304306399871911
+
+`filter[A402671(n+1), A401715(#)]`
+-/
+
+namespace A389079.P7507304306399871911
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A402671 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => A401715 (f1 j).toNat = 1) n)
+
+end
+
+end A389079.P7507304306399871911
+
+namespace A389079
+
+/-- `filter[A402671(n+1), A401715(#)]` -/
+def P7507304306399871911.Spec : Prop :=
+  ∀ n, P7507304306399871911.a n = A389079 (n + 1)
+
+end A389079
+
 /-! ## A389079.P6947806211274755918
 
 `filter[A381950(n+2), A401715(#)]`
@@ -2631,7 +2643,7 @@ end A389079
 /-!
 # A389080: a(n) = gcd(sigma(n), A048250(n)), where sigma is the sum of divisors and A048250 is the sum of squarefree divisors.
 
-The programs for A389080, the canonical program `A389080.P12360607333665655040` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A389080 has offset 1).
+The programs for A389080, the canonical program `A389080.P12360607333665655040` is in `Seq.B001.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A389080 has offset 1).
 
 The definition of A389080 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `gcd(A000203(n+1), A048250(n+1))` (program `A389080.P12360607333665655040`, by `A389080.P12360607333665655040.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -2686,7 +2698,7 @@ end A389080
 
 `gcd(A000203(n+1), A048250(n+1))`
 
-The canonical program, it is in `Seq.B001.C014`.
+The canonical program, it is in `Seq.B001.C015`.
 -/
 
 namespace A389080
@@ -3404,7 +3416,7 @@ end A389090
 /-!
 # A389091: Sum over i of the i-th digit of n raised to the i-th power.
 
-The programs for A389091, the canonical program `A389091.P14868467851524757618` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A389091 has offset 0).
+The programs for A389091, the canonical program `A389091.P14868467851524757618` is in `Seq.B001.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A389091 has offset 0).
 
 The definition of A389091 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 101 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3436,7 +3448,7 @@ end A389091
 
 `A000030(n)+A217657(A051022(n))²`
 
-The canonical program, it is in `Seq.B001.C014`.
+The canonical program, it is in `Seq.B001.C015`.
 -/
 
 namespace A389091

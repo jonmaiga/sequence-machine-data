@@ -23,6 +23,7 @@ import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
+import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
@@ -42,7 +43,7 @@ import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C048
-import Seq.B000.C050
+import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -3550,26 +3551,29 @@ def P2676394313047089388.Spec : Prop :=
 
 end A112621
 
-/-! ## A112621.P5801496221702387191
+/-! ## A112621.P3462471680235829183
 
-`A045512(A320390(n+1))`
+`log2(∏{e}[n+1, 2^#^#])`
 -/
 
-namespace A112621.P5801496221702387191
+namespace A112621.P3462471680235829183
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A045512 (A320390 (n + 1)).toNat
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
+  Real.logb 2 ((∏ p ∈ Nat.primeFactors (f1 n), 2 ^ Nat.factorization (f1 n) p ^ Nat.factorization (f1 n) p : ℕ) : ℝ)
 
 end
 
-end A112621.P5801496221702387191
+end A112621.P3462471680235829183
 
 namespace A112621
 
-/-- `A045512(A320390(n+1))` -/
-def P5801496221702387191.Spec : Prop :=
-  ∀ n, P5801496221702387191.a n = A112621 (n + 1)
+/-- `log2(∏{e}[n+1, 2^#^#])` -/
+def P3462471680235829183.Spec : Prop :=
+  ∀ n, P3462471680235829183.a n = (A112621 (n + 1) : ℝ)
 
 end A112621
 
@@ -3728,29 +3732,6 @@ def P12166765373361145501.Spec : Prop :=
 /-- Found by the tactic `unfold_grind_references`. -/
 theorem P12166765373361145501.correct : P12166765373361145501.Spec := by
   sequence_tactic Tactics.unfold_grind_references [A112622] [A112622.P12166765373361145501.a, A112622.P16165782016318550083.f1, A112622.P16165782016318550083.a] [A401723, A401723.P14337066620754754660.a]
-
-end A112622
-
-/-! ## A112622.P8845698224124772416
-
-`A061510(A320390(n+1))`
--/
-
-namespace A112622.P8845698224124772416
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A061510 (A320390 (n + 1)).toNat
-
-end
-
-end A112622.P8845698224124772416
-
-namespace A112622
-
-/-- `A061510(A320390(n+1))` -/
-def P8845698224124772416.Spec : Prop :=
-  ∀ n, P8845698224124772416.a n = A112622 (n + 1)
 
 end A112622
 
@@ -10228,6 +10209,33 @@ end
 end A112666.P6129014450674050757
 
 /-!
+# A112667: a(n+1) is the sum of the units digit of a(n) and the square of the tens digit of a(n).
+
+The programs for A112667, the canonical program `A112667.P571576501253400141` is in `Seq.B000.C020`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A112667 has offset 1).
+
+The definition of A112667 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+-/
+
+/-! ## A112667.P571576501253400141
+
+`ogf((97-9x-16x^2-21x^3-25x^4-16x^5-9x^6)/(1-x))`
+
+The canonical program, it is in `Seq.B000.C020`.
+-/
+
+namespace A112667
+
+/-- `ogf((97-9x-16x^2-21x^3-25x^4-16x^5-9x^6)/(1-x))` -/
+def P571576501253400141.Spec : Prop :=
+  ∀ n, P571576501253400141.a n = A112667 (n + 1)
+
+theorem P571576501253400141.correct : P571576501253400141.Spec := by
+  intro n
+  simp only [A112667, Nat.add_sub_cancel]
+
+end A112667
+
+/-!
 # A112668: Triangle read by rows: row n gives an n-term geometric progression with first term 1 such that the sum of the n terms is a multiple of n.
 
 The programs for A112668, there is no canonical definition to state claims against.
@@ -10592,27 +10600,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A112674.P6421875274827070023
-
-/-! ## A112674.P5092124442241400164
-
-`eq[2*n+1, A129594(3*n+1)]+1`
--/
-
-namespace A112674.P5092124442241400164
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 * n + 1
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A129594 (3 * n + 1)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n + 1
-
-end
-
-end A112674.P5092124442241400164
 
 /-!
 # A112675: Number of directed Hamiltonian paths on a triangular grid, n vertices on each side.
@@ -11527,20 +11514,20 @@ end
 
 end A112682.P5510398892984951385
 
-/-! ## A112682.P1445036482335200949
+/-! ## A112682.P2727927379528489210
 
-`A033185(n+1)-A206499(A004613(n+1))`
+`A088858(A132620(n))`
 -/
 
-namespace A112682.P1445036482335200949
+namespace A112682.P2727927379528489210
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A033185 (n + 1) - A206499 (A004613 (n + 1)).toNat
+  A088858 (A132620 n).toNat
 
 end
 
-end A112682.P1445036482335200949
+end A112682.P2727927379528489210
 
 /-!
 # A112684: Similar to A112683, but using the recurrence x(i) = x(i-1)^2 + x(i-n) mod 3.

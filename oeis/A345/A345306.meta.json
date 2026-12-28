@@ -2,14 +2,18 @@
   "description": "a(n) = n * Sum_{p|n, p prime} lcm(p,n/p) / p.",
   "id": "A345306",
   "mentions": [
+    "A085541",
+    "A085548",
+    "A085964",
     "A345302"
   ],
   "tags": [
+    "formulas",
     "nonn"
   ],
   "terms": {
     "offset": 1,
     "size": 59,
-    "source": "joeis"
+    "source": "oeis-bfile"
   }
 }

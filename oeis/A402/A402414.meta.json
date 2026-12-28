@@ -1,0 +1,19 @@
+{
+  "description": "a(n) is the least integer k > 1 such that (n+1)*(n-1)! + k is prime.",
+  "id": "A402414",
+  "mentions": [
+    "A001048",
+    "A005235",
+    "A033932",
+    "A151800"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 61,
+    "source": "oeis-bfile"
+  }
+}

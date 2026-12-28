@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that (13^n + 12^n)/25 is prime.",
+  "description": "Numbers k such that (13^k + 12^k)/25 is prime.",
   "id": "A225097",
   "mentions": [
     "A057179",

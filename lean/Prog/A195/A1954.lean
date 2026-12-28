@@ -10,9 +10,11 @@ import Seq.B000.C007
 import Seq.B000.C008
 import Seq.B000.C010
 import Seq.B000.C011
+import Seq.B000.C012
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C019
+import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C023
 import Seq.B000.C024
@@ -22,7 +24,6 @@ import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
-import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C039
@@ -42,12 +43,13 @@ import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B002.C007
 import Seq.B003.C000
-import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C004
 import Seq.B003.C005
+import Seq.B003.C006
 import Seq.B004.C000
+import Seq.B004.C001
 import Seq.B004.C003
 import Seq.B004.C004
 import Seq.B005.C000
@@ -67,10 +69,10 @@ import Seq.Opaque.C012
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C017
+import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -130,24 +132,6 @@ end A195415.P12292732220954441334
 
 The programs for A195416, there is no canonical definition to state claims against.
 -/
-
-/-! ## A195416.P3878032835065609557
-
-`p?[(A111457(n+2)-A111457(n+1))*A222257(n)]`
--/
-
-namespace A195416.P3878032835065609557
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (A111457 (n + 2) - A111457 (n + 1)) * A222257 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
-
-end
-
-end A195416.P3878032835065609557
 
 /-! ## A195416.P17543070626264516563
 
@@ -221,6 +205,24 @@ end
 
 end A195416.P15857826264975484979
 
+/-! ## A195416.P3878032835065609557
+
+`p?[(A111457(n+2)-A111457(n+1))*A222257(n)]`
+-/
+
+namespace A195416.P3878032835065609557
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (A111457 (n + 2) - A111457 (n + 1)) * A222257 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
+
+end
+
+end A195416.P3878032835065609557
+
 /-!
 # A195417: a(n) = sum of the absolute values of the coefficients in (1+x-x^3)^n.
 
@@ -242,20 +244,20 @@ end
 
 end A195417.P16424504433938121134
 
-/-! ## A195417.P7007130328999634956
+/-! ## A195417.P9965129146999101290
 
-`A358378(A294423(n))`
+`A306556(A084683(n+1))`
 -/
 
-namespace A195417.P7007130328999634956
+namespace A195417.P9965129146999101290
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A358378 (A294423 n).toNat
+  A306556 (A084683 (n + 1)).toNat
 
 end
 
-end A195417.P7007130328999634956
+end A195417.P9965129146999101290
 
 /-!
 # A195418: a(n) = phi(C(n)) / gcd(C(n)-1, phi(C(n))), where C(n) is the n-th Cullen number.
@@ -1231,6 +1233,21 @@ end
 
 end A195441.P17947623963050604910
 
+/-! ## A195441.P12038247680547031643
+
+`A318256(n)*A324369(n+1)`
+-/
+
+namespace A195441.P12038247680547031643
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A318256 n * A324369 (n + 1)
+
+end
+
+end A195441.P12038247680547031643
+
 /-! ## A195441.P7990559861431971684
 
 `A324369(n+1)/A007947(n+1)*A144845(n)`
@@ -1305,21 +1322,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A195441.P979196580558443644
-
-/-! ## A195441.P12038247680547031643
-
-`A318256(n)*A324369(n+1)`
--/
-
-namespace A195441.P12038247680547031643
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A318256 n * A324369 (n + 1)
-
-end
-
-end A195441.P12038247680547031643
 
 /-! ## A195441.P2122866392437595727
 
@@ -3391,24 +3393,6 @@ end
 
 end A195470.P14868106362842159646
 
-/-! ## A195470.P4956591092456423244
-
-`∏{p}[A240219(n+5), A362422(#)]`
--/
-
-namespace A195470.P4956591092456423244
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A240219 (n + 5)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∏ p ∈ Nat.primeFactors (f1 n).natAbs, A362422 p
-
-end
-
-end A195470.P4956591092456423244
-
 /-! ## A195470.P5532305584789242515
 
 `val(A256082(2*n+1), A050721(A339399(n+1)))`
@@ -3424,23 +3408,35 @@ end
 
 end A195470.P5532305584789242515
 
-/-! ## A195470.P9221124377012092720
+/-! ## A195470.P12527654014428440584
 
-`C(A036586(A383515(3*n+1)), ∑{e}[n+1, #])`
+`A160804(A310718(n))`
 -/
 
-namespace A195470.P9221124377012092720
+namespace A195470.P12527654014428440584
 noncomputable section
 
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.choose (A036586 (A383515 (3 * n + 1)).toNat).toNat (∑ p ∈ Nat.primeFactors (f1 n), Nat.factorization (f1 n) p)
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A160804 (A310718 n).toNat
 
 end
 
-end A195470.P9221124377012092720
+end A195470.P12527654014428440584
+
+/-! ## A195470.P10664967525409910462
+
+`A224444(A070277(n+1))`
+-/
+
+namespace A195470.P10664967525409910462
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A224444 (A070277 (n + 1)).toNat
+
+end
+
+end A195470.P10664967525409910462
 
 /-!
 # A195499: Denominators a(n) of Pythagorean approximations b(n)/a(n) to sqrt(3).

@@ -11,9 +11,8 @@ import Seq.B000.C014
 import Seq.B000.C023
 import Seq.B000.C026
 import Seq.B000.C036
-import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B000.C040
-import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B001.C000
 import Seq.B001.C007
@@ -41,7 +40,6 @@ import Seq.Opaque.C015
 import Seq.Opaque.C017
 import Seq.Opaque.C019
 import Seq.Opaque.C020
-import Seq.Opaque.C021
 
 /-!
 # A095501: a(n) = 54 written in base 10 - n.
@@ -486,27 +484,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A095517.P12281969503241081614
-
-/-!
-# A095519: a(n) = 63 written in base 12 - n.
-
-The programs for A095519, there is no canonical definition to state claims against.
--/
-
-/-! ## A095519.P14902427417287854302
-
-`A096812(A228832(2*n+1))+A095517(n)`
--/
-
-namespace A095519.P14902427417287854302
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A096812 (A228832 (2 * n + 1)).toNat + A095517 n
-
-end
-
-end A095519.P14902427417287854302
 
 /-!
 # A095523: a(n) = 65 written in base 10 - n.
@@ -1126,21 +1103,6 @@ end
 
 end A095547.P10555269782194615709
 
-/-! ## A095547.P11280416670975644021
-
-`A095549(n+3)-A355739(A060114(n))`
--/
-
-namespace A095547.P11280416670975644021
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A095549 (n + 3) - A355739 (A060114 n).toNat
-
-end
-
-end A095547.P11280416670975644021
-
 /-!
 # A095549: a(n) = 78 written in base 15 - n.
 
@@ -1747,21 +1709,6 @@ end A095581.P8455856599497844490
 The programs for A095583, there is no canonical definition to state claims against.
 -/
 
-/-! ## A095583.P198604056893348035
-
-`A177040(A145269(n))+A095581(n)`
--/
-
-namespace A095583.P198604056893348035
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A177040 (A145269 n).toNat + A095581 n
-
-end
-
-end A095583.P198604056893348035
-
 /-! ## A095583.P6373694346126388846
 
 `A078428(A145269(n))+A095579(A055649(n+4))+1`
@@ -1842,21 +1789,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A095585.P14348007640333261138
-
-/-! ## A095585.P10347614245948008714
-
-`A321804(A008958(n))+A095587(n)`
--/
-
-namespace A095585.P10347614245948008714
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A321804 (A008958 n).toNat + A095587 n
-
-end
-
-end A095585.P10347614245948008714
 
 /-!
 # A095587: a(n) = 97 written in base 13 - n.

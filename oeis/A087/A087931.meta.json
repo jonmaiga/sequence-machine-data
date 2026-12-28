@@ -6,12 +6,11 @@
     "A087783"
   ],
   "tags": [
-    "bref",
     "nonn"
   ],
   "terms": {
     "offset": 1,
-    "size": 3,
+    "size": 4,
     "source": "oeis-entry"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "description": "Starting with the n-th shortest Cartesian line segment, a(n) is the minimal number of consecutive line segments required to make a simple polygon.",
+  "description": "Starting with the n-th shortest Cartesian line segment, a(n) is the minimum number of consecutive line segments required to make a simple polygon.",
   "id": "A366153",
   "mentions": [
     "A001481"

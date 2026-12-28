@@ -17,11 +17,12 @@
     "A325461"
   ],
   "tags": [
+    "formulas",
     "nonn"
   ],
   "terms": {
     "offset": 0,
     "size": 76,
-    "source": "oeis-bfile"
+    "source": "joeis"
   }
 }

@@ -25,11 +25,10 @@ import Seq.B000.C029
 import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C036
-import Seq.B000.C037
-import Seq.B000.C039
+import Seq.B000.C038
+import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C043
-import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C049
 import Seq.B000.C051
@@ -38,14 +37,13 @@ import Seq.B001.C001
 import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C008
-import Seq.B001.C012
+import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C002
 import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B003.C000
 import Seq.B003.C004
-import Seq.B004.C000
 import Seq.B007.C000
 import Seq.B009.C000
 import Seq.Opaque.C000
@@ -62,8 +60,7 @@ import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C019
-import Seq.Opaque.C020
-import Seq.Opaque.C023
+import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -4092,21 +4089,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A170770.P11660527502669814466
-
-/-! ## A170770.P14455020172462086318
-
-`and(A008441(2*n), A057531(A339658(3*n+2)))`
--/
-
-namespace A170770.P14455020172462086318
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.land (A008441 (2 * n)) (A057531 (A339658 (3 * n + 2)).toNat)
-
-end
-
-end A170770.P14455020172462086318
 
 /-! ## A170770.P9284324940139912481
 

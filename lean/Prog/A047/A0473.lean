@@ -19,7 +19,6 @@ import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
-import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
@@ -30,15 +29,16 @@ import Seq.B000.C031
 import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C038
+import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
-import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C045
-import Seq.B000.C047
+import Seq.B000.C048
 import Seq.B000.C052
 import Seq.B001.C000
 import Seq.B001.C010
+import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B005.C000
 import Seq.B005.C002
@@ -47,7 +47,7 @@ import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C006
 import Seq.Opaque.C013
-import Seq.Opaque.C016
+import Seq.Opaque.C015
 import Seq.Opaque.C020
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
@@ -28347,7 +28347,7 @@ def P6645632773119300995.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P6645632773119300995.correct : P6645632773119300995.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A047352] [A047352.P6645632773119300995.f1, A047352.P6645632773119300995.a, A047352.P16406665835080388334.a] [A136188, A136188.P11423333827743558695.a]
+  sequence_tactic Tactics.keepers_merged_references [A047352] [A047352.P6645632773119300995.f1, A047352.P6645632773119300995.a, A047352.P16406665835080388334.a] [A136188, A136188.P5231514716335101551.a]
 
 end A047352
 

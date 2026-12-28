@@ -15,7 +15,6 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C024
 import Seq.B000.C025
-import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C037
 import Seq.B000.C041
@@ -23,8 +22,6 @@ import Seq.B000.C047
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
-import Seq.B001.C003
-import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B002.C000
 import Seq.B002.C004
@@ -56,7 +53,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 /-!
@@ -340,21 +336,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A012231.P16236007495109679214
-
-/-! ## A012231.P10017959357652412184
-
-`A360460(A066148(n+1))-A009260(n)`
--/
-
-namespace A012231.P10017959357652412184
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A360460 (A066148 (n + 1)).toNat - A009260 n
-
-end
-
-end A012231.P10017959357652412184
 
 /-!
 # A012234: sinh(arctan(arctanh(x)))=x+1/3!*x^3+9/5!*x^5+281/7!*x^7+13233/9!*x^9...
@@ -1434,6 +1415,21 @@ end
 
 end A012248.P12964312321163357480
 
+/-! ## A012248.P4915843864558043729
+
+`A362943(A004149(n))`
+-/
+
+namespace A012248.P4915843864558043729
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A362943 (A004149 n).toNat
+
+end
+
+end A012248.P4915843864558043729
+
 /-!
 # A012249: Volume of a certain rational polytope whose points with given denominator count certain sets of Standard Tableaux.
 
@@ -1866,21 +1862,6 @@ end
 
 end A012257.P15969068046865608622
 
-/-! ## A012257.P14095613174063345816
-
-`A001221(A118276(32*A161924(n+1)))`
--/
-
-namespace A012257.P14095613174063345816
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001221 (A118276 (32 * A161924 (n + 1)).toNat).toNat
-
-end
-
-end A012257.P14095613174063345816
-
 /-! ## A012257.P9482016009725631284
 
 `A236859(A095661(n)+A008457(n+1))`
@@ -1913,6 +1894,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A012257.P10527220593233326747
+
+/-! ## A012257.P16196711954082196062
+
+`A051064(A393555(n+1)+1)`
+-/
+
+namespace A012257.P16196711954082196062
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A051064 (A393555 (n + 1) + 1).toNat
+
+end
+
+end A012257.P16196711954082196062
 
 /-!
 # A012258: Expansion of e.g.f.: exp(arctanh(arcsin(x)))=1+x+1/2!*x^2+4/3!*x^3+13/4!*x^4+84/5!*x^5...
@@ -2153,21 +2149,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A012263.P3077599416110198604
-
-/-! ## A012263.P16304623847153058120
-
-`A333220(A369547(n+1))+1`
--/
-
-namespace A012263.P16304623847153058120
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A333220 (A369547 (n + 1)).toNat + 1
-
-end
-
-end A012263.P16304623847153058120
 
 /-!
 # A012264: Number of real roots of x - x^3/3! + x^5/5! - ... + (-1)^n*x^(2n+1)/(2n+1)!.
@@ -2987,24 +2968,6 @@ end A012292.P4284713172607153283
 
 The programs for A012293, there is no canonical definition to state claims against.
 -/
-
-/-! ## A012293.P12520857838996469498
-
-`A332023(A002865(∑[n]))`
--/
-
-namespace A012293.P12520857838996469498
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A332023 (A002865 (∑ j ∈ Finset.range (n + 1), f1 j)).toNat
-
-end
-
-end A012293.P12520857838996469498
 
 /-! ## A012293.P15708356324250944688
 

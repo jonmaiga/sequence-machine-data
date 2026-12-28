@@ -1,12 +1,13 @@
 {
-  "description": "Permutation of natural numbers: composition of permutations A082355 and A057163.",
+  "description": "Signature permutation of Catalan bijection: composition of permutations A082355 and A057163.",
   "id": "A082357",
   "mentions": [
     "A057163",
     "A082355",
     "A082358",
     "A082359",
-    "A082360"
+    "A082360",
+    "A402801"
   ],
   "tags": [
     "formulas",
@@ -15,6 +16,6 @@
   "terms": {
     "offset": 0,
     "size": 70,
-    "source": "joeis"
+    "source": "oeis-bfile"
   }
 }

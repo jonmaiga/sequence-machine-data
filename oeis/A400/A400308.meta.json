@@ -1,0 +1,17 @@
+{
+  "description": "Maximum number of edges in a simple graph on n vertices containing no subgraph isomorphic to the complete bipartite graph K_{3,3}.",
+  "id": "A400308",
+  "mentions": [
+    "A006855"
+  ],
+  "tags": [
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 20,
+    "source": "oeis-entry"
+  }
+}

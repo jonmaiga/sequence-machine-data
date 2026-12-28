@@ -18,6 +18,7 @@ import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
+import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
@@ -45,6 +46,7 @@ import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C048
+import Seq.B000.C049
 import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
@@ -59,6 +61,7 @@ import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C006
 import Seq.B002.C007
+import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B004.C000
 import Seq.B004.C002
@@ -75,17 +78,15 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C011
+import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
-import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
-import Seq.Opaque.C021
+import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.floor_residues
 import Tactics.Generated.keepers_merged
@@ -23018,6 +23019,21 @@ end A008792.P3957125083737500919
 The programs for A008793, there is no canonical definition to state claims against.
 -/
 
+/-! ## A008793.P11302446849489702517
+
+`A133815(A062728(n))`
+-/
+
+namespace A008793.P11302446849489702517
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A133815 (A062728 n).toNat
+
+end
+
+end A008793.P11302446849489702517
+
 /-! ## A008793.P7787654064878449311
 
 `A006366(n)*A049503(n)`
@@ -23077,24 +23093,6 @@ def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
 end
 
 end A008793.P9534604318684332144
-
-/-! ## A008793.P1447607166392235041
-
-`A048601(∑[n]+1)*A059475(n)`
--/
-
-namespace A008793.P1447607166392235041
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A048601 (∑ j ∈ Finset.range (n + 1), f1 j + 1) * A059475 n
-
-end
-
-end A008793.P1447607166392235041
 
 /-!
 # A008794: Squares repeated; a(n) = floor(n/2)^2.

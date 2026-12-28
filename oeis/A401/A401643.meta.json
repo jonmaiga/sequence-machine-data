@@ -1,11 +1,12 @@
 {
-  "description": "a(n) is the largest positive integer k such that 1/k of the area of a regular n-gon is a signed sum of areas of distinct cells formed by drawing all its diagonals.",
+  "description": "a(n) is the largest positive integer k such that a union of cells formed by drawing all diagonals of a regular n-gon has 1/k of the polygon's area.",
   "id": "A401643",
   "mentions": [
     "A000040",
     "A000079",
     "A006533",
-    "A007678"
+    "A007678",
+    "A403278"
   ],
   "tags": [
     "easy",

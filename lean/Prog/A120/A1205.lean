@@ -9,6 +9,7 @@ import Seq.B000.C006
 import Seq.B000.C007
 import Seq.B000.C008
 import Seq.B000.C009
+import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
@@ -30,9 +31,9 @@ import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
+import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
-import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
@@ -45,6 +46,7 @@ import Seq.B000.C046
 import Seq.B000.C052
 import Seq.B001.C000
 import Seq.B001.C001
+import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C007
@@ -2862,6 +2864,29 @@ def P9187343993083436296.Spec : Prop :=
 
 end A120511
 
+/-! ## A120511.P2334340691931984359
+
+`A188215(n)+A062383(n)`
+-/
+
+namespace A120511.P2334340691931984359
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A188215 n + A062383 n
+
+end
+
+end A120511.P2334340691931984359
+
+namespace A120511
+
+/-- `A188215(n)+A062383(n)` -/
+def P2334340691931984359.Spec : Prop :=
+  ∀ n, P2334340691931984359.a n = A120511 (n + 1)
+
+end A120511
+
 /-! ## A120511.P2561251445670100001
 
 `A270200(A266977(n))+n`
@@ -2882,29 +2907,6 @@ namespace A120511
 /-- `A270200(A266977(n))+n` -/
 def P2561251445670100001.Spec : Prop :=
   ∀ n, P2561251445670100001.a n = A120511 (n + 1)
-
-end A120511
-
-/-! ## A120511.P15414536215274871145
-
-`A101925(n)+A029837(n+1)`
--/
-
-namespace A120511.P15414536215274871145
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A101925 n + A029837 (n + 1)
-
-end
-
-end A120511.P15414536215274871145
-
-namespace A120511
-
-/-- `A101925(n)+A029837(n+1)` -/
-def P15414536215274871145.Spec : Prop :=
-  ∀ n, P15414536215274871145.a n = A120511 (n + 1)
 
 end A120511
 
@@ -9847,6 +9849,35 @@ def P8627656447174035492.Spec : Prop :=
 
 end A120533
 
+/-! ## A120533.P801636746342201159
+
+`eq[A333657(n+1), A353851(n)]`
+-/
+
+namespace A120533.P801636746342201159
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A333657 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A353851 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
+
+end
+
+end A120533.P801636746342201159
+
+namespace A120533
+
+/-- `eq[A333657(n+1), A353851(n)]` -/
+def P801636746342201159.Spec : Prop :=
+  ∀ n, (P801636746342201159.a n : ℤ) = A120533 (n + 1)
+
+end A120533
+
 /-!
 # A120534: Untouchable 3-almost primes.
 
@@ -10431,6 +10462,21 @@ end
 
 end A120538.P3476316678677961427
 
+/-! ## A120538.P11007703988185632656
+
+`A317243(A151029(n+1))`
+-/
+
+namespace A120538.P11007703988185632656
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A317243 (A151029 (n + 1)).toNat
+
+end
+
+end A120538.P11007703988185632656
+
 /-!
 # A120539: Sequence that except for initial 1 is the complement of its inverse binomial transform.
 
@@ -10493,21 +10539,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A120543.P4873308261835302128
-
-/-! ## A120543.P7942912588908923263
-
-`A172309(2^n)*(n+1)*(n+1)`
--/
-
-namespace A120543.P7942912588908923263
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A172309 (2 ^ n) * (n + 1 : ℤ) * (n + 1 : ℤ)
-
-end
-
-end A120543.P7942912588908923263
 
 /-!
 # A120545: Bond percolation series for Kagome lattice.
@@ -11321,24 +11352,6 @@ end A120565.P7863142493512006912
 The programs for A120566, there is no canonical definition to state claims against.
 -/
 
-/-! ## A120566.P11089967896875045595
-
-`A319899(∏[n-a(n-1)])` with `a(0)=1, a(1)=1`
--/
-
-namespace A120566.P11089967896875045595
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.rec [1, 1] fun n f1 =>
-  (n : ℤ) - f1 (n - 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A319899 (∏ j ∈ Finset.range (n + 1), f1 j).toNat
-
-end
-
-end A120566.P11089967896875045595
-
 /-! ## A120566.P9326428030874283945
 
 `A358528(2*a(n-2))-4` with `a(0)=1, a(1)=1, a(2)=1, a(3)=3`
@@ -11368,6 +11381,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A120566.P18080508305632240696
+
+/-! ## A120566.P5822543789488147728
+
+`A333301(A022553(n))`
+-/
+
+namespace A120566.P5822543789488147728
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A333301 (A022553 n).toNat
+
+end
+
+end A120566.P5822543789488147728
 
 /-!
 # A120567: G.f. A(x) satisfies: A(x) = x + x*A(x) + x^2*A(A(x)) + x^3*A(A(A(x))) +...
@@ -11504,21 +11532,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A120569.P12923282716286821557
-
-/-! ## A120569.P13884238224503970698
-
-`A347653(A347663(3*n+1))%A347627(n+1)`
--/
-
-namespace A120569.P13884238224503970698
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A347653 (A347663 (3 * n + 1)).toNat) (A347627 (n + 1))
-
-end
-
-end A120569.P13884238224503970698
 
 /-! ## A120569.P16622568885381332227
 
@@ -13088,21 +13101,6 @@ end
 
 end A120583.P16864117026529216860
 
-/-! ## A120583.P8852049554552760827
-
-`6*A374249(A259792(n))`
--/
-
-namespace A120583.P8852049554552760827
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  6 * A374249 (A259792 n).toNat
-
-end
-
-end A120583.P8852049554552760827
-
 /-!
 # A120585: Smallest highly composite number(A002182) with n digits.
 
@@ -14351,30 +14349,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A120597.P7992757882761172181
-
-/-!
-# A120598: G.f. satisfies: 30*A(x) = 29 + 125*x + A(x)^5, starting with [1,5,10].
-
-The programs for A120598, there is no canonical definition to state claims against.
--/
-
-/-! ## A120598.P9253160714793134441
-
-`record[gcd(A341383(n+1), A343506(2*(n+1)))]`
--/
-
-namespace A120598.P9253160714793134441
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (A341383 (n + 1)) (A343506 (2 * (n + 1)))
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A120598.P9253160714793134441
 
 /-!
 # A120599: G.f. satisfies: 13*A(x) = 12 + 32*x + A(x)^5, starting with [1,4,20].

@@ -1,0 +1,26 @@
+{
+  "description": "Number of permutations of {1..n} such that the primes appear in increasing order.",
+  "id": "A402973",
+  "mentions": [
+    "A000142",
+    "A000720",
+    "A037031",
+    "A062298",
+    "A247978",
+    "A401019",
+    "A401790",
+    "A401831",
+    "A401847",
+    "A402378"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 25,
+    "source": "oeis-bfile"
+  }
+}

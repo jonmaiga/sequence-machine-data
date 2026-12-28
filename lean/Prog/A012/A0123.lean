@@ -13,15 +13,16 @@ import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C014
 import Seq.B000.C015
-import Seq.B000.C019
+import Seq.B000.C020
 import Seq.B000.C022
 import Seq.B000.C028
 import Seq.B000.C030
 import Seq.B000.C040
 import Seq.B001.C002
-import Seq.B001.C005
+import Seq.B001.C004
 import Seq.B001.C010
 import Seq.B001.C013
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C002
 import Seq.B002.C003
@@ -41,13 +42,12 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C015
+import Seq.Opaque.C016
 import Seq.Opaque.C017
-import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import Seq.Opaque.C024
 
 /-!
@@ -1268,21 +1268,6 @@ end A012355.P18132371014477766987
 The programs for A012361, there is no canonical definition to state claims against.
 -/
 
-/-! ## A012361.P4311789309099791911
-
-`n*A089864(a(n-1))` with `a(0)=0, a(1)=1`
--/
-
-namespace A012361.P4311789309099791911
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0, 1] fun n a =>
-  (n : ℤ) * A089864 (a (n - 1)).toNat
-
-end
-
-end A012361.P4311789309099791911
-
 /-! ## A012361.P11430775991098238171
 
 `A263977(a(n-1))*n` with `a(0)=0, a(1)=1`
@@ -1297,6 +1282,21 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [0, 1] fun n a =>
 end
 
 end A012361.P11430775991098238171
+
+/-! ## A012361.P11940621022743359255
+
+`n*A102464(A102356(n))`
+-/
+
+namespace A012361.P11940621022743359255
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (n : ℤ) * A102464 (A102356 n).toNat
+
+end
+
+end A012361.P11940621022743359255
 
 /-!
 # A012363: arctanh(tan(x)*exp(x))=x+2/2!*x^2+7/3!*x^3+36/4!*x^4+285/5!*x^5...

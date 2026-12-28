@@ -1,0 +1,17 @@
+{
+  "description": "Expansion of (Sum_{k>=0} binomial(9*k,k) * x^k)^(1/3).",
+  "id": "A403425",
+  "mentions": [
+    "A059967",
+    "A169958"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 19,
+    "source": "joeis"
+  }
+}

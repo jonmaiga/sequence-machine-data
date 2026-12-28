@@ -2,10 +2,13 @@
   "description": "Number of simple strong triangulations of a fixed hexagon with n interior nodes.",
   "id": "A341921",
   "mentions": [
+    "A000256",
     "A210664",
     "A341918"
   ],
   "tags": [
+    "easy",
+    "formulas",
     "nonn"
   ],
   "terms": {

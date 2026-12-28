@@ -1,0 +1,24 @@
+{
+  "description": "Number of strict knapsack 2-dimensional vector partitions of (n, n).",
+  "id": "A403159",
+  "mentions": [
+    "A002774",
+    "A108917",
+    "A219554",
+    "A275972",
+    "A292886",
+    "A323091",
+    "A396565",
+    "A397646",
+    "A398329"
+  ],
+  "tags": [
+    "hard",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 37,
+    "source": "oeis-entry"
+  }
+}

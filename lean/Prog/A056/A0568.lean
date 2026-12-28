@@ -18,7 +18,6 @@ import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
-import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
@@ -38,8 +37,10 @@ import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C043
+import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C049
 import Seq.B001.C000
 import Seq.B001.C001
@@ -62,7 +63,6 @@ import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B002.C006
-import Seq.B002.C007
 import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C001
@@ -82,6 +82,7 @@ import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B006.C002
+import Seq.B007.C000
 import Seq.B008.C000
 import Seq.B009.C000
 import Seq.B010.C000
@@ -122,7 +123,7 @@ set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
 
 /-!
-# A056800: Numbers n such that 6*9^n +1 is prime.
+# A056800: Numbers k such that 6*9^k + 1 is prime.
 
 The programs for A056800, there is no canonical definition to state claims against.
 -/
@@ -595,7 +596,7 @@ end
 end A056805.P8211554391177411855
 
 /-!
-# A056806: Numbers n such that 4*10^n + 1 is prime.
+# A056806: Numbers k such that 4*10^k + 1 is prime.
 
 The programs for A056806, there is no canonical definition to state claims against.
 -/
@@ -3591,6 +3592,28 @@ end
 
 end A056815.P6650013631759633790
 
+/-! ## A056815.P3762213278131400777
+
+`∩[A036978(n+1), A166159(n+1)]`
+-/
+
+namespace A056815.P3762213278131400777
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A036978 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A166159 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A056815.P3762213278131400777
+
 /-! ## A056815.P1959157372620919830
 
 `∩[A036978(n+1), A053577(n+1)]`
@@ -3652,24 +3675,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A056815.P358948557566321238
-
-/-! ## A056815.P9746837685344869637
-
-`filter[A036978(n+1), A010051(#)]`
--/
-
-namespace A056815.P9746837685344869637
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A036978 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => A010051 (f1 j).toNat = 1) n)
-
-end
-
-end A056815.P9746837685344869637
 
 /-!
 # A056816: Primes in the tribonacci sequence A000213.
@@ -3870,26 +3875,26 @@ end
 
 end A056817.P13062123722933628324
 
-/-! ## A056817.P13775498148827912589
+/-! ## A056817.P7447142821983683702
 
-`eq[n, A292271(A171592(n))]`
+`eq[A314932(n), A315043(n)]`
 -/
 
-namespace A056817.P13775498148827912589
+namespace A056817.P7447142821983683702
 noncomputable section
 
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A314932 n
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A292271 (A171592 n).toNat
+  A315043 n
 
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n
+  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
 
 end
 
-end A056817.P13775498148827912589
+end A056817.P7447142821983683702
 
 /-!
 # A056818: A number n is included if n^2 divides n-th term of A056855.
@@ -4947,6 +4952,21 @@ end
 
 end A056823.P993975662345025395
 
+/-! ## A056823.P14954695236199114722
+
+`A389742(n)-A389920(n)`
+-/
+
+namespace A056823.P14954695236199114722
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A389742 n - A389920 n
+
+end
+
+end A056823.P14954695236199114722
+
 /-! ## A056823.P11290360048893723430
 
 `A011782(n)-(A000065(n)+1)`
@@ -5145,21 +5165,6 @@ end
 
 end A056823.P7099056191880748049
 
-/-! ## A056823.P5086924308872877290
-
-`A011782(n)+A230441(n)-A015128(n)`
--/
-
-namespace A056823.P5086924308872877290
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A011782 n + (A230441 n - A015128 n)
-
-end
-
-end A056823.P5086924308872877290
-
 /-!
 # A056824: Numbers of the form p^(2k+1), p prime, k >= 1.
 
@@ -5187,6 +5192,28 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A056824.P6432747168780085069
+
+/-! ## A056824.P10301889162550966709
+
+`∩[A246549(n+1), A402673(n+1)]`
+-/
+
+namespace A056824.P10301889162550966709
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A246549 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A402673 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A056824.P10301889162550966709
 
 /-! ## A056824.P1603223773907354874
 
@@ -5583,28 +5610,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A056824.P9537291998371040517
-
-/-! ## A056824.P13996306678634494539
-
-`∩[A025475(n+1), A370788(n+1)]`
--/
-
-namespace A056824.P13996306678634494539
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A025475 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A370788 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A056824.P13996306678634494539
 
 /-!
 # A056825: Numbers such that no smaller positive integer has the same maximal palindrome in the periodic part of the simple continued fraction for its square root.
@@ -10168,26 +10173,33 @@ def P4054145799921707045.Spec : Prop :=
 
 end A056847
 
-/-! ## A056847.P700496860242093391
+/-! ## A056847.P17540705021722221417
 
-`n-A000194(n)`
+`floor(∪[2*n+1, 2*n²]/2)`
 -/
 
-namespace A056847.P700496860242093391
+namespace A056847.P17540705021722221417
 noncomputable section
 
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  2 * n + 1
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  2 * n ^ 2
+
+open Classical in
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n : ℤ) - A000194 n
+  ⌊(SequenceMachineLib.nth (fun x => (∃ j, f1 j = x) ∨ ∃ j, f2 j = x) n : ℚ) / 2⌋
 
 end
 
-end A056847.P700496860242093391
+end A056847.P17540705021722221417
 
 namespace A056847
 
-/-- `n-A000194(n)` -/
-def P700496860242093391.Spec : Prop :=
-  ∀ n, P700496860242093391.a n = A056847 n
+/-- `floor(∪[2*n+1, 2*n²]/2)` -/
+def P17540705021722221417.Spec : Prop :=
+  ∀ n, P17540705021722221417.a n = A056847 n
 
 end A056847
 
@@ -12026,36 +12038,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A056858.P17947622015715672197
-
-/-! ## A056858.P1662208237904821286
-
-`A338331(A008278(n+1))-A027188(A362899(n))`
--/
-
-namespace A056858.P1662208237904821286
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A338331 (A008278 (n + 1)).toNat - A027188 (A362899 n).toNat
-
-end
-
-end A056858.P1662208237904821286
-
-/-! ## A056858.P15962821279296893426
-
-`A338331(A008278(n+1)+1)-1-A002924(A036468(n+1))`
--/
-
-namespace A056858.P15962821279296893426
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A338331 (A008278 (n + 1) + 1).toNat - 1 - A002924 (A036468 (n + 1)).toNat
-
-end
-
-end A056858.P15962821279296893426
 
 /-!
 # A056859: Triangle of number of falls in set partitions of n.
@@ -14734,20 +14716,20 @@ end A056871.P4360510856224497569
 The programs for A056872, there is no canonical definition to state claims against.
 -/
 
-/-! ## A056872.P6511270768185249844
+/-! ## A056872.P18005064641420813537
 
-`A124468(3*n+4)%(10*a(n-1))` with `a(0)=1, a(1)=5, a(2)=25, a(3)=42`
+`A320226(A119048(n+1))`
 -/
 
-namespace A056872.P6511270768185249844
+namespace A056872.P18005064641420813537
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 5, 25, 42] fun n a =>
-  Int.tmod (A124468 (3 * n + 4)) (10 * a (n - 1))
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A320226 (A119048 (n + 1)).toNat
 
 end
 
-end A056872.P6511270768185249844
+end A056872.P18005064641420813537
 
 /-!
 # A056873: Numbers k such that k | p(k) - q(k) where p(k) = partition numbers (A000041) and q(k) = partition numbers into distinct parts (A000009).
@@ -15424,21 +15406,6 @@ end A056878.P14278364227354329021
 
 The programs for A056879, there is no canonical definition to state claims against.
 -/
-
-/-! ## A056879.P1038307666121312342
-
-`A006746(n+1)-A307598(A000032(n))`
--/
-
-namespace A056879.P1038307666121312342
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A006746 (n + 1) - A307598 (A000032 n).toNat
-
-end
-
-end A056879.P1038307666121312342
 
 /-! ## A056879.P4627947186496393529
 
@@ -16373,6 +16340,29 @@ namespace A056892
 /-- `A117767(n+1)-A106044(n+1)` -/
 def P6903527443352566077.Spec : Prop :=
   ∀ n, P6903527443352566077.a n = A056892 (n + 1)
+
+end A056892
+
+/-! ## A056892.P14735971240807999860
+
+`A347794(A100484(n+1))`
+-/
+
+namespace A056892.P14735971240807999860
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A347794 (A100484 (n + 1)).toNat
+
+end
+
+end A056892.P14735971240807999860
+
+namespace A056892
+
+/-- `A347794(A100484(n+1))` -/
+def P14735971240807999860.Spec : Prop :=
+  ∀ n, P14735971240807999860.a n = A056892 (n + 1)
 
 end A056892
 
@@ -17363,6 +17353,21 @@ end
 
 end A056898.P2020602379790067334
 
+/-! ## A056898.P7150250094320448858
+
+`A085099(n+1)%A259175(n+1)`
+-/
+
+namespace A056898.P7150250094320448858
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A085099 (n + 1)) (A259175 (n + 1))
+
+end
+
+end A056898.P7150250094320448858
+
 /-! ## A056898.P892953457055234620
 
 `(1-A010051(n+1))*A085099(n+1)`
@@ -17437,21 +17442,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A056898.P11106340627095734410
-
-/-! ## A056898.P7150250094320448858
-
-`A085099(n+1)%A259175(n+1)`
--/
-
-namespace A056898.P7150250094320448858
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A085099 (n + 1)) (A259175 (n + 1))
-
-end
-
-end A056898.P7150250094320448858
 
 /-!
 # A056899: Primes of the form k^2 + 2.

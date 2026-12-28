@@ -1,0 +1,19 @@
+{
+  "description": "Number of set partitions of the cyclic group Z_n having no transversal whose consecutive cyclic distances are a permutation of the block sizes.",
+  "id": "A401781",
+  "mentions": [
+    "A000110",
+    "A084708",
+    "A401780"
+  ],
+  "tags": [
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 16,
+    "source": "oeis-entry"
+  }
+}

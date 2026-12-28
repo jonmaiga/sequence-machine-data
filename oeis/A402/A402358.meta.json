@@ -1,0 +1,30 @@
+{
+  "description": "Irregular triangle read by rows: T(n, k) is the number of k-element subsets of the proper divisors of m(n) whose sum is divisible by m(n), for 0 <= k < tau(m(n)), where m = A005101 and tau = A000005.",
+  "id": "A402358",
+  "mentions": [
+    "A000005",
+    "A000203",
+    "A000396",
+    "A001065",
+    "A005100",
+    "A005101",
+    "A006037",
+    "A006585",
+    "A007691",
+    "A091194",
+    "A166069",
+    "A181700",
+    "A280518",
+    "A402359"
+  ],
+  "tags": [
+    "formulas",
+    "nonn",
+    "tabf"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 97,
+    "source": "oeis-bfile"
+  }
+}

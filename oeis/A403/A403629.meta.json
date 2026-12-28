@@ -1,0 +1,22 @@
+{
+  "description": "Perfect powers that are exponentially squarefree numbers.",
+  "id": "A403629",
+  "mentions": [
+    "A001597",
+    "A005117",
+    "A008683",
+    "A209061",
+    "A383105",
+    "A384418"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 52,
+    "source": "oeis-bfile"
+  }
+}

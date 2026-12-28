@@ -17,11 +17,14 @@ import Seq.B000.C018
 import Seq.B000.C024
 import Seq.B000.C027
 import Seq.B000.C030
-import Seq.B000.C031
+import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B000.C040
-import Seq.B000.C042
+import Seq.B000.C041
+import Seq.B000.C043
+import Seq.B000.C047
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -36,11 +39,13 @@ import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C004
+import Seq.B002.C005
 import Seq.B002.C006
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C004
+import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
@@ -78,7 +83,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.offset_window_closers
 import Tactics.generating_function
@@ -724,28 +728,6 @@ end
 
 end A136802.P9463777586548945139
 
-/-! ## A136802.P9548923978749358959
-
-`∩[A100318(n+1), A114331(n+2)]`
--/
-
-namespace A136802.P9548923978749358959
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A100318 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A114331 (n + 2)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A136802.P9548923978749358959
-
 /-! ## A136802.P7847462877345044218
 
 `∩[A167707(n+1), A114331(n+2)]`
@@ -767,6 +749,28 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A136802.P7847462877345044218
+
+/-! ## A136802.P9548923978749358959
+
+`∩[A100318(n+1), A114331(n+2)]`
+-/
+
+namespace A136802.P9548923978749358959
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A100318 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A114331 (n + 2)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A136802.P9548923978749358959
 
 /-!
 # A136803: Squares mod 257.
@@ -2320,6 +2324,36 @@ end
 
 end A136808.P1353768826597956247
 
+/-! ## A136808.P6606074186119404597
+
+`A136831(n+1)%A004406(n)`
+-/
+
+namespace A136808.P6606074186119404597
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A136831 (n + 1)) (A004406 n)
+
+end
+
+end A136808.P6606074186119404597
+
+/-! ## A136808.P16714663777652669453
+
+`A136836(n+1)%A004406(n)`
+-/
+
+namespace A136808.P16714663777652669453
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A136836 (n + 1)) (A004406 n)
+
+end
+
+end A136808.P16714663777652669453
+
 /-! ## A136808.P2738235495970685077
 
 `∩[A136809(n+1), A136821(n+1)]`
@@ -3807,27 +3841,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A136818.P2126747292781816136
-
-/-! ## A136818.P18035607837681189461
-
-`lt[A007953(n), A317713(A375929(n+1))]`
--/
-
-namespace A136818.P18035607837681189461
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007953 n
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A317713 (A375929 (n + 1)).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
-
-end
-
-end A136818.P18035607837681189461
 
 /-!
 # A136820: Numbers k such that k and k^2 use only the digits 0, 1, 2, 4 and 8.
@@ -5401,24 +5414,6 @@ end
 
 end A136838.P7058173699095844405
 
-/-! ## A136838.P4945930580596223943
-
-`record[10*A167976(a(A002265(2+n)))]` with `a(0)=0, a(1)=1, a(2)=4, a(3)=6`
--/
-
-namespace A136838.P4945930580596223943
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.rec [0, 1, 4, 6] fun n f1 =>
-  10 * A167976 (f1 (A002265 (2 + n)).toNat).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A136838.P4945930580596223943
-
 /-! ## A136838.P8940824585119984488
 
 `lt[A004086(n²), 10]*A000034(A274612(3*n+1))`
@@ -5475,6 +5470,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A136839.P4841284721051173769
+
+/-! ## A136839.P16120846151595421031
+
+`A330740(A136863(n+1))`
+-/
+
+namespace A136839.P16120846151595421031
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A330740 (A136863 (n + 1)).toNat
+
+end
+
+end A136839.P16120846151595421031
 
 /-!
 # A136840: Numbers k such that k and k^2 use only the digits 0, 1, 3, 4 and 8.
@@ -5550,6 +5560,36 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A136841.P529738633875350454
+
+/-! ## A136841.P6658842923443902351
+
+`A040115(A004663(n+1))`
+-/
+
+namespace A136841.P6658842923443902351
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A040115 (A004663 (n + 1)).toNat
+
+end
+
+end A136841.P6658842923443902351
+
+/-! ## A136841.P18345802575872738287
+
+`A062279(A136846(n+1))`
+-/
+
+namespace A136841.P18345802575872738287
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A062279 (A136846 (n + 1)).toNat
+
+end
+
+end A136841.P18345802575872738287
 
 /-!
 # A136842: Numbers k such that k and k^2 use only the digits 0, 1, 3 and 5.
@@ -5852,6 +5892,21 @@ end
 
 end A136846.P14186767269650317746
 
+/-! ## A136846.P222118983554205495
+
+`A004177(A136853(n+1))`
+-/
+
+namespace A136846.P222118983554205495
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004177 (A136853 (n + 1)).toNat
+
+end
+
+end A136846.P222118983554205495
+
 /-!
 # A136847: Numbers k such that k and k^2 use only the digits 0, 1, 3 and 6.
 
@@ -6084,6 +6139,21 @@ end A136847.P18102015753120984399
 The programs for A136849, there is no canonical definition to state claims against.
 -/
 
+/-! ## A136849.P1863245324215237167
+
+`A004178(A136847(n+1))`
+-/
+
+namespace A136849.P1863245324215237167
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004178 (A136847 (n + 1)).toNat
+
+end
+
+end A136849.P1863245324215237167
+
 /-! ## A136849.P11035353124922776645
 
 `A222236(A136846(n+1))`
@@ -6132,19 +6202,19 @@ end
 
 end A136849.P6604704049817289832
 
-/-! ## A136849.P16754059615768306437
+/-! ## A136849.P475992103546144682
 
-`∩[A130576(n), A136843(n+1)]`
+`∩[A018834(n+1), A137386(n+1)]`
 -/
 
-namespace A136849.P16754059615768306437
+namespace A136849.P475992103546144682
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A130576 n
+  A018834 (n + 1)
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A136843 (n + 1)
+  A137386 (n + 1)
 
 open Classical in
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
@@ -6152,7 +6222,7 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A136849.P16754059615768306437
+end A136849.P475992103546144682
 
 /-!
 # A136850: Numbers k such that k and k^2 use only the digits 0, 1, 3, 6 and 9.
@@ -6240,34 +6310,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A136850.P10303211109370919595
-
-/-!
-# A136851: a(1)=3 (smallest odd prime); for n>=2, a(n) = smallest prime such that 1) a(n)-a(n-1) = prime if odd, else double of prime and 2) for sum_{ k = 1..n } a(k) = prime if odd, else double of prime.
-
-The programs for A136851, there is no canonical definition to state claims against.
--/
-
-/-! ## A136851.P6901735532102770548
-
-`A316857(∪[A033875(2*(n+2)), A034472(n)])`
--/
-
-namespace A136851.P6901735532102770548
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A033875 (2 * (n + 2))
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A034472 n
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A316857 (SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n)
-
-end
-
-end A136851.P6901735532102770548
 
 /-!
 # A136852: Numbers k such that k and k^2 use only the digits 0, 1, 3, 8 and 9.
@@ -7709,56 +7751,85 @@ end
 end A136869.P8783037672339173049
 
 /-!
-# A136870: Numbers k such that k and k^2 use only the digits 0, 1, 5, 6 and 8.
-
-The programs for A136870, there is no canonical definition to state claims against.
--/
-
-/-! ## A136870.P5367316024522187863
-
-`A037314(record[A193403(n+1)²])`
--/
-
-namespace A136870.P5367316024522187863
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A193403 (n + 1) ^ 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A037314 (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)).toNat
-
-end
-
-end A136870.P5367316024522187863
-
-/-!
 # A136874: Numbers k such that k and k^2 use only the digits 0, 1, 5, 8 and 9.
 
 The programs for A136874, there is no canonical definition to state claims against.
 -/
 
-/-! ## A136874.P13628060374174486837
+/-! ## A136874.P2273058071419743668
 
-`∩[A136852(n+1), A168042(n+1)]`
+`lcm(A103754(n+1), A136881(n+1))`
 -/
 
-namespace A136874.P13628060374174486837
+namespace A136874.P2273058071419743668
 noncomputable section
 
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A136852 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A168042 (n + 1)
-
-open Classical in
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+  Int.lcm (A103754 (n + 1)) (A136881 (n + 1))
 
 end
 
-end A136874.P13628060374174486837
+end A136874.P2273058071419743668
+
+/-! ## A136874.P9414156791299652060
+
+`A136881(n+1)%A008525(n)`
+-/
+
+namespace A136874.P9414156791299652060
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A136881 (n + 1)) (A008525 n)
+
+end
+
+end A136874.P9414156791299652060
+
+/-! ## A136874.P5164059433687444660
+
+`A004182(A136881(n+1))`
+-/
+
+namespace A136874.P5164059433687444660
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004182 (A136881 (n + 1)).toNat
+
+end
+
+end A136874.P5164059433687444660
+
+/-! ## A136874.P4087755968930079579
+
+`A004177(A136879(n+1))`
+-/
+
+namespace A136874.P4087755968930079579
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004177 (A136879 (n + 1)).toNat
+
+end
+
+end A136874.P4087755968930079579
+
+/-! ## A136874.P17996668110590123016
+
+`A004179(A136881(n+1))`
+-/
+
+namespace A136874.P17996668110590123016
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004179 (A136881 (n + 1)).toNat
+
+end
+
+end A136874.P17996668110590123016
 
 /-!
 # A136875: Numbers k such that k and k^2 use only the digits 0, 1, 6 and 7.
@@ -9073,24 +9144,6 @@ end
 
 end A136893.P9968388534361984511
 
-/-! ## A136893.P13143289636420491563
-
-`10*A176488(∑[n])*a(n-1)` with `a(0)=0, a(1)=6`
--/
-
-namespace A136893.P13143289636420491563
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0, 6] fun n a =>
-  10 * A176488 (∑ j ∈ Finset.range (n + 1), f1 j) * a (n - 1)
-
-end
-
-end A136893.P13143289636420491563
-
 /-! ## A136893.P16306808700045250221
 
 `floor(floor(floor(A186668(n+4)/10)/10)/10)`
@@ -9121,11 +9174,63 @@ end
 
 end A136893.P6814911136308137360
 
+/-! ## A136893.P18391133842012973764
+
+`∩[A075904(n+1), A204093(n)]`
+-/
+
+namespace A136893.P18391133842012973764
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A075904 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A204093 n
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A136893.P18391133842012973764
+
 /-!
 # A136894: Numbers k such that k and k^2 use only the digits 0, 2, 3, 6 and 9.
 
 The programs for A136894, there is no canonical definition to state claims against.
 -/
+
+/-! ## A136894.P7819983189204479230
+
+`A004176(A136939(n+1))`
+-/
+
+namespace A136894.P7819983189204479230
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004176 (A136939 (n + 1)).toNat
+
+end
+
+end A136894.P7819983189204479230
+
+/-! ## A136894.P8064178544051440089
+
+`A004177(A136946(n+1))`
+-/
+
+namespace A136894.P8064178544051440089
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004177 (A136946 (n + 1)).toNat
+
+end
+
+end A136894.P8064178544051440089
 
 /-! ## A136894.P10644570951454261280
 
@@ -9162,6 +9267,24 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A136894.P7084500664950282838
+
+/-! ## A136894.P3056700429431841939
+
+`filter[A136945(n+1), A329680(#)]`
+-/
+
+namespace A136894.P3056700429431841939
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A136945 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => A329680 (f1 j).toNat = 1) n)
+
+end
+
+end A136894.P3056700429431841939
 
 /-!
 # A136895: Numbers k such that k and k^2 use only the digits 0, 2, 3, 7 and 9.

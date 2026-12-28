@@ -1,0 +1,23 @@
+{
+  "description": "Decimal expansion of (1/3)*log(2) + (1/2)*log(3).",
+  "id": "A404097",
+  "mentions": [
+    "A002162",
+    "A002391",
+    "A156057",
+    "A193535",
+    "A253583",
+    "A404098"
+  ],
+  "tags": [
+    "cons",
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 100,
+    "source": "oeis-entry"
+  }
+}

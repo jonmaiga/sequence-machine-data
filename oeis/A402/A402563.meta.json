@@ -1,0 +1,23 @@
+{
+  "description": "Primes p such that Product_{primes q < p} (q-1) == -1 (mod p).",
+  "id": "A402563",
+  "mentions": [
+    "A000720",
+    "A002110",
+    "A005867",
+    "A062347",
+    "A066735",
+    "A341804",
+    "A402562"
+  ],
+  "tags": [
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 5,
+    "source": "oeis-entry"
+  }
+}

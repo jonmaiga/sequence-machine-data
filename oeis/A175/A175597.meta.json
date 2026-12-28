@@ -1,5 +1,5 @@
 {
-  "description": "Minimal run length in binary representation of n.",
+  "description": "Minimum run length in the binary representation of n.",
   "id": "A175597",
   "mentions": [
     "A043276"
@@ -11,6 +11,6 @@
   "terms": {
     "offset": 1,
     "size": 105,
-    "source": "oeis-entry"
+    "source": "joeis"
   }
 }

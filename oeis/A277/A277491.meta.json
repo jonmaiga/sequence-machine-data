@@ -2,7 +2,8 @@
   "description": "Number of triangles in the standard triangulation of the n-th approximation of the Koch snowflake fractal.",
   "id": "A277491",
   "mentions": [
-    "A277492"
+    "A277492",
+    "A282563"
   ],
   "tags": [
     "easy",

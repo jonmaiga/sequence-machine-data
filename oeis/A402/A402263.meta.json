@@ -1,0 +1,19 @@
+{
+  "description": "Number of key comparisons to sort all n! permutations of n distinct elements by dual pivot quicksort algorithm of Sedgewick and Wayne.",
+  "id": "A402263",
+  "mentions": [
+    "A001008",
+    "A002805",
+    "A288964",
+    "A288965"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 22,
+    "source": "oeis-bfile"
+  }
+}

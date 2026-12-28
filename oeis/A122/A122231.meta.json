@@ -1,5 +1,5 @@
 {
-  "description": "Iterates of A122227, starting from A122227(4)=17.",
+  "description": "Iterates of A122227, starting from 4.",
   "id": "A122231",
   "mentions": [
     "A122227",
@@ -13,6 +13,6 @@
   "terms": {
     "offset": 1,
     "size": 12,
-    "source": "oeis-entry"
+    "source": "joeis"
   }
 }

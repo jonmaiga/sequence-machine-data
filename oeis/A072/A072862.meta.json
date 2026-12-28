@@ -1,9 +1,12 @@
 {
-  "description": "The smallest k>1 such that k divides sigma(k*n) is equal to 6.",
+  "description": "Numbers m for which the smallest k > 1 such that k divides sigma(k*m) is equal to 6.",
   "id": "A072862",
   "mentions": [
+    "A000203",
     "A049605",
-    "A074384"
+    "A067051",
+    "A074384",
+    "A402533"
   ],
   "tags": [
     "easy",

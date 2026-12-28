@@ -1,0 +1,17 @@
+{
+  "description": "Maximum number of abelian subgroups needed to cover a finite group with at most n pairwise noncommuting elements.",
+  "id": "A402698",
+  "mentions": [
+    "A401676"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 50,
+    "source": "joeis"
+  }
+}

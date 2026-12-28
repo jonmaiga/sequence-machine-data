@@ -1,5 +1,5 @@
 {
-  "description": "Interspersion fractally induced by A009620, a rectangular array, by antidiagonals.",
+  "description": "Interspersion fractally induced by the insertion ranks p(n) = 1 + floor(n/3), n >= 1, read by antidiagonals.",
   "id": "A195077",
   "mentions": [
     "A009620",
@@ -16,6 +16,6 @@
   "terms": {
     "offset": 1,
     "size": 69,
-    "source": "oeis-entry"
+    "source": "joeis"
   }
 }

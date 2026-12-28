@@ -7,7 +7,6 @@ import Seq.B000.C004
 import Seq.B000.C006
 import Seq.B000.C007
 import Seq.B000.C009
-import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
@@ -28,17 +27,17 @@ import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
+import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C039
 import Seq.B000.C050
 import Seq.B001.C000
-import Seq.B001.C001
 import Seq.B001.C002
-import Seq.B001.C003
 import Seq.B001.C005
 import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
+import Seq.B001.C011
 import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C001
@@ -76,7 +75,6 @@ import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
-import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
@@ -531,6 +529,35 @@ def P95004836490826560.Spec : Prop :=
 
 end A252814
 
+/-! ## A252814.P17707244845634362972
+
+`∑[∑[C(n+2, 2)+n-1]]+n+2`
+-/
+
+namespace A252814.P17707244845634362972
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (Nat.choose (n + 2) 2 : ℤ) + ((n : ℤ) - 1)
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f2 j
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j + (n + 2 : ℤ)
+
+end
+
+end A252814.P17707244845634362972
+
+namespace A252814
+
+/-- `∑[∑[C(n+2, 2)+n-1]]+n+2` -/
+def P17707244845634362972.Spec : Prop :=
+  ∀ n, P17707244845634362972.a n = A252814 (n + 1)
+
+end A252814
+
 /-! ## A252814.P12927369928023477994
 
 `∑[∑[a(n-1)+n+2]]+n+2` with `a(0)=0`
@@ -844,7 +871,7 @@ end A252814
 /-!
 # A252815: Number of n X 3 nonnegative integer arrays with upper left 0 and every value within 2 of its city block distance from the upper left and every value increasing by 0 or 1 with every step right or down.
 
-The programs for A252815, the canonical program `A252815.P8172004683234130111` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A252815 has offset 1).
+The programs for A252815, the canonical program `A252815.P8172004683234130111` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A252815 has offset 1).
 
 The definition of A252815 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 9999 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -979,7 +1006,7 @@ end A252815
 
 `A202752(n+2)+C(n, 2)`
 
-The canonical program, it is in `Seq.B001.C010`.
+The canonical program, it is in `Seq.B001.C011`.
 -/
 
 namespace A252815
@@ -1979,7 +2006,7 @@ end A252821.P7242747781904324169
 /-!
 # A252822: Number of n X 2 nonnegative integer arrays with upper left 0 and every value within 3 of its city block distance from the upper left and every value increasing by 0 or 1 with every step right or down.
 
-The programs for A252822, the canonical program `A252822.P3302283567831736258` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A252822 has offset 1).
+The programs for A252822, the canonical program `A252822.P3302283567831736258` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A252822 has offset 1).
 
 The definition of A252822 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2011,7 +2038,7 @@ end A252822
 
 `∑[A056078(n+1)+∑[∑[n+1]]]+1`
 
-The canonical program, it is in `Seq.B001.C010`.
+The canonical program, it is in `Seq.B001.C011`.
 -/
 
 namespace A252822
@@ -6964,21 +6991,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A252889.P13677833625512664052
-
-/-! ## A252889.P12238748358762838195
-
-`A374249(A051125(n+1)^A034851(n))`
--/
-
-namespace A252889.P12238748358762838195
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A374249 (SequenceMachineLib.roundAway ((A051125 (n + 1) : ℚ) ^ (A034851 n : ℤ))).toNat
-
-end
-
-end A252889.P12238748358762838195
 
 /-! ## A252889.P2308635674931837065
 

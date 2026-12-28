@@ -1,7 +1,9 @@
 {
   "description": "Greater twin prime p such that 2^p-1 is composite.",
   "id": "A087699",
-  "mentions": [],
+  "mentions": [
+    "A006512"
+  ],
   "tags": [
     "easy",
     "nonn"
@@ -9,6 +11,6 @@
   "terms": {
     "offset": 0,
     "size": 48,
-    "source": "oeis-bfile"
+    "source": "joeis"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of \"good\" manifolds in an n-serial polytope.",
+  "description": "Maximum number of \"good\" manifolds in an n-serial polytope.",
   "id": "A212350",
   "mentions": [
     "A000079",

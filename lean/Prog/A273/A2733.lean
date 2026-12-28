@@ -38,17 +38,17 @@ import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
+import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
-import Seq.B000.C047
 import Seq.B000.C049
 import Seq.B000.C050
+import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C002
-import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C007
@@ -97,6 +97,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.induction_first_order
@@ -902,7 +903,7 @@ end A273307.P14379484530383496968
 /-!
 # A273308: Maximum population of a 2 X n still life in Conway's Game of Life.
 
-The programs for A273308, the canonical program `A273308.P1266086608549206382` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A273308 has offset 1).
+The programs for A273308, the canonical program `A273308.P1266086608549206382` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A273308 has offset 1).
 
 The definition of A273308 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -938,7 +939,7 @@ end A273308
 
 `a(n-1)+a(n-3)-a(n-4)` with `a(0)=0, a(1)=4, a(2)=4, a(3)=6, a(4)=8`
 
-The canonical program, it is in `Seq.B000.C041`.
+The canonical program, it is in `Seq.B000.C042`.
 -/
 
 namespace A273308
@@ -1426,7 +1427,7 @@ end A273308
 /-!
 # A273309: Number of active (ON, black) cells in n-th stage of growth of two-dimensional cellular automaton defined by "Rule 641", based on the 5-celled von Neumann neighborhood.
 
-The programs for A273309, the canonical program `A273309.P8169876199379165272` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A273309 has offset 0).
+The programs for A273309, the canonical program `A273309.P8169876199379165272` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A273309 has offset 0).
 
 The definition of A273309 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2906 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1462,7 +1463,7 @@ end A273309
 
 `2*a(n-1)-2*a(n-3)+a(n-4)` with `a(0)=1, a(1)=4, a(2)=17, a(3)=40, a(4)=73, a(5)=112`
 
-The canonical program, it is in `Seq.B000.C041`.
+The canonical program, it is in `Seq.B000.C042`.
 -/
 
 namespace A273309
@@ -1970,7 +1971,7 @@ end A273309
 /-!
 # A273310: Number of active (ON, black) cells at stage 2^n-1 of the two-dimensional cellular automaton defined by "Rule 641", based on the 5-celled von Neumann neighborhood.
 
-The programs for A273310, the canonical program `A273310.P7831146037449978620` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A273310 has offset 0).
+The programs for A273310, the canonical program `A273310.P7831146037449978620` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A273310 has offset 0).
 
 The definition of A273310 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 166 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1979,7 +1980,7 @@ The definition of A273310 is `conjectured`: the Lean definition is a formula tha
 
 `ogf((1-3x+26x^2-16x^3-32x^4)/(1-7x+14x^2-8x^3))`
 
-The canonical program, it is in `Seq.B000.C041`.
+The canonical program, it is in `Seq.B000.C042`.
 -/
 
 namespace A273310
@@ -2470,7 +2471,7 @@ end A273310
 /-!
 # A273311: Partial sums of the number of active (ON, black) cells in n-th stage of growth of two-dimensional cellular automaton defined by "Rule 641", based on the 5-celled von Neumann neighborhood.
 
-The programs for A273311, the canonical program `A273311.P7967218362444120176` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A273311 has offset 0).
+The programs for A273311, the canonical program `A273311.P7967218362444120176` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A273311 has offset 0).
 
 The definition of A273311 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2782 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2506,7 +2507,7 @@ end A273311
 
 `3*a(n-1)-2*a(n-2)-2*a(n-3)+3*a(n-4)-a(n-5)` with `a(0)=1, a(1)=5, a(2)=22, a(3)=62, a(4)=135, a(5)=247`
 
-The canonical program, it is in `Seq.B000.C041`.
+The canonical program, it is in `Seq.B000.C042`.
 -/
 
 namespace A273311
@@ -2915,7 +2916,7 @@ end A273311
 /-!
 # A273312: First differences of number of active (ON, black) cells in n-th stage of growth of two-dimensional cellular automaton defined by "Rule 641", based on the 5-celled von Neumann neighborhood.
 
-The programs for A273312, the canonical program `A273312.P7603145436069608143` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A273312 has offset 0).
+The programs for A273312, the canonical program `A273312.P7603145436069608143` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A273312 has offset 0).
 
 The definition of A273312 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2748 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2951,7 +2952,7 @@ end A273312
 
 `a(n-1)+a(n-2)-a(n-3)` with `a(0)=3, a(1)=13, a(2)=23, a(3)=33, a(4)=39`
 
-The canonical program, it is in `Seq.B000.C041`.
+The canonical program, it is in `Seq.B000.C042`.
 -/
 
 namespace A273312
@@ -3294,7 +3295,7 @@ end A273312
 /-!
 # A273313: Number of active (ON, black) cells at stage 2^n-1 of the two-dimensional cellular automaton defined by "Rule 643", based on the 5-celled von Neumann neighborhood.
 
-The programs for A273313, the canonical program `A273313.P15542650037905279331` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A273313 has offset 0).
+The programs for A273313, the canonical program `A273313.P15542650037905279331` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A273313 has offset 0).
 
 The definition of A273313 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 165 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3330,7 +3331,7 @@ end A273313
 
 `7*a(n-1)-14*a(n-2)+8*a(n-3)` with `a(0)=1, a(1)=5, a(2)=41, a(3)=217, a(4)=953`
 
-The canonical program, it is in `Seq.B000.C041`.
+The canonical program, it is in `Seq.B000.C042`.
 -/
 
 namespace A273313
@@ -3721,7 +3722,7 @@ end A273313
 /-!
 # A273314: Partial sums of the number of active (ON, black) cells in n-th stage of growth of two-dimensional cellular automaton defined by "Rule 643", based on the 5-celled von Neumann neighborhood.
 
-The programs for A273314, the canonical program `A273314.P3518847398812258515` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A273314 has offset 0).
+The programs for A273314, the canonical program `A273314.P3518847398812258515` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A273314 has offset 0).
 
 The definition of A273314 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3757,7 +3758,7 @@ end A273314
 
 `4*a(n-1)-6*a(n-2)+4*a(n-3)-a(n-4)` with `a(0)=1, a(1)=6, a(2)=23, a(3)=64, a(4)=137`
 
-The canonical program, it is in `Seq.B000.C041`.
+The canonical program, it is in `Seq.B000.C042`.
 -/
 
 namespace A273314
@@ -4585,6 +4586,32 @@ theorem P3175366760444390400.correct : P3175366760444390400.Spec := by
 
 end A273316
 
+/-! ## A273316.P1024542801424729506
+
+`and(∑[(2*n+1)²]-n, -3)`
+-/
+
+namespace A273316.P1024542801424729506
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  (2 * n + 1) ^ 2
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ) - (n : ℤ)) (-3)
+
+end
+
+end A273316.P1024542801424729506
+
+namespace A273316
+
+/-- `and(∑[(2*n+1)²]-n, -3)` -/
+def P1024542801424729506.Spec : Prop :=
+  ∀ n, P1024542801424729506.a n = A273316 n
+
+end A273316
+
 /-! ## A273316.P5067284384117773284
 
 `a(n-1)+Δ[n²]²-1` with `a(0)=1`
@@ -4612,6 +4639,61 @@ def P5067284384117773284.Spec : Prop :=
 /-- Found by the tactic `generating_function`. -/
 theorem P5067284384117773284.correct : P5067284384117773284.Spec := by
   sequence_tactic Tactics.generating_function [A273316] [A273316.P5067284384117773284.f1, A273316.P5067284384117773284.a, A273316.P233706607829265150.a] [] {numerator := [1, 5, 3, -1], denominator := [1, -4, 6, -4, 1], expansion := "canonical", seeds := 1, shifts := [1], features := []}
+
+end A273316
+
+/-! ## A273316.P11561746374369160846
+
+`lcm(2, ∑[(2*n+1)²]-n)/2`
+-/
+
+namespace A273316.P11561746374369160846
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  (2 * n + 1) ^ 2
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (Int.lcm 2 (((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ) - (n : ℤ)) : ℚ) / 2
+
+end
+
+end A273316.P11561746374369160846
+
+namespace A273316
+
+/-- `lcm(2, ∑[(2*n+1)²]-n)/2` -/
+def P11561746374369160846.Spec : Prop :=
+  ∀ n, P11561746374369160846.a n = (A273316 n : ℚ)
+
+end A273316
+
+/-! ## A273316.P3618231382237785952
+
+`Δ[(∑[lcm(n, n+1)]+1)*(n-1)]`
+-/
+
+namespace A273316.P3618231382237785952
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Nat.lcm n (n + 1)
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ((∑ j ∈ Finset.range (n + 1), f2 j + 1 : ℕ) : ℤ) * ((n : ℤ) - 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (n + 1) - f1 n
+
+end
+
+end A273316.P3618231382237785952
+
+namespace A273316
+
+/-- `Δ[(∑[lcm(n, n+1)]+1)*(n-1)]` -/
+def P3618231382237785952.Spec : Prop :=
+  ∀ n, P3618231382237785952.a n = A273316 n
 
 end A273316
 
@@ -4697,89 +4779,6 @@ def P15455312675871798699.Spec : Prop :=
 /-- Found by the tactic `generating_function`. -/
 theorem P15455312675871798699.correct : P15455312675871798699.Spec := by
   sequence_tactic Tactics.generating_function [A273316] [A273316.P15455312675871798699.a, A273316.P233706607829265150.a] [] {numerator := [1, 5, 3, -1], denominator := [1, -4, 6, -4, 1], expansion := "canonical", seeds := 1, shifts := [1], features := []}
-
-end A273316
-
-/-! ## A273316.P15017496472231829048
-
-`A213845(n+1)%A131464(n+1)`
--/
-
-namespace A273316.P15017496472231829048
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A213845 (n + 1)) (A131464 (n + 1))
-
-end
-
-end A273316.P15017496472231829048
-
-namespace A273316
-
-/-- `A213845(n+1)%A131464(n+1)` -/
-def P15017496472231829048.Spec : Prop :=
-  ∀ n, P15017496472231829048.a n = A273316 n
-
-end A273316
-
-/-! ## A273316.P14588362126143491043
-
-`∑[∑[A336705(2*n)]]`
--/
-
-namespace A273316.P14588362126143491043
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A336705 (2 * n)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A273316.P14588362126143491043
-
-namespace A273316
-
-/-- `∑[∑[A336705(2*n)]]` -/
-def P14588362126143491043.Spec : Prop :=
-  ∀ n, P14588362126143491043.a n = A273316 n
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P14588362126143491043.correct : P14588362126143491043.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A273316] [A273316.P14588362126143491043.f2, A273316.P14588362126143491043.f1, A273316.P14588362126143491043.a, A273316.P233706607829265150.a] [A336705, A336705.P9449591139332398669.a]
-
-end A273316
-
-/-! ## A273316.P1641692849292994203
-
-`A064843(2*(n+1))`
--/
-
-namespace A273316.P1641692849292994203
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A064843 (2 * (n + 1))
-
-end
-
-end A273316.P1641692849292994203
-
-namespace A273316
-
-/-- `A064843(2*(n+1))` -/
-def P1641692849292994203.Spec : Prop :=
-  ∀ n, P1641692849292994203.a n = A273316 n
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P1641692849292994203.correct : P1641692849292994203.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A273316] [A273316.P1641692849292994203.a, A273316.P233706607829265150.a] [A064843, A064843.P1542976873437180701.a]
 
 end A273316
 
@@ -5439,6 +5438,35 @@ namespace A273324
 /-- `A008611(2*n)+record[A237109(n+1)]` -/
 def P5422336651510812883.Spec : Prop :=
   ∀ n, P5422336651510812883.a n = A273324 (n + 1)
+
+end A273324
+
+/-! ## A273324.P5859420654941884897
+
+`eq[1, A301849(n)]`
+-/
+
+namespace A273324.P5859420654941884897
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  1
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A301849 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n
+
+end
+
+end A273324.P5859420654941884897
+
+namespace A273324
+
+/-- `eq[1, A301849(n)]` -/
+def P5859420654941884897.Spec : Prop :=
+  ∀ n, (P5859420654941884897.a n : ℤ) = A273324 (n + 1)
 
 end A273324
 
@@ -9171,51 +9199,6 @@ end
 end A273353.P8598552177049834321
 
 /-!
-# A273357: Numbers n such that the decimal number concat(2,n) is a square.
-
-The programs for A273357, there is no canonical definition to state claims against.
--/
-
-/-! ## A273357.P8619593182644855003
-
-`A362689(n+1)+A327097(A000327(n+3))`
--/
-
-namespace A273357.P8619593182644855003
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A362689 (n + 1) + A327097 (A000327 (n + 3)).toNat
-
-end
-
-end A273357.P8619593182644855003
-
-/-!
-# A273358: Numbers n such that the decimal number concat(3,n) is a square.
-
-The programs for A273358, there is no canonical definition to state claims against.
--/
-
-/-! ## A273358.P16825580252825714078
-
-`A140114(∑[A162426(3*n+2)])+3`
--/
-
-namespace A273358.P16825580252825714078
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A162426 (3 * n + 2)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A140114 (∑ j ∈ Finset.range (n + 1), f1 j).toNat + 3
-
-end
-
-end A273358.P16825580252825714078
-
-/-!
 # A273363: Numbers m such that the decimal number concat(8,m) is a square.
 
 The programs for A273363, there is no canonical definition to state claims against.
@@ -10672,6 +10655,32 @@ def P5415248844401011936.Spec : Prop :=
 
 end A273367
 
+/-! ## A273367.P170398285393108407
+
+`filter[A033437(n+2), A402595(#)]`
+-/
+
+namespace A273367.P170398285393108407
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A033437 (n + 2)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => A402595 (f1 j).toNat = 1) n)
+
+end
+
+end A273367.P170398285393108407
+
+namespace A273367
+
+/-- `filter[A033437(n+2), A402595(#)]` -/
+def P170398285393108407.Spec : Prop :=
+  ∀ n, P170398285393108407.a n = A273367 n
+
+end A273367
+
 /-! ## A273367.P15842065580954439895
 
 `A002081(n²)-a(n-1)` with `a(0)=1`
@@ -11082,6 +11091,33 @@ theorem P8215513862645386199.correct : P8215513862645386199.Spec := by
 
 end A273368
 
+/-! ## A273368.P16914506282682869033
+
+`A402344(n+1)-(n+1)`
+-/
+
+namespace A273368.P16914506282682869033
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A402344 (n + 1) - (n + 1 : ℤ)
+
+end
+
+end A273368.P16914506282682869033
+
+namespace A273368
+
+/-- `A402344(n+1)-(n+1)` -/
+def P16914506282682869033.Spec : Prop :=
+  ∀ n, P16914506282682869033.a n = A273368 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P16914506282682869033.correct : P16914506282682869033.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A273368] [A273368.P16914506282682869033.a, A273368.P9948727436950837733.a] [A402344, A402344.P208590835977652740.a]
+
+end A273368
+
 /-! ## A273368.P8941546048916008982
 
 `2*(A001082(n+1)+∑[n])`
@@ -11210,29 +11246,6 @@ theorem P602716077924094717.correct : P602716077924094717.Spec := by
 
 end A273368
 
-/-! ## A273368.P15719525160591785664
-
-`A130472(n)+A028895(n)`
--/
-
-namespace A273368.P15719525160591785664
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A130472 n + A028895 n
-
-end
-
-end A273368.P15719525160591785664
-
-namespace A273368
-
-/-- `A130472(n)+A028895(n)` -/
-def P15719525160591785664.Spec : Prop :=
-  ∀ n, P15719525160591785664.a n = A273368 n
-
-end A273368
-
 /-!
 # A273370: First differences of number of active (ON, black) cells in n-th stage of growth of two-dimensional cellular automaton defined by "Rule 822", based on the 5-celled von Neumann neighborhood.
 
@@ -11323,21 +11336,6 @@ end
 
 end A273371.P8420550396665287403
 
-/-! ## A273371.P15950176345305195332
-
-`A305936(A000032(n))+A000982(n)`
--/
-
-namespace A273371.P15950176345305195332
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A305936 (A000032 n).toNat + A000982 n
-
-end
-
-end A273371.P15950176345305195332
-
 /-! ## A273371.P3706207430568300454
 
 `A195825(A354169(n))+A000982(n)`
@@ -11352,6 +11350,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A273371.P3706207430568300454
+
+/-! ## A273371.P2451233868606537344
+
+`A097366(A101045(n+2))`
+-/
+
+namespace A273371.P2451233868606537344
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A097366 (A101045 (n + 2)).toNat
+
+end
+
+end A273371.P2451233868606537344
 
 /-!
 # A273372: Squares ending in digit 1.
@@ -13540,28 +13553,6 @@ end
 
 end A273379.P3458943250689128950
 
-/-! ## A273379.P3039086706778938591
-
-`∩[A067128(n+1), A325284(n+1)]`
--/
-
-namespace A273379.P3039086706778938591
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A067128 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A325284 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A273379.P3039086706778938591
-
 /-!
 # A273384: Number of active (ON, black) cells in n-th stage of growth of two-dimensional cellular automaton defined by "Rule 659", based on the 5-celled von Neumann neighborhood.
 
@@ -14325,6 +14316,29 @@ namespace A273385
 /-- `xor(A178334(A178334(n)²), A273335(n))` -/
 def P7979252515879690586.Spec : Prop :=
   ∀ n, P7979252515879690586.a n = A273385 n
+
+end A273385
+
+/-! ## A273385.P3017497102541811026
+
+`A110200(A186783(n+2))`
+-/
+
+namespace A273385.P3017497102541811026
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A110200 (A186783 (n + 2)).toNat
+
+end
+
+end A273385.P3017497102541811026
+
+namespace A273385
+
+/-- `A110200(A186783(n+2))` -/
+def P3017497102541811026.Spec : Prop :=
+  ∀ n, P3017497102541811026.a n = A273385 n
 
 end A273385
 
@@ -15360,42 +15374,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A273395.P10730072688468609837
-
-/-!
-# A273396: Indecomposable collections of multisets with a total of n objects having entries {1,2,...,k} for some k<=n or INVERTi transform of A255906.
-
-The programs for A273396, there is no canonical definition to state claims against.
--/
-
-/-! ## A273396.P5675340030170818002
-
-`3*A325362(a(n-1))` with `a(0)=0, a(1)=1`
--/
-
-namespace A273396.P5675340030170818002
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0, 1] fun n a =>
-  3 * A325362 (a (n - 1)).toNat
-
-end
-
-end A273396.P5675340030170818002
-
-/-! ## A273396.P16953961069138044360
-
-`3*A325399(a(n-1))` with `a(0)=0, a(1)=1`
--/
-
-namespace A273396.P16953961069138044360
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0, 1] fun n a =>
-  3 * A325399 (a (n - 1)).toNat
-
-end
-
-end A273396.P16953961069138044360
 
 /-!
 # A273397: a(n) = Fibonacci(Catalan(n)).

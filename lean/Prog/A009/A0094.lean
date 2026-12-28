@@ -6,7 +6,6 @@ import Seq.B000.C002
 import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C007
-import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
@@ -19,10 +18,9 @@ import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C033
-import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
-import Seq.B000.C040
+import Seq.B000.C041
 import Seq.B000.C044
 import Seq.B001.C000
 import Seq.B001.C001
@@ -58,14 +56,14 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
-import Seq.Opaque.C021
-import Seq.Opaque.C022
+import Seq.Opaque.C020
 import Tactics.Generated.offset_window_closers
 
 set_option linter.unusedSimpArgs false
@@ -2222,21 +2220,6 @@ end
 
 end A009464.P2046879972292600577
 
-/-! ## A009464.P10460223745249565061
-
-`A285909(n)-A364350(A000292(n))`
--/
-
-namespace A009464.P10460223745249565061
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A285909 n - A364350 (A000292 n).toNat
-
-end
-
-end A009464.P10460223745249565061
-
 /-! ## A009464.P3551061600454492588
 
 `A225381(n+1)-A030307(A304361(n))`
@@ -2257,21 +2240,6 @@ end A009464.P3551061600454492588
 
 The programs for A009467, there is no canonical definition to state claims against.
 -/
-
-/-! ## A009467.P17102933471975583029
-
-`A351420(A086148(n+1)-1)-1`
--/
-
-namespace A009467.P17102933471975583029
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A351420 (A086148 (n + 1) - 1).toNat - 1
-
-end
-
-end A009467.P17102933471975583029
 
 /-! ## A009467.P562608790899048128
 

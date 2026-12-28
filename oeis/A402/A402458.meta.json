@@ -1,0 +1,16 @@
+{
+  "description": "a(n) is the least number k such that k*n^3 = x^3 + y^3 for some x, y > 0 which are coprime to n.",
+  "id": "A402458",
+  "mentions": [
+    "A004612"
+  ],
+  "tags": [
+    "look",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 2,
+    "size": 41,
+    "source": "oeis-bfile"
+  }
+}

@@ -1,11 +1,13 @@
 {
-  "description": "Number of \"connected animals\" formed from n tricapped truncated tetrahedra in the diamond lattice, allowing translation and rotations of the lattice.",
+  "description": "Number of \"connected animals\" formed from n triakis truncated tetrahedra connected along hexagonal faces in the triakis truncated tetrahedral honeycomb, allowing translations and rotations of the honeycomb.",
   "id": "A038168",
   "mentions": [
     "A000162",
     "A038119",
     "A038169",
-    "A038174"
+    "A038170",
+    "A038174",
+    "A385027"
   ],
   "tags": [
     "nonn"

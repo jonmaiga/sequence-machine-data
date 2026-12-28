@@ -26,7 +26,6 @@ import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
-import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
@@ -38,10 +37,11 @@ import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
-import Seq.B000.C041
+import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C049
 import Seq.B000.C050
 import Seq.B001.C000
@@ -1892,6 +1892,62 @@ def P3226827573961900226.Spec : Prop :=
 
 end A288313
 
+/-! ## A288313.P8596025465162349546
+
+`filter[A352827(n+1), A374128(#)]`
+-/
+
+namespace A288313.P8596025465162349546
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A352827 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => A374128 (f1 j).toNat = 1) n)
+
+end
+
+end A288313.P8596025465162349546
+
+namespace A288313
+
+/-- `filter[A352827(n+1), A374128(#)]` -/
+def P8596025465162349546.Spec : Prop :=
+  ∀ n, P8596025465162349546.a n = A288313 (n + 1)
+
+end A288313
+
+/-! ## A288313.P6909576324387166296
+
+`∩[A352827(n+1), A374129(n+1)]`
+-/
+
+namespace A288313.P6909576324387166296
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A352827 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A374129 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A288313.P6909576324387166296
+
+namespace A288313
+
+/-- `∩[A352827(n+1), A374129(n+1)]` -/
+def P6909576324387166296.Spec : Prop :=
+  ∀ n, (P6909576324387166296.a n : ℤ) = A288313 (n + 1)
+
+end A288313
+
 /-! ## A288313.P3105317059878788466
 
 `record[A304753(n+2)-char[2]]`
@@ -1919,6 +1975,58 @@ namespace A288313
 /-- `record[A304753(n+2)-char[2]]` -/
 def P3105317059878788466.Spec : Prop :=
   ∀ n, P3105317059878788466.a n = A288313 (n + 1)
+
+end A288313
+
+/-! ## A288313.P15172674206623234949
+
+`filter[A374129(n+1), A352824(#)]`
+-/
+
+namespace A288313.P15172674206623234949
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A374129 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => A352824 (f1 j).toNat = 1) n)
+
+end
+
+end A288313.P15172674206623234949
+
+namespace A288313
+
+/-- `filter[A374129(n+1), A352824(#)]` -/
+def P15172674206623234949.Spec : Prop :=
+  ∀ n, P15172674206623234949.a n = A288313 (n + 1)
+
+end A288313
+
+/-! ## A288313.P616118586055838992
+
+`filter[A056240(2*(n+1)), A352824(#)]`
+-/
+
+namespace A288313.P616118586055838992
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A056240 (2 * (n + 1))
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => A352824 (f1 j).toNat = 1) n)
+
+end
+
+end A288313.P616118586055838992
+
+namespace A288313
+
+/-- `filter[A056240(2*(n+1)), A352824(#)]` -/
+def P616118586055838992.Spec : Prop :=
+  ∀ n, P616118586055838992.a n = A288313 (n + 1)
 
 end A288313
 
@@ -3534,21 +3642,6 @@ end A288333.P4027078017775766963
 The programs for A288334, there is no canonical definition to state claims against.
 -/
 
-/-! ## A288334.P386499657117267167
-
-`A288590(n)-A335460((n+2)²)`
--/
-
-namespace A288334.P386499657117267167
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A288590 n - A335460 ((n + 2) ^ 2)
-
-end
-
-end A288334.P386499657117267167
-
 /-! ## A288334.P9114329196815806480
 
 `A288137(gcd(n, ∑[n])%A288144(2*(n+2)))`
@@ -3583,27 +3676,6 @@ end
 end A288334.P125475164862657806
 
 /-!
-# A288335: Decimal representation of the diagonal from the origin to the corner of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 443", based on the 5-celled von Neumann neighborhood.
-
-The programs for A288335, there is no canonical definition to state claims against.
--/
-
-/-! ## A288335.P15334048171974645315
-
-`A288591(n)-A335460((n+2)²)`
--/
-
-namespace A288335.P15334048171974645315
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A288591 n - A335460 ((n + 2) ^ 2)
-
-end
-
-end A288335.P15334048171974645315
-
-/-!
 # A288336: Binary representation of the diagonal from the corner to the origin of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 446", based on the 5-celled von Neumann neighborhood.
 
 The programs for A288336, there is no canonical definition to state claims against.
@@ -3623,6 +3695,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A288336.P644752808616112967
+
+/-! ## A288336.P7486679677168261359
+
+`A077741(A288805(n))`
+-/
+
+namespace A288336.P7486679677168261359
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A077741 (A288805 n).toNat
+
+end
+
+end A288336.P7486679677168261359
 
 /-! ## A288336.P11610519220369850655
 
@@ -5931,21 +6018,6 @@ end
 
 end A288365.P4838911978224179180
 
-/-! ## A288365.P2329955485825254516
-
-`A281848(n)^A303138(A006882(n))`
--/
-
-namespace A288365.P2329955485825254516
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A281848 n : ℚ) ^ (A303138 (A006882 n).toNat : ℤ)
-
-end
-
-end A288365.P2329955485825254516
-
 /-! ## A288365.P11609785891781439652
 
 `gcd(A007949(A289066(n)), A282214(n))`
@@ -6032,21 +6104,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A288367.P8406596640572754643
-
-/-! ## A288367.P17871156794991672361
-
-`A282216(n)^A303138(A006882(n))`
--/
-
-namespace A288367.P17871156794991672361
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A282216 n : ℚ) ^ (A303138 (A006882 n).toNat : ℤ)
-
-end
-
-end A288367.P17871156794991672361
 
 /-! ## A288367.P5181527911934002425
 
@@ -9976,7 +10033,7 @@ end
 end A288386.P16262646655639604980
 
 /-!
-# A288387: Number T(n,k) of Dyck paths of semilength n such that the minimal number of peaks over all positive levels equals k; triangle T(n,k), n>=0, 0<=k<=n, read by rows.
+# A288387: Number T(n,k) of Dyck paths of semilength n such that the minimum number of peaks over all positive levels equals k; triangle T(n,k), n>=0, 0<=k<=n, read by rows.
 
 The programs for A288387, there is no canonical definition to state claims against.
 -/
@@ -10077,20 +10134,20 @@ end
 
 end A288388.P10783162251935883429
 
-/-! ## A288388.P17611518163548324719
+/-! ## A288388.P4994101776640667433
 
-`A317709(A059019(n))`
+`A325371(A052540(n))`
 -/
 
-namespace A288388.P17611518163548324719
+namespace A288388.P4994101776640667433
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A317709 (A059019 n).toNat
+  A325371 (A052540 n).toNat
 
 end
 
-end A288388.P17611518163548324719
+end A288388.P4994101776640667433
 
 /-!
 # A288390: Number of Dyck paths of semilength n such that the number of peaks in each positive level is a term of this sequence.

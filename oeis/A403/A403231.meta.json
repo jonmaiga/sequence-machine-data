@@ -1,0 +1,18 @@
+{
+  "description": "Number of partitions of n in which the mapping from distinct parts to their multiplicities is a permutation consisting of exactly one transposition and any number of fixed points.",
+  "id": "A403231",
+  "mentions": [
+    "A033461",
+    "A114640",
+    "A403230"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 86,
+    "source": "oeis-bfile"
+  }
+}

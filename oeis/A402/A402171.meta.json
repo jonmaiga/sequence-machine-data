@@ -1,0 +1,21 @@
+{
+  "description": "Binary sequence of Kamae and Xue: a(n) is the bit b for which a(1), ..., a(n-1), b has fewer pairs of equal blocks of consecutive terms, with b = 0 in a tie.",
+  "id": "A402171",
+  "mentions": [
+    "A006345",
+    "A038219",
+    "A264689",
+    "A264695",
+    "A330731"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 100,
+    "source": "oeis-bfile"
+  }
+}

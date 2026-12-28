@@ -1,0 +1,23 @@
+{
+  "description": "Coordination sequence for the cubic-layer atoms of the 6H (ABCACB) stacking of diamond that are bonded to the other cubic layer.",
+  "id": "A401417",
+  "mentions": [
+    "A002895",
+    "A008253",
+    "A008264",
+    "A400949",
+    "A403005",
+    "A403066",
+    "A403291"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 51,
+    "source": "oeis-entry"
+  }
+}

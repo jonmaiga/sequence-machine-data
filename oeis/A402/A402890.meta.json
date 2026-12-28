@@ -1,0 +1,17 @@
+{
+  "description": "Number of minimally edge connected simple graphs on n unlabeled vertices.",
+  "id": "A402890",
+  "mentions": [
+    "A402889",
+    "A402892"
+  ],
+  "tags": [
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 13,
+    "source": "oeis-entry"
+  }
+}

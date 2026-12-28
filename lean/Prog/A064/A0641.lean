@@ -13,12 +13,12 @@ import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
+import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
-import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
@@ -26,6 +26,7 @@ import Seq.B000.C023
 import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C029
+import Seq.B000.C030
 import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
@@ -57,6 +58,7 @@ import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B002.C006
 import Seq.B002.C007
+import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
@@ -88,6 +90,7 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
+import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
@@ -3131,6 +3134,21 @@ end
 
 end A064130.P13570561642109922268
 
+/-! ## A064130.P6455917890811542857
+
+`A155900(A155900(A053285(A086257(n))))`
+-/
+
+namespace A064130.P6455917890811542857
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A155900 (A155900 (A053285 (A086257 n).toNat).toNat).toNat
+
+end
+
+end A064130.P6455917890811542857
+
 /-!
 # A064131: Number of divisors of 3^n + 1 that are relatively prime to 3^m + 1 for all 0 < m < n.
 
@@ -4311,6 +4329,29 @@ def P7726094366367749262.Spec : Prop :=
 
 end A064146
 
+/-! ## A064146.P14942055814881444045
+
+`A063958(A056057(n+1))`
+-/
+
+namespace A064146.P14942055814881444045
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A063958 (A056057 (n + 1)).toNat
+
+end
+
+end A064146.P14942055814881444045
+
+namespace A064146
+
+/-- `A063958(A056057(n+1))` -/
+def P14942055814881444045.Spec : Prop :=
+  ∀ n, P14942055814881444045.a n = A064146 (n + 1)
+
+end A064146
+
 /-!
 # A064147: Numbers k such that k! - 1 and k! + 1 have the same number of divisors, i.e., tau(k! - 1) = tau(k! + 1).
 
@@ -5404,6 +5445,28 @@ end
 
 end A064152.P11143111187836426758
 
+/-! ## A064152.P5593596101859682280
+
+`∩[A093510(n+1), A239321(n+1)]`
+-/
+
+namespace A064152.P5593596101859682280
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A093510 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A239321 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A064152.P5593596101859682280
+
 /-! ## A064152.P11218919745436132366
 
 `∩[A093515(n+1), A239321(n+1)]`
@@ -6041,20 +6104,27 @@ end
 
 end A064158.P15872853568906531568
 
-/-! ## A064158.P2735547597552164353
+/-! ## A064158.P13255794288448300398
 
-`A353398(A120037(n))+n`
+`∩[A055931(n+1), A349898(n+1)]`
 -/
 
-namespace A064158.P2735547597552164353
+namespace A064158.P13255794288448300398
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A353398 (A120037 n).toNat + (n : ℤ)
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A055931 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A349898 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
 
 end
 
-end A064158.P2735547597552164353
+end A064158.P13255794288448300398
 
 /-!
 # A064159: Numbers n such that g(n) + sopfr(n) = n, where g(n)= number of nonprimes <=n (A062298) and sopfr(n) = sum of primes dividing n with repetition (A001414).
@@ -9290,6 +9360,29 @@ def P2332406178838749130.Spec : Prop :=
 
 end A064179
 
+/-! ## A064179.P17755417332798615607
+
+`A011582(A046644(n+1))`
+-/
+
+namespace A064179.P17755417332798615607
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A011582 (A046644 (n + 1)).toNat
+
+end
+
+end A064179.P17755417332798615607
+
+namespace A064179
+
+/-- `A011582(A046644(n+1))` -/
+def P17755417332798615607.Spec : Prop :=
+  ∀ n, P17755417332798615607.a n = A064179 (n + 1)
+
+end A064179
+
 /-! ## A064179.P4039361906810519737
 
 `A355936(A055076(A055076(A268385(n+1))))`
@@ -10299,21 +10392,6 @@ end
 
 end A064190.P18217540093582113892
 
-/-! ## A064190.P3170294617673156924
-
-`and(A235264(A000124(n)), A351984(n+1))`
--/
-
-namespace A064190.P3170294617673156924
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.land (A235264 (A000124 n).toNat) (A351984 (n + 1))
-
-end
-
-end A064190.P3170294617673156924
-
 /-!
 # A064191: Triangle T(n,k) (n >= 0, 0 <= k <= n) generalizing Motzkin numbers.
 
@@ -10335,21 +10413,6 @@ end
 
 end A064191.P8292864033059411239
 
-/-! ## A064191.P13029792025075029990
-
-`dr(A100226(A131333(n+1)²))`
--/
-
-namespace A064191.P13029792025075029990
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.digitalRoot (A100226 (A131333 (n + 1) ^ 2).toNat)
-
-end
-
-end A064191.P13029792025075029990
-
 /-! ## A064191.P12792571350072487099
 
 `A069623(A118759(A135233(n)))`
@@ -10364,21 +10427,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A064191.P12792571350072487099
-
-/-! ## A064191.P703738657505942078
-
-`A127420(n)-A341026(A130534(n))`
--/
-
-namespace A064191.P703738657505942078
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A127420 n - A341026 ((A130534 n).toNat + 165)
-
-end
-
-end A064191.P703738657505942078
 
 /-!
 # A064192: Triangle in which rows are permutations of the rows of A008282.
@@ -10952,6 +11000,29 @@ The programs for A064195, the canonical program `A064195.P13824007065003240540` 
 
 The definition of A064195 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A064195.anchor (n : ℕ) : (A064195 (n + 2) : ℚ) = ((3 * n : ℤ) * ((n : ℤ) - 1) * ((3 * (n + 2) ^ 2 : ℤ) - 9) * ((3 * (n + 2) ^ 2 : ℤ) - (9 * (n + 2) : ℤ) - 5) : ℚ) / 2` in `Proof.A064.A064195`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
+
+/-! ## A064195.P10956716358924343901
+
+`9*(n-1)*n*(3*(n-1)*(n+2)-5)*((n+2)²-3)/2`
+-/
+
+namespace A064195.P10956716358924343901
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (9 * ((n : ℤ) - 1) * (n : ℤ) * (3 * ((n : ℤ) - 1) * (n + 2 : ℤ) - 5) * (((n + 2) ^ 2 : ℤ) - 3) : ℚ) / 2
+
+end
+
+end A064195.P10956716358924343901
+
+namespace A064195
+
+/-- `9*(n-1)*n*(3*(n-1)*(n+2)-5)*((n+2)²-3)/2` -/
+def P10956716358924343901.Spec : Prop :=
+  ∀ n, P10956716358924343901.a n = (A064195 (n + 2) : ℚ)
+
+end A064195
 
 /-! ## A064195.P13824007065003240540
 

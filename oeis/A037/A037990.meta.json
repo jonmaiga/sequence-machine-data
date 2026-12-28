@@ -1,7 +1,9 @@
 {
-  "description": "Numbers whose maximal base 7 run length is 3.",
+  "description": "Numbers whose maximum base-7 run length is 3.",
   "id": "A037990",
-  "mentions": [],
+  "mentions": [
+    "A043281"
+  ],
   "tags": [
     "base",
     "nonn"

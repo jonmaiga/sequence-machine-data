@@ -1,5 +1,5 @@
 {
-  "description": "The maximal exponent in the prime factorization of the numbers whose maximal exponent in their prime factorization is even.",
+  "description": "The maximum exponent in the prime factorization of the numbers whose maximum exponent in their prime factorization is even.",
   "id": "A374324",
   "mentions": [
     "A051903",

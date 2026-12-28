@@ -13,10 +13,10 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C015
 import Seq.B000.C016
+import Seq.B000.C018
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C023
-import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B000.C032
@@ -40,6 +40,7 @@ import Seq.B003.C000
 import Seq.B003.C004
 import Seq.B004.C000
 import Seq.B004.C003
+import Seq.B007.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -18421,6 +18422,21 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A050076.P4667085525103958134
+
+/-! ## A050076.P15435644455358712303
+
+`A101229(A006666(A058764(n)))`
+-/
+
+namespace A050076.P15435644455358712303
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A101229 (A006666 (A058764 n).toNat).toNat
+
+end
+
+end A050076.P15435644455358712303
 
 /-!
 # A050077: a(n)=position of n in A050076.

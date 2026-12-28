@@ -2,6 +2,8 @@
   "description": "a(n) is the smallest positive integer k such that k^128 + 1 == 0 mod p, where p is the n-th prime of the form 1 + 256*b (see A208178).",
   "id": "A218165",
   "mentions": [
+    "A030109",
+    "A105131",
     "A208178"
   ],
   "tags": [

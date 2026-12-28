@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of rational points on a curve of genus 2 over GF(q), where q = A246655(n) is the n-th prime power > 1.",
+  "description": "Maximum number of rational points on a curve of genus 2 over GF(q), where q = A246655(n) is the n-th prime power > 1.",
   "id": "A005525",
   "mentions": [
     "A005523",

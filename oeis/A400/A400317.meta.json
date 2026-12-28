@@ -1,0 +1,17 @@
+{
+  "description": "Number of ways to place 3n kings on an n X 5 toroidal board so that every occupied cell has at most 4 occupied king-neighbors.",
+  "id": "A400317",
+  "mentions": [
+    "A101201",
+    "A400321"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 42,
+    "source": "oeis-bfile"
+  }
+}

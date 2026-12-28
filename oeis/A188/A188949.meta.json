@@ -1,5 +1,5 @@
 {
-  "description": "Values of y such that x^2 + y^2 = 13^n with x and y coprime and 0 < x < y.",
+  "description": "Values of y such that x^2 + y^2 = 13^n with x and y coprime and 0 <= x < y.",
   "id": "A188949",
   "mentions": [
     "A158936",

@@ -1,15 +1,21 @@
 {
   "description": "Triangle whose (i,j)-th entry is binomial(i,j)*10^(i-j)*3^j.",
   "id": "A038305",
-  "mentions": [],
+  "mentions": [
+    "A000244",
+    "A001022",
+    "A007318",
+    "A011557"
+  ],
   "tags": [
     "easy",
+    "formulas",
     "nonn",
     "tabl"
   ],
   "terms": {
     "offset": 0,
-    "size": 35,
+    "size": 36,
     "source": "joeis"
   }
 }

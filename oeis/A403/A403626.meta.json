@@ -1,0 +1,24 @@
+{
+  "description": "Greatest common divisor of the exponents of the highest powers of 2 and 3 dividing k.",
+  "id": "A403626",
+  "mentions": [
+    "A000010",
+    "A007310",
+    "A007814",
+    "A007949",
+    "A008683",
+    "A403623",
+    "A403624",
+    "A403625"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 88,
+    "source": "oeis-bfile"
+  }
+}

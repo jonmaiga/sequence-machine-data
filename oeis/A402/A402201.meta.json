@@ -1,0 +1,34 @@
+{
+  "description": "Number of Type A megastars of generation 1 (single major star triples, MA(1)) in the level-n supertile of the Spectre tiling.",
+  "id": "A402201",
+  "mentions": [
+    "A000045",
+    "A001090",
+    "A033887",
+    "A057080",
+    "A076765",
+    "A397115",
+    "A397116",
+    "A397117",
+    "A397118",
+    "A397119",
+    "A397120",
+    "A400810",
+    "A400811",
+    "A400812",
+    "A400813",
+    "A400814",
+    "A400823",
+    "A400824"
+  ],
+  "tags": [
+    "formulas",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 11,
+    "source": "oeis-entry"
+  }
+}

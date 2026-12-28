@@ -1,0 +1,23 @@
+{
+  "description": "Triangle read by rows: T(n,k) is the number of simple connected graphs on n unlabeled vertices with exactly k biconnected components (blocks), 0 <= k < n.",
+  "id": "A402888",
+  "mentions": [
+    "A000055",
+    "A001349",
+    "A002218",
+    "A201922",
+    "A317671",
+    "A325111",
+    "A327077",
+    "A327127"
+  ],
+  "tags": [
+    "nonn",
+    "tabl"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 55,
+    "source": "oeis-entry"
+  }
+}

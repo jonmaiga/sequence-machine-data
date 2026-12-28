@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of edges in n-node graph of girth at least 5.",
+  "description": "Maximum number of edges in n-node graph of girth at least 5.",
   "id": "A006856",
   "mentions": [
     "A159847"

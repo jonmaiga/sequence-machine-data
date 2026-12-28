@@ -1,0 +1,23 @@
+{
+  "description": "a(n) = p(17*n + 5), where p(k) is the number of partitions of k.",
+  "id": "A402824",
+  "mentions": [
+    "A000041",
+    "A000730",
+    "A004009",
+    "A027364",
+    "A213256",
+    "A213260",
+    "A213261",
+    "A402796"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 20,
+    "source": "oeis-bfile"
+  }
+}

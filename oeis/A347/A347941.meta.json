@@ -1,5 +1,5 @@
 {
-  "description": "For sets of n random points in the real plane, a(n) is an upper bound for the minimal number of nearest neighbors.",
+  "description": "For sets of n random points in the real plane, a(n) is an upper bound for the minimum number of nearest neighbors.",
   "id": "A347941",
   "mentions": [
     "A261953"

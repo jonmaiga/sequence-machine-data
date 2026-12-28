@@ -28,23 +28,23 @@ import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C029
 import Seq.B000.C030
-import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C039
+import Seq.B000.C040
 import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C050
+import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
-import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
@@ -67,6 +67,7 @@ import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C004
 import Seq.B003.C005
+import Seq.B003.C006
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B005.C000
@@ -104,7 +105,6 @@ import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers_references
-import Tactics.Generated.window7_closers_references
 import Tactics.common_recurrence
 import Tactics.generating_function
 import Tactics.unfold_references
@@ -8858,7 +8858,7 @@ end
 end A094835.P17772420002456380779
 
 /-!
-# A094837: Maximal number of longest common subsequences between any two binary strings of length n (Version 1).
+# A094837: Maximum number of longest common subsequences between any two binary strings of length n (Version 1).
 
 The programs for A094837, there is no canonical definition to state claims against.
 -/
@@ -10868,23 +10868,23 @@ end A094856
 The programs for A094857, there is no canonical definition to state claims against.
 -/
 
-/-! ## A094857.P11606202237690244361
+/-! ## A094857.P8948919581326737252
 
-`A360558(a(n-1)+1)` with `a(0)=0, a(1)=1, a(2)=1`
+`A319162(A075887(n))`
 -/
 
-namespace A094857.P11606202237690244361
+namespace A094857.P8948919581326737252
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.rec [0, 1, 1] fun n a =>
-  A360558 (a (n - 1) + 1).toNat
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A319162 (A075887 n).toNat
 
 end
 
-end A094857.P11606202237690244361
+end A094857.P8948919581326737252
 
 /-!
-# A094858: Maximal number of longest common subsequences between any two binary strings of length n (Version 2).
+# A094858: Maximum number of longest common subsequences between any two binary strings of length n (Version 2).
 
 The programs for A094858, there is no canonical definition to state claims against.
 -/
@@ -10965,7 +10965,7 @@ end
 end A094858.P12754452324399421228
 
 /-!
-# A094859: Maximal number of longest common subsequences between any two ternary strings of length n (Version 2).
+# A094859: Maximum number of longest common subsequences between any two ternary strings of length n (Version 2).
 
 The programs for A094859, there is no canonical definition to state claims against.
 -/
@@ -11033,6 +11033,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A094859.P2061657036025165674
+
+/-! ## A094859.P18438144860333671772
+
+`A182625(A271486(n))`
+-/
+
+namespace A094859.P18438144860333671772
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A182625 (A271486 n).toNat
+
+end
+
+end A094859.P18438144860333671772
 
 /-!
 # A094860: Same as A094858, except that we fix X = 121212...12(1).
@@ -11291,6 +11306,10 @@ namespace A094864
 /-- `((5-n)*A000045(2*n+1)+(3*n-1)*A000045(2*n))/5` -/
 def P1183985934540207002.Spec : Prop :=
   ∀ n, P1183985934540207002.a n = (A094864 n : ℚ)
+
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P1183985934540207002.correct : P1183985934540207002.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A094864] [A094864.P1183985934540207002.a, A094864.P4837053295833192980.a] [A000045, A000045.P1633355882836688186.a]
 
 end A094864
 
@@ -12045,9 +12064,9 @@ namespace A094865
 def P11476295309886196492.Spec : Prop :=
   ∀ n, P11476295309886196492.a n = A094865 n
 
-/-- Found by the tactic `window7_closers_references`. -/
+/-- Found by the tactic `keepers_merged_references`. -/
 theorem P11476295309886196492.correct : P11476295309886196492.Spec := by
-  sequence_tactic Tactics.window7_closers_references [A094865] [A094865.P11476295309886196492.a, A094865.P5792462987724488191.a] [A000045, A000045.P11838749114346432762.a, A033191, A033191.P3387221971966697321.a]
+  sequence_tactic Tactics.keepers_merged_references [A094865] [A094865.P11476295309886196492.a, A094865.P5792462987724488191.a] [A000045, A000045.P1633355882836688186.a, A033191, A033191.P3387221971966697321.a]
 
 end A094865
 
@@ -12269,39 +12288,6 @@ end A094865
 The programs for A094866, there is no canonical definition to state claims against.
 -/
 
-/-! ## A094866.P14098584205882147245
-
-`A325456(∑[A000013(n)])`
--/
-
-namespace A094866.P14098584205882147245
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000013 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A325456 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
-
-end
-
-end A094866.P14098584205882147245
-
-/-! ## A094866.P4050223366027375004
-
-`A317492(A048814(n)+n)`
--/
-
-namespace A094866.P4050223366027375004
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A317492 (A048814 (n + 10) + (n : ℤ)).toNat
-
-end
-
-end A094866.P4050223366027375004
-
 /-! ## A094866.P2957316443531214854
 
 `A307707(2*(A072684(n)+n))`
@@ -12316,36 +12302,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A094866.P2957316443531214854
-
-/-! ## A094866.P5568103203444480744
-
-`A325389(A048812(n+8)+n)`
--/
-
-namespace A094866.P5568103203444480744
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A325389 (A048812 (n + 8) + (n : ℤ)).toNat
-
-end
-
-end A094866.P5568103203444480744
-
-/-! ## A094866.P12122966145096285527
-
-`A381432(A048813(n+9))+n`
--/
-
-namespace A094866.P12122966145096285527
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A381432 (A048813 (n + 9)).toNat + (n : ℤ)
-
-end
-
-end A094866.P12122966145096285527
 
 /-!
 # A094867: Number of iterations of the LQTL cellular automaton required to generate a square of cells in identical states.
@@ -12503,6 +12459,29 @@ namespace A094872
 /-- `A000010(A056911(n+2))/A000005(A056911(n+2))` -/
 def P17805697036999434631.Spec : Prop :=
   ∀ n, P17805697036999434631.a n = (A094872 (n + 1) : ℚ)
+
+end A094872
+
+/-! ## A094872.P5186618149697439805
+
+`A403756(A264387(n+2))`
+-/
+
+namespace A094872.P5186618149697439805
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A403756 (A264387 (n + 2)).toNat
+
+end
+
+end A094872.P5186618149697439805
+
+namespace A094872
+
+/-- `A403756(A264387(n+2))` -/
+def P5186618149697439805.Spec : Prop :=
+  ∀ n, P5186618149697439805.a n = A094872 (n + 1)
 
 end A094872
 
@@ -13081,26 +13060,26 @@ theorem P11793350510312909618.correct : P11793350510312909618.Spec := by
 
 end A094876
 
-/-! ## A094876.P6052664486475550529
+/-! ## A094876.P1388575705683837903
 
-`A120588(A011960(n+2))`
+`A120588(A261348(n+1))`
 -/
 
-namespace A094876.P6052664486475550529
+namespace A094876.P1388575705683837903
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A120588 (A011960 (n + 2)).toNat
+  A120588 (A261348 (n + 1)).toNat
 
 end
 
-end A094876.P6052664486475550529
+end A094876.P1388575705683837903
 
 namespace A094876
 
-/-- `A120588(A011960(n+2))` -/
-def P6052664486475550529.Spec : Prop :=
-  ∀ n, P6052664486475550529.a n = A094876 (n + 1)
+/-- `A120588(A261348(n+1))` -/
+def P1388575705683837903.Spec : Prop :=
+  ∀ n, P1388575705683837903.a n = A094876 (n + 1)
 
 end A094876
 
@@ -13170,29 +13149,6 @@ namespace A094876
 /-- `A039598(A024163(n+1))` -/
 def P9728183782874551892.Spec : Prop :=
   ∀ n, P9728183782874551892.a n = A094876 (n + 1)
-
-end A094876
-
-/-! ## A094876.P1388575705683837903
-
-`A120588(A261348(n+1))`
--/
-
-namespace A094876.P1388575705683837903
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A120588 (A261348 (n + 1)).toNat
-
-end
-
-end A094876.P1388575705683837903
-
-namespace A094876
-
-/-- `A120588(A261348(n+1))` -/
-def P1388575705683837903.Spec : Prop :=
-  ∀ n, P1388575705683837903.a n = A094876 (n + 1)
 
 end A094876
 
@@ -14194,21 +14150,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A094898.P14716142764290696946
-
-/-! ## A094898.P17216574977783867820
-
-`A151685(A083024(n))*A352128(n)`
--/
-
-namespace A094898.P17216574977783867820
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A151685 (A083024 n).toNat * A352128 n
-
-end
-
-end A094898.P17216574977783867820
 
 /-! ## A094898.P4455908284221938753
 

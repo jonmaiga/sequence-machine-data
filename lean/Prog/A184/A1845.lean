@@ -67,14 +67,17 @@ import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C004
 import Seq.B002.C005
+import Seq.B002.C007
 import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B004.C000
 import Seq.B004.C001
+import Seq.B004.C002
 import Seq.B004.C003
 import Seq.B005.C000
+import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B006.C001
 import Seq.B008.C000
@@ -12027,6 +12030,29 @@ def P5162294402772687645.Spec : Prop :=
 
 end A184584
 
+/-! ## A184584.P9886813413043015080
+
+`A111651(A292018(n+1))`
+-/
+
+namespace A184584.P9886813413043015080
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A111651 (A292018 (n + 1)).toNat
+
+end
+
+end A184584.P9886813413043015080
+
+namespace A184584
+
+/-- `A111651(A292018(n+1))` -/
+def P9886813413043015080.Spec : Prop :=
+  ∀ n, P9886813413043015080.a n = A184584 (n + 1)
+
+end A184584
+
 /-!
 # A184585: a(n) = floor(n*s + c*s), where r = sqrt(5), c = 1/3, s = r/(r-1); complement of A184584.
 
@@ -12123,32 +12149,26 @@ def P1720281927090065357.Spec : Prop :=
 
 end A184585
 
-/-! ## A184585.P17571159836159857129
+/-! ## A184585.P17790362524858858430
 
-`∑[A000045(Δ[A276881(n+3)])]`
+`ceil(log(A115867(n+1)))`
 -/
 
-namespace A184585.P17571159836159857129
+namespace A184585.P17790362524858858430
 noncomputable section
 
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A276881 (n + 3)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000045 (f2 (n + 1) - f2 n).toNat
-
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
+  ⌈Real.log (A115867 (n + 1) : ℝ)⌉
 
 end
 
-end A184585.P17571159836159857129
+end A184585.P17790362524858858430
 
 namespace A184585
 
-/-- `∑[A000045(Δ[A276881(n+3)])]` -/
-def P17571159836159857129.Spec : Prop :=
-  ∀ n, P17571159836159857129.a n = A184585 (n + 1)
+/-- `ceil(log(A115867(n+1)))` -/
+def P17790362524858858430.Spec : Prop :=
+  ∀ n, P17790362524858858430.a n = A184585 (n + 1)
 
 end A184585
 

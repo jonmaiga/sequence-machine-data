@@ -14,28 +14,28 @@ import Seq.B000.C012
 import Seq.B000.C016
 import Seq.B000.C018
 import Seq.B000.C019
+import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C029
-import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
-import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C038
+import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
-import Seq.B000.C046
+import Seq.B000.C047
+import Seq.B000.C048
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
-import Seq.B001.C002
 import Seq.B001.C004
 import Seq.B001.C006
 import Seq.B001.C009
@@ -831,7 +831,7 @@ end A201313.P14533255564499791582
 /-!
 # A201314: Primes of the form n^2 - 17.
 
-The programs for A201314, the canonical program `A201314.P3485459216833196286` is in `Seq.B000.C033`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A201314 has offset 1).
+The programs for A201314, the canonical program `A201314.P3485459216833196286` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A201314 has offset 1).
 
 The definition of A201314 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 207 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -840,7 +840,7 @@ The definition of A201314 is `conjectured`: the Lean definition is a formula tha
 
 `p?[n²-17]`
 
-The canonical program, it is in `Seq.B000.C033`.
+The canonical program, it is in `Seq.B000.C034`.
 -/
 
 namespace A201314
@@ -1655,7 +1655,7 @@ end A201346.P17774460483340692585
 /-!
 # A201347: Number of n X 2 0..1 arrays with rows and columns lexicographically nondecreasing and every element equal to at least one horizontal or vertical neighbor.
 
-The programs for A201347, the canonical program `A201347.P18419925043797542016` is in `Seq.B000.C033`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A201347 has offset 1).
+The programs for A201347, the canonical program `A201347.P18419925043797542016` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A201347 has offset 1).
 
 The definition of A201347 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1691,7 +1691,7 @@ end A201347
 
 `4*a(n-1)-6*a(n-2)+4*a(n-3)-a(n-4)` with `a(0)=2, a(1)=4, a(2)=8, a(3)=14, a(4)=23`
 
-The canonical program, it is in `Seq.B000.C033`.
+The canonical program, it is in `Seq.B000.C034`.
 -/
 
 namespace A201347
@@ -2803,27 +2803,6 @@ def P16561279767946249140.Spec : Prop :=
 end A201355
 
 /-!
-# A201358: Numbers k such that (2^k + k - 1)*2^k + 1 is prime.
-
-The programs for A201358, there is no canonical definition to state claims against.
--/
-
-/-! ## A201358.P3344086886691686435
-
-`A371131(A279375(2*n+1))-A241530(n)`
--/
-
-namespace A201358.P3344086886691686435
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A371131 (A279375 (2 * n + 1)).toNat - A241530 n
-
-end
-
-end A201358.P3344086886691686435
-
-/-!
 # A201359: Numbers k such that (2^k + k - 1)*2^k - 1 is prime.
 
 The programs for A201359, there is no canonical definition to state claims against.
@@ -3337,42 +3316,6 @@ def P415550932335080242.Spec : Prop :=
 end A201368
 
 /-!
-# A201369: Number of ways to place 8 nonattacking kings on an n X n board.
-
-The programs for A201369, there is no canonical definition to state claims against.
--/
-
-/-! ## A201369.P14253029890571351649
-
-`A060755(A327073(n))*A327146(n)`
--/
-
-namespace A201369.P14253029890571351649
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A060755 (A327073 n).toNat * A327146 n
-
-end
-
-end A201369.P14253029890571351649
-
-/-! ## A201369.P13808677570625508297
-
-`A067661(A089072(n+1))*A327146(n)`
--/
-
-namespace A201369.P13808677570625508297
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A067661 (A089072 (n + 1)).toNat * A327146 n
-
-end
-
-end A201369.P13808677570625508297
-
-/-!
 # A201370: Number of n X n 0..1 arrays with rows and columns lexicographically nondecreasing read forwards, and nonincreasing read backwards.
 
 The programs for A201370, there is no canonical definition to state claims against.
@@ -3604,6 +3547,32 @@ def P15974344745633307816.Spec : Prop :=
 
 end A201371
 
+/-! ## A201371.P9283953377305293898
+
+`∑[A344624(n²+2)]`
+-/
+
+namespace A201371.P9283953377305293898
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A344624 (n ^ 2 + 2)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A201371.P9283953377305293898
+
+namespace A201371
+
+/-- `∑[A344624(n²+2)]` -/
+def P9283953377305293898.Spec : Prop :=
+  ∀ n, P9283953377305293898.a n = A201371 (n + 1)
+
+end A201371
+
 /-!
 # A201372: Number of n X 5 0..1 arrays with rows and columns lexicographically nondecreasing read forwards, and nonincreasing read backwards.
 
@@ -3797,6 +3766,21 @@ end
 
 end A201375.P8691531923928682407
 
+/-! ## A201375.P1378060001052634159
+
+`A030545(A185651(n))`
+-/
+
+namespace A201375.P1378060001052634159
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A030545 (A185651 n).toNat
+
+end
+
+end A201375.P1378060001052634159
+
 /-!
 # A201376: Triangle read by rows: T(n,k) (0 <= k <= n) is the number of partitions of (n,k) into a sum of pairs.
 
@@ -3883,6 +3867,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A201377.P8120607700352414382
+
+/-! ## A201377.P10612037023661618400
+
+`A119026(A402070(n+1))`
+-/
+
+namespace A201377.P10612037023661618400
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A119026 (A402070 (n + 1)).toNat
+
+end
+
+end A201377.P10612037023661618400
 
 /-!
 # A201378: Number of n X n 0..1 arrays with rows and columns lexicographically nondecreasing and the instance counts of every value within one of each other.

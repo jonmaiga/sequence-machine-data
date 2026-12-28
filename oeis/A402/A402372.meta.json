@@ -1,0 +1,19 @@
+{
+  "description": "Total sum of Hamming distances between the binary matrices of doubly shaded cells using construction from A395245, over all ordered pairs of permutations of [n].",
+  "id": "A402372",
+  "mentions": [
+    "A395245",
+    "A397137",
+    "A397145",
+    "A398003"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 17,
+    "source": "joeis"
+  }
+}

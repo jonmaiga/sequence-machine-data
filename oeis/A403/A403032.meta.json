@@ -1,0 +1,20 @@
+{
+  "description": "a(n) = area of the convex hull of the points (x,y) with 1 <= x,y <= n-1 and x*y == 1 (mod n).",
+  "id": "A403032",
+  "mentions": [
+    "A403029",
+    "A403030",
+    "A403031",
+    "A403033",
+    "A403034",
+    "A403035"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 2,
+    "size": 55,
+    "source": "joeis"
+  }
+}

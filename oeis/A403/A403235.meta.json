@@ -1,0 +1,24 @@
+{
+  "description": "Numbers k >= 1 such that (F_(i+k-1)*F_(i+k) - F_(i-1)*F_i)/k is an integer for some i in [1..A001175(k)], where F_j = A000045(j).",
+  "id": "A403235",
+  "mentions": [
+    "A000040",
+    "A000045",
+    "A000351",
+    "A001175",
+    "A001177",
+    "A001654",
+    "A005013",
+    "A140971",
+    "A403139"
+  ],
+  "tags": [
+    "easy",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 62,
+    "source": "joeis"
+  }
+}

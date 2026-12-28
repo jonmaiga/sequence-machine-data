@@ -13,6 +13,7 @@ import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C014
 import Seq.B000.C015
+import Seq.B000.C016
 import Seq.B000.C018
 import Seq.B000.C022
 import Seq.B000.C023
@@ -25,10 +26,9 @@ import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
-import Seq.B000.C037
-import Seq.B000.C039
+import Seq.B000.C038
 import Seq.B000.C040
-import Seq.B000.C044
+import Seq.B000.C045
 import Seq.B000.C047
 import Seq.B001.C000
 import Seq.B001.C001
@@ -41,7 +41,6 @@ import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C011
-import Seq.B001.C012
 import Seq.B002.C000
 import Seq.B002.C002
 import Seq.B002.C003
@@ -60,6 +59,7 @@ import Seq.B006.C001
 import Seq.B008.C000
 import Seq.B009.C000
 import Seq.B010.C000
+import Seq.B011.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -84,7 +84,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 /-!
@@ -394,21 +393,6 @@ end A007107.P7051377845105544725
 The programs for A007108, there is no canonical definition to state claims against.
 -/
 
-/-! ## A007108.P9239491556363328127
-
-`A359681(2*a(n-1))` with `a(0)=0, a(1)=0, a(2)=0`
--/
-
-namespace A007108.P9239491556363328127
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0, 0, 0] fun n a =>
-  A359681 (2 * a (n - 1)).toNat
-
-end
-
-end A007108.P9239491556363328127
-
 /-! ## A007108.P11562129941618294234
 
 `A333601(∏[∏[2^val(n+1, 3)]])`
@@ -429,6 +413,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A007108.P11562129941618294234
+
+/-! ## A007108.P7249666021552054624
+
+`A086642(A058300(n))`
+-/
+
+namespace A007108.P7249666021552054624
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A086642 (A058300 n).toNat
+
+end
+
+end A007108.P7249666021552054624
 
 /-!
 # A007109: Number of labeled 2-regular oriented graphs with n nodes.
@@ -894,6 +893,36 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A007117.P11120686873261536314
+
+/-! ## A007117.P10920206263605132660
+
+`A298669(A392618(n+1))`
+-/
+
+namespace A007117.P10920206263605132660
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A298669 (A392618 (n + 1)).toNat
+
+end
+
+end A007117.P10920206263605132660
+
+/-! ## A007117.P7198953023872448934
+
+`A154439(A298669(n+2))`
+-/
+
+namespace A007117.P7198953023872448934
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A154439 (A298669 (n + 2)).toNat
+
+end
+
+end A007117.P7198953023872448934
 
 /-!
 # A007118: Expansion of e.g.f. (1+x)^sin(x).
@@ -1968,86 +1997,20 @@ end A007133.P1014394388188222779
 The programs for A007134, there is no canonical definition to state claims against.
 -/
 
-/-! ## A007134.P18429438946535259741
+/-! ## A007134.P5469888165177432660
 
-`row(A128403(A002724(n)))`
+`A143693(n²*a(n-1))` with `a(0)=1`
 -/
 
-namespace A007134.P18429438946535259741
+namespace A007134.P5469888165177432660
 noncomputable section
 
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.triRow (A128403 (A002724 n).toNat).toNat
+def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
+  A143693 ((n ^ 2 : ℤ) * a (n - 1)).toNat
 
 end
 
-end A007134.P18429438946535259741
-
-/-!
-# A007136: Number of symmetry sites in all planted 3-trees with n nodes.
-
-The programs for A007136, there is no canonical definition to state claims against.
--/
-
-/-! ## A007136.P926246517370714184
-
-`A322336(A304716(n+1))%A322391(3*n+2)`
--/
-
-namespace A007136.P926246517370714184
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A322336 (A304716 (n + 1)).toNat) (A322391 (3 * n + 2))
-
-end
-
-end A007136.P926246517370714184
-
-/-! ## A007136.P16064554775687712481
-
-`A335523(A036657(n)+1)+A004526(A290605(n))`
--/
-
-namespace A007136.P16064554775687712481
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A335523 (A036657 n + 1).toNat + A004526 (A290605 n).toNat
-
-end
-
-end A007136.P16064554775687712481
-
-/-! ## A007136.P12270125542551187224
-
-`A335523(A036657(n)+1)+A222380(A352366(n))`
--/
-
-namespace A007136.P12270125542551187224
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A335523 (A036657 n + 1).toNat + A222380 (A352366 n).toNat
-
-end
-
-end A007136.P12270125542551187224
-
-/-! ## A007136.P3615104455925725548
-
-`A335523(A036657(n)+1)+A114919(A008277(n+1))`
--/
-
-namespace A007136.P3615104455925725548
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A335523 (A036657 n + 1).toNat + A114919 (A008277 (n + 1)).toNat
-
-end
-
-end A007136.P3615104455925725548
+end A007134.P5469888165177432660
 
 /-!
 # A007137: Number of rooted maps with n edges on the projective plane.
@@ -4020,21 +3983,6 @@ end
 
 end A007163.P17254556161666731163
 
-/-! ## A007163.P12213683329313978481
-
-`round(A188685(n+2)/A216403(2*n+5))`
--/
-
-namespace A007163.P12213683329313978481
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway ((A188685 (n + 2) : ℚ) / (A216403 (2 * n + 5) : ℚ))
-
-end
-
-end A007163.P12213683329313978481
-
 /-!
 # A007164: Number of P-graphs with 2n edges.
 
@@ -4275,21 +4223,6 @@ end
 
 end A007169.P15171177520878765542
 
-/-! ## A007169.P577513020701984868
-
-`A339219(A008008(n))`
--/
-
-namespace A007169.P577513020701984868
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A339219 (A008008 n).toNat
-
-end
-
-end A007169.P577513020701984868
-
 /-!
 # A007170: Number of Q-graphs with 2n edges.
 
@@ -4349,24 +4282,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A007171.P7402890200258454403
-
-/-! ## A007171.P11544891390516741870
-
-`A130341(A326083(∑[n]))`
--/
-
-namespace A007171.P11544891390516741870
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A130341 (A326083 (∑ j ∈ Finset.range (n + 1), f1 j)).toNat
-
-end
-
-end A007171.P11544891390516741870
 
 /-!
 # A007173: Number of simplicial 3-clusters with n cells.
@@ -4541,21 +4456,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A007177.P10386314244962710377
-
-/-! ## A007177.P9946640383608228634
-
-`A342735(A032008(n)+1+n)`
--/
-
-namespace A007177.P9946640383608228634
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A342735 (A032008 n + 1 + (n : ℤ)).toNat
-
-end
-
-end A007177.P9946640383608228634
 
 /-!
 # A007178: Number of ways to write 1 as ordered sum of n powers of 1/2, allowing repeats.
@@ -5309,24 +5209,6 @@ end A007185.P13177254405610601444
 The programs for A007186, there is no canonical definition to state claims against.
 -/
 
-/-! ## A007186.P6826730614662936996
-
-`record[A375123(3*n+2)+A004273(n)]`
--/
-
-namespace A007186.P6826730614662936996
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A375123 (3 * n + 2) + A004273 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A007186.P6826730614662936996
-
 /-! ## A007186.P9345156682509236949
 
 `A111706(a(n-1))+5` with `a(0)=2, a(1)=6`
@@ -5341,6 +5223,21 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [2, 6] fun n a =>
 end
 
 end A007186.P9345156682509236949
+
+/-! ## A007186.P10054716409372468979
+
+`A390007(A014234(n+2))`
+-/
+
+namespace A007186.P10054716409372468979
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A390007 (A014234 (n + 2)).toNat
+
+end
+
+end A007186.P10054716409372468979
 
 /-!
 # A007187: Leech's tree-labeling problem for n nodes.

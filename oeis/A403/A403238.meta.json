@@ -1,0 +1,17 @@
+{
+  "description": "Largest integer m such that every connected simple graph G on n vertices with at most m edges satisfies R(K_3,G) = 2*n - 1, where R is the graph Ramsey number.",
+  "id": "A403238",
+  "mentions": [
+    "A403237"
+  ],
+  "tags": [
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 3,
+    "size": 10,
+    "source": "oeis-entry"
+  }
+}

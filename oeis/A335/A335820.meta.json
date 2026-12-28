@@ -1,5 +1,5 @@
 {
-  "description": "Number of squarefree graphs on n nodes with maximal number of edges.",
+  "description": "Number of squarefree graphs on n nodes with the maximum number of edges.",
   "id": "A335820",
   "mentions": [
     "A006786",

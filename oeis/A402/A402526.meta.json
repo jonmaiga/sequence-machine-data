@@ -1,0 +1,30 @@
+{
+  "description": "Triangle read by rows: T(n,k) is the number of simple graphs on n unlabeled vertices with edge-connectivity >= k, 0 <= k < n.",
+  "id": "A402526",
+  "mentions": [
+    "A000088",
+    "A001349",
+    "A007146",
+    "A263296",
+    "A324088",
+    "A324226",
+    "A324227",
+    "A324228",
+    "A324229",
+    "A324230",
+    "A324231",
+    "A324232",
+    "A324233",
+    "A327805"
+  ],
+  "tags": [
+    "formulas",
+    "nonn",
+    "tabl"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 55,
+    "source": "oeis-bfile"
+  }
+}

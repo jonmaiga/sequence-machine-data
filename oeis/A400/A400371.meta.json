@@ -1,0 +1,19 @@
+{
+  "description": "Number of semiprimes of the form m^2 + (m+1)^2 with m <= 10^n.",
+  "id": "A400371",
+  "mentions": [
+    "A001358",
+    "A108769",
+    "A392244"
+  ],
+  "tags": [
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 12,
+    "source": "oeis-entry"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "description": "Smallest palindrome n such that kn + 1 is a palindrome, or 0 if no such number exists.",
+  "description": "Smallest palindrome p such that n*p + 1 is a palindrome, or 0 if no such number exists.",
   "id": "A083837",
   "mentions": [
     "A083829",

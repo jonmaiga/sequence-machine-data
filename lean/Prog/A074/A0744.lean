@@ -34,6 +34,7 @@ import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
@@ -41,7 +42,9 @@ import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C046
 import Seq.B000.C047
-import Seq.B000.C050
+import Seq.B000.C048
+import Seq.B000.C049
+import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -63,6 +66,7 @@ import Seq.B002.C002
 import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C005
+import Seq.B002.C006
 import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C001
@@ -76,6 +80,7 @@ import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
+import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B006.C002
@@ -108,7 +113,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -1016,6 +1020,24 @@ end
 
 end A074406.P15069091703471578747
 
+/-! ## A074406.P9236395540336442676
+
+`∏[A359938(n!)]`
+-/
+
+namespace A074406.P9236395540336442676
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A359938 (Nat.factorial n)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∏ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A074406.P9236395540336442676
+
 /-!
 # A074407: Number of 4-ary Lyndon words of length n over Z_4 with trace 1 and subtrace 1.
 
@@ -1087,21 +1109,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A074408.P2530194554668678694
-
-/-! ## A074408.P459041041729501046
-
-`A353848(round(sqrt(A080926(n))))`
--/
-
-namespace A074408.P459041041729501046
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A353848 (SequenceMachineLib.roundAway (Real.sqrt (A080926 n : ℝ))).toNat
-
-end
-
-end A074408.P459041041729501046
 
 /-! ## A074408.P8479563852836253021
 
@@ -1455,46 +1462,10 @@ end
 end A074414.P13292003718757447925
 
 /-!
-# A074415: Number of 5-ary Lyndon words of length n over Z_5 with trace 0 and subtrace 1.
-
-The programs for A074415, there is no canonical definition to state claims against.
--/
-
-/-! ## A074415.P3098509373864883606
-
-`A130986(A005165(n)+A002262(n))`
--/
-
-namespace A074415.P3098509373864883606
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A130986 (A005165 n + A002262 n).toNat
-
-end
-
-end A074415.P3098509373864883606
-
-/-!
 # A074416: Number of 5-ary Lyndon words of length n over Z_5 with trace 0 and subtrace 2.
 
 The programs for A074416, there is no canonical definition to state claims against.
 -/
-
-/-! ## A074416.P4742604238643238572
-
-`A330464(n)-A318403(A300301(n))`
--/
-
-namespace A074416.P4742604238643238572
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A330464 n - A318403 (A300301 n).toNat
-
-end
-
-end A074416.P4742604238643238572
 
 /-! ## A074416.P1124167537404969082
 
@@ -1568,6 +1539,21 @@ end A074417.P764135097839195735
 The programs for A074418, there is no canonical definition to state claims against.
 -/
 
+/-! ## A074418.P1529694815456160386
+
+`A261348(A150908(n))`
+-/
+
+namespace A074418.P1529694815456160386
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A261348 (A150908 n).toNat
+
+end
+
+end A074418.P1529694815456160386
+
 /-! ## A074418.P12133047277356486178
 
 `A328903(A015533(n))+A069907(n)`
@@ -1597,21 +1583,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A074418.P13662784862974755386
-
-/-! ## A074418.P10189048195460564051
-
-`A006054(n)*A143824(A338728(n))`
--/
-
-namespace A074418.P10189048195460564051
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A006054 n * A143824 (A338728 n).toNat
-
-end
-
-end A074418.P10189048195460564051
 
 /-!
 # A074419: Number of 5-ary Lyndon words of length n over Z_5 with trace 1 and subtrace 2.
@@ -1817,20 +1788,20 @@ end
 
 end A074423.P1430646528284022388
 
-/-! ## A074423.P16549053178463697209
+/-! ## A074423.P17293812328524189671
 
-`A076497(A046682(n))*A353392(3*n)`
+`A356120(A370248(n))`
 -/
 
-namespace A074423.P16549053178463697209
+namespace A074423.P17293812328524189671
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A076497 (A046682 n).toNat * A353392 (3 * n)
+  A356120 (A370248 n).toNat
 
 end
 
-end A074423.P16549053178463697209
+end A074423.P17293812328524189671
 
 /-!
 # A074424: Number of 6-ary Lyndon words of length n with trace 0 and subtrace 2 over Z_6.
@@ -1969,24 +1940,6 @@ end A074426.P1625532783293272748
 
 The programs for A074427, there is no canonical definition to state claims against.
 -/
-
-/-! ## A074427.P11343250553908407540
-
-`∑[n]*A131996(A052431(n+1))`
--/
-
-namespace A074427.P11343250553908407540
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ) * A131996 (A052431 (n + 1)).toNat
-
-end
-
-end A074427.P11343250553908407540
 
 /-! ## A074427.P12884144462686896097
 
@@ -2317,6 +2270,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A074432.P14263746452357942600
+
+/-! ## A074432.P5658160535659750534
+
+`A320274(A144904(n))`
+-/
+
+namespace A074432.P5658160535659750534
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A320274 (A144904 n).toNat
+
+end
+
+end A074432.P5658160535659750534
 
 /-!
 # A074433: Number of 6-ary Lyndon words of length n with trace 1 and subtrace 5 over Z_6.
@@ -2785,21 +2753,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A074442.P7986691821208705673
-
-/-! ## A074442.P13794151475379418711
-
-`A073991(n+1)/A304872(A298196(n+1))`
--/
-
-namespace A074442.P13794151475379418711
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A073991 (n + 1) : ℚ) / (A304872 (A298196 (n + 1)).toNat : ℚ)
-
-end
-
-end A074442.P13794151475379418711
 
 /-! ## A074442.P12757185313751231704
 
@@ -5499,6 +5452,29 @@ def P15776456976929436211.Spec : Prop :=
 
 end A074462
 
+/-! ## A074462.P13708550626884914275
+
+`gcd(A073342(n+1), A137499(n+1))`
+-/
+
+namespace A074462.P13708550626884914275
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A073342 (n + 1)) (A137499 (n + 1))
+
+end
+
+end A074462.P13708550626884914275
+
+namespace A074462
+
+/-- `gcd(A073342(n+1), A137499(n+1))` -/
+def P13708550626884914275.Spec : Prop :=
+  ∀ n, (P13708550626884914275.a n : ℤ) = A074462 (n + 1)
+
+end A074462
+
 /-!
 # A074463: Average digit (rounded up) in the decimal expansion of a prime number p, where 2^p-1 is a Mersenne prime.
 
@@ -5785,6 +5761,29 @@ namespace A074465
 /-- `A038388(A009194(∑[A005408(n)]))` -/
 def P7188700295420629787.Spec : Prop :=
   ∀ n, P7188700295420629787.a n = A074465 (n + 1)
+
+end A074465
+
+/-! ## A074465.P12825297875729002734
+
+`A306695(A009194((n+1)²)²)`
+-/
+
+namespace A074465.P12825297875729002734
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A306695 (A009194 ((n + 1) ^ 2) ^ 2).toNat
+
+end
+
+end A074465.P12825297875729002734
+
+namespace A074465
+
+/-- `A306695(A009194((n+1)²)²)` -/
+def P12825297875729002734.Spec : Prop :=
+  ∀ n, P12825297875729002734.a n = A074465 (n + 1)
 
 end A074465
 
@@ -7242,21 +7241,6 @@ end A074480.P360011526727723355
 The programs for A074481, there is no canonical definition to state claims against.
 -/
 
-/-! ## A074481.P8410256622877798270
-
-`A334460(A350251(2*n+3)+A007913(n+1))`
--/
-
-namespace A074481.P8410256622877798270
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A334460 (A350251 (2 * n + 3) + A007913 (n + 1)).toNat
-
-end
-
-end A074481.P8410256622877798270
-
 /-! ## A074481.P15775925552512765401
 
 `A294934(A290353(3*(n+1))+2)`
@@ -7316,6 +7300,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A074481.P848564862787665822
+
+/-! ## A074481.P8355710724553139210
+
+`A168184(A084626(n+1))`
+-/
+
+namespace A074481.P8355710724553139210
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A168184 (A084626 (n + 1)).toNat
+
+end
+
+end A074481.P8355710724553139210
 
 /-!
 # A074482: Consider the recursion b(1,n) = 1, b(k+1,n) = b(k,n) + (b(k,n) reduced mod(k+n)); then there is a number x such that b(k,n) - b(k-1,n) is a constant x depending only on n, for k > y = A074483(n). Sequence gives values of x.
@@ -7472,28 +7471,6 @@ end A074485.P3518978341296833852
 
 The programs for A074486, there is no canonical definition to state claims against.
 -/
-
-/-! ## A074486.P790760810922708265
-
-`∩[A101620(n), A326979(n+1)]`
--/
-
-namespace A074486.P790760810922708265
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A101620 n
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A326979 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A074486.P790760810922708265
 
 /-! ## A074486.P11171851333609438525
 

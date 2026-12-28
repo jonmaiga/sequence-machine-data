@@ -1,0 +1,24 @@
+{
+  "description": "Coreful 4-perfect numbers: numbers k such that csigma(k) = 4*k, where csigma(k) is the sum of the coreful divisors of k (A057723).",
+  "id": "A403850",
+  "mentions": [
+    "A007947",
+    "A027687",
+    "A057723",
+    "A064549",
+    "A134639",
+    "A284318",
+    "A307958",
+    "A340110",
+    "A364990",
+    "A403852"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 25,
+    "source": "oeis-bfile"
+  }
+}

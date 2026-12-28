@@ -18,28 +18,29 @@ import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C020
-import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C025
 import Seq.B000.C026
+import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C033
 import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C044
-import Seq.B000.C047
+import Seq.B000.C048
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C006
 import Seq.B001.C007
-import Seq.B001.C008
+import Seq.B001.C009
 import Seq.B001.C012
+import Seq.B001.C013
 import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B003.C000
@@ -49,8 +50,9 @@ import Seq.B010.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
 import Seq.Opaque.C003
+import Seq.Opaque.C015
 import Seq.Opaque.C018
-import Seq.Opaque.C019
+import Seq.Opaque.C020
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -1810,20 +1812,20 @@ end
 
 end A021007.P17262092043748438777
 
-/-! ## A021007.P16744797952344396872
+/-! ## A021007.P12296059914764222164
 
-`A322863(A021005(n+1))`
+`A265708(A021005(n+1))`
 -/
 
-namespace A021007.P16744797952344396872
+namespace A021007.P12296059914764222164
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A322863 (A021005 (n + 1)).toNat
+  A265708 (A021005 (n + 1)).toNat
 
 end
 
-end A021007.P16744797952344396872
+end A021007.P12296059914764222164
 
 /-! ## A021007.P14795145619295216669
 
@@ -2982,6 +2984,29 @@ namespace A021013
 /-- `ceil(a(n-1)²/a(n-2)-1/2)` -/
 def P5622336508435251239.Spec : Prop :=
   ∀ n, P5622336508435251239.a n = A021013 n
+
+end A021013
+
+/-! ## A021013.P14719153661219464362
+
+`A331299(A021014(n))`
+-/
+
+namespace A021013.P14719153661219464362
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A331299 (A021014 n).toNat
+
+end
+
+end A021013.P14719153661219464362
+
+namespace A021013
+
+/-- `A331299(A021014(n))` -/
+def P14719153661219464362.Spec : Prop :=
+  ∀ n, P14719153661219464362.a n = A021013 n
 
 end A021013
 

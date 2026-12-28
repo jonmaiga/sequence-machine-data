@@ -2,17 +2,18 @@
   "description": "Number of canonical representative paths with length A383980(n) touching all cells in an n X n grid.",
   "id": "A384037",
   "mentions": [
-    "A383980"
+    "A383980",
+    "A384083"
   ],
   "tags": [
+    "formulas",
     "hard",
-    "more",
     "nonn",
     "walk"
   ],
   "terms": {
     "offset": 0,
-    "size": 11,
-    "source": "oeis-entry"
+    "size": 40,
+    "source": "oeis-bfile"
   }
 }

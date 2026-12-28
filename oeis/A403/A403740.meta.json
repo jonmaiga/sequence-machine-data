@@ -1,0 +1,18 @@
+{
+  "description": "Number of nonisomorphic asymmetric endofunctions on n elements with maximum indegree at most 2.",
+  "id": "A403740",
+  "mentions": [
+    "A032176",
+    "A063895",
+    "A127119"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 36,
+    "source": "oeis-entry"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of edges in a graceful graph on n nodes.",
+  "description": "Maximum number of edges in a graceful graph on n nodes.",
   "id": "A004137",
   "mentions": [
     "A004116",

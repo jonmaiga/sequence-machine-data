@@ -1,0 +1,18 @@
+{
+  "description": "Minimum entry to the right of the rightmost maximum in the n-th row of A032531, or the maximum itself if it is the last entry.",
+  "id": "A402609",
+  "mentions": [
+    "A032531",
+    "A107263",
+    "A400354",
+    "A401242"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 87,
+    "source": "oeis-bfile"
+  }
+}

@@ -13,7 +13,6 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
-import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C017
 import Seq.B000.C018
@@ -39,7 +38,7 @@ import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C047
-import Seq.B000.C048
+import Seq.B000.C049
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
@@ -79,6 +78,7 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
+import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -215,6 +215,21 @@ end A201701
 The programs for A201702, there is no canonical definition to state claims against.
 -/
 
+/-! ## A201702.P4127800418540858292
+
+`A154470(A202037(n+2))`
+-/
+
+namespace A201702.P4127800418540858292
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A154470 (A202037 (n + 2)).toNat
+
+end
+
+end A201702.P4127800418540858292
+
 /-! ## A201702.P5478026680680675648
 
 `A322754(A077168(n+2))`
@@ -230,6 +245,21 @@ end
 
 end A201702.P5478026680680675648
 
+/-! ## A201702.P17222082443781604791
+
+`A202037(A135021(A202037(n+1))+n+1)`
+-/
+
+namespace A201702.P17222082443781604791
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A202037 (A135021 (A202037 (n + 1)).toNat + (n + 1 : ℤ)).toNat
+
+end
+
+end A201702.P17222082443781604791
+
 /-! ## A201702.P5665547237446927977
 
 `A078793(A250266(n+1))`
@@ -244,6 +274,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A201702.P5665547237446927977
+
+/-! ## A201702.P15991323263118231613
+
+`A113219(A202037(n+2))`
+-/
+
+namespace A201702.P15991323263118231613
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A113219 (A202037 (n + 2)).toNat
+
+end
+
+end A201702.P15991323263118231613
 
 /-!
 # A201703: Triangle read by rows: T(n,m) (0 <= m <= n) = size of smallest set of nodes whose removal from an n-dimensional hypercube leaves no subgraph isomorphic to an m-dimensional Fibonacci cube.
@@ -1474,6 +1519,24 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A201710.P10261580352500950911
+
+/-! ## A201710.P9707468041068321183
+
+`record[A135580(n²)]`
+-/
+
+namespace A201710.P9707468041068321183
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A135580 (n ^ 2)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+
+end
+
+end A201710.P9707468041068321183
 
 /-!
 # A201711: Primes of the form 10n^2 + 9.
@@ -3984,7 +4047,7 @@ end
 end A201733.P3872107323947729248
 
 /-!
-# A201734: Numbers n such that 90*n + 47 is prime.
+# A201734: Numbers k such that 90*k + 47 is prime.
 
 The programs for A201734, the canonical program `A201734.P3143725369021031847` is in `Seq.B002.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A201734 has offset 1).
 
@@ -4273,7 +4336,7 @@ def P5757447892199987923.Spec : Prop :=
 end A201734
 
 /-!
-# A201739: Numbers n such that 90*n + 29 is prime.
+# A201739: Numbers k such that 90*k + 29 is prime.
 
 The programs for A201739, the canonical program `A201739.P6931800238278113142` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A201739 has offset 1).
 
@@ -4818,21 +4881,6 @@ end A201778.P8703141228495486513
 
 The programs for A201779, there is no canonical definition to state claims against.
 -/
-
-/-! ## A201779.P18017920460347318467
-
-`A254948(A129519(n))`
--/
-
-namespace A201779.P18017920460347318467
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A254948 (A129519 n).toNat
-
-end
-
-end A201779.P18017920460347318467
 
 /-! ## A201779.P10011738237253000351
 

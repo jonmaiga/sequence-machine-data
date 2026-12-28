@@ -1,0 +1,22 @@
+{
+  "description": "Number of partitions of n such that (greatest part) - (least part) >= 4.",
+  "id": "A400067",
+  "mentions": [
+    "A000041",
+    "A000094",
+    "A117143",
+    "A144300",
+    "A218506",
+    "A218567",
+    "A400066"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 48,
+    "source": "joeis"
+  }
+}

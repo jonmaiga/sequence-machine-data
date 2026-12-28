@@ -1,0 +1,18 @@
+{
+  "description": "Positions of records in A402487.",
+  "id": "A402787",
+  "mentions": [
+    "A000079",
+    "A402487",
+    "A402786"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 48,
+    "source": "oeis-bfile"
+  }
+}

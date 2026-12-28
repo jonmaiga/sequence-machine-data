@@ -2,6 +2,7 @@
   "description": "Numbers k such that k times its decimal digit reversal contains exactly two distinct decimal digits.",
   "id": "A401938",
   "mentions": [
+    "A003022",
     "A004086",
     "A043537",
     "A061205",

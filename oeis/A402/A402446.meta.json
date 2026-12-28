@@ -1,0 +1,27 @@
+{
+  "description": "Card read at step n if, at each step, the top card of the deck 1, 2, 3, ... is read, removed and put back below 2*(n - k) of the remaining cards, where k is the last earlier step at which this card was read (k = 0 if there is none).",
+  "id": "A402446",
+  "mentions": [
+    "A000247",
+    "A000295",
+    "A001696",
+    "A045761",
+    "A095151",
+    "A104706",
+    "A125128",
+    "A253887",
+    "A268107",
+    "A402125",
+    "A402447"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 82,
+    "source": "oeis-bfile"
+  }
+}

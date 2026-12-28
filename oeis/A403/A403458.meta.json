@@ -1,0 +1,20 @@
+{
+  "description": "Gaps associated with the arithmetic progressions in A403457.",
+  "id": "A403458",
+  "mentions": [
+    "A001481",
+    "A093366",
+    "A398604",
+    "A403457",
+    "A403460"
+  ],
+  "tags": [
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 40,
+    "source": "oeis-entry"
+  }
+}

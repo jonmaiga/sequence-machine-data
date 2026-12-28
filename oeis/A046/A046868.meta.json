@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that prime(n)^2 > prime(n-1)*prime(n+1).",
+  "description": "Numbers k such that prime(k)^2 > prime(k-1)*prime(k+1).",
   "id": "A046868",
   "mentions": [
     "A046869"

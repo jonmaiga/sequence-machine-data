@@ -1,0 +1,15 @@
+{
+  "description": "Numbers k such that the trajectory of k->ord(7,k) reaches 1 before reaching a number not coprime to 7. Here ord(b,k) is the multiplicative order of b modulo k.",
+  "id": "A400100",
+  "mentions": [
+    "A400096"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 68,
+    "source": "oeis-bfile"
+  }
+}

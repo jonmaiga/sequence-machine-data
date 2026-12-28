@@ -1,5 +1,5 @@
 {
-  "description": "Number of inequivalent solutions to the problem of the maximal number of squares that can be formed from n points in the plane (see A051602).",
+  "description": "Number of inequivalent solutions to the problem of the maximum number of squares that can be formed from n points in the plane (see A051602).",
   "id": "A348768",
   "mentions": [
     "A051602"

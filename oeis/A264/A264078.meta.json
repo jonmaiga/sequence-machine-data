@@ -1,5 +1,5 @@
 {
-  "description": "The maximal number of standard Young tableaux without a succession v, v+1 in a row that a single partition of n can have.",
+  "description": "The maximum number of standard Young tableaux without a succession v, v+1 in a row that a single partition of n can have.",
   "id": "A264078",
   "mentions": [
     "A237770",

@@ -7,27 +7,24 @@ import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C007
-import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C015
-import Seq.B000.C020
 import Seq.B000.C021
+import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
-import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C034
 import Seq.B000.C036
 import Seq.B000.C038
-import Seq.B000.C039
+import Seq.B000.C040
 import Seq.B000.C042
-import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C047
 import Seq.B000.C050
@@ -56,7 +53,6 @@ import Seq.B003.C004
 import Seq.B003.C005
 import Seq.B003.C006
 import Seq.B004.C000
-import Seq.B004.C001
 import Seq.B004.C002
 import Seq.B004.C003
 import Seq.B004.C004
@@ -67,7 +63,6 @@ import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B007.C000
 import Seq.B007.C001
-import Seq.B008.C000
 import Seq.B008.C001
 import Seq.B009.C000
 import Seq.B010.C000
@@ -135,27 +130,6 @@ theorem P8321498115917005294.correct : P8321498115917005294.Spec := by
   simp only [A400507, Nat.add_sub_cancel]
 
 end A400507
-
-/-!
-# A400509: a(n) is the number of distinct integer-sided triangles that can be placed with their vertices on three different sides of a square of side n.
-
-The programs for A400509, there is no canonical definition to state claims against.
--/
-
-/-! ## A400509.P2119391500201024561
-
-`A371170(A165189(n+1))`
--/
-
-namespace A400509.P2119391500201024561
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A371170 (A165189 (n + 1)).toNat
-
-end
-
-end A400509.P2119391500201024561
 
 /-!
 # A400512: Expansion of g.f. x*(1-x)/((1-4*x)*(1-5*x-5*x^2)).
@@ -431,27 +405,20 @@ end
 
 end A400517.P3664715912317780944
 
-/-! ## A400517.P12538447197104193103
+/-! ## A400517.P16927490938049228455
 
-`∩[A035061(n+1), A281809(n+1)]`
+`A316846(A120896(n+1))`
 -/
 
-namespace A400517.P12538447197104193103
+namespace A400517.P16927490938049228455
 noncomputable section
 
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A035061 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A281809 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A316846 (A120896 (n + 1)).toNat
 
 end
 
-end A400517.P12538447197104193103
+end A400517.P16927490938049228455
 
 /-!
 # A400519: Number of equivalence classes of n X n binary matrices under cyclic permutations of rows and columns and complementation of all entries.
@@ -1823,21 +1790,6 @@ end A400529.P10916097423908742863
 The programs for A400530, there is no canonical definition to state claims against.
 -/
 
-/-! ## A400530.P12024223053689416142
-
-`A118934(n)*A375126(2^n)`
--/
-
-namespace A400530.P12024223053689416142
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A118934 n * A375126 (2 ^ n)
-
-end
-
-end A400530.P12024223053689416142
-
 /-! ## A400530.P16083370808233837953
 
 `A060747(A320898(n))-A000225(n)`
@@ -1976,27 +1928,6 @@ def P5866522278981906465.Spec : Prop :=
 end A400531
 
 /-!
-# A400533: Expansion of Product_{k>=1} theta_3(q^k)^k, where theta_3() is the Jacobi theta function.
-
-The programs for A400533, there is no canonical definition to state claims against.
--/
-
-/-! ## A400533.P167460921693567250
-
-`A139555(A003059(n+1)*A049311(n+1))`
--/
-
-namespace A400533.P167460921693567250
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A139555 (A003059 (n + 1) * A049311 (n + 1)).toNat
-
-end
-
-end A400533.P167460921693567250
-
-/-!
 # A400534: a(n) is the maximum number of entries in row n of Pascal's triangle divisible by the same prime.
 
 The programs for A400534, there is no canonical definition to state claims against.
@@ -2035,25 +1966,56 @@ end A400534.P2603546751131468466
 /-!
 # A400536: a(n) = A238690(A071364(n)).
 
-The programs for A400536, there is no canonical definition to state claims against.
+The programs for A400536, the canonical program `A400536.P4955390522577239758` is in `Seq.B009.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A400536 has offset 1).
+
+The definition of A400536 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A071364, A238690, whose definitions are only conditional or conjectured, so it is only correct if theirs are. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
 
 /-! ## A400536.P4955390522577239758
 
 `A238690(A071364(n+1))`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B009.C000`.
 -/
 
-namespace A400536.P4955390522577239758
+namespace A400536
+
+/-- `A238690(A071364(n+1))` -/
+def P4955390522577239758.Spec : Prop :=
+  ∀ n, P4955390522577239758.a n = A400536 (n + 1)
+
+theorem P4955390522577239758.correct : P4955390522577239758.Spec := by
+  intro n
+  simp only [A400536, Nat.add_sub_cancel]
+
+end A400536
+
+/-! ## A400536.P9255064107734717445
+
+`A010846(n+1)-A400719(n+1)`
+-/
+
+namespace A400536.P9255064107734717445
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A238690 (A071364 (n + 1)).toNat
+  A010846 (n + 1) - A400719 (n + 1)
 
 end
 
-end A400536.P4955390522577239758
+end A400536.P9255064107734717445
+
+namespace A400536
+
+/-- `A010846(n+1)-A400719(n+1)` -/
+def P9255064107734717445.Spec : Prop :=
+  ∀ n, P9255064107734717445.a n = A400536 (n + 1)
+
+/-- Found by the tactic `unfold_references`. -/
+theorem P9255064107734717445.correct : P9255064107734717445.Spec := by
+  sequence_tactic Tactics.unfold_references [A400536] [A400536.P9255064107734717445.a, A400536.P4955390522577239758.a] [A010846, A010846.P14508317490206257509.f1, A010846.P14508317490206257509.a, A071364, A071364.P13168291685591478699.a, A238690, A238690.P9686778180323937467.a, A400719, A400719.P3748806663066704543.a, A057335, A057335.P1378643245781663048.a, A085082, A085082.P10857957340436875552.f1, A085082.P10857957340436875552.a, A181821, A181821.P11277667539367847379.a, A334032, A334032.P16026775321220110651.f1, A334032.P16026775321220110651.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A000120, A000120.P2816527436160941581.a, A046523, A046523.P3407874444772092792.a, A108951, A108951.P1294613322156543690.a, A122111, A122111.P18124015185857335041.a, A156552, A156552.P8999755264744801691.a, A329607, A329607.P16260753851820396302.a, A000079, A000079.P10855139691139572931.a, A001222, A001222.P667907507343207792.f1, A001222.P667907507343207792.a, A005187, A005187.P3874015513960485494.a, A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a, A052126, A052126.P1944428405920482243.a, A061395, A061395.P8431317036300486107.a, A064989, A064989.P2068368621474667966.f1, A064989.P2068368621474667966.a, A105560, A105560.P10934841406439867276.a, A181819, A181819.P15090535388863431201.a] {features := ["zpow", "choose"]}
+
+end A400536
 
 /-! ## A400536.P9690477743883934159
 
@@ -2070,6 +2032,14 @@ end
 
 end A400536.P9690477743883934159
 
+namespace A400536
+
+/-- `A085082(A329600(1+n))` -/
+def P9690477743883934159.Spec : Prop :=
+  ∀ n, P9690477743883934159.a n = A400536 (n + 1)
+
+end A400536
+
 /-! ## A400536.P1180288503020324228
 
 `A001055(A005361((n+1)²²))`
@@ -2085,35 +2055,36 @@ end
 
 end A400536.P1180288503020324228
 
-/-! ## A400536.P16919985147507190497
+namespace A400536
 
-`A113901(n+1)+A001221(A000079(n+1))`
+/-- `A001055(A005361((n+1)²²))` -/
+def P1180288503020324228.Spec : Prop :=
+  ∀ n, P1180288503020324228.a n = A400536 (n + 1)
+
+end A400536
+
+/-! ## A400536.P2635272809150383510
+
+`A403342(A072087(n+1))`
 -/
 
-namespace A400536.P16919985147507190497
+namespace A400536.P2635272809150383510
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A113901 (n + 1) + A001221 (A000079 (n + 1)).toNat
+  A403342 (A072087 (n + 1)).toNat
 
 end
 
-end A400536.P16919985147507190497
+end A400536.P2635272809150383510
 
-/-! ## A400536.P18145844838263529834
+namespace A400536
 
-`A134225(A328854(n+1))`
--/
+/-- `A403342(A072087(n+1))` -/
+def P2635272809150383510.Spec : Prop :=
+  ∀ n, P2635272809150383510.a n = A400536 (n + 1)
 
-namespace A400536.P18145844838263529834
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A134225 (A328854 (n + 1)).toNat
-
-end
-
-end A400536.P18145844838263529834
+end A400536
 
 /-!
 # A400537: Number of lattice points of the 24-cell whose vertices are the permutations of (+-n, +-n, 0, 0).
@@ -2780,20 +2751,20 @@ end
 
 end A400552.P16499855408599856481
 
-/-! ## A400552.P2343340608056676479
+/-! ## A400552.P9000283160391434543
 
-`A384723(A291220(n))`
+`A123258(A381468(n+1))`
 -/
 
-namespace A400552.P2343340608056676479
+namespace A400552.P9000283160391434543
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A384723 (A291220 n).toNat
+  A123258 (A381468 (n + 1)).toNat
 
 end
 
-end A400552.P2343340608056676479
+end A400552.P9000283160391434543
 
 /-!
 # A400553: E.g.f. A(x) satisfies A(x) = 1/( 1 - x*exp( x*( exp(A(x)-1)-1 ) ) ).
@@ -4003,21 +3974,6 @@ end A400572
 The programs for A400573, there is no canonical definition to state claims against.
 -/
 
-/-! ## A400573.P5486513290957125365
-
-`A304713(A029963(n+1)+2)`
--/
-
-namespace A400573.P5486513290957125365
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A304713 (A029963 (n + 1) + 2).toNat
-
-end
-
-end A400573.P5486513290957125365
-
 /-! ## A400573.P12400280354302795582
 
 `record[A166333((n+1)^A008327(n))]`
@@ -4071,6 +4027,28 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A400573.P16362490739650990965
+
+/-! ## A400573.P8512853959188840307
+
+`∩[A073019(n+1), A134669(n+1)]`
+-/
+
+namespace A400573.P8512853959188840307
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A073019 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A134669 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A400573.P8512853959188840307
 
 /-!
 # A400575: a(n) = (1/n) * Sum_{k=0..n-1} binomial(n+k-1,k) * binomial(n,n-k-1) * n^k.
@@ -4173,6 +4151,29 @@ def P7057297574492566454.Spec : Prop :=
 
 end A400576
 
+/-! ## A400576.P9258046882540389800
+
+`A107111(A056220(n+1))`
+-/
+
+namespace A400576.P9258046882540389800
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A107111 (A056220 (n + 1)).toNat
+
+end
+
+end A400576.P9258046882540389800
+
+namespace A400576
+
+/-- `A107111(A056220(n+1))` -/
+def P9258046882540389800.Spec : Prop :=
+  ∀ n, P9258046882540389800.a n = A400576 (n + 1)
+
+end A400576
+
 /-!
 # A400578: Twin primes equal to the sum of the first k twin primes (represented as the list 3, 5, 5, 7, 11, 13, ...) for some k.
 
@@ -4218,6 +4219,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A400578.P13320686367546062794
+
+/-! ## A400578.P17383857357646752864
+
+`A006984(A400738(n+1))`
+-/
+
+namespace A400578.P17383857357646752864
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A006984 (A400738 (n + 1)).toNat
+
+end
+
+end A400578.P17383857357646752864
 
 /-!
 # A400580: Number of connected quintic symmetric graphs on 2n vertices.
@@ -4937,21 +4953,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A400593.P6861003251249616215
-
-/-! ## A400593.P2281068747120238197
-
-`or(A006137(n), A303945(A015631(n+1)))`
--/
-
-namespace A400593.P2281068747120238197
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (A006137 n) (A303945 (A015631 (n + 1)).toNat)
-
-end
-
-end A400593.P2281068747120238197
 
 /-!
 # A400594: Maximum number of items among which exactly two defectives can always be identified in at most n adaptive tests, each returning the number of defectives in a selected subset.

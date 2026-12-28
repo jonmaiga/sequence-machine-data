@@ -1,0 +1,24 @@
+{
+  "description": "The smallest number k > 2 such that k! contains k as a substring, where k! and k are written in all bases 2 to n.",
+  "id": "A403615",
+  "mentions": [
+    "A000142",
+    "A007088",
+    "A007089",
+    "A392010",
+    "A392011",
+    "A393300",
+    "A403616"
+  ],
+  "tags": [
+    "base",
+    "formulas",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 2,
+    "size": 27,
+    "source": "oeis-entry"
+  }
+}

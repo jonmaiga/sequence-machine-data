@@ -15,11 +15,12 @@ import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B001.C000
 import Seq.B001.C002
+import Seq.B001.C011
 import Seq.B002.C000
-import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C003
-import Seq.B003.C004
+import Seq.B003.C003
+import Seq.B003.C005
 import Seq.B004.C003
 import Seq.B005.C000
 import Seq.B007.C000
@@ -29,14 +30,13 @@ import Seq.Opaque.C001
 import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
-import Seq.Opaque.C005
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
-import Seq.Opaque.C014
 import Seq.Opaque.C020
+import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers_references
@@ -2215,29 +2215,6 @@ theorem P12787029388015802348.correct : P12787029388015802348.Spec := by
 
 end A042579
 
-/-! ## A042579.P11933189761610892086
-
-`A364913(n)+A194093(A055772(n+1))`
--/
-
-namespace A042579.P11933189761610892086
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A364913 n + A194093 (A055772 (n + 1)).toNat
-
-end
-
-end A042579.P11933189761610892086
-
-namespace A042579
-
-/-- `A364913(n)+A194093(A055772(n+1))` -/
-def P11933189761610892086.Spec : Prop :=
-  ∀ n, P11933189761610892086.a n = A042579 n
-
-end A042579
-
 /-!
 # A042580: Numerators of continued fraction convergents to sqrt(819).
 
@@ -2276,6 +2253,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A042580.P8169209427074425491
+
+/-! ## A042580.P14175660978807573177
+
+`A075617(A022398(n+1))`
+-/
+
+namespace A042580.P14175660978807573177
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A075617 (A022398 (n + 1)).toNat
+
+end
+
+end A042580.P14175660978807573177
 
 /-! ## A042580.P3176646905164861202
 
@@ -2322,20 +2314,20 @@ end A042583.P15643158817011972073
 The programs for A042589, there is no canonical definition to state claims against.
 -/
 
-/-! ## A042589.P9181319818815464592
+/-! ## A042589.P7227537840215030183
 
-`A248601(A099642(n+1))`
+`A254107(A162548(n))`
 -/
 
-namespace A042589.P9181319818815464592
+namespace A042589.P7227537840215030183
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A248601 (A099642 (n + 1)).toNat
+  A254107 (A162548 n).toNat
 
 end
 
-end A042589.P9181319818815464592
+end A042589.P7227537840215030183
 
 /-!
 # A042591: Denominators of continued fraction convergents to sqrt(824).

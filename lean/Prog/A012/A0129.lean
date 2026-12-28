@@ -15,7 +15,6 @@ import Seq.B000.C028
 import Seq.B000.C030
 import Seq.B000.C038
 import Seq.B000.C042
-import Seq.B000.C043
 import Seq.B001.C000
 import Seq.B001.C003
 import Seq.B001.C006
@@ -28,7 +27,6 @@ import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
 import Seq.Opaque.C003
-import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
@@ -37,11 +35,10 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C015
-import Seq.Opaque.C016
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
+import Seq.Opaque.C024
 
 /-!
 # A012900: Expansion of e.g.f.: arcsin(arcsin(x)+log(x+1))=2*x-1/2!*x^2+11/3!*x^3-30/4!*x^4+471/5!*x^5...
@@ -156,24 +153,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A012904.P16152019413384229183
-
-/-! ## A012904.P14016454455117331364
-
-`∑[A335127(A087949(n))]-A012908(n)`
--/
-
-namespace A012904.P14016454455117331364
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A335127 (A087949 n).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j - A012908 n
-
-end
-
-end A012904.P14016454455117331364
 
 /-!
 # A012906: Expansion of e.g.f. tanh(arcsin(x) + log(x+1)).
@@ -1050,21 +1029,6 @@ end
 
 end A012936.P4508657845761676763
 
-/-! ## A012936.P19258381112675383
-
-`A342518(A289004(n))`
--/
-
-namespace A012936.P19258381112675383
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A342518 (A289004 n).toNat
-
-end
-
-end A012936.P19258381112675383
-
 /-! ## A012936.P6629025564963039773
 
 `A071538(A126390(n))+1`
@@ -1297,20 +1261,23 @@ end
 
 end A012948.P12894523206787080931
 
-/-! ## A012948.P5464848966904138345
+/-! ## A012948.P2217069305985853812
 
-`A275848((n-1)*a(n-1)+1)` with `a(0)=1, a(1)=2`
+`∑[A400933(n^n)]`
 -/
 
-namespace A012948.P5464848966904138345
+namespace A012948.P2217069305985853812
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2] fun n a =>
-  A275848 (((n : ℤ) - 1) * a (n - 1) + 1).toNat
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A400933 (n ^ n)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
 
 end
 
-end A012948.P5464848966904138345
+end A012948.P2217069305985853812
 
 /-!
 # A012949: Expansion of e.g.f. sin(tan(x)+arcsin(x)) (odd powers only).
@@ -2160,21 +2127,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A012997.P9910577986767210208
-
-/-! ## A012997.P7082339343709341845
-
-`A013184(n)*A277231(A153376(n+1))`
--/
-
-namespace A012997.P7082339343709341845
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A013184 n * A277231 (A153376 (n + 1)).toNat
-
-end
-
-end A012997.P7082339343709341845
 
 /-!
 # A012998: sin(arctan(x)+tan(x))=2*x-8/3!*x^3+72/5!*x^5-3936/7!*x^7...

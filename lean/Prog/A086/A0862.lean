@@ -22,18 +22,19 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C033
+import Seq.B000.C035
 import Seq.B000.C036
+import Seq.B000.C037
 import Seq.B000.C041
 import Seq.B000.C045
 import Seq.B000.C048
-import Seq.B000.C051
+import Seq.B000.C052
 import Seq.B001.C000
 import Seq.B001.C002
 import Seq.B001.C003
@@ -45,6 +46,7 @@ import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C013
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -87,6 +89,7 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C012
+import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -2355,21 +2358,6 @@ end A086225
 The programs for A086226, there is no canonical definition to state claims against.
 -/
 
-/-! ## A086226.P6972613472417716887
-
-`A151724(10*a(n-1)+2)/6` with `a(0)=0, a(1)=0`
--/
-
-namespace A086226.P6972613472417716887
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.rec [0, 0] fun n a =>
-  (A151724 (SequenceMachineLib.roundAway (10 * a (n - 1) + 2)).toNat : ℚ) / 6
-
-end
-
-end A086226.P6972613472417716887
-
 /-! ## A086226.P4648820034565231644
 
 `A066438(xor(6, A275829(n)))`
@@ -2673,26 +2661,29 @@ def P5727142002285073113.Spec : Prop :=
 
 end A086229
 
-/-! ## A086229.P6821134325861245366
+/-! ## A086229.P16954080301237996803
 
-`A086228(n)/(2*n+1)`
+`A117265(∑[n])`
 -/
 
-namespace A086229.P6821134325861245366
+namespace A086229.P16954080301237996803
 noncomputable section
 
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A086228 n : ℚ) / (2 * n + 1 : ℚ)
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A117265 (∑ j ∈ Finset.range (n + 1), f1 j)
 
 end
 
-end A086229.P6821134325861245366
+end A086229.P16954080301237996803
 
 namespace A086229
 
-/-- `A086228(n)/(2*n+1)` -/
-def P6821134325861245366.Spec : Prop :=
-  ∀ n, P6821134325861245366.a n = (A086229 n : ℚ)
+/-- `A117265(∑[n])` -/
+def P16954080301237996803.Spec : Prop :=
+  ∀ n, P16954080301237996803.a n = A086229 n
 
 end A086229
 
@@ -3935,6 +3926,21 @@ end
 
 end A086251.P6084165542767251939
 
+/-! ## A086251.P242450692652926239
+
+`A124768(A063982(n+1)-1)`
+-/
+
+namespace A086251.P242450692652926239
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A124768 (A063982 (n + 1) - 1).toNat
+
+end
+
+end A086251.P242450692652926239
+
 /-! ## A086251.P14336133797097657575
 
 `A166469(2*A063982(n+1))-2`
@@ -3964,21 +3970,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A086251.P15353200610680078711
-
-/-! ## A086251.P242450692652926239
-
-`A124768(A063982(n+1)-1)`
--/
-
-namespace A086251.P242450692652926239
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A124768 (A063982 (n + 1) - 1).toNat
-
-end
-
-end A086251.P242450692652926239
 
 /-! ## A086251.P17935248672099163203
 
@@ -4186,21 +4177,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A086257.P15556355806088234102
-
-/-! ## A086257.P13780181066809317347
-
-`A124764(2*A064130(n)-1)`
--/
-
-namespace A086257.P13780181066809317347
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A124764 (2 * A064130 n - 1).toNat
-
-end
-
-end A086257.P13780181066809317347
 
 /-!
 # A086262: Number of n X n conference matrices (including both symmetric and antisymmetric).
@@ -5776,6 +5752,33 @@ theorem P11141528410601373512.correct : P11141528410601373512.Spec := by
 
 end A086273
 
+/-! ## A086273.P13141974591823398628
+
+`A326728(n)+A209297(n+1)`
+-/
+
+namespace A086273.P13141974591823398628
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A326728 n + A209297 (n + 1)
+
+end
+
+end A086273.P13141974591823398628
+
+namespace A086273
+
+/-- `A326728(n)+A209297(n+1)` -/
+def P13141974591823398628.Spec : Prop :=
+  ∀ n, P13141974591823398628.a n = A086273 (n + 1)
+
+/-- Found by the tactic `unfold_references`. -/
+theorem P13141974591823398628.correct : P13141974591823398628.Spec := by
+  sequence_tactic Tactics.unfold_references [A086273] [A086273.P13141974591823398628.a, A086273.P15577480931073846946.a] [A209297, A209297.P10637817506637369195.a, A326728, A326728.P15589403082049324412.a] {features := ["choose"]}
+
+end A086273
+
 /-! ## A086273.P3045919493269394930
 
 `A143844(n)+A057145(n+2)`
@@ -6098,36 +6101,6 @@ namespace A086273
 /-- `A162609(comp[∑[n]])+A139600(n)` -/
 def P18277124655211471618.Spec : Prop :=
   ∀ n, P18277124655211471618.a n = A086273 (n + 1)
-
-end A086273
-
-/-! ## A086273.P341345951742441336
-
-`A086271(comp[∑[n]])-A002262(n)`
--/
-
-namespace A086273.P341345951742441336
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A086271 (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n) - A002262 n
-
-end
-
-end A086273.P341345951742441336
-
-namespace A086273
-
-/-- `A086271(comp[∑[n]])-A002262(n)` -/
-def P341345951742441336.Spec : Prop :=
-  ∀ n, P341345951742441336.a n = A086273 (n + 1)
 
 end A086273
 
@@ -8072,7 +8045,7 @@ end
 end A086289.P4398856296927917567
 
 /-!
-# A086290: Minimal exponent in prime factorization of 7-smooth numbers.
+# A086290: Minimum exponent in prime factorization of 7-smooth numbers.
 
 The programs for A086290, there is no canonical definition to state claims against.
 -/
@@ -8108,7 +8081,7 @@ end
 end A086290.P1334082285020517907
 
 /-!
-# A086291: Maximal exponent in prime factorization of 7-smooth numbers.
+# A086291: Maximum exponent in prime factorization of 7-smooth numbers.
 
 The programs for A086291, there is no canonical definition to state claims against.
 -/
@@ -9179,7 +9152,7 @@ end
 end A086297.P4914016257441277966
 
 /-!
-# A086298: Numbers n such that 1-2n+3n^2 is prime.
+# A086298: Numbers k such that 1 - 2*k + 3*k^2 is prime.
 
 The programs for A086298, there is no canonical definition to state claims against.
 -/

@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that (16^n + 5^n)/21 is prime.",
+  "description": "Numbers k such that (16^k + 5^k)/21 is prime.",
   "id": "A225397",
   "mentions": [
     "A128073",

@@ -1,5 +1,5 @@
 {
-  "description": "Irregular triangle read by rows: T(n,k) (n>=1, 0 <= k <= n^2) = maximal number of squares not attacked by any arrangement of k queens on an n X n board = n^2 - A274947(n,k).",
+  "description": "Irregular triangle read by rows: T(n,k) (n>=1, 0 <= k <= n^2) = maximum number of squares not attacked by any arrangement of k queens on an n X n board = n^2 - A274947(n,k).",
   "id": "A274948",
   "mentions": [
     "A001366",

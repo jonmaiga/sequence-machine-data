@@ -1,0 +1,22 @@
+{
+  "description": "Number of digraphs on n labeled nodes in which every node has in-degree at most 3 and some node can reach every node by a directed path.",
+  "id": "A403295",
+  "mentions": [
+    "A000125",
+    "A000169",
+    "A000435",
+    "A001865",
+    "A003028",
+    "A003030",
+    "A403294"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 14,
+    "source": "oeis-bfile"
+  }
+}

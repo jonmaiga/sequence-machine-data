@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that 100000n + 91111 is prime.",
+  "description": "Numbers k such that 100000*k + 91111 is prime.",
   "id": "A109605",
   "mentions": [],
   "tags": [

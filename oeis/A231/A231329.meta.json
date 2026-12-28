@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that (19^n + 4^n)/23 is prime.",
+  "description": "Numbers k such that (19^k + 4^k)/23 is prime.",
   "id": "A231329",
   "mentions": [
     "A128075",

@@ -1,5 +1,5 @@
 {
-  "description": "Product(1 + a(n)*x^n, n=1..infinity) = sum(F(k+1)*x^k, k=1..infinity) = 1/(1-x-x^2), where F(n) = A000045(n) (Fibonacci numbers).",
+  "description": "Product_{n>=1} (1 + a(n)*x^n) = Sum_{k>=0} F(k+1)*x^k = 1/(1-x-x^2), where F(n) = A000045(n).",
   "id": "A147542",
   "mentions": [
     "A000045",
@@ -18,6 +18,6 @@
   "terms": {
     "offset": 1,
     "size": 42,
-    "source": "oeis-bfile"
+    "source": "joeis"
   }
 }

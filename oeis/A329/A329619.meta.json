@@ -1,5 +1,5 @@
 {
-  "description": "Difference between the maximal digit value used when A108951(n) is written in primorial base and its 2-adic valuation.",
+  "description": "Difference between the maximum digit value used when A108951(n) is written in primorial base and its 2-adic valuation.",
   "id": "A329619",
   "mentions": [
     "A001222",

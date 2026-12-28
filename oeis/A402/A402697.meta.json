@@ -1,0 +1,18 @@
+{
+  "description": "Numbers k such that 3^k - 2^k + k is prime.",
+  "id": "A402697",
+  "mentions": [
+    "A076513",
+    "A094618"
+  ],
+  "tags": [
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 11,
+    "source": "oeis-entry"
+  }
+}

@@ -10,12 +10,13 @@
     "A336229"
   ],
   "tags": [
+    "formulas",
     "more",
     "nonn"
   ],
   "terms": {
     "offset": 0,
-    "size": 9,
+    "size": 12,
     "source": "oeis-entry"
   }
 }

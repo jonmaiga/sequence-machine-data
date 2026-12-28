@@ -1,5 +1,5 @@
 {
-  "description": "Largest coefficient of (1)(1+2x)(1+2x+3x^2)*...*(1+2x+3x^2+...+(n+1)*x^n).",
+  "description": "Largest coefficient of (1)*(1+2*x)*(1+2*x+3*x^2)*...*(1+2*x+3*x^2+...+(n+1)*x^n).",
   "id": "A186860",
   "mentions": [
     "A000140",

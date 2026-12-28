@@ -1,5 +1,5 @@
 {
-  "description": "Minimal last term of an n-tuple of pairwise coprime composites in A.P.",
+  "description": "Minimal last term of an n-tuple of pairwise coprime composites in an arithmetic progression.",
   "id": "A087795",
   "mentions": [
     "A087796"
@@ -9,7 +9,7 @@
   ],
   "terms": {
     "offset": 3,
-    "size": 17,
+    "size": 25,
     "source": "oeis-entry"
   }
 }

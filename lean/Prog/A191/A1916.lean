@@ -24,6 +24,7 @@ import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
+import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
@@ -32,12 +33,10 @@ import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
-import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
-import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
@@ -45,7 +44,7 @@ import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C048
-import Seq.B000.C049
+import Seq.B000.C050
 import Seq.B000.C052
 import Seq.B001.C000
 import Seq.B001.C001
@@ -1600,24 +1599,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A191615.P7947265684345105625
-
-/-! ## A191615.P5177965905005162439
-
-`∑[gcd(A033638(n), A298224(n+1))]`
--/
-
-namespace A191615.P5177965905005162439
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (A033638 n) (A298224 (n + 1))
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A191615.P5177965905005162439
 
 /-! ## A191615.P2407500738078259800
 
@@ -6731,6 +6712,10 @@ namespace A191680
 def P10544839589931038250.Spec : Prop :=
   ∀ n, P10544839589931038250.a n = A191680 n
 
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P10544839589931038250.correct : P10544839589931038250.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A191680] [A191680.P10544839589931038250.a, A191680.P16764621605857169803.a] [A059841, A059841.P7264174615531153985.a, A191496, A191496.P9491658011978494250.a, A258810, A258810.P14322939412107731444.a]
+
 end A191680
 
 /-! ## A191680.P11167104646173587
@@ -8241,6 +8226,29 @@ def P3037374650284129987.Spec : Prop :=
 
 end A191687
 
+/-! ## A191687.P8080504616464100748
+
+`A192396(n)+A070909(n)`
+-/
+
+namespace A191687.P8080504616464100748
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A192396 n + A070909 n
+
+end
+
+end A191687.P8080504616464100748
+
+namespace A191687
+
+/-- `A192396(n)+A070909(n)` -/
+def P8080504616464100748.Spec : Prop :=
+  ∀ n, P8080504616464100748.a n = A191687 n
+
+end A191687
+
 /-! ## A191687.P18253273799648609520
 
 `ceil((1+col(n))^(row(n)-col(n))/2)`
@@ -8311,29 +8319,6 @@ namespace A191687
 /-- `ceil(A009998(n)/2)` -/
 def P8021489343596889572.Spec : Prop :=
   ∀ n, P8021489343596889572.a n = A191687 n
-
-end A191687
-
-/-! ## A191687.P8080504616464100748
-
-`A192396(n)+A070909(n)`
--/
-
-namespace A191687.P8080504616464100748
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A192396 n + A070909 n
-
-end
-
-end A191687.P8080504616464100748
-
-namespace A191687
-
-/-- `A192396(n)+A070909(n)` -/
-def P8080504616464100748.Spec : Prop :=
-  ∀ n, P8080504616464100748.a n = A191687 n
 
 end A191687
 

@@ -1,0 +1,21 @@
+{
+  "description": "Number of compositions of 2n into parts with multiplicity 2.",
+  "id": "A403330",
+  "mentions": [
+    "A000680",
+    "A001147",
+    "A003056",
+    "A008289",
+    "A032020",
+    "A400483"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 34,
+    "source": "oeis-bfile"
+  }
+}

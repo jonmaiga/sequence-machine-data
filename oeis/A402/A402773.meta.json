@@ -1,0 +1,16 @@
+{
+  "description": "The record positions of A398608.",
+  "id": "A402773",
+  "mentions": [
+    "A398608",
+    "A402772"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 47,
+    "source": "oeis-bfile"
+  }
+}

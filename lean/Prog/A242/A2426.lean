@@ -18,7 +18,6 @@ import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
-import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
@@ -27,9 +26,10 @@ import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C026
+import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B000.C030
-import Seq.B000.C031
+import Seq.B000.C032
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C036
@@ -64,11 +64,11 @@ import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
-import Seq.B003.C003
+import Seq.B003.C004
 import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C001
-import Seq.B004.C003
+import Seq.B004.C004
 import Seq.B005.C001
 import Seq.B006.C000
 import Seq.B006.C001
@@ -2790,29 +2790,26 @@ def P12733685460482989188.Spec : Prop :=
 
 end A242634
 
-/-! ## A242634.P16986340574937640578
+/-! ## A242634.P10244694656666243183
 
-`Δ[A088567(abs(1-n)+n)]`
+`A088931(n+1)+A088567(n)-A088980(n+1)`
 -/
 
-namespace A242634.P16986340574937640578
+namespace A242634.P10244694656666243183
 noncomputable section
 
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A088567 (|1 - (n : ℤ)| + (n : ℤ)).toNat
-
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
+  A088931 (n + 1) + A088567 n - A088980 (n + 1)
 
 end
 
-end A242634.P16986340574937640578
+end A242634.P10244694656666243183
 
 namespace A242634
 
-/-- `Δ[A088567(abs(1-n)+n)]` -/
-def P16986340574937640578.Spec : Prop :=
-  ∀ n, P16986340574937640578.a n = A242634 n
+/-- `A088931(n+1)+A088567(n)-A088980(n+1)` -/
+def P10244694656666243183.Spec : Prop :=
+  ∀ n, P10244694656666243183.a n = A242634 n
 
 end A242634
 
@@ -2888,20 +2885,20 @@ end
 
 end A242637.P17423823797503323456
 
-/-! ## A242637.P14054446053153040498
+/-! ## A242637.P3674785096944732259
 
-`abs(1-A194967(a(n-1)+2)*n)` with `a(0)=0, a(1)=0`
+`A242666(A307487(n))`
 -/
 
-namespace A242637.P14054446053153040498
+namespace A242637.P3674785096944732259
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.rec [0, 0] fun n a =>
-  |1 - A194967 (a (n - 1) + 2).toNat * (n : ℤ)|
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A242666 (A307487 n).toNat
 
 end
 
-end A242637.P14054446053153040498
+end A242637.P3674785096944732259
 
 /-!
 # A242638: Number of quadrangulations of a hexagon b_1 w_3 b_2 w_1 b_3 w_2 having n inner faces and not containing the edge b_1 w_1.
@@ -2984,21 +2981,6 @@ end A242639.P1628639102112270133
 The programs for A242641, there is no canonical definition to state claims against.
 -/
 
-/-! ## A242641.P8164710284189254412
-
-`or(A124762(A320079(n)), A208447(n))`
--/
-
-namespace A242641.P8164710284189254412
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (A124762 (A320079 n).toNat) (A208447 n)
-
-end
-
-end A242641.P8164710284189254412
-
 /-! ## A242641.P15234330413219868548
 
 `or(A050870(A110518(n)), A208447(n))`
@@ -3058,6 +3040,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A242641.P8454539243984042296
+
+/-! ## A242641.P6777289224382844405
+
+`A390085(A210561(n+1))`
+-/
+
+namespace A242641.P6777289224382844405
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A390085 (A210561 (n + 1)).toNat
+
+end
+
+end A242641.P6777289224382844405
 
 /-!
 # A242642: Triangle read by rows: T(s,n) (n>=1, 1 <= s <= n) = number of s-line partitions of n.
@@ -3267,24 +3264,6 @@ end A242646.P2565273434699307201
 
 The programs for A242647, there is no canonical definition to state claims against.
 -/
-
-/-! ## A242647.P1265325806573653372
-
-`Δ[A275606(A015819(n+4))]`
--/
-
-namespace A242647.P1265325806573653372
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A275606 (A015819 (n + 4)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A242647.P1265325806573653372
 
 /-! ## A242647.P6017110821461355144
 
@@ -3786,7 +3765,7 @@ end A242652.P18292642258268042887
 /-!
 # A242653: Triangle read by rows: T(n,k) = ((n+k)/2)!/k! if n,k have same parity, otherwise 0.
 
-The programs for A242653, the canonical program `A242653.P15016598860482311398` is in `Seq.B003.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A242653 has offset 0).
+The programs for A242653, the canonical program `A242653.P15016598860482311398` is in `Seq.B003.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A242653 has offset 0).
 
 The definition of A242653 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 9460 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3864,7 +3843,7 @@ end A242653
 
 `A122851(A209293(n+1)-1)`
 
-The canonical program, it is in `Seq.B003.C003`.
+The canonical program, it is in `Seq.B003.C004`.
 -/
 
 namespace A242653
@@ -8074,27 +8053,6 @@ end A242695.P11872535625325301790
 The programs for A242696, there is no canonical definition to state claims against.
 -/
 
-/-! ## A242696.P9415735755922870500
-
-`∑[A340524(∑[A069799(n+1)])]`
--/
-
-namespace A242696.P9415735755922870500
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A069799 (n + 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A340524 (∑ j ∈ Finset.range (n + 1), f2 j).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A242696.P9415735755922870500
-
 /-! ## A242696.P4459914214892500313
 
 `A000041(n)-A185284((5-n)²)%8`
@@ -8286,21 +8244,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A242698.P861722593914680062
-
-/-! ## A242698.P9560574985880523560
-
-`A000041(n)-A089859(A184955(n))`
--/
-
-namespace A242698.P9560574985880523560
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000041 n - A089859 (A184955 n).toNat
-
-end
-
-end A242698.P9560574985880523560
 
 /-! ## A242698.P13224556848642352987
 

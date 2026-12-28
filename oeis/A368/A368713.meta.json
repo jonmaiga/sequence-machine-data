@@ -1,5 +1,5 @@
 {
-  "description": "The maximal exponent in the prime factorization of the nonsquarefree numbers.",
+  "description": "The maximum exponent in the prime factorization of the nonsquarefree numbers.",
   "id": "A368713",
   "mentions": [
     "A013661",

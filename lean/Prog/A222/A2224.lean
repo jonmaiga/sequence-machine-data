@@ -12,14 +12,12 @@ import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
-import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
-import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
@@ -35,12 +33,15 @@ import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C040
+import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C044
+import Seq.B000.C045
 import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C050
 import Seq.B000.C051
+import Seq.B000.C052
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -86,6 +87,7 @@ import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C018
 import Seq.Opaque.C019
+import Seq.Opaque.C020
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
 import Tactics.Generated.induction_first_order
@@ -154,20 +156,20 @@ end A222401.P3457695590142495487
 The programs for A222402, there is no canonical definition to state claims against.
 -/
 
-/-! ## A222402.P2778522069161314389
+/-! ## A222402.P8792896262750347317
 
-`A130573(A222522(n+1))`
+`A338466(A222522(n+1))`
 -/
 
-namespace A222402.P2778522069161314389
+namespace A222402.P8792896262750347317
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A130573 (A222522 (n + 1)).toNat
+  A338466 (A222522 (n + 1)).toNat
 
 end
 
-end A222402.P2778522069161314389
+end A222402.P8792896262750347317
 
 /-! ## A222402.P8560849919554971949
 
@@ -216,6 +218,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A222402.P4707565831365923008
+
+/-! ## A222402.P14922181521090412054
+
+`A055570(A222522(n+1))`
+-/
+
+namespace A222402.P14922181521090412054
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A055570 (A222522 (n + 1)).toNat
+
+end
+
+end A222402.P14922181521090412054
 
 /-!
 # A222403: Triangle read by rows: left and right edges are A000217, interior entries are filled in using the Pascal triangle rule.
@@ -1145,20 +1162,20 @@ end
 
 end A222406.P752105737203649573
 
-/-! ## A222406.P2418293899295100173
+/-! ## A222406.P9286480605861884041
 
-`A047373(A093305(n+2))`
+`A325415(A293078(n+1))`
 -/
 
-namespace A222406.P2418293899295100173
+namespace A222406.P9286480605861884041
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A047373 (A093305 (n + 2)).toNat
+  A325415 (A293078 (n + 1)).toNat
 
 end
 
-end A222406.P2418293899295100173
+end A222406.P9286480605861884041
 
 /-!
 # A222407: Digital roots of tribonacci numbers A000073.
@@ -3028,6 +3045,29 @@ def P15606071946010309636.Spec : Prop :=
 
 end A222416
 
+/-! ## A222416.P4836019111991961762
+
+`max(A008475(n+1), A053585(n+1))`
+-/
+
+namespace A222416.P4836019111991961762
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  max (A008475 (n + 1)) (A053585 (n + 1))
+
+end
+
+end A222416.P4836019111991961762
+
+namespace A222416
+
+/-- `max(A008475(n+1), A053585(n+1))` -/
+def P4836019111991961762.Spec : Prop :=
+  ∀ n, P4836019111991961762.a n = A222416 (n + 1)
+
+end A222416
+
 /-!
 # A222423: Sum of (n AND k) for k = 0, 1, 2, ..., n, where AND is the bitwise AND operator.
 
@@ -4024,6 +4064,36 @@ end
 
 end A222433.P2129490456593148143
 
+/-! ## A222433.P985926860953963605
+
+`A216455(A222434(n+1))`
+-/
+
+namespace A222433.P985926860953963605
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A216455 (A222434 (n + 1)).toNat
+
+end
+
+end A222433.P985926860953963605
+
+/-! ## A222433.P17343440974900400857
+
+`A127161(A367691(n))`
+-/
+
+namespace A222433.P17343440974900400857
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A127161 (A367691 n).toNat
+
+end
+
+end A222433.P17343440974900400857
+
 /-!
 # A222434: Number of binary arrays indicating the locations of trailing edge maxima of a random length-n 0..4 array extended with zeros and convolved with 1,1,1.
 
@@ -4123,6 +4193,36 @@ end
 
 end A222435.P16002303579084673145
 
+/-! ## A222435.P9562063915901228871
+
+`A154470(A222436(n+1))`
+-/
+
+namespace A222435.P9562063915901228871
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A154470 (A222436 (n + 1)).toNat
+
+end
+
+end A222435.P9562063915901228871
+
+/-! ## A222435.P2360460436128550319
+
+`A222436(A077168(n))`
+-/
+
+namespace A222435.P2360460436128550319
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A222436 (A077168 n).toNat
+
+end
+
+end A222435.P2360460436128550319
+
 /-!
 # A222436: Number of binary arrays indicating the locations of trailing edge maxima of a random length-n 0..6 array extended with zeros and convolved with 1,1,1.
 
@@ -4146,6 +4246,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A222436.P14619382661217386324
+
+/-! ## A222436.P17993754359083916601
+
+`A004151(A222437(n+1))`
+-/
+
+namespace A222436.P17993754359083916601
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004151 (A222437 (n + 1)).toNat
+
+end
+
+end A222436.P17993754359083916601
 
 /-!
 # A222437: Number of binary arrays indicating the locations of trailing edge maxima of a random length-n 0..7 array extended with zeros and convolved with 1,1,1.
@@ -4645,6 +4760,21 @@ end
 
 end A222444.P14134528155984994770
 
+/-! ## A222444.P13930141418167503669
+
+`A004273(A233018(n+1))`
+-/
+
+namespace A222444.P13930141418167503669
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004273 (A233018 (n + 1)).toNat
+
+end
+
+end A222444.P13930141418167503669
+
 /-!
 # A222445: Sum of neighbor maps: number of nX2 binary arrays indicating the locations of corresponding elements equal to the sum mod 4 of their horizontal, vertical and antidiagonal neighbors in a random 0..3 nX2 array.
 
@@ -4972,21 +5102,6 @@ end A222452.P13921038858213269410
 The programs for A222453, there is no canonical definition to state claims against.
 -/
 
-/-! ## A222453.P3256735843467874348
-
-`A222456(A167499(n+3))`
--/
-
-namespace A222453.P3256735843467874348
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A222456 (A167499 (n + 3)).toNat
-
-end
-
-end A222453.P3256735843467874348
-
 /-! ## A222453.P13876046026118052478
 
 `A222456(A374005(n+1))`
@@ -5031,21 +5146,6 @@ end A222454.P16914967826738440132
 
 The programs for A222455, there is no canonical definition to state claims against.
 -/
-
-/-! ## A222455.P1829536981749706772
-
-`A222456(A056119(n)+28)`
--/
-
-namespace A222455.P1829536981749706772
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A222456 (A056119 n + 28).toNat
-
-end
-
-end A222455.P1829536981749706772
 
 /-! ## A222455.P6203925532629620587
 
@@ -7104,6 +7204,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A222488.P11998894414007365130
+
+/-! ## A222488.P2720373782615487928
+
+`A222500(A043320(n+1))`
+-/
+
+namespace A222488.P2720373782615487928
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A222500 (A043320 (n + 1)).toNat
+
+end
+
+end A222488.P2720373782615487928
 
 /-!
 # A222489: Number of 2Xn 0..2 arrays with exactly floor(2Xn/2) elements unequal to at least one horizontal, diagonal or antidiagonal neighbor, with new values introduced in row major 0..2 order.

@@ -1,5 +1,5 @@
 {
-  "description": "The maximal exponent in the prime factorization of the powerful numbers.",
+  "description": "The maximum exponent in the prime factorization of the powerful numbers.",
   "id": "A368710",
   "mentions": [
     "A001694",

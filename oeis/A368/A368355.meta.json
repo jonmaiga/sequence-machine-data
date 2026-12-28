@@ -1,5 +1,5 @@
 {
-  "description": "a(n) is the maximal absolute value of the determinant of an n X n Hankel matrix using the integers 0 to 2*(n - 1).",
+  "description": "a(n) is the maximum absolute value of the determinant of an n X n Hankel matrix using the integers 0 to 2*(n - 1).",
   "id": "A368355",
   "mentions": [
     "A358569",

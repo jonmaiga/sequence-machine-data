@@ -2,7 +2,12 @@
   "description": "Conjectured number of ordered trees on n edges for which the conjugate and transpose commute.",
   "id": "A123050",
   "mentions": [
-    "A079438"
+    "A057505",
+    "A057506",
+    "A069787",
+    "A071661",
+    "A079438",
+    "A080070"
   ],
   "tags": [
     "formulas",

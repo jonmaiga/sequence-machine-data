@@ -1,0 +1,22 @@
+{
+  "description": "a(n) = 1 if n has no p^p-factors and its least prime factor appears with multiplicity 1, otherwise 0.",
+  "id": "A402596",
+  "mentions": [
+    "A276085",
+    "A276086",
+    "A319710",
+    "A359550",
+    "A380534",
+    "A402594",
+    "A402597"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 120,
+    "source": "oeis-bfile"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "description": "The maximal exponent in the unique factorization of n in terms of distinct \"Fermi-Dirac primes\".",
+  "description": "The maximum exponent in the unique factorization of n in terms of distinct \"Fermi-Dirac primes\".",
   "id": "A368781",
   "mentions": [
     "A000079",

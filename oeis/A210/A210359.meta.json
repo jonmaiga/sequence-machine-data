@@ -1,5 +1,5 @@
 {
-  "description": "Number of rows of Pascal's triangle in which the maximal number of prime factors is n.",
+  "description": "Number of rows of Pascal's triangle in which the maximum number of prime factors is n.",
   "id": "A210359",
   "mentions": [
     "A048273"

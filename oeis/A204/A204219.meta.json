@@ -3,16 +3,20 @@
   "id": "A204219",
   "mentions": [
     "A000040",
+    "A010051",
+    "A030101",
     "A074832",
-    "A076056"
+    "A076056",
+    "A235030"
   ],
   "tags": [
     "base",
+    "formulas",
     "nonn"
   ],
   "terms": {
     "offset": 1,
     "size": 67,
-    "source": "joeis"
+    "source": "oeis-bfile"
   }
 }

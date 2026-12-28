@@ -1,16 +1,20 @@
 {
-  "description": "Zarankiewicz's problem.",
+  "description": "Zarankiewicz's problem for n X (n+2) binary matrices: a(n) is the least number of ones that forces an all-ones 2 X 4 submatrix.",
   "id": "A006619",
   "mentions": [
-    "A001197"
+    "A001197",
+    "A006614",
+    "A006618",
+    "A006624"
   ],
   "tags": [
+    "formulas",
     "more",
     "nonn"
   ],
   "terms": {
     "offset": 2,
-    "size": 8,
+    "size": 13,
     "source": "oeis-entry"
   }
 }

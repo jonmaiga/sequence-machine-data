@@ -5,15 +5,17 @@
     "A005925",
     "A005926",
     "A005927",
+    "A010054",
     "A217512",
     "A217514"
   ],
   "tags": [
+    "formulas",
     "nonn"
   ],
   "terms": {
     "offset": 0,
     "size": 51,
-    "source": "joeis"
+    "source": "oeis-bfile"
   }
 }

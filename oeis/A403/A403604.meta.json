@@ -1,0 +1,29 @@
+{
+  "description": "Second level 15 analog of Domb numbers.",
+  "id": "A403604",
+  "mentions": [
+    "A001421",
+    "A002895",
+    "A002897",
+    "A005260",
+    "A008977",
+    "A181418",
+    "A183204",
+    "A184423",
+    "A274786",
+    "A284756",
+    "A290575",
+    "A290576",
+    "A403537",
+    "A403568"
+  ],
+  "tags": [
+    "formulas",
+    "sign"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 20,
+    "source": "oeis-entry"
+  }
+}

@@ -16,15 +16,16 @@ import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
-import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B000.C031
-import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C043
 import Seq.B000.C046
+import Seq.B000.C047
+import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -59,7 +60,6 @@ import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C019
 import Seq.Opaque.C021
-import Seq.Opaque.C023
 
 /-!
 # A031000: Position of n-th 1 in A030998.
@@ -4102,6 +4102,27 @@ end
 
 end A031036.P3417747392319854589
 
+/-! ## A031036.P1019888949950633897
+
+`eq[A054634(n), A099895(n)]`
+-/
+
+namespace A031036.P1019888949950633897
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A054634 n
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A099895 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
+
+end
+
+end A031036.P1019888949950633897
+
 /-! ## A031036.P12832839283710397827
 
 `eq[A054634(n), A130706(n)]`
@@ -4311,27 +4332,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A031036.P3140268794365253080
-
-/-! ## A031036.P2791175098091732543
-
-`eq[A054634(n), A143758(n)]`
--/
-
-namespace A031036.P2791175098091732543
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A054634 n
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A143758 n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
-
-end
-
-end A031036.P2791175098091732543
 
 /-!
 # A031037: Position of n-th 1 in A031035.
@@ -5619,21 +5619,6 @@ end A031043.P4868155552469885400
 
 The programs for A031045, there is no canonical definition to state claims against.
 -/
-
-/-! ## A031045.P11083425672764356688
-
-`A054634(A004727(n)%A384322(3*n+1))`
--/
-
-namespace A031045.P11083425672764356688
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A054634 (Int.tmod (A004727 n) (A384322 (3 * n + 1))).toNat
-
-end
-
-end A031045.P11083425672764356688
 
 /-! ## A031045.P3585209789997526726
 
@@ -11602,6 +11587,27 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A031096.P1457841718799792016
+
+/-! ## A031096.P16305945453114675562
+
+`eq[A031087(n), A403124(n+7)]`
+-/
+
+namespace A031096.P16305945453114675562
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A031087 n
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A403124 (n + 7)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
+
+end
+
+end A031096.P16305945453114675562
 
 /-!
 # A031098: Write n in base 9, then complement each digit (d -> 8-d) and juxtapose.

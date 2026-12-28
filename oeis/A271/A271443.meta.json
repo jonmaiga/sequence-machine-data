@@ -2,6 +2,7 @@
   "description": "Earliest start of a run of n numbers divisible by a cube larger than one.",
   "id": "A271443",
   "mentions": [
+    "A034173",
     "A045882",
     "A046099",
     "A068140",
@@ -24,7 +25,7 @@
   ],
   "terms": {
     "offset": 1,
-    "size": 9,
+    "size": 11,
     "source": "oeis-entry"
   }
 }

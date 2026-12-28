@@ -33,13 +33,13 @@ import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C037
 import Seq.B000.C038
-import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C045
 import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C050
-import Seq.B000.C051
+import Seq.B000.C052
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -52,7 +52,7 @@ import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
-import Seq.B001.C013
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -68,6 +68,7 @@ import Seq.B003.C004
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
+import Seq.B004.C003
 import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
@@ -95,7 +96,6 @@ import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
-import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
@@ -1050,20 +1050,20 @@ end
 
 end A091706.P12280756536802825816
 
-/-! ## A091706.P2450712106454782993
+/-! ## A091706.P7188232637066861317
 
-`A164054(A004277(n+1))-A091639(n+1)`
+`A228724(n+1)+A226945(n+1)-A091639(n+1)`
 -/
 
-namespace A091706.P2450712106454782993
+namespace A091706.P7188232637066861317
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A164054 (A004277 (n + 1)).toNat - A091639 (n + 1)
+  A228724 (n + 1) + A226945 (n + 1) - A091639 (n + 1)
 
 end
 
-end A091706.P2450712106454782993
+end A091706.P7188232637066861317
 
 /-!
 # A091707: Number of primes less than 10^n having at least one digit 6.
@@ -3821,6 +3821,32 @@ def P7583206651985735500.Spec : Prop :=
 
 end A091735
 
+/-! ## A091735.P10817126490119675365
+
+`filter[A109763(3*n+1), A071986(#)]`
+-/
+
+namespace A091735.P10817126490119675365
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A109763 (3 * n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => A071986 (f1 j).toNat = 1) n)
+
+end
+
+end A091735.P10817126490119675365
+
+namespace A091735
+
+/-- `filter[A109763(3*n+1), A071986(#)]` -/
+def P10817126490119675365.Spec : Prop :=
+  ∀ n, P10817126490119675365.a n = A091735 (n + 1)
+
+end A091735
+
 /-! ## A091735.P17852360551177352472
 
 `filter[A109763(3*n+1), A324822(#)]`
@@ -3893,32 +3919,6 @@ namespace A091735
 /-- `A213642(A259755(n+1))` -/
 def P15187959630982729168.Spec : Prop :=
   ∀ n, P15187959630982729168.a n = A091735 (n + 1)
-
-end A091735
-
-/-! ## A091735.P10817126490119675365
-
-`filter[A109763(3*n+1), A071986(#)]`
--/
-
-namespace A091735.P10817126490119675365
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A109763 (3 * n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => A071986 (f1 j).toNat = 1) n)
-
-end
-
-end A091735.P10817126490119675365
-
-namespace A091735
-
-/-- `filter[A109763(3*n+1), A071986(#)]` -/
-def P10817126490119675365.Spec : Prop :=
-  ∀ n, P10817126490119675365.a n = A091735 (n + 1)
 
 end A091735
 
@@ -4722,21 +4722,6 @@ end A091755.P15516476185289823523
 The programs for A091756, there is no canonical definition to state claims against.
 -/
 
-/-! ## A091756.P9768158760077899151
-
-`A091752((n+3)²+7)`
--/
-
-namespace A091756.P9768158760077899151
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A091752 ((n + 3) ^ 2 + 7)
-
-end
-
-end A091756.P9768158760077899151
-
 /-! ## A091756.P11275833650709790957
 
 `A049404(A000217(3*n+2)+n+3)`
@@ -4766,6 +4751,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A091756.P10788062115189628598
+
+/-! ## A091756.P9768158760077899151
+
+`A091752((n+3)²+7)`
+-/
+
+namespace A091756.P9768158760077899151
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A091752 ((n + 3) ^ 2 + 7)
+
+end
+
+end A091756.P9768158760077899151
 
 /-!
 # A091759: a(n) = 0^n + 2((n+1)^n - (-1)^n) / (n+2).
@@ -7301,7 +7301,7 @@ end
 end A091786.P1377896773589624860
 
 /-!
-# A091787: a(1) = 2. To get a(n+1), write the string a(1)a(2)...a(n) as xy^k for words x and y (where y has positive length) and k is maximized, i.e., k = the maximal number of repeating blocks at the end of the sequence so far. Then a(n+1) = max(k,2).
+# A091787: a(1) = 2. To get a(n+1), write the string a(1)a(2)...a(n) as xy^k for words x and y (where y has positive length) and k is maximized, i.e., k = the maximum number of repeating blocks at the end of the sequence so far. Then a(n+1) = max(k,2).
 
 The programs for A091787, there is no canonical definition to state claims against.
 -/
@@ -7365,6 +7365,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A091787.P14973632039107410261
+
+/-! ## A091787.P8308846203551543324
+
+`A185049(A003390(n+2))`
+-/
+
+namespace A091787.P8308846203551543324
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A185049 (A003390 (n + 2)).toNat
+
+end
+
+end A091787.P8308846203551543324
 
 /-!
 # A091788: a(1) = 1, a(2) = 2 and a(n) = product of the nonzero digits of all previous terms.
@@ -7863,7 +7878,7 @@ end
 end A091797.P10903451984953843511
 
 /-!
-# A091799: a(1) = 3. To get a(n+1), write the string a(1)a(2)...a(n) as xy^k for words x and y (where y has positive length) and k is maximized, i.e., k = the maximal number of repeating blocks at the end of the sequence so far. Then a(n+1) = max(k,3).
+# A091799: a(1) = 3. To get a(n+1), write the string a(1)a(2)...a(n) as xy^k for words x and y (where y has positive length) and k is maximized, i.e., k = the maximum number of repeating blocks at the end of the sequence so far. Then a(n+1) = max(k,3).
 
 The programs for A091799, there is no canonical definition to state claims against.
 -/

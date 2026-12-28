@@ -24,6 +24,7 @@ import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
+import Seq.B000.C024
 import Seq.B000.C027
 import Seq.B000.C030
 import Seq.B000.C031
@@ -34,10 +35,10 @@ import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
-import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C043
-import Seq.B000.C046
+import Seq.B000.C044
+import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C049
 import Seq.B001.C000
@@ -94,7 +95,6 @@ import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
-import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
@@ -2442,6 +2442,29 @@ def P16854549035411927076.Spec : Prop :=
 
 end A290027
 
+/-! ## A290027.P4891601551683482299
+
+`(n+1)*(13*(n+1)^3-74*(n+1)²+131*(n+1)-70)*2^(n-5)`
+-/
+
+namespace A290027.P4891601551683482299
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  ((n + 1 : ℤ) * ((13 * (n + 1) ^ 3 : ℤ) - (74 * (n + 1) ^ 2 : ℤ) + (131 * (n + 1) : ℤ) - 70) : ℚ) * (2 : ℚ) ^ ((n : ℤ) - 5 : ℤ)
+
+end
+
+end A290027.P4891601551683482299
+
+namespace A290027
+
+/-- `(n+1)*(13*(n+1)^3-74*(n+1)²+131*(n+1)-70)*2^(n-5)` -/
+def P4891601551683482299.Spec : Prop :=
+  ∀ n, P4891601551683482299.a n = (A290027 (n + 1) : ℚ)
+
+end A290027
+
 /-! ## A290027.P6974475930746395118
 
 `ogf((3x^2+72x^3)/(1-10x+40x^2-80x^3+80x^4-32x^5))`
@@ -3639,36 +3662,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A290054.P6369591461286479441
-
-/-! ## A290054.P14426918586524579294
-
-`A052553(n)+A025909(A304465(A121061(n+1)))`
--/
-
-namespace A290054.P14426918586524579294
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A052553 n + A025909 (A304465 (A121061 (n + 1)).toNat).toNat
-
-end
-
-end A290054.P14426918586524579294
-
-/-! ## A290054.P13171625205659009020
-
-`A341995(A322553(n+1))+A052553(n)`
--/
-
-namespace A290054.P13171625205659009020
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A341995 (A322553 (n + 1)).toNat + A052553 n
-
-end
-
-end A290054.P13171625205659009020
 
 /-!
 # A290055: Expansion of x*(1 + 4*x + x^2)/((1 - x)^5*(1 + x)^4).
@@ -7948,6 +7941,29 @@ namespace A290079
 /-- `A023533(2*(A290091(n)+1))` -/
 def P11321071349662577562.Spec : Prop :=
   ∀ n, P11321071349662577562.a n = A290079 n
+
+end A290079
+
+/-! ## A290079.P18434061686163340931
+
+`and(A176794(n), A386952(n))`
+-/
+
+namespace A290079.P18434061686163340931
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A176794 n) (A386952 n)
+
+end
+
+end A290079.P18434061686163340931
+
+namespace A290079
+
+/-- `and(A176794(n), A386952(n))` -/
+def P18434061686163340931.Spec : Prop :=
+  ∀ n, P18434061686163340931.a n = A290079 n
 
 end A290079
 

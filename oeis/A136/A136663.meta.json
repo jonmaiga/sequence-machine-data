@@ -1,18 +1,19 @@
 {
-  "description": "Triangle of coefficients of the Pascal sum of A053120 Chebyshev's T(n, x) polynomials :p(x,n)=2*x*p(x,n-1)-p(x,n-2); pp(x,n)=Sum[Binomial[n,m]*p(x,m),{m,0,n}].",
+  "description": "Triangle read by rows: T(n, k) is the coefficient of x^k in Q_n(x) = Sum_{m=0..n} binomial(n, m)*T_m(x) for n >= 0 and 0 <= k <= n, where T_m(x) are the Chebyshev polynomials of the first kind (A053120).",
   "id": "A136663",
   "mentions": [
-    "A053120"
+    "A000079",
+    "A053120",
+    "A146559"
   ],
   "tags": [
     "formulas",
     "sign",
-    "tabl",
-    "uned"
+    "tabl"
   ],
   "terms": {
     "offset": 1,
     "size": 66,
-    "source": "oeis-entry"
+    "source": "joeis"
   }
 }

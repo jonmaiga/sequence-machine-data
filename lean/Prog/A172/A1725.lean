@@ -22,11 +22,11 @@ import Seq.B000.C026
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
-import Seq.B000.C032
-import Seq.B000.C034
-import Seq.B000.C037
+import Seq.B000.C033
+import Seq.B000.C035
+import Seq.B000.C038
 import Seq.B000.C040
-import Seq.B000.C047
+import Seq.B000.C048
 import Seq.B000.C052
 import Seq.B000.C053
 import Seq.B001.C000
@@ -42,6 +42,7 @@ import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C004
+import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
@@ -836,6 +837,51 @@ end
 
 end A172504.P13556476444772590126
 
+/-! ## A172504.P6652808137624434170
+
+`A172502(A031285(n))`
+-/
+
+namespace A172504.P6652808137624434170
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A172502 (A031285 n).toNat
+
+end
+
+end A172504.P6652808137624434170
+
+/-! ## A172504.P12751578291834398357
+
+`A348870(A306720(n+1))`
+-/
+
+namespace A172504.P12751578291834398357
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A348870 (A306720 (n + 1)).toNat
+
+end
+
+end A172504.P12751578291834398357
+
+/-! ## A172504.P15405056934622530352
+
+`A172502(n+1)+A011741(n)`
+-/
+
+namespace A172504.P15405056934622530352
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A172502 (n + 1) + A011741 n
+
+end
+
+end A172504.P15405056934622530352
+
 /-!
 # A172505: a(n) = numerator of fraction a/b, where gcd(a, b) = 1, whose decimal representation has the form (1)(2)(3)...(n-1)(n).(1)(2)(3)...(n-1)(n)... with period (1)(2)(3)...(n-1)(n).
 
@@ -1061,7 +1107,7 @@ end A172508.P12499620180920287828
 /-!
 # A172510: a(n) = binomial(n + 4, 4) * 8^n.
 
-The programs for A172510, the canonical program `A172510.P345942601950560389` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A172510 has offset 0).
+The programs for A172510, the canonical program `A172510.P345942601950560389` is in `Seq.B000.C030`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A172510 has offset 0).
 
 The definition of A172510 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `C(n+4, 4)*8^n` (program `A172510.P345942601950560389`, by `A172510.P345942601950560389.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -1070,7 +1116,7 @@ The definition of A172510 is `verified`: the Lean definition is proven equivalen
 
 `C(n+4, 4)*8^n`
 
-The canonical program, it is in `Seq.B000.C029`.
+The canonical program, it is in `Seq.B000.C030`.
 -/
 
 namespace A172510
@@ -1192,10 +1238,33 @@ def P10504149571157672547.Spec : Prop :=
 
 end A172510
 
+/-! ## A172510.P5476475664690378345
+
+`A317026(A028872(n+3))`
+-/
+
+namespace A172510.P5476475664690378345
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A317026 (A028872 (n + 3)).toNat
+
+end
+
+end A172510.P5476475664690378345
+
+namespace A172510
+
+/-- `A317026(A028872(n+3))` -/
+def P5476475664690378345.Spec : Prop :=
+  ∀ n, P5476475664690378345.a n = A172510 n
+
+end A172510
+
 /-!
 # A172511: a(n) = a(n-1) * (11*a(n-1) - a(n-2)) / (a(n-1) + 4*a(n-2)), with a(0) = a(1) = 1.
 
-The programs for A172511, the canonical program `A172511.P15173495036774135615` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A172511 has offset 0).
+The programs for A172511, the canonical program `A172511.P15173495036774135615` is in `Seq.B000.C030`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A172511 has offset 0).
 
 The definition of A172511 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1231,7 +1300,7 @@ end A172511
 
 `11*a(n-1)-33*a(n-2)+33*a(n-3)-11*a(n-4)+a(n-5)` with `a(0)=1, a(1)=1, a(2)=2, a(3)=7, a(4)=35`
 
-The canonical program, it is in `Seq.B000.C029`.
+The canonical program, it is in `Seq.B000.C030`.
 -/
 
 namespace A172511
@@ -1845,7 +1914,7 @@ end A172516.P16844525185561759066
 /-!
 # A172517: Number of ways to place 2 nonattacking queens on an n X n toroidal board.
 
-The programs for A172517, the canonical program `A172517.P8780340073913971199` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A172517 has offset 1).
+The programs for A172517, the canonical program `A172517.P8780340073913971199` is in `Seq.B000.C030`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A172517 has offset 1).
 
 The definition of A172517 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1854,7 +1923,7 @@ The definition of A172517 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((32x^3+36x^4+24x^5+4x^6)/(1-2x-2x^2+6x^3-6x^5+2x^6+2x^7-x^8))`
 
-The canonical program, it is in `Seq.B000.C029`.
+The canonical program, it is in `Seq.B000.C030`.
 -/
 
 namespace A172517
@@ -3065,7 +3134,7 @@ end A172525.P10395936293120339572
 /-!
 # A172526: a(n)=floor(3*n^2*(2+sqrt(3))).
 
-The programs for A172526, the canonical program `A172526.P1234366122773288449` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A172526 has offset 1).
+The programs for A172526, the canonical program `A172526.P1234366122773288449` is in `Seq.B000.C030`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A172526 has offset 1).
 
 The definition of A172526 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `floor(3*(n+1)²*(2+sqrt(3)))` (program `A172526.P1234366122773288449`, by `A172526.P1234366122773288449.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -3074,7 +3143,7 @@ The definition of A172526 is `verified`: the Lean definition is proven equivalen
 
 `floor(3*(n+1)²*(2+sqrt(3)))`
 
-The canonical program, it is in `Seq.B000.C029`.
+The canonical program, it is in `Seq.B000.C030`.
 -/
 
 namespace A172526
@@ -3252,7 +3321,7 @@ end A172527.P8123525836733964923
 /-!
 # A172529: Number of ways to place 2 nonattacking knights on an n X n toroidal board.
 
-The programs for A172529, the canonical program `A172529.P16643811160898728756` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A172529 has offset 1).
+The programs for A172529, the canonical program `A172529.P16643811160898728756` is in `Seq.B000.C030`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A172529 has offset 1).
 
 The definition of A172529 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3261,7 +3330,7 @@ The definition of A172529 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((2x+8x^2+18x^3-80x^4+196x^5-242x^6+142x^7-32x^8)/(1-5x+10x^2-10x^3+5x^4-x^5))`
 
-The canonical program, it is in `Seq.B000.C029`.
+The canonical program, it is in `Seq.B000.C030`.
 -/
 
 namespace A172529

@@ -2,10 +2,12 @@
   "description": "Primes of the form k!+11.",
   "id": "A123909",
   "mentions": [
-    "A088332"
+    "A088332",
+    "A352912"
   ],
   "tags": [
     "fini",
+    "full",
     "nonn"
   ],
   "terms": {

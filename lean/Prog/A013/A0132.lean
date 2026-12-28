@@ -5,7 +5,6 @@ import Seq.B000.C007
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C023
-import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C052
 import Seq.B001.C000
@@ -31,31 +30,12 @@ import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
-import Seq.Opaque.C021
 
 /-!
 # A013203: Expansion of e.g.f. log(sech(x) + arcsin(x)).
 
 The programs for A013203, there is no canonical definition to state claims against.
 -/
-
-/-! ## A013203.P11166755838939590357
-
-`xor(∑{d}[n+1, (-1)^#]+1, A334265(A334272(n)))`
--/
-
-namespace A013203.P11166755838939590357
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.xor (∑ d ∈ Nat.divisors (f1 n), (-1) ^ d + 1) (A334265 (A334272 n).toNat)
-
-end
-
-end A013203.P11166755838939590357
 
 /-! ## A013203.P11596138637979478739
 
@@ -505,21 +485,6 @@ end
 
 end A013234.P14983261622343604041
 
-/-! ## A013234.P750989726919286599
-
-`A013240(n)%A186836(or(1, n))`
--/
-
-namespace A013234.P750989726919286599
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A013240 n) (A186836 (Nat.lor 1 n))
-
-end
-
-end A013234.P750989726919286599
-
 /-!
 # A013235: E.g.f. arcsin(log(x+1)-tan(x))=-1/2!*x^2-6/4!*x^4+8/5!*x^5-135/6!*x^6...
 
@@ -587,7 +552,7 @@ end
 end A013237.P13217278306939666887
 
 /-!
-# A013238: cos(log(x+1)-tan(x))=1-3/4!*x^4-90/6!*x^6+168/7!*x^7-4515/8!*x^8...
+# A013238: Expansion of e.g.f.: cos(log(x+1)-tan(x))=1-3/4!*x^4-90/6!*x^6+168/7!*x^7-4515/8!*x^8...
 
 The programs for A013238, there is no canonical definition to state claims against.
 -/

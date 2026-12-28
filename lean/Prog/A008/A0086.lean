@@ -21,7 +21,6 @@ import Seq.B000.C017
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
-import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C025
@@ -36,10 +35,12 @@ import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C041
+import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C049
 import Seq.B000.C050
 import Seq.B000.C052
@@ -71,6 +72,7 @@ import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B009.C000
 import Seq.B010.C000
+import Seq.B011.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -9458,6 +9460,29 @@ namespace A008640
 /-- `A152157(A133263(n+5)+3)` -/
 def P10767222410285423687.Spec : Prop :=
   ∀ n, P10767222410285423687.a n = A008640 n
+
+end A008640
+
+/-! ## A008640.P5963057545234229495
+
+`A331288(A008634(n))`
+-/
+
+namespace A008640.P5963057545234229495
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A331288 (A008634 n).toNat
+
+end
+
+end A008640.P5963057545234229495
+
+namespace A008640
+
+/-- `A331288(A008634(n))` -/
+def P5963057545234229495.Spec : Prop :=
+  ∀ n, P5963057545234229495.a n = A008640 n
 
 end A008640
 
@@ -19288,6 +19313,29 @@ def P4958737378910175434.Spec : Prop :=
 
 end A008683
 
+/-! ## A008683.P4993726441592251112
+
+`A181434(n+1)%2`
+-/
+
+namespace A008683.P4993726441592251112
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A181434 (n + 1)) 2
+
+end
+
+end A008683.P4993726441592251112
+
+namespace A008683
+
+/-- `A181434(n+1)%2` -/
+def P4993726441592251112.Spec : Prop :=
+  ∀ n, P4993726441592251112.a n = A008683 (n + 1)
+
+end A008683
+
 /-! ## A008683.P3035034823747325632
 
 `A325891(n+1)%2`
@@ -19331,29 +19379,6 @@ namespace A008683
 /-- `A326415(n+1)%2` -/
 def P6054996948600703148.Spec : Prop :=
   ∀ n, P6054996948600703148.a n = A008683 (n + 1)
-
-end A008683
-
-/-! ## A008683.P5520915597403327867
-
-`A326814(n+1)%2`
--/
-
-namespace A008683.P5520915597403327867
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A326814 (n + 1)) 2
-
-end
-
-end A008683.P5520915597403327867
-
-namespace A008683
-
-/-- `A326814(n+1)%2` -/
-def P5520915597403327867.Spec : Prop :=
-  ∀ n, P5520915597403327867.a n = A008683 (n + 1)
 
 end A008683
 

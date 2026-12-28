@@ -29,18 +29,21 @@ import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C033
+import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
+import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C044
 import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C049
 import Seq.B000.C050
+import Seq.B000.C052
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -49,7 +52,6 @@ import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C008
-import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
@@ -638,42 +640,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A221808.P6535541576357772444
-
-/-!
-# A221809: T(n,k)=Number of nXk arrays of occupancy after each element moves to some horizontal, vertical or antidiagonal neighbor, without move-in move-out straight through or left turns.
-
-The programs for A221809, there is no canonical definition to state claims against.
--/
-
-/-! ## A221809.P12587153174649084928
-
-`A221432(n+1)%A080684(A221355(n+1))`
--/
-
-namespace A221809.P12587153174649084928
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A221432 (n + 1)) (A080684 (A221355 (n + 1)).toNat)
-
-end
-
-end A221809.P12587153174649084928
-
-/-! ## A221809.P16471561005299981425
-
-`A244991(2*(n+2))%A325119(A006899(n+1))`
--/
-
-namespace A221809.P16471561005299981425
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A244991 (2 * (n + 2))) (A325119 (A006899 (n + 1)).toNat)
-
-end
-
-end A221809.P16471561005299981425
 
 /-!
 # A221810: Number of 2Xn arrays of occupancy after each element moves to some horizontal, vertical or antidiagonal neighbor, without move-in move-out straight through or left turns.
@@ -1409,21 +1375,6 @@ end
 
 end A221828.P13447467091831346048
 
-/-! ## A221828.P870928710576572055
-
-`A161328(A208930(n+1))%A035348(n+1)`
--/
-
-namespace A221828.P870928710576572055
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A161328 (A208930 (n + 1)).toNat) (A035348 (n + 1))
-
-end
-
-end A221828.P870928710576572055
-
 /-!
 # A221829: Number of 2 X n arrays of occupancy after each element moves to some horizontal, vertical or antidiagonal neighbor, without 2-loops or left turns.
 
@@ -1721,20 +1672,20 @@ end
 
 end A221833.P6894196945154407818
 
-/-! ## A221833.P13215328827886611786
+/-! ## A221833.P7260172280776499217
 
-`C(A071675(n), A118914(A200976(2*(n+2))))`
+`A140086(A390433(n))`
 -/
 
-namespace A221833.P13215328827886611786
+namespace A221833.P7260172280776499217
 noncomputable section
 
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.choose (A071675 n).toNat (A118914 (A200976 (2 * (n + 2))).toNat).toNat
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A140086 (A390433 n).toNat
 
 end
 
-end A221833.P13215328827886611786
+end A221833.P7260172280776499217
 
 /-!
 # A221834: G.f.: Sum_{n>=1} x^n * (1-x^n)^(n-1) / (1-x)^(n-1).
@@ -5325,21 +5276,6 @@ end A221865
 
 The programs for A221869, there is no canonical definition to state claims against.
 -/
-
-/-! ## A221869.P16070610927168660313
-
-`A325372((-1)^val(n+1, 2)+2^n)`
--/
-
-namespace A221869.P16070610927168660313
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A325372 ((-1) ^ SequenceMachineLib.valuation (n + 1) 2 + (2 ^ n : ℤ)).toNat
-
-end
-
-end A221869.P16070610927168660313
 
 /-! ## A221869.P7026204525535476597
 

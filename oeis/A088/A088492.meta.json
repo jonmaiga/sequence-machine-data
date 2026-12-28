@@ -1,5 +1,5 @@
 {
-  "description": "a(2n+1)=2n+1, a(2n) = floor(2*n/A005185(n)), a weighted inverse of Hofstadter's Q-sequence.",
+  "description": "a(2*n+1) = 2*n+1, a(2*n) = floor(2*n/A005185(n)), a weighted inverse of Hofstadter's Q-sequence.",
   "id": "A088492",
   "mentions": [
     "A004395",

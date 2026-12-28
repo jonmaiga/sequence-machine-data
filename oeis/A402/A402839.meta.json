@@ -1,0 +1,14 @@
+{
+  "description": "Maximum number of terms in a sum of signed unit fractions with distinct denominators in {1, ..., n} that equals 0 and has no nonempty proper subsum equal to 0.",
+  "id": "A402839",
+  "mentions": [],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 71,
+    "source": "oeis-entry"
+  }
+}

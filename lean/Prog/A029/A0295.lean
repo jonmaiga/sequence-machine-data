@@ -22,6 +22,7 @@ import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C027
 import Seq.B000.C029
+import Seq.B000.C034
 import Seq.B000.C040
 import Seq.B000.C043
 import Seq.B000.C046
@@ -304,21 +305,6 @@ end A029503.P9992010482499747461
 The programs for A029505, there is no canonical definition to state claims against.
 -/
 
-/-! ## A029505.P11476108416870780766
-
-`A358170(a(n-1))+1` with `a(0)=1, a(1)=2, a(2)=3, a(3)=4`
--/
-
-namespace A029505.P11476108416870780766
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2, 3, 4] fun n a =>
-  A358170 (a (n - 1)).toNat + 1
-
-end
-
-end A029505.P11476108416870780766
-
 /-! ## A029505.P8399545208811092755
 
 `∑[A002208(a(n-1))]` with `a(0)=1, a(1)=1, a(2)=1, a(3)=1, a(4)=2`
@@ -351,6 +337,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A029505.P12768440849868491383
+
+/-! ## A029505.P4773913457868683217
+
+`A202304(A094468(n+1))`
+-/
+
+namespace A029505.P4773913457868683217
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A202304 (A094468 (n + 1)).toNat
+
+end
+
+end A029505.P4773913457868683217
 
 /-!
 # A029513: Numbers k such that k divides the (right) concatenation of all numbers <= k written in base 20 (most significant digit on right).
@@ -690,7 +691,7 @@ end
 end A029533.P18210168916776120993
 
 /-!
-# A029537: Numbers n such that n divides the (left) concatenation of all numbers <= n written in base 20 (most significant digit on right and removing all least significant zeros before concatenation).
+# A029537: Numbers k such that k divides the (left) concatenation of all numbers <= k written in base 20 (most significant digit on right and removing all least significant zeros before concatenation).
 
 The programs for A029537, there is no canonical definition to state claims against.
 -/
@@ -711,7 +712,7 @@ end
 end A029537.P3650286251145835422
 
 /-!
-# A029540: Numbers n such that n divides the (left) concatenation of all numbers <= n written in base 23 (most significant digit on right and removing all least significant zeros before concatenation).
+# A029540: Numbers k such that k divides the (left) concatenation of all numbers <= k written in base 23 (most significant digit on right and removing all least significant zeros before concatenation).
 
 The programs for A029540, there is no canonical definition to state claims against.
 -/
@@ -2771,29 +2772,6 @@ def P10212354669427559742.Spec : Prop :=
 
 end A029577
 
-/-! ## A029577.P15082052707769415629
-
-`lcm(n, A292717(A056473(n+1)))`
--/
-
-namespace A029577.P15082052707769415629
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.lcm (n : ℤ) (A292717 (A056473 (n + 1)).toNat)
-
-end
-
-end A029577.P15082052707769415629
-
-namespace A029577
-
-/-- `lcm(n, A292717(A056473(n+1)))` -/
-def P15082052707769415629.Spec : Prop :=
-  ∀ n, (P15082052707769415629.a n : ℤ) = A029577 n
-
-end A029577
-
 /-!
 # A029578: The natural numbers interleaved with the even numbers.
 
@@ -3853,6 +3831,24 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A029580.P15738722796765282475
+
+/-! ## A029580.P8396010887769775222
+
+`record[A126690(n+1)]`
+-/
+
+namespace A029580.P8396010887769775222
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A126690 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+
+end
+
+end A029580.P8396010887769775222
 
 /-!
 # A029581: Numbers in which all digits are composite.

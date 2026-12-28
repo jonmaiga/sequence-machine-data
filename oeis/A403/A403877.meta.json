@@ -1,0 +1,19 @@
+{
+  "description": "Expansion of G(x)*H(x^16), where G(x) = Product_{k>=0} 1/((1 - x^(5*k+1))*(1 - x^(5*k+4))) and H(x) = Product_{k>=0} 1/((1 - x^(5*k+2))*(1 - x^(5*k+3))) are the Rogers-Ramanujan functions.",
+  "id": "A403877",
+  "mentions": [
+    "A000700",
+    "A003106",
+    "A003114",
+    "A403876"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 59,
+    "source": "oeis-bfile"
+  }
+}

@@ -14,6 +14,7 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
+import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
@@ -29,15 +30,13 @@ import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C035
-import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
-import Seq.B000.C040
 import Seq.B000.C041
+import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
-import Seq.B000.C045
-import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C050
 import Seq.B001.C000
@@ -50,16 +49,18 @@ import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C012
-import Seq.B001.C013
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
+import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C006
 import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C003
 import Seq.B003.C005
+import Seq.B003.C006
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B005.C000
@@ -74,7 +75,6 @@ import Seq.Opaque.C001
 import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
-import Seq.Opaque.C005
 import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
@@ -91,7 +91,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.unfold_ring
@@ -1990,6 +1989,29 @@ def P12083866778363288613.Spec : Prop :=
 
 end A295126
 
+/-! ## A295126.P3058146252229529782
+
+`A060789(A403954(n+1))`
+-/
+
+namespace A295126.P3058146252229529782
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A060789 (A403954 (n + 1)).toNat
+
+end
+
+end A295126.P3058146252229529782
+
+namespace A295126
+
+/-- `A060789(A403954(n+1))` -/
+def P3058146252229529782.Spec : Prop :=
+  ∀ n, P3058146252229529782.a n = A295126 (n + 1)
+
+end A295126
+
 /-! ## A295126.P825161481021070352
 
 `A373319(n+1)/A007947(A373319(n+1))`
@@ -2712,24 +2734,6 @@ end A295136.P5504086013787490235
 The programs for A295137, there is no canonical definition to state claims against.
 -/
 
-/-! ## A295137.P9994837126663198011
-
-`A343380(∑[2*n])+3^n-1`
--/
-
-namespace A295137.P9994837126663198011
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 * n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A343380 (∑ j ∈ Finset.range (n + 1), f1 j) + ((3 ^ n : ℤ) - 1)
-
-end
-
-end A295137.P9994837126663198011
-
 /-! ## A295137.P9712388024267621754
 
 `A367290(A048473(n))-n`
@@ -3174,20 +3178,20 @@ end
 
 end A295146.P1101802014268613420
 
-/-! ## A295146.P16237972545397714553
+/-! ## A295146.P18393485156274029750
 
-`A131051(n+1)-A307598(A224692(n))`
+`A000006(A150066(n+1))`
 -/
 
-namespace A295146.P16237972545397714553
+namespace A295146.P18393485156274029750
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A131051 (n + 1) - A307598 (A224692 n).toNat
+  A000006 (A150066 (n + 1)).toNat
 
 end
 
-end A295146.P16237972545397714553
+end A295146.P18393485156274029750
 
 /-!
 # A295147: Solution of the complementary equation a(n) = a(n-1) + 2*a(n-2) + b(n-1), where a(0) = 1, a(1) = 2, b(0) = 3, b(1) = 4, and (a(n)) and (b(n)) are increasing complementary sequences.
@@ -4341,27 +4345,6 @@ end
 
 end A295165.P16302290304997494521
 
-/-! ## A295165.P11123142873873507062
-
-`lt[A325248(A300576(n+1)), A305942(n)]`
--/
-
-namespace A295165.P11123142873873507062
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A325248 (A300576 (n + 1)).toNat
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A305942 n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
-
-end
-
-end A295165.P11123142873873507062
-
 /-! ## A295165.P329095271321080054
 
 `lt[A205626(n+4)%A325997(n), A319149(2*(n+2))]`
@@ -4543,27 +4526,6 @@ theorem P3325206160208991576.correct : P3325206160208991576.Spec := by
 end A295168
 
 /-!
-# A295170: Chromatic invariant of the n X n black bishop graph.
-
-The programs for A295170, there is no canonical definition to state claims against.
--/
-
-/-! ## A295170.P2512840004921315139
-
-`A396429(A281870(n))`
--/
-
-namespace A295170.P2512840004921315139
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A396429 (A281870 (n + 10)).toNat
-
-end
-
-end A295170.P2512840004921315139
-
-/-!
 # A295175: Chromatic invariant of the n-Hanoi graph.
 
 The programs for A295175, there is no canonical definition to state claims against.
@@ -4656,21 +4618,6 @@ end A295179.P13751477935776208315
 The programs for A295180, there is no canonical definition to state claims against.
 -/
 
-/-! ## A295180.P8787884027346333518
-
-`A368100(A001006(n))+A055553(n+1)`
--/
-
-namespace A295180.P8787884027346333518
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A368100 (A001006 n).toNat + A055553 (n + 1)
-
-end
-
-end A295180.P8787884027346333518
-
 /-! ## A295180.P2787713517441007126
 
 `A087011(A003105(3*n+4)*A131128(n)+3)`
@@ -4691,21 +4638,6 @@ end A295180.P2787713517441007126
 
 The programs for A295181, there is no canonical definition to state claims against.
 -/
-
-/-! ## A295181.P14351622755168183979
-
-`A340829(A336534(n))%5`
--/
-
-namespace A295181.P14351622755168183979
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A340829 (A336534 n).toNat) 5
-
-end
-
-end A295181.P14351622755168183979
 
 /-! ## A295181.P5990349379452914332
 
@@ -4766,6 +4698,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A295181.P488007404028545738
+
+/-! ## A295181.P4697117000556552341
+
+`A124748(A323837(n))`
+-/
+
+namespace A295181.P4697117000556552341
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A124748 (A323837 n).toNat
+
+end
+
+end A295181.P4697117000556552341
 
 /-!
 # A295182: a(n) = n! * [x^n] exp(-n*x)/(1 - x)^n.

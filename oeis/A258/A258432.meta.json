@@ -1,5 +1,5 @@
 {
-  "description": "Smallest number m such that A062234(m) = A062234(m-1+k) for k = 1..A258383(n).",
+  "description": "Starting indices of the maximal runs of equal values in A062234.",
   "id": "A258432",
   "mentions": [
     "A062234",

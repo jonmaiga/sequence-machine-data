@@ -1,0 +1,22 @@
+{
+  "description": "Number of ways to write n = x*y with 1 <= x <= n, 1 <= y <= n, where neither x nor y is prime.",
+  "id": "A400056",
+  "mentions": [
+    "A000005",
+    "A001221",
+    "A001358",
+    "A005171",
+    "A046523",
+    "A064911"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 100,
+    "source": "oeis-bfile"
+  }
+}

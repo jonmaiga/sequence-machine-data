@@ -1,0 +1,18 @@
+{
+  "description": "King Wen number of the I Ching hexagram whose six lines, read from bottom to top with a solid line as 1 and a broken line as 0, are the binary digits of n.",
+  "id": "A401556",
+  "mentions": [
+    "A102241"
+  ],
+  "tags": [
+    "easy",
+    "fini",
+    "full",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 64,
+    "source": "oeis-entry"
+  }
+}

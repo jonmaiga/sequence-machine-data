@@ -2,7 +2,12 @@
   "description": "The period with which the powers of n repeat mod 100.",
   "id": "A220022",
   "mentions": [
-    "A173635"
+    "A002322",
+    "A173635",
+    "A220023",
+    "A220024",
+    "A220025",
+    "A220026"
   ],
   "tags": [
     "base",

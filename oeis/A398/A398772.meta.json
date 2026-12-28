@@ -1,0 +1,18 @@
+{
+  "description": "Irregular triangle read by rows: row 1 is the continued fraction of g(1) = 0, and row n > 1 is that of the (n-1)-th record low over x > 1 of g(x) = (x - y)/x, where y is the first value after x in the trajectory of x under T(x) = x/2 (x even), (3x+1)/2 (x odd) that is below x or equal to 1.",
+  "id": "A398772",
+  "mentions": [
+    "A122437",
+    "A122442",
+    "A221470"
+  ],
+  "tags": [
+    "nonn",
+    "tabf"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 75,
+    "source": "oeis-bfile"
+  }
+}

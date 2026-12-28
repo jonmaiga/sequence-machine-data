@@ -10,7 +10,6 @@ import Seq.B000.C006
 import Seq.B000.C007
 import Seq.B000.C008
 import Seq.B000.C009
-import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
@@ -18,9 +17,9 @@ import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
+import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C021
-import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
@@ -32,7 +31,7 @@ import Seq.B000.C037
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C043
-import Seq.B000.C045
+import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B001.C000
 import Seq.B001.C001
@@ -44,6 +43,7 @@ import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C010
 import Seq.B001.C011
+import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C001
@@ -55,7 +55,6 @@ import Seq.B002.C006
 import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C001
-import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C005
 import Seq.B004.C000
@@ -84,7 +83,7 @@ import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
-import Seq.Opaque.C017
+import Seq.Opaque.C016
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
@@ -2134,6 +2133,24 @@ end
 
 end A058215.P3108883999500514111
 
+/-! ## A058215.P3853058882448682054
+
+`filter[A043343(n+1), A336477(#)]`
+-/
+
+namespace A058215.P3853058882448682054
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A043343 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => A336477 (f1 j).toNat = 1) n)
+
+end
+
+end A058215.P3853058882448682054
+
 /-!
 # A058217: Numbers n such that x^n + x^11 + 2 is irreducible over GF(3).
 
@@ -2908,6 +2925,36 @@ theorem P9241976432730366050.correct : P9241976432730366050.Spec := by
 
 end A058227
 
+/-! ## A058227.P1009616274382529189
+
+`∑[(n+1)*A173033(n+1)]`
+-/
+
+namespace A058227.P1009616274382529189
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (n + 1 : ℤ) * A173033 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A058227.P1009616274382529189
+
+namespace A058227
+
+/-- `∑[(n+1)*A173033(n+1)]` -/
+def P1009616274382529189.Spec : Prop :=
+  ∀ n, P1009616274382529189.a n = A058227 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P1009616274382529189.correct : P1009616274382529189.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A058227] [A058227.P1009616274382529189.f1, A058227.P1009616274382529189.a, A058227.P1969302100414395959.a] [A173033, A173033.P3108013390864531137.a]
+
+end A058227
+
 /-! ## A058227.P767681354648576047
 
 `4*∑[(n+1)*∑[A000079(n)]]`
@@ -2969,27 +3016,6 @@ def P11839663345088947237.Spec : Prop :=
   ∀ n, P11839663345088947237.a n = A058227 (n + 1)
 
 end A058227
-
-/-!
-# A058234: Numbers n such that x^n + x^9 + 2 is irreducible over GF(3).
-
-The programs for A058234, there is no canonical definition to state claims against.
--/
-
-/-! ## A058234.P13614414263894120420
-
-`A381076(A032309(n+1))`
--/
-
-namespace A058234.P13614414263894120420
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A381076 (A032309 (n + 1)).toNat
-
-end
-
-end A058234.P13614414263894120420
 
 /-!
 # A058239: (7^n)-th prime.
@@ -4443,25 +4469,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A058259.P4447764753261928464
-
-/-! ## A058259.P7988417015160573591
-
-`A325354(2^n-1)+comp[n*n%2+3]`
--/
-
-namespace A058259.P7988417015160573591
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n * (n % 2) + 3
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A325354 (2 ^ n - 1) + (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n : ℤ)
-
-end
-
-end A058259.P7988417015160573591
 
 /-!
 # A058260: Number of minimal forbidden posets for split semiorders on n points.
@@ -8795,24 +8802,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A058295.P7141251183118575694
-
-/-! ## A058295.P14828155556386469797
-
-`record[A339088(A310061(n))]`
--/
-
-namespace A058295.P14828155556386469797
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A339088 (A310061 n).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A058295.P14828155556386469797
 
 /-! ## A058295.P17452669089244094572
 

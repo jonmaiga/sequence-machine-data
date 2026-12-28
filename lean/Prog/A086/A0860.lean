@@ -15,7 +15,6 @@ import Seq.B000.C012
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
-import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
@@ -34,6 +33,7 @@ import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C041
 import Seq.B000.C043
@@ -51,6 +51,7 @@ import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
+import Seq.B001.C011
 import Seq.B001.C013
 import Seq.B001.C014
 import Seq.B002.C000
@@ -100,7 +101,6 @@ import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
-import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
@@ -1470,32 +1470,6 @@ namespace A086007
 /-- `floor(∑[A140356(n)/A005349(3*(n+1))])` -/
 def P9927875427466229735.Spec : Prop :=
   ∀ n, P9927875427466229735.a n = A086007 (n + 1)
-
-end A086007
-
-/-! ## A086007.P14739994948512718956
-
-`∑[A116377(A373828(n+1))]`
--/
-
-namespace A086007.P14739994948512718956
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A116377 (A373828 (n + 1)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A086007.P14739994948512718956
-
-namespace A086007
-
-/-- `∑[A116377(A373828(n+1))]` -/
-def P14739994948512718956.Spec : Prop :=
-  ∀ n, P14739994948512718956.a n = A086007 (n + 1)
 
 end A086007
 
@@ -15351,35 +15325,6 @@ def P12349443768014928573.Spec : Prop :=
 
 end A086079
 
-/-! ## A086079.P322734917396008525
-
-`∑{digits}[∑[n], A053616(A053616(#))]`
--/
-
-namespace A086079.P322734917396008525
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((SequenceMachineLib.digits10 (f1 n)).map fun (x : ℕ) => A053616 (A053616 x).toNat).sum
-
-end
-
-end A086079.P322734917396008525
-
-namespace A086079
-
-/-- `∑{digits}[∑[n], A053616(A053616(#))]` -/
-def P322734917396008525.Spec : Prop :=
-  ∀ n, P322734917396008525.a n = A086079 n
-
-end A086079
-
 /-! ## A086079.P889786191120171707
 
 `∑{digits}[A000217(n), A287214(#)-1]`
@@ -17278,20 +17223,20 @@ end A086093
 The programs for A086094, there is no canonical definition to state claims against.
 -/
 
-/-! ## A086094.P13381146819102654054
+/-! ## A086094.P6280272087937578145
 
-`A339842(a(n-1))` with `a(0)=0, a(1)=1, a(2)=4`
+`A093111(A001654(n))`
 -/
 
-namespace A086094.P13381146819102654054
+namespace A086094.P6280272087937578145
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.rec [0, 1, 4] fun n a =>
-  A339842 (a (n - 1)).toNat
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A093111 (A001654 n).toNat
 
 end
 
-end A086094.P13381146819102654054
+end A086094.P6280272087937578145
 
 /-!
 # A086096: Semiprimes with a semiprime number of 1's in their binary representation.

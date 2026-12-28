@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of zeros in the character table of a group with n elements.",
+  "description": "Maximum number of zeros in the character table of a group with n elements.",
   "id": "A061064",
   "mentions": [
     "A051532"

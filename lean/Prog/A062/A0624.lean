@@ -26,6 +26,7 @@ import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
+import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
@@ -78,8 +79,10 @@ import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C002
 import Seq.B005.C003
-import Seq.B006.C001
+import Seq.B006.C000
 import Seq.B006.C002
+import Seq.B007.C000
+import Seq.B007.C001
 import Seq.B008.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
@@ -104,6 +107,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged_references
 import Tactics.unfold_references
@@ -3746,6 +3750,52 @@ def P15332563555556896830.Spec : Prop :=
 
 end A062433
 
+/-! ## A062433.P14001585143645118038
+
+`A177151(A175812(n+1))`
+-/
+
+namespace A062433.P14001585143645118038
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A177151 (A175812 (n + 1)).toNat
+
+end
+
+end A062433.P14001585143645118038
+
+namespace A062433
+
+/-- `A177151(A175812(n+1))` -/
+def P14001585143645118038.Spec : Prop :=
+  ∀ n, P14001585143645118038.a n = A062433 (n + 1)
+
+end A062433
+
+/-! ## A062433.P3845235032119020781
+
+`A347697(A039826(n+2))`
+-/
+
+namespace A062433.P3845235032119020781
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A347697 (A039826 (n + 2)).toNat
+
+end
+
+end A062433.P3845235032119020781
+
+namespace A062433
+
+/-- `A347697(A039826(n+2))` -/
+def P3845235032119020781.Spec : Prop :=
+  ∀ n, P3845235032119020781.a n = A062433 (n + 1)
+
+end A062433
+
 /-!
 # A062434: Nearest integer to log(n^n)^log(1 + log(n)).
 
@@ -3898,29 +3948,6 @@ theorem P1401079519659880079.correct : P1401079519659880079.Spec := by
 
 end A062435
 
-/-! ## A062435.P15261013749822334917
-
-`A034887(A029144(3*n+2))%A124542(n)`
--/
-
-namespace A062435.P15261013749822334917
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A034887 (A029144 (3 * n + 2)).toNat) (A124542 n)
-
-end
-
-end A062435.P15261013749822334917
-
-namespace A062435
-
-/-- `A034887(A029144(3*n+2))%A124542(n)` -/
-def P15261013749822334917.Spec : Prop :=
-  ∀ n, P15261013749822334917.a n = A062435 (n + 2)
-
-end A062435
-
 /-! ## A062435.P15085688226593940453
 
 `A003056(Δ[A109613(A039946(n))])`
@@ -3990,6 +4017,29 @@ namespace A062435
 /-- `A242216(n)+A057428(A307057(n))` -/
 def P15465733417142289322.Spec : Prop :=
   ∀ n, P15465733417142289322.a n = A062435 (n + 2)
+
+end A062435
+
+/-! ## A062435.P16338371215919009114
+
+`A394247(A391611(3*n))`
+-/
+
+namespace A062435.P16338371215919009114
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A394247 (A391611 (3 * n)).toNat
+
+end
+
+end A062435.P16338371215919009114
+
+namespace A062435
+
+/-- `A394247(A391611(3*n))` -/
+def P16338371215919009114.Spec : Prop :=
+  ∀ n, P16338371215919009114.a n = A062435 (n + 2)
 
 end A062435
 
@@ -4189,21 +4239,6 @@ end A062437.P10902494921493680599
 The programs for A062438, there is no canonical definition to state claims against.
 -/
 
-/-! ## A062438.P7716653662295200460
-
-`floor(A201140(n+1)^acot(7))`
--/
-
-namespace A062438.P7716653662295200460
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(A201140 (n + 1) : ℝ) ^ (SequenceMachineLib.acot (7 : ℝ))⌋
-
-end
-
-end A062438.P7716653662295200460
-
 /-! ## A062438.P7353917907675889585
 
 `A204164(ceil(A032249(n)/4)-n)`
@@ -4269,6 +4304,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A062438.P5006768712545265825
+
+/-! ## A062438.P8638795608808924375
+
+`A280814(A117146(n+1))`
+-/
+
+namespace A062438.P8638795608808924375
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A280814 (A117146 (n + 1)).toNat
+
+end
+
+end A062438.P8638795608808924375
 
 /-!
 # A062439: Primes at large indices: a(n) = prime(n!).
@@ -4688,30 +4738,6 @@ end
 end A062443.P7464758781011200613
 
 /-!
-# A062444: Nearest integer to log(n!)^(1 + log(1 + log(n))).
-
-The programs for A062444, there is no canonical definition to state claims against.
--/
-
-/-! ## A062444.P6406228642878595666
-
-`ceil(A334704(∑[n+1])/18)`
--/
-
-namespace A062444.P6406228642878595666
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈(A334704 (∑ j ∈ Finset.range (n + 1), f1 j) : ℚ) / 18⌉
-
-end
-
-end A062444.P6406228642878595666
-
-/-!
 # A062445: Integer part of log(n!)^(1 + log(1 + log(1 + n))).
 
 The programs for A062445, the canonical program `A062445.P4466625132816390049` is in `Seq.B000.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A062445 has offset 0).
@@ -4838,38 +4864,29 @@ theorem P5261838897295069790.correct : P5261838897295069790.Spec := by
 
 end A062447
 
-/-! ## A062447.P2110185085766874146
+/-! ## A062447.P10422926246723154990
 
-`A000040(∏[eq[n, ∏{d}[n, #]]])`
+`p?[A356940(n+1)]`
 -/
 
-namespace A062447.P2110185085766874146
+namespace A062447.P10422926246723154990
 noncomputable section
 
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f4 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∏ d ∈ Nat.divisors (f4 n), d
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f2 j = f3 j) n
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A356940 (n + 1)
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000040 (∏ j ∈ Finset.range (n + 1), f1 j)
+  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
 
 end
 
-end A062447.P2110185085766874146
+end A062447.P10422926246723154990
 
 namespace A062447
 
-/-- `A000040(∏[eq[n, ∏{d}[n, #]]])` -/
-def P2110185085766874146.Spec : Prop :=
-  ∀ n, P2110185085766874146.a n = A062447 n
+/-- `p?[A356940(n+1)]` -/
+def P10422926246723154990.Spec : Prop :=
+  ∀ n, P10422926246723154990.a n = A062447 n
 
 end A062447
 
@@ -4990,21 +5007,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A062449.P8023213232739909607
-
-/-! ## A062449.P15034133983767618115
-
-`A334267(A079976(n+1))-A046978(n)`
--/
-
-namespace A062449.P15034133983767618115
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A334267 (A079976 (n + 1)).toNat - A046978 n
-
-end
-
-end A062449.P15034133983767618115
 
 /-!
 # A062450: Nearest integer to log(n^n)^(1 + log(1 + log(n))).
@@ -5472,29 +5474,6 @@ def P3258992777774104518.Spec : Prop :=
 theorem P3258992777774104518.correct : P3258992777774104518.Spec := by
   intro n
   simp only [A062455]
-
-end A062455
-
-/-! ## A062455.P12121611024139297499
-
-`A062456(n)-A333382(n²+n)`
--/
-
-namespace A062455.P12121611024139297499
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A062456 n - A333382 (n ^ 2 + n)
-
-end
-
-end A062455.P12121611024139297499
-
-namespace A062455
-
-/-- `A062456(n)-A333382(n²+n)` -/
-def P12121611024139297499.Spec : Prop :=
-  ∀ n, P12121611024139297499.a n = A062455 n
 
 end A062455
 
@@ -6754,24 +6733,6 @@ end A062468
 The programs for A062469, there is no canonical definition to state claims against.
 -/
 
-/-! ## A062469.P4901300164503288717
-
-`A257639(A005998(n+1))%record[A192011(n)]`
--/
-
-namespace A062469.P4901300164503288717
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A192011 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A257639 (A005998 (n + 1)).toNat) (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n))
-
-end
-
-end A062469.P4901300164503288717
-
 /-! ## A062469.P3616702834328453928
 
 `A095861(∑[A171378(n+1)]+3)`
@@ -6844,32 +6805,26 @@ end
 
 end A062469.P645468618670304832
 
+/-! ## A062469.P15675946939628220226
+
+`A090532(A081055(n))`
+-/
+
+namespace A062469.P15675946939628220226
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A090532 (A081055 n).toNat
+
+end
+
+end A062469.P15675946939628220226
+
 /-!
 # A062470: Nearest integer to log(n^n)^(n^(-1/n)).
 
 The programs for A062470, there is no canonical definition to state claims against.
 -/
-
-/-! ## A062470.P9191833344014957236
-
-`A055086(∑[∑[A353315(3*n+4)]])`
--/
-
-namespace A062470.P9191833344014957236
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A353315 (3 * n + 4)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A055086 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
-
-end
-
-end A062470.P9191833344014957236
 
 /-! ## A062470.P3020847448209662769
 
@@ -8218,23 +8173,20 @@ end
 
 end A062485.P16684400134305817305
 
-/-! ## A062485.P13315707718760231962
+/-! ## A062485.P9510966732206290581
 
-`A147220(A270061(n))+∑[A057365(n)]`
+`A023118(A022779(A255977(n+1)))-n`
 -/
 
-namespace A062485.P13315707718760231962
+namespace A062485.P9510966732206290581
 noncomputable section
 
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A057365 n
-
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A147220 (A270061 n).toNat + ∑ j ∈ Finset.range (n + 1), f1 j
+  A023118 (A022779 (A255977 (n + 1)).toNat).toNat - (n : ℤ)
 
 end
 
-end A062485.P13315707718760231962
+end A062485.P9510966732206290581
 
 /-!
 # A062486: Integer part of (Product(n^((1 + log(1 + i))/i^2), {i, 1, n})).
@@ -8530,21 +8482,6 @@ end A062490.P7648175722555274361
 The programs for A062492, there is no canonical definition to state claims against.
 -/
 
-/-! ## A062492.P8046096557543734964
-
-`A305504(A000601(n))-n`
--/
-
-namespace A062492.P8046096557543734964
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A305504 (A000601 n).toNat - (n : ℤ)
-
-end
-
-end A062492.P8046096557543734964
-
 /-! ## A062492.P13237328940273932812
 
 `A225745(A152947(n+1))+A276502(n+1)-1`
@@ -8574,24 +8511,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A062492.P10099143983285650932
-
-/-! ## A062492.P3462438199664547851
-
-`A338331(A025879(n)+∑[A004652(n)])`
--/
-
-namespace A062492.P3462438199664547851
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A004652 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A338331 (A025879 n + ∑ j ∈ Finset.range (n + 1), f1 j).toNat
-
-end
-
-end A062492.P3462438199664547851
 
 /-! ## A062492.P15071542780846006347
 
@@ -8755,20 +8674,20 @@ end
 
 end A062494.P17587098876754078841
 
-/-! ## A062494.P11398980925414228251
+/-! ## A062494.P11686326562530299314
 
-`A330995(A036387(n+1))`
+`A380577(A054581(n+1))`
 -/
 
-namespace A062494.P11398980925414228251
+namespace A062494.P11686326562530299314
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A330995 (A036387 (n + 1)).toNat
+  A380577 (A054581 (n + 1)).toNat
 
 end
 
-end A062494.P11398980925414228251
+end A062494.P11686326562530299314
 
 /-!
 # A062495: Nearest integer to Product_{j=1..n-1} (n-j)^log(j).

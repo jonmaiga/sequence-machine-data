@@ -1,5 +1,5 @@
 {
-  "description": "Triangle read by rows: T(n,k) = maximal number of rounds for the social golfer problem with n groups of k golfers (n >= 2, 2 <= k <= n).",
+  "description": "Triangle read by rows: T(n,k) = maximum number of rounds for the social golfer problem with n groups of k golfers (n >= 2, 2 <= k <= n).",
   "id": "A107431",
   "mentions": [
     "A001438",

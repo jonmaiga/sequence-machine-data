@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that 97*n + 11 is prime.",
+  "description": "Numbers k such that 97*k + 11 is prime.",
   "id": "A105775",
   "mentions": [],
   "tags": [

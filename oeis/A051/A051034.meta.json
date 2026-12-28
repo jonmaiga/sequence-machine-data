@@ -1,5 +1,5 @@
 {
-  "description": "Minimal number of primes needed to sum to n.",
+  "description": "Minimum number of primes needed to sum to n.",
   "id": "A051034",
   "mentions": [
     "A000607",

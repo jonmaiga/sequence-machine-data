@@ -1,0 +1,17 @@
+{
+  "description": "Number of distinct ancestors of n in the directed acyclic graph on the positive integers in which every n >= 2 has two parents: 1 and n-1 if n is even, (n-1)/2 and (n+1)/2 if n is odd.",
+  "id": "A402430",
+  "mentions": [
+    "A000027",
+    "A056792"
+  ],
+  "tags": [
+    "easy",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 72,
+    "source": "joeis"
+  }
+}

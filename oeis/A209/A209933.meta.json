@@ -5,17 +5,17 @@
     "A004022",
     "A027750",
     "A034838",
-    "A037278"
+    "A037278",
+    "A182183"
   ],
   "tags": [
     "base",
-    "hard",
-    "more",
+    "formulas",
     "nonn"
   ],
   "terms": {
     "offset": 1,
-    "size": 24,
-    "source": "oeis-entry"
+    "size": 32,
+    "source": "oeis-bfile"
   }
 }

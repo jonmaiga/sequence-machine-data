@@ -14,7 +14,6 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C014
-import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C019
 import Seq.B000.C020
@@ -32,12 +31,12 @@ import Seq.B000.C032
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C036
-import Seq.B000.C037
 import Seq.B000.C038
+import Seq.B000.C039
 import Seq.B000.C042
 import Seq.B000.C044
-import Seq.B000.C045
 import Seq.B000.C046
+import Seq.B000.C048
 import Seq.B000.C049
 import Seq.B000.C050
 import Seq.B000.C051
@@ -53,7 +52,7 @@ import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C010
 import Seq.B001.C011
-import Seq.B001.C013
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C003
@@ -73,15 +72,14 @@ import Seq.B004.C003
 import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
-import Seq.B005.C002
 import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
-import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B008.C000
 import Seq.B009.C000
 import Seq.B010.C000
+import Seq.B011.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -105,7 +103,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
@@ -2714,6 +2712,29 @@ theorem P8227947109060917718.correct : P8227947109060917718.Spec := by
 
 end A139413
 
+/-! ## A139413.P4535612052657386202
+
+`dr(A279417(n+1)+A279416(n+1))`
+-/
+
+namespace A139413.P4535612052657386202
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.digitalRoot (A279417 (n + 1) + A279416 (n + 1))
+
+end
+
+end A139413.P4535612052657386202
+
+namespace A139413
+
+/-- `dr(A279417(n+1)+A279416(n+1))` -/
+def P4535612052657386202.Spec : Prop :=
+  ∀ n, (P4535612052657386202.a n : ℤ) = A139413 (n + 1)
+
+end A139413
+
 /-! ## A139413.P10622861669188709816
 
 `dr(A002024(n+1)*A002260(n+1))`
@@ -2826,29 +2847,6 @@ namespace A139413
 /-- `dr((A025581(n)+A002260(n+1))*A002260(n+1))` -/
 def P7089201753090461748.Spec : Prop :=
   ∀ n, (P7089201753090461748.a n : ℤ) = A139413 (n + 1)
-
-end A139413
-
-/-! ## A139413.P4535612052657386202
-
-`dr(A279417(n+1)+A279416(n+1))`
--/
-
-namespace A139413.P4535612052657386202
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.digitalRoot (A279417 (n + 1) + A279416 (n + 1))
-
-end
-
-end A139413.P4535612052657386202
-
-namespace A139413
-
-/-- `dr(A279417(n+1)+A279416(n+1))` -/
-def P4535612052657386202.Spec : Prop :=
-  ∀ n, (P4535612052657386202.a n : ℤ) = A139413 (n + 1)
 
 end A139413
 
@@ -3075,6 +3073,36 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A139414.P13110863154928890963
+
+/-! ## A139414.P14882516103479102942
+
+`A064446(A155925(n))`
+-/
+
+namespace A139414.P14882516103479102942
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A064446 (A155925 n).toNat
+
+end
+
+end A139414.P14882516103479102942
+
+/-! ## A139414.P13287817171998261380
+
+`A155925(n)%A059666(n+1)`
+-/
+
+namespace A139414.P13287817171998261380
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A155925 n) (A059666 (n + 1))
+
+end
+
+end A139414.P13287817171998261380
 
 /-!
 # A139415: Number of preferential arrangements (or hierarchical orderings) on the disconnected graphs on n unlabeled nodes.
@@ -4589,20 +4617,20 @@ end A139433.P2536429701963397648
 The programs for A139434, there is no canonical definition to state claims against.
 -/
 
-/-! ## A139434.P13105150767638328052
+/-! ## A139434.P15012983358069071617
 
-`gcd(A250472(A016116(n+1)), A253893(n+1))`
+`A375970(A349843(n+1))`
 -/
 
-namespace A139434.P13105150767638328052
+namespace A139434.P15012983358069071617
 noncomputable section
 
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (A250472 (A016116 (n + 1)).toNat) (A253893 (n + 1))
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A375970 (A349843 (n + 1)).toNat
 
 end
 
-end A139434.P13105150767638328052
+end A139434.P15012983358069071617
 
 /-!
 # A139435: Largest m<n such that first terms of the Collatz trajectory of m sum up to n; a(n)=0 if no such m exists.
@@ -4836,28 +4864,7 @@ end
 end A139437.P1667963274553998713
 
 /-!
-# A139438: Frieze pattern with 5 rows, read by diagonals.
-
-The programs for A139438, there is no canonical definition to state claims against.
--/
-
-/-! ## A139438.P7650175906819778424
-
-`gcd(A007862(A383707(n+1)), A308759(n))`
--/
-
-namespace A139438.P7650175906819778424
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (A007862 (A383707 (n + 1)).toNat) (A308759 n)
-
-end
-
-end A139438.P7650175906819778424
-
-/-!
-# A139440: Numbers n such that primorial(n)/2 - 4 is prime.
+# A139440: Numbers k such that primorial(k)/2 - 4 is prime.
 
 The programs for A139440, there is no canonical definition to state claims against.
 -/
@@ -4883,26 +4890,8 @@ end
 
 end A139440.P15795413849572816684
 
-/-! ## A139440.P6612483679021108529
-
-`record[A085230(A085230(n+4))-A325183(n+1)]`
--/
-
-namespace A139440.P6612483679021108529
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A085230 (A085230 (n + 4)).toNat - A325183 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A139440.P6612483679021108529
-
 /-!
-# A139447: Numbers n such that primorial(n)/2 + 64 is prime.
+# A139447: Numbers k such that primorial(k)/2 + 64 is prime.
 
 The programs for A139447, there is no canonical definition to state claims against.
 -/
@@ -4936,27 +4925,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A139447.P11680068609994622307
-
-/-!
-# A139455: Numbers n such that primorial(n)/2 + 1024 is prime.
-
-The programs for A139455, there is no canonical definition to state claims against.
--/
-
-/-! ## A139455.P11580136912245808723
-
-`A088752(A088766(2*n+1))-A000720(n+1)`
--/
-
-namespace A139455.P11580136912245808723
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A088752 (A088766 (2 * n + 1)).toNat - A000720 (n + 1)
-
-end
-
-end A139455.P11580136912245808723
 
 /-!
 # A139458: Frieze pattern of order 6, with 5 rows, read by diagonals.
@@ -5952,27 +5920,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A139473.P11226859185310241695
-
-/-!
-# A139475: Number of digits in the decimal expansion of A139474(n).
-
-The programs for A139475, there is no canonical definition to state claims against.
--/
-
-/-! ## A139475.P668074640534780340
-
-`A232563(A189076(2*n))-A368748(n+1)`
--/
-
-namespace A139475.P668074640534780340
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A232563 (A189076 (2 * n)).toNat - A368748 (n + 1)
-
-end
-
-end A139475.P668074640534780340
 
 /-!
 # A139476: Positions of squares in the EKG sequence (A064413).
@@ -7745,20 +7692,20 @@ end A139483
 The programs for A139484, there is no canonical definition to state claims against.
 -/
 
-/-! ## A139484.P1744519311198595097
+/-! ## A139484.P10987636332066879815
 
-`A028310(A115981(3*n)+A035205(n+1))`
+`A403151(A045399(n+1))`
 -/
 
-namespace A139484.P1744519311198595097
+namespace A139484.P10987636332066879815
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A028310 (A115981 (3 * n) + A035205 (n + 1)).toNat
+  A403151 (A045399 (n + 1)).toNat
 
 end
 
-end A139484.P1744519311198595097
+end A139484.P10987636332066879815
 
 /-!
 # A139485: a(1)=1. For m >= 0 and 1 <= k <= 2^m, a(2^m +k) = a(k) + Sum_{j=1..2^m} a(j).

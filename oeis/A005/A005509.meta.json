@@ -2,10 +2,14 @@
   "description": "Number of unrooted triangulations with reflection symmetry of a disk with 2 internal nodes and n+3 nodes on the boundary.",
   "id": "A005509",
   "mentions": [
+    "A000108",
+    "A000984",
     "A005500",
+    "A005508",
     "A169809"
   ],
   "tags": [
+    "formulas",
     "nonn"
   ],
   "terms": {

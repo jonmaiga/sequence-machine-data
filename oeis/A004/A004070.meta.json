@@ -1,5 +1,5 @@
 {
-  "description": "Table of Whitney numbers W(n,k) read by antidiagonals, where W(n,k) is maximal number of pieces into which n-space is sliced by k hyperplanes, n >= 0, k >= 0.",
+  "description": "Table of Whitney numbers W(n,k) read by antidiagonals, where W(n,k) is maximum number of pieces into which n-space is sliced by k hyperplanes, n >= 0, k >= 0.",
   "id": "A004070",
   "mentions": [
     "A000012",

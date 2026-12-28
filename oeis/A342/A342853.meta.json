@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of 1324 patterns in a permutation of 1,2,...,n.",
+  "description": "Maximum number of 1324 patterns in a permutation of 1,2,...,n.",
   "id": "A342853",
   "mentions": [
     "A000292",

@@ -1,5 +1,5 @@
 {
-  "description": "a(n) is the minimal determinant of an n X n Toeplitz matrix using the integers 0 to 2*(n - 1).",
+  "description": "a(n) is the minimum determinant of an n X n Toeplitz matrix using the integers 0 to 2*(n - 1).",
   "id": "A358567",
   "mentions": [
     "A350930",

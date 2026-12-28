@@ -1,0 +1,23 @@
+{
+  "description": "Numerators of 6*A402873(n)/((4*n - 1)*(4*n + 1)^2), rational lattice-point approximations to Pi.",
+  "id": "A403746",
+  "mentions": [
+    "A000605",
+    "A000796",
+    "A004018",
+    "A057655",
+    "A402871",
+    "A402873",
+    "A403747"
+  ],
+  "tags": [
+    "formulas",
+    "frac",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 34,
+    "source": "oeis-bfile"
+  }
+}

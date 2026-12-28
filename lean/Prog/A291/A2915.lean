@@ -22,7 +22,6 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C029
@@ -50,6 +49,8 @@ import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C011
 import Seq.B001.C012
+import Seq.B001.C013
+import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C005
@@ -67,6 +68,7 @@ import Seq.B004.C003
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
+import Seq.B005.C003
 import Seq.B006.C001
 import Seq.B007.C001
 import Seq.B008.C000
@@ -95,7 +97,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -4011,28 +4012,6 @@ end A291553.P13749924846100194862
 The programs for A291554, there is no canonical definition to state claims against.
 -/
 
-/-! ## A291554.P10597014856583553877
-
-`∩[A082595(n+1), A139254(n+1)]`
--/
-
-namespace A291554.P10597014856583553877
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A082595 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A139254 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A291554.P10597014856583553877
-
 /-! ## A291554.P8749169502899322290
 
 `filter[A082595(n+3), A189301(#)]`
@@ -4050,6 +4029,28 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A291554.P8749169502899322290
+
+/-! ## A291554.P5058985399794408262
+
+`∩[A082595(n+1), A152013(n+1)]`
+-/
+
+namespace A291554.P5058985399794408262
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A082595 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A152013 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A291554.P5058985399794408262
 
 /-!
 # A291556: Square array A(n,k), n>=0, k>=0, read by antidiagonals: A(n,k) = (n!)^k * Sum_{i=1..n} 1/i^k.
@@ -6956,21 +6957,6 @@ end
 
 end A291590.P17138628994368204548
 
-/-! ## A291590.P13268077294707529225
-
-`A026814(2*(n+1))%A147493(n+5)²`
--/
-
-namespace A291590.P13268077294707529225
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A026814 (2 * (n + 1))) (A147493 (n + 5) ^ 2)
-
-end
-
-end A291590.P13268077294707529225
-
 /-! ## A291590.P12757659352450284404
 
 `A026814(A103517(n)%A320807(n))`
@@ -7000,6 +6986,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A291590.P7385423730372435898
+
+/-! ## A291590.P8036660549833161382
+
+`A394792(A161006(n))`
+-/
+
+namespace A291590.P8036660549833161382
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A394792 (A161006 n).toNat
+
+end
+
+end A291590.P8036660549833161382
 
 /-!
 # A291592: Number of bases for which 2^n-1 is a repdigit with at least 3 digits.

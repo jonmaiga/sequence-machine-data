@@ -1,0 +1,21 @@
+{
+  "description": "Coordination sequence for the atoms of the hexagonal layers of the 6H (ABCACB) stacking of the tetrahedral (diamond-type) network.",
+  "id": "A403066",
+  "mentions": [
+    "A002895",
+    "A008253",
+    "A008264",
+    "A400949",
+    "A403005"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 51,
+    "source": "joeis"
+  }
+}

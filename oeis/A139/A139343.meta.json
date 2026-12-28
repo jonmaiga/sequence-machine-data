@@ -1,17 +1,26 @@
 {
-  "description": "A nonsense sequence.",
+  "description": "Irregular triangle read by rows: T(n, k) (n >= 2, 0 <= k <= 2*n - 1) is the coefficient of x^k in det(S_n - x*I), where S_n is the (2*n - 1) X (2*n - 1) Sylvester matrix of (p(x, n), p(x, n - 1)) and p(x, n) = Sum_{i=0..n} x^i.",
   "id": "A139343",
-  "mentions": [],
+  "mentions": [
+    "A000217",
+    "A002426",
+    "A005449",
+    "A005717",
+    "A027907",
+    "A028387",
+    "A083313",
+    "A139336",
+    "A139344"
+  ],
   "tags": [
     "formulas",
     "less",
     "sign",
-    "tabf",
-    "uned"
+    "tabf"
   ],
   "terms": {
-    "offset": 1,
+    "offset": 2,
     "size": 74,
-    "source": "oeis-entry"
+    "source": "oeis-bfile"
   }
 }

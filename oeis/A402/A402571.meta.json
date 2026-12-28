@@ -1,0 +1,21 @@
+{
+  "description": "Number of distinct words A400826(m), A400826(C(m)), ..., A400826(C^(n-1)(m)) over the numbers m that reach 1 in exactly n steps of the Collatz map C (m -> m/2 if m even, m -> 3m+1 if m odd).",
+  "id": "A402571",
+  "mentions": [
+    "A005186",
+    "A097333",
+    "A127824",
+    "A176014",
+    "A400826",
+    "A401524"
+  ],
+  "tags": [
+    "less",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 53,
+    "source": "oeis-bfile"
+  }
+}

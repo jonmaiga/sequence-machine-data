@@ -25,7 +25,6 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
@@ -37,7 +36,6 @@ import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C036
-import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C041
@@ -46,11 +44,11 @@ import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C048
-import Seq.B000.C050
+import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
-import Seq.B001.C002
 import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
@@ -10243,6 +10241,21 @@ end A215326.P16337139246396756184
 The programs for A215327, there is no canonical definition to state claims against.
 -/
 
+/-! ## A215327.P12233033416257600721
+
+`A179845(A148949(n+1))`
+-/
+
+namespace A215327.P12233033416257600721
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A179845 (A148949 (n + 1)).toNat
+
+end
+
+end A215327.P12233033416257600721
+
 /-! ## A215327.P15881148547933358644
 
 `A003056(A150386(n)+(n+1)²)`
@@ -10374,63 +10387,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A215329.P7942276218000695339
-
-/-!
-# A215333: Smooth necklaces with 7 colors.
-
-The programs for A215333, there is no canonical definition to state claims against.
--/
-
-/-! ## A215333.P17684203124987453090
-
-`A267302(A034691(n))+A068674(n+1)`
--/
-
-namespace A215333.P17684203124987453090
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A267302 (A034691 n).toNat + A068674 (n + 1)
-
-end
-
-end A215333.P17684203124987453090
-
-/-! ## A215333.P4532497126091116808
-
-`A276874(A268687(n)+A005117(n+1))`
--/
-
-namespace A215333.P4532497126091116808
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A276874 (A268687 n + A005117 (n + 1)).toNat
-
-end
-
-end A215333.P4532497126091116808
-
-/-!
-# A215334: Smooth Lyndon words with 7 colors.
-
-The programs for A215334, there is no canonical definition to state claims against.
--/
-
-/-! ## A215334.P12606876906822508472
-
-`A317717(or(A103529(n+1), A165957(n+1)))`
--/
-
-namespace A215334.P12606876906822508472
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A317717 (Int.lor (A103529 (n + 1)) (A165957 (n + 1))).toNat
-
-end
-
-end A215334.P12606876906822508472
 
 /-!
 # A215335: Cyclically smooth Lyndon words with 3 colors.
@@ -14503,6 +14459,66 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A215366.P1461123433794482206
+
+/-! ## A215366.P14772179257648590920
+
+`lcm(A123271(n+2), A333483(n))`
+-/
+
+namespace A215366.P14772179257648590920
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm (A123271 (n + 2)) (A333483 n)
+
+end
+
+end A215366.P14772179257648590920
+
+/-! ## A215366.P3216007585652616555
+
+`and(A333483(n), A387410(n+1))`
+-/
+
+namespace A215366.P3216007585652616555
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A333483 n) (A387410 (n + 1))
+
+end
+
+end A215366.P3216007585652616555
+
+/-! ## A215366.P4957109029100262927
+
+`and(A333483(n), A387415(n+1))`
+-/
+
+namespace A215366.P4957109029100262927
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A333483 n) (A387415 (n + 1))
+
+end
+
+end A215366.P4957109029100262927
+
+/-! ## A215366.P14578136046753723144
+
+`and(A333483(n), A387418(n+1))`
+-/
+
+namespace A215366.P14578136046753723144
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A333483 n) (A387418 (n + 1))
+
+end
+
+end A215366.P14578136046753723144
 
 /-!
 # A215367: Lengths of binary representations of prime Fibonacci numbers.
@@ -21385,19 +21401,19 @@ def P5490274220394825060.Spec : Prop :=
 
 end A215390
 
-/-! ## A215390.P17587815299094240622
+/-! ## A215390.P2754955961121831945
 
-`∩[A143795(n+1), A175787(n+1)]`
+`∩[A143795(n+1), A173135(n+1)]`
 -/
 
-namespace A215390.P17587815299094240622
+namespace A215390.P2754955961121831945
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A143795 (n + 1)
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A175787 (n + 1)
+  A173135 (n + 1)
 
 open Classical in
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
@@ -21405,13 +21421,13 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A215390.P17587815299094240622
+end A215390.P2754955961121831945
 
 namespace A215390
 
-/-- `∩[A143795(n+1), A175787(n+1)]` -/
-def P17587815299094240622.Spec : Prop :=
-  ∀ n, (P17587815299094240622.a n : ℤ) = A215390 (n + 1)
+/-- `∩[A143795(n+1), A173135(n+1)]` -/
+def P2754955961121831945.Spec : Prop :=
+  ∀ n, (P2754955961121831945.a n : ℤ) = A215390 (n + 1)
 
 end A215390
 
@@ -23150,21 +23166,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A215396.P3978445815626479374
-
-/-! ## A215396.P3756274816232201314
-
-`A382913(A383490(n))`
--/
-
-namespace A215396.P3756274816232201314
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A382913 (A383490 n).toNat
-
-end
-
-end A215396.P3756274816232201314
 
 /-!
 # A215397: Number of length n 0..4 arrays connected end-around, with no sequence of L<n elements immediately followed by itself ("periodic squarefree"), and new values introduced in order 0..4.

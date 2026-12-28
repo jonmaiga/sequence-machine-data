@@ -1,0 +1,20 @@
+{
+  "description": "Turns at which the smallest fair die that reproduces the black-ball count in the two-color urn has fewer faces than on the preceding turn.",
+  "id": "A403527",
+  "mentions": [
+    "A003627",
+    "A098777",
+    "A335181",
+    "A403526"
+  ],
+  "tags": [
+    "formulas",
+    "nonn",
+    "unreviewed"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 64,
+    "source": "oeis-bfile"
+  }
+}

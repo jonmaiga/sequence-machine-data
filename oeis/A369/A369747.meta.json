@@ -1,5 +1,5 @@
 {
-  "description": "a(n) = Sum_{p|n, p prime} pi(n/p).",
+  "description": "a(n) = Sum_{p|n, p prime} pi(n/p), where pi(n) is the number of primes <= n, A000720.",
   "id": "A369747",
   "mentions": [
     "A000040",
@@ -17,6 +17,6 @@
   "terms": {
     "offset": 1,
     "size": 81,
-    "source": "joeis"
+    "source": "oeis-bfile"
   }
 }

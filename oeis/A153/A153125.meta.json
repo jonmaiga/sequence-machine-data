@@ -1,5 +1,5 @@
 {
-  "description": "Triangle read by rows: T(n,k) = maximal number of squares that can be covered by a queen on an n X k chessboard, 1<=k<=n.",
+  "description": "Triangle read by rows: T(n,k) = maximum number of squares that can be covered by a queen on an n X k chessboard, 1<=k<=n.",
   "id": "A153125",
   "mentions": [
     "A016861",

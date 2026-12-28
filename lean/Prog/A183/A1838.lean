@@ -26,6 +26,7 @@ import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C025
+import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
@@ -38,11 +39,12 @@ import Seq.B000.C037
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
+import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C047
 import Seq.B000.C050
+import Seq.B000.C051
 import Seq.B001.C000
-import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C005
@@ -77,6 +79,7 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
+import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C017
 import Seq.Opaque.C018
@@ -572,24 +575,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A183813.P11290825545874899864
-
-/-! ## A183813.P438115150695635303
-
-`record[A183819(n+3)/A038279(n)]`
--/
-
-namespace A183813.P438115150695635303
-noncomputable section
-
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A183819 (n + 3) : ℚ) / (A038279 n : ℚ)
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A183813.P438115150695635303
 
 /-! ## A183813.P10192281408500892989
 
@@ -1813,24 +1798,6 @@ end
 
 end A183848.P10568642695806315605
 
-/-! ## A183848.P5105307177037374294
-
-`A183854(∑[n+2]+4)`
--/
-
-namespace A183848.P5105307177037374294
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A183854 (∑ j ∈ Finset.range (n + 1), f1 j + 4)
-
-end
-
-end A183848.P5105307177037374294
-
 /-! ## A183848.P16082338570313043550
 
 `A233883(∑[n+2]+4)+A183839(n+1)`
@@ -1848,6 +1815,24 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A183848.P16082338570313043550
+
+/-! ## A183848.P5105307177037374294
+
+`A183854(∑[n+2]+4)`
+-/
+
+namespace A183848.P5105307177037374294
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 2
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A183854 (∑ j ∈ Finset.range (n + 1), f1 j + 4)
+
+end
+
+end A183848.P5105307177037374294
 
 /-!
 # A183849: Number of (n+1)X5 0..3 arrays with each element of every 2X2 subblock being the sum mod 4 of two others.
@@ -1936,21 +1921,6 @@ end
 
 end A183850.P7183394683105277894
 
-/-! ## A183850.P2410360805095691322
-
-`A183854(A374005(n+1))`
--/
-
-namespace A183850.P2410360805095691322
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A183854 (A374005 (n + 1)).toNat
-
-end
-
-end A183850.P2410360805095691322
-
 /-! ## A183850.P14279636030285649063
 
 `A233883(A374005(n+1))+A183841(n+1)`
@@ -1965,6 +1935,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A183850.P14279636030285649063
+
+/-! ## A183850.P2410360805095691322
+
+`A183854(A374005(n+1))`
+-/
+
+namespace A183850.P2410360805095691322
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A183854 (A374005 (n + 1)).toNat
+
+end
+
+end A183850.P2410360805095691322
 
 /-!
 # A183851: Number of (n+1)X7 0..3 arrays with each element of every 2X2 subblock being the sum mod 4 of two others.

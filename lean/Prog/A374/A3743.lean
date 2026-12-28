@@ -20,13 +20,14 @@ import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
+import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
-import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
+import Seq.B000.C030
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
@@ -34,6 +35,7 @@ import Seq.B000.C036
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
+import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C045
@@ -57,7 +59,6 @@ import Seq.B002.C002
 import Seq.B002.C003
 import Seq.B002.C005
 import Seq.B002.C006
-import Seq.B002.C007
 import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C001
@@ -278,21 +279,6 @@ end
 
 end A374313.P18142519065171509493
 
-/-! ## A374313.P1363180730303640048
-
-`A236966(A384484(n)-A243282(n+1))`
--/
-
-namespace A374313.P1363180730303640048
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A236966 (A384484 n - A243282 (n + 1)).toNat
-
-end
-
-end A374313.P1363180730303640048
-
 /-!
 # A374314: Number of graphs of order n with exactly two Hamiltonian cycles.
 
@@ -335,35 +321,20 @@ end
 
 end A374315.P17274499928735807615
 
-/-! ## A374315.P6451962365112407073
+/-! ## A374315.P11614862199576408112
 
-`A212219(A274975(n))`
+`A241825(A266108(n+1))`
 -/
 
-namespace A374315.P6451962365112407073
+namespace A374315.P11614862199576408112
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A212219 (A274975 n).toNat
+  A241825 (A266108 (n + 1)).toNat
 
 end
 
-end A374315.P6451962365112407073
-
-/-! ## A374315.P7329182302636120828
-
-`A370807(A377053(n))`
--/
-
-namespace A374315.P7329182302636120828
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A370807 (A377053 n).toNat
-
-end
-
-end A374315.P7329182302636120828
+end A374315.P11614862199576408112
 
 /-!
 # A374316: Number of graphs of order n with at least four Hamiltonian cycles.
@@ -540,27 +511,6 @@ end
 end A374318.P17483500135453236943
 
 /-!
-# A374320: Number of partitions of [n] such that the number of blocks of size k is a multiple of k for every k.
-
-The programs for A374320, there is no canonical definition to state claims against.
--/
-
-/-! ## A374320.P5148058070647195931
-
-`A374262(n)%A096511(A067836(n+1))`
--/
-
-namespace A374320.P5148058070647195931
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A374262 n) (A096511 (A067836 (n + 1)).toNat)
-
-end
-
-end A374320.P5148058070647195931
-
-/-!
 # A374321: Number of partitions of [n] such that the number of blocks of size k is zero or equals k for every k.
 
 The programs for A374321, there is no canonical definition to state claims against.
@@ -581,23 +531,8 @@ end
 
 end A374321.P15635099985820252941
 
-/-! ## A374321.P12590920307831392813
-
-`A372579(n)%A096511(A067836(n+1))`
--/
-
-namespace A374321.P12590920307831392813
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A372579 n) (A096511 (A067836 (n + 1)).toNat)
-
-end
-
-end A374321.P12590920307831392813
-
 /-!
-# A374324: The maximal exponent in the prime factorization of the numbers whose maximal exponent in their prime factorization is even.
+# A374324: The maximum exponent in the prime factorization of the numbers whose maximum exponent in their prime factorization is even.
 
 The programs for A374324, the canonical program `A374324.P17751175072152199206` is in `Seq.B004.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A374324 has offset 1).
 
@@ -702,7 +637,7 @@ def P1606709705707172730.Spec : Prop :=
 end A374324
 
 /-!
-# A374325: The maximal exponent in the prime factorization of the numbers whose maximal exponent in their prime factorization is a square.
+# A374325: The maximum exponent in the prime factorization of the numbers whose maximum exponent in their prime factorization is a square.
 
 The programs for A374325, the canonical program `A374325.P10189443371500912035` is in `Seq.B004.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A374325 has offset 1).
 
@@ -916,7 +851,7 @@ def P9619929525562495820.Spec : Prop :=
 end A374325
 
 /-!
-# A374326: The square root of the maximal exponent in the prime factorization of the numbers whose maximal exponent in their prime factorization is a square.
+# A374326: The square root of the maximum exponent in the prime factorization of the numbers whose maximum exponent in their prime factorization is a square.
 
 The programs for A374326, the canonical program `A374326.P8962171448566803801` is in `Seq.B005.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A374326 has offset 1).
 
@@ -1053,29 +988,6 @@ def P17470844744828779929.Spec : Prop :=
 
 end A374326
 
-/-! ## A374326.P14924019616051677071
-
-`A101979(A374325(n+1)^A003989(n+1))`
--/
-
-namespace A374326.P14924019616051677071
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A101979 (SequenceMachineLib.roundAway ((A374325 (n + 1) : ℚ) ^ (A003989 (n + 1) : ℤ))).toNat
-
-end
-
-end A374326.P14924019616051677071
-
-namespace A374326
-
-/-- `A101979(A374325(n+1)^A003989(n+1))` -/
-def P14924019616051677071.Spec : Prop :=
-  ∀ n, P14924019616051677071.a n = A374326 (n + 1)
-
-end A374326
-
 /-! ## A374326.P14212829259692062243
 
 `gcd(A014334(n), A374325(n+1))`
@@ -1122,8 +1034,54 @@ def P16458895474394353530.Spec : Prop :=
 
 end A374326
 
+/-! ## A374326.P9183470249428652216
+
+`and(A136973(n+1), A369936(n+1))`
+-/
+
+namespace A374326.P9183470249428652216
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A136973 (n + 1)) (A369936 (n + 1))
+
+end
+
+end A374326.P9183470249428652216
+
+namespace A374326
+
+/-- `and(A136973(n+1), A369936(n+1))` -/
+def P9183470249428652216.Spec : Prop :=
+  ∀ n, P9183470249428652216.a n = A374326 (n + 1)
+
+end A374326
+
+/-! ## A374326.P884985794210203675
+
+`gcd(A006741(n), A369936(n+1))`
+-/
+
+namespace A374326.P884985794210203675
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A006741 n) (A369936 (n + 1))
+
+end
+
+end A374326.P884985794210203675
+
+namespace A374326
+
+/-- `gcd(A006741(n), A369936(n+1))` -/
+def P884985794210203675.Spec : Prop :=
+  ∀ n, (P884985794210203675.a n : ℤ) = A374326 (n + 1)
+
+end A374326
+
 /-!
-# A374327: The maximal exponent in the prime factorization of the numbers whose maximal exponent in their prime factorization is a power of 2.
+# A374327: The maximum exponent in the prime factorization of the numbers whose maximum exponent in their prime factorization is a power of 2.
 
 The programs for A374327, the canonical program `A374327.P9816410102867330981` is in `Seq.B004.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A374327 has offset 1).
 
@@ -1325,10 +1283,56 @@ def P4418839974553809092.Spec : Prop :=
 
 end A374327
 
-/-!
-# A374328: The base-2 logarithm of the maximal exponent in the prime factorization of the numbers whose maximal exponent in their prime factorization is a power of 2.
+/-! ## A374327.P11195859152261486962
 
-The programs for A374328, the canonical program `A374328.P3444564986248095601` is in `Seq.B003.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A374328 has offset 1).
+`A375359(A354180(n+2))`
+-/
+
+namespace A374327.P11195859152261486962
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A375359 (A354180 (n + 2)).toNat
+
+end
+
+end A374327.P11195859152261486962
+
+namespace A374327
+
+/-- `A375359(A354180(n+2))` -/
+def P11195859152261486962.Spec : Prop :=
+  ∀ n, P11195859152261486962.a n = A374327 (n + 1)
+
+end A374327
+
+/-! ## A374327.P17774153953777527123
+
+`A392276(A367802(n+2))`
+-/
+
+namespace A374327.P17774153953777527123
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A392276 (A367802 (n + 2)).toNat
+
+end
+
+end A374327.P17774153953777527123
+
+namespace A374327
+
+/-- `A392276(A367802(n+2))` -/
+def P17774153953777527123.Spec : Prop :=
+  ∀ n, P17774153953777527123.a n = A374327 (n + 1)
+
+end A374327
+
+/-!
+# A374328: The base-2 logarithm of the maximum exponent in the prime factorization of the numbers whose maximum exponent in their prime factorization is a power of 2.
+
+The programs for A374328, the canonical program `A374328.P3444564986248095601` is in `Seq.B003.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A374328 has offset 1).
 
 The definition of A374328 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1458,7 +1462,7 @@ end A374328
 
 `A003056(filter[A051903(n+1), A209229(#)]-1)`
 
-The canonical program, it is in `Seq.B003.C005`.
+The canonical program, it is in `Seq.B003.C006`.
 -/
 
 namespace A374328
@@ -1493,6 +1497,29 @@ namespace A374328
 /-- `A392281(A369938(n+1))` -/
 def P10029374454625123177.Spec : Prop :=
   ∀ n, P10029374454625123177.a n = A374328 (n + 1)
+
+end A374328
+
+/-! ## A374328.P4099451326669289253
+
+`A386259(A369938(n+1))`
+-/
+
+namespace A374328.P4099451326669289253
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A386259 (A369938 (n + 1)).toNat
+
+end
+
+end A374328.P4099451326669289253
+
+namespace A374328
+
+/-- `A386259(A369938(n+1))` -/
+def P4099451326669289253.Spec : Prop :=
+  ∀ n, P4099451326669289253.a n = A374328 (n + 1)
 
 end A374328
 
@@ -1729,20 +1756,20 @@ end
 
 end A374333.P17486449874452554869
 
-/-! ## A374333.P2170754880543415827
+/-! ## A374333.P5939594122037350434
 
-`A350285(n*A065887(n))`
+`A358525(A148936(n+1))`
 -/
 
-namespace A374333.P2170754880543415827
+namespace A374333.P5939594122037350434
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A350285 ((n : ℤ) * A065887 n).toNat
+  A358525 (A148936 (n + 1)).toNat
 
 end
 
-end A374333.P2170754880543415827
+end A374333.P5939594122037350434
 
 /-!
 # A374336: a(n) is the numerator of x(n) = (2*x(n-1) + c(n)) mod 1, where c(n) = 1/n if n is a power of 3 and 0 otherwise, with x(0) = 0.
@@ -2182,7 +2209,7 @@ end
 end A374339.P8402112567028043330
 
 /-!
-# A374341: a(n) is the maximal determinant of an n X n symmetric Toeplitz matrix having 1 on the main diagonal and all the first n-1 primes off-diagonal.
+# A374341: a(n) is the maximum determinant of an n X n symmetric Toeplitz matrix having 1 on the main diagonal and all the first n-1 primes off-diagonal.
 
 The programs for A374341, there is no canonical definition to state claims against.
 -/
@@ -2203,7 +2230,7 @@ end
 end A374341.P7011088088326233099
 
 /-!
-# A374342: a(n) is the maximal absolute value of the determinant of an n X n symmetric Toeplitz matrix having 1 on the main diagonal and all the first n-1 primes off-diagonal.
+# A374342: a(n) is the maximum absolute value of the determinant of an n X n symmetric Toeplitz matrix having 1 on the main diagonal and all the first n-1 primes off-diagonal.
 
 The programs for A374342, there is no canonical definition to state claims against.
 -/
@@ -2303,27 +2330,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A374344.P2582141111782391416
-
-/-!
-# A374345: a(n) is the maximal permanent of an n X n symmetric Toeplitz matrix having 1 on the main diagonal and all the first n-1 primes off-diagonal.
-
-The programs for A374345, there is no canonical definition to state claims against.
--/
-
-/-! ## A374345.P15101733031878870175
-
-`A171594(A277247(n))`
--/
-
-namespace A374345.P15101733031878870175
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A171594 (A277247 n).toNat
-
-end
-
-end A374345.P15101733031878870175
 
 /-!
 # A374346: E.g.f. A(x) satisfies A(x) = A(x^2)^(1/2) * exp(2*x) with A(0)=1.
@@ -2544,7 +2550,7 @@ end A374348
 /-!
 # A374352: a(n) = [n>1] * a(n-1) + Sum_{d|n} phi(lcm(d,n/d)) where [] is an Iverson bracket.
 
-The programs for A374352, the canonical program `A374352.P3715974137800976504` is in `Seq.B003.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A374352 has offset 1).
+The programs for A374352, the canonical program `A374352.P3715974137800976504` is in `Seq.B003.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A374352 has offset 1).
 
 The definition of A374352 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `a(n-1)+∑{d}[n+1, A000010(lcm(#, (n+1)/#))]` (program `A374352.P3715974137800976504`, by `A374352.P3715974137800976504.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -2553,7 +2559,7 @@ The definition of A374352 is `verified`: the Lean definition is proven equivalen
 
 `a(n-1)+∑{d}[n+1, A000010(lcm(#, (n+1)/#))]` with `a(0)=1`
 
-The canonical program, it is in `Seq.B003.C005`.
+The canonical program, it is in `Seq.B003.C006`.
 -/
 
 namespace A374352
@@ -2756,21 +2762,6 @@ end
 
 end A374354.P15721519046824687871
 
-/-! ## A374354.P684555304509128757
-
-`and(A289971(n)+1, A065033(n))`
--/
-
-namespace A374354.P684555304509128757
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.land (A289971 n + 1) (A065033 n)
-
-end
-
-end A374354.P684555304509128757
-
 /-! ## A374354.P14533460958534384029
 
 `and(∑{e}[A000110(n), #], A046044(2*n+1))`
@@ -2794,7 +2785,7 @@ end A374354.P14533460958534384029
 
 The programs for A374355, the canonical program `A374355.P4537005171977132490` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A374355 has offset 0).
 
-The definition of A374355 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 8192 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A374355 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A374355.P14818315037645328696
@@ -2866,29 +2857,6 @@ def P12480715129252958393.Spec : Prop :=
 
 end A374355
 
-/-! ## A374355.P12064419186018137410
-
-`n-and(n, A377355(n))`
--/
-
-namespace A374355.P12064419186018137410
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n : ℤ) - Int.land (n : ℤ) (A377355 n)
-
-end
-
-end A374355.P12064419186018137410
-
-namespace A374355
-
-/-- `n-and(n, A377355(n))` -/
-def P12064419186018137410.Spec : Prop :=
-  ∀ n, P12064419186018137410.a n = A374355 n
-
-end A374355
-
 /-! ## A374355.P1157481339741461263
 
 `A374356(and(n, 2*n)/2)`
@@ -2909,6 +2877,29 @@ namespace A374355
 /-- `A374356(and(n, 2*n)/2)` -/
 def P1157481339741461263.Spec : Prop :=
   ∀ n, P1157481339741461263.a n = A374355 n
+
+end A374355
+
+/-! ## A374355.P12064419186018137410
+
+`n-and(n, A377355(n))`
+-/
+
+namespace A374355.P12064419186018137410
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (n : ℤ) - Int.land (n : ℤ) (A377355 n)
+
+end
+
+end A374355.P12064419186018137410
+
+namespace A374355
+
+/-- `n-and(n, A377355(n))` -/
+def P12064419186018137410.Spec : Prop :=
+  ∀ n, P12064419186018137410.a n = A374355 n
 
 end A374355
 
@@ -3353,25 +3344,6 @@ The programs for A374362, the canonical program `A374362.P13095679311797135054` 
 The definition of A374362 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A289814, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
 
-/-! ## A374362.P13095679311797135054
-
-`A005836(1+A289814(n))`
-
-The canonical program, it is in `Seq.B001.C014`.
--/
-
-namespace A374362
-
-/-- `A005836(1+A289814(n))` -/
-def P13095679311797135054.Spec : Prop :=
-  ∀ n, P13095679311797135054.a n = A374362 n
-
-theorem P13095679311797135054.correct : P13095679311797135054.Spec := by
-  intro n
-  simp only [A374362]
-
-end A374362
-
 /-! ## A374362.P15798276218174989766
 
 `n-A374363(n)`
@@ -3396,6 +3368,25 @@ def P15798276218174989766.Spec : Prop :=
 /-- Found by the tactic `unfold_references`. -/
 theorem P15798276218174989766.correct : P15798276218174989766.Spec := by
   sequence_tactic Tactics.unfold_references [A374362] [A374362.P15798276218174989766.a, A374362.P13095679311797135054.a] [A005836, A005836.P12367569128854000442.a, A289814, A289814.P11371932108795153936.a, A374363, A374363.P4006744609650702107.a] {features := []}
+
+end A374362
+
+/-! ## A374362.P13095679311797135054
+
+`A005836(1+A289814(n))`
+
+The canonical program, it is in `Seq.B001.C014`.
+-/
+
+namespace A374362
+
+/-- `A005836(1+A289814(n))` -/
+def P13095679311797135054.Spec : Prop :=
+  ∀ n, P13095679311797135054.a n = A374362 n
+
+theorem P13095679311797135054.correct : P13095679311797135054.Spec := by
+  intro n
+  simp only [A374362]
 
 end A374362
 
@@ -3602,6 +3593,29 @@ theorem P12438303831083318143.correct : P12438303831083318143.Spec := by
 
 end A374362
 
+/-! ## A374362.P17382309462160608656
+
+`A060372(n)-A338242(n)`
+-/
+
+namespace A374362.P17382309462160608656
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A060372 n - A338242 n
+
+end
+
+end A374362.P17382309462160608656
+
+namespace A374362
+
+/-- `A060372(n)-A338242(n)` -/
+def P17382309462160608656.Spec : Prop :=
+  ∀ n, P17382309462160608656.a n = A374362 n
+
+end A374362
+
 /-! ## A374362.P14182248590377075875
 
 `A343766(n-A244042(n))`
@@ -3675,29 +3689,6 @@ theorem P1398208404845031662.correct : P1398208404845031662.Spec := by
 
 end A374362
 
-/-! ## A374362.P6201632623166497018
-
-`A244042(A004488(n))`
--/
-
-namespace A374362.P6201632623166497018
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A244042 (A004488 n).toNat
-
-end
-
-end A374362.P6201632623166497018
-
-namespace A374362
-
-/-- `A244042(A004488(n))` -/
-def P6201632623166497018.Spec : Prop :=
-  ∀ n, P6201632623166497018.a n = A374362 n
-
-end A374362
-
 /-! ## A374362.P14835149285335643719
 
 `A060373(A338242(n))`
@@ -3721,26 +3712,26 @@ def P14835149285335643719.Spec : Prop :=
 
 end A374362
 
-/-! ## A374362.P17382309462160608656
+/-! ## A374362.P6201632623166497018
 
-`A060372(n)-A338242(n)`
+`A244042(A004488(n))`
 -/
 
-namespace A374362.P17382309462160608656
+namespace A374362.P6201632623166497018
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A060372 n - A338242 n
+  A244042 (A004488 n).toNat
 
 end
 
-end A374362.P17382309462160608656
+end A374362.P6201632623166497018
 
 namespace A374362
 
-/-- `A060372(n)-A338242(n)` -/
-def P17382309462160608656.Spec : Prop :=
-  ∀ n, P17382309462160608656.a n = A374362 n
+/-- `A244042(A004488(n))` -/
+def P6201632623166497018.Spec : Prop :=
+  ∀ n, P6201632623166497018.a n = A374362 n
 
 end A374362
 
@@ -3990,29 +3981,6 @@ theorem P4537055755089829647.correct : P4537055755089829647.Spec := by
 
 end A374363
 
-/-! ## A374363.P8202604686584630419
-
-`A002264(A004488(n)+n)`
--/
-
-namespace A374363.P8202604686584630419
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A002264 (A004488 n + (n : ℤ)).toNat
-
-end
-
-end A374363.P8202604686584630419
-
-namespace A374363
-
-/-- `A002264(A004488(n)+n)` -/
-def P8202604686584630419.Spec : Prop :=
-  ∀ n, P8202604686584630419.a n = A374363 n
-
-end A374363
-
 /-! ## A374363.P5030086916410180943
 
 `A004488(A244042(n)+n)`
@@ -4033,29 +4001,6 @@ namespace A374363
 /-- `A004488(A244042(n)+n)` -/
 def P5030086916410180943.Spec : Prop :=
   ∀ n, P5030086916410180943.a n = A374363 n
-
-end A374363
-
-/-! ## A374363.P338083789479122493
-
-`A004526(A244042(n)+n)`
--/
-
-namespace A374363.P338083789479122493
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A004526 (A244042 n + (n : ℤ)).toNat
-
-end
-
-end A374363.P338083789479122493
-
-namespace A374363
-
-/-- `A004526(A244042(n)+n)` -/
-def P338083789479122493.Spec : Prop :=
-  ∀ n, P338083789479122493.a n = A374363 n
 
 end A374363
 
@@ -4086,49 +4031,30 @@ theorem P13449721798096728655.correct : P13449721798096728655.Spec := by
 
 end A374363
 
-/-! ## A374363.P4810013197257153305
+/-! ## A374363.P2269449987706877162
 
-`A343766(A244042(n)+n)`
+`A374362(n)+A244042(n)`
 -/
 
-namespace A374363.P4810013197257153305
+namespace A374363.P2269449987706877162
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A343766 (A244042 n + (n : ℤ)).toNat
+  A374362 n + A244042 n
 
 end
 
-end A374363.P4810013197257153305
+end A374363.P2269449987706877162
 
 namespace A374363
 
-/-- `A343766(A244042(n)+n)` -/
-def P4810013197257153305.Spec : Prop :=
-  ∀ n, P4810013197257153305.a n = A374363 n
+/-- `A374362(n)+A244042(n)` -/
+def P2269449987706877162.Spec : Prop :=
+  ∀ n, P2269449987706877162.a n = A374363 n
 
-end A374363
-
-/-! ## A374363.P3822695959047748653
-
-`A374362(A244042(n)+n)`
--/
-
-namespace A374363.P3822695959047748653
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A374362 (A244042 n + (n : ℤ)).toNat
-
-end
-
-end A374363.P3822695959047748653
-
-namespace A374363
-
-/-- `A374362(A244042(n)+n)` -/
-def P3822695959047748653.Spec : Prop :=
-  ∀ n, P3822695959047748653.a n = A374363 n
+/-- Found by the tactic `unfold_references`. -/
+theorem P2269449987706877162.correct : P2269449987706877162.Spec := by
+  sequence_tactic Tactics.unfold_references [A374363] [A374363.P2269449987706877162.a, A374363.P4006744609650702107.a] [A244042, A244042.P9314766524248185345.a, A374362, A374362.P13095679311797135054.a, A005836, A005836.P12367569128854000442.a, A289814, A289814.P11371932108795153936.a] {features := []}
 
 end A374363
 
@@ -4155,26 +4081,26 @@ def P5493032282000560770.Spec : Prop :=
 
 end A374363
 
-/-! ## A374363.P12711624901243330189
+/-! ## A374363.P15968764826696530555
 
-`n-A060373(A338242(n))`
+`A338242(n)-A060373(n)`
 -/
 
-namespace A374363.P12711624901243330189
+namespace A374363.P15968764826696530555
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n : ℤ) - A060373 (A338242 n).toNat
+  A338242 n - A060373 n
 
 end
 
-end A374363.P12711624901243330189
+end A374363.P15968764826696530555
 
 namespace A374363
 
-/-- `n-A060373(A338242(n))` -/
-def P12711624901243330189.Spec : Prop :=
-  ∀ n, P12711624901243330189.a n = A374363 n
+/-- `A338242(n)-A060373(n)` -/
+def P15968764826696530555.Spec : Prop :=
+  ∀ n, P15968764826696530555.a n = A374363 n
 
 end A374363
 
@@ -4321,6 +4247,75 @@ namespace A374363
 /-- `A244042(n)-A117966(A300222(n))` -/
 def P501968077178362469.Spec : Prop :=
   ∀ n, P501968077178362469.a n = A374363 n
+
+end A374363
+
+/-! ## A374363.P12711624901243330189
+
+`n-A060373(A338242(n))`
+-/
+
+namespace A374363.P12711624901243330189
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (n : ℤ) - A060373 (A338242 n).toNat
+
+end
+
+end A374363.P12711624901243330189
+
+namespace A374363
+
+/-- `n-A060373(A338242(n))` -/
+def P12711624901243330189.Spec : Prop :=
+  ∀ n, P12711624901243330189.a n = A374363 n
+
+end A374363
+
+/-! ## A374363.P8202604686584630419
+
+`A002264(A004488(n)+n)`
+-/
+
+namespace A374363.P8202604686584630419
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A002264 (A004488 n + (n : ℤ)).toNat
+
+end
+
+end A374363.P8202604686584630419
+
+namespace A374363
+
+/-- `A002264(A004488(n)+n)` -/
+def P8202604686584630419.Spec : Prop :=
+  ∀ n, P8202604686584630419.a n = A374363 n
+
+end A374363
+
+/-! ## A374363.P338083789479122493
+
+`A004526(A244042(n)+n)`
+-/
+
+namespace A374363.P338083789479122493
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004526 (A244042 n + (n : ℤ)).toNat
+
+end
+
+end A374363.P338083789479122493
+
+namespace A374363
+
+/-- `A004526(A244042(n)+n)` -/
+def P338083789479122493.Spec : Prop :=
+  ∀ n, P338083789479122493.a n = A374363 n
 
 end A374363
 
@@ -5852,21 +5847,6 @@ end
 
 end A374382.P1251488476120423043
 
-/-! ## A374382.P7244176215218566964
-
-`gcd(A007895(A222254(3*n)), A194278(n+1))`
--/
-
-namespace A374382.P7244176215218566964
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (A007895 (A222254 (3 * n)).toNat) (A194278 (n + 1))
-
-end
-
-end A374382.P7244176215218566964
-
 /-! ## A374382.P7954657945006273760
 
 `A001221(A198708(2*(n+2))+A198708(n+1))`
@@ -6480,7 +6460,7 @@ end
 end A374385.P4181894881611682856
 
 /-!
-# A374386: a(n) is the minimal determinant of an n X n symmetric Toeplitz matrix having 0 on the main diagonal and all the first n-1 primes off-diagonal.
+# A374386: a(n) is the minimum determinant of an n X n symmetric Toeplitz matrix having 0 on the main diagonal and all the first n-1 primes off-diagonal.
 
 The programs for A374386, there is no canonical definition to state claims against.
 -/
@@ -6501,7 +6481,7 @@ end
 end A374386.P13952090917169832197
 
 /-!
-# A374387: a(n) is the maximal determinant of an n X n symmetric Toeplitz matrix having 0 on the main diagonal and all the first n-1 primes off-diagonal.
+# A374387: a(n) is the maximum determinant of an n X n symmetric Toeplitz matrix having 0 on the main diagonal and all the first n-1 primes off-diagonal.
 
 The programs for A374387, there is no canonical definition to state claims against.
 -/
@@ -6522,7 +6502,7 @@ end
 end A374387.P4006769434973121630
 
 /-!
-# A374388: a(n) is the maximal absolute value of the determinant of an n X n symmetric Toeplitz matrix having 0 on the main diagonal and all the first n-1 primes off-diagonal.
+# A374388: a(n) is the maximum absolute value of the determinant of an n X n symmetric Toeplitz matrix having 0 on the main diagonal and all the first n-1 primes off-diagonal.
 
 The programs for A374388, there is no canonical definition to state claims against.
 -/
@@ -6543,7 +6523,7 @@ end
 end A374388.P15112390683801717590
 
 /-!
-# A374390: a(n) is the maximal permanent of an n X n symmetric Toeplitz matrix having 0 on the main diagonal and all the first n-1 primes off-diagonal.
+# A374390: a(n) is the maximum permanent of an n X n symmetric Toeplitz matrix having 0 on the main diagonal and all the first n-1 primes off-diagonal.
 
 The programs for A374390, there is no canonical definition to state claims against.
 -/

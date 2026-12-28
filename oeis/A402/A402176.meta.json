@@ -1,0 +1,22 @@
+{
+  "description": "a(n) is the number of ways to write m = A025487(A402175(n)) as a quotient in which every divisor d > 1 of m occurs exactly once as a factor of the numerator or denominator.",
+  "id": "A402176",
+  "mentions": [
+    "A000005",
+    "A000984",
+    "A001700",
+    "A025487",
+    "A042948",
+    "A394723",
+    "A402175"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 30,
+    "source": "oeis-bfile"
+  }
+}

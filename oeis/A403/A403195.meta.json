@@ -1,0 +1,26 @@
+{
+  "description": "Number of nonisomorphic disconnected simple graphs G such that G is word-representable by a word of length n.",
+  "id": "A403195",
+  "mentions": [
+    "A000110",
+    "A001349",
+    "A123448",
+    "A290814",
+    "A319489",
+    "A319490",
+    "A403132",
+    "A403194",
+    "A403196"
+  ],
+  "tags": [
+    "formulas",
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 15,
+    "source": "oeis-entry"
+  }
+}

@@ -20,10 +20,8 @@ import Seq.B000.C027
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C036
-import Seq.B000.C037
 import Seq.B000.C038
-import Seq.B000.C042
-import Seq.B000.C046
+import Seq.B000.C043
 import Seq.B000.C047
 import Seq.B001.C000
 import Seq.B001.C001
@@ -166,21 +164,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A013407.P15728791667878224818
-
-/-! ## A013407.P424629307427515256
-
-`A013494(n)*A122188(ceil(2^(n-1)))`
--/
-
-namespace A013407.P424629307427515256
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A013494 n * A122188 ⌈(2 : ℚ) ^ ((n : ℤ) - 1 : ℤ)⌉.toNat
-
-end
-
-end A013407.P424629307427515256
 
 /-!
 # A013408: arcsin(arcsin(x)-arctan(x))=3/3!*x^3-15/5!*x^5+945/7!*x^7-21735/9!*x^9...
@@ -1185,21 +1168,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A013440.P12880987712163104289
-
-/-! ## A013440.P3832744771335216664
-
-`A013496(n)*A122188(ceil(2^(n-1)))`
--/
-
-namespace A013440.P3832744771335216664
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A013496 n * A122188 ⌈(2 : ℚ) ^ ((n : ℤ) - 1 : ℤ)⌉.toNat
-
-end
-
-end A013440.P3832744771335216664
 
 /-! ## A013440.P2056648385437124164
 
@@ -2335,20 +2303,20 @@ end A013483.P16144211077427887591
 The programs for A013487, there is no canonical definition to state claims against.
 -/
 
-/-! ## A013487.P17753378237383123077
+/-! ## A013487.P8267223326731325304
 
-`A143507(3^n-n!)`
+`A137335(A027220(n))`
 -/
 
-namespace A013487.P17753378237383123077
+namespace A013487.P8267223326731325304
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A143507 (3 ^ n - Nat.factorial n)
+  A137335 (A027220 n).toNat
 
 end
 
-end A013487.P17753378237383123077
+end A013487.P8267223326731325304
 
 /-!
 # A013488: Expansion of e.g.f.: exp(sinh(x)-log(x+1))=1+1/2!*x^2-1/3!*x^3+9/4!*x^4-33/5!*x^5...
@@ -2850,7 +2818,7 @@ end A013496.P5658924320255883731
 
 The programs for A013498, the canonical program `A013498.P10703321779851996206` is in `Seq.B003.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A013498 has offset 1).
 
-The definition of A013498 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 102 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A013498 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 142 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A013498.P10717235681027644460

@@ -2,6 +2,8 @@
   "description": "Number of integer partitions of n whose LCM is greater than n.",
   "id": "A327779",
   "mentions": [
+    "A000041",
+    "A002321",
     "A018818",
     "A067538",
     "A074761",
@@ -14,11 +16,12 @@
     "A327784"
   ],
   "tags": [
+    "formulas",
     "nonn"
   ],
   "terms": {
     "offset": 0,
     "size": 50,
-    "source": "oeis-entry"
+    "source": "oeis-bfile"
   }
 }

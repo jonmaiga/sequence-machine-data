@@ -16,9 +16,9 @@ import Seq.B000.C017
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
+import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C025
-import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C031
@@ -41,6 +41,7 @@ import Seq.B003.C001
 import Seq.B004.C000
 import Seq.B005.C000
 import Seq.B009.C000
+import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -56,7 +57,6 @@ import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
-import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
@@ -211,21 +211,6 @@ end
 
 end A201912.P7163031379310515781
 
-/-! ## A201912.P12463003006502229084
-
-`and(A133960(A166285(n)), A201908(n+1))`
--/
-
-namespace A201912.P12463003006502229084
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.land (A133960 (A166285 n).toNat) (A201908 (n + 1))
-
-end
-
-end A201912.P12463003006502229084
-
 /-! ## A201912.P9792245621939520472
 
 `A201908(n+1)-A051584(A172982(n+1))`
@@ -312,6 +297,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A201914.P4562936000412031145
+
+/-! ## A201914.P2416295404593797263
+
+`A000015(A331217(n))`
+-/
+
+namespace A201914.P2416295404593797263
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000015 (A331217 n).toNat
+
+end
+
+end A201914.P2416295404593797263
 
 /-!
 # A201918: Automorphic numbers: n^2 ends with n in base 12 (written in base 10).
@@ -730,21 +730,6 @@ end A201948.P16538583083911223428
 
 The programs for A201949, there is no canonical definition to state claims against.
 -/
-
-/-! ## A201949.P3516861752381143874
-
-`or(A026584(n+1), A332006(A296804(n+1)))`
--/
-
-namespace A201949.P3516861752381143874
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (A026584 (n + 1)) (A332006 (A296804 (n + 1)).toNat)
-
-end
-
-end A201949.P3516861752381143874
 
 /-! ## A201949.P9255909626712008548
 
@@ -1881,21 +1866,6 @@ end
 
 end A201969.P7571773840104783660
 
-/-! ## A201969.P15505317386955766895
-
-`A356940(A018168(n))`
--/
-
-namespace A201969.P15505317386955766895
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A356940 (A018168 n).toNat
-
-end
-
-end A201969.P15505317386955766895
-
 /-! ## A201969.P4463277845985887250
 
 `A139457(A000085(n))+A003430(n)`
@@ -2362,21 +2332,6 @@ end A201980.P11143923112385342640
 
 The programs for A201981, there is no canonical definition to state claims against.
 -/
-
-/-! ## A201981.P5769716665908243782
-
-`A201975(A077028(n)%A202009(3*(n+1)))`
--/
-
-namespace A201981.P5769716665908243782
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A201975 (Int.tmod (A077028 n) (A202009 (3 * (n + 1)))).toNat
-
-end
-
-end A201981.P5769716665908243782
 
 /-! ## A201981.P9770424181434504855
 
@@ -2885,54 +2840,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A201996.P14479434369274217631
-
-/-!
-# A201997: a(n) is the decimal value of the binary vector used to select terms of A075058 whose sum is n.
-
-The programs for A201997, there is no canonical definition to state claims against.
--/
-
-/-! ## A201997.P13756786083608546343
-
-`lt[A084938(A001358(n+5)), A256323(n+1)]`
--/
-
-namespace A201997.P13756786083608546343
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A084938 (A001358 (n + 5)).toNat
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A256323 (n + 1)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
-
-end
-
-end A201997.P13756786083608546343
-
-/-! ## A201997.P10159172167570045402
-
-`lt[A293606(A262956(n+1)), A162797(n+5)]`
--/
-
-namespace A201997.P10159172167570045402
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A293606 (A262956 (n + 1)).toNat
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A162797 (n + 5)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
-
-end
-
-end A201997.P10159172167570045402
 
 /-!
 # A201999: Number of -1..1 circular arrays x(0..n+1) of n+2 elements with zero sums of x(i) and x(i)*x((i+1) mod (n+2)).

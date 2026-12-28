@@ -2,6 +2,7 @@
   "description": "Number of words, either empty or beginning with the first letter of the n-ary alphabet, where each letter of the alphabet occurs 3 times and letters of neighboring word positions are equal or neighbors in the alphabet.",
   "id": "A208674",
   "mentions": [
+    "A011655",
     "A208673"
   ],
   "tags": [
@@ -12,7 +13,7 @@
   ],
   "terms": {
     "offset": 0,
-    "size": 26,
+    "size": 27,
     "source": "oeis-bfile"
   }
 }

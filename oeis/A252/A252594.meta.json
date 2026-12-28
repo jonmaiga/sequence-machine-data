@@ -1,5 +1,5 @@
 {
-  "description": "Records in A072994.",
+  "description": "Numbers m such that the number of integers x with 1 <= x < m and x^m == 1 (mod m) is greater than for every smaller positive integer m.",
   "id": "A252594",
   "mentions": [
     "A072994"
@@ -9,7 +9,7 @@
   ],
   "terms": {
     "offset": 1,
-    "size": 51,
-    "source": "oeis-bfile"
+    "size": 52,
+    "source": "joeis"
   }
 }

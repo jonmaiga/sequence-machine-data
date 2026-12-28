@@ -1,5 +1,5 @@
 {
-  "description": "Numbers k in A276156 (sums of distinct primorial numbers) where the maximal exponent in the prime factorization of k attains a novel value.",
+  "description": "Numbers k in A276156 (sums of distinct primorial numbers) where the maximum exponent in the prime factorization of k attains a novel value.",
   "id": "A369649",
   "mentions": [
     "A007088",

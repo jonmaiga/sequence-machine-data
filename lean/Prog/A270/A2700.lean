@@ -12,8 +12,9 @@ import Seq.B000.C008
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
+import Seq.B000.C013
 import Seq.B000.C015
-import Seq.B000.C016
+import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
@@ -21,20 +22,20 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
-import Seq.B000.C032
+import Seq.B000.C033
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
+import Seq.B000.C044
 import Seq.B000.C046
 import Seq.B000.C050
-import Seq.B000.C052
+import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -47,6 +48,7 @@ import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -65,6 +67,7 @@ import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B006.C002
+import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B009.C000
 import Seq.Opaque.C000
@@ -89,7 +92,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -140,24 +142,6 @@ end
 
 end A270000.P4228954765844629094
 
-/-! ## A270000.P11386419047232073409
-
-`∏{e}[A325249(A092968(2*(n+2)))+1, #]`
--/
-
-namespace A270000.P11386419047232073409
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A325249 (A092968 (2 * (n + 2))).toNat + 1
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∏ p ∈ Nat.primeFactors (f1 n).natAbs, Nat.factorization (f1 n).natAbs p
-
-end
-
-end A270000.P11386419047232073409
-
 /-! ## A270000.P12912625464445920246
 
 `A146290(A138259(n+2))`
@@ -187,6 +171,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A270000.P13736452426972030373
+
+/-! ## A270000.P9237688131126582421
+
+`A132068(A031488(n+1))`
+-/
+
+namespace A270000.P9237688131126582421
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A132068 (A031488 (n + 1)).toNat
+
+end
+
+end A270000.P9237688131126582421
 
 /-!
 # A270002: Denominators of r-Egyptian fraction expansion for e - 2, where r = (1,1/2,1/3,1/4,...)
@@ -4713,21 +4712,6 @@ end
 
 end A270028.P10336256007142514079
 
-/-! ## A270028.P7345605788498504149
-
-`A216194(A007494(n+1))%(n-A320922(n+2))`
--/
-
-namespace A270028.P7345605788498504149
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A216194 (A007494 (n + 1)).toNat) ((n : ℤ) - A320922 (n + 2))
-
-end
-
-end A270028.P7345605788498504149
-
 /-! ## A270028.P11456643238185653092
 
 `A216194(A007494(n+1))+A087024(n+1)%2`
@@ -4757,21 +4741,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A270028.P3600316903227246378
-
-/-! ## A270028.P13891690885611870613
-
-`A216194(A007494(n+1))+n*A335462(2*n+3)`
--/
-
-namespace A270028.P13891690885611870613
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A216194 (A007494 (n + 1)).toNat + (n : ℤ) * A335462 (2 * n + 3)
-
-end
-
-end A270028.P13891690885611870613
 
 /-!
 # A270036: a(n) is the smallest b for which the base-b representation of n contains a digit greater than 9.
@@ -5091,21 +5060,6 @@ end
 
 end A270048.P11931813852879072767
 
-/-! ## A270048.P46968156016998434
-
-`A064223(A179865(n+1))%A125809(n)`
--/
-
-namespace A270048.P46968156016998434
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A064223 (A179865 (n + 1)).toNat) (A125809 n)
-
-end
-
-end A270048.P46968156016998434
-
 /-! ## A270048.P7369072370263457308
 
 `∑[n*A343265(A343265(3*(n+1)))]`
@@ -5144,6 +5098,24 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A270048.P8609800810998056923
+
+/-! ## A270048.P16615944965799929463
+
+`∑[n*A232550((n+1)²)]`
+-/
+
+namespace A270048.P16615944965799929463
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (n : ℤ) * A232550 ((n + 1) ^ 2)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A270048.P16615944965799929463
 
 /-!
 # A270049: Number of 123 avoiding set partitions of [n].
@@ -8299,6 +8271,21 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A270083.P9379419628194627706
+
+/-! ## A270083.P3125186507778353477
+
+`A286333(A077342(n+1))`
+-/
+
+namespace A270083.P3125186507778353477
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A286333 (A077342 (n + 1)).toNat
+
+end
+
+end A270083.P3125186507778353477
 
 /-!
 # A270084: Number of active (ON, black) cells at stage 2^n-1 of the two-dimensional cellular automaton defined by "Rule 65", based on the 5-celled von Neumann neighborhood.

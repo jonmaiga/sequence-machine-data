@@ -17,10 +17,9 @@ import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C017
-import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
-import Seq.B000.C021
+import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
@@ -35,13 +34,14 @@ import Seq.B000.C035
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
-import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
+import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
+import Seq.B000.C048
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -54,9 +54,9 @@ import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C013
 import Seq.B001.C014
+import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
-import Seq.B002.C002
 import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C005
@@ -95,6 +95,7 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
+import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -105,6 +106,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.unfold_references
@@ -3105,6 +3107,21 @@ end
 
 end A205722.P14765675684914503929
 
+/-! ## A205722.P15076960796406459053
+
+`A173135(A205720(n+1)-2)`
+-/
+
+namespace A205722.P15076960796406459053
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A173135 (A205720 (n + 1) - 2).toNat
+
+end
+
+end A205722.P15076960796406459053
+
 /-! ## A205722.P448728007303296247
 
 `A205724(n+1)+A205723(n+1)`
@@ -3164,21 +3181,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A205722.P9291471511862568447
-
-/-! ## A205722.P15076960796406459053
-
-`A173135(A205720(n+1)-2)`
--/
-
-namespace A205722.P15076960796406459053
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A173135 (A205720 (n + 1) - 2).toNat
-
-end
-
-end A205722.P15076960796406459053
 
 /-!
 # A205723: Prime(A205721(n)), the n-th number s(j) such that 10 divides s(k)-s(j), where the pairs (k,j) are given by A205720 and A205721.
@@ -4257,6 +4259,21 @@ end
 
 end A205727.P6017059868022884684
 
+/-! ## A205727.P16731144909208346186
+
+`A302642(A286264(n+1))`
+-/
+
+namespace A205727.P16731144909208346186
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A302642 (A286264 (n + 1)).toNat
+
+end
+
+end A205727.P16731144909208346186
+
 /-! ## A205727.P18010231311357197580
 
 `A205726(1+n)-∑[A105149(n)]`
@@ -4395,26 +4412,26 @@ end
 
 end A205727.P2762823828499290149
 
-/-! ## A205727.P1114607393323519911
-
-`A205726(n+1)-A000720(A080476(n+1))`
--/
-
-namespace A205727.P1114607393323519911
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A205726 (n + 1) - A000720 (A080476 (n + 1)).toNat
-
-end
-
-end A205727.P1114607393323519911
-
 /-!
 # A205728: Number of odd, nonsquare semiprimes <= n^2.
 
 The programs for A205728, there is no canonical definition to state claims against.
 -/
+
+/-! ## A205728.P9146900915720513616
+
+`A146167((n+1)²)`
+-/
+
+namespace A205728.P9146900915720513616
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A146167 ((n + 1) ^ 2)
+
+end
+
+end A205728.P9146900915720513616
 
 /-! ## A205728.P15356033930483067097
 
@@ -6850,21 +6867,6 @@ end
 
 end A205779.P10334576974535987474
 
-/-! ## A205779.P11662978610808285325
-
-`gcd(A001222(A111981(n+1)), A129151(2*n))`
--/
-
-namespace A205779.P11662978610808285325
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (A001222 (A111981 (n + 1)).toNat) (A129151 (2 * n))
-
-end
-
-end A205779.P11662978610808285325
-
 /-! ## A205779.P15508434123104248082
 
 `A001222(or(A196527(n+1), A196570(n+1)))`
@@ -6879,6 +6881,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A205779.P15508434123104248082
+
+/-! ## A205779.P16846772410732084303
+
+`A230447(A105658(n+1))`
+-/
+
+namespace A205779.P16846772410732084303
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A230447 (A105658 (n + 1)).toNat
+
+end
+
+end A205779.P16846772410732084303
 
 /-!
 # A205780: Least positive integer k such that n divides C(k)-C(j) for some j in [1,k-1], where C=A007598 (squared Fibonacci numbers).
@@ -7033,20 +7050,20 @@ end
 
 end A205781.P16320597838269025554
 
-/-! ## A205781.P18209118054257060796
+/-! ## A205781.P1671245609027923538
 
-`A182937(A083253(n))`
+`A397692(A001522(n))`
 -/
 
-namespace A205781.P18209118054257060796
+namespace A205781.P1671245609027923538
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A182937 (A083253 n).toNat
+  A397692 (A001522 n).toNat
 
 end
 
-end A205781.P18209118054257060796
+end A205781.P1671245609027923538
 
 /-!
 # A205782: Least positive integer k such that n divides C(k)-C(j) for some j in [1,k-1], where C=A205824.
@@ -7083,21 +7100,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A205782.P12851408717827518245
-
-/-! ## A205782.P12482671311396969732
-
-`A321650(A135899(n))+A205784(n+1)`
--/
-
-namespace A205782.P12482671311396969732
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A321650 (A135899 n).toNat + A205784 (n + 1)
-
-end
-
-end A205782.P12482671311396969732
 
 /-! ## A205782.P2495772729643619890
 
@@ -7426,21 +7428,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A205784.P17965821365628482570
-
-/-! ## A205784.P4304156822867627863
-
-`A205782(n+1)-A321650(A135899(n))`
--/
-
-namespace A205784.P4304156822867627863
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A205782 (n + 1) - A321650 (A135899 n).toNat
-
-end
-
-end A205784.P4304156822867627863
 
 /-! ## A205784.P14741418382586970362
 
@@ -8038,7 +8025,7 @@ end
 end A205794.P12043543576803247052
 
 /-!
-# A205796: Numbers n such that 4*17^n - 1 is prime.
+# A205796: Numbers k such that 4*17^k - 1 is prime.
 
 The programs for A205796, there is no canonical definition to state claims against.
 -/

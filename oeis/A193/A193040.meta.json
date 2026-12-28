@@ -1,5 +1,5 @@
 {
-  "description": "G.f. A(x) satisfies: 1 = Sum_{n>=0} x^n*A(-x)^A131507(n), where A131507 is defined as \"2*n+1 appears n times.\".",
+  "description": "G.f. A(x) satisfies: 1 = Sum_{n>=0} x^n*A(-x)^A131507(n), where A131507 is defined as \"2*n+1 appears n+1 times.\".",
   "id": "A193040",
   "mentions": [
     "A131507",
@@ -15,6 +15,6 @@
   "terms": {
     "offset": 0,
     "size": 25,
-    "source": "oeis-entry"
+    "source": "joeis"
   }
 }

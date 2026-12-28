@@ -1,14 +1,20 @@
 {
   "description": "Number of even isodual (but not self-dual) binary codes of length 2n.",
   "id": "A110861",
-  "mentions": [],
+  "mentions": [
+    "A003179",
+    "A110859",
+    "A110860"
+  ],
   "tags": [
+    "formulas",
+    "hard",
     "more",
     "nonn"
   ],
   "terms": {
     "offset": 1,
-    "size": 8,
+    "size": 10,
     "source": "oeis-entry"
   }
 }

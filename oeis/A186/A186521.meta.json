@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n>0 such that (7*10^(n+2)+666)*10^n+7 is prime.",
+  "description": "Numbers k>0 such that (7*10^(k+2)+666)*10^k+7 is prime.",
   "id": "A186521",
   "mentions": [
     "A046720",
@@ -12,7 +12,7 @@
   ],
   "terms": {
     "offset": 1,
-    "size": 12,
+    "size": 13,
     "source": "oeis-entry"
   }
 }

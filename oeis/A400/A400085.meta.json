@@ -1,0 +1,16 @@
+{
+  "description": "Numbers that are the area + perimeter of a primitive Pythagorean triple and the area - perimeter of another primitive Pythagorean triple.",
+  "id": "A400085",
+  "mentions": [
+    "A105521",
+    "A400094"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 30,
+    "source": "joeis"
+  }
+}

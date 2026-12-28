@@ -1,9 +1,12 @@
 {
   "description": "Decimal expansion of log_3 (17).",
   "id": "A154848",
-  "mentions": [],
+  "mentions": [
+    "A153020"
+  ],
   "tags": [
     "cons",
+    "formulas",
     "nonn"
   ],
   "terms": {

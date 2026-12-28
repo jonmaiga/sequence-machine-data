@@ -1,0 +1,23 @@
+{
+  "description": "Primes p such that every trajectory of T(x) = (x^2*(x^2 - 3)^2 - 2)^2 in GF(p) eventually reaches the critical boundary value 4.",
+  "id": "A402935",
+  "mentions": [
+    "A399326",
+    "A400024",
+    "A400025",
+    "A400026",
+    "A401173",
+    "A402659"
+  ],
+  "tags": [
+    "formulas",
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 19,
+    "source": "oeis-entry"
+  }
+}

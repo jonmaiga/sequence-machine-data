@@ -1,5 +1,5 @@
 {
-  "description": "Maximal exponent in prime factorization of 3-smooth numbers.",
+  "description": "Maximum exponent in prime factorization of 3-smooth numbers.",
   "id": "A086415",
   "mentions": [
     "A003586",

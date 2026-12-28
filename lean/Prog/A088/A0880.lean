@@ -21,7 +21,6 @@ import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
-import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
@@ -31,9 +30,7 @@ import Seq.B000.C031
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
-import Seq.B000.C037
 import Seq.B000.C038
-import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
@@ -51,7 +48,6 @@ import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
-import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C013
@@ -71,9 +67,10 @@ import Seq.B003.C004
 import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C001
-import Seq.B004.C002
+import Seq.B004.C003
 import Seq.B005.C000
 import Seq.B006.C000
+import Seq.B006.C001
 import Seq.B007.C000
 import Seq.B008.C000
 import Seq.B009.C000
@@ -6897,6 +6894,29 @@ theorem P4153557107169901387.correct : P4153557107169901387.Spec := by
 
 end A088037
 
+/-! ## A088037.P17700003653418419457
+
+`xor(A164094(n), A403481(n))`
+-/
+
+namespace A088037.P17700003653418419457
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.xor (A164094 n) (A403481 n)
+
+end
+
+end A088037.P17700003653418419457
+
+namespace A088037
+
+/-- `xor(A164094(n), A403481(n))` -/
+def P17700003653418419457.Spec : Prop :=
+  ∀ n, P17700003653418419457.a n = A088037 (n + 1)
+
+end A088037
+
 /-! ## A088037.P11001802840355078446
 
 `xor(A171663(2*n+1), A296965(2*n))-A296965(2*n+1)`
@@ -8349,47 +8369,56 @@ end
 
 end A088047.P17141722789803914521
 
-/-! ## A088047.P18264911834084950894
+/-! ## A088047.P9649608516858659350
 
-`A109258(A000040(n+1))`
+`A085308(A109257(n+1))`
 -/
 
-namespace A088047.P18264911834084950894
+namespace A088047.P9649608516858659350
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A109258 (A000040 (n + 1)).toNat
+  A085308 (A109257 (n + 1)).toNat
 
 end
 
-end A088047.P18264911834084950894
+end A088047.P9649608516858659350
+
+/-! ## A088047.P1096193634879087019
+
+`lcm(A109257(n+1), A123271(n+2))`
+-/
+
+namespace A088047.P1096193634879087019
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm (A109257 (n + 1)) (A123271 (n + 2))
+
+end
+
+end A088047.P1096193634879087019
+
+/-! ## A088047.P18057689717747786322
+
+`A084318(A109257(n+1))`
+-/
+
+namespace A088047.P18057689717747786322
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A084318 (A109257 (n + 1)).toNat
+
+end
+
+end A088047.P18057689717747786322
 
 /-!
 # A088048: Let S(k) be the set of absolute differences of pairs of primes <= k. a(n) is the least k such that S(k) contains all residues mod prime(n).
 
 The programs for A088048, there is no canonical definition to state claims against.
 -/
-
-/-! ## A088048.P15256694575744203813
-
-`A151800(eq[A070080(n+3), A197366(n+1)])`
--/
-
-namespace A088048.P15256694575744203813
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A070080 (n + 3)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A197366 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A151800 (SequenceMachineLib.nth (fun j => f1 j = f2 j) n)
-
-end
-
-end A088048.P15256694575744203813
 
 /-! ## A088048.P3083011458437305094
 
@@ -8890,6 +8919,24 @@ end
 
 end A088054.P4389510973826977847
 
+/-! ## A088054.P1869652082130944539
+
+`filter[A387616(n+1), A010051(#)]`
+-/
+
+namespace A088054.P1869652082130944539
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A387616 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => A010051 (f1 j).toNat = 1) n)
+
+end
+
+end A088054.P1869652082130944539
+
 /-!
 # A088055: a(n) = n!*n^n - ((n^(n+1)-1)/(n-1) - 1) for n>1 with a(1)=0.
 
@@ -9182,6 +9229,28 @@ end
 
 end A088068.P13436349943315007107
 
+/-! ## A088068.P322510708434992424
+
+`∩[A138326(n+1), A378629(n+1)]`
+-/
+
+namespace A088068.P322510708434992424
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A138326 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A378629 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A088068.P322510708434992424
+
 /-! ## A088068.P2952548555228485907
 
 `∩[A363284(n+1), A378629(n+1)]`
@@ -9409,28 +9478,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A088068.P14315185060135252677
-
-/-! ## A088068.P12300307905638959148
-
-`∩[A228012(n+2), A378629(n+1)]`
--/
-
-namespace A088068.P12300307905638959148
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A228012 (n + 2)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A378629 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A088068.P12300307905638959148
 
 /-!
 # A088070: Numbers sandwiched between two numbers having the same number of prime divisors.
@@ -9703,6 +9750,24 @@ end
 
 end A088071.P80287975913060132
 
+/-! ## A088071.P4566715300581336640
+
+`fp[A113609(n+1)-1]+2`
+-/
+
+namespace A088071.P4566715300581336640
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A113609 (n + 1) - 1
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => (n : ℤ) < f1 j) 0 + 2
+
+end
+
+end A088071.P4566715300581336640
+
 /-! ## A088071.P18406029446415995434
 
 `A020725(A120431(n+2))`
@@ -9833,28 +9898,6 @@ end
 
 end A088071.P6589322313328364954
 
-/-! ## A088071.P4495992543670844014
-
-`∪[A014574(n+1), A088072(n+1)]`
--/
-
-namespace A088071.P4495992543670844014
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A014574 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A088072 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A088071.P4495992543670844014
-
 /-!
 # A088072: Numbers sandwiched between two numbers having only one prime divisor (at least) one of which is composite.
 
@@ -9927,6 +9970,28 @@ end
 
 end A088072.P15851114225739494250
 
+/-! ## A088072.P10290835547576275461
+
+`∩[A120432(n+1), A167707(n+1)]`
+-/
+
+namespace A088072.P10290835547576275461
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A120432 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A167707 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A088072.P10290835547576275461
+
 /-! ## A088072.P1966781903279351942
 
 `∩[A100318(n+1), A120432(n+1)]`
@@ -9948,28 +10013,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A088072.P1966781903279351942
-
-/-! ## A088072.P295502447651396067
-
-`∩[A080262(n+1), A020725(A120431(n+1))]`
--/
-
-namespace A088072.P295502447651396067
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A080262 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A020725 (A120431 (n + 1)).toNat
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A088072.P295502447651396067
 
 /-!
 # A088075: Smallest number sandwiched between two numbers having exactly n prime divisors.

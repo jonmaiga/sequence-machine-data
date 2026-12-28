@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of points that can be placed on a triangular grid of side n so that no three points are collinear.",
+  "description": "Maximum number of points that can be placed on a triangular grid of side n so that no three points are collinear.",
   "id": "A234349",
   "mentions": [
     "A007401",

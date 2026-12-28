@@ -1,0 +1,19 @@
+{
+  "description": "Numbers which are not divisible by 3 with a record number of divisors.",
+  "id": "A403123",
+  "mentions": [
+    "A000005",
+    "A001651",
+    "A002182",
+    "A038502",
+    "A053624"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 39,
+    "source": "oeis-bfile"
+  }
+}

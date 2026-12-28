@@ -12,7 +12,7 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C014
 import Seq.B000.C016
-import Seq.B000.C020
+import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C028
@@ -38,11 +38,11 @@ import Seq.B007.C000
 import Seq.B008.C000
 import Seq.B009.C000
 import Seq.B010.C000
+import Seq.B011.C000
 import Seq.Opaque.C001
-import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C015
-import Seq.Opaque.C021
+import Seq.Opaque.C020
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.window7_closers_references
 import Tactics.common_recurrence
@@ -2438,29 +2438,6 @@ namespace A025912
 /-- `A025909(n+1)+A025909(n)-A025908(n+1)` -/
 def P36905649138945823.Spec : Prop :=
   ∀ n, P36905649138945823.a n = A025912 n
-
-end A025912
-
-/-! ## A025912.P6627142362068778720
-
-`A025925(A037475(n)%A061949(n+1))`
--/
-
-namespace A025912.P6627142362068778720
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A025925 (Int.tmod (A037475 n) (A061949 (n + 1))).toNat
-
-end
-
-end A025912.P6627142362068778720
-
-namespace A025912
-
-/-- `A025925(A037475(n)%A061949(n+1))` -/
-def P6627142362068778720.Spec : Prop :=
-  ∀ n, P6627142362068778720.a n = A025912 n
 
 end A025912
 

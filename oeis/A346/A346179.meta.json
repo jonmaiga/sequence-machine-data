@@ -2,10 +2,12 @@
   "description": "Number of nonisomorphic vertex-transitive tournaments of order 2n-1.",
   "id": "A346179",
   "mentions": [
+    "A000016",
     "A049288",
     "A060747"
   ],
   "tags": [
+    "formulas",
     "hard",
     "more",
     "nonn"

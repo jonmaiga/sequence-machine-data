@@ -1,0 +1,30 @@
+{
+  "description": "Triangle read by rows: T(n,k) is the number of minimally vertex connected simple graphs on n unlabeled vertices with vertex connectivity equal to k, 0 <= k < n.",
+  "id": "A402891",
+  "mentions": [
+    "A000012",
+    "A000055",
+    "A003317",
+    "A199676",
+    "A259862",
+    "A324088",
+    "A324418",
+    "A324419",
+    "A324420",
+    "A324421",
+    "A324422",
+    "A324423",
+    "A324424",
+    "A402889",
+    "A402892"
+  ],
+  "tags": [
+    "nonn",
+    "tabl"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 78,
+    "source": "oeis-entry"
+  }
+}

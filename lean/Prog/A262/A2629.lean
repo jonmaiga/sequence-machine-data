@@ -31,7 +31,6 @@ import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C037
 import Seq.B000.C038
-import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C045
@@ -43,7 +42,6 @@ import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
-import Seq.B001.C006
 import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
@@ -99,7 +97,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged_references
@@ -1354,24 +1351,6 @@ end
 
 end A262912.P16046283615428031534
 
-/-! ## A262912.P9977564701800305124
-
-`record[A262917(n+1)-A268904(n+3)]`
--/
-
-namespace A262912.P9977564701800305124
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A262917 (n + 1) - A268904 (n + 3)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A262912.P9977564701800305124
-
 /-! ## A262912.P14270261636345478394
 
 `record[A010054(n+3)*A262917(n+1)]`
@@ -2348,21 +2327,6 @@ end A262927
 The programs for A262928, there is no canonical definition to state claims against.
 -/
 
-/-! ## A262928.P5133912593871248811
-
-`gcd(A048105(A127568(n)), A284315(n))`
--/
-
-namespace A262928.P5133912593871248811
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (A048105 (A127568 n).toNat) (A284315 n)
-
-end
-
-end A262928.P5133912593871248811
-
 /-! ## A262928.P3745363592744637283
 
 `A147599(lt[Δ[A170957(n)], 1])`
@@ -2449,6 +2413,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A262928.P3420319117507073332
+
+/-! ## A262928.P7703661778947797032
+
+`A104234(A338042(n+2))`
+-/
+
+namespace A262928.P7703661778947797032
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A104234 (A338042 (n + 2)).toNat
+
+end
+
+end A262928.P7703661778947797032
 
 /-!
 # A262929: Expansion of phi(-x^3) / psi(x^4) in powers of x where phi(), psi() are Ramanujan theta functions.
@@ -2901,21 +2880,6 @@ end
 
 end A262935.P9262807149499068600
 
-/-! ## A262935.P7043137829223239285
-
-`A133956(n+1)-A125653(A126120(n))`
--/
-
-namespace A262935.P7043137829223239285
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A133956 (n + 1) - A125653 (A126120 n).toNat
-
-end
-
-end A262935.P7043137829223239285
-
 /-! ## A262935.P12543154491737478953
 
 `eq[A051953(n+1), A336850(A008778(n))]`
@@ -2957,6 +2921,27 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A262935.P16785530204695648926
+
+/-! ## A262935.P16704872927063803887
+
+`eq[A034507(n+1), A283265(n+1)]`
+-/
+
+namespace A262935.P16704872927063803887
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A034507 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A283265 (n + 1)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
+
+end
+
+end A262935.P16704872927063803887
 
 /-!
 # A262936: Lesser of lonely twin primes pairs with increasing distance to nearest prime.
@@ -3380,24 +3365,6 @@ end A262948.P9663201251777930545
 The programs for A262949, there is no canonical definition to state claims against.
 -/
 
-/-! ## A262949.P2800324214879216025
-
-`lcm(A172119(∑[n]), A285050(n))`
--/
-
-namespace A262949.P2800324214879216025
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.lcm (A172119 (∑ j ∈ Finset.range (n + 1), f1 j)) (A285050 n)
-
-end
-
-end A262949.P2800324214879216025
-
 /-! ## A262949.P16747628735277114036
 
 `gcd(A000122(∑[2^n]), A285050(n))`
@@ -3519,27 +3486,6 @@ end
 end A262953.P829331331554317819
 
 /-!
-# A262954: Number of ordered pairs (x,y) with x >= 0 and y > 0 such that n - x^4 - y*(y+1)/2 has the form z^2 or 8*z^2.
-
-The programs for A262954, there is no canonical definition to state claims against.
--/
-
-/-! ## A262954.P3212348043495162272
-
-`A262813(n+1)-A206499(A053012(n+1))`
--/
-
-namespace A262954.P3212348043495162272
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A262813 (n + 1) - A206499 (A053012 (n + 1)).toNat
-
-end
-
-end A262954.P3212348043495162272
-
-/-!
 # A262955: Number of ordered pairs (x,y) with x >= 0 and y > 0 such that n - x^4 - y*(y+1)/2 is a pentagonal number (A000326) or twice a pentagonal number.
 
 The programs for A262955, there is no canonical definition to state claims against.
@@ -3643,27 +3589,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A262956.P3940451178518615979
-
-/-!
-# A262957: Numerators of the n-th iteration of the alternating continued fraction formed from the positive integers, starting with (1 - ...).
-
-The programs for A262957, there is no canonical definition to state claims against.
--/
-
-/-! ## A262957.P13054237108237881483
-
-`A357626(A211854(n))+n+2`
--/
-
-namespace A262957.P13054237108237881483
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A357626 (A211854 n).toNat + (n + 2 : ℤ)
-
-end
-
-end A262957.P13054237108237881483
 
 /-!
 # A262958: Numbers whose base-b expansions, for both b=3 and b=4, include no digits other than 1 and b-1.
@@ -4038,21 +3963,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A262964.P5291138009322902493
-
-/-! ## A262964.P11298004470192952768
-
-`A359364(n)+A010815(A105703(3*n+4))`
--/
-
-namespace A262964.P11298004470192952768
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A359364 n + A010815 (A105703 (3 * n + 4)).toNat
-
-end
-
-end A262964.P11298004470192952768
 
 /-! ## A262964.P12108631978848245790
 
@@ -6088,20 +5998,20 @@ end
 
 end A262987.P13425296367809949077
 
-/-! ## A262987.P10847262882781355315
+/-! ## A262987.P11858289799087721335
 
-`A342740(A342528(n))`
+`A067085(A232492(n+6))`
 -/
 
-namespace A262987.P10847262882781355315
+namespace A262987.P11858289799087721335
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A342740 (A342528 n).toNat
+  A067085 (A232492 (n + 6)).toNat
 
 end
 
-end A262987.P10847262882781355315
+end A262987.P11858289799087721335
 
 /-!
 # A262988: Number of distinct primes, including n if prime, obtained by cyclically shifting the digits of n.
@@ -7563,28 +7473,6 @@ end
 
 end A262998.P12846069884282194001
 
-/-! ## A262998.P4217052336468080528
-
-`∩[A339005(n+1), a(n-1)+8]` with `a(0)=2`
--/
-
-namespace A262998.P4217052336468080528
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A339005 (n + 1)
-
-def f2 : ℕ → ℕ := SequenceMachineLib.rec [2] fun n f2 =>
-  f2 (n - 1) + 8
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = x) n
-
-end
-
-end A262998.P4217052336468080528
-
 /-! ## A262998.P12955360589660745811
 
 `A081556(A294091(n+2))`
@@ -7615,23 +7503,41 @@ end
 
 end A262998.P8876158182760992974
 
-/-! ## A262998.P10079411199535632074
+/-! ## A262998.P14019683760118469334
 
-`filter[A162409(n+1), A108357(#)]`
+`filter[A354776(n+2), A280710(#)]`
 -/
 
-namespace A262998.P10079411199535632074
+namespace A262998.P14019683760118469334
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A162409 (n + 1)
+  A354776 (n + 2)
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => A108357 (f1 j).toNat = 1) n)
+  f1 (SequenceMachineLib.nth (fun j => A280710 (f1 j).toNat = 1) n)
 
 end
 
-end A262998.P10079411199535632074
+end A262998.P14019683760118469334
+
+/-! ## A262998.P10147465426269797377
+
+`filter[A344975(n+2), A353478(#)]`
+-/
+
+namespace A262998.P10147465426269797377
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A344975 (n + 2)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => A353478 (f1 j).toNat = 1) n)
+
+end
+
+end A262998.P10147465426269797377
 
 /-!
 # A262999: Number of ordered pairs (k, m) with k > 0 and m > 0 such that n = pi(k*(k+1)/2) + pi(m^2), where pi(x) denotes the number of primes not exceeding x.

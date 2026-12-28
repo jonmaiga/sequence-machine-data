@@ -1,5 +1,5 @@
 {
-  "description": "a(n) is the maximal determinant of an n X n Toeplitz matrix using the integers 0 to 2*(n - 1).",
+  "description": "a(n) is the maximum determinant of an n X n Toeplitz matrix using the integers 0 to 2*(n - 1).",
   "id": "A358568",
   "mentions": [
     "A350931",

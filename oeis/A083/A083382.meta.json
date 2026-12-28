@@ -1,5 +1,5 @@
 {
-  "description": "Write the numbers from 1 to n^2 consecutively in n rows of length n; a(n) = minimal number of primes in a row.",
+  "description": "Write the numbers from 1 to n^2 consecutively in n rows of length n; a(n) = minimum number of primes in a row.",
   "id": "A083382",
   "mentions": [
     "A000720",

@@ -18,7 +18,6 @@ import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
-import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
@@ -37,7 +36,7 @@ import Seq.B000.C043
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
-import Seq.B000.C049
+import Seq.B000.C050
 import Seq.B000.C052
 import Seq.B001.C000
 import Seq.B001.C001
@@ -47,7 +46,6 @@ import Seq.B001.C005
 import Seq.B001.C007
 import Seq.B001.C010
 import Seq.B001.C011
-import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C001
@@ -57,7 +55,6 @@ import Seq.B002.C005
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
-import Seq.B003.C003
 import Seq.B003.C004
 import Seq.B004.C000
 import Seq.B004.C001
@@ -74,6 +71,7 @@ import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B009.C000
 import Seq.B010.C000
+import Seq.B011.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -1546,21 +1544,6 @@ end
 
 end A242715.P13013231567710177355
 
-/-! ## A242715.P14868209140994948877
-
-`A091228(A091222(n+4)+A073431(n))`
--/
-
-namespace A242715.P14868209140994948877
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A091228 (A091222 (n + 4) + A073431 n).toNat
-
-end
-
-end A242715.P14868209140994948877
-
 /-!
 # A242717: The number of ways that a score of n can be obtained using four darts on a standard dartboard.
 
@@ -1711,20 +1694,20 @@ end
 
 end A242718.P1900179416815638800
 
-/-! ## A242718.P484769319650315921
+/-! ## A242718.P14338337173045745297
 
-`C(A304737(n+4), A326249(A055240(n+1)))`
+`A114640(A032741(A000041(A114640(A367580(n+1)))))`
 -/
 
-namespace A242718.P484769319650315921
+namespace A242718.P14338337173045745297
 noncomputable section
 
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.choose (A304737 (n + 4)).toNat (A326249 (A055240 (n + 1)).toNat).toNat
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A114640 (A032741 (A000041 (A114640 (A367580 (n + 1)).toNat).toNat).toNat).toNat
 
 end
 
-end A242718.P484769319650315921
+end A242718.P14338337173045745297
 
 /-!
 # A242719: Smallest even k such that lpf(k-3) > lpf(k-1) >= prime(n), where lpf=least prime factor (A020639).
@@ -6293,7 +6276,7 @@ end A242766
 /-!
 # A242767: Numbers of repetitions of terms in A242758.
 
-The programs for A242767, the canonical program `A242767.P6276449245007787369` is in `Seq.B003.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A242767 has offset 2).
+The programs for A242767, the canonical program `A242767.P6276449245007787369` is in `Seq.B003.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A242767 has offset 2).
 
 The definition of A242767 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -6302,7 +6285,7 @@ The definition of A242767 is `conjectured`: the Lean definition is a formula tha
 
 `A027833(round(sqrt(n²+1)))`
 
-The canonical program, it is in `Seq.B003.C003`.
+The canonical program, it is in `Seq.B003.C004`.
 -/
 
 namespace A242767
@@ -8115,24 +8098,6 @@ end A242774
 The programs for A242776, there is no canonical definition to state claims against.
 -/
 
-/-! ## A242776.P11111346748353860476
-
-`p?[A248375(2*n)%A248389(2*n+1)]`
--/
-
-namespace A242776.P11111346748353860476
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A248375 (2 * n)) (A248389 (2 * n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
-
-end
-
-end A242776.P11111346748353860476
-
 /-! ## A242776.P11395062606190658751
 
 `p?[A074306(3*n+1)%A074266(3*(n+1))]`
@@ -8190,6 +8155,50 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A242776.P10962285696742186544
+
+/-! ## A242776.P8876113677200758644
+
+`∩[A323520(n+1), A350668(n)]`
+-/
+
+namespace A242776.P8876113677200758644
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A323520 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A350668 n
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A242776.P8876113677200758644
+
+/-! ## A242776.P12148245492749685828
+
+`∩[A350668(n), A381063(n+1)]`
+-/
+
+namespace A242776.P12148245492749685828
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A350668 n
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A381063 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A242776.P12148245492749685828
 
 /-!
 # A242777: Primes p such that neither 2^p - 2 nor 2^p + 2 is squarefree.
@@ -8320,6 +8329,52 @@ theorem P5685717042740171607.correct : P5685717042740171607.Spec := by
 
 end A242781
 
+/-! ## A242781.P17229952409165839003
+
+`A366107(2*(n+2))-A001405(2*n+1)`
+-/
+
+namespace A242781.P17229952409165839003
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A366107 (2 * (n + 2)) - A001405 (2 * n + 1)
+
+end
+
+end A242781.P17229952409165839003
+
+namespace A242781
+
+/-- `A366107(2*(n+2))-A001405(2*n+1)` -/
+def P17229952409165839003.Spec : Prop :=
+  ∀ n, P17229952409165839003.a n = A242781 n
+
+end A242781
+
+/-! ## A242781.P17665428206629498245
+
+`A366107(2*(n+2))-A366108(2*n+3)`
+-/
+
+namespace A242781.P17665428206629498245
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A366107 (2 * (n + 2)) - A366108 (2 * n + 3)
+
+end
+
+end A242781.P17665428206629498245
+
+namespace A242781
+
+/-- `A366107(2*(n+2))-A366108(2*n+3)` -/
+def P17665428206629498245.Spec : Prop :=
+  ∀ n, P17665428206629498245.a n = A242781 n
+
+end A242781
+
 /-! ## A242781.P1388049082067613723
 
 `A105872(n+1)-A390702(n)-A001700(n)`
@@ -8369,87 +8424,11 @@ def P6120282300271150570.Spec : Prop :=
 
 end A242781
 
-/-! ## A242781.P17229952409165839003
-
-`A366107(2*(n+2))-A001405(2*n+1)`
--/
-
-namespace A242781.P17229952409165839003
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A366107 (2 * (n + 2)) - A001405 (2 * n + 1)
-
-end
-
-end A242781.P17229952409165839003
-
-namespace A242781
-
-/-- `A366107(2*(n+2))-A001405(2*n+1)` -/
-def P17229952409165839003.Spec : Prop :=
-  ∀ n, P17229952409165839003.a n = A242781 n
-
-end A242781
-
-/-! ## A242781.P17665428206629498245
-
-`A366107(2*(n+2))-A366108(2*n+3)`
--/
-
-namespace A242781.P17665428206629498245
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A366107 (2 * (n + 2)) - A366108 (2 * n + 3)
-
-end
-
-end A242781.P17665428206629498245
-
-namespace A242781
-
-/-- `A366107(2*(n+2))-A366108(2*n+3)` -/
-def P17665428206629498245.Spec : Prop :=
-  ∀ n, P17665428206629498245.a n = A242781 n
-
-end A242781
-
 /-!
 # A242784: Number A(n,k) of permutations of [n] avoiding the consecutive step pattern given by the binary expansion of k, where 1=up and 0=down; square array A(n,k), n>=0, k>=0, read by antidiagonals.
 
 The programs for A242784, there is no canonical definition to state claims against.
 -/
-
-/-! ## A242784.P307735728557441966
-
-`A080934(n%A113108(n))`
--/
-
-namespace A242784.P307735728557441966
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A080934 (Int.tmod (n : ℤ) (A113108 n)).toNat
-
-end
-
-end A242784.P307735728557441966
-
-/-! ## A242784.P12600465906473433723
-
-`gcd(A080934(n), A113108(n))`
--/
-
-namespace A242784.P12600465906473433723
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (A080934 n) (A113108 n)
-
-end
-
-end A242784.P12600465906473433723
 
 /-! ## A242784.P11235756946838521067
 
@@ -8480,6 +8459,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A242784.P12587141233696986527
+
+/-! ## A242784.P13436703277452993356
+
+`gcd(A056863(n+1), A080934(n))`
+-/
+
+namespace A242784.P13436703277452993356
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A056863 (n + 1)) (A080934 n)
+
+end
+
+end A242784.P13436703277452993356
 
 /-!
 # A242785: Number of permutations of [n] avoiding the consecutive step pattern given by the binary expansion of n, where 1=up and 0=down.
@@ -8525,21 +8519,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A242789.P11301467126743317907
-
-/-! ## A242789.P15905720913808430888
-
-`A321894(A025487(n+2))+A046800(2*(n+1))`
--/
-
-namespace A242789.P15905720913808430888
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A321894 (A025487 (n + 2)).toNat + A046800 (2 * (n + 1))
-
-end
-
-end A242789.P15905720913808430888
 
 /-! ## A242789.P15447790743070632612
 

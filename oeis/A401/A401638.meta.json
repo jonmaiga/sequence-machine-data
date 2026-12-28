@@ -1,0 +1,20 @@
+{
+  "description": "Irregular three-dimensional array obtained by completing the partition columns of A382250 with mirror pairs, so that layer n contains every integer from 1 to 2^n.",
+  "id": "A401638",
+  "mentions": [
+    "A000041",
+    "A000079",
+    "A382250",
+    "A397692"
+  ],
+  "tags": [
+    "formulas",
+    "nonn",
+    "tabf"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 62,
+    "source": "oeis-entry"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "description": "Nonnegative integers reachable from 0 by steps u -> v with v > u and v^2 - u^2 a positive cube.",
+  "id": "A403504",
+  "mentions": [
+    "A000217",
+    "A000578",
+    "A403505"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 59,
+    "source": "oeis-bfile"
+  }
+}

@@ -10,16 +10,17 @@ import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C016
 import Seq.B000.C019
+import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C024
 import Seq.B000.C033
-import Seq.B000.C047
+import Seq.B000.C048
 import Seq.B000.C051
+import Seq.B000.C052
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
-import Seq.B001.C004
 import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B001.C014
@@ -46,6 +47,7 @@ import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
+import Seq.B008.C001
 import Seq.B009.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
@@ -69,7 +71,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import Tactics.Generated.unfold_grind_references
 import Tactics.unfold_references
 
@@ -184,7 +185,7 @@ end A386008.P4564911234478073291
 /-!
 # A386011: Total number of inversions in all parking functions of length n.
 
-The programs for A386011, the canonical program `A386011.P14256953244667034500` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A386011 has offset 1).
+The programs for A386011, the canonical program `A386011.P14256953244667034500` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A386011 has offset 1).
 
 The definition of A386011 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -193,7 +194,7 @@ The definition of A386011 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `C(n+1, 2)*(n+1)*(n+2)^(n-1)/2`
 
-The canonical program, it is in `Seq.B000.C051`.
+The canonical program, it is in `Seq.B000.C052`.
 -/
 
 namespace A386011
@@ -1360,21 +1361,6 @@ end
 
 end A386016.P9616963808187966360
 
-/-! ## A386016.P7899255556149976570
-
-`A333381(A386989(n+1))`
--/
-
-namespace A386016.P7899255556149976570
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A333381 (A386989 (n + 1)).toNat
-
-end
-
-end A386016.P7899255556149976570
-
 /-! ## A386016.P6383317165686315257
 
 `A288915(A356422(n+2))`
@@ -1422,6 +1408,21 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A386016.P14341828096022848979
+
+/-! ## A386016.P13213648932222376419
+
+`A138121(A138121(A138121(A182717(n+2))))`
+-/
+
+namespace A386016.P13213648932222376419
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A138121 (A138121 (A138121 (A182717 (n + 2)).toNat).toNat).toNat
+
+end
+
+end A386016.P13213648932222376419
 
 /-!
 # A386017: Primes having only {0, 1, 2, 4} as digits.
@@ -3015,6 +3016,28 @@ end
 
 end A386023.P10271666404117593371
 
+/-! ## A386023.P14598062109744970343
+
+`∩[A135210(n+1), A386339(n+1)]`
+-/
+
+namespace A386023.P14598062109744970343
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A135210 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A386339 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A386023.P14598062109744970343
+
 /-! ## A386023.P8665320144218497261
 
 `∩[A361822(n+1), A395817(n+1)]`
@@ -3831,6 +3854,28 @@ end
 
 end A386028.P5479226258591109638
 
+/-! ## A386028.P13731195527399393739
+
+`∩[A034844(n+1), A158201(n+1)]`
+-/
+
+namespace A386028.P13731195527399393739
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A034844 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A158201 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A386028.P13731195527399393739
+
 /-! ## A386028.P183563507881733571
 
 `∩[A034844(n+1), A036962(n+1)]`
@@ -3919,6 +3964,50 @@ end
 
 end A386028.P4388953027783633576
 
+/-! ## A386028.P18328846253245238960
+
+`∩[A084984(n+1), A158201(n+1)]`
+-/
+
+namespace A386028.P18328846253245238960
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A084984 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A158201 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A386028.P18328846253245238960
+
+/-! ## A386028.P777818781360370274
+
+`∩[A158201(n+1), A365472(n+1)]`
+-/
+
+namespace A386028.P777818781360370274
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A158201 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A365472 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A386028.P777818781360370274
+
 /-!
 # A386029: Primes having only {0, 1, 4, 7} as digits.
 
@@ -3968,28 +4057,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A386029.P14209174029275788432
-
-/-! ## A386029.P17539968912048623703
-
-`∩[A090417(n+1), A325112(n+1)]`
--/
-
-namespace A386029.P17539968912048623703
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A090417 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A325112 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A386029.P17539968912048623703
 
 /-! ## A386029.P17104339268336021416
 
@@ -5924,7 +5991,7 @@ end A386039
 /-!
 # A386040: Primes having only {0, 1, 8, 9} as digits.
 
-The programs for A386040, the canonical program `A386040.P12680812709271459822` is in `Seq.B008.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A386040 has offset 1).
+The programs for A386040, the canonical program `A386040.P12680812709271459822` is in `Seq.B008.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A386040 has offset 1).
 
 The definition of A386040 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 242 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -5933,7 +6000,7 @@ The definition of A386040 is `conjectured`: the Lean definition is a formula tha
 
 `∩[A386337(n+1), A054047(n)]`
 
-The canonical program, it is in `Seq.B008.C000`.
+The canonical program, it is in `Seq.B008.C001`.
 -/
 
 namespace A386040
@@ -9632,7 +9699,7 @@ end A386086.P5727311529520998462
 /-!
 # A386087: Primes having only {1, 2, 3, 6} as digits.
 
-The programs for A386087, the canonical program `A386087.P8096014675522522534` is in `Seq.B008.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A386087 has offset 1).
+The programs for A386087, the canonical program `A386087.P8096014675522522534` is in `Seq.B008.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A386087 has offset 1).
 
 The definition of A386087 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 204 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -9701,7 +9768,7 @@ end A386087
 
 `∩[A057436(n+1), A386345(n+1)]`
 
-The canonical program, it is in `Seq.B008.C000`.
+The canonical program, it is in `Seq.B008.C001`.
 -/
 
 namespace A386087
@@ -9749,7 +9816,7 @@ end A386087
 /-!
 # A386088: Primes having only {1, 2, 3, 7} as digits.
 
-The programs for A386088, the canonical program `A386088.P2858648878049144333` is in `Seq.B008.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A386088 has offset 1).
+The programs for A386088, the canonical program `A386088.P2858648878049144333` is in `Seq.B008.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A386088 has offset 1).
 
 The definition of A386088 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 578 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -9938,7 +10005,7 @@ end A386088
 
 `∩[A001742(n+1), A386345(n+1)]`
 
-The canonical program, it is in `Seq.B008.C000`.
+The canonical program, it is in `Seq.B008.C001`.
 -/
 
 namespace A386088
@@ -10967,7 +11034,7 @@ end A386092.P9608902917712144096
 /-!
 # A386093: Primes having only {1, 2, 4, 7} as digits.
 
-The programs for A386093, the canonical program `A386093.P8909246624751845622` is in `Seq.B008.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A386093 has offset 1).
+The programs for A386093, the canonical program `A386093.P8909246624751845622` is in `Seq.B008.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A386093 has offset 1).
 
 The definition of A386093 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 497 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -10976,7 +11043,7 @@ The definition of A386093 is `conjectured`: the Lean definition is a formula tha
 
 `∩[A247052(n+1), A380906(n+1)]`
 
-The canonical program, it is in `Seq.B008.C000`.
+The canonical program, it is in `Seq.B008.C001`.
 -/
 
 namespace A386093
@@ -11514,7 +11581,7 @@ end A386095.P16144347753324993828
 /-!
 # A386096: Primes having only {1, 2, 5, 7} as digits.
 
-The programs for A386096, the canonical program `A386096.P15885976382190563992` is in `Seq.B008.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A386096 has offset 1).
+The programs for A386096, the canonical program `A386096.P15885976382190563992` is in `Seq.B008.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A386096 has offset 1).
 
 The definition of A386096 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1277 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -11553,7 +11620,7 @@ end A386096
 
 `∩[A190222(n+1), A247052(n+1)]`
 
-The canonical program, it is in `Seq.B008.C000`.
+The canonical program, it is in `Seq.B008.C001`.
 -/
 
 namespace A386096
@@ -12317,27 +12384,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A386098.P1607093344733265547
-
-/-! ## A386098.P10071430973263744685
-
-`A316857(eq[A010051(3*n+4), A175929(n)])`
--/
-
-namespace A386098.P10071430973263744685
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A010051 (3 * n + 4)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A175929 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A316857 (SequenceMachineLib.nth (fun j => f1 j = f2 j) n)
-
-end
-
-end A386098.P10071430973263744685
 
 /-!
 # A386099: Primes having only {1, 2, 6, 7} as digits.

@@ -11,19 +11,18 @@ import Seq.B000.C010
 import Seq.B000.C012
 import Seq.B000.C015
 import Seq.B000.C017
-import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C027
-import Seq.B000.C032
+import Seq.B000.C028
+import Seq.B000.C033
 import Seq.B000.C036
 import Seq.B000.C039
 import Seq.B000.C046
 import Seq.B001.C000
 import Seq.B001.C001
-import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
@@ -58,12 +57,10 @@ import Seq.Opaque.C010
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
-import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 
 /-!
 # A045200: Numbers whose base-5 representation contains exactly three 0's and one 3.
@@ -2217,36 +2214,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A045228.P2231861090007021364
-
-/-! ## A045228.P8296575397188153765
-
-`A280497(lcm(2, A045288(n+1)))`
--/
-
-namespace A045228.P8296575397188153765
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A280497 (Int.lcm 2 (A045288 (n + 1)))
-
-end
-
-end A045228.P8296575397188153765
-
-/-! ## A045228.P14387737881072122722
-
-`A280497(2*A045288(n+1))/2`
--/
-
-namespace A045228.P14387737881072122722
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A280497 (2 * A045288 (n + 1)).toNat : ℚ) / 2
-
-end
-
-end A045228.P14387737881072122722
 
 /-!
 # A045229: Numbers whose base-5 representation contains exactly three 1's and no 2's.
@@ -4837,19 +4804,19 @@ end
 
 end A045249.P18138497612068363116
 
-/-! ## A045249.P11009237884931731313
+/-! ## A045249.P6995332408912882363
 
-`∩[A023739(n+1), A366532(n+1)]`
+`∩[A023739(n+1), A330698(n+1)]`
 -/
 
-namespace A045249.P11009237884931731313
+namespace A045249.P6995332408912882363
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A023739 (n + 1)
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A366532 (n + 1)
+  A330698 (n + 1)
 
 open Classical in
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
@@ -4857,29 +4824,7 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A045249.P11009237884931731313
-
-/-! ## A045249.P6629376160450234648
-
-`∩[A023739(n+1), A328926(n+1)]`
--/
-
-namespace A045249.P6629376160450234648
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A023739 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A328926 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A045249.P6629376160450234648
+end A045249.P6995332408912882363
 
 /-!
 # A045250: Numbers whose base-5 representation contains no 1's and exactly three 4's.
@@ -5245,24 +5190,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A045254.P11656842571815084293
-
-/-! ## A045254.P1558960583968283974
-
-`filter[A045295(n+2), A179770(#)]`
--/
-
-namespace A045254.P1558960583968283974
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A045295 (n + 2)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => A179770 (f1 j).toNat = 1) n)
-
-end
-
-end A045254.P1558960583968283974
 
 /-!
 # A045255: Numbers whose base-5 representation contains exactly two 1's and no 4's.
@@ -6673,21 +6600,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A045273.P4527905435991849371
-
-/-! ## A045273.P11573419343707395462
-
-`A280497(A045303(n+1)+A045228(n+1))`
--/
-
-namespace A045273.P11573419343707395462
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A280497 (A045303 (n + 1) + A045228 (n + 1)).toNat
-
-end
-
-end A045273.P11573419343707395462
 
 /-!
 # A045274: Numbers whose base-5 representation contains exactly three 2's and no 3's.

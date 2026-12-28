@@ -1,0 +1,20 @@
+{
+  "description": "Odd numbers k such that the first even number reached by iterating x -> (3*x+1)/2 from k is a power of 2.",
+  "id": "A402391",
+  "mentions": [
+    "A002450",
+    "A006370",
+    "A007814",
+    "A014682",
+    "A374527",
+    "A375006"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 32,
+    "source": "joeis"
+  }
+}

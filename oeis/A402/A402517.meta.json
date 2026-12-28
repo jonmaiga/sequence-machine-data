@@ -1,0 +1,26 @@
+{
+  "description": "Sprague-Grundy value of the position consisting of one heap of k stones for each k such that the k-th binary digit of n from the right is 1, in the game where a move splits a heap into two unequal positive heaps whose sizes are not currently present.",
+  "id": "A402517",
+  "mentions": [
+    "A000009",
+    "A002187",
+    "A002188",
+    "A010060",
+    "A029931",
+    "A179009",
+    "A326080",
+    "A348850",
+    "A348851",
+    "A402518"
+  ],
+  "tags": [
+    "base",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 100,
+    "source": "oeis-bfile"
+  }
+}

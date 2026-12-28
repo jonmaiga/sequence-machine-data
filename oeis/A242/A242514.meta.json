@@ -1,5 +1,5 @@
 {
-  "description": "a(n) is the maximal number of shortest knight's move paths, from origin at center of an infinite open chessboard, to square with coordinates <= n.",
+  "description": "a(n) is the maximum number of shortest knight's move paths, from origin at center of an infinite open chessboard, to square with coordinates <= n.",
   "id": "A242514",
   "mentions": [
     "A183043",

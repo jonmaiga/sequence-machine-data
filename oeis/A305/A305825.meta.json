@@ -1,5 +1,5 @@
 {
-  "description": "Number of different ways that a number between two members of a twin prime pair can be expressed as a sum of two smaller such numbers.",
+  "description": "Number of different ways that a number between two members of a twin prime pair can be expressed as a sum of two distinct smaller such numbers.",
   "id": "A305825",
   "mentions": [
     "A014574",
@@ -11,6 +11,6 @@
   "terms": {
     "offset": 1,
     "size": 86,
-    "source": "oeis-entry"
+    "source": "oeis-bfile"
   }
 }

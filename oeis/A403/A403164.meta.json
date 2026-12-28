@@ -1,0 +1,18 @@
+{
+  "description": "Number of permutations of [n] that avoid the pattern 123 and have all cycles increasing.",
+  "id": "A403164",
+  "mentions": [
+    "A000110",
+    "A001405",
+    "A001680"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 35,
+    "source": "oeis-bfile"
+  }
+}

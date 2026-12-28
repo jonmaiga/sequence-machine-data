@@ -1,8 +1,9 @@
 {
-  "description": "Numbers n such that Phi_28(n) is prime, where Phi is the cyclotomic polynomial.",
+  "description": "Numbers k such that Phi_28(k) is prime, where Phi is the cyclotomic polynomial.",
   "id": "A250182",
   "mentions": [
-    "A246392"
+    "A246392",
+    "A270204"
   ],
   "tags": [
     "nonn"

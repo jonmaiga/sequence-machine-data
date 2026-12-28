@@ -1,5 +1,5 @@
 {
-  "description": "Let I_c(n,d) be the maximal number of independent sets in d-regular simple connected graphs with n vertices; sequence gives I_c(n,4).",
+  "description": "Let I_c(n,d) be the maximum number of independent sets in d-regular simple connected graphs with n vertices; sequence gives I_c(n,4).",
   "id": "A019533",
   "mentions": [
     "A019534",

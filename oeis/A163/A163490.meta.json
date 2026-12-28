@@ -1,5 +1,5 @@
 {
-  "description": "Least number k having n representations as the sum of the minimal number of cubes A002376(k).",
+  "description": "Least number k having n representations as the sum of the minimum number of cubes A002376(k).",
   "id": "A163490",
   "mentions": [
     "A002376"

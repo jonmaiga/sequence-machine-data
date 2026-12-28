@@ -13,7 +13,6 @@ import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C019
 import Seq.B000.C020
-import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C028
 import Seq.B000.C030
@@ -22,6 +21,7 @@ import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C036
 import Seq.B000.C038
+import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
@@ -30,7 +30,6 @@ import Seq.B000.C049
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
-import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
@@ -54,6 +53,7 @@ import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B008.C000
 import Seq.B010.C000
+import Seq.B011.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -75,6 +75,7 @@ import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
+import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
@@ -267,48 +268,6 @@ end A032417.P7995031200783698755
 
 The programs for A032420, there is no canonical definition to state claims against.
 -/
-
-/-! ## A032420.P17020073148643736585
-
-`record[A080098(Δ[A212008(n)])]`
--/
-
-namespace A032420.P17020073148643736585
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A212008 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A080098 (f2 (n + 1) - f2 n).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A032420.P17020073148643736585
-
-/-! ## A032420.P3280936820734120078
-
-`record[A080098(Δ[A220500(n)])]`
--/
-
-namespace A032420.P3280936820734120078
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A220500 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A080098 (f2 (n + 1) - f2 n).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A032420.P3280936820734120078
 
 /-! ## A032420.P8966379506568483972
 
@@ -508,21 +467,6 @@ end
 
 end A032435.P7841083932781175759
 
-/-! ## A032435.P8789011189380869204
-
-`A340998(A110681(n))+A010783(n+1)`
--/
-
-namespace A032435.P8789011189380869204
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A340998 ((A110681 n).toNat + 140) + A010783 (n + 1)
-
-end
-
-end A032435.P8789011189380869204
-
 /-! ## A032435.P11892566402441910128
 
 `A262766(A096879(n+1))`
@@ -552,6 +496,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A032435.P9865833432191544047
+
+/-! ## A032435.P8674141011665059203
+
+`A327891(A100276(n))`
+-/
+
+namespace A032435.P8674141011665059203
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A327891 (A100276 n).toNat
+
+end
+
+end A032435.P8674141011665059203
 
 /-!
 # A032436: Triangle of third-to-last man to survive in the Josephus problem of n men in a circle with every k-th killed, with 1 <= k <= n and n >= 3.
@@ -604,21 +563,6 @@ end
 
 end A032436.P17404128345000363205
 
-/-! ## A032436.P17854702988914659494
-
-`A374629(A008406(3*n+1)-1)`
--/
-
-namespace A032436.P17854702988914659494
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A374629 (A008406 (3 * n + 1) - 1).toNat
-
-end
-
-end A032436.P17854702988914659494
-
 /-! ## A032436.P8326562334792741531
 
 `A115583(∑[A064866((n+1)²-n²)])`
@@ -636,6 +580,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A032436.P8326562334792741531
+
+/-! ## A032436.P7490722103704635731
+
+`A067760(A399890(n))`
+-/
+
+namespace A032436.P7490722103704635731
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A067760 (A399890 n).toNat
+
+end
+
+end A032436.P7490722103704635731
 
 /-!
 # A032437: Substrings from the right are prime numbers (using only odd digits different from 5).
@@ -1426,7 +1385,7 @@ def P18295997667733149140.Spec : Prop :=
 end A032439
 
 /-!
-# A032440: Sum_{i=0..3} binomial(Fibonacci(n),i).
+# A032440: a(n) = Sum_{i=0..3} binomial(Fibonacci(n),i).
 
 The programs for A032440, the canonical program `A032440.P2479728681677308863` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A032440 has offset 0).
 
@@ -1689,7 +1648,7 @@ def P11463470712583762465.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P11463470712583762465.correct : P11463470712583762465.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A032441] [A032441.P11463470712583762465.a, A032441.P17060359559667036242.f1, A032441.P17060359559667036242.a] [A000045, A000045.P11838749114346432762.a, A001611, A001611.P16593652898942925329.a, A191797, A191797.P12508978915791382376.a]
+  sequence_tactic Tactics.keepers_merged_references [A032441] [A032441.P11463470712583762465.a, A032441.P17060359559667036242.f1, A032441.P17060359559667036242.a] [A000045, A000045.P1633355882836688186.a, A001611, A001611.P16593652898942925329.a, A191797, A191797.P12508978915791382376.a]
 
 end A032441
 
@@ -1716,7 +1675,7 @@ def P7287960867940475153.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P7287960867940475153.correct : P7287960867940475153.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A032441] [A032441.P7287960867940475153.a, A032441.P17060359559667036242.f1, A032441.P17060359559667036242.a] [A000045, A000045.P11838749114346432762.a, A191797, A191797.P12508978915791382376.a]
+  sequence_tactic Tactics.keepers_merged_references [A032441] [A032441.P7287960867940475153.a, A032441.P17060359559667036242.f1, A032441.P17060359559667036242.a] [A000045, A000045.P1633355882836688186.a, A191797, A191797.P12508978915791382376.a]
 
 end A032441
 
@@ -1789,10 +1748,6 @@ namespace A032441
 /-- `Δ[A000071(n+1)]+A191797(n)+1` -/
 def P14214101929244623143.Spec : Prop :=
   ∀ n, P14214101929244623143.a n = A032441 n
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P14214101929244623143.correct : P14214101929244623143.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A032441] [A032441.P14214101929244623143.f1, A032441.P14214101929244623143.a, A032441.P17060359559667036242.f1, A032441.P17060359559667036242.a] [A000045, A000045.P11838749114346432762.a, A000071, A000071.P17543778731970887199.a, A191797, A191797.P12508978915791382376.a]
 
 end A032441
 
@@ -2049,21 +2004,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A032442.P17312195023992982763
-
-/-! ## A032442.P842255186447852545
-
-`A147182(n+1)+A000712(n)-A147220(n+1)`
--/
-
-namespace A032442.P842255186447852545
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A147182 (n + 1) + A000712 n - A147220 (n + 1)
-
-end
-
-end A032442.P842255186447852545
 
 /-! ## A032442.P3514702823786453525
 
@@ -3482,41 +3422,26 @@ end
 
 end A032459.P11267542618393330033
 
-/-! ## A032459.P9447413676096173507
+/-! ## A032459.P5404557301830899829
 
-`A000700(floor(log2(A209070(n+4))))`
+`eq[A049763(n+1), A321665(n)]`
 -/
 
-namespace A032459.P9447413676096173507
+namespace A032459.P5404557301830899829
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000700 (Nat.log 2 (A209070 (n + 4)).toNat)
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A049763 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A321665 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
 
 end
 
-end A032459.P9447413676096173507
-
-/-!
-# A032461: Numbers k such that 169*2^k+1 is prime.
-
-The programs for A032461, there is no canonical definition to state claims against.
--/
-
-/-! ## A032461.P4210709895653238469
-
-`2*A172310(A103014(n+1))`
--/
-
-namespace A032461.P4210709895653238469
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  2 * A172310 (A103014 (n + 1)).toNat
-
-end
-
-end A032461.P4210709895653238469
+end A032459.P5404557301830899829
 
 /-!
 # A032465: Numbers k such that 177*2^k+1 is prime.
@@ -3668,24 +3593,6 @@ end A032480.P13119887014825832161
 The programs for A032481, there is no canonical definition to state claims against.
 -/
 
-/-! ## A032481.P12556237027450456961
-
-`record[A300428(A300416(n+1)+2)]`
--/
-
-namespace A032481.P12556237027450456961
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A300428 (A300416 (n + 1) + 2).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A032481.P12556237027450456961
-
 /-! ## A032481.P11243688970256941961
 
 `record[gcd(A130205(n+1), A131098(n+1))]`
@@ -3769,27 +3676,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A032493.P13991483447531424414
-
-/-! ## A032493.P270578495018198843
-
-`eq[A007814(n+1), A099608(A183391(n+1))]`
--/
-
-namespace A032493.P270578495018198843
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007814 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A099608 (A183391 (n + 1)).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
-
-end
-
-end A032493.P270578495018198843
 
 /-! ## A032493.P9139851714448089514
 

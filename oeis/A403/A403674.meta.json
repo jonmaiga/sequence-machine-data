@@ -1,0 +1,24 @@
+{
+  "description": "Number of nonisomorphic rectangular ideal extensions of order n of left zero (trivial) 4-tuple semigroups by null quotients.",
+  "id": "A403674",
+  "mentions": [
+    "A027851",
+    "A390162",
+    "A397782",
+    "A399601",
+    "A403570",
+    "A403571",
+    "A403572",
+    "A403673",
+    "A403675"
+  ],
+  "tags": [
+    "nonn",
+    "unreviewed"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 20,
+    "source": "oeis-bfile"
+  }
+}

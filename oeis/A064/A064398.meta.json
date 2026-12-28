@@ -1,7 +1,9 @@
 {
-  "description": "Numbers n such that p(n) + p(n+1) is a square and n is prime.",
+  "description": "Primes p such that prime(p) + prime(p+1) is a square.",
   "id": "A064398",
-  "mentions": [],
+  "mentions": [
+    "A064397"
+  ],
   "tags": [
     "nonn"
   ],

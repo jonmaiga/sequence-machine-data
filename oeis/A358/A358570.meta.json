@@ -1,5 +1,5 @@
 {
-  "description": "a(n) is the maximal permanent of an n X n Toeplitz matrix using the integers 0 to 2*(n - 1).",
+  "description": "a(n) is the maximum permanent of an n X n Toeplitz matrix using the integers 0 to 2*(n - 1).",
   "id": "A358570",
   "mentions": [
     "A350938",

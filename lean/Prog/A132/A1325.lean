@@ -15,16 +15,18 @@ import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
+import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C026
+import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C037
 import Seq.B000.C039
-import Seq.B000.C047
+import Seq.B000.C048
 import Seq.B001.C000
 import Seq.B001.C002
 import Seq.B001.C004
@@ -34,7 +36,6 @@ import Seq.B003.C000
 import Seq.B003.C002
 import Seq.B004.C000
 import Seq.B005.C001
-import Seq.B005.C002
 import Seq.B008.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
@@ -49,7 +50,6 @@ import Seq.Opaque.C013
 import Seq.Opaque.C015
 import Seq.Opaque.C018
 import Seq.Opaque.C019
-import Seq.Opaque.C020
 import Seq.Opaque.C021
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
@@ -62,27 +62,6 @@ import Tactics.recursion_induction_closers
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
-
-/-!
-# A132537: Egyptian fraction representation for the cube root of 62.
-
-The programs for A132537, there is no canonical definition to state claims against.
--/
-
-/-! ## A132537.P5692956132844833469
-
-`A328475(A337072(n))+A002110(n)`
--/
-
-namespace A132537.P5692956132844833469
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A328475 (A337072 n).toNat + A002110 n
-
-end
-
-end A132537.P5692956132844833469
 
 /-!
 # A132576: Smallest m such that A132575(m) = n.
@@ -1054,21 +1033,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A132587.P6792884132975380644
-
-/-! ## A132587.P13841557511406254530
-
-`gcd(A138256(A034781(n+2)), A306112(n))`
--/
-
-namespace A132587.P13841557511406254530
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (A138256 (A034781 (n + 2)).toNat) (A306112 n)
-
-end
-
-end A132587.P13841557511406254530
 
 /-! ## A132587.P1046590057683052822
 

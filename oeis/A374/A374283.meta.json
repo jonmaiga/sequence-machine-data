@@ -1,5 +1,5 @@
 {
-  "description": "a(n) is the maximal permanent of an n X n symmetric Toeplitz matrix having 0 on the main diagonal and all the integers 1, 2, ..., n-1 off-diagonal.",
+  "description": "a(n) is the maximum permanent of an n X n symmetric Toeplitz matrix having 0 on the main diagonal and all the integers 1, 2, ..., n-1 off-diagonal.",
   "id": "A374283",
   "mentions": [
     "A085807",

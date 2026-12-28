@@ -35,8 +35,10 @@ import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
+import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
+import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
@@ -45,6 +47,7 @@ import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
+import Seq.B000.C048
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
@@ -59,6 +62,7 @@ import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -99,7 +103,6 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
-import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -109,7 +112,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
@@ -127,21 +129,6 @@ set_option linter.unreachableTactic false
 
 The programs for A215200, there is no canonical definition to state claims against.
 -/
-
-/-! ## A215200.P17982866191147633683
-
-`A089045(A173018(n)+6)`
--/
-
-namespace A215200.P17982866191147633683
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A089045 (A173018 n + 6).toNat
-
-end
-
-end A215200.P17982866191147633683
 
 /-! ## A215200.P11852826037544702484
 
@@ -202,6 +189,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A215200.P14027921629093145072
+
+/-! ## A215200.P9291697803341775817
+
+`A131734(A316773(n))`
+-/
+
+namespace A215200.P9291697803341775817
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A131734 (A316773 n).toNat
+
+end
+
+end A215200.P9291697803341775817
 
 /-!
 # A215201: Central coefficients in Product_{k=0..n-1} (1 + 2^k*x + x^2).
@@ -485,21 +487,6 @@ end A215203
 
 The programs for A215204, there is no canonical definition to state claims against.
 -/
-
-/-! ## A215204.P9605456228293222091
-
-`A260876(n)-A071986(A259465(n))`
--/
-
-namespace A215204.P9605456228293222091
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A260876 n - A071986 (A259465 n).toNat
-
-end
-
-end A215204.P9605456228293222091
 
 /-! ## A215204.P18354858877224577164
 
@@ -6440,24 +6427,6 @@ end
 
 end A215242.P3376930457929178978
 
-/-! ## A215242.P12105103984562458762
-
-`record[gcd(A215241(n+1), A226206(n))]`
--/
-
-namespace A215242.P12105103984562458762
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (A215241 (n + 1)) (A226206 n)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A215242.P12105103984562458762
-
 /-! ## A215242.P14336411010256730002
 
 `record[A215241(n+2)/A167407(n+1)²]`
@@ -6475,6 +6444,24 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A215242.P14336411010256730002
+
+/-! ## A215242.P12105103984562458762
+
+`record[gcd(A215241(n+1), A226206(n))]`
+-/
+
+namespace A215242.P12105103984562458762
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A215241 (n + 1)) (A226206 n)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+
+end
+
+end A215242.P12105103984562458762
 
 /-!
 # A215243: G.f.: 1 = Sum_{n>=0} a(n)*x^n/(1+x)^((n+3)^2).
@@ -7221,27 +7208,6 @@ end A215251.P17005616810977181854
 
 The programs for A215252, there is no canonical definition to state claims against.
 -/
-
-/-! ## A215252.P15438143720959224038
-
-`Δ[A211964(Δ[A187258(n)])]`
--/
-
-namespace A215252.P15438143720959224038
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A187258 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A211964 (f2 (n + 1) - f2 n).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A215252.P15438143720959224038
 
 /-! ## A215252.P8954741356452075904
 
@@ -12148,6 +12114,29 @@ def P10960538845073943502.Spec : Prop :=
 
 end A215287
 
+/-! ## A215287.P11419553425183223196
+
+`A306438(A026532(n+2))`
+-/
+
+namespace A215287.P11419553425183223196
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A306438 (A026532 (n + 2)).toNat
+
+end
+
+end A215287.P11419553425183223196
+
+namespace A215287
+
+/-- `A306438(A026532(n+2))` -/
+def P11419553425183223196.Spec : Prop :=
+  ∀ n, P11419553425183223196.a n = A215287 (n + 1)
+
+end A215287
+
 /-!
 # A215288: Number of permutations of 0..floor((n*4-1)/2) on even squares of an n X 4 array such that each row and column of even squares is increasing.
 
@@ -12438,6 +12427,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A215292.P6903568402837314634
+
+/-! ## A215292.P17375077625200343746
+
+`A057953(A118180(n))`
+-/
+
+namespace A215292.P17375077625200343746
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057953 (A118180 n).toNat
+
+end
+
+end A215292.P17375077625200343746
 
 /-!
 # A215293: Number of permutations of 0..floor((n*n-2)/2) on odd squares of an n X n array such that each row and column of odd squares is increasing.

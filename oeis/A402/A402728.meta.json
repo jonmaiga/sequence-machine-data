@@ -1,0 +1,17 @@
+{
+  "description": "Sum of a pair of twin primes and area - inradius of a primitive Pythagorean triple.",
+  "id": "A402728",
+  "mentions": [
+    "A054735",
+    "A402689",
+    "A402727"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 35,
+    "source": "oeis-bfile"
+  }
+}

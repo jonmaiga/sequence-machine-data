@@ -2,6 +2,7 @@
   "description": "a(n) = n + sopf(n) - omega(n).",
   "id": "A332775",
   "mentions": [
+    "A000010",
     "A001221",
     "A008472",
     "A010051",

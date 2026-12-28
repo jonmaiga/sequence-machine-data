@@ -1,5 +1,5 @@
 {
-  "description": "Number of evaluation schemes for x^n achieving the minimal number of multiplications.",
+  "description": "Number of evaluation schemes for x^n achieving the minimum number of multiplications.",
   "id": "A186435",
   "mentions": [
     "A001190",

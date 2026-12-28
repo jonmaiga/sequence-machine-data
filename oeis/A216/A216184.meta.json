@@ -2,7 +2,10 @@
   "description": "Decimal expansion of Integral_{x=0..Infinity} sin(x)/(x^2+1) dx.",
   "id": "A216184",
   "mentions": [
-    "A086056"
+    "A086056",
+    "A091725",
+    "A099285",
+    "A229174"
   ],
   "tags": [
     "cons",
@@ -12,6 +15,6 @@
   "terms": {
     "offset": 0,
     "size": 100,
-    "source": "oeis-entry"
+    "source": "joeis"
   }
 }

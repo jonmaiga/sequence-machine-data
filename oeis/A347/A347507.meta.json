@@ -1,15 +1,16 @@
 {
   "description": "Number of dominating sets in the odd graph O_n.",
   "id": "A347507",
-  "mentions": [],
+  "mentions": [
+    "A296852"
+  ],
   "tags": [
-    "bref",
     "more",
     "nonn"
   ],
   "terms": {
     "offset": 1,
-    "size": 3,
+    "size": 4,
     "source": "oeis-entry"
   }
 }

@@ -1,0 +1,17 @@
+{
+  "description": "Primes with only one witness under the A129912 conjecture.",
+  "id": "A402950",
+  "mentions": [
+    "A129912"
+  ],
+  "tags": [
+    "more",
+    "nonn",
+    "unreviewed"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 15,
+    "source": "oeis-entry"
+  }
+}

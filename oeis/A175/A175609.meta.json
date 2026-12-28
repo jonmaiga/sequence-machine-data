@@ -1,5 +1,5 @@
 {
-  "description": "The difference between maximal run length and minimal run length in binary representation of n-th prime.",
+  "description": "a(n) is the difference between the maximum run length and the minimum run length in the binary representation of the n-th prime.",
   "id": "A175609",
   "mentions": [
     "A000040",
@@ -12,6 +12,6 @@
   "terms": {
     "offset": 1,
     "size": 105,
-    "source": "oeis-entry"
+    "source": "joeis"
   }
 }

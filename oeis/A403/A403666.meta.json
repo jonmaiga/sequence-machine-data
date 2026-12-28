@@ -1,0 +1,19 @@
+{
+  "description": "Decimal expansion of 256/(27*Pi^2).",
+  "id": "A403666",
+  "mentions": [
+    "A002388",
+    "A092742",
+    "A268315"
+  ],
+  "tags": [
+    "cons",
+    "easy",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 100,
+    "source": "joeis"
+  }
+}

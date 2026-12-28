@@ -1,0 +1,18 @@
+{
+  "description": "Numbers k such that 3^j*k reaches 1 in exactly j fewer Collatz steps than k for some j >= 1.",
+  "id": "A402694",
+  "mentions": [
+    "A006577",
+    "A400965",
+    "A402035",
+    "A402393"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 59,
+    "source": "joeis"
+  }
+}

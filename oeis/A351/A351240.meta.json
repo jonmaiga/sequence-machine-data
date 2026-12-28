@@ -1,5 +1,5 @@
 {
-  "description": "Numerator of the maximal sum of inverse squares of the singular values of symmetric Toeplitz anti-Hadamard matrices of order n.",
+  "description": "Numerator of the maximum sum of inverse squares of the singular values of symmetric Toeplitz anti-Hadamard matrices of order n.",
   "id": "A351240",
   "mentions": [
     "A005312",

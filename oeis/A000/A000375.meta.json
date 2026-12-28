@@ -1,5 +1,5 @@
 {
-  "description": "Topswops (1): start by shuffling n cards labeled 1..n. If top card is m, reverse order of top m cards, then repeat. a(n) is the maximal number of steps before top card is 1.",
+  "description": "Topswops (1): start by shuffling n cards labeled 1..n. If top card is m, reverse order of top m cards, then repeat. a(n) is the maximum number of steps before top card is 1.",
   "id": "A000375",
   "mentions": [
     "A000376",

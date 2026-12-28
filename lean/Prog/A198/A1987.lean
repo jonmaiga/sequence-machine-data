@@ -23,6 +23,7 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
+import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
@@ -75,6 +76,7 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
+import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -591,21 +593,6 @@ end A198704.P15133654442297160364
 
 The programs for A198705, there is no canonical definition to state claims against.
 -/
-
-/-! ## A198705.P18100548143255995868
-
-`A198708(A167499(n+3))`
--/
-
-namespace A198705.P18100548143255995868
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A198708 (A167499 (n + 3)).toNat
-
-end
-
-end A198705.P18100548143255995868
 
 /-! ## A198705.P1970404200237827649
 
@@ -7355,6 +7342,21 @@ end
 
 end A198777.P17278361862049091934
 
+/-! ## A198777.P16771757104347756131
+
+`A104937(A187829(n+1))`
+-/
+
+namespace A198777.P16771757104347756131
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A104937 (A187829 (n + 1)).toNat
+
+end
+
+end A198777.P16771757104347756131
+
 /-!
 # A198779: Primes from merging of 5 successive digits in decimal expansion of Euler-Mascheroni constant.
 
@@ -7441,21 +7443,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A198780.P8177145778227821697
-
-/-! ## A198780.P14460946878432881264
-
-`A125005(A185314(n))+A104940(n+1)`
--/
-
-namespace A198780.P14460946878432881264
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A125005 (A185314 n).toNat + A104940 (n + 1)
-
-end
-
-end A198780.P14460946878432881264
 
 /-! ## A198780.P12421298061827548873
 
@@ -7678,6 +7665,51 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A198784.P3475966288907514861
+
+/-! ## A198784.P17325518757339158832
+
+`A104944(A004907(n+2))`
+-/
+
+namespace A198784.P17325518757339158832
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A104944 (A004907 (n + 2)).toNat
+
+end
+
+end A198784.P17325518757339158832
+
+/-! ## A198784.P17411589643863783180
+
+`A104944(A077741(n+1))`
+-/
+
+namespace A198784.P17411589643863783180
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A104944 (A077741 (n + 1)).toNat
+
+end
+
+end A198784.P17411589643863783180
+
+/-! ## A198784.P2468596664731886193
+
+`A104944(A062399(n+1))`
+-/
+
+namespace A198784.P2468596664731886193
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A104944 (A062399 (n + 1)).toNat
+
+end
+
+end A198784.P2468596664731886193
 
 /-!
 # A198785: G.f. satisfies: A(x) = exp( Sum_{n>=1} A(x^n) / A(-x^n) * x^n/n ).
@@ -8038,21 +8070,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A198789.P1470840454696621161
-
-/-! ## A198789.P9676587085267414842
-
-`A348043((n+1)^A319367(n+1))`
--/
-
-namespace A198789.P9676587085267414842
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A348043 (SequenceMachineLib.roundAway ((n + 1 : ℚ) ^ (A319367 (n + 1) : ℤ))).toNat
-
-end
-
-end A198789.P9676587085267414842
 
 /-! ## A198789.P999093167222791904
 

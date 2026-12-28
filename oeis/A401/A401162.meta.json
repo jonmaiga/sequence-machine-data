@@ -1,0 +1,26 @@
+{
+  "description": "a(n) is the number of unordered pairs of distinct 2-element subsets of the set of divisors of n having the same gcd and the same lcm.",
+  "id": "A401162",
+  "mentions": [
+    "A000005",
+    "A000961",
+    "A001221",
+    "A002110",
+    "A006881",
+    "A018892",
+    "A034444",
+    "A048691",
+    "A055205",
+    "A063647"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 84,
+    "source": "oeis-bfile"
+  }
+}

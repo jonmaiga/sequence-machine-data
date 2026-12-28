@@ -1,0 +1,19 @@
+{
+  "description": "Numbers k with distinct exponents in their prime factorizations such that A062977(k) does not divide k.",
+  "id": "A402974",
+  "mentions": [
+    "A051903",
+    "A051904",
+    "A059404",
+    "A062977",
+    "A402932"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 56,
+    "source": "oeis-bfile"
+  }
+}

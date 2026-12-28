@@ -1,8 +1,12 @@
 {
   "description": "Dimension of the space spanned by the symmetric functions L_lambda of Gessel and Reutenauer, where lambda ranges over all partitions of n.",
   "id": "A121152",
-  "mentions": [],
+  "mentions": [
+    "A000041",
+    "A352457"
+  ],
   "tags": [
+    "formulas",
     "more",
     "nonn"
   ],

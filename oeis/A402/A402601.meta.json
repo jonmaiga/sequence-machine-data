@@ -1,0 +1,32 @@
+{
+  "description": "Lexicographically earliest infinite sequence such that a(i) = a(j) => A001065(i) = A001065(j), A306927(i) = A306927(j), and A046523(i) = A046523(j), for all i, j >= 1, where A001065(n) is sigma(n)-n, A306927(n) is A001615(n)-n, and A046523(n) is the smallest number with same prime signature as n.",
+  "id": "A402601",
+  "mentions": [
+    "A000203",
+    "A001065",
+    "A001615",
+    "A046523",
+    "A300235",
+    "A300249",
+    "A305800",
+    "A305895",
+    "A306927",
+    "A327931",
+    "A351260",
+    "A353560",
+    "A373379",
+    "A401722",
+    "A402379",
+    "A402600",
+    "A402602"
+  ],
+  "tags": [
+    "easy",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 105,
+    "source": "oeis-bfile"
+  }
+}

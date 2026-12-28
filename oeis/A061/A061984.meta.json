@@ -1,5 +1,5 @@
 {
-  "description": "a(n) = 1 + a([n/2]) + a([n/3]) with a(0) = 0.",
+  "description": "a(n) = 1 + a(floor(n/2)) + a(floor(n/3)) with a(0) = 0.",
   "id": "A061984",
   "mentions": [
     "A007731",

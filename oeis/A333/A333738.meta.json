@@ -1,5 +1,5 @@
 {
-  "description": "Number of non-isomorphic n X n nonnegative integer symmetric matrices with all row and column sums equal to n up to permutations of rows and columns.",
+  "description": "Number of equivalence classes of n X n nonnegative integer matrices with all row and column sums equal to n that are invariant under transposition, where equivalence is under independent row and column permutations.",
   "id": "A333738",
   "mentions": [
     "A333737"

@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of mutually nonattacking Super Queens on an n X n board. (A Super Queen is a queen with both queen and knight powers.)",
+  "description": "Maximum number of mutually nonattacking Super Queens on an n X n board. (A Super Queen is a queen with both queen and knight powers.)",
   "id": "A133143",
   "mentions": [
     "A051223",

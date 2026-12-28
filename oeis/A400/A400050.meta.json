@@ -1,0 +1,27 @@
+{
+  "description": "Number of steps remaining when a strip of paper folded in half n times the same way is opened so that every fold is a right angle and walked in 2^n unit steps from the tip held still during the first fold, erasing each loop as soon as the walk closes it.",
+  "id": "A400050",
+  "mentions": [
+    "A003229",
+    "A003230",
+    "A005811",
+    "A014577",
+    "A014707",
+    "A099545",
+    "A332383",
+    "A332384",
+    "A343181",
+    "A343182",
+    "A343949"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 44,
+    "source": "oeis-bfile"
+  }
+}

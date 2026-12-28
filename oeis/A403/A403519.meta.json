@@ -1,0 +1,19 @@
+{
+  "description": "Number of connected unlabeled simple graphs on n vertices such that, for every vertex, its neighbors form a connected graph.",
+  "id": "A403519",
+  "mentions": [
+    "A001349",
+    "A002218",
+    "A403516"
+  ],
+  "tags": [
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 10,
+    "source": "oeis-entry"
+  }
+}

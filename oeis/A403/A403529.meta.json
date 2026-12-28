@@ -1,0 +1,20 @@
+{
+  "description": "a(n) is the least number such that x has maximum order modulo n if and only if x has maximum order modulo a(n).",
+  "id": "A403529",
+  "mentions": [
+    "A002322",
+    "A111725",
+    "A403503",
+    "A403520"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 69,
+    "source": "oeis-bfile"
+  }
+}

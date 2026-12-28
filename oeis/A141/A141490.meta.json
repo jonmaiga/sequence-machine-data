@@ -1,5 +1,5 @@
 {
-  "description": "Least number k having n representations as the sum of the minimal number of squares, A002828.",
+  "description": "Least number k having n representations as the sum of the minimum number of squares, A002828.",
   "id": "A141490",
   "mentions": [
     "A002828",

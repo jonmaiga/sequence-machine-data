@@ -2,9 +2,14 @@
   "description": "Number of Carlitz compositions of n with exactly one descent.",
   "id": "A241691",
   "mentions": [
+    "A000009",
+    "A003242",
+    "A022567",
+    "A036469",
     "A241701"
   ],
   "tags": [
+    "formulas",
     "nonn"
   ],
   "terms": {

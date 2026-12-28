@@ -9,10 +9,10 @@ import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C007
 import Seq.B000.C008
-import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
+import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
@@ -34,8 +34,9 @@ import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C039
 import Seq.B000.C040
+import Seq.B000.C041
 import Seq.B000.C042
-import Seq.B000.C044
+import Seq.B000.C045
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -43,7 +44,6 @@ import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
-import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C014
@@ -68,6 +68,7 @@ import Seq.B006.C001
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
+import Seq.B008.C001
 import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
@@ -1965,7 +1966,7 @@ def P9562333997614889803.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P9562333997614889803.correct : P9562333997614889803.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A211813] [A211813.P9562333997614889803.a, A211813.P4229429204270368905.a] [A020706, A020706.P17542088062975438782.a, A000045, A000045.P11838749114346432762.a]
+  sequence_tactic Tactics.keepers_merged_references [A211813] [A211813.P9562333997614889803.a, A211813.P4229429204270368905.a] [A020706, A020706.P17542088062975438782.a, A000045, A000045.P1633355882836688186.a]
 
 end A211813
 
@@ -2073,7 +2074,7 @@ def P11043253040397632328.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P11043253040397632328.correct : P11043253040397632328.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A211813] [A211813.P11043253040397632328.a, A211813.P4229429204270368905.a] [A000045, A000045.P11838749114346432762.a]
+  sequence_tactic Tactics.keepers_merged_references [A211813] [A211813.P11043253040397632328.a, A211813.P4229429204270368905.a] [A000045, A000045.P1633355882836688186.a]
 
 end A211813
 
@@ -3243,21 +3244,6 @@ end
 
 end A211836.P5615742730704314319
 
-/-! ## A211836.P3737675128159631593
-
-`or(A010052(2*n), A344167(A100232(n)))`
--/
-
-namespace A211836.P3737675128159631593
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (A010052 (2 * n)) (A344167 (A100232 n).toNat)
-
-end
-
-end A211836.P3737675128159631593
-
 /-!
 # A211837: Number of nonnegative integer arrays of length n+4 with new values 0 upwards introduced in order, no three adjacent elements equal, and containing the value n+1.
 
@@ -4321,21 +4307,6 @@ end
 
 end A211855.P18081756824139446878
 
-/-! ## A211855.P12395371034908380026
-
-`A130940(A038348(n²))`
--/
-
-namespace A211855.P12395371034908380026
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A130940 (A038348 (n ^ 2)).toNat
-
-end
-
-end A211855.P12395371034908380026
-
 /-!
 # A211856: Number of representations of n as a sum of products of distinct pairs of positive integers, considered to be equivalent when terms or factors are reordered.
 
@@ -4438,6 +4409,21 @@ end
 
 end A211857.P16450093115579368576
 
+/-! ## A211857.P4064927699624644756
+
+`A212217(A004918(n+1))`
+-/
+
+namespace A211857.P4064927699624644756
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A212217 (A004918 (n + 1)).toNat
+
+end
+
+end A211857.P4064927699624644756
+
 /-!
 # A211858: Number of partitions of n into parts <= 3 with the property that all parts have distinct multiplicities.
 
@@ -4512,21 +4498,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A211860.P13686770658493631719
-
-/-! ## A211860.P4447212715675215412
-
-`A325325(n)+A318950(A000203(3*n+1))`
--/
-
-namespace A211860.P4447212715675215412
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A325325 n + A318950 (A000203 (3 * n + 1)).toNat
-
-end
-
-end A211860.P4447212715675215412
 
 /-! ## A211860.P16169184823789361212
 
@@ -5706,21 +5677,6 @@ end
 
 end A211871.P752640774359544752
 
-/-! ## A211871.P6383651854419837377
-
-`A091229(A336574(n))*A346085(n)`
--/
-
-namespace A211871.P6383651854419837377
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A091229 (A336574 n).toNat * A346085 n
-
-end
-
-end A211871.P6383651854419837377
-
 /-! ## A211871.P1600033410629228080
 
 `A345197(A327884(n+3))*A346085(n)`
@@ -5771,7 +5727,7 @@ end A211871.P9094190504670218207
 
 The programs for A211872, the canonical program `A211872.P2233114170905546091` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A211872 has offset 1).
 
-The definition of A211872 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 5000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A211872 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A211872.P14397473108964286521
@@ -6824,20 +6780,20 @@ end A211894.P6247305610020867214
 The programs for A211895, there is no canonical definition to state claims against.
 -/
 
-/-! ## A211895.P5312371199855628678
+/-! ## A211895.P4670776374096614914
 
-`A350845(a(n-1)+1)` with `a(0)=1, a(1)=3, a(2)=6`
+`A058152(A175388(n+1))`
 -/
 
-namespace A211895.P5312371199855628678
+namespace A211895.P4670776374096614914
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 3, 6] fun n a =>
-  A350845 (a (n - 1) + 1).toNat
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A058152 (A175388 (n + 1)).toNat
 
 end
 
-end A211895.P5312371199855628678
+end A211895.P4670776374096614914
 
 /-!
 # A211896: G.f.: exp( Sum_{n>=1} 3 * Jacobsthal(n)^4 * x^n/n ), where Jacobsthal(n) = A001045(n).

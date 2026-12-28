@@ -24,17 +24,18 @@ import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
+import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
-import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
+import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
@@ -45,6 +46,7 @@ import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
+import Seq.B000.C048
 import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
@@ -57,6 +59,7 @@ import Seq.B001.C007
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
+import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B001.C014
 import Seq.B002.C000
@@ -74,6 +77,7 @@ import Seq.B004.C002
 import Seq.B004.C003
 import Seq.B005.C000
 import Seq.B005.C001
+import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B007.C000
@@ -92,7 +96,6 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -104,6 +107,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
@@ -771,21 +775,6 @@ end
 
 end A080904.P4770422455586420408
 
-/-! ## A080904.P13989051725461940966
-
-`A249821(A000124(n))+A062028(2*n)`
--/
-
-namespace A080904.P13989051725461940966
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A249821 (A000124 n).toNat + A062028 (2 * n)
-
-end
-
-end A080904.P13989051725461940966
-
 /-!
 # A080905: Sequence of run lengths in first differences of A080900.
 
@@ -1239,24 +1228,6 @@ end
 
 end A080909.P1596949255843069305
 
-/-! ## A080909.P717861884270241265
-
-`A008683(A002106(∑[A323287(n+1)]))`
--/
-
-namespace A080909.P717861884270241265
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A323287 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008683 (A002106 (∑ j ∈ Finset.range (n + 1), f1 j).toNat).toNat
-
-end
-
-end A080909.P717861884270241265
-
 /-! ## A080909.P1306838921021585637
 
 `A008683(A282909(n)-A059365(n))`
@@ -1286,6 +1257,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A080909.P2676221459811304527
+
+/-! ## A080909.P2623923272925952655
+
+`A156277(A200862(n))`
+-/
+
+namespace A080909.P2623923272925952655
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A156277 (A200862 n).toNat
+
+end
+
+end A080909.P2623923272925952655
 
 /-!
 # A080911: a(n) = binomial(n!,(n-1)!).
@@ -1471,6 +1457,66 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A080915.P11938221866972989536
+
+/-! ## A080915.P1600484102850317459
+
+`and(A137846(n), A335574(n))`
+-/
+
+namespace A080915.P1600484102850317459
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A137846 n) (A335574 n)
+
+end
+
+end A080915.P1600484102850317459
+
+/-! ## A080915.P10768070183863212606
+
+`and(A068975(n+1), A137846(n))`
+-/
+
+namespace A080915.P10768070183863212606
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A068975 (n + 1)) (A137846 n)
+
+end
+
+end A080915.P10768070183863212606
+
+/-! ## A080915.P1018231212578512834
+
+`and(A137846(n), A340713(n+1))`
+-/
+
+namespace A080915.P1018231212578512834
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A137846 n) (A340713 (n + 1))
+
+end
+
+end A080915.P1018231212578512834
+
+/-! ## A080915.P8975018624980598590
+
+`and(A137846(n), A349820(n+1))`
+-/
+
+namespace A080915.P8975018624980598590
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A137846 n) (A349820 (n + 1))
+
+end
+
+end A080915.P8975018624980598590
 
 /-!
 # A080916: Number of electrons in outermost electron subshell in chemical element number n.
@@ -6818,21 +6864,6 @@ end
 
 end A080942.P17050183441518090576
 
-/-! ## A080942.P9574272763064730393
-
-`A355733(A355733(2*(n+1)²))`
--/
-
-namespace A080942.P9574272763064730393
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A355733 (A355733 (2 * (n + 1) ^ 2)).toNat
-
-end
-
-end A080942.P9574272763064730393
-
 /-! ## A080942.P5714641607132906311
 
 `A257743(A255462(n+1))`
@@ -6847,6 +6878,36 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A080942.P5714641607132906311
+
+/-! ## A080942.P13421915025159730923
+
+`A334216(A401698(n+1))`
+-/
+
+namespace A080942.P13421915025159730923
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A334216 (A401698 (n + 1)).toNat
+
+end
+
+end A080942.P13421915025159730923
+
+/-! ## A080942.P5855855337723132226
+
+`A302031(A255410(n+1))`
+-/
+
+namespace A080942.P5855855337723132226
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A302031 (A255410 (n + 1)).toNat
+
+end
+
+end A080942.P5855855337723132226
 
 /-!
 # A080943: Numbers having exactly two divisors that are also suffixes in binary representation.
@@ -7211,6 +7272,27 @@ end
 
 end A080944.P5257623391979234202
 
+/-! ## A080944.P3137945326709754060
+
+`eq[1, A336138(A080941(n+1))]+1`
+-/
+
+namespace A080944.P3137945326709754060
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  1
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A336138 (A080941 (n + 1)).toNat
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n + 1
+
+end
+
+end A080944.P3137945326709754060
+
 /-! ## A080944.P9427071295724359210
 
 `eq[A080940(n+1), A080941(n+1)]+1`
@@ -7231,6 +7313,42 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A080944.P9427071295724359210
+
+/-! ## A080944.P1725690106426771874
+
+`record[A000027(n+1)/A336138(A080941(n+1))]`
+-/
+
+namespace A080944.P1725690106426771874
+noncomputable section
+
+def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A000027 (n + 1) : ℚ) / (A336138 (A080941 (n + 1)).toNat : ℚ)
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+
+end
+
+end A080944.P1725690106426771874
+
+/-! ## A080944.P4574137136594472180
+
+`record[(A005408(n)-n)/A336138(A080941(n+1))]`
+-/
+
+namespace A080944.P4574137136594472180
+noncomputable section
+
+def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A005408 n - (n : ℤ) : ℚ) / (A336138 (A080941 (n + 1)).toNat : ℚ)
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+
+end
+
+end A080944.P4574137136594472180
 
 /-! ## A080944.P2748516699079272962
 
@@ -7307,64 +7425,6 @@ end
 
 end A080944.P224429374930883042
 
-/-! ## A080944.P6717002339945447106
-
-`comp[A142150(A080945(n+1))]`
--/
-
-namespace A080944.P6717002339945447106
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A142150 (A080945 (n + 1)).toNat
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n
-
-end
-
-end A080944.P6717002339945447106
-
-/-! ## A080944.P3137945326709754060
-
-`eq[1, A336138(A080941(n+1))]+1`
--/
-
-namespace A080944.P3137945326709754060
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A336138 (A080941 (n + 1)).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n + 1
-
-end
-
-end A080944.P3137945326709754060
-
-/-! ## A080944.P1725690106426771874
-
-`record[A000027(n+1)/A336138(A080941(n+1))]`
--/
-
-namespace A080944.P1725690106426771874
-noncomputable section
-
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A000027 (n + 1) : ℚ) / (A336138 (A080941 (n + 1)).toNat : ℚ)
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A080944.P1725690106426771874
-
 /-! ## A080944.P8967932947810143799
 
 `record[A028242(2*n)/A336138(A080941(n+1))]`
@@ -7383,23 +7443,24 @@ end
 
 end A080944.P8967932947810143799
 
-/-! ## A080944.P4574137136594472180
+/-! ## A080944.P6717002339945447106
 
-`record[(A005408(n)-n)/A336138(A080941(n+1))]`
+`comp[A142150(A080945(n+1))]`
 -/
 
-namespace A080944.P4574137136594472180
+namespace A080944.P6717002339945447106
 noncomputable section
 
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A005408 n - (n : ℤ) : ℚ) / (A336138 (A080941 (n + 1)).toNat : ℚ)
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A142150 (A080945 (n + 1)).toNat
 
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n
 
 end
 
-end A080944.P4574137136594472180
+end A080944.P6717002339945447106
 
 /-!
 # A080945: Numbers having more than two divisors that are also suffixes in binary representation.
@@ -8638,21 +8699,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A080953.P7332634962388716807
-
-/-! ## A080953.P14228337443811801599
-
-`A163482((2*n+1)*A058343(n))`
--/
-
-namespace A080953.P14228337443811801599
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A163482 ((2 * n + 1 : ℤ) * A058343 n).toNat
-
-end
-
-end A080953.P14228337443811801599
 
 /-! ## A080953.P5489337260402746967
 

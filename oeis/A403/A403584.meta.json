@@ -1,0 +1,20 @@
+{
+  "description": "Largest prime p such that the supersingular 2-isogeny graph in characteristic p has diameter at most n.",
+  "id": "A403584",
+  "mentions": [
+    "A007917",
+    "A116563",
+    "A401647"
+  ],
+  "tags": [
+    "formulas",
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 24,
+    "source": "oeis-entry"
+  }
+}

@@ -1,16 +1,27 @@
 {
-  "description": "A nonsense sequence.",
+  "description": "Triangle read by rows: T(n, k) (1 <= k <= n) is the (k + 1)-th order Fibonacci number b_k(n), with b_k(n) = 1 for 1 <= n <= k + 1 and b_k(n) = Sum_{j=1..k+1} b_k(n - j) for n > k + 1.",
   "id": "A138201",
-  "mentions": [],
+  "mentions": [
+    "A000045",
+    "A000213",
+    "A000288",
+    "A000322",
+    "A000383",
+    "A060455",
+    "A061451",
+    "A092921",
+    "A345372"
+  ],
   "tags": [
+    "easy",
+    "formulas",
     "less",
     "nonn",
-    "tabl",
-    "uned"
+    "tabl"
   ],
   "terms": {
     "offset": 1,
     "size": 66,
-    "source": "oeis-entry"
+    "source": "oeis-bfile"
   }
 }

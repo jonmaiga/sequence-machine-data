@@ -15,7 +15,6 @@ import Seq.B000.C011
 import Seq.B000.C013
 import Seq.B000.C015
 import Seq.B000.C016
-import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C022
 import Seq.B000.C023
@@ -24,10 +23,11 @@ import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B000.C030
-import Seq.B000.C037
 import Seq.B000.C038
+import Seq.B000.C039
 import Seq.B000.C043
 import Seq.B000.C048
+import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C003
@@ -37,7 +37,6 @@ import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C010
-import Seq.B001.C013
 import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
@@ -62,6 +61,7 @@ import Seq.B006.C000
 import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
+import Seq.B008.C001
 import Seq.B009.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
@@ -87,7 +87,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers_references
@@ -5919,6 +5918,28 @@ end
 
 end A158338.P11654675218877336571
 
+/-! ## A158338.P15903905438209940318
+
+`∩[A067531(n+1), A348718(n+1)]`
+-/
+
+namespace A158338.P15903905438209940318
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A067531 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A348718 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A158338.P15903905438209940318
+
 /-! ## A158338.P12735952978566896000
 
 `∩[A067531(n+1), A080257(n+1)]`
@@ -5940,6 +5961,28 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A158338.P12735952978566896000
+
+/-! ## A158338.P11031706849018703911
+
+`∩[A067531(n+1), A379722(n+1)]`
+-/
+
+namespace A158338.P11031706849018703911
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A067531 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A379722 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A158338.P11031706849018703911
 
 /-! ## A158338.P13466687574495020228
 
@@ -6095,19 +6138,19 @@ end
 
 end A158338.P10629328675054295796
 
-/-! ## A158338.P15903905438209940318
+/-! ## A158338.P9390857532097067837
 
-`∩[A067531(n+1), A348718(n+1)]`
+`∩[A067531(n+1), A168496(n+1)]`
 -/
 
-namespace A158338.P15903905438209940318
+namespace A158338.P9390857532097067837
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A067531 (n + 1)
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A348718 (n + 1)
+  A168496 (n + 1)
 
 open Classical in
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
@@ -6115,7 +6158,7 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A158338.P15903905438209940318
+end A158338.P9390857532097067837
 
 /-!
 # A158339: Semiprimes that are the sum of four successive semiprimes.
@@ -8897,21 +8940,6 @@ end
 
 end A158384.P14099460722169790696
 
-/-! ## A158384.P1443034880716914799
-
-`A238598(A140730(n))+A000217(n)`
--/
-
-namespace A158384.P1443034880716914799
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A238598 (A140730 n).toNat + A000217 n
-
-end
-
-end A158384.P1443034880716914799
-
 /-! ## A158384.P2143739088755418473
 
 `or(A331995(A133263(n)), A341907(n))`
@@ -8927,20 +8955,38 @@ end
 
 end A158384.P2143739088755418473
 
-/-! ## A158384.P2524242305957117753
+/-! ## A158384.P10851087066106238420
 
-`A356944(A180107(n)+A087811(n+1))`
+`∑[A380959(n²)+n]`
 -/
 
-namespace A158384.P2524242305957117753
+namespace A158384.P10851087066106238420
 noncomputable section
 
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A380959 (n ^ 2) + (n : ℤ)
+
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A356944 (A180107 n + A087811 (n + 1)).toNat
+  ∑ j ∈ Finset.range (n + 1), f1 j
 
 end
 
-end A158384.P2524242305957117753
+end A158384.P10851087066106238420
+
+/-! ## A158384.P5329581112871385787
+
+`A139338(A398906(n))`
+-/
+
+namespace A158384.P5329581112871385787
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A139338 (A398906 n).toNat
+
+end
+
+end A158384.P5329581112871385787
 
 /-!
 # A158385: a(n) = 676*n^2 + 2*n.

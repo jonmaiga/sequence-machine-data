@@ -1,5 +1,5 @@
 {
-  "description": "Nonnegative numbers n such that abs(n^4 - 97n^3 + 3294n^2 - 45458n + 213589) is prime.",
+  "description": "Nonnegative numbers k such that abs(k^4 - 97*k^3 + 3294*k^2 - 45458*k + 213589) is prime.",
   "id": "A268200",
   "mentions": [
     "A005846",
@@ -28,6 +28,6 @@
   "terms": {
     "offset": 1,
     "size": 67,
-    "source": "oeis-bfile"
+    "source": "joeis"
   }
 }

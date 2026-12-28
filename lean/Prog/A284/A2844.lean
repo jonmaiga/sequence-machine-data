@@ -13,6 +13,7 @@ import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
+import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
@@ -38,8 +39,10 @@ import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
+import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C049
 import Seq.B000.C050
@@ -53,7 +56,7 @@ import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C011
-import Seq.B001.C012
+import Seq.B001.C013
 import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
@@ -106,7 +109,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged_references
 import Tactics.common_recurrence
 import Tactics.generating_function
@@ -298,6 +300,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A284402.P8079439683654668372
+
+/-! ## A284402.P9906676541679260664
+
+`A092525(A284543(n))`
+-/
+
+namespace A284402.P9906676541679260664
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A092525 (A284543 n).toNat
+
+end
+
+end A284402.P9906676541679260664
 
 /-!
 # A284403: Binary representation of the x-axis, from the left edge to the origin, of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 913", based on the 5-celled von Neumann neighborhood.
@@ -953,49 +970,6 @@ end A284405
 The programs for A284406, there is no canonical definition to state claims against.
 -/
 
-/-! ## A284406.P13866291880812974573
-
-`∩[A257591(n+1), A375738(n+1)]`
--/
-
-namespace A284406.P13866291880812974573
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A257591 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A375738 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A284406.P13866291880812974573
-
-/-! ## A284406.P7228315343666787674
-
-`lt[A318809(n+1), A318829(n+1)]+1`
--/
-
-namespace A284406.P7228315343666787674
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A318809 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A318829 (n + 1)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n + 1
-
-end
-
-end A284406.P7228315343666787674
-
 /-! ## A284406.P8083870848809460291
 
 `A329589(n+1)-A221146(A000225(n+4))`
@@ -1010,27 +984,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A284406.P8083870848809460291
-
-/-! ## A284406.P9790856409790909145
-
-`A109613(lt[A318809(n+1), A318829(n+1)])`
--/
-
-namespace A284406.P9790856409790909145
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A318809 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A318829 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A109613 (SequenceMachineLib.nth (fun j => f1 j < f2 j) n)
-
-end
-
-end A284406.P9790856409790909145
 
 /-!
 # A284407: Binary representation of the x-axis, from the left edge to the origin, of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 918", based on the 5-celled von Neumann neighborhood.
@@ -3578,6 +3531,52 @@ def P3253295498520217335.Spec : Prop :=
 
 end A284443
 
+/-! ## A284443.P8352650485427542799
+
+`A264940(A287545(n))`
+-/
+
+namespace A284443.P8352650485427542799
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A264940 (A287545 n).toNat
+
+end
+
+end A284443.P8352650485427542799
+
+namespace A284443
+
+/-- `A264940(A287545(n))` -/
+def P8352650485427542799.Spec : Prop :=
+  ∀ n, P8352650485427542799.a n = A284443 (n + 1)
+
+end A284443
+
+/-! ## A284443.P17120123432506820151
+
+`A073189(A336287(n+2))`
+-/
+
+namespace A284443.P17120123432506820151
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A073189 (A336287 (n + 2)).toNat
+
+end
+
+end A284443.P17120123432506820151
+
+namespace A284443
+
+/-- `A073189(A336287(n+2))` -/
+def P17120123432506820151.Spec : Prop :=
+  ∀ n, P17120123432506820151.a n = A284443 (n + 1)
+
+end A284443
+
 /-!
 # A284444: a(n) = Sum_{d|n, d == 3 (mod 7)} d.
 
@@ -4515,21 +4514,6 @@ end
 
 end A284457.P13670636817945186949
 
-/-! ## A284457.P10158028224903450154
-
-`A122313(A182944(n+1))`
--/
-
-namespace A284457.P10158028224903450154
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A122313 (A182944 (n + 1)).toNat
-
-end
-
-end A284457.P10158028224903450154
-
 /-!
 # A284458: Number of pairs (f,g) of endofunctions on [n] such that the composite function gf has no fixed point.
 
@@ -5403,21 +5387,6 @@ end
 
 end A284463.P9250296194307010019
 
-/-! ## A284463.P13620203229503029740
-
-`A284002(A284005(n))-A174275(3*n+4)`
--/
-
-namespace A284463.P13620203229503029740
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A284002 (A284005 n).toNat - A174275 (3 * n + 4)
-
-end
-
-end A284463.P13620203229503029740
-
 /-!
 # A284464: Number of compositions (ordered partitions) of n into squarefree divisors of n.
 
@@ -5438,21 +5407,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A284464.P2058276383072734865
-
-/-! ## A284464.P4117132987680077542
-
-`A358636(A295551(2*n+1)-A060118(n))`
--/
-
-namespace A284464.P4117132987680077542
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A358636 (A295551 (2 * n + 1) - A060118 n).toNat
-
-end
-
-end A284464.P4117132987680077542
 
 /-! ## A284464.P7955796551729698179
 
@@ -6847,36 +6801,6 @@ end
 
 end A284475.P14619071776357098084
 
-/-! ## A284475.P8675241233318057149
-
-`A353154(n+1)+A146076(n+1)`
--/
-
-namespace A284475.P8675241233318057149
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A353154 (n + 1) + A146076 (n + 1)
-
-end
-
-end A284475.P8675241233318057149
-
-/-! ## A284475.P4484604689476711664
-
-`A097012(n+1)-A204217(n+1)`
--/
-
-namespace A284475.P4484604689476711664
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A097012 (n + 1) - A204217 (n + 1)
-
-end
-
-end A284475.P4484604689476711664
-
 /-! ## A284475.P8604428207844297294
 
 `A353149(n+1)-A000593(n+1)`
@@ -6892,21 +6816,6 @@ end
 
 end A284475.P8604428207844297294
 
-/-! ## A284475.P9222366210632988673
-
-`A353149(n+1)-A318876(n+1)`
--/
-
-namespace A284475.P9222366210632988673
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A353149 (n + 1) - A318876 (n + 1)
-
-end
-
-end A284475.P9222366210632988673
-
 /-! ## A284475.P14811730629041277395
 
 `A245092(2*n+1)-A204217(n+1)`
@@ -6921,6 +6830,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A284475.P14811730629041277395
+
+/-! ## A284475.P8675241233318057149
+
+`A353154(n+1)+A146076(n+1)`
+-/
+
+namespace A284475.P8675241233318057149
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A353154 (n + 1) + A146076 (n + 1)
+
+end
+
+end A284475.P8675241233318057149
 
 /-!
 # A284476: Smallest number with same factorization shape as n.
@@ -9722,6 +9646,24 @@ end
 
 end A284494.P8358888064889298604
 
+/-! ## A284494.P1365999777056150635
+
+`A380851(∑[n])²`
+-/
+
+namespace A284494.P1365999777056150635
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A380851 (∑ j ∈ Finset.range (n + 1), f1 j) ^ 2
+
+end
+
+end A284494.P1365999777056150635
+
 /-! ## A284494.P12207214646652188826
 
 `A089408(2*n)²`
@@ -9781,24 +9723,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A284494.P17475929625108962160
-
-/-! ## A284494.P412858794271375742
-
-`A367024(∑[n]+n)²`
--/
-
-namespace A284494.P412858794271375742
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A367024 (∑ j ∈ Finset.range (n + 1), f1 j + n) ^ 2
-
-end
-
-end A284494.P412858794271375742
 
 /-!
 # A284495: a(n) is the least number such that d(a(n)) = d(R(a(n)))/n, where R(n) is the digit reverse of n and d(n) is the number of divisors of n.

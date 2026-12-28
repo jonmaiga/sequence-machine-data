@@ -1,0 +1,19 @@
+{
+  "description": "Expansion of (Sum_{k>=0} binomial(8*k,k) * x^k)^(1/4).",
+  "id": "A403423",
+  "mentions": [
+    "A004381",
+    "A007556",
+    "A383965",
+    "A403424"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 19,
+    "source": "joeis"
+  }
+}

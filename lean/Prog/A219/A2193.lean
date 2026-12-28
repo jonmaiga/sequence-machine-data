@@ -19,14 +19,12 @@ import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
-import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C026
 import Seq.B000.C027
-import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
-import Seq.B000.C032
+import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
@@ -34,19 +32,20 @@ import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
-import Seq.B000.C044
+import Seq.B000.C043
 import Seq.B000.C045
 import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C050
 import Seq.B000.C051
-import Seq.B000.C052
+import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C003
 import Seq.B001.C006
 import Seq.B001.C010
-import Seq.B001.C013
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C004
@@ -202,28 +201,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A219301.P6991964884918823383
-
-/-! ## A219301.P9206854676480385430
-
-`∪[A000961(n+1), A361868(A220787(n+1))]`
--/
-
-namespace A219301.P9206854676480385430
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000961 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A361868 (A220787 (n + 1)).toNat
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A219301.P9206854676480385430
 
 /-!
 # A219302: Numbers having factorization Product_{i=1..m} p(i)^e(i) such that m > 1 and p(i) + e(i) is the same for each i.
@@ -736,6 +713,21 @@ end
 
 end A219311.P8556712825201952592
 
+/-! ## A219311.P5655400825538121551
+
+`A319081(A317327(n))`
+-/
+
+namespace A219311.P5655400825538121551
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A319081 (A317327 n).toNat
+
+end
+
+end A219311.P5655400825538121551
+
 /-!
 # A219312: Composition of the binomial transform of Fibonacci numbers and the Catalan transform of Fibonacci numbers.
 
@@ -1101,6 +1093,28 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A219324.P400393821143527571
+
+/-! ## A219324.P14529597133888415693
+
+`∩[A219327(n+1), A280823(n+1)]`
+-/
+
+namespace A219324.P14529597133888415693
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A219327 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A280823 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A219324.P14529597133888415693
 
 /-!
 # A219326: Positive integers m that are equal to the determinant of the circulant matrix formed by the decimal digits of m in reverse order.
@@ -1519,6 +1533,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A219347.P531651404760637181
+
+/-! ## A219347.P7120237084958809120
+
+`A357859(A057728(n+1))`
+-/
+
+namespace A219347.P7120237084958809120
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A357859 (A057728 (n + 1)).toNat
+
+end
+
+end A219347.P7120237084958809120
 
 /-!
 # A219348: Number of n X n arrays of the minimum value of corresponding elements and their horizontal, vertical, diagonal or antidiagonal neighbors in a random, but sorted with lexicographically nondecreasing rows and columns, 0..1 n X n array.
@@ -2086,27 +2115,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A219361.P852975821271089480
-
-/-!
-# A219362: Numbers k such that the product of divisors of sigma(k) is divisible by the product of divisors of k.
-
-The programs for A219362, there is no canonical definition to state claims against.
--/
-
-/-! ## A219362.P11867599111272103605
-
-`A263928(A073956(n+1))`
--/
-
-namespace A219362.P11867599111272103605
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A263928 (A073956 (n + 1)).toNat
-
-end
-
-end A219362.P11867599111272103605
 
 /-!
 # A219364: Numbers k whose product of divisors is greater than the product of divisors of sigma(k).

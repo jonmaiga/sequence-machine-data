@@ -2,6 +2,8 @@
   "description": "1-gonal pyramidal numbers.",
   "id": "A254749",
   "mentions": [
+    "A000292",
+    "A000326",
     "A005581",
     "A005586",
     "A129936"

@@ -1,5 +1,5 @@
 {
-  "description": "Maximal digit value in primorial base expansion of A327860(n): a(n) = A328114(A327860(n)).",
+  "description": "Maximum digit value in the primorial base expansion of A327860(n): a(n) = A328114(A327860(n)).",
   "id": "A328392",
   "mentions": [
     "A002110",

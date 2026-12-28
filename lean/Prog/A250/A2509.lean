@@ -8,17 +8,16 @@ import Seq.B000.C011
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C026
-import Seq.B000.C028
+import Seq.B000.C027
 import Seq.B000.C029
-import Seq.B000.C032
 import Seq.B000.C033
+import Seq.B000.C034
 import Seq.B000.C038
 import Seq.B000.C039
-import Seq.B000.C040
+import Seq.B000.C041
 import Seq.B000.C043
 import Seq.B000.C050
 import Seq.B001.C000
-import Seq.B001.C002
 import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C007
@@ -39,10 +38,9 @@ import Seq.Opaque.C008
 import Seq.Opaque.C011
 import Seq.Opaque.C013
 import Seq.Opaque.C014
-import Seq.Opaque.C015
+import Seq.Opaque.C016
 import Seq.Opaque.C019
 import Seq.Opaque.C020
-import Seq.Opaque.C021
 
 /-!
 # A250900: Number of (2+1) X (n+1) 0..2 arrays with nondecreasing x(i,j)-x(i,j-1) in the i direction and nondecreasing absolute value of x(i,j)-x(i-1,j) in the j direction.
@@ -743,20 +741,20 @@ end
 
 end A250918.P12702259365436676124
 
-/-! ## A250918.P2999381503287585254
+/-! ## A250918.P2678695709401248674
 
-`floor(1/(A238789(8*n+1)+n)*9^n)`
+`A282168(A027826(n))`
 -/
 
-namespace A250918.P2999381503287585254
+namespace A250918.P2678695709401248674
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊1 / (A238789 (8 * n + 1) + (n : ℤ) : ℚ) * (9 ^ n : ℚ)⌋
+  A282168 (A027826 n).toNat
 
 end
 
-end A250918.P2999381503287585254
+end A250918.P2678695709401248674
 
 /-!
 # A250919: Number of (n+1)X(n+1) 0..2 arrays with no 2X2 subblock having its minimum diagonal element less than its minimum antidiagonal element.
@@ -1141,24 +1139,6 @@ end
 
 end A250928.P2842434400891384315
 
-/-! ## A250928.P4046273291856522285
-
-`record[gcd(A053616(n), A250935(n+1))]`
--/
-
-namespace A250928.P4046273291856522285
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (A053616 n) (A250935 (n + 1))
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A250928.P4046273291856522285
-
 /-!
 # A250929: Number of (n+1)X(2+1) 0..3 arrays with no 2X2 subblock having a diagonal absolute difference less than its antidiagonal absolute difference.
 
@@ -1182,24 +1162,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A250929.P15132225637515430119
-
-/-! ## A250929.P16052281611548421047
-
-`record[gcd(A053616(n), A250935(n+2))]`
--/
-
-namespace A250929.P16052281611548421047
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (A053616 n) (A250935 (n + 2))
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A250929.P16052281611548421047
 
 /-! ## A250929.P8959919071726060344
 

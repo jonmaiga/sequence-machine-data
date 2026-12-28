@@ -1,0 +1,23 @@
+{
+  "description": "a(n) = A099302(A402808(n)).",
+  "id": "A402809",
+  "mentions": [
+    "A003415",
+    "A099302",
+    "A235224",
+    "A276150",
+    "A327969",
+    "A351029",
+    "A402808"
+  ],
+  "tags": [
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 3,
+    "size": 25,
+    "source": "oeis-entry"
+  }
+}

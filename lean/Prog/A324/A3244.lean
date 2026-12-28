@@ -11,34 +11,33 @@ import Seq.B000.C008
 import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
-import Seq.B000.C012
+import Seq.B000.C013
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
-import Seq.B000.C022
+import Seq.B000.C021
+import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C026
+import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C035
 import Seq.B000.C037
-import Seq.B000.C039
+import Seq.B000.C038
+import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
-import Seq.B000.C045
 import Seq.B000.C046
-import Seq.B000.C049
-import Seq.B000.C052
+import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
-import Seq.B001.C005
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
@@ -67,7 +66,6 @@ import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B006.C001
-import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B008.C000
 import Seq.B009.C000
@@ -758,27 +756,6 @@ end A324409.P15890768160021563111
 The programs for A324410, there is no canonical definition to state claims against.
 -/
 
-/-! ## A324410.P11262627166626669362
-
-`A340611(A047993(2*(n+2))+∑[∑{e}[n, #]])`
--/
-
-namespace A324410.P11262627166626669362
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ p ∈ Nat.primeFactors (f2 n), Nat.factorization (f2 n) p
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A340611 (A047993 (2 * (n + 2)) + ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ)).toNat
-
-end
-
-end A324410.P11262627166626669362
-
 /-! ## A324410.P12367740201472977188
 
 `A330027(A000213(n)-A280634(n+1))`
@@ -793,21 +770,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A324410.P12367740201472977188
-
-/-! ## A324410.P6077022975507278953
-
-`A254011(or(A257520(n), A343162(n+1)))`
--/
-
-namespace A324410.P6077022975507278953
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A254011 (Int.lor (A257520 n) (A343162 (n + 1))).toNat
-
-end
-
-end A324410.P6077022975507278953
 
 /-! ## A324410.P17170291627278912360
 
@@ -838,72 +800,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A324410.P4437405118812249103
-
-/-!
-# A324411: Number of minimally 4-edge-connected non-isomorphic n-vertex graphs.
-
-The programs for A324411, there is no canonical definition to state claims against.
--/
-
-/-! ## A324411.P4753509582915768692
-
-`A352131(A094974(n))`
--/
-
-namespace A324411.P4753509582915768692
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A352131 (A094974 n).toNat
-
-end
-
-end A324411.P4753509582915768692
-
-/-! ## A324411.P11356587796549015209
-
-`A339218(A286496(n+1))`
--/
-
-namespace A324411.P11356587796549015209
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A339218 (A286496 (n + 1)).toNat
-
-end
-
-end A324411.P11356587796549015209
-
-/-! ## A324411.P38326094698897108
-
-`A352493(10*A004696(n))`
--/
-
-namespace A324411.P38326094698897108
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A352493 (10 * A004696 n).toNat
-
-end
-
-end A324411.P38326094698897108
-
-/-! ## A324411.P10423633202737196493
-
-`round(A332291(3*n+4)/A272183(n+1))`
--/
-
-namespace A324411.P10423633202737196493
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway ((A332291 (3 * n + 4) : ℚ) / (A272183 (n + 1) : ℚ))
-
-end
-
-end A324411.P10423633202737196493
 
 /-!
 # A324412: Number of minimally 5-edge-connected non-isomorphic n-vertex graphs.
@@ -962,21 +858,6 @@ end
 
 end A324412.P17942500598179167533
 
-/-! ## A324412.P6338057111718658373
-
-`A091264(A107244(n))`
--/
-
-namespace A324412.P6338057111718658373
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A091264 (A107244 n).toNat
-
-end
-
-end A324412.P6338057111718658373
-
 /-! ## A324412.P6394266223865134588
 
 `A219923(A001250(n))`
@@ -991,6 +872,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A324412.P6394266223865134588
+
+/-! ## A324412.P5048056908734677797
+
+`A342720(A017990(n))`
+-/
+
+namespace A324412.P5048056908734677797
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A342720 (A017990 n).toNat
+
+end
+
+end A324412.P5048056908734677797
 
 /-!
 # A324413: Number of minimally 6-edge-connected non-isomorphic n-vertex graphs.
@@ -1079,21 +975,6 @@ end A324413.P13654647487596823053
 The programs for A324414, there is no canonical definition to state claims against.
 -/
 
-/-! ## A324414.P17276151625528365363
-
-`round(A305356(n+1)/A130642(3*n+4))`
--/
-
-namespace A324414.P17276151625528365363
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway ((A305356 (n + 1) : ℚ) / (A130642 (3 * n + 4) : ℚ))
-
-end
-
-end A324414.P17276151625528365363
-
 /-! ## A324414.P11761172490190993082
 
 `A103221(C(A097356(n), A308931(n)))`
@@ -1108,21 +989,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A324414.P11761172490190993082
-
-/-! ## A324414.P7159151734215785848
-
-`A363731(A363251(n)-A321742(n+1))`
--/
-
-namespace A324414.P7159151734215785848
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A363731 (A363251 n - A321742 (n + 1)).toNat
-
-end
-
-end A324414.P7159151734215785848
 
 /-! ## A324414.P14653129201743551559
 
@@ -1316,21 +1182,6 @@ end A324418.P1834141502195010595
 The programs for A324420, there is no canonical definition to state claims against.
 -/
 
-/-! ## A324420.P18123903224020647885
-
-`A300584(A354830(n))`
--/
-
-namespace A324420.P18123903224020647885
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A300584 (A354830 n).toNat
-
-end
-
-end A324420.P18123903224020647885
-
 /-! ## A324420.P1064067679950429654
 
 `A309262(A185034(n)²)`
@@ -1345,21 +1196,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A324420.P1064067679950429654
-
-/-! ## A324420.P5284019873733470404
-
-`A239689(A151518(n+1))`
--/
-
-namespace A324420.P5284019873733470404
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A239689 (A151518 (n + 1)).toNat
-
-end
-
-end A324420.P5284019873733470404
 
 /-! ## A324420.P10000235923565525026
 
@@ -1391,26 +1227,41 @@ end
 
 end A324420.P16112723642752237814
 
+/-! ## A324420.P8645340370829811145
+
+`A122180(A303141(n+2))`
+-/
+
+namespace A324420.P8645340370829811145
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A122180 (A303141 (n + 2)).toNat
+
+end
+
+end A324420.P8645340370829811145
+
+/-! ## A324420.P6179286368600640286
+
+`A350899(A262258(n+2))`
+-/
+
+namespace A324420.P6179286368600640286
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A350899 (A262258 (n + 2)).toNat
+
+end
+
+end A324420.P6179286368600640286
+
 /-!
 # A324421: Number of minimally 7-connected non-isomorphic n-vertex graphs.
 
 The programs for A324421, there is no canonical definition to state claims against.
 -/
-
-/-! ## A324421.P2064964272109355555
-
-`A383711(A190165(n))`
--/
-
-namespace A324421.P2064964272109355555
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A383711 (A190165 n).toNat
-
-end
-
-end A324421.P2064964272109355555
 
 /-! ## A324421.P17388404355965516631
 
@@ -1610,21 +1461,6 @@ end
 
 end A324430.P14011901430655477040
 
-/-! ## A324430.P13913894699928043740
-
-`A191931(A020085(n)+1)`
--/
-
-namespace A324430.P13913894699928043740
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A191931 (A020085 n + 1).toNat
-
-end
-
-end A324430.P13913894699928043740
-
 /-!
 # A324431: Number of labeled cyclic chord diagrams with n chords such that every chord has length at least five.
 
@@ -1682,21 +1518,6 @@ end
 
 end A324433.P8188195248434537332
 
-/-! ## A324433.P5167808175633698273
-
-`A182634(C(floor(C(n, 2)/3), n))`
--/
-
-namespace A324433.P5167808175633698273
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A182634 (Nat.choose ⌊(Nat.choose n 2 : ℚ) / 3⌋.toNat n)
-
-end
-
-end A324433.P5167808175633698273
-
 /-! ## A324433.P6112512400579558527
 
 `A034349(n+a(n-1)+1)` with `a(0)=1`
@@ -1741,6 +1562,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A324433.P1862955131028500949
+
+/-! ## A324433.P1868474200744990998
+
+`A291529(A253891(n))`
+-/
+
+namespace A324433.P1868474200744990998
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A291529 (A253891 n).toNat
+
+end
+
+end A324433.P1868474200744990998
 
 /-!
 # A324434: Number of labeled cyclic chord diagrams with n chords such that every chord has length at least eight.
@@ -1927,21 +1763,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A324436.P2171606939596457232
-
-/-! ## A324436.P6529143889772848719
-
-`A191844(A327511(n)+1)`
--/
-
-namespace A324436.P6529143889772848719
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A191844 (A327511 n + 1).toNat
-
-end
-
-end A324436.P6529143889772848719
 
 /-! ## A324436.P6759962944299834265
 
@@ -2697,35 +2518,6 @@ def P7601714097150810674.Spec : Prop :=
 
 end A324455
 
-/-! ## A324455.P6641496032462578246
-
-`lt[A323409(A323409(n+1)), A323437(n)]`
--/
-
-namespace A324455.P6641496032462578246
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A323409 (A323409 (n + 1)).toNat
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A323437 n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
-
-end
-
-end A324455.P6641496032462578246
-
-namespace A324455
-
-/-- `lt[A323409(A323409(n+1)), A323437(n)]` -/
-def P6641496032462578246.Spec : Prop :=
-  ∀ n, (P6641496032462578246.a n : ℤ) = A324455 (n + 1)
-
-end A324455
-
 /-!
 # A324456: Numbers m > 1 such that there exists a divisor g > 1 of m which satisfies s_g(m) = g.
 
@@ -2990,27 +2782,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A324461.P9105377051721665418
-
-/-!
-# A324462: Number of simple graphs covering n vertices with distinct rotations.
-
-The programs for A324462, there is no canonical definition to state claims against.
--/
-
-/-! ## A324462.P13657641289647962364
-
-`A166353(3*A228208(n+1))`
--/
-
-namespace A324462.P13657641289647962364
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A166353 (3 * A228208 (n + 1)).toNat
-
-end
-
-end A324462.P13657641289647962364
 
 /-!
 # A324463: Number of graphical necklaces covering n vertices.
@@ -5338,27 +5109,6 @@ end
 
 end A324473.P16713885711708525276
 
-/-! ## A324473.P13988953826037134441
-
-`∑[A059282(p?[A326911(n+1)])]`
--/
-
-namespace A324473.P13988953826037134441
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A326911 (n + 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A059282 (f2 (SequenceMachineLib.nth (fun j => (f2 j).toNat.Prime) n)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A324473.P13988953826037134441
-
 /-!
 # A324474: Nonzero ternary words such that any non-initial 1 is preceded by 0, and any non-initial 2 is preceded by 00.
 
@@ -5427,27 +5177,6 @@ end A324474.P7300093855511892045
 
 The programs for A324475, there is no canonical definition to state claims against.
 -/
-
-/-! ## A324475.P4389200861325561276
-
-`∑[A079944(∑[A325044(3*n+4)])]`
--/
-
-namespace A324475.P4389200861325561276
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A325044 (3 * n + 4)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A079944 (∑ j ∈ Finset.range (n + 1), f2 j).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A324475.P4389200861325561276
 
 /-! ## A324475.P1411553723324510112
 
@@ -5754,21 +5483,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A324480.P18173182122809178760
-
-/-! ## A324480.P5536305590196151618
-
-`A317243((n+2)*A349137(n+1))`
--/
-
-namespace A324480.P5536305590196151618
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A317243 ((n + 2 : ℤ) * A349137 (n + 1)).toNat
-
-end
-
-end A324480.P5536305590196151618
 
 /-! ## A324480.P12395259549940661995
 
@@ -6197,27 +5911,6 @@ def P15735106376271294508.Spec : Prop :=
   ∀ n, P15735106376271294508.a n = A324485 (n + 1)
 
 end A324485
-
-/-!
-# A324486: G.f. = (1-3*x+x^2)^3*(1+3*x+x^2)^3*(1-x^2)^10/((1-4*x-x^2)*(1-x-x^2)^6*(1+x-x^2)^9).
-
-The programs for A324486, there is no canonical definition to state claims against.
--/
-
-/-! ## A324486.P11676976864441996102
-
-`A231729(2*A267874(n))`
--/
-
-namespace A324486.P11676976864441996102
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A231729 (2 * A267874 n).toNat
-
-end
-
-end A324486.P11676976864441996102
 
 /-!
 # A324487: a(n) = A001350(n)^3.

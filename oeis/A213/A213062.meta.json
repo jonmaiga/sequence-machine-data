@@ -1,5 +1,5 @@
 {
-  "description": "Minimal sum x(1) +...+ x(n) such that 1/x(1) +...+ 1/x(n) = 1, the x(i) being n distinct positive integers.",
+  "description": "a(n) is the minimum sum x(1) +...+ x(n) such that 1/x(1) +...+ 1/x(n) = 1, the x(i) being n distinct positive integers.",
   "id": "A213062",
   "mentions": [
     "A030659"
@@ -10,7 +10,7 @@
   ],
   "terms": {
     "offset": 1,
-    "size": 24,
+    "size": 40,
     "source": "oeis-entry"
   }
 }

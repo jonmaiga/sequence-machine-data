@@ -1,5 +1,5 @@
 {
-  "description": "Number of optimal solutions to the maximal number of diagonals problem studied in A264041.",
+  "description": "Number of optimal solutions to the maximum number of diagonals problem studied in A264041.",
   "id": "A264667",
   "mentions": [
     "A264041"

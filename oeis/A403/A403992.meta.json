@@ -1,0 +1,25 @@
+{
+  "description": "Number T(n,k) of Dyck paths of semilength n whose internal returns to the x-axis are encoded by the binary representation of k; triangle T(n,k), n>=0, k=0..A011782(n)-1, read by rows.",
+  "id": "A403992",
+  "mentions": [
+    "A000108",
+    "A002057",
+    "A011782",
+    "A120588",
+    "A246596",
+    "A391955",
+    "A402331",
+    "A403679",
+    "A403997"
+  ],
+  "tags": [
+    "formulas",
+    "nonn",
+    "tabf"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 96,
+    "source": "oeis-bfile"
+  }
+}

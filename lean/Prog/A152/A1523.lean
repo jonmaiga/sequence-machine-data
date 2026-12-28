@@ -12,9 +12,7 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C015
-import Seq.B000.C016
 import Seq.B000.C017
-import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C030
@@ -26,13 +24,12 @@ import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
-import Seq.B001.C005
 import Seq.B001.C007
 import Seq.B001.C010
 import Seq.B002.C000
 import Seq.B002.C001
+import Seq.B002.C002
 import Seq.B003.C000
-import Seq.B003.C001
 import Seq.B003.C004
 import Seq.B003.C006
 import Seq.B004.C000
@@ -45,6 +42,7 @@ import Seq.B005.C002
 import Seq.B005.C003
 import Seq.B007.C001
 import Seq.B008.C000
+import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -52,7 +50,6 @@ import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
-import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
@@ -65,7 +62,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
+import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged_references
 import Tactics.generating_function
 
@@ -1611,24 +1608,6 @@ end
 
 end A152320.P2399885072486972080
 
-/-! ## A152320.P7295071078696175753
-
-`A130372(∏[A304818(n+1)+1])`
--/
-
-namespace A152320.P7295071078696175753
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A304818 (n + 1) + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A130372 (∏ j ∈ Finset.range (n + 1), f1 j).toNat
-
-end
-
-end A152320.P7295071078696175753
-
 /-!
 # A152321: Number of permutations of floor(i*7/3), i=0..n-1, with all sums of 3 adjacent terms unique.
 
@@ -1690,20 +1669,20 @@ end
 
 end A152322.P7701197170785269854
 
-/-! ## A152322.P12365724931752348293
+/-! ## A152322.P14419647658184749239
 
-`floor(sqrt(A366003(n+1)))+a(n-1)` with `a(0)=1`
+`A349536(A150264(n))`
 -/
 
-namespace A152322.P12365724931752348293
+namespace A152322.P14419647658184749239
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  Int.sqrt (A366003 (n + 1)) + a (n - 1)
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A349536 (A150264 n).toNat
 
 end
 
-end A152322.P12365724931752348293
+end A152322.P14419647658184749239
 
 /-!
 # A152323: Number of permutations of floor(i*7/5), i=0..n-1, with all sums of 3 adjacent terms unique.
@@ -1776,27 +1755,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A152326.P16262168682197041838
-
-/-!
-# A152329: Number of permutations of floor(i*9/5), i=0..n-1, with all sums of 3 adjacent terms unique.
-
-The programs for A152329, there is no canonical definition to state claims against.
--/
-
-/-! ## A152329.P11745133663667668492
-
-`A324842(A098719(n+1))`
--/
-
-namespace A152329.P11745133663667668492
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A324842 (A098719 (n + 1)).toNat
-
-end
-
-end A152329.P11745133663667668492
 
 /-!
 # A152332: Number of permutations of 0..n-1 with all sums of 4 adjacent terms unique.
@@ -2391,6 +2349,24 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A152354.P5854939030768739344
+
+/-! ## A152354.P10536549150217895348
+
+`filter[A263749(n+1), A030317(#)]`
+-/
+
+namespace A152354.P10536549150217895348
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A263749 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => A030317 (f1 j).toNat = 1) n)
+
+end
+
+end A152354.P10536549150217895348
 
 /-!
 # A152355: Number of permutations of floor(i*5/4), i=0..n-1, with all sums of 5 adjacent terms unique.
@@ -3446,4 +3422,19 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A152398.P8163966196232885032
+
+/-! ## A152398.P13645901097573104578
+
+`A072088(A401166(n+1))`
+-/
+
+namespace A152398.P13645901097573104578
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A072088 (A401166 (n + 1)).toNat
+
+end
+
+end A152398.P13645901097573104578
 

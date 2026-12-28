@@ -1,5 +1,5 @@
 {
-  "description": "Boomerang Fractions: Starting with 1, on the first step add 1/n, and on subsequent steps either add 1/n or take the reciprocal. a(n) = minimal number of steps needed to return to 1.",
+  "description": "Boomerang Fractions: Starting with 1, on the first step add 1/n, and on subsequent steps either add 1/n or take the reciprocal. a(n) = minimum number of steps needed to return to 1.",
   "id": "A256174",
   "mentions": [],
   "tags": [

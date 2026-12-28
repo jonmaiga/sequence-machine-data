@@ -39,9 +39,9 @@ import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
+import Seq.B000.C043
 import Seq.B000.C046
 import Seq.B000.C048
-import Seq.B000.C049
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C002
@@ -77,8 +77,8 @@ import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
+import Seq.B008.C001
 import Seq.B009.C000
-import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C002
 import Seq.Opaque.C003
@@ -86,9 +86,7 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
-import Seq.Opaque.C008
 import Seq.Opaque.C009
-import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
@@ -98,7 +96,6 @@ import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
-import Seq.Opaque.C021
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
@@ -723,6 +720,58 @@ def P5033007234412374332.Spec : Prop :=
 
 end A199301
 
+/-! ## A199301.P17164177876128901115
+
+`A111983(∑[n])`
+-/
+
+namespace A199301.P17164177876128901115
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A111983 (∑ j ∈ Finset.range (n + 1), f1 j)
+
+end
+
+end A199301.P17164177876128901115
+
+namespace A199301
+
+/-- `A111983(∑[n])` -/
+def P17164177876128901115.Spec : Prop :=
+  ∀ n, P17164177876128901115.a n = A199301 n
+
+end A199301
+
+/-! ## A199301.P765906686459290536
+
+`record[A111983(n)]`
+-/
+
+namespace A199301.P765906686459290536
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A111983 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+
+end
+
+end A199301.P765906686459290536
+
+namespace A199301
+
+/-- `record[A111983(n)]` -/
+def P765906686459290536.Spec : Prop :=
+  ∀ n, P765906686459290536.a n = A199301 n
+
+end A199301
+
 /-! ## A199301.P6998568711051049594
 
 `record[(n+1)*A094014(n)]`
@@ -949,58 +998,6 @@ namespace A199301
 /-- `A058962(n)*A118415(n+1)/A016813(n)` -/
 def P13117965270009003134.Spec : Prop :=
   ∀ n, P13117965270009003134.a n = (A199301 n : ℚ)
-
-end A199301
-
-/-! ## A199301.P17164177876128901115
-
-`A111983(∑[n])`
--/
-
-namespace A199301.P17164177876128901115
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A111983 (∑ j ∈ Finset.range (n + 1), f1 j)
-
-end
-
-end A199301.P17164177876128901115
-
-namespace A199301
-
-/-- `A111983(∑[n])` -/
-def P17164177876128901115.Spec : Prop :=
-  ∀ n, P17164177876128901115.a n = A199301 n
-
-end A199301
-
-/-! ## A199301.P765906686459290536
-
-`record[A111983(n)]`
--/
-
-namespace A199301.P765906686459290536
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A111983 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A199301.P765906686459290536
-
-namespace A199301
-
-/-- `record[A111983(n)]` -/
-def P765906686459290536.Spec : Prop :=
-  ∀ n, P765906686459290536.a n = A199301 n
 
 end A199301
 
@@ -10738,21 +10735,6 @@ end A199332
 The programs for A199333, there is no canonical definition to state claims against.
 -/
 
-/-! ## A199333.P9724780940398511706
-
-`A300271(A171821(A077028(n)))`
--/
-
-namespace A199333.P9724780940398511706
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A300271 (A171821 (A077028 n).toNat).toNat
-
-end
-
-end A199333.P9724780940398511706
-
 /-! ## A199333.P12684252227737223132
 
 `A180101(A196863(n+1)+A157528(n))`
@@ -10812,6 +10794,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A199333.P14118779991672037963
+
+/-! ## A199333.P7975092392677660998
+
+`A206916(A299904(n))`
+-/
+
+namespace A199333.P7975092392677660998
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A206916 (A299904 n).toNat
+
+end
+
+end A199333.P7975092392677660998
 
 /-!
 # A199334: Triangle T(n,k) = Fibonacci(n+k), related to A000045 (Fibonacci numbers).
@@ -10915,7 +10912,7 @@ def P4572648775857044509.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P4572648775857044509.correct : P4572648775857044509.Spec := by
-  sequence_tactic Tactics.unfold_references [A199334] [A199334.P4572648775857044509.a, A199334.P9267682920856663627.a] [A000045, A000045.P11838749114346432762.a, A001611, A001611.P16593652898942925329.a] {features := []}
+  sequence_tactic Tactics.unfold_references [A199334] [A199334.P4572648775857044509.a, A199334.P9267682920856663627.a] [A000045, A000045.P1633355882836688186.a, A001611, A001611.P16593652898942925329.a] {features := []}
 
 end A199334
 
@@ -16751,6 +16748,21 @@ end A199362.P1811624021668371492
 
 The programs for A199363, there is no canonical definition to state claims against.
 -/
+
+/-! ## A199363.P3024272826566998411
+
+`A072088(A199588(n+1))`
+-/
+
+namespace A199363.P3024272826566998411
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A072088 (A199588 (n + 1)).toNat
+
+end
+
+end A199363.P3024272826566998411
 
 /-! ## A199363.P5345249873987759876
 

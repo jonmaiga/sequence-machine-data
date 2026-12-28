@@ -2,9 +2,14 @@
   "description": "Integers k such that there are i groups of order k+i up to isomorphism, for i=1,2,3,4.",
   "id": "A373650",
   "mentions": [
+    "A000001",
+    "A003277",
+    "A054395",
+    "A054396",
     "A373648",
     "A373649",
-    "A381335"
+    "A381335",
+    "A392129"
   ],
   "tags": [
     "nonn"

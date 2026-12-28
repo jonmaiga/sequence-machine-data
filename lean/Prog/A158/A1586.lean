@@ -14,7 +14,6 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
-import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
@@ -40,12 +39,12 @@ import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
-import Seq.B000.C040
 import Seq.B000.C041
-import Seq.B000.C044
+import Seq.B000.C042
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
+import Seq.B000.C048
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
@@ -71,12 +70,13 @@ import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C004
+import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C002
 import Seq.B004.C003
 import Seq.B005.C000
 import Seq.B005.C001
-import Seq.B005.C002
+import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C002
 import Seq.B007.C000
@@ -96,7 +96,6 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
-import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C017
@@ -105,7 +104,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C024
+import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.induction_first_order
@@ -2820,24 +2819,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A158618.P3572428644609160809
-
-/-! ## A158618.P2712666987789097173
-
-`∑[A000120(n)+1-A151692(4*n)]`
--/
-
-namespace A158618.P2712666987789097173
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000120 n + 1 - A151692 (4 * n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A158618.P2712666987789097173
 
 /-! ## A158618.P17570110205467814870
 
@@ -18169,29 +18150,6 @@ namespace A158687
 /-- `A206294(n)+A116433(A055645(n))` -/
 def P8238758533206609978.Spec : Prop :=
   ∀ n, P8238758533206609978.a n = A158687 n
-
-end A158687
-
-/-! ## A158687.P4030614241897851966
-
-`A339221(A347811(n))+A081577(n)`
--/
-
-namespace A158687.P4030614241897851966
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A339221 (A347811 n).toNat + A081577 n
-
-end
-
-end A158687.P4030614241897851966
-
-namespace A158687
-
-/-- `A339221(A347811(n))+A081577(n)` -/
-def P4030614241897851966.Spec : Prop :=
-  ∀ n, P4030614241897851966.a n = A158687 n
 
 end A158687
 

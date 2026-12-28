@@ -14,14 +14,13 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C025
-import Seq.B000.C026
-import Seq.B000.C028
+import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B000.C039
-import Seq.B000.C040
+import Seq.B000.C041
 import Seq.B000.C043
-import Seq.B000.C046
 import Seq.B000.C047
+import Seq.B000.C048
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
@@ -34,6 +33,7 @@ import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B002.C000
+import Seq.B002.C001
 import Seq.B002.C005
 import Seq.B002.C006
 import Seq.B003.C000
@@ -42,6 +42,7 @@ import Seq.B003.C004
 import Seq.B003.C005
 import Seq.B003.C006
 import Seq.B004.C000
+import Seq.B004.C001
 import Seq.B004.C002
 import Seq.B005.C002
 import Seq.B006.C000
@@ -54,8 +55,9 @@ import Seq.Opaque.C004
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
-import Seq.Opaque.C010
+import Seq.Opaque.C009
 import Seq.Opaque.C011
+import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -64,7 +66,7 @@ import Seq.Opaque.C017
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C023
+import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
 import Tactics.unfold_references
 
@@ -1315,21 +1317,6 @@ end
 
 end A252519.P666570774308969826
 
-/-! ## A252519.P10498126753424477580
-
-`A252523(A141214(n+1))`
--/
-
-namespace A252519.P10498126753424477580
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A252523 (A141214 (n + 1)).toNat
-
-end
-
-end A252519.P10498126753424477580
-
 /-!
 # A252520: Number of (n+2)X(5+2) 0..3 arrays with every 3X3 subblock row and column sum not equal to 0 2 4 6 or 7 and every 3X3 diagonal and antidiagonal sum equal to 0 2 4 6 or 7.
 
@@ -1770,21 +1757,6 @@ end A252539.P16176814401608910255
 
 The programs for A252540, there is no canonical definition to state claims against.
 -/
-
-/-! ## A252540.P3046943272290811543
-
-`A034785(n+1)%A235098(A130223(n))`
--/
-
-namespace A252540.P3046943272290811543
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A034785 (n + 1)) (A235098 (A130223 n).toNat)
-
-end
-
-end A252540.P3046943272290811543
 
 /-! ## A252540.P17270971898399698866
 
@@ -2776,24 +2748,6 @@ end
 
 end A252567.P8365411791662612306
 
-/-! ## A252567.P865079551551221771
-
-`record[A252574(n+1)/A225468(n)]`
--/
-
-namespace A252567.P865079551551221771
-noncomputable section
-
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A252574 (n + 1) : ℚ) / (A225468 n : ℚ)
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A252567.P865079551551221771
-
 /-! ## A252567.P5739440060220863897
 
 `record[A252574(n+1)/A286781(n)]`
@@ -3606,6 +3560,99 @@ end
 end A252592.P11248724394640009528
 
 /-!
+# A252594: Numbers m such that the number of integers x with 1 <= x < m and x^m == 1 (mod m) is greater than for every smaller positive integer m.
+
+The programs for A252594, there is no canonical definition to state claims against.
+-/
+
+/-! ## A252594.P6692199223697446612
+
+`A138768(A141138(n))`
+-/
+
+namespace A252594.P6692199223697446612
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A138768 (A141138 n).toNat
+
+end
+
+end A252594.P6692199223697446612
+
+/-! ## A252594.P1184408044454757522
+
+`A342130(A043315(n+2))`
+-/
+
+namespace A252594.P1184408044454757522
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A342130 (A043315 (n + 2)).toNat
+
+end
+
+end A252594.P1184408044454757522
+
+/-! ## A252594.P144611047287912121
+
+`A072088(A342130(n+2))`
+-/
+
+namespace A252594.P144611047287912121
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A072088 (A342130 (n + 2)).toNat
+
+end
+
+end A252594.P144611047287912121
+
+/-! ## A252594.P14067762364992717365
+
+`eq[A011751(n), A232988(n)]`
+-/
+
+namespace A252594.P14067762364992717365
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A011751 n
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A232988 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
+
+end
+
+end A252594.P14067762364992717365
+
+/-! ## A252594.P135015363190827492
+
+`eq[A071858(n), A232989(n)]`
+-/
+
+namespace A252594.P135015363190827492
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A071858 n
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A232989 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
+
+end
+
+end A252594.P135015363190827492
+
+/-!
 # A252596: Let a(n-1)=p and k=pi(p); then a(n)=prime(k+mod(p,3)).
 
 The programs for A252596, the canonical program `A252596.P10033558872996091197` is in `Seq.B003.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A252596 has offset 1).
@@ -3655,36 +3702,6 @@ namespace A252596
 /-- `A000040(∑[A321271(A075818(n+1))])` -/
 def P6646508785051458251.Spec : Prop :=
   ∀ n, P6646508785051458251.a n = A252596 (n + 1)
-
-end A252596
-
-/-! ## A252596.P8822473290189784470
-
-`∩[A354994(2*(n+2)), A000040(A344881(n+1))]`
--/
-
-namespace A252596.P8822473290189784470
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A354994 (2 * (n + 2))
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000040 (A344881 (n + 1)).toNat
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A252596.P8822473290189784470
-
-namespace A252596
-
-/-- `∩[A354994(2*(n+2)), A000040(A344881(n+1))]` -/
-def P8822473290189784470.Spec : Prop :=
-  ∀ n, (P8822473290189784470.a n : ℤ) = A252596 (n + 1)
 
 end A252596
 

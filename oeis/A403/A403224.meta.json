@@ -1,0 +1,29 @@
+{
+  "description": "Square roots of the central entries in a six-square 3 X 3 magic-square construction from Pythagorean primes using a generalized Lucas recurrence step on the legs.",
+  "id": "A403224",
+  "mentions": [
+    "A002144",
+    "A002365",
+    "A002366",
+    "A083858",
+    "A400365",
+    "A401004",
+    "A401446",
+    "A401742",
+    "A402008",
+    "A402463",
+    "A402765",
+    "A403222",
+    "A403223"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 28,
+    "source": "joeis"
+  }
+}

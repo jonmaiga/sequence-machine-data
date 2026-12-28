@@ -2,6 +2,11 @@
   "description": "Generalized Stirling numbers, [n+7,7]_5.",
   "id": "A001722",
   "mentions": [
+    "A001711",
+    "A001712",
+    "A001721",
+    "A001723",
+    "A001724",
     "A163931",
     "A163932"
   ],

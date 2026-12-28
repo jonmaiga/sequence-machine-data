@@ -16,25 +16,24 @@ import Seq.B000.C013
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
-import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
+import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
-import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C037
 import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C045
 import Seq.B000.C046
-import Seq.B000.C047
+import Seq.B000.C048
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -46,6 +45,7 @@ import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C013
 import Seq.B001.C014
+import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -64,6 +64,7 @@ import Seq.B005.C000
 import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B006.C001
+import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
@@ -148,27 +149,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A048300.P432029024689239382
-
-/-! ## A048300.P11232675268689065846
-
-`eq[A011589(n)², A124768(A060585(n))]`
--/
-
-namespace A048300.P11232675268689065846
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A011589 n ^ 2
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A124768 (A060585 n).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
-
-end
-
-end A048300.P11232675268689065846
 
 /-! ## A048300.P7796317800928009187
 
@@ -443,48 +423,6 @@ end
 
 end A048303.P18442739073442616484
 
-/-! ## A048303.P3711657389434035938
-
-`eq[A053616(A010893(n)), A165052(n)]`
--/
-
-namespace A048303.P3711657389434035938
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A053616 (A010893 (n + 13)).toNat
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A165052 n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
-
-end
-
-end A048303.P3711657389434035938
-
-/-! ## A048303.P2906844028295800040
-
-`eq[A100265(n), A100265(A255691(n))]`
--/
-
-namespace A048303.P2906844028295800040
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A100265 n
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A100265 (A255691 n).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
-
-end
-
-end A048303.P2906844028295800040
-
 /-! ## A048303.P15202931057711097354
 
 `A029953(n+1)-A235145(A005043(n))`
@@ -499,6 +437,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A048303.P15202931057711097354
+
+/-! ## A048303.P7783059347409296910
+
+`eq[A034457(n+1), A037900(n)]`
+-/
+
+namespace A048303.P7783059347409296910
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A034457 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A037900 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
+
+end
+
+end A048303.P7783059347409296910
 
 /-!
 # A048304: Numbers whose base-7 expansions, read from left to right, have run lengths that strictly increase.
@@ -611,45 +570,6 @@ end A048304.P8984603106012837511
 The programs for A048305, there is no canonical definition to state claims against.
 -/
 
-/-! ## A048305.P16743609408155808092
-
-`record[A265539(n)-A151949(n+2)]`
--/
-
-namespace A048305.P16743609408155808092
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A265539 n - A151949 (n + 2)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A048305.P16743609408155808092
-
-/-! ## A048305.P11526954482499383006
-
-`eq[n, A265554(n)]-A297248(n+1)`
--/
-
-namespace A048305.P11526954482499383006
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A265554 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n : ℤ) - A297248 (n + 1)
-
-end
-
-end A048305.P11526954482499383006
-
 /-! ## A048305.P5228057909547008308
 
 `eq[A051344(A026799(n)), A165091(n)]`
@@ -670,27 +590,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A048305.P5228057909547008308
-
-/-! ## A048305.P14725332084896739976
-
-`eq[A055957(n), A165090(A265554(n))]`
--/
-
-namespace A048305.P14725332084896739976
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A055957 n
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A165090 (A265554 n).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
-
-end
-
-end A048305.P14725332084896739976
 
 /-! ## A048305.P1515274931216324648
 
@@ -754,42 +653,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A048306.P10359848568038348246
-
-/-! ## A048306.P4347236760359774366
-
-`lt[A165110(n), A293994(A281245(n))]`
--/
-
-namespace A048306.P4347236760359774366
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A165110 n
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A293994 (A281245 n).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
-
-end
-
-end A048306.P4347236760359774366
-
-/-! ## A048306.P9002975061955370460
-
-`A029955(n+1)-A014028(A247572(n+2))`
--/
-
-namespace A048306.P9002975061955370460
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A029955 (n + 1) - A014028 (A247572 (n + 2)).toNat
-
-end
-
-end A048306.P9002975061955370460
 
 /-! ## A048306.P16922935105995218293
 
@@ -1368,21 +1231,6 @@ end
 
 end A048314.P520591253537876981
 
-/-! ## A048314.P13382772290803967310
-
-`A372359(A334828(n+1))+A361833(n+1)`
--/
-
-namespace A048314.P13382772290803967310
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A372359 (A334828 (n + 1)).toNat + A361833 (n + 1)
-
-end
-
-end A048314.P13382772290803967310
-
 /-!
 # A048315: Numbers whose base-4 expansions, read from left to right, have run lengths that strictly decrease.
 
@@ -1488,24 +1336,6 @@ end A048315.P2301787619651021518
 The programs for A048316, there is no canonical definition to state claims against.
 -/
 
-/-! ## A048316.P16366564164806998824
-
-`record[A030105(A255591(n))-A265517(n)]`
--/
-
-namespace A048316.P16366564164806998824
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A030105 (A255591 n).toNat - A265517 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A048316.P16366564164806998824
-
 /-! ## A048316.P4257760081562467881
 
 `eq[A037899(n), A185238(n)]`
@@ -1575,48 +1405,6 @@ end A048316.P5924426327874231395
 The programs for A048317, there is no canonical definition to state claims against.
 -/
 
-/-! ## A048317.P12858468059473169426
-
-`lt[A294860(A265520(n)), A083487(n+1)]`
--/
-
-namespace A048317.P12858468059473169426
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A294860 (A265520 n).toNat
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A083487 (n + 1)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
-
-end
-
-end A048317.P12858468059473169426
-
-/-! ## A048317.P10616618793957735997
-
-`eq[A255691(n), A265535(n)]`
--/
-
-namespace A048317.P10616618793957735997
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A255691 n
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A265535 n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
-
-end
-
-end A048317.P10616618793957735997
-
 /-! ## A048317.P18420296976588019857
 
 `lt[(n+1)/gcd(7, n), 7]`
@@ -1659,6 +1447,69 @@ end
 
 end A048317.P11898437932729616251
 
+/-! ## A048317.P4608574908076673075
+
+`eq[A037875(n+1), A054897(n)]`
+-/
+
+namespace A048317.P4608574908076673075
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A037875 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A054897 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
+
+end
+
+end A048317.P4608574908076673075
+
+/-! ## A048317.P12785005924998264310
+
+`eq[A037857(n+1), A132292(n+1)]`
+-/
+
+namespace A048317.P12785005924998264310
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A037857 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A132292 (n + 1)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
+
+end
+
+end A048317.P12785005924998264310
+
+/-! ## A048317.P6773591392686754821
+
+`eq[A037875(n+1), A132292(n+1)]`
+-/
+
+namespace A048317.P6773591392686754821
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A037875 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A132292 (n + 1)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
+
+end
+
+end A048317.P6773591392686754821
+
 /-!
 # A048318: Numbers whose base-7 expansions, read from left to right, have run lengths that strictly decrease.
 
@@ -1682,27 +1533,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A048318.P15704368389474391975
-
-/-! ## A048318.P1915282193418991080
-
-`eq[A255692(n), A265537(n)]`
--/
-
-namespace A048318.P1915282193418991080
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A255692 n
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A265537 n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
-
-end
-
-end A048318.P1915282193418991080
 
 /-! ## A048318.P14370033742752243457
 
@@ -1746,32 +1576,53 @@ end
 
 end A048318.P11502281318293385824
 
-/-!
-# A048319: Numbers whose base-8 expansions, read from left to right, have run lengths that strictly decrease.
+/-! ## A048318.P1423496817373298771
 
-The programs for A048319, there is no canonical definition to state claims against.
+`eq[A037858(n+1), A343609(n)]`
 -/
 
-/-! ## A048319.P11642628239298641021
-
-`eq[A255693(n), A265539(n)]`
--/
-
-namespace A048319.P11642628239298641021
+namespace A048318.P1423496817373298771
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A255693 n
+  A037858 (n + 1)
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A265539 n
+  A343609 n
 
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   SequenceMachineLib.nth (fun j => f1 j = f2 j) n
 
 end
 
-end A048319.P11642628239298641021
+end A048318.P1423496817373298771
+
+/-! ## A048318.P11019076517061599034
+
+`eq[A037876(n+1), A343609(n)]`
+-/
+
+namespace A048318.P11019076517061599034
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A037876 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A343609 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
+
+end
+
+end A048318.P11019076517061599034
+
+/-!
+# A048319: Numbers whose base-8 expansions, read from left to right, have run lengths that strictly decrease.
+
+The programs for A048319, there is no canonical definition to state claims against.
+-/
 
 /-! ## A048319.P12995256479087256290
 
@@ -1836,26 +1687,32 @@ end
 
 end A048319.P5028269776867434199
 
+/-! ## A048319.P10735609151478379810
+
+`eq[A037877(n+1), A059995(n)]`
+-/
+
+namespace A048319.P10735609151478379810
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A037877 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A059995 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
+
+end
+
+end A048319.P10735609151478379810
+
 /-!
 # A048320: Numbers whose base-9 expansions, read from left to right, have run lengths that strictly decrease.
 
 The programs for A048320, there is no canonical definition to state claims against.
 -/
-
-/-! ## A048320.P15754630671095126069
-
-`A255594(A029955(n+1)%A320922(n+1))`
--/
-
-namespace A048320.P15754630671095126069
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A255594 (Int.tmod (A029955 (n + 1)) (A320922 (n + 1))).toNat
-
-end
-
-end A048320.P15754630671095126069
 
 /-! ## A048320.P12718687761187111173
 
@@ -1910,6 +1767,36 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A048320.P7462783928675566062
+
+/-! ## A048320.P14606019010990566041
+
+`A202272(A167619(n+1))`
+-/
+
+namespace A048320.P14606019010990566041
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A202272 (A167619 (n + 1)).toNat
+
+end
+
+end A048320.P14606019010990566041
+
+/-! ## A048320.P7191604612324226632
+
+`A130734(A352463(n+1))`
+-/
+
+namespace A048320.P7191604612324226632
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A130734 (A352463 (n + 1)).toNat
+
+end
+
+end A048320.P7191604612324226632
 
 /-!
 # A048321: Reading a(n) expansion from left to right, run lengths strictly decrease.
@@ -2001,24 +1888,6 @@ end
 
 end A048322.P14494572107449900149
 
-/-! ## A048322.P12853610419226689513
-
-`record[A056961(A355249(n+3))-1]`
--/
-
-namespace A048322.P12853610419226689513
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A056961 (A355249 (n + 3)).toNat - 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A048322.P12853610419226689513
-
 /-!
 # A048323: Numbers whose base-12 expansions, read from left to right, have run lengths that strictly decrease.
 
@@ -2054,21 +1923,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A048323.P14544081357078211574
-
-/-! ## A048323.P16286881720290794756
-
-`A048336(n)-A340988(A274843(n))`
--/
-
-namespace A048323.P16286881720290794756
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A048336 n - A340988 ((A274843 n).toNat + 91)
-
-end
-
-end A048323.P16286881720290794756
 
 /-! ## A048323.P12745714409617933674
 
@@ -5592,24 +5446,6 @@ end
 
 end A048342.P7151394872026273824
 
-/-! ## A048342.P5665353392997889492
-
-`∑[gcd(A281976(n), A350250(3*n+1))]`
--/
-
-namespace A048342.P5665353392997889492
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (A281976 n) (A350250 (3 * n + 1))
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A048342.P5665353392997889492
-
 /-!
 # A048344: a(n) * a(n)_reversed is a palindrome (and a(n) is not palindromic).
 
@@ -5703,21 +5539,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A048344.P11723204681880622753
-
-/-! ## A048344.P10949188698811819925
-
-`A378398(A005179(n+1))+A007089(3*(n+1))`
--/
-
-namespace A048344.P10949188698811819925
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A378398 (A005179 (n + 1)).toNat + A007089 (3 * (n + 1))
-
-end
-
-end A048344.P10949188698811819925
 
 /-!
 # A048345: a(n)^2 is the smallest square containing exactly n 0's.
@@ -8357,6 +8178,24 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A048394.P4884006912465717527
+
+/-! ## A048394.P8745564046266368015
+
+`filter[A048390(n), A358220(#)]`
+-/
+
+namespace A048394.P8745564046266368015
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A048390 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => A358220 (f1 j).toNat = 1) n)
+
+end
+
+end A048394.P8745564046266368015
 
 /-!
 # A048395: Sum of consecutive nonsquares.

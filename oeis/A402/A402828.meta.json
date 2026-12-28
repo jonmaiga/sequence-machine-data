@@ -1,0 +1,26 @@
+{
+  "description": "a(n) = p(29*n + 23), where p(k) is the number of partitions of k.",
+  "id": "A402828",
+  "mentions": [
+    "A000041",
+    "A004009",
+    "A010825",
+    "A213256",
+    "A213260",
+    "A213261",
+    "A290178",
+    "A402796",
+    "A402824",
+    "A402826",
+    "A402827"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 16,
+    "source": "oeis-bfile"
+  }
+}

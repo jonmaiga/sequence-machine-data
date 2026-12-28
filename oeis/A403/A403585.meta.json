@@ -1,0 +1,17 @@
+{
+  "description": "Number of permutations p of [n] such that p(i) + p(i+1) is squarefree for all i = 1..n-1.",
+  "id": "A403585",
+  "mentions": [
+    "A005117",
+    "A008966",
+    "A051252"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 24,
+    "source": "oeis-entry"
+  }
+}

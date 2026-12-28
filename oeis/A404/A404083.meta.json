@@ -1,0 +1,20 @@
+{
+  "description": "Decimal expansion of lambda, the observed natural wavelength of the Ulam numbers A002858.",
+  "id": "A404083",
+  "mentions": [
+    "A002858",
+    "A307331",
+    "A404082"
+  ],
+  "tags": [
+    "cons",
+    "formulas",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 16,
+    "source": "oeis-entry"
+  }
+}

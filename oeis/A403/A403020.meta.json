@@ -1,0 +1,18 @@
+{
+  "description": "Sum, over all unlabeled unrooted trees on n vertices, of the minimum distance between a center and a centroid of the tree.",
+  "id": "A403020",
+  "mentions": [
+    "A000055",
+    "A034781",
+    "A283824"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 35,
+    "source": "joeis"
+  }
+}

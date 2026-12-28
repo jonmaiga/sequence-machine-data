@@ -1,0 +1,23 @@
+{
+  "description": "a(n) = largest value of |x - y| over all pairs of integers 1 <= x,y <= n-1 with x*y == 1 (mod n); equivalently, the maximal absolute difference between the two coordinates of a point of the modular hyperbola x*y == 1 (mod n).",
+  "id": "A403029",
+  "mentions": [
+    "A000010",
+    "A018253",
+    "A403030",
+    "A403031",
+    "A403032",
+    "A403033",
+    "A403034",
+    "A403035"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 2,
+    "size": 72,
+    "source": "joeis"
+  }
+}

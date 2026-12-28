@@ -12,6 +12,7 @@ import Seq.B000.C008
 import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
+import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
@@ -32,7 +33,6 @@ import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C032
 import Seq.B000.C033
-import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
@@ -43,6 +43,7 @@ import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B001.C000
 import Seq.B001.C001
@@ -59,11 +60,13 @@ import Seq.B002.C001
 import Seq.B002.C003
 import Seq.B002.C006
 import Seq.B003.C000
+import Seq.B003.C001
 import Seq.B004.C003
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B006.C001
 import Seq.B007.C000
+import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
@@ -72,15 +75,16 @@ import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C006
-import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
+import Seq.Opaque.C019
 import Seq.Opaque.C020
-import Seq.Opaque.C023
+import Seq.Opaque.C021
+import Seq.Opaque.C022
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers_references
@@ -115,20 +119,65 @@ end
 
 end A041000.P4819965828695357097
 
-/-! ## A041000.P15285886132112232818
+/-! ## A041000.P8865260431672209733
 
-`A115259(A390761(n+1))`
+`and(A042939(n+1), A359085(n+1))`
 -/
 
-namespace A041000.P15285886132112232818
+namespace A041000.P8865260431672209733
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A115259 (A390761 (n + 1)).toNat
+  Int.land (A042939 (n + 1)) (A359085 (n + 1))
 
 end
 
-end A041000.P15285886132112232818
+end A041000.P8865260431672209733
+
+/-! ## A041000.P7135824140483680134
+
+`and(A042939(n+1), A326391(n+1))`
+-/
+
+namespace A041000.P7135824140483680134
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A042939 (n + 1)) (A326391 (n + 1))
+
+end
+
+end A041000.P7135824140483680134
+
+/-! ## A041000.P16851111145992477663
+
+`and(A001988(n+1), A042939(n+1))`
+-/
+
+namespace A041000.P16851111145992477663
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A001988 (n + 1)) (A042939 (n + 1))
+
+end
+
+end A041000.P16851111145992477663
+
+/-! ## A041000.P8559434438337921621
+
+`and(A042939(n+1), A152388(n+1))`
+-/
+
+namespace A041000.P8559434438337921621
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A042939 (n + 1)) (A152388 (n + 1))
+
+end
+
+end A041000.P8559434438337921621
 
 /-!
 # A041001: Convolution of A000108(n+1), n >= 0, (Catalan numbers) with A038845 (3-fold convolution of powers of 4).
@@ -7101,29 +7150,6 @@ namespace A041033
 /-- `A042577(n)%A306371(2^(comp[∑[n]]-n))` -/
 def P8594238831589453255.Spec : Prop :=
   ∀ n, P8594238831589453255.a n = A041033 n
-
-end A041033
-
-/-! ## A041033.P778186423826491126
-
-`A134472(n)%A333383(A019402(n+1))`
--/
-
-namespace A041033.P778186423826491126
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A134472 (n + 13)) (A333383 (A019402 (n + 1)).toNat)
-
-end
-
-end A041033.P778186423826491126
-
-namespace A041033
-
-/-- `A134472(n)%A333383(A019402(n+1))` -/
-def P778186423826491126.Spec : Prop :=
-  ∀ n, P778186423826491126.a n = A041033 n
 
 end A041033
 

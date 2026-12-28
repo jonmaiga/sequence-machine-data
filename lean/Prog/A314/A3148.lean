@@ -33,9 +33,7 @@ import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
-import Seq.B000.C034
 import Seq.B000.C035
-import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
@@ -554,21 +552,6 @@ end
 
 end A314805.P1328792464559119727
 
-/-! ## A314805.P15773539615643764510
-
-`A358371(A094310(n+1))+4*n`
--/
-
-namespace A314805.P15773539615643764510
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A358371 (A094310 (n + 1)).toNat + (4 * n : ℤ)
-
-end
-
-end A314805.P15773539615643764510
-
 /-! ## A314805.P2514405878344958627
 
 `A044933(A275313(n))+A016813(n)`
@@ -977,51 +960,6 @@ end A314810.P7950289009637546525
 The programs for A314811, there is no canonical definition to state claims against.
 -/
 
-/-! ## A314811.P16700059228836507238
-
-`A304882(6*n+3)-A001221(n+2)`
--/
-
-namespace A314811.P16700059228836507238
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A304882 (6 * n + 3) - A001221 (n + 2)
-
-end
-
-end A314811.P16700059228836507238
-
-/-! ## A314811.P15874545164663571720
-
-`A322306(A022144(n))+A311225(n)`
--/
-
-namespace A314811.P15874545164663571720
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A322306 (A022144 n).toNat + A311225 n
-
-end
-
-end A314811.P15874545164663571720
-
-/-! ## A314811.P3691769954959586362
-
-`A323437(A022144(n))+A029741(2*n+1)`
--/
-
-namespace A314811.P3691769954959586362
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A323437 (A022144 n).toNat + A029741 (2 * n + 1)
-
-end
-
-end A314811.P3691769954959586362
-
 /-! ## A314811.P12909451034712084628
 
 `A313004(n)+A057078(A218667(n))`
@@ -1198,36 +1136,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A314814.P8524278914801267560
-
-/-! ## A314814.P8888058439467518152
-
-`A335446(A033833(n+1))+A016813(n)`
--/
-
-namespace A314814.P8888058439467518152
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A335446 (A033833 (n + 1)).toNat + A016813 n
-
-end
-
-end A314814.P8888058439467518152
-
-/-! ## A314814.P5473242483912056959
-
-`A321921(A250120(2*(n+1)))+A311945(n)`
--/
-
-namespace A314814.P5473242483912056959
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A321921 (A250120 (2 * (n + 1))).toNat + A311945 n
-
-end
-
-end A314814.P5473242483912056959
 
 /-! ## A314814.P1018336102285950884
 
@@ -1485,21 +1393,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A314817.P2149298668045391260
-
-/-! ## A314817.P6322583739894667298
-
-`A314816(n)+A124762(A283089(n))`
--/
-
-namespace A314817.P6322583739894667298
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A314816 n + A124762 (A283089 n).toNat
-
-end
-
-end A314817.P6322583739894667298
 
 /-! ## A314817.P5319130214622974401
 
@@ -1911,36 +1804,6 @@ end A314823.P11230420207043680565
 
 The programs for A314824, there is no canonical definition to state claims against.
 -/
-
-/-! ## A314824.P946664033704956488
-
-`A314875(n)-A179831(A045663(n))`
--/
-
-namespace A314824.P946664033704956488
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A314875 n - A179831 (A045663 n).toNat
-
-end
-
-end A314824.P946664033704956488
-
-/-! ## A314824.P4966419638404343167
-
-`A313514(n)-A286852(A098182(n))`
--/
-
-namespace A314824.P4966419638404343167
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A313514 n - A286852 (A098182 n).toNat
-
-end
-
-end A314824.P4966419638404343167
 
 /-! ## A314824.P2441676174592390947
 
@@ -2885,7 +2748,7 @@ end A314826
 /-!
 # A314827: Coordination sequence Gal.5.53.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
 
-The programs for A314827, the canonical program `A314827.P16340680457102647112` is in `Seq.B002.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A314827 has offset 0).
+The programs for A314827, the canonical program `A314827.P16340680457102647112` is in `Seq.B002.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A314827 has offset 0).
 
 The definition of A314827 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2547 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2974,7 +2837,7 @@ end A314827
 
 `abs(A008591(n)-A312948(n))`
 
-The canonical program, it is in `Seq.B002.C006`.
+The canonical program, it is in `Seq.B002.C007`.
 -/
 
 namespace A314827
@@ -3367,7 +3230,7 @@ end A314827
 /-!
 # A314828: Coordination sequence Gal.5.64.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
 
-The programs for A314828, the canonical program `A314828.P12558538320936083635` is in `Seq.B002.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A314828 has offset 0).
+The programs for A314828, the canonical program `A314828.P12558538320936083635` is in `Seq.B002.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A314828 has offset 0).
 
 The definition of A314828 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2501 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3402,7 +3265,7 @@ end A314828
 
 `A312932(2*n)+A312932(n+1)-A312932(2*n+1)`
 
-The canonical program, it is in `Seq.B002.C006`.
+The canonical program, it is in `Seq.B002.C007`.
 -/
 
 namespace A314828
@@ -5434,6 +5297,21 @@ end
 
 end A314834.P10137804892889619788
 
+/-! ## A314834.P13954559561663829580
+
+`A314835(A062399(n))`
+-/
+
+namespace A314834.P13954559561663829580
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A314835 (A062399 n).toNat
+
+end
+
+end A314834.P13954559561663829580
+
 /-!
 # A314835: Coordination sequence Gal.6.307.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
 
@@ -6812,51 +6690,6 @@ end A314838
 The programs for A314839, there is no canonical definition to state claims against.
 -/
 
-/-! ## A314839.P17268057639716460953
-
-`∑[dr(A205490(∏{e}[n+1, 4*#+1]))]`
--/
-
-namespace A314839.P17268057639716460953
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.digitalRoot (A205490 (∏ p ∈ Nat.primeFactors (f2 n), (4 * Nat.factorization (f2 n) p + 1)))
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A314839.P17268057639716460953
-
-/-! ## A314839.P9334053750608124456
-
-`A348684(∑[n])+∑[∑{e}[n+1, #]+1]`
--/
-
-namespace A314839.P9334053750608124456
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ p ∈ Nat.primeFactors (f3 n), Nat.factorization (f3 n) p + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A348684 (∑ j ∈ Finset.range (n + 1), f1 j) + ((∑ j ∈ Finset.range (n + 1), f2 j : ℕ) : ℤ)
-
-end
-
-end A314839.P9334053750608124456
-
 /-! ## A314839.P8264378112808361422
 
 `A090106(∑[∑{e}[n+1, #]+1])+2*n`
@@ -6916,6 +6749,39 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A314839.P13287771324302618474
+
+/-! ## A314839.P2111290045814984905
+
+`∑{e}[(n+1)!, #]+2*n+1+n`
+-/
+
+namespace A314839.P2111290045814984905
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Nat.factorial (n + 1)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ p ∈ Nat.primeFactors (f1 n), Nat.factorization (f1 n) p + (2 * n + 1) + n
+
+end
+
+end A314839.P2111290045814984905
+
+/-! ## A314839.P13986071627589338464
+
+`A239504(A293110(n+1))`
+-/
+
+namespace A314839.P13986071627589338464
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A239504 (A293110 (n + 1)).toNat
+
+end
+
+end A314839.P13986071627589338464
 
 /-!
 # A314840: Coordination sequence Gal.5.66.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
@@ -7992,21 +7858,6 @@ end
 
 end A314843.P3049109884308783891
 
-/-! ## A314843.P4344225288133627056
-
-`A280073(A274114(n))+A016813(n)`
--/
-
-namespace A314843.P4344225288133627056
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A280073 (A274114 n).toNat + A016813 n
-
-end
-
-end A314843.P4344225288133627056
-
 /-! ## A314843.P10337897975183472935
 
 `A066272(A007714(n))+A007310(n+1)`
@@ -8021,21 +7872,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A314843.P10337897975183472935
-
-/-! ## A314843.P13836308358999346417
-
-`A314846(n)-A340998(A314851(2*(n+2)))`
--/
-
-namespace A314843.P13836308358999346417
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A314846 n - A340998 ((A314851 (2 * (n + 2))).toNat + 140)
-
-end
-
-end A314843.P13836308358999346417
 
 /-!
 # A314844: Coordination sequence Gal.6.390.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
@@ -8660,7 +8496,7 @@ end A314847
 /-!
 # A314848: Coordination sequence Gal.5.110.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
 
-The programs for A314848, the canonical program `A314848.P640167569373594197` is in `Seq.B002.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A314848 has offset 0).
+The programs for A314848, the canonical program `A314848.P640167569373594197` is in `Seq.B002.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A314848 has offset 0).
 
 The definition of A314848 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2448 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -8669,7 +8505,7 @@ The definition of A314848 is `conjectured`: the Lean definition is a formula tha
 
 `A314692(n)+Δ[A011862(n)]`
 
-The canonical program, it is in `Seq.B002.C006`.
+The canonical program, it is in `Seq.B002.C007`.
 -/
 
 namespace A314848
@@ -9969,21 +9805,6 @@ end A314855.P16744498574647900477
 The programs for A314856, there is no canonical definition to state claims against.
 -/
 
-/-! ## A314856.P1323195154312113399
-
-`or(A230106(A111570(n)), A314488(n))`
--/
-
-namespace A314856.P1323195154312113399
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (A230106 (A111570 n).toNat) (A314488 n)
-
-end
-
-end A314856.P1323195154312113399
-
 /-! ## A314856.P4111928924495554426
 
 `A314844(n)+A178798(A049558(n+1))`
@@ -10081,27 +9902,6 @@ end
 end A314857.P11080513212920355784
 
 /-!
-# A314858: Coordination sequence Gal.5.270.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
-
-The programs for A314858, there is no canonical definition to state claims against.
--/
-
-/-! ## A314858.P2994272284664610539
-
-`A329266(A076737(n+1))+A314821(n)`
--/
-
-namespace A314858.P2994272284664610539
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A329266 (A076737 (n + 1)).toNat + A314821 n
-
-end
-
-end A314858.P2994272284664610539
-
-/-!
 # A314860: Coordination sequence Gal.6.77.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
 
 The programs for A314860, there is no canonical definition to state claims against.
@@ -10121,21 +9921,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A314860.P15063149224897324937
-
-/-! ## A314860.P5828982180402432591
-
-`A314733(n)+A141728(A341161(n+1))`
--/
-
-namespace A314860.P5828982180402432591
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A314733 n + A141728 (A341161 (n + 1)).toNat
-
-end
-
-end A314860.P5828982180402432591
 
 /-! ## A314860.P1477470487144068027
 
@@ -10187,21 +9972,6 @@ end A314860.P11676521073659774985
 
 The programs for A314861, there is no canonical definition to state claims against.
 -/
-
-/-! ## A314861.P16256604336889410777
-
-`A250120(n)-A103226(A005169(n))`
--/
-
-namespace A314861.P16256604336889410777
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A250120 n - A103226 (A005169 n).toNat
-
-end
-
-end A314861.P16256604336889410777
 
 /-! ## A314861.P3580256751982036124
 
@@ -10284,51 +10054,6 @@ end
 
 end A314862.P8346652855577584009
 
-/-! ## A314862.P4478698934595855933
-
-`A311789(n)+A124764(A311807(3*n))`
--/
-
-namespace A314862.P4478698934595855933
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A311789 n + A124764 (A311807 (3 * n)).toNat
-
-end
-
-end A314862.P4478698934595855933
-
-/-! ## A314862.P5975191490817119692
-
-`A311790(n)+A124764(A311807(3*n))`
--/
-
-namespace A314862.P5975191490817119692
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A311790 n + A124764 (A311807 (3 * n)).toNat
-
-end
-
-end A314862.P5975191490817119692
-
-/-! ## A314862.P13133721649518281371
-
-`A311791(n)+A124764(A311807(3*n))`
--/
-
-namespace A314862.P13133721649518281371
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A311791 n + A124764 (A311807 (3 * n)).toNat
-
-end
-
-end A314862.P13133721649518281371
-
 /-! ## A314862.P3063991713125167969
 
 `A291154(2*n+1)+A241707(A169613(n+3))`
@@ -10343,27 +10068,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A314862.P3063991713125167969
-
-/-!
-# A314863: Coordination sequence Gal.5.168.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
-
-The programs for A314863, there is no canonical definition to state claims against.
--/
-
-/-! ## A314863.P16653618585493455990
-
-`A314864(n)-A340998(A314855(2*n+1))`
--/
-
-namespace A314863.P16653618585493455990
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A314864 n - A340998 ((A314855 (2 * n + 1)).toNat + 140)
-
-end
-
-end A314863.P16653618585493455990
 
 /-!
 # A314864: Coordination sequence Gal.6.380.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
@@ -10386,21 +10090,6 @@ end
 
 end A314864.P8035371023831164202
 
-/-! ## A314864.P1288665599778296644
-
-`A340998(A314855(2*n+1))+A314863(n)`
--/
-
-namespace A314864.P1288665599778296644
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A340998 ((A314855 (2 * n + 1)).toNat + 140) + A314863 n
-
-end
-
-end A314864.P1288665599778296644
-
 /-!
 # A314866: Coordination sequence Gal.6.281.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
 
@@ -10421,21 +10110,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A314866.P12739055661861819514
-
-/-! ## A314866.P15121841681287806783
-
-`A313642(n)-A335449(A007504(n)+1)+1`
--/
-
-namespace A314866.P15121841681287806783
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A313642 n - A335449 (A007504 n + 1).toNat + 1
-
-end
-
-end A314866.P15121841681287806783
 
 /-!
 # A314867: Coordination sequence Gal.6.174.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
@@ -10493,21 +10167,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A314868.P8174930312703220513
-
-/-! ## A314868.P2583460093211485419
-
-`A314869(n)-A340998(A077949(n))`
--/
-
-namespace A314868.P2583460093211485419
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A314869 n - A340998 ((A077949 n).toNat + 140)
-
-end
-
-end A314868.P2583460093211485419
 
 /-! ## A314868.P8835283784357686143
 
@@ -10725,20 +10384,20 @@ end
 
 end A314871.P17811053520777918151
 
-/-! ## A314871.P11846184228333523802
+/-! ## A314871.P14337338604754795925
 
-`A314872(n)-A340998(A009766(2*n+1))`
+`A314872(A062399(n))`
 -/
 
-namespace A314871.P11846184228333523802
+namespace A314871.P14337338604754795925
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A314872 n - A340998 ((A009766 (2 * n + 1)).toNat + 140)
+  A314872 (A062399 n).toNat
 
 end
 
-end A314871.P11846184228333523802
+end A314871.P14337338604754795925
 
 /-!
 # A314872: Coordination sequence Gal.6.416.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
@@ -10760,21 +10419,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A314872.P4605940381683093285
-
-/-! ## A314872.P9736291237251867101
-
-`A340998(A009766(2*n+1))+A314871(n)`
--/
-
-namespace A314872.P9736291237251867101
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A340998 ((A009766 (2 * n + 1)).toNat + 140) + A314871 n
-
-end
-
-end A314872.P9736291237251867101
 
 /-!
 # A314873: Coordination sequence Gal.5.206.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
@@ -10845,7 +10489,7 @@ end A314873.P10042187655579987362
 /-!
 # A314874: Coordination sequence Gal.3.33.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
 
-The programs for A314874, the canonical program `A314874.P7600466854928953407` is in `Seq.B002.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A314874 has offset 0).
+The programs for A314874, the canonical program `A314874.P7600466854928953407` is in `Seq.B002.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A314874 has offset 0).
 
 The definition of A314874 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2473 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -10854,7 +10498,7 @@ The definition of A314874 is `conjectured`: the Lean definition is a formula tha
 
 `A310372(n)+A102283(n)`
 
-The canonical program, it is in `Seq.B002.C006`.
+The canonical program, it is in `Seq.B002.C007`.
 -/
 
 namespace A314874
@@ -11058,21 +10702,6 @@ end
 
 end A314875.P17463157869502961153
 
-/-! ## A314875.P356048877925449706
-
-`A314824(n)+A179831(A045663(n))`
--/
-
-namespace A314875.P356048877925449706
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A314824 n + A179831 (A045663 n).toNat
-
-end
-
-end A314875.P356048877925449706
-
 /-! ## A314875.P8363601490523634925
 
 `A313738(n)-A001222(A125657(n))`
@@ -11087,21 +10716,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A314875.P8363601490523634925
-
-/-! ## A314875.P5800365698069692057
-
-`A301710(n)-A325181(A056040(n))`
--/
-
-namespace A314875.P5800365698069692057
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A301710 n - A325181 (A056040 n).toNat
-
-end
-
-end A314875.P5800365698069692057
 
 /-! ## A314875.P17865891744643052848
 
@@ -11352,21 +10966,6 @@ end
 
 end A314879.P8069951831895618922
 
-/-! ## A314879.P886424218166941173
-
-`A340998(A288254(n+8))+A314878(n)`
--/
-
-namespace A314879.P886424218166941173
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A340998 ((A288254 (n + 8)).toNat + 140) + A314878 n
-
-end
-
-end A314879.P886424218166941173
-
 /-! ## A314879.P6258403109932832978
 
 `A315045(n)-A242018(A317735(n+1))`
@@ -11463,21 +11062,6 @@ end
 
 end A314880.P7602418785277183970
 
-/-! ## A314880.P14220018454805480268
-
-`A314881(n)-A340998(A077949(n))`
--/
-
-namespace A314880.P14220018454805480268
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A314881 n - A340998 ((A077949 n).toNat + 140)
-
-end
-
-end A314880.P14220018454805480268
-
 /-! ## A314880.P2611879543077445058
 
 `A314881(n)-A185284(A311039(n))`
@@ -11498,21 +11082,6 @@ end A314880.P2611879543077445058
 
 The programs for A314881, there is no canonical definition to state claims against.
 -/
-
-/-! ## A314881.P17593107936254092770
-
-`A340998(A077949(n))+A314880(n)`
--/
-
-namespace A314881.P17593107936254092770
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A340998 ((A077949 n).toNat + 140) + A314880 n
-
-end
-
-end A314881.P17593107936254092770
 
 /-! ## A314881.P12620333361607693271
 
@@ -13754,7 +13323,7 @@ end A314892.P10830849864802409802
 /-!
 # A314893: Coordination sequence Gal.6.259.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
 
-The programs for A314893, the canonical program `A314893.P688468552923915457` is in `Seq.B002.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A314893 has offset 0).
+The programs for A314893, the canonical program `A314893.P688468552923915457` is in `Seq.B002.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A314893 has offset 0).
 
 The definition of A314893 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2441 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -13809,7 +13378,7 @@ end A314893
 
 `abs(A008592(n)-(A312896(n)+n))`
 
-The canonical program, it is in `Seq.B002.C006`.
+The canonical program, it is in `Seq.B002.C007`.
 -/
 
 namespace A314893
@@ -14228,7 +13797,7 @@ end A314893
 /-!
 # A314894: Coordination sequence Gal.6.194.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
 
-The programs for A314894, the canonical program `A314894.P7570080516091398476` is in `Seq.B002.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A314894 has offset 0).
+The programs for A314894, the canonical program `A314894.P7570080516091398476` is in `Seq.B002.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A314894 has offset 0).
 
 The definition of A314894 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2316 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -14237,7 +13806,7 @@ The definition of A314894 is `conjectured`: the Lean definition is a formula tha
 
 `abs(A008592(n)-A314117(n))`
 
-The canonical program, it is in `Seq.B002.C006`.
+The canonical program, it is in `Seq.B002.C007`.
 -/
 
 namespace A314894
@@ -14584,21 +14153,6 @@ end A314894
 The programs for A314895, there is no canonical definition to state claims against.
 -/
 
-/-! ## A314895.P5757851808599408131
-
-`A352514(A314427(2*n))+A314429(n)`
--/
-
-namespace A314895.P5757851808599408131
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A352514 (A314427 (2 * n)).toNat + A314429 n
-
-end
-
-end A314895.P5757851808599408131
-
 /-! ## A314895.P5292632098215353620
 
 `A311861(n)+A001221(A150904(n))`
@@ -14662,7 +14216,7 @@ end A314895.P12419302851553144314
 /-!
 # A314896: Coordination sequence Gal.4.53.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
 
-The programs for A314896, the canonical program `A314896.P16109661729483114242` is in `Seq.B002.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A314896 has offset 0).
+The programs for A314896, the canonical program `A314896.P16109661729483114242` is in `Seq.B002.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A314896 has offset 0).
 
 The definition of A314896 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2438 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -14694,7 +14248,7 @@ end A314896
 
 `A311843(n)+A004525(n)`
 
-The canonical program, it is in `Seq.B002.C006`.
+The canonical program, it is in `Seq.B002.C007`.
 -/
 
 namespace A314896
@@ -15277,7 +14831,7 @@ end A314897.P14135145162369890792
 /-!
 # A314898: Coordination sequence Gal.5.136.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
 
-The programs for A314898, the canonical program `A314898.P6365992513144619354` is in `Seq.B002.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A314898 has offset 0).
+The programs for A314898, the canonical program `A314898.P6365992513144619354` is in `Seq.B002.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A314898 has offset 0).
 
 The definition of A314898 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2434 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -15309,7 +14863,7 @@ end A314898
 
 `abs(A008591(n)-A312892(n))`
 
-The canonical program, it is in `Seq.B002.C006`.
+The canonical program, it is in `Seq.B002.C007`.
 -/
 
 namespace A314898

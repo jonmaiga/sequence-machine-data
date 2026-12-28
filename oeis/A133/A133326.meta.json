@@ -1,8 +1,11 @@
 {
   "description": "Numbers n such that 2*n^2 + 41 is a square.",
   "id": "A133326",
-  "mentions": [],
+  "mentions": [
+    "A276599"
+  ],
   "tags": [
+    "easy",
     "formulas",
     "nonn"
   ],

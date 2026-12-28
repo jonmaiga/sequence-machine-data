@@ -1,5 +1,5 @@
 {
-  "description": "Number of preferential arrangements of n labeled elements such that the minimal number of elements per rank equals 10.",
+  "description": "Number of preferential arrangements of n labeled elements such that the minimum number of elements per rank equals 10.",
   "id": "A245863",
   "mentions": [
     "A245732",

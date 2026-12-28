@@ -1,0 +1,17 @@
+{
+  "description": "a(n) is the number of ways to partition the first n positive integers into exactly three nonempty lists, each arranged in increasing order, such that no two adjacent integers within a list have the same parity.",
+  "id": "A399634",
+  "mentions": [
+    "A000392"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 35,
+    "source": "joeis"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "description": "Number of ways to place the maximal number of points that can be placed on a j X j X j triangular grid, j=3n-2, so that no pair of them has distance sqrt(3).",
+  "description": "Number of ways to place the maximum number of points that can be placed on a j X j X j triangular grid, j=3n-2, so that no pair of them has distance sqrt(3).",
   "id": "A244506",
   "mentions": [
     "A000012",

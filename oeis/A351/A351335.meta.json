@@ -1,5 +1,5 @@
 {
-  "description": "Number of unlabeled directed graphs on n nodes without a subgraph isomorphic to directed K_{2,2} that have the maximal number of edges (=A191873(n)).",
+  "description": "Number of unlabeled directed graphs on n nodes without a subgraph isomorphic to directed K_{2,2} that have the maximum number of edges (=A191873(n)).",
   "id": "A351335",
   "mentions": [
     "A191873",

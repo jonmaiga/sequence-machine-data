@@ -1,5 +1,5 @@
 {
-  "description": "Numbers that are not coprime to the maximal exponent in their prime factorization.",
+  "description": "Numbers that are not coprime to the maximum exponent in their prime factorization.",
   "id": "A368715",
   "mentions": [
     "A013929",

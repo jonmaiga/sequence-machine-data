@@ -22,13 +22,12 @@ import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
-import Seq.B000.C034
+import Seq.B000.C035
 import Seq.B000.C041
-import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
@@ -56,7 +55,6 @@ import Seq.B003.C004
 import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C001
-import Seq.B004.C003
 import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
@@ -70,7 +68,6 @@ import Seq.B009.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
-import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
@@ -2658,20 +2655,38 @@ end A045012
 The programs for A045013, there is no canonical definition to state claims against.
 -/
 
-/-! ## A045013.P13398261550589707289
+/-! ## A045013.P12012484345931678070
 
-`A117968(A044989(n+1))`
+`A357616(A044989(n+1))`
 -/
 
-namespace A045013.P13398261550589707289
+namespace A045013.P12012484345931678070
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A117968 (A044989 (n + 1)).toNat
+  A357616 (A044989 (n + 1)).toNat
 
 end
 
-end A045013.P13398261550589707289
+end A045013.P12012484345931678070
+
+/-! ## A045013.P13065013186797694499
+
+`filter[A044985(n+1), A179770(#)]`
+-/
+
+namespace A045013.P13065013186797694499
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A044985 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => A179770 (f1 j).toNat = 1) n)
+
+end
+
+end A045013.P13065013186797694499
 
 /-! ## A045013.P2343346012092203055
 
@@ -5183,6 +5198,28 @@ end
 
 end A045027.P16560339727255986266
 
+/-! ## A045027.P10737210994267472387
+
+`∩[A031446(n+1), A038472(n+1)]`
+-/
+
+namespace A045027.P10737210994267472387
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A031446 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A038472 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A045027.P10737210994267472387
+
 /-!
 # A045028: Numbers whose base-4 representation contains exactly three 0's and no 1's.
 
@@ -5649,6 +5686,28 @@ end
 
 end A045032.P2865810259490667627
 
+/-! ## A045032.P17759971319611094138
+
+`∩[A038472(n+1), A045076(n+1)]`
+-/
+
+namespace A045032.P17759971319611094138
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A038472 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A045076 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A045032.P17759971319611094138
+
 /-!
 # A045033: Numbers whose base-4 representation contains exactly four 0's and no 1's.
 
@@ -5890,6 +5949,24 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A045036.P14696084409237806403
+
+/-! ## A045036.P6235743532543403561
+
+`filter[A045057(2*n+1), A173857(#)]`
+-/
+
+namespace A045036.P6235743532543403561
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A045057 (2 * n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => A173857 (f1 j).toNat = 1) n)
+
+end
+
+end A045036.P6235743532543403561
 
 /-!
 # A045037: Numbers whose base-4 representation contains exactly four 0's and four 1's.
@@ -8375,6 +8452,36 @@ def P3410080906817560662.Spec : Prop :=
 
 end A045055
 
+/-! ## A045055.P9911039618338148738
+
+`∩[A045076(n+1), A045088(n+1)]`
+-/
+
+namespace A045055.P9911039618338148738
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A045076 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A045088 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A045055.P9911039618338148738
+
+namespace A045055
+
+/-- `∩[A045076(n+1), A045088(n+1)]` -/
+def P9911039618338148738.Spec : Prop :=
+  ∀ n, (P9911039618338148738.a n : ℤ) = A045055 (n + 1)
+
+end A045055
+
 /-!
 # A045056: Numbers whose base-4 representation contains exactly three 0's and four 2's.
 
@@ -8674,21 +8781,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A045059.P17582057879869230980
-
-/-! ## A045059.P9086584262415589227
-
-`A163241(A045083(n+1)%A096518(3*n+5))`
--/
-
-namespace A045059.P9086584262415589227
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A163241 (Int.tmod (A045083 (n + 1)) (A096518 (3 * n + 5))).toNat
-
-end
-
-end A045059.P9086584262415589227
 
 /-!
 # A045060: Numbers whose base-4 representation contains exactly four 0's and three 2's.
@@ -10430,6 +10522,24 @@ end
 
 end A045070.P13855448934151634641
 
+/-! ## A045070.P17107433371560424605
+
+`filter[A043348(3*n+1), A232750(#)]`
+-/
+
+namespace A045070.P17107433371560424605
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A043348 (3 * n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => A232750 (f1 j).toNat = 1) n)
+
+end
+
+end A045070.P17107433371560424605
+
 /-!
 # A045071: Numbers whose base-4 representation contains exactly two 0's and no 3's.
 
@@ -11071,6 +11181,50 @@ end
 
 end A045075.P8894963831144577610
 
+/-! ## A045075.P9878174063512470951
+
+`∩[A045023(n+1), A045137(n+1)]`
+-/
+
+namespace A045075.P9878174063512470951
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A045023 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A045137 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A045075.P9878174063512470951
+
+/-! ## A045075.P4733089288850534732
+
+`∩[A045047(n+1), A045113(n+1)]`
+-/
+
+namespace A045075.P4733089288850534732
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A045047 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A045113 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A045075.P4733089288850534732
+
 /-!
 # A045076: Numbers whose base-4 representation contains exactly three 0's and no 3's.
 
@@ -11519,6 +11673,36 @@ namespace A045079
 /-- `A001196(eq[35, A073137(n)])` -/
 def P1025377504800035860.Spec : Prop :=
   ∀ n, P1025377504800035860.a n = A045079 (n + 1)
+
+end A045079
+
+/-! ## A045079.P4308582802617072220
+
+`∩[A045028(n+1), A045136(n+1)]`
+-/
+
+namespace A045079.P4308582802617072220
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A045028 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A045136 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A045079.P4308582802617072220
+
+namespace A045079
+
+/-- `∩[A045028(n+1), A045136(n+1)]` -/
+def P4308582802617072220.Spec : Prop :=
+  ∀ n, (P4308582802617072220.a n : ℤ) = A045079 (n + 1)
 
 end A045079
 
@@ -12474,7 +12658,7 @@ end A045086
 /-!
 # A045087: Numbers whose base-4 representation contains no 1's and exactly two 2's.
 
-The programs for A045087, the canonical program `A045087.P14935469155107032310` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045087 has offset 1).
+The programs for A045087, the canonical program `A045087.P14935469155107032310` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045087 has offset 1).
 
 The definition of A045087 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2304 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -12483,7 +12667,7 @@ The definition of A045087 is `conjectured`: the Lean definition is a formula tha
 
 `A023709(A023693(n+1)+1)`
 
-The canonical program, it is in `Seq.B001.C002`.
+The canonical program, it is in `Seq.B001.C001`.
 -/
 
 namespace A045087
@@ -13688,7 +13872,7 @@ end A045090
 /-!
 # A045091: Numbers whose base-4 representation contains exactly one 1 and one 2.
 
-The programs for A045091, the canonical program `A045091.P2156200963910194805` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045091 has offset 1).
+The programs for A045091, the canonical program `A045091.P2156200963910194805` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045091 has offset 1).
 
 The definition of A045091 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1744 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -13787,7 +13971,7 @@ end A045091
 
 `∩[A023714(n+1), A039004(n+1)]`
 
-The canonical program, it is in `Seq.B001.C002`.
+The canonical program, it is in `Seq.B001.C001`.
 -/
 
 namespace A045091
@@ -14270,7 +14454,7 @@ end A045091
 /-!
 # A045092: Numbers whose base-4 representation contains exactly one 1 and two 2's.
 
-The programs for A045092, the canonical program `A045092.P10083997983092686840` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045092 has offset 1).
+The programs for A045092, the canonical program `A045092.P10083997983092686840` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045092 has offset 1).
 
 The definition of A045092 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2296 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -14279,7 +14463,7 @@ The definition of A045092 is `conjectured`: the Lean definition is a formula tha
 
 `∩[A023710(1+n), A023715(n+1)]`
 
-The canonical program, it is in `Seq.B001.C002`.
+The canonical program, it is in `Seq.B001.C001`.
 -/
 
 namespace A045092
@@ -14525,36 +14709,6 @@ def P18132722665106169795.Spec : Prop :=
 
 end A045093
 
-/-! ## A045093.P5940832527475658381
-
-`∩[A245812(A245812(3*n+1)), A023716(n+1)]`
--/
-
-namespace A045093.P5940832527475658381
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A245812 (A245812 (3 * n + 1)).toNat
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A023716 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A045093.P5940832527475658381
-
-namespace A045093
-
-/-- `∩[A245812(A245812(3*n+1)), A023716(n+1)]` -/
-def P5940832527475658381.Spec : Prop :=
-  ∀ n, (P5940832527475658381.a n : ℤ) = A045093 (n + 1)
-
-end A045093
-
 /-! ## A045093.P8418062767293427182
 
 `filter[A023716(n+1), A316345(#)]`
@@ -14771,7 +14925,7 @@ end A045094
 /-!
 # A045095: Numbers whose base-4 representation contains exactly two 1's and no 2's.
 
-The programs for A045095, the canonical program `A045095.P13450809254166461907` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045095 has offset 1).
+The programs for A045095, the canonical program `A045095.P13450809254166461907` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045095 has offset 1).
 
 The definition of A045095 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2304 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -14780,7 +14934,7 @@ The definition of A045095 is `conjectured`: the Lean definition is a formula tha
 
 `A023713(A023693(1+n)+1)`
 
-The canonical program, it is in `Seq.B001.C002`.
+The canonical program, it is in `Seq.B001.C001`.
 -/
 
 namespace A045095
@@ -15385,7 +15539,7 @@ end A045096
 /-!
 # A045097: Numbers whose base-4 representation contains exactly two 1's and two 2's.
 
-The programs for A045097, the canonical program `A045097.P8038663028172588277` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045097 has offset 1).
+The programs for A045097, the canonical program `A045097.P8038663028172588277` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045097 has offset 1).
 
 The definition of A045097 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 3270 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -15484,7 +15638,7 @@ end A045097
 
 `∩[A023715(n+1), A039004(n+1)]`
 
-The canonical program, it is in `Seq.B001.C002`.
+The canonical program, it is in `Seq.B001.C001`.
 -/
 
 namespace A045097

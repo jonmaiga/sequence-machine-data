@@ -1,0 +1,25 @@
+{
+  "description": "Numbers k such that sigma_{-4}(k) > sigma_{-4}(m) for all m < k, where sigma_{-4}(k) is the sum of the inverse 4th powers of the divisors of k.",
+  "id": "A403709",
+  "mentions": [
+    "A001159",
+    "A002182",
+    "A004394",
+    "A013662",
+    "A095848",
+    "A208767",
+    "A403708",
+    "A403710",
+    "A403711",
+    "A403712"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 38,
+    "source": "oeis-bfile"
+  }
+}

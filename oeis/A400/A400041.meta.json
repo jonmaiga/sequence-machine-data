@@ -1,0 +1,19 @@
+{
+  "description": "Maximum number of edges in a simple graph on n vertices in which every cycle has more vertices than chords.",
+  "id": "A400041",
+  "mentions": [
+    "A000096",
+    "A000217",
+    "A002620",
+    "A296515"
+  ],
+  "tags": [
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 19,
+    "source": "oeis-entry"
+  }
+}

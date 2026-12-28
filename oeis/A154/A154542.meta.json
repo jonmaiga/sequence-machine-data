@@ -2,7 +2,8 @@
   "description": "Decimal expansion of log_3 (15).",
   "id": "A154542",
   "mentions": [
-    "A113209"
+    "A113209",
+    "A153018"
   ],
   "tags": [
     "cons",

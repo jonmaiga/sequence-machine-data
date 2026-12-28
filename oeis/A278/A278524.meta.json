@@ -1,12 +1,14 @@
 {
-  "description": "a(n) = A046523(A250246(n)).",
+  "description": "a(n) = A046523(A250246(n)), where A046523(n) is the smallest number with same prime signature as n, and A250246 is permutation of natural numbers that maps the quasi-factorization based on the sieve of Eratosthenes to the ordinary one.",
   "id": "A278524",
   "mentions": [
     "A046523",
     "A250246",
-    "A278523"
+    "A278523",
+    "A302046"
   ],
   "tags": [
+    "easy",
     "formulas",
     "nonn"
   ],

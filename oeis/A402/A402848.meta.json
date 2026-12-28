@@ -1,0 +1,31 @@
+{
+  "description": "Sum of the greatest common divisor of k and n that is a cube for integers k from 1 to n.",
+  "id": "A402848",
+  "mentions": [
+    "A000010",
+    "A008834",
+    "A018804",
+    "A157289",
+    "A176345",
+    "A267092",
+    "A368736",
+    "A402847",
+    "A402849",
+    "A402850",
+    "A402851",
+    "A402852",
+    "A402853",
+    "A402854"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "mult",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 67,
+    "source": "oeis-bfile"
+  }
+}

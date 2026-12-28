@@ -1,0 +1,22 @@
+{
+  "description": "Decimal expansion of Product_{p prime, p == 3 (mod 4)} p*(p-2)/((p-1)^2+1).",
+  "id": "A403063",
+  "mentions": [
+    "A002145",
+    "A005597",
+    "A065485",
+    "A242384",
+    "A403062"
+  ],
+  "tags": [
+    "cons",
+    "formulas",
+    "nonn",
+    "unreviewed"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 105,
+    "source": "oeis-entry"
+  }
+}

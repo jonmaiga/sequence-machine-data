@@ -1,0 +1,18 @@
+{
+  "description": "Number of nonzero terms in 1 - Product_{uv} (1 - x_u*x_v) reduced modulo x_i^2 = x_i, where the product is over the edges uv of the ladder graph P_2 X P_n.",
+  "id": "A400077",
+  "mentions": [
+    "A203175",
+    "A400076"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 27,
+    "source": "oeis-bfile"
+  }
+}

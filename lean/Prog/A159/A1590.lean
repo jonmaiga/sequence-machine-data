@@ -12,8 +12,9 @@ import Seq.B000.C008
 import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
-import Seq.B000.C012
+import Seq.B000.C013
 import Seq.B000.C014
+import Seq.B000.C015
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
@@ -26,15 +27,15 @@ import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
+import Seq.B000.C032
 import Seq.B000.C034
-import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
-import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
+import Seq.B000.C044
 import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C049
@@ -47,12 +48,13 @@ import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C010
 import Seq.B001.C011
+import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C004
-import Seq.B002.C007
+import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
@@ -84,8 +86,6 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C011
-import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -3135,6 +3135,32 @@ def P6413512935153865906.Spec : Prop :=
 
 end A159035
 
+/-! ## A159035.P364254033654009810
+
+`A117268(∑[n+1])`
+-/
+
+namespace A159035.P364254033654009810
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A117268 (∑ j ∈ Finset.range (n + 1), f1 j)
+
+end
+
+end A159035.P364254033654009810
+
+namespace A159035
+
+/-- `A117268(∑[n+1])` -/
+def P364254033654009810.Spec : Prop :=
+  ∀ n, P364254033654009810.a n = A159035 n
+
+end A159035
+
 /-!
 # A159036: a(0)=0, a(1)=1, a(2)=4, a(3)=13; thereafter a(n+3)=4*a(n+2)-4*a(n+1)+2*a(n) for n>=1.
 
@@ -3853,21 +3879,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A159041.P15287299444981812173
-
-/-! ## A159041.P14506807175026457750
-
-`A172377(n+1)-A357626(A172339(n))`
--/
-
-namespace A159041.P14506807175026457750
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A172377 (n + 1) - A357626 (A172339 n).toNat
-
-end
-
-end A159041.P14506807175026457750
 
 /-!
 # A159043: Primes of the form prime(n)+prime(n+3)+1.
@@ -6284,24 +6295,6 @@ end
 
 end A159062.P15248185027922672970
 
-/-! ## A159062.P12843883751795902124
-
-`fp[log2(A208986(n+2))]`
--/
-
-namespace A159062.P12843883751795902124
-noncomputable section
-
-def f1 : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  Real.logb 2 (A208986 (n + 2) : ℝ)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => (n : ℝ) < f1 j) 0
-
-end
-
-end A159062.P12843883751795902124
-
 /-! ## A159062.P6606744279701826572
 
 `floor(sqrt(∑[A181590(2*(n+1))]))`
@@ -6355,36 +6348,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A159063.P14086329540645037638
-
-/-! ## A159063.P5622710860989683811
-
-`n^A324025(A275809(n))`
--/
-
-namespace A159063.P5622710860989683811
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (n : ℚ) ^ (A324025 (A275809 n).toNat : ℤ)
-
-end
-
-end A159063.P5622710860989683811
-
-/-! ## A159063.P16631976101407844388
-
-`n^A104609(A087784(n+1))`
--/
-
-namespace A159063.P16631976101407844388
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (n : ℚ) ^ (A104609 (A087784 (n + 1)).toNat : ℤ)
-
-end
-
-end A159063.P16631976101407844388
 
 /-! ## A159063.P6219150761057312233
 
@@ -9205,27 +9168,6 @@ end A159079.P11528020204672298397
 The programs for A159080, there is no canonical definition to state claims against.
 -/
 
-/-! ## A159080.P780724047814358248
-
-`record[p?[A020710(n)-A347728(n)]]`
--/
-
-namespace A159080.P780724047814358248
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A020710 n - A347728 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (SequenceMachineLib.nth (fun j => (f2 j).toNat.Prime) n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A159080.P780724047814358248
-
 /-! ## A159080.P11483845851677044395
 
 `∩[A045397(n+1), A329996(n+1)]`
@@ -9247,49 +9189,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A159080.P11483845851677044395
-
-/-! ## A159080.P10977272896130980835
-
-`∩[A000040(n+1), A325366(A330977(2*(n+2)))]`
--/
-
-namespace A159080.P10977272896130980835
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000040 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A325366 (A330977 (2 * (n + 2))).toNat
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A159080.P10977272896130980835
-
-/-! ## A159080.P5666146206515486321
-
-`p?[or(∑{d}[n+1, #%2], A327534(3*n+1))]`
--/
-
-namespace A159080.P5666146206515486321
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor ((∑ d ∈ Nat.divisors (f2 n), d % 2 : ℕ) : ℤ) (A327534 (3 * n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
-
-end
-
-end A159080.P5666146206515486321
 
 /-!
 # A159081: Let d be the largest element of A008578 which divides n, then a(n) is the position of d in A008578.
@@ -9899,48 +9798,6 @@ def P3077667962704579603.Spec : Prop :=
   ∀ n, P3077667962704579603.a n = A159083 n
 
 end A159083
-
-/-!
-# A159084: Number of permutations of 1..n containing the relative rank sequence { 124563 } at any spacing.
-
-The programs for A159084, there is no canonical definition to state claims against.
--/
-
-/-! ## A159084.P3810818626450053256
-
-`A159117(n+6)+A112395(A213098(n))`
--/
-
-namespace A159084.P3810818626450053256
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A159117 (n + 6) + A112395 (A213098 n).toNat
-
-end
-
-end A159084.P3810818626450053256
-
-/-!
-# A159085: Number of permutations of 1..n containing the relative rank sequence { 124653 } at any spacing.
-
-The programs for A159085, there is no canonical definition to state claims against.
--/
-
-/-! ## A159085.P1025307776037806249
-
-`A159087(n+6)-A180601(A118969(n))`
--/
-
-namespace A159085.P1025307776037806249
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A159087 (n + 6) - A180601 (A118969 n).toNat
-
-end
-
-end A159085.P1025307776037806249
 
 /-!
 # A159088: Number of permutations of 1..n containing the relative rank sequence { 126453 } at any spacing.

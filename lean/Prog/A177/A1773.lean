@@ -7,14 +7,12 @@ import Seq.B000.C003
 import Seq.B000.C004
 import Seq.B000.C006
 import Seq.B000.C007
-import Seq.B000.C008
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C017
-import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C022
 import Seq.B000.C023
@@ -22,6 +20,7 @@ import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
+import Seq.B000.C033
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C042
@@ -35,7 +34,7 @@ import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
-import Seq.B001.C012
+import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -50,10 +49,12 @@ import Seq.B003.C004
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
+import Seq.B004.C003
 import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B006.C001
+import Seq.B008.C001
 import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
@@ -68,7 +69,6 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
-import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -79,7 +79,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.generating_function
@@ -220,8 +219,29 @@ end A177313.P1363417308634149504
 /-!
 # A177316: Number of permutations of n copies of 1..4 with all adjacent differences <= 1 in absolute value.
 
-The programs for A177316, there is no canonical definition to state claims against.
+The programs for A177316, the canonical program `A177316.P11421170068039977639` is in `Seq.B006.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A177316 has offset 0).
+
+The definition of A177316 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A404044, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
+
+/-! ## A177316.P11421170068039977639
+
+`∑{#}[n, A404044(C(n+1, 2)+#)]`
+
+The canonical program, it is in `Seq.B006.C001`.
+-/
+
+namespace A177316
+
+/-- `∑{#}[n, A404044(C(n+1, 2)+#)]` -/
+def P11421170068039977639.Spec : Prop :=
+  ∀ n, P11421170068039977639.a n = A177316 n
+
+theorem P11421170068039977639.correct : P11421170068039977639.Spec := by
+  intro n
+  simp only [A177316]
+
+end A177316
 
 /-! ## A177316.P9482959008002474211
 
@@ -241,6 +261,14 @@ end
 
 end A177316.P9482959008002474211
 
+namespace A177316
+
+/-- `A060150(n)+∑{#}[n-1, C(n, #)²*C(n+#-1, #)²]` -/
+def P9482959008002474211.Spec : Prop :=
+  ∀ n, P9482959008002474211.a n = A177316 n
+
+end A177316
+
 /-! ## A177316.P9516390030194049243
 
 `A361713(n)+A060150(n)`
@@ -255,6 +283,14 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A177316.P9516390030194049243
+
+namespace A177316
+
+/-- `A361713(n)+A060150(n)` -/
+def P9516390030194049243.Spec : Prop :=
+  ∀ n, P9516390030194049243.a n = A177316 n
+
+end A177316
 
 /-! ## A177316.P7024587363184501291
 
@@ -277,6 +313,14 @@ end
 
 end A177316.P7024587363184501291
 
+namespace A177316
+
+/-- `A331562(eq[4, A002262(n)])` -/
+def P7024587363184501291.Spec : Prop :=
+  ∀ n, P7024587363184501291.a n = A177316 n
+
+end A177316
+
 /-! ## A177316.P11465065930464183441
 
 `record[A331562(A008795(n)+4)]`
@@ -294,6 +338,14 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A177316.P11465065930464183441
+
+namespace A177316
+
+/-- `record[A331562(A008795(n)+4)]` -/
+def P11465065930464183441.Spec : Prop :=
+  ∀ n, P11465065930464183441.a n = A177316 n
+
+end A177316
 
 /-!
 # A177317: Number of permutations of n copies of 1..5 with all adjacent differences <= 1 in absolute value.
@@ -1273,52 +1325,6 @@ def P12772559038533815671.Spec : Prop :=
 theorem P12772559038533815671.correct : P12772559038533815671.Spec := by
   intro n
   simp only [A177338, Nat.add_sub_cancel]
-
-end A177338
-
-/-! ## A177338.P10357776684034722288
-
-`A348676(A008554(n+1))%A000005(A098355(n))`
--/
-
-namespace A177338.P10357776684034722288
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A348676 (A008554 (n + 1)).toNat) (A000005 (A098355 n).toNat)
-
-end
-
-end A177338.P10357776684034722288
-
-namespace A177338
-
-/-- `A348676(A008554(n+1))%A000005(A098355(n))` -/
-def P10357776684034722288.Spec : Prop :=
-  ∀ n, P10357776684034722288.a n = A177338 (n + 1)
-
-end A177338
-
-/-! ## A177338.P15504445086698882164
-
-`A348676(A055645(n))%log2(A140513(n))`
--/
-
-namespace A177338.P15504445086698882164
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A348676 (A055645 n).toNat) (SequenceMachineLib.roundAway (Real.logb 2 (A140513 n : ℝ)))
-
-end
-
-end A177338.P15504445086698882164
-
-namespace A177338
-
-/-- `A348676(A055645(n))%log2(A140513(n))` -/
-def P15504445086698882164.Spec : Prop :=
-  ∀ n, P15504445086698882164.a n = A177338 (n + 1)
 
 end A177338
 
@@ -4493,27 +4499,6 @@ end
 end A177377.P5709394840583360730
 
 /-!
-# A177378: a(n) is the smallest prime p>2 such that there are 2*n or 2*n+1 positive integers m for which the exponents of 2 and p in the prime power factorization of m! are both powers of 2.
-
-The programs for A177378, there is no canonical definition to state claims against.
--/
-
-/-! ## A177378.P4405222555731675298
-
-`A107804(A165658(n+1)+A000005(2*(n+1)))`
--/
-
-namespace A177378.P4405222555731675298
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A107804 (A165658 (n + 1) + A000005 (2 * (n + 1))).toNat
-
-end
-
-end A177378.P4405222555731675298
-
-/-!
 # A177379: E.g.f. satisfies: A(x) = 1/(1-x - x*log(A(x))).
 
 The programs for A177379, there is no canonical definition to state claims against.
@@ -4688,46 +4673,25 @@ end
 end A177382.P3480754669503779884
 
 /-!
-# A177383: G.f. satisfies: [x^n] A(x)^(n+1) = [x^n] A(x)^(n+2) for n>1 with A'(0)=A(0)=1.
-
-The programs for A177383, there is no canonical definition to state claims against.
--/
-
-/-! ## A177383.P5237794168438561913
-
-`A297323(xor(7, A038764(n)))`
--/
-
-namespace A177383.P5237794168438561913
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A297323 (Int.xor 7 (A038764 n)).toNat
-
-end
-
-end A177383.P5237794168438561913
-
-/-!
 # A177385: E.g.f.: Sum_{n>=0} Product_{k=1..n} sinh(k*x).
 
 The programs for A177385, there is no canonical definition to state claims against.
 -/
 
-/-! ## A177385.P13861729868384275035
+/-! ## A177385.P686864776746060802
 
-`A098073(ceil(cosh(n)))`
+`A386803(n²*a(n-1))` with `a(0)=1`
 -/
 
-namespace A177385.P13861729868384275035
+namespace A177385.P686864776746060802
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A098073 ⌈Real.cosh (n : ℝ)⌉.toNat
+def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
+  A386803 ((n ^ 2 : ℤ) * a (n - 1)).toNat
 
 end
 
-end A177385.P13861729868384275035
+end A177385.P686864776746060802
 
 /-!
 # A177386: O.g.f.: Sum_{n>=0} Product_{k=1..n} sinh(k*arcsinh(2x)).

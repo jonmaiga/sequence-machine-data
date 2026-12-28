@@ -1,5 +1,5 @@
 {
-  "description": "Minimal exponent of the powers of x corresponding to the maximal coefficient of the product x^2*(x^2 + x^3)*(x^2 + x^3 + x^5)*...*(x^2 + x^3 + x^5 + ... + x^prime(n)).",
+  "description": "Minimum exponent of the powers of x corresponding to the maximum coefficient of the product x^2*(x^2 + x^3)*(x^2 + x^3 + x^5)*...*(x^2 + x^3 + x^5 + ... + x^prime(n)).",
   "id": "A359338",
   "mentions": [
     "A000040",

@@ -1,0 +1,17 @@
+{
+  "description": "Friedman numbers such that there is a representation which uses its digits in reverse order.",
+  "id": "A398558",
+  "mentions": [
+    "A036057",
+    "A080035"
+  ],
+  "tags": [
+    "base",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 41,
+    "source": "oeis-entry"
+  }
+}

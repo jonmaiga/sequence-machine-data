@@ -1,5 +1,5 @@
 {
-  "description": "Sorting numbers: minimal number of comparisons needed to sort n elements.",
+  "description": "Sorting numbers: minimum number of comparisons needed to sort n elements.",
   "id": "A036604",
   "mentions": [
     "A001768",

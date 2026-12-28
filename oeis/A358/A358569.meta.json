@@ -1,5 +1,5 @@
 {
-  "description": "a(n) is the minimal permanent of an n X n Toeplitz matrix using the integers 0 to 2*(n - 1).",
+  "description": "a(n) is the minimum permanent of an n X n Toeplitz matrix using the integers 0 to 2*(n - 1).",
   "id": "A358569",
   "mentions": [
     "A350937",

@@ -2,6 +2,7 @@
   "description": "Expansion of 1/G(1) where G(k) = 1 - (q/(1-q))^k / G(k+1).",
   "id": "A238435",
   "mentions": [
+    "A005169",
     "A238436",
     "A238437"
   ],
@@ -11,6 +12,6 @@
   "terms": {
     "offset": 0,
     "size": 34,
-    "source": "oeis-entry"
+    "source": "oeis-bfile"
   }
 }

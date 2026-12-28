@@ -32,13 +32,13 @@ import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
-import Seq.B000.C036
+import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
-import Seq.B000.C045
 import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C050
 import Seq.B000.C051
 import Seq.B000.C052
@@ -80,6 +80,7 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
+import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -88,6 +89,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C022
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.floor_residues_references
@@ -930,42 +932,6 @@ namespace A204420
 /-- `A262071(eq[A094718(n+4), A293293(n)])` -/
 def P1096126874336002132.Spec : Prop :=
   ∀ n, P1096126874336002132.a n = A204420 n
-
-end A204420
-
-/-! ## A204420.P8883398996163817656
-
-`C(A332718(∑[∑[floor(floor(n/3)+1-n/4)]]), C(comp[∑[n]]-n, 2)-n)`
--/
-
-namespace A204420.P8883398996163817656
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(⌊(n : ℚ) / 3⌋ : ℚ) + (1 - (n : ℚ) / 4)⌋
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def f4 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f4 j
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.choose (A332718 (∑ j ∈ Finset.range (n + 1), f1 j).toNat).toNat ((Nat.choose ((SequenceMachineLib.nth (fun x => ∀ j, f3 j ≠ x) n : ℤ) - (n : ℤ)).toNat 2 : ℤ) - (n : ℤ)).toNat
-
-end
-
-end A204420.P8883398996163817656
-
-namespace A204420
-
-/-- `C(A332718(∑[∑[floor(floor(n/3)+1-n/4)]]), C(comp[∑[n]]-n, 2)-n)` -/
-def P8883398996163817656.Spec : Prop :=
-  ∀ n, (P8883398996163817656.a n : ℤ) = A204420 n
 
 end A204420
 
@@ -6037,36 +6003,6 @@ end
 
 end A204438.P15707001766041720477
 
-/-! ## A204438.P8711152358365728979
-
-`A340900(n)+A325763(A001385(n))-A204436(n)`
--/
-
-namespace A204438.P8711152358365728979
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A340900 n + A325763 (A001385 n).toNat - A204436 n
-
-end
-
-end A204438.P8711152358365728979
-
-/-! ## A204438.P14476599653103744100
-
-`A340900(n)+A325763(A036618(n))-A204436(n)`
--/
-
-namespace A204438.P14476599653103744100
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A340900 n + A325763 (A036618 n).toNat - A204436 n
-
-end
-
-end A204438.P14476599653103744100
-
 /-!
 # A204439: Symmetric matrix: f(i,j)=((i+j+2)^2 mod 3), by (constant) antidiagonals.
 
@@ -6633,21 +6569,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A204440.P6127208689524568800
-
-/-! ## A204440.P11736870909531584714
-
-`A325763(A001385(n))`
--/
-
-namespace A204440.P11736870909531584714
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A325763 (A001385 n).toNat
-
-end
-
-end A204440.P11736870909531584714
 
 /-!
 # A204441: Symmetric matrix: f(i,j)=floor[(i+j+2)/4]-floor[(i+j-1)/4], by (constant) antidiagonals.
@@ -10336,21 +10257,6 @@ end A204455
 The programs for A204456, there is no canonical definition to state claims against.
 -/
 
-/-! ## A204456.P3262287666194061985
-
-`gcd(4, A278046(A006843(n+1)²))`
--/
-
-namespace A204456.P3262287666194061985
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd 4 (A278046 (A006843 (n + 1) ^ 2).toNat)
-
-end
-
-end A204456.P3262287666194061985
-
 /-! ## A204456.P819894830088354169
 
 `∏{e}[A006843(A006843(n+1)^5)², #]`
@@ -10422,6 +10328,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A204456.P1205574649445957194
+
+/-! ## A204456.P3155999935944519742
+
+`A375388(A135510(A006843(n+1))²)`
+-/
+
+namespace A204456.P3155999935944519742
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A375388 (A135510 (A006843 (n + 1)).toNat ^ 2).toNat
+
+end
+
+end A204456.P3155999935944519742
 
 /-!
 # A204457: Odd numbers not divisible by 13.
@@ -11737,21 +11658,6 @@ end
 
 end A204461.P6706990987048402518
 
-/-! ## A204461.P1374615312921718629
-
-`A183917(A117625(n))`
--/
-
-namespace A204461.P1374615312921718629
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A183917 (A117625 n).toNat
-
-end
-
-end A204461.P1374615312921718629
-
 /-! ## A204461.P9068018779374659043
 
 `A188211(A106232(n+1))`
@@ -11766,6 +11672,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A204461.P9068018779374659043
+
+/-! ## A204461.P1374615312921718629
+
+`A183917(A117625(n))`
+-/
+
+namespace A204461.P1374615312921718629
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A183917 (A117625 n).toNat
+
+end
+
+end A204461.P1374615312921718629
 
 /-!
 # A204462: Number of 2*n-element subsets that can be chosen from {1,2,...,12*n} having element sum n*(12*n+1).

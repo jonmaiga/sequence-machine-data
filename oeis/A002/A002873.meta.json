@@ -1,5 +1,5 @@
 {
-  "description": "The maximal number of partitions of {1..2n} that are invariant under a permutation consisting of n 2-cycles, and which have the same number of nonempty parts.",
+  "description": "The maximum number of partitions of {1..2n} that are invariant under a permutation consisting of n 2-cycles, and which have the same number of nonempty parts.",
   "id": "A002873",
   "mentions": [
     "A000262",

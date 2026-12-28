@@ -1,0 +1,21 @@
+{
+  "description": "a(n) is the least number which is the end of an arithmetic progression of exactly n numbers that are the sums of two nonzero squares (A000404).",
+  "id": "A403459",
+  "mentions": [
+    "A000404",
+    "A001481",
+    "A093365",
+    "A093366",
+    "A403457",
+    "A403458",
+    "A403460"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 37,
+    "source": "oeis-bfile"
+  }
+}

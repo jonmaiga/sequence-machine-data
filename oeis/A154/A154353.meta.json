@@ -1,7 +1,9 @@
 {
-  "description": "Triangle T(n,m) read by rows: T(n,m) = ( Eulerian(n,m) - Binomial(n,m)^2 )/2, n >= 4, 2 <= m = <= n-1.",
+  "description": "Triangle T(n,m) read by rows: T(n,m) = (A008292(n,m) - binomial(n-1,m-1)^2)/2 for n >= 4 and 2 <= m <= n-1.",
   "id": "A154353",
-  "mentions": [],
+  "mentions": [
+    "A008292"
+  ],
   "tags": [
     "formulas",
     "nonn",
@@ -10,6 +12,6 @@
   "terms": {
     "offset": 4,
     "size": 44,
-    "source": "oeis-bfile"
+    "source": "joeis"
   }
 }

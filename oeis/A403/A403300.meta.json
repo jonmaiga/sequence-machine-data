@@ -1,0 +1,18 @@
+{
+  "description": "Number of unordered pairs of distinct subsets of a set of 3*n labeled elements, n each of weights -1, 0 and 1, having equal cardinalities and equal sums of weights.",
+  "id": "A403300",
+  "mentions": [
+    "A403299",
+    "A403301"
+  ],
+  "tags": [
+    "formulas",
+    "nonn",
+    "unreviewed"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 17,
+    "source": "oeis-entry"
+  }
+}

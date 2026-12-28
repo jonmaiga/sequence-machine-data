@@ -20,26 +20,27 @@ import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
+import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
+import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
-import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
-import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
@@ -57,6 +58,7 @@ import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -65,6 +67,7 @@ import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C002
 import Seq.B003.C003
+import Seq.B003.C004
 import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C001
@@ -74,6 +77,7 @@ import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B007.C000
+import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B009.C000
 import Seq.B010.C000
@@ -709,6 +713,36 @@ end
 
 end A265010.P10393118031106846460
 
+/-! ## A265010.P2736498052867593117
+
+`A334115(A032555(n+1))`
+-/
+
+namespace A265010.P2736498052867593117
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A334115 (A032555 (n + 1)).toNat
+
+end
+
+end A265010.P2736498052867593117
+
+/-! ## A265010.P2289325355878182175
+
+`A351870(A334115(n+1))`
+-/
+
+namespace A265010.P2289325355878182175
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A351870 (A334115 (n + 1)).toNat
+
+end
+
+end A265010.P2289325355878182175
+
 /-!
 # A265012: a(n) = 10^(prime(n)-1) mod prime(n)^2.
 
@@ -733,8 +767,29 @@ end A265012.P6287344377892823446
 /-!
 # A265014: Triangle read by rows: T(n,k) = number of neighbors in n-dimensional lattice for generalized neighborhood given with parameter k.
 
-The programs for A265014, there is no canonical definition to state claims against.
+The programs for A265014, the canonical program `A265014.P2151572687011207538` is in `Seq.B003.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265014 has offset 1).
+
+The definition of A265014 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 9730 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
+
+/-! ## A265014.P2151572687011207538
+
+`A112626(A099375(n)+n)-1`
+
+The canonical program, it is in `Seq.B003.C004`.
+-/
+
+namespace A265014
+
+/-- `A112626(A099375(n)+n)-1` -/
+def P2151572687011207538.Spec : Prop :=
+  ∀ n, P2151572687011207538.a n = A265014 (n + 1)
+
+theorem P2151572687011207538.correct : P2151572687011207538.Spec := by
+  intro n
+  simp only [A265014, Nat.add_sub_cancel]
+
+end A265014
 
 /-! ## A265014.P5533910808813839271
 
@@ -757,6 +812,14 @@ end
 
 end A265014.P5533910808813839271
 
+namespace A265014
+
+/-- `A193823(lt[1, T(n-1,k)+T(n-1,k-1)])-1` -/
+def P5533910808813839271.Spec : Prop :=
+  ∀ n, P5533910808813839271.a n = A265014 (n + 1)
+
+end A265014
+
 /-! ## A265014.P10687453909671277800
 
 `A193823(lt[2, col(n+1)+1])-1`
@@ -777,6 +840,14 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A265014.P10687453909671277800
+
+namespace A265014
+
+/-- `A193823(lt[2, col(n+1)+1])-1` -/
+def P10687453909671277800.Spec : Prop :=
+  ∀ n, P10687453909671277800.a n = A265014 (n + 1)
+
+end A265014
 
 /-! ## A265014.P3984636233316604730
 
@@ -799,6 +870,14 @@ end
 
 end A265014.P3984636233316604730
 
+namespace A265014
+
+/-- `A193823(lt[1, A007318(n)])-1` -/
+def P3984636233316604730.Spec : Prop :=
+  ∀ n, P3984636233316604730.a n = A265014 (n + 1)
+
+end A265014
+
 /-! ## A265014.P4641360805405960159
 
 `A193823(lt[1, A108625(n)])-1`
@@ -820,47 +899,13 @@ end
 
 end A265014.P4641360805405960159
 
-/-! ## A265014.P13051754305164936802
+namespace A265014
 
-`A193823(lt[1, A128966(n)])-1`
--/
+/-- `A193823(lt[1, A108625(n)])-1` -/
+def P4641360805405960159.Spec : Prop :=
+  ∀ n, P4641360805405960159.a n = A265014 (n + 1)
 
-namespace A265014.P13051754305164936802
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A128966 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A193823 (SequenceMachineLib.nth (fun j => (f1 j : ℤ) < f2 j) n) - 1
-
-end
-
-end A265014.P13051754305164936802
-
-/-! ## A265014.P12357238845257703698
-
-`A193823(lt[1, A155493(n)])-1`
--/
-
-namespace A265014.P12357238845257703698
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A155493 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A193823 (SequenceMachineLib.nth (fun j => (f1 j : ℤ) < f2 j) n) - 1
-
-end
-
-end A265014.P12357238845257703698
+end A265014
 
 /-! ## A265014.P318944625675263632
 
@@ -883,6 +928,43 @@ end
 
 end A265014.P318944625675263632
 
+namespace A265014
+
+/-- `A193823(lt[1, A193592(n)])-1` -/
+def P318944625675263632.Spec : Prop :=
+  ∀ n, P318944625675263632.a n = A265014 (n + 1)
+
+end A265014
+
+/-! ## A265014.P13051754305164936802
+
+`A193823(lt[1, A128966(n)])-1`
+-/
+
+namespace A265014.P13051754305164936802
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  1
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A128966 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A193823 (SequenceMachineLib.nth (fun j => (f1 j : ℤ) < f2 j) n) - 1
+
+end
+
+end A265014.P13051754305164936802
+
+namespace A265014
+
+/-- `A193823(lt[1, A128966(n)])-1` -/
+def P13051754305164936802.Spec : Prop :=
+  ∀ n, P13051754305164936802.a n = A265014 (n + 1)
+
+end A265014
+
 /-! ## A265014.P11889789887392965709
 
 `A193823(lt[1, A238392(n)])-1`
@@ -903,6 +985,14 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A265014.P11889789887392965709
+
+namespace A265014
+
+/-- `A193823(lt[1, A238392(n)])-1` -/
+def P11889789887392965709.Spec : Prop :=
+  ∀ n, P11889789887392965709.a n = A265014 (n + 1)
+
+end A265014
 
 /-! ## A265014.P14570888268964736670
 
@@ -925,20 +1015,42 @@ end
 
 end A265014.P14570888268964736670
 
-/-! ## A265014.P2151572687011207538
+namespace A265014
 
-`A112626(A099375(n)+n)-1`
+/-- `A193823(lt[1, A294316(n)])-1` -/
+def P14570888268964736670.Spec : Prop :=
+  ∀ n, P14570888268964736670.a n = A265014 (n + 1)
+
+end A265014
+
+/-! ## A265014.P12357238845257703698
+
+`A193823(lt[1, A155493(n)])-1`
 -/
 
-namespace A265014.P2151572687011207538
+namespace A265014.P12357238845257703698
 noncomputable section
 
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  1
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A155493 n
+
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A112626 (A099375 n + (n : ℤ)).toNat - 1
+  A193823 (SequenceMachineLib.nth (fun j => (f1 j : ℤ) < f2 j) n) - 1
 
 end
 
-end A265014.P2151572687011207538
+end A265014.P12357238845257703698
+
+namespace A265014
+
+/-- `A193823(lt[1, A155493(n)])-1` -/
+def P12357238845257703698.Spec : Prop :=
+  ∀ n, P12357238845257703698.a n = A265014 (n + 1)
+
+end A265014
 
 /-!
 # A265015: a(n) = A015128(n)^n.
@@ -1050,21 +1162,6 @@ end
 
 end A265017.P11828601945566318154
 
-/-! ## A265017.P13278774908358572647
-
-`A007359(n)*A216577(A000930(n))`
--/
-
-namespace A265017.P13278774908358572647
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007359 n * A216577 (A000930 n).toNat
-
-end
-
-end A265017.P13278774908358572647
-
 /-! ## A265017.P14595666547266983687
 
 `A000120(A007661(n)*A344739(n))`
@@ -1109,6 +1206,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A265017.P7978475517832453421
+
+/-! ## A265017.P11552938364331050413
+
+`A116799(A118029(n+1))`
+-/
+
+namespace A265017.P11552938364331050413
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A116799 (A118029 (n + 1)).toNat
+
+end
+
+end A265017.P11552938364331050413
 
 /-!
 # A265020: Total sum T(n,k) of number of lambda-parking functions of partitions lambda of n into exactly k distinct parts; triangle T(n,k), n>=0, 0<=k<=A003056(n), read by rows.
@@ -1164,7 +1276,7 @@ end A265020.P2919326862243485489
 /-!
 # A265021: Sum of fifth powers of the first n even numbers.
 
-The programs for A265021, the canonical program `A265021.P12585242191062712183` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265021 has offset 0).
+The programs for A265021, the canonical program `A265021.P12585242191062712183` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265021 has offset 0).
 
 The definition of A265021 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1383,7 +1495,7 @@ end A265021
 
 `(2*n)^5-floor(-a(n-1))` with `a(0)=0`
 
-The canonical program, it is in `Seq.B000.C040`.
+The canonical program, it is in `Seq.B000.C041`.
 -/
 
 namespace A265021
@@ -3081,29 +3193,6 @@ def P16551359224618857577.Spec : Prop :=
 
 end A265029
 
-/-! ## A265029.P8507678410446059676
-
-`A062383(n+1)+A265028(n+1)-A062383(n)`
--/
-
-namespace A265029.P8507678410446059676
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A062383 (n + 1) + (A265028 (n + 1) - A062383 n)
-
-end
-
-end A265029.P8507678410446059676
-
-namespace A265029
-
-/-- `A062383(n+1)+A265028(n+1)-A062383(n)` -/
-def P8507678410446059676.Spec : Prop :=
-  ∀ n, P8507678410446059676.a n = A265029 (n + 1)
-
-end A265029
-
 /-! ## A265029.P10069975948211177464
 
 `Δ[or(A264618(n), A265509(n))]`
@@ -3127,6 +3216,55 @@ namespace A265029
 /-- `Δ[or(A264618(n), A265509(n))]` -/
 def P10069975948211177464.Spec : Prop :=
   ∀ n, P10069975948211177464.a n = A265029 (n + 1)
+
+end A265029
+
+/-! ## A265029.P8507678410446059676
+
+`A062383(n+1)+A265028(n+1)-A062383(n)`
+-/
+
+namespace A265029.P8507678410446059676
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A062383 (n + 1) + (A265028 (n + 1) - A062383 n)
+
+end
+
+end A265029.P8507678410446059676
+
+namespace A265029
+
+/-- `A062383(n+1)+A265028(n+1)-A062383(n)` -/
+def P8507678410446059676.Spec : Prop :=
+  ∀ n, P8507678410446059676.a n = A265029 (n + 1)
+
+end A265029
+
+/-! ## A265029.P2911688838811699137
+
+`2*Δ[A400765(n+1)]`
+-/
+
+namespace A265029.P2911688838811699137
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A400765 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  2 * (f1 (n + 1) - f1 n)
+
+end
+
+end A265029.P2911688838811699137
+
+namespace A265029
+
+/-- `2*Δ[A400765(n+1)]` -/
+def P2911688838811699137.Spec : Prop :=
+  ∀ n, P2911688838811699137.a n = A265029 (n + 1)
 
 end A265029
 
@@ -3515,7 +3653,7 @@ end A265036.P9152112896784727120
 /-!
 # A265037: G.f.: (1 + 22*x - 34*x^2 + 14*x^3)/((1 - x)^2*(1 - 6*x + 8*x^2)).
 
-The programs for A265037, the canonical program `A265037.P16345106435264009009` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265037 has offset 0).
+The programs for A265037, the canonical program `A265037.P16345106435264009009` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265037 has offset 0).
 
 The definition of A265037 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A265037.anchor (n : ℕ) : (A265037 n : ℚ) = coeff n ((1 + 22 * X - 34 * X ^ 2 + 14 * X ^ 3) * ((1 - X) ^ 2 * (1 - 6 * X + 8 * X ^ 2))⁻¹)` in `Proof.A265.A265037`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -3524,7 +3662,7 @@ The definition of A265037 is `verified`: an anchor theorem with a hand-written p
 
 `8*a(n-1)-21*a(n-2)+22*a(n-3)-8*a(n-4)` with `a(0)=1, a(1)=30, a(2)=185, a(3)=886`
 
-The canonical program, it is in `Seq.B000.C040`.
+The canonical program, it is in `Seq.B000.C041`.
 -/
 
 namespace A265037
@@ -3569,7 +3707,7 @@ end A265037
 /-!
 # A265038: Partial sums of A009927.
 
-The programs for A265038, the canonical program `A265038.P7397363918746298259` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265038 has offset 0).
+The programs for A265038, the canonical program `A265038.P7397363918746298259` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265038 has offset 0).
 
 The definition of A265038 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3578,7 +3716,7 @@ The definition of A265038 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+12x+51x^2+130x^3+243x^4+350x^5+450x^6+418x^7+327x^8+182x^9+51x^10+16x^11-7x^12+8x^13+12x^14)/(1-x+x^2-3x^3+x^4-x^5+2x^6+2x^7-x^8+x^9-3x^10+x^11-x^12+x^13))`
 
-The canonical program, it is in `Seq.B000.C040`.
+The canonical program, it is in `Seq.B000.C041`.
 -/
 
 namespace A265038
@@ -3842,7 +3980,7 @@ end A265042.P11592694891093454164
 /-!
 # A265044: Poincaré series for hyperbolic reflection group with Coxeter diagram o---o-(5)-o---o.
 
-The programs for A265044, the canonical program `A265044.P12845324478930971763` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265044 has offset 0).
+The programs for A265044, the canonical program `A265044.P12845324478930971763` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265044 has offset 0).
 
 The definition of A265044 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3851,7 +3989,7 @@ The definition of A265044 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+2x+2x^2+2x^3+2x^4+3x^5+3x^6+2x^7+2x^8+2x^9+2x^10+x^11)/(1-2x+x^2-x^4+2x^5-2x^6+x^7-x^9+2x^10-x^11))`
 
-The canonical program, it is in `Seq.B000.C040`.
+The canonical program, it is in `Seq.B000.C041`.
 -/
 
 namespace A265044
@@ -3950,7 +4088,7 @@ end A265044
 /-!
 # A265045: Coordination sequence for a 6.6.6 point in the 3-transitive tiling {4.6.6, 6.6.6, 6.6.6.6} of the plane by squares and dominoes (hexagons).
 
-The programs for A265045, the canonical program `A265045.P2661015035624583840` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265045 has offset 0).
+The programs for A265045, the canonical program `A265045.P2661015035624583840` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265045 has offset 0).
 
 The definition of A265045 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3959,7 +4097,7 @@ The definition of A265045 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+x+2x^2-x^4+x^5+x^6-x^8)/(1-2x+x^2))`
 
-The canonical program, it is in `Seq.B000.C040`.
+The canonical program, it is in `Seq.B000.C041`.
 -/
 
 namespace A265045
@@ -3977,7 +4115,7 @@ end A265045
 /-!
 # A265046: Coordination sequence for a 4.6.6 point in the 3-transitive tiling {4.6.6, 6.6.6, 6.6.6.6} of the plane by squares and dominoes (hexagons).
 
-The programs for A265046, the canonical program `A265046.P17657992589959063692` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265046 has offset 0).
+The programs for A265046, the canonical program `A265046.P17657992589959063692` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265046 has offset 0).
 
 The definition of A265046 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3986,7 +4124,7 @@ The definition of A265046 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+x+x^3+2x^4-x^8)/(1-2x+x^2))`
 
-The canonical program, it is in `Seq.B000.C040`.
+The canonical program, it is in `Seq.B000.C041`.
 -/
 
 namespace A265046
@@ -4112,7 +4250,7 @@ end A265047.P6213430543055590487
 /-!
 # A265048: Poincaré series for hyperbolic reflection group with Coxeter diagram o-(5)-o---o-(5)-o.
 
-The programs for A265048, the canonical program `A265048.P2540223622273980528` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265048 has offset 0).
+The programs for A265048, the canonical program `A265048.P2540223622273980528` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265048 has offset 0).
 
 The definition of A265048 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4121,7 +4259,7 @@ The definition of A265048 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+2x+2x^2+3x^3+4x^4+4x^5+4x^6+4x^7+4x^8+4x^9+3x^10+2x^11+2x^12+x^13)/(1-2x+x^2-x^4+x^5-x^6+x^7-x^8+x^9-x^11+2x^12-x^13))`
 
-The canonical program, it is in `Seq.B000.C040`.
+The canonical program, it is in `Seq.B000.C041`.
 -/
 
 namespace A265048
@@ -4315,7 +4453,7 @@ end A265049.P3799499470721378084
 /-!
 # A265050: Poincaré series for hyperbolic reflection group with Coxeter diagram shown in Comments.
 
-The programs for A265050, the canonical program `A265050.P7133319112786784661` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265050 has offset 0).
+The programs for A265050, the canonical program `A265050.P7133319112786784661` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265050 has offset 0).
 
 The definition of A265050 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4324,7 +4462,7 @@ The definition of A265050 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+2x+2x^2+3x^3+3x^4+2x^5+2x^6+x^7)/(1-2x+2x^3-2x^4+2x^6-x^7))`
 
-The canonical program, it is in `Seq.B000.C040`.
+The canonical program, it is in `Seq.B000.C041`.
 -/
 
 namespace A265050
@@ -4458,7 +4596,7 @@ end A265050
 /-!
 # A265051: Poincaré series for hyperbolic reflection group with Coxeter diagram shown in Comments.
 
-The programs for A265051, the canonical program `A265051.P14690999481172658019` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265051 has offset 0).
+The programs for A265051, the canonical program `A265051.P14690999481172658019` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265051 has offset 0).
 
 The definition of A265051 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4467,7 +4605,7 @@ The definition of A265051 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+2x+2x^2+3x^3+3x^4+2x^5+2x^6+x^7)/(1-2x+x^3-x^4+2x^6-x^7))`
 
-The canonical program, it is in `Seq.B000.C040`.
+The canonical program, it is in `Seq.B000.C041`.
 -/
 
 namespace A265051
@@ -4601,7 +4739,7 @@ end A265051
 /-!
 # A265052: Poincaré series for hyperbolic reflection group with Coxeter diagram shown in Comments.
 
-The programs for A265052, the canonical program `A265052.P4076836406706963724` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265052 has offset 0).
+The programs for A265052, the canonical program `A265052.P4076836406706963724` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265052 has offset 0).
 
 The definition of A265052 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4610,7 +4748,7 @@ The definition of A265052 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+x+x^2+2x^3+x^4+2x^5+2x^6+x^7+2x^8+x^9+x^10+x^11)/(1-3x+3x^2-2x^3+2x^5-2x^6+2x^8-3x^9+3x^10-x^11))`
 
-The canonical program, it is in `Seq.B000.C040`.
+The canonical program, it is in `Seq.B000.C041`.
 -/
 
 namespace A265052
@@ -4741,7 +4879,7 @@ end A265052
 /-!
 # A265053: Poincaré series for hyperbolic reflection group with Coxeter diagram shown in Comments.
 
-The programs for A265053, the canonical program `A265053.P17825722574061136638` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265053 has offset 0).
+The programs for A265053, the canonical program `A265053.P17825722574061136638` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265053 has offset 0).
 
 The definition of A265053 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4750,7 +4888,7 @@ The definition of A265053 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+x+x^2+2x^3+x^4+2x^5+2x^6+x^7+2x^8+x^9+x^10+x^11)/(1-3x+3x^2-x^3-2x^4+4x^5-4x^6+2x^7+x^8-3x^9+3x^10-x^11))`
 
-The canonical program, it is in `Seq.B000.C040`.
+The canonical program, it is in `Seq.B000.C041`.
 -/
 
 namespace A265053
@@ -4881,7 +5019,7 @@ end A265053
 /-!
 # A265054: Poincaré series for hyperbolic reflection group with Coxeter diagram shown in Comments.
 
-The programs for A265054, the canonical program `A265054.P15861329458655190632` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265054 has offset 0).
+The programs for A265054, the canonical program `A265054.P15861329458655190632` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265054 has offset 0).
 
 The definition of A265054 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4890,7 +5028,7 @@ The definition of A265054 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+x+x^3+x^4+x^5+x^6+x^8+x^9)/(1-3x+2x^2+x^3-3x^4+3x^5-x^6-2x^7+3x^8-x^9))`
 
-The canonical program, it is in `Seq.B000.C040`.
+The canonical program, it is in `Seq.B000.C041`.
 -/
 
 namespace A265054
@@ -4902,29 +5040,6 @@ def P15861329458655190632.Spec : Prop :=
 theorem P15861329458655190632.correct : P15861329458655190632.Spec := by
   intro n
   simp only [A265054]
-
-end A265054
-
-/-! ## A265054.P3272180813654531225
-
-`A102026(n+2)-A165102(A261775(3*n+4))`
--/
-
-namespace A265054.P3272180813654531225
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A102026 (n + 2) - A165102 (A261775 (3 * n + 4)).toNat
-
-end
-
-end A265054.P3272180813654531225
-
-namespace A265054
-
-/-- `A102026(n+2)-A165102(A261775(3*n+4))` -/
-def P3272180813654531225.Spec : Prop :=
-  ∀ n, P3272180813654531225.a n = A265054 n
 
 end A265054
 
@@ -4989,7 +5104,7 @@ end A265054
 /-!
 # A265055: Expansion of b(2)*b(4)*b(6)/(x^8-x^4-x+1), where b(k) = (1-x^k)/(1-x).
 
-The programs for A265055, the canonical program `A265055.P12018692043729984256` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265055 has offset 0).
+The programs for A265055, the canonical program `A265055.P12018692043729984256` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265055 has offset 0).
 
 The definition of A265055 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4998,7 +5113,7 @@ The definition of A265055 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+3x+5x^2+7x^3+8x^4+8x^5+7x^6+5x^7+3x^8+x^9)/(1-x-x^4+x^8))`
 
-The canonical program, it is in `Seq.B000.C040`.
+The canonical program, it is in `Seq.B000.C041`.
 -/
 
 namespace A265055
@@ -5091,33 +5206,10 @@ def P12271337176698360697.Spec : Prop :=
 
 end A265055
 
-/-! ## A265055.P11539566476367580177
-
-`A184419(A377407(n+2))`
--/
-
-namespace A265055.P11539566476367580177
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A184419 (A377407 (n + 2)).toNat
-
-end
-
-end A265055.P11539566476367580177
-
-namespace A265055
-
-/-- `A184419(A377407(n+2))` -/
-def P11539566476367580177.Spec : Prop :=
-  ∀ n, P11539566476367580177.a n = A265055 n
-
-end A265055
-
 /-!
 # A265056: Partial sums of A234275.
 
-The programs for A265056, the canonical program `A265056.P5274687067658637690` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265056 has offset 0).
+The programs for A265056, the canonical program `A265056.P5274687067658637690` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265056 has offset 0).
 
 The definition of A265056 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -5153,7 +5245,7 @@ end A265056
 
 `3*a(n-1)-3*a(n-2)+a(n-3)` with `a(0)=1, a(1)=5, a(2)=21, a(3)=45`
 
-The canonical program, it is in `Seq.B000.C040`.
+The canonical program, it is in `Seq.B000.C041`.
 -/
 
 namespace A265056
@@ -5631,7 +5723,7 @@ end A265056
 /-!
 # A265057: Coordination sequence for (2,3,7) tiling of hyperbolic plane.
 
-The programs for A265057, the canonical program `A265057.P375401059107331673` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265057 has offset 0).
+The programs for A265057, the canonical program `A265057.P375401059107331673` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265057 has offset 0).
 
 The definition of A265057 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -5640,7 +5732,7 @@ The definition of A265057 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+4x+8x^2+11x^3+12x^4+12x^5+12x^6+11x^7+8x^8+4x^9+x^10)/(1+x-x^3-x^4-x^5-x^6-x^7+x^9+x^10))`
 
-The canonical program, it is in `Seq.B000.C040`.
+The canonical program, it is in `Seq.B000.C041`.
 -/
 
 namespace A265057
@@ -5681,35 +5773,6 @@ namespace A265057
 /-- `∑[A106161(∑[A027907(n)])]` -/
 def P2331279701265390510.Spec : Prop :=
   ∀ n, P2331279701265390510.a n = A265057 n
-
-end A265057
-
-/-! ## A265057.P5240216844736929877
-
-`∑[∑[A355745(A323432(n))]]`
--/
-
-namespace A265057.P5240216844736929877
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A355745 (A323432 n).toNat
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A265057.P5240216844736929877
-
-namespace A265057
-
-/-- `∑[∑[A355745(A323432(n))]]` -/
-def P5240216844736929877.Spec : Prop :=
-  ∀ n, P5240216844736929877.a n = A265057 n
 
 end A265057
 
@@ -5762,10 +5825,39 @@ def P14299408848664488267.Spec : Prop :=
 
 end A265057
 
+/-! ## A265057.P3646800201800117880
+
+`eq[A000006(n+1), A282745(n)]`
+-/
+
+namespace A265057.P3646800201800117880
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000006 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A282745 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
+
+end
+
+end A265057.P3646800201800117880
+
+namespace A265057
+
+/-- `eq[A000006(n+1), A282745(n)]` -/
+def P3646800201800117880.Spec : Prop :=
+  ∀ n, (P3646800201800117880.a n : ℤ) = A265057 n
+
+end A265057
+
 /-!
 # A265058: Coordination sequence for (2,3,8) tiling of hyperbolic plane.
 
-The programs for A265058, the canonical program `A265058.P1697358880475620679` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265058 has offset 0).
+The programs for A265058, the canonical program `A265058.P1697358880475620679` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265058 has offset 0).
 
 The definition of A265058 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -5774,7 +5866,7 @@ The definition of A265058 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+3x+5x^2+6x^3+6x^4+6x^5+6x^6+6x^7+5x^8+3x^9+x^10)/(1-x^3-x^5-x^7+x^10))`
 
-The canonical program, it is in `Seq.B000.C040`.
+The canonical program, it is in `Seq.B000.C041`.
 -/
 
 namespace A265058
@@ -5870,7 +5962,7 @@ end A265058
 /-!
 # A265059: Coordination sequence for (2,3,9) tiling of hyperbolic plane.
 
-The programs for A265059, the canonical program `A265059.P17368220322019279536` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265059 has offset 0).
+The programs for A265059, the canonical program `A265059.P17368220322019279536` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265059 has offset 0).
 
 The definition of A265059 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -5879,7 +5971,7 @@ The definition of A265059 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+3x+4x^2+4x^3+4x^4+4x^5+4x^6+4x^7+4x^8+3x^9+x^10)/(1-x^2-x^5-x^8+x^10))`
 
-The canonical program, it is in `Seq.B000.C040`.
+The canonical program, it is in `Seq.B000.C041`.
 -/
 
 namespace A265059
@@ -5952,35 +6044,6 @@ def P13801953980534879130.Spec : Prop :=
 
 end A265059
 
-/-! ## A265059.P2721551039525784913
-
-`∑[∑[A327144(A162340(2*n+1))]]`
--/
-
-namespace A265059.P2721551039525784913
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A327144 (A162340 (2 * n + 1)).toNat
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A265059.P2721551039525784913
-
-namespace A265059
-
-/-- `∑[∑[A327144(A162340(2*n+1))]]` -/
-def P2721551039525784913.Spec : Prop :=
-  ∀ n, P2721551039525784913.a n = A265059 n
-
-end A265059
-
 /-! ## A265059.P2454783252925038579
 
 `∑[A064099(A012855(n))]`
@@ -6007,10 +6070,33 @@ def P2454783252925038579.Spec : Prop :=
 
 end A265059
 
+/-! ## A265059.P7967852614934939611
+
+`A276611(A048468(n))`
+-/
+
+namespace A265059.P7967852614934939611
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A276611 (A048468 n).toNat
+
+end
+
+end A265059.P7967852614934939611
+
+namespace A265059
+
+/-- `A276611(A048468(n))` -/
+def P7967852614934939611.Spec : Prop :=
+  ∀ n, P7967852614934939611.a n = A265059 n
+
+end A265059
+
 /-!
 # A265060: Coordination sequence for (2,4,5) tiling of hyperbolic plane.
 
-The programs for A265060, the canonical program `A265060.P8882505203029919033` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265060 has offset 0).
+The programs for A265060, the canonical program `A265060.P8882505203029919033` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265060 has offset 0).
 
 The definition of A265060 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -6019,7 +6105,7 @@ The definition of A265060 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+3x+5x^2+7x^3+8x^4+7x^5+5x^6+3x^7+x^8)/(1-x^3-x^4-x^5+x^8))`
 
-The canonical program, it is in `Seq.B000.C040`.
+The canonical program, it is in `Seq.B000.C041`.
 -/
 
 namespace A265060
@@ -6112,39 +6198,33 @@ def P955098659498209273.Spec : Prop :=
 
 end A265060
 
-/-! ## A265060.P3801765250860048881
+/-! ## A265060.P1597699132379403059
 
-`∑[∑[A374521(A370586(n))]]`
+`A277903(A005348(n+2))`
 -/
 
-namespace A265060.P3801765250860048881
+namespace A265060.P1597699132379403059
 noncomputable section
 
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A374521 (A370586 n).toNat
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
+  A277903 (A005348 (n + 2)).toNat
 
 end
 
-end A265060.P3801765250860048881
+end A265060.P1597699132379403059
 
 namespace A265060
 
-/-- `∑[∑[A374521(A370586(n))]]` -/
-def P3801765250860048881.Spec : Prop :=
-  ∀ n, P3801765250860048881.a n = A265060 n
+/-- `A277903(A005348(n+2))` -/
+def P1597699132379403059.Spec : Prop :=
+  ∀ n, P1597699132379403059.a n = A265060 n
 
 end A265060
 
 /-!
 # A265061: Coordination sequence for (2,4,6) tiling of hyperbolic plane.
 
-The programs for A265061, the canonical program `A265061.P10343419404526759312` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265061 has offset 0).
+The programs for A265061, the canonical program `A265061.P10343419404526759312` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265061 has offset 0).
 
 The definition of A265061 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -6153,7 +6233,7 @@ The definition of A265061 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+2x+3x^2+4x^3+4x^4+4x^5+3x^6+2x^7+x^8)/(1-x+x^2-2x^3+x^4-2x^5+x^6-x^7+x^8))`
 
-The canonical program, it is in `Seq.B000.C040`.
+The canonical program, it is in `Seq.B000.C041`.
 -/
 
 namespace A265061
@@ -6287,7 +6367,7 @@ end A265061
 /-!
 # A265062: Coordination sequence for (2,4,7) tiling of hyperbolic plane.
 
-The programs for A265062, the canonical program `A265062.P8220914574895865121` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265062 has offset 0).
+The programs for A265062, the canonical program `A265062.P8220914574895865121` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265062 has offset 0).
 
 The definition of A265062 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -6296,7 +6376,7 @@ The definition of A265062 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+3x+5x^2+7x^3+8x^4+8x^5+8x^6+7x^7+5x^8+3x^9+x^10)/(1-x^3-x^4-x^5-x^6-x^7+x^10))`
 
-The canonical program, it is in `Seq.B000.C040`.
+The canonical program, it is in `Seq.B000.C041`.
 -/
 
 namespace A265062
@@ -6415,7 +6495,7 @@ end A265062
 /-!
 # A265063: Coordination sequence for (2,4,8) tiling of hyperbolic plane.
 
-The programs for A265063, the canonical program `A265063.P7586995506737966907` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265063 has offset 0).
+The programs for A265063, the canonical program `A265063.P7586995506737966907` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265063 has offset 0).
 
 The definition of A265063 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -6424,7 +6504,7 @@ The definition of A265063 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+2x+2x^2+2x^3+2x^4+2x^5+2x^6+2x^7+x^8)/(1-x-x^3+x^4-x^5-x^7+x^8))`
 
-The canonical program, it is in `Seq.B000.C040`.
+The canonical program, it is in `Seq.B000.C041`.
 -/
 
 namespace A265063
@@ -6537,7 +6617,7 @@ end A265063
 /-!
 # A265064: Coordination sequence for (2,5,5) tiling of hyperbolic plane.
 
-The programs for A265064, the canonical program `A265064.P4522362589601959168` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265064 has offset 0).
+The programs for A265064, the canonical program `A265064.P4522362589601959168` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265064 has offset 0).
 
 The definition of A265064 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -6546,7 +6626,7 @@ The definition of A265064 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+3x+4x^2+4x^3+4x^4+3x^5+x^6)/(1-x^2-x^3-x^4+x^6))`
 
-The canonical program, it is in `Seq.B000.C040`.
+The canonical program, it is in `Seq.B000.C041`.
 -/
 
 namespace A265064
@@ -6633,7 +6713,7 @@ end A265064
 /-!
 # A265065: Coordination sequence for (2,5,6) tiling of hyperbolic plane.
 
-The programs for A265065, the canonical program `A265065.P5341626457126158236` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265065 has offset 0).
+The programs for A265065, the canonical program `A265065.P5341626457126158236` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265065 has offset 0).
 
 The definition of A265065 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -6642,7 +6722,7 @@ The definition of A265065 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+3x+5x^2+7x^3+9x^4+10x^5+9x^6+7x^7+5x^8+3x^9+x^10)/(1-x^3-x^4-2x^5-x^6-x^7+x^10))`
 
-The canonical program, it is in `Seq.B000.C040`.
+The canonical program, it is in `Seq.B000.C041`.
 -/
 
 namespace A265065
@@ -6761,7 +6841,7 @@ end A265065
 /-!
 # A265066: Coordination sequence for (2,5,7) tiling of hyperbolic plane.
 
-The programs for A265066, the canonical program `A265066.P18001748583244624661` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265066 has offset 0).
+The programs for A265066, the canonical program `A265066.P18001748583244624661` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265066 has offset 0).
 
 The definition of A265066 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -6770,7 +6850,7 @@ The definition of A265066 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+4x+8x^2+12x^3+16x^4+19x^5+20x^6+19x^7+16x^8+12x^9+8x^10+4x^11+x^12)/(1+x-x^3-2x^4-3x^5-3x^6-3x^7-2x^8-x^9+x^11+x^12))`
 
-The canonical program, it is in `Seq.B000.C040`.
+The canonical program, it is in `Seq.B000.C041`.
 -/
 
 namespace A265066
@@ -6866,33 +6946,33 @@ def P10823849061565180917.Spec : Prop :=
 
 end A265066
 
-/-! ## A265066.P14451248561472009299
+/-! ## A265066.P17552002945740192476
 
-`A184419(a(n-1))+1` with `a(0)=1, a(1)=3`
+`A097285(A014480(n))`
 -/
 
-namespace A265066.P14451248561472009299
+namespace A265066.P17552002945740192476
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 3] fun n a =>
-  A184419 (a (n - 1)).toNat + 1
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A097285 (A014480 n).toNat
 
 end
 
-end A265066.P14451248561472009299
+end A265066.P17552002945740192476
 
 namespace A265066
 
-/-- `A184419(a(n-1))+1` -/
-def P14451248561472009299.Spec : Prop :=
-  ∀ n, P14451248561472009299.a n = A265066 n
+/-- `A097285(A014480(n))` -/
+def P17552002945740192476.Spec : Prop :=
+  ∀ n, P17552002945740192476.a n = A265066 n
 
 end A265066
 
 /-!
 # A265067: Coordination sequence for (2,5,8) tiling of hyperbolic plane.
 
-The programs for A265067, the canonical program `A265067.P11098035595516432267` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265067 has offset 0).
+The programs for A265067, the canonical program `A265067.P11098035595516432267` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265067 has offset 0).
 
 The definition of A265067 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -6901,7 +6981,7 @@ The definition of A265067 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+3x+5x^2+7x^3+9x^4+10x^5+10x^6+10x^7+9x^8+7x^9+5x^10+3x^11+x^12)/(1-x^3-x^4-2x^5-x^6-2x^7-x^8-x^9+x^12))`
 
-The canonical program, it is in `Seq.B000.C040`.
+The canonical program, it is in `Seq.B000.C041`.
 -/
 
 namespace A265067
@@ -7014,7 +7094,7 @@ end A265067
 /-!
 # A265068: Coordination sequence for (2,5,infinity) tiling of hyperbolic plane.
 
-The programs for A265068, the canonical program `A265068.P6791336971652563610` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265068 has offset 0).
+The programs for A265068, the canonical program `A265068.P6791336971652563610` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265068 has offset 0).
 
 The definition of A265068 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -7023,7 +7103,7 @@ The definition of A265068 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+3x+4x^2+4x^3+4x^4+3x^5+x^6)/(1-x^2-x^3-x^4-x^5))`
 
-The canonical program, it is in `Seq.B000.C040`.
+The canonical program, it is in `Seq.B000.C041`.
 -/
 
 namespace A265068
@@ -7136,7 +7216,7 @@ end A265068
 /-!
 # A265069: Coordination sequence for (2,6,6) tiling of hyperbolic plane.
 
-The programs for A265069, the canonical program `A265069.P8155014327313403603` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265069 has offset 0).
+The programs for A265069, the canonical program `A265069.P8155014327313403603` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265069 has offset 0).
 
 The definition of A265069 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -7145,7 +7225,7 @@ The definition of A265069 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+2x+2x^2+2x^3+2x^4+2x^5+x^6)/(1-x-x^3-x^5+x^6))`
 
-The canonical program, it is in `Seq.B000.C040`.
+The canonical program, it is in `Seq.B000.C041`.
 -/
 
 namespace A265069
@@ -7258,7 +7338,7 @@ end A265069
 /-!
 # A265070: Coordination sequence for (2,6,infinity) tiling of hyperbolic plane.
 
-The programs for A265070, the canonical program `A265070.P7302077500375369542` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265070 has offset 0).
+The programs for A265070, the canonical program `A265070.P7302077500375369542` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265070 has offset 0).
 
 The definition of A265070 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -7294,7 +7374,7 @@ end A265070
 
 `a(n-1)+a(n-3)+a(n-5)` with `a(0)=1, a(1)=3, a(2)=5, a(3)=8, a(4)=13, a(5)=21, a(6)=33`
 
-The canonical program, it is in `Seq.B000.C040`.
+The canonical program, it is in `Seq.B000.C041`.
 -/
 
 namespace A265070
@@ -7390,7 +7470,7 @@ end A265070
 /-!
 # A265071: Coordination sequence for (3,3,4) tiling of hyperbolic plane.
 
-The programs for A265071, the canonical program `A265071.P17620935214342358587` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265071 has offset 0).
+The programs for A265071, the canonical program `A265071.P17620935214342358587` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265071 has offset 0).
 
 The definition of A265071 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -7426,7 +7506,7 @@ end A265071
 
 `a(n-2)+a(n-3)+a(n-4)-a(n-6)` with `a(0)=1, a(1)=3, a(2)=6, a(3)=10, a(4)=15, a(5)=22, a(6)=31`
 
-The canonical program, it is in `Seq.B000.C040`.
+The canonical program, it is in `Seq.B000.C041`.
 -/
 
 namespace A265071
@@ -7528,7 +7608,7 @@ end A265071
 /-!
 # A265072: Coordination sequence for (3,3,5) tiling of hyperbolic plane.
 
-The programs for A265072, the canonical program `A265072.P7413551850559261746` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265072 has offset 0).
+The programs for A265072, the canonical program `A265072.P7413551850559261746` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265072 has offset 0).
 
 The definition of A265072 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -7537,7 +7617,7 @@ The definition of A265072 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+2x+3x^2+3x^3+3x^4+2x^5+x^6)/(1-x-x^3-x^5+x^6))`
 
-The canonical program, it is in `Seq.B000.C040`.
+The canonical program, it is in `Seq.B000.C041`.
 -/
 
 namespace A265072
@@ -7668,7 +7748,7 @@ end A265072
 /-!
 # A265073: Coordination sequence for (3,3,6) tiling of hyperbolic plane.
 
-The programs for A265073, the canonical program `A265073.P2188948965683314815` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265073 has offset 0).
+The programs for A265073, the canonical program `A265073.P2188948965683314815` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265073 has offset 0).
 
 The definition of A265073 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -7677,7 +7757,7 @@ The definition of A265073 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+2x+2x^2+2x^3+2x^4+2x^5+x^6)/(1-x-x^2+x^3-x^4-x^5+x^6))`
 
-The canonical program, it is in `Seq.B000.C040`.
+The canonical program, it is in `Seq.B000.C041`.
 -/
 
 namespace A265073
@@ -7802,7 +7882,7 @@ end A265073
 /-!
 # A265074: Coordination sequence for (3,3,7) tiling of hyperbolic plane.
 
-The programs for A265074, the canonical program `A265074.P3861643776228917807` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265074 has offset 0).
+The programs for A265074, the canonical program `A265074.P3861643776228917807` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265074 has offset 0).
 
 The definition of A265074 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -7838,7 +7918,7 @@ end A265074
 
 `a(n-1)+a(n-3)+a(n-5)+a(n-7)-a(n-8)` with `a(0)=1, a(1)=3, a(2)=6, a(3)=10, a(4)=16, a(5)=26, a(6)=42, a(7)=67, a(8)=106`
 
-The canonical program, it is in `Seq.B000.C040`.
+The canonical program, it is in `Seq.B000.C041`.
 -/
 
 namespace A265074
@@ -7934,7 +8014,7 @@ end A265074
 /-!
 # A265075: Coordination sequence for (3,4,4) tiling of hyperbolic plane.
 
-The programs for A265075, the canonical program `A265075.P13755250030638109170` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265075 has offset 0).
+The programs for A265075, the canonical program `A265075.P13755250030638109170` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265075 has offset 0).
 
 The definition of A265075 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -7943,7 +8023,7 @@ The definition of A265075 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+3x+5x^2+6x^3+5x^4+3x^5+x^6)/(1-x^2-2x^3-x^4+x^6))`
 
-The canonical program, it is in `Seq.B000.C040`.
+The canonical program, it is in `Seq.B000.C041`.
 -/
 
 namespace A265075
@@ -8071,7 +8151,7 @@ end A265075
 /-!
 # A265076: Coordination sequence for (3,5,5) tiling of hyperbolic plane.
 
-The programs for A265076, the canonical program `A265076.P7643481419899896412` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265076 has offset 0).
+The programs for A265076, the canonical program `A265076.P7643481419899896412` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265076 has offset 0).
 
 The definition of A265076 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -8107,7 +8187,7 @@ end A265076
 
 `a(n-1)+2*a(n-3)+a(n-5)-a(n-6)` with `a(0)=1, a(1)=3, a(2)=6, a(3)=11, a(4)=20, a(5)=35, a(6)=60`
 
-The canonical program, it is in `Seq.B000.C040`.
+The canonical program, it is in `Seq.B000.C041`.
 -/
 
 namespace A265076
@@ -8206,7 +8286,7 @@ end A265076
 /-!
 # A265077: Coordination sequence for (3,6,8) tiling of hyperbolic plane.
 
-The programs for A265077, the canonical program `A265077.P9566099730679701037` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265077 has offset 0).
+The programs for A265077, the canonical program `A265077.P9566099730679701037` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265077 has offset 0).
 
 The definition of A265077 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -8242,7 +8322,7 @@ end A265077
 
 `a(n-1)+a(n-2)+a(n-4)+a(n-5)-a(n-6)` with `a(0)=1, a(1)=3, a(2)=6, a(3)=11, a(4)=20, a(5)=37, a(6)=66`
 
-The canonical program, it is in `Seq.B000.C040`.
+The canonical program, it is in `Seq.B000.C041`.
 -/
 
 namespace A265077
@@ -8306,7 +8386,7 @@ end A265077
 /-!
 # A265078: Partial sums of A072154.
 
-The programs for A265078, the canonical program `A265078.P18444495648062331933` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265078 has offset 0).
+The programs for A265078, the canonical program `A265078.P18444495648062331933` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265078 has offset 0).
 
 The definition of A265078 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -8342,7 +8422,7 @@ end A265078
 
 `2*a(n-1)-a(n-2)+a(n-5)-2*a(n-6)+a(n-7)` with `a(0)=1, a(1)=4, a(2)=9, a(3)=16, a(4)=25, a(5)=37, a(6)=52`
 
-The canonical program, it is in `Seq.B000.C040`.
+The canonical program, it is in `Seq.B000.C041`.
 -/
 
 namespace A265078

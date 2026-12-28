@@ -1,5 +1,5 @@
 {
-  "description": "a(n) is the number of symmetric Toeplitz anti-Hadamard matrices of order n whose sum of the inverse squares of their singular values is maximal.",
+  "description": "a(n) is the number of symmetric Toeplitz anti-Hadamard matrices of order n whose sum of the inverse squares of their singular values is maximum.",
   "id": "A352177",
   "mentions": [
     "A005312",

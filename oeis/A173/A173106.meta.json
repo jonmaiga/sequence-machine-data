@@ -1,9 +1,11 @@
 {
-  "description": "Partial sums of A005100.",
+  "description": "Partial sums of deficient numbers (A005100).",
   "id": "A173106",
   "mentions": [
     "A005100",
-    "A318172"
+    "A318172",
+    "A401273",
+    "A402266"
   ],
   "tags": [
     "easy",

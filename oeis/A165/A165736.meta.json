@@ -1,7 +1,12 @@
 {
   "description": "a(n) = n^n^n^n^n^n^n^n^n^n^... read mod 10^10.",
   "id": "A165736",
-  "mentions": [],
+  "mentions": [
+    "A000010",
+    "A120962",
+    "A133612",
+    "A133613"
+  ],
   "tags": [
     "base",
     "formulas",

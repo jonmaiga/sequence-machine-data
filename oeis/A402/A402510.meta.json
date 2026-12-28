@@ -1,0 +1,18 @@
+{
+  "description": "First occurrence of n in A398764.",
+  "id": "A402510",
+  "mentions": [
+    "A398764",
+    "A402511",
+    "A402512"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 49,
+    "source": "oeis-bfile"
+  }
+}

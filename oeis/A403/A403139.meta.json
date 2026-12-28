@@ -1,0 +1,20 @@
+{
+  "description": "a(n) is the least starting index i >= 1 of a block of k = A403235(n) consecutive Fibonacci numbers F_i, F_(i+1), ..., F_(i+k-1) whose sum of squares is divisible by k.",
+  "id": "A403139",
+  "mentions": [
+    "A000045",
+    "A001175",
+    "A001654",
+    "A140971",
+    "A403235"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 77,
+    "source": "joeis"
+  }
+}

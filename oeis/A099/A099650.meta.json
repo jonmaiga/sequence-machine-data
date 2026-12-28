@@ -1,5 +1,5 @@
 {
-  "description": "Solutions to x+phi(x) = sigma(x)/2.",
+  "description": "Solutions to x + phi(x) = sigma(x)/2.",
   "id": "A099650",
   "mentions": [
     "A000010",

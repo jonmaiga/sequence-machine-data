@@ -1,0 +1,20 @@
+{
+  "description": "Numbers that become larger when turned upside down.",
+  "id": "A402750",
+  "mentions": [
+    "A000787",
+    "A045574",
+    "A272264"
+  ],
+  "tags": [
+    "base",
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 52,
+    "source": "joeis"
+  }
+}

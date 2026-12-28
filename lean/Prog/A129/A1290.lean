@@ -18,6 +18,7 @@ import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
+import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
@@ -27,8 +28,8 @@ import Seq.B000.C026
 import Seq.B000.C030
 import Seq.B000.C033
 import Seq.B000.C035
-import Seq.B000.C037
-import Seq.B000.C039
+import Seq.B000.C038
+import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C044
 import Seq.B000.C046
@@ -82,7 +83,6 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C014
-import Seq.Opaque.C015
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
@@ -90,7 +90,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
@@ -3819,29 +3818,6 @@ theorem P13034651442379249591.correct : P13034651442379249591.Spec := by
 
 end A129033
 
-/-! ## A129033.P282821723151286157
-
-`A165074(A258730(n+1))-2`
--/
-
-namespace A129033.P282821723151286157
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A165074 (A258730 (n + 1)).toNat - 2
-
-end
-
-end A129033.P282821723151286157
-
-namespace A129033
-
-/-- `A165074(A258730(n+1))-2` -/
-def P282821723151286157.Spec : Prop :=
-  ∀ n, P282821723151286157.a n = A129033 (n + 6)
-
-end A129033
-
 /-!
 # A129043: Number of n-node triangulations of the projective plane N_1 in which every node has degree >= 3.
 
@@ -4016,21 +3992,6 @@ end A129048.P14605628146693013845
 The programs for A129062, there is no canonical definition to state claims against.
 -/
 
-/-! ## A129062.P8529089115869631181
-
-`A122354(A069770(A271703(n)))`
--/
-
-namespace A129062.P8529089115869631181
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A122354 (A069770 (A271703 n).toNat).toNat
-
-end
-
-end A129062.P8529089115869631181
-
 /-! ## A129062.P244040075652805631
 
 `A271703(n)+A000122(A022115(n))`
@@ -4090,6 +4051,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A129062.P16354348667178138365
+
+/-! ## A129062.P3950535128114097368
+
+`A143824(A269946(n))`
+-/
+
+namespace A129062.P3950535128114097368
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A143824 (A269946 n).toNat
+
+end
+
+end A129062.P3950535128114097368
 
 /-!
 # A129063: Third column (m=2) of triangle A129062 and second column of triangle A079641.

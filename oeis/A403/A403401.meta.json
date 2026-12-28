@@ -1,0 +1,17 @@
+{
+  "description": "Class numbers associated with A162857: a(n) is the class number of Q(sqrt(-A162857(n))).",
+  "id": "A403401",
+  "mentions": [
+    "A050950",
+    "A162857",
+    "A403405"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 77,
+    "source": "oeis-bfile"
+  }
+}

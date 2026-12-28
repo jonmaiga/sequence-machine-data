@@ -17,12 +17,11 @@
     "A326018"
   ],
   "tags": [
-    "more",
     "nonn"
   ],
   "terms": {
     "offset": 1,
-    "size": 60,
-    "source": "oeis-entry"
+    "size": 76,
+    "source": "oeis-bfile"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of zero digits in square of number with n digits and without zero digits.",
+  "description": "Maximum number of zero digits in square of number with n digits and without zero digits.",
   "id": "A135215",
   "mentions": [
     "A134843",

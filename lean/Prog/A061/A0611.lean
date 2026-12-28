@@ -13,6 +13,7 @@ import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
+import Seq.B000.C013
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
@@ -27,20 +28,22 @@ import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
+import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C036
-import Seq.B000.C037
 import Seq.B000.C038
+import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
-import Seq.B000.C044
+import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C049
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
+import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
@@ -57,6 +60,7 @@ import Seq.B002.C006
 import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C001
+import Seq.B003.C002
 import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C002
@@ -66,7 +70,6 @@ import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B006.C001
-import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B009.C000
@@ -97,6 +100,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.offset_window_closers_references
 import Tactics.Generated.window7_closers_references
 import Tactics.common_recurrence
 import Tactics.generating_function
@@ -2378,27 +2382,6 @@ end
 end A061126.P12194581069190462044
 
 /-!
-# A061127: Number of degree-n permutations of order exactly 24.
-
-The programs for A061127, there is no canonical definition to state claims against.
--/
-
-/-! ## A061127.P17977652465510089940
-
-`A068625(n+1)*A342910(A286759(n))`
--/
-
-namespace A061127.P17977652465510089940
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A068625 (n + 1) * A342910 (A286759 n).toNat
-
-end
-
-end A061127.P17977652465510089940
-
-/-!
 # A061128: Number of degree-n permutations of order exactly 30.
 
 The programs for A061128, there is no canonical definition to state claims against.
@@ -2418,21 +2401,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A061128.P13358281560659745928
-
-/-! ## A061128.P8735899869860817884
-
-`A074859(n+1)*A352516(A060455(n))`
--/
-
-namespace A061128.P8735899869860817884
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A074859 (n + 1) * A352516 (A060455 n).toNat
-
-end
-
-end A061128.P8735899869860817884
 
 /-! ## A061128.P5225092109488053971
 
@@ -2967,24 +2935,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A061134.P5667762543985919800
-
-/-! ## A061134.P16413177339955414427
-
-`∏[A243057(n+1)]%A089871(n)`
--/
-
-namespace A061134.P16413177339955414427
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A243057 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (∏ j ∈ Finset.range (n + 1), f1 j) (A089871 n)
-
-end
-
-end A061134.P16413177339955414427
 
 /-! ## A061134.P2010264457031701525
 
@@ -4221,6 +4171,36 @@ end A061143.P8130802399766254356
 The programs for A061147, there is no canonical definition to state claims against.
 -/
 
+/-! ## A061147.P3877684853369957772
+
+`A062003(A187829(n+1))`
+-/
+
+namespace A061147.P3877684853369957772
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A062003 (A187829 (n + 1)).toNat
+
+end
+
+end A061147.P3877684853369957772
+
+/-! ## A061147.P800004003458484544
+
+`A062003(A077168(n))`
+-/
+
+namespace A061147.P800004003458484544
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A062003 (A077168 n).toNat
+
+end
+
+end A061147.P800004003458484544
+
 /-! ## A061147.P16563294710960634631
 
 `A193457(A161949(n+1))`
@@ -4250,21 +4230,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A061147.P5932154079003124384
-
-/-! ## A061147.P10349856208018711684
-
-`A157179(A204621(A157179(n)))+n`
--/
-
-namespace A061147.P10349856208018711684
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A157179 (A204621 (A157179 n).toNat).toNat + (n : ℤ)
-
-end
-
-end A061147.P10349856208018711684
 
 /-! ## A061147.P4569469287803601045
 
@@ -4573,21 +4538,6 @@ end A061150
 The programs for A061152, there is no canonical definition to state claims against.
 -/
 
-/-! ## A061152.P8375382580467699838
-
-`A347655(A347657(2*n))+A308840(n+1)²`
--/
-
-namespace A061152.P8375382580467699838
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A347655 (A347657 (2 * n)).toNat + A308840 (n + 1) ^ 2
-
-end
-
-end A061152.P8375382580467699838
-
 /-! ## A061152.P16241173689391986110
 
 `or(2^n-∑[2^floor(n/2)], A272978(2^n))`
@@ -4620,6 +4570,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A061152.P5869684840929972287
+
+/-! ## A061152.P2635422392971219705
+
+`A160512(A179817(n))`
+-/
+
+namespace A061152.P2635422392971219705
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A160512 (A179817 n).toNat
+
+end
+
+end A061152.P2635422392971219705
 
 /-!
 # A061153: Numbers k such that k*2^m+1 are composites for all exponents m in the range 0<=m<=k.
@@ -6822,6 +6787,10 @@ namespace A061171
 /-- `A317408(n)+A136376(2*(n+1))` -/
 def P7588944059484222044.Spec : Prop :=
   ∀ n, P7588944059484222044.a n = A061171 n
+
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P7588944059484222044.correct : P7588944059484222044.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A061171] [A061171.P7588944059484222044.a, A061171.P15370062763775906250.a] [A136376, A136376.P9344148242282904408.a, A317408, A317408.P2987593433869053727.a, A000045, A000045.P1633355882836688186.a]
 
 end A061171
 
@@ -9559,32 +9528,6 @@ def P7540145295357739120.Spec : Prop :=
 
 end A061183
 
-/-! ## A061183.P7489089656770432365
-
-`record[A089117(n+1)^A007814(n²+1)]`
--/
-
-namespace A061183.P7489089656770432365
-noncomputable section
-
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A089117 (n + 1) : ℚ) ^ (A007814 (n ^ 2 + 1) : ℤ)
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A061183.P7489089656770432365
-
-namespace A061183
-
-/-- `record[A089117(n+1)^A007814(n²+1)]` -/
-def P7489089656770432365.Spec : Prop :=
-  ∀ n, P7489089656770432365.a n = (A061183 n : ℚ)
-
-end A061183
-
 /-!
 # A061184: Fifth (m=4) column of triangle A060921 (bisection of Fibonacci triangle, odd part).
 
@@ -10200,6 +10143,21 @@ end
 
 end A061198.P2502899765930473051
 
+/-! ## A061198.P13956893647228374705
+
+`A368594(A321960(n))`
+-/
+
+namespace A061198.P13956893647228374705
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A368594 (A321960 n).toNat
+
+end
+
+end A061198.P13956893647228374705
+
 /-! ## A061198.P5151931408700844595
 
 `A069010(A113092(n))`
@@ -10229,21 +10187,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A061198.P5762414990098120373
-
-/-! ## A061198.P13581413290893071766
-
-`A089309(A269947(n))`
--/
-
-namespace A061198.P13581413290893071766
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A089309 (A269947 n).toNat
-
-end
-
-end A061198.P13581413290893071766
 
 /-!
 # A061199: Upper right triangle read by columns where T(n,k), with k >= n, is the number of partitions of k where no part appears more than n times; also partitions of k where no parts are multiples of (n+1).
@@ -10311,18 +10254,18 @@ end
 
 end A061199.P12348463779902577166
 
-/-! ## A061199.P17396947985895625391
+/-! ## A061199.P5964489695337463593
 
-`A126307(A327673(n))`
+`A160385(A350257(n))`
 -/
 
-namespace A061199.P17396947985895625391
+namespace A061199.P5964489695337463593
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A126307 (A327673 n).toNat
+  A160385 (A350257 n).toNat
 
 end
 
-end A061199.P17396947985895625391
+end A061199.P5964489695337463593
 

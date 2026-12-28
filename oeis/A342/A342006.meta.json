@@ -1,5 +1,5 @@
 {
-  "description": "Numbers k where the maximal prime exponent in the arithmetic derivative of A276086(k) attains the maximal exponent in A276086(k), where A276086 gives the prime product form of primorial base expansion of its argument.",
+  "description": "Numbers k where the maximum prime exponent in the arithmetic derivative of A276086(k) attains the maximum exponent in A276086(k), where A276086 gives the prime product form of primorial base expansion of its argument.",
   "id": "A342006",
   "mentions": [
     "A003415",

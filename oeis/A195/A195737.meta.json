@@ -2,8 +2,11 @@
   "description": "E.g.f.: x = Sum_{n>=1} a(n)*x^n/n! * exp(-n*(n+1)/2*x).",
   "id": "A195737",
   "mentions": [
+    "A003025",
     "A195736",
-    "A196304"
+    "A196304",
+    "A397711",
+    "A402237"
   ],
   "tags": [
     "formulas",

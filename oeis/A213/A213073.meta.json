@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that (7^n - 4^n)/3 is prime.",
+  "description": "Numbers k such that (7^k - 4^k)/3 is prime.",
   "id": "A213073",
   "mentions": [
     "A059802",

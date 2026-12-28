@@ -1,0 +1,15 @@
+{
+  "description": "Maximum size of a subset S of {1, ..., n} such that no sum of two or more consecutive elements of S (in increasing order) belongs to S.",
+  "id": "A403276",
+  "mentions": [
+    "A005242"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 70,
+    "source": "oeis-entry"
+  }
+}

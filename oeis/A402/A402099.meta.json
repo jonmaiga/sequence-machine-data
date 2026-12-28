@@ -9,13 +9,13 @@
     "A402098"
   ],
   "tags": [
-    "hard",
-    "more",
+    "fini",
+    "full",
     "nonn"
   ],
   "terms": {
     "offset": 1,
-    "size": 27,
+    "size": 33,
     "source": "oeis-entry"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "description": "Number T(n,k) of equivalence classes of ways of placing k 3 X 3 tiles in an n X 9 rectangle under all symmetry operations of the rectangle; irregular triangle T(n,k), n>=3, 0<=k<=2*floor(n/3), read by rows.",
+  "description": "Number T(n,k) of equivalence classes of ways of placing k 3 X 3 tiles in an n X 9 rectangle under all symmetry operations of the rectangle; irregular triangle T(n,k), n>=3, 0<=k<=3*floor(n/3), read by rows.",
   "id": "A238582",
   "mentions": [
     "A034851",
@@ -40,6 +40,6 @@
   "terms": {
     "offset": 3,
     "size": 53,
-    "source": "oeis-bfile"
+    "source": "joeis"
   }
 }

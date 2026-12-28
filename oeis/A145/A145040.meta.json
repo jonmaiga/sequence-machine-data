@@ -1,5 +1,5 @@
 {
-  "description": "Primes p such that 2^p-1 is prime and congruent to 31 mod 5!.",
+  "description": "Primes p such that 2^p - 1 is prime and congruent to 31 mod 5!.",
   "id": "A145040",
   "mentions": [
     "A000043",

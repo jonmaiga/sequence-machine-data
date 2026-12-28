@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that n^4 reversed is a prime.",
+  "description": "Numbers k such that k^4 reversed is a prime.",
   "id": "A059205",
   "mentions": [],
   "tags": [

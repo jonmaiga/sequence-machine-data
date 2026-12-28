@@ -1,0 +1,25 @@
+{
+  "description": "Least fundamental discriminant D > 0 of real quadratic fields such that the class group Cl(D) is cyclic of order n and that the narrow class group Cl+(D) is cyclic of order 2*n; or 0 if no such D exists.",
+  "id": "A403661",
+  "mentions": [
+    "A001221",
+    "A060649",
+    "A081364",
+    "A327297",
+    "A344073",
+    "A391530",
+    "A391532",
+    "A402324",
+    "A403660",
+    "A403662",
+    "A403663"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 40,
+    "source": "oeis-bfile"
+  }
+}

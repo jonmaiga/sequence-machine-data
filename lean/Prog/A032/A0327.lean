@@ -13,11 +13,9 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
-import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
-import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
@@ -26,7 +24,9 @@ import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
+import Seq.B000.C030
 import Seq.B000.C031
+import Seq.B000.C032
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C037
@@ -36,7 +36,7 @@ import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C046
-import Seq.B000.C047
+import Seq.B000.C048
 import Seq.B000.C050
 import Seq.B000.C053
 import Seq.B001.C000
@@ -47,7 +47,8 @@ import Seq.B001.C004
 import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C011
-import Seq.B001.C014
+import Seq.B001.C012
+import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -55,6 +56,7 @@ import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B002.C006
+import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
@@ -2835,21 +2837,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A032762.P2777523381124920361
-
-/-! ## A032762.P9175292614654772532
-
-`A077028(A025707(n))%A061954(n+1)`
--/
-
-namespace A032762.P9175292614654772532
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A077028 (A025707 n).toNat) (A061954 (n + 1))
-
-end
-
-end A032762.P9175292614654772532
 
 /-!
 # A032763: Take list of even numbers, move left digit of each term to end of previous term.
@@ -6025,53 +6012,11 @@ end
 
 end A032785.P13232941971630929412
 
-/-! ## A032785.P11180624991915157612
-
-`eq[A282750(A000005(n+1)), A342753(3*n+4)]`
--/
-
-namespace A032785.P11180624991915157612
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A282750 (A000005 (n + 1)).toNat
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A342753 (3 * n + 4)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
-
-end
-
-end A032785.P11180624991915157612
-
 /-!
 # A032786: Numbers k such that k(k+1)(k+2)...(k+15) / (k+(k+1)+(k+2)+...+(k+15)) is an integer.
 
 The programs for A032786, there is no canonical definition to state claims against.
 -/
-
-/-! ## A032786.P6689694003264434209
-
-`lt[A299703(A061395(2*n+15)), 7]`
--/
-
-namespace A032786.P6689694003264434209
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A299703 (A061395 (2 * n + 15)).toNat
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  7
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < (f2 j : ℤ)) n
-
-end
-
-end A032786.P6689694003264434209
 
 /-! ## A032786.P1545042326306161408
 
@@ -6120,27 +6065,6 @@ end A032786.P11747523601802608077
 
 The programs for A032787, there is no canonical definition to state claims against.
 -/
-
-/-! ## A032787.P5696464005905832539
-
-`lt[A006530(A124867(n+5)+n), 19]`
--/
-
-namespace A032787.P5696464005905832539
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A006530 (A124867 (n + 5) + (n : ℤ)).toNat
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  19
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < (f2 j : ℤ)) n
-
-end
-
-end A032787.P5696464005905832539
 
 /-! ## A032787.P6747239316320815822
 
@@ -6226,6 +6150,21 @@ end
 
 end A032787.P2332789901534108063
 
+/-! ## A032787.P8286860761390120310
+
+`A221474(A214644(n+1))`
+-/
+
+namespace A032787.P8286860761390120310
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A221474 (A214644 (n + 1)).toNat
+
+end
+
+end A032787.P8286860761390120310
+
 /-!
 # A032788: Numbers k such that k(k+1)(k+2)...(k+19) / (k+(k+1)+(k+2)+...+(k+19)) is an integer.
 
@@ -6252,27 +6191,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A032788.P13563071657852091764
-
-/-! ## A032788.P9118585002209296473
-
-`lt[A375127(A003415(n)), A075462(2*n+3)]`
--/
-
-namespace A032788.P9118585002209296473
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A375127 (A003415 n).toNat
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A075462 (2 * n + 3)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
-
-end
-
-end A032788.P9118585002209296473
 
 /-! ## A032788.P9900871268950167434
 
@@ -6336,6 +6254,21 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A032788.P191486074167443146
+
+/-! ## A032788.P17285243769286179536
+
+`A325933(A279136(n))`
+-/
+
+namespace A032788.P17285243769286179536
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A325933 (A279136 n).toNat
+
+end
+
+end A032788.P17285243769286179536
 
 /-!
 # A032789: Numbers k such that (k*(k+1)*(k+2)) / (k+(k+1)+(k+2)) is a palindrome.

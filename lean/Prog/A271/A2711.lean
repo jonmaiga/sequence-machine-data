@@ -15,17 +15,16 @@ import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C015
-import Seq.B000.C017
+import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
-import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
-import Seq.B000.C032
+import Seq.B000.C033
 import Seq.B000.C037
 import Seq.B000.C041
 import Seq.B000.C043
@@ -39,7 +38,8 @@ import Seq.B001.C007
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
-import Seq.B001.C013
+import Seq.B001.C012
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C003
@@ -57,7 +57,6 @@ import Seq.B004.C002
 import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
-import Seq.B005.C002
 import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
@@ -88,6 +87,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind_references
@@ -3982,110 +3982,113 @@ end A271141.P8045591313640084884
 The programs for A271143, there is no canonical definition to state claims against.
 -/
 
-/-! ## A271143.P7627088490412303006
+/-! ## A271143.P159335507030177960
 
-`lt[A112239(A112220(n)), A055741(n+1)]`
+`lt[∑[∑{e}[n, #]-2], 2]`
 -/
 
-namespace A271143.P7627088490412303006
+namespace A271143.P159335507030177960
 noncomputable section
 
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A112239 (A112220 n).toNat
+def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A055741 (n + 1)
+  ((∑ p ∈ Nat.primeFactors (f3 n), Nat.factorization (f3 n) p : ℕ) : ℤ) - 2
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f2 j
+
+def f4 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  2
 
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
+  SequenceMachineLib.nth (fun j => f1 j < (f4 j : ℤ)) n
 
 end
 
-end A271143.P7627088490412303006
+end A271143.P159335507030177960
 
-/-! ## A271143.P261702556829820905
+/-! ## A271143.P13674732115991234814
 
-`lt[A112239(A112220(n)), A061756(n+1)]`
+`∪[A039075(n+1), A119605(n+1)]`
 -/
 
-namespace A271143.P261702556829820905
+namespace A271143.P13674732115991234814
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A112239 (A112220 n).toNat
+  A039075 (n + 1)
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A061756 (n + 1)
+  A119605 (n + 1)
 
+open Classical in
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
 
 end
 
-end A271143.P261702556829820905
+end A271143.P13674732115991234814
 
-/-! ## A271143.P13782235384730766350
+/-! ## A271143.P14774591890638328903
 
-`lt[A112239(A112220(n)), A112234(n+1)]`
+`∪[A119605(n+1), A397956(n+1)]`
 -/
 
-namespace A271143.P13782235384730766350
+namespace A271143.P14774591890638328903
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A112239 (A112220 n).toNat
+  A119605 (n + 1)
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A112234 (n + 1)
+  A397956 (n + 1)
 
+open Classical in
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
 
 end
 
-end A271143.P13782235384730766350
+end A271143.P14774591890638328903
 
-/-! ## A271143.P8394665570621361347
+/-! ## A271143.P13462699378498463861
 
-`lt[A112239(A112220(n)), A328623(n+1)]`
+`A033483(A185245(n))+n`
 -/
 
-namespace A271143.P8394665570621361347
+namespace A271143.P13462699378498463861
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A033483 (A185245 n).toNat + (n : ℤ)
+
+end
+
+end A271143.P13462699378498463861
+
+/-! ## A271143.P8363609647806210344
+
+`∪[A043093(n), A182049(n+1)]`
+-/
+
+namespace A271143.P8363609647806210344
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A112239 (A112220 n).toNat
+  A043093 n
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A328623 (n + 1)
+  A182049 (n + 1)
 
+open Classical in
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
 
 end
 
-end A271143.P8394665570621361347
-
-/-! ## A271143.P6346943600181857359
-
-`lt[A112239(A112220(n)), A112212(n+3)]`
--/
-
-namespace A271143.P6346943600181857359
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A112239 (A112220 n).toNat
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A112212 (n + 3)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
-
-end
-
-end A271143.P6346943600181857359
+end A271143.P8363609647806210344
 
 /-!
 # A271148: Number of active (ON, black) cells in n-th stage of growth of two-dimensional cellular automaton defined by "Rule 297", based on the 5-celled von Neumann neighborhood.
@@ -7428,24 +7431,6 @@ end
 
 end A271194.P6658279227978795545
 
-/-! ## A271194.P4275250238599616448
-
-`A339089(or(3, ∑[2*n]))`
--/
-
-namespace A271194.P4275250238599616448
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 * n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A339089 (Nat.lor 3 (∑ j ∈ Finset.range (n + 1), f1 j))
-
-end
-
-end A271194.P4275250238599616448
-
 /-! ## A271194.P12596978389427947171
 
 `A187931(a(n-1))` with `a(0)=0, a(1)=0, a(2)=0, a(3)=0, a(4)=1, a(5)=0, a(6)=0, a(7)=1`
@@ -7475,6 +7460,21 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [0, 0, 0, 0, 1, 0, 0] fun n a =>
 end
 
 end A271194.P3749151609438513496
+
+/-! ## A271194.P663842521298933255
+
+`A171961(A181061(n))`
+-/
+
+namespace A271194.P663842521298933255
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A171961 (A181061 n).toNat
+
+end
+
+end A271194.P663842521298933255
 
 /-!
 # A271195: Number of active (ON, black) cells in n-th stage of growth of two-dimensional cellular automaton defined by "Rule 310", based on the 5-celled von Neumann neighborhood.

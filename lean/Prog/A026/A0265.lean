@@ -30,16 +30,16 @@ import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C031
-import Seq.B000.C032
+import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
-import Seq.B000.C038
+import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C045
-import Seq.B000.C047
+import Seq.B000.C048
 import Seq.B000.C049
 import Seq.B000.C053
 import Seq.B001.C000
@@ -99,7 +99,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -671,24 +670,6 @@ end
 
 end A026508.P17517140904606059932
 
-/-! ## A026508.P15565654165754693563
-
-`∑[A087802(A028263(A003512(n+1)))]`
--/
-
-namespace A026508.P15565654165754693563
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A087802 (A028263 (A003512 (n + 1)).toNat).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A026508.P15565654165754693563
-
 /-!
 # A026509: a(n) = least positive integer > a(n-1) and not (a(i)+a(j))^2 - a(k)^2 for 1<=i<j<k<=n.
 
@@ -1104,6 +1085,29 @@ def P11784730036150762493.Spec : Prop :=
 
 end A026513
 
+/-! ## A026513.P8179182755053904455
+
+`A036577(A001316(A160217(n+1)+n))`
+-/
+
+namespace A026513.P8179182755053904455
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A036577 (A001316 (A160217 (n + 1) + (n : ℤ)).toNat).toNat
+
+end
+
+end A026513.P8179182755053904455
+
+namespace A026513
+
+/-- `A036577(A001316(A160217(n+1)+n))` -/
+def P8179182755053904455.Spec : Prop :=
+  ∀ n, P8179182755053904455.a n = A026513 n
+
+end A026513
+
 /-! ## A026513.P1122952187965067669
 
 `A026498(A047485(n+1))`
@@ -1274,29 +1278,6 @@ def P11425567548492741815.Spec : Prop :=
 
 end A026513
 
-/-! ## A026513.P2934570375356293508
-
-`A122458(A000120(A075677(n+1))²)`
--/
-
-namespace A026513.P2934570375356293508
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A122458 (A000120 (A075677 (n + 1)).toNat ^ 2).toNat
-
-end
-
-end A026513.P2934570375356293508
-
-namespace A026513
-
-/-- `A122458(A000120(A075677(n+1))²)` -/
-def P2934570375356293508.Spec : Prop :=
-  ∀ n, P2934570375356293508.a n = A026513 n
-
-end A026513
-
 /-!
 # A026514: a(n) = least positive integer > a(n-1) and not (a(i)+a(j))^2 + a(k)^2 for 1<=i<=j<=k<=n.
 
@@ -1344,27 +1325,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A026514.P1041528149073610897
-
-/-! ## A026514.P460457564785613331
-
-`lt[A008482(n), A258651(A335513(2*n+5))]`
--/
-
-namespace A026514.P460457564785613331
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008482 n
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A258651 (A335513 (2 * n + 5)).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
-
-end
-
-end A026514.P460457564785613331
 
 /-! ## A026514.P10517091419897783340
 
@@ -2619,6 +2579,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A026519.P12823399490209460112
+
+/-! ## A026519.P17035941175605396098
+
+`A354226(A247644(n+1))`
+-/
+
+namespace A026519.P17035941175605396098
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A354226 (A247644 (n + 1)).toNat
+
+end
+
+end A026519.P17035941175605396098
 
 /-!
 # A026520: a(n) = T(n,n), T given by A026519. Also a(n) = number of integer strings s(0), ..., s(n), counted by T, such that s(n) = 0.
@@ -12249,21 +12224,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A026584.P15716282349476771994
-
-/-! ## A026584.P6653477272660745259
-
-`A352514(A329816(n))+A071542(A026536(n))`
--/
-
-namespace A026584.P6653477272660745259
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A352514 (A329816 n).toNat + A071542 (A026536 n).toNat
-
-end
-
-end A026584.P6653477272660745259
 
 /-! ## A026584.P5499955369411638061
 

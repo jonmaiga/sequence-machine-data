@@ -9,7 +9,6 @@ import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C007
 import Seq.B000.C008
-import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
@@ -22,6 +21,7 @@ import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
+import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
@@ -30,6 +30,7 @@ import Seq.B000.C028
 import Seq.B000.C032
 import Seq.B000.C035
 import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
@@ -55,7 +56,7 @@ import Seq.B002.C005
 import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C001
-import Seq.B003.C002
+import Seq.B003.C003
 import Seq.B003.C004
 import Seq.B003.C005
 import Seq.B004.C000
@@ -66,6 +67,7 @@ import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
+import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B006.C002
@@ -96,7 +98,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.Generated.offset_window_closers
 import Tactics.unfold_references
@@ -929,19 +930,19 @@ end
 
 end A351009.P15513399776142958134
 
-/-! ## A351009.P7639038245724550913
+/-! ## A351009.P12024226910356908668
 
-`∩[A353427(n+1), A390673(n+1)]`
+`∩[A335513(n+1), A351010(n+1)]`
 -/
 
-namespace A351009.P7639038245724550913
+namespace A351009.P12024226910356908668
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A353427 (n + 1)
+  A335513 (n + 1)
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A390673 (n + 1)
+  A351010 (n + 1)
 
 open Classical in
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
@@ -949,43 +950,56 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A351009.P7639038245724550913
+end A351009.P12024226910356908668
 
-/-! ## A351009.P12914833364466680874
+/-! ## A351009.P684627700048384489
 
-`A351011(A106000(n+1))`
+`∩[A335513(n+1), A353427(n+1)]`
 -/
 
-namespace A351009.P12914833364466680874
+namespace A351009.P684627700048384489
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A351011 (A106000 (n + 1)).toNat
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A335513 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A353427 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
 
 end
 
-end A351009.P12914833364466680874
-
-/-! ## A351009.P13117252945456497986
-
-`A351011(A064704(n+1))`
--/
-
-namespace A351009.P13117252945456497986
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A351011 (A064704 (n + 1)).toNat
-
-end
-
-end A351009.P13117252945456497986
+end A351009.P684627700048384489
 
 /-!
 # A351010: Numbers k such that the k-th composition in standard order is a concatenation of twins (x,x).
 
 The programs for A351010, there is no canonical definition to state claims against.
 -/
+
+/-! ## A351010.P12899039367520435561
+
+`eq[A346702(n), A346705(n)]`
+-/
+
+namespace A351010.P12899039367520435561
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A346702 n
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A346705 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
+
+end
+
+end A351010.P12899039367520435561
 
 /-! ## A351010.P13746173755765917342
 
@@ -1022,27 +1036,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A351010.P4283660245431692414
-
-/-! ## A351010.P12899039367520435561
-
-`eq[A346702(n), A346705(n)]`
--/
-
-namespace A351010.P12899039367520435561
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A346702 n
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A346705 n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
-
-end
-
-end A351010.P12899039367520435561
 
 /-! ## A351010.P15564949799150294121
 
@@ -1107,6 +1100,21 @@ end
 
 end A351011.P17637092358018659506
 
+/-! ## A351011.P16864730690519655178
+
+`A351009(A032555(n+1))`
+-/
+
+namespace A351011.P16864730690519655178
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A351009 (A032555 (n + 1)).toNat
+
+end
+
+end A351011.P16864730690519655178
+
 /-!
 # A351012: Number of even-length integer partitions y of n such that y_i = y_{i+1} for all even i.
 
@@ -1145,21 +1153,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A351012.P3452589445849762665
-
-/-! ## A351012.P11811076001972840631
-
-`A351003(n)-A035457(A004277(n))`
--/
-
-namespace A351012.P11811076001972840631
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A351003 n - A035457 (A004277 n).toNat
-
-end
-
-end A351012.P11811076001972840631
 
 /-! ## A351012.P104147988871283061
 
@@ -1235,6 +1228,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A351012.P9975130800015062683
+
+/-! ## A351012.P11811076001972840631
+
+`A351003(n)-A035457(A004277(n))`
+-/
+
+namespace A351012.P11811076001972840631
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A351003 n - A035457 (A004277 n).toNat
+
+end
+
+end A351012.P11811076001972840631
 
 /-!
 # A351013: Number of integer compositions of n with all distinct runs.
@@ -1329,21 +1337,6 @@ end A351013.P13936281216277678897
 The programs for A351014, there is no canonical definition to state claims against.
 -/
 
-/-! ## A351014.P11298843562420527052
-
-`A353854(A353847(n))+A353849(n)-1`
--/
-
-namespace A351014.P11298843562420527052
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A353854 (A353847 n).toNat + (A353849 n - 1)
-
-end
-
-end A351014.P11298843562420527052
-
 /-! ## A351014.P6263251457786324314
 
 `A334028(n)+A121373(A025524(n+3))`
@@ -1388,28 +1381,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A351014.P17076305335254713848
-
-/-! ## A351014.P7521526784591254531
-
-`A354907((char[∑[n]]+1)*A353847(n))`
--/
-
-namespace A351014.P7521526784591254531
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A354907 ((((if ∃ j, f1 j = n then 1 else 0) + 1 : ℕ) : ℤ) * A353847 n).toNat
-
-end
-
-end A351014.P7521526784591254531
 
 /-!
 # A351015: Smallest k such that the k-th composition in standard order has n distinct runs.
@@ -1549,21 +1520,6 @@ end
 
 end A351017.P17752496395556904565
 
-/-! ## A351017.P2942645870363405241
-
-`A000122(n²)*A032020(n)`
--/
-
-namespace A351017.P2942645870363405241
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000122 (n ^ 2) * A032020 n
-
-end
-
-end A351017.P2942645870363405241
-
 /-! ## A351017.P4272768956917598748
 
 `log2(A040002(n))*A032020(n)`
@@ -1578,6 +1534,156 @@ def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
 end
 
 end A351017.P4272768956917598748
+
+/-! ## A351017.P6978785192659483080
+
+`A032020(n)*A036453(n+1)`
+-/
+
+namespace A351017.P6978785192659483080
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A032020 n * A036453 (n + 1)
+
+end
+
+end A351017.P6978785192659483080
+
+/-! ## A351017.P901796810935072771
+
+`2*A032020(n)-A000007(n)`
+-/
+
+namespace A351017.P901796810935072771
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  2 * A032020 n - A000007 n
+
+end
+
+end A351017.P901796810935072771
+
+/-! ## A351017.P4090304298074711776
+
+`A032020(n)+A032020(n)*A057427(n)`
+-/
+
+namespace A351017.P4090304298074711776
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A032020 n + A032020 n * A057427 n
+
+end
+
+end A351017.P4090304298074711776
+
+/-! ## A351017.P7766945466341614160
+
+`A032020(n)*A087135(n)/A000009(n)`
+-/
+
+namespace A351017.P7766945466341614160
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A032020 n * A087135 n : ℚ) / (A000009 n : ℚ)
+
+end
+
+end A351017.P7766945466341614160
+
+/-! ## A351017.P14233427476768383646
+
+`A032005(n)*A032020(n)/A397660(n)`
+-/
+
+namespace A351017.P14233427476768383646
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A032005 n * A032020 n : ℚ) / (A397660 n : ℚ)
+
+end
+
+end A351017.P14233427476768383646
+
+/-! ## A351017.P7413226284639637158
+
+`A032020(n)+A000045(n)-A282694(n)`
+-/
+
+namespace A351017.P7413226284639637158
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A032020 n + A000045 n - A282694 n
+
+end
+
+end A351017.P7413226284639637158
+
+/-! ## A351017.P4143956782242425564
+
+`A011782(n+1)-2*A261982(n)`
+-/
+
+namespace A351017.P4143956782242425564
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A011782 (n + 1) - 2 * A261982 n
+
+end
+
+end A351017.P4143956782242425564
+
+/-! ## A351017.P2153269834556410783
+
+`A000079(n)*A032020(n)/A011782(n)`
+-/
+
+namespace A351017.P2153269834556410783
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A000079 n * A032020 n : ℚ) / (A011782 n : ℚ)
+
+end
+
+end A351017.P2153269834556410783
+
+/-! ## A351017.P16640841566162144311
+
+`A011782(n+1)*A032020(n)/A011782(n)`
+-/
+
+namespace A351017.P16640841566162144311
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A011782 (n + 1) * A032020 n : ℚ) / (A011782 n : ℚ)
+
+end
+
+end A351017.P16640841566162144311
+
+/-! ## A351017.P2942645870363405241
+
+`A000122(n²)*A032020(n)`
+-/
+
+namespace A351017.P2942645870363405241
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000122 (n ^ 2) * A032020 n
+
+end
+
+end A351017.P2942645870363405241
 
 /-!
 # A351018: Number of integer compositions of n with all distinct even-indexed parts and all distinct odd-indexed parts.
@@ -1661,7 +1767,7 @@ end
 end A351018.P11704652939446011459
 
 /-!
-# A351019: Minimal permanent of an n X n symmetric Toeplitz matrix using the integers 1 to n.
+# A351019: Minimum permanent of an n X n symmetric Toeplitz matrix using the integers 1 to n.
 
 The programs for A351019, there is no canonical definition to state claims against.
 -/
@@ -1682,7 +1788,7 @@ end
 end A351019.P11534139287707591336
 
 /-!
-# A351020: Maximal permanent of an n X n symmetric Toeplitz matrix using the integers 1 to n.
+# A351020: Maximum permanent of an n X n symmetric Toeplitz matrix using the integers 1 to n.
 
 The programs for A351020, there is no canonical definition to state claims against.
 -/
@@ -1706,7 +1812,7 @@ end
 end A351020.P2745848552976952586
 
 /-!
-# A351021: Minimal permanent of an n X n symmetric Toeplitz matrix using the first n prime numbers.
+# A351021: Minimum permanent of an n X n symmetric Toeplitz matrix using the first n prime numbers.
 
 The programs for A351021, there is no canonical definition to state claims against.
 -/
@@ -1746,21 +1852,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A351023.P4028811216559915345
-
-/-! ## A351023.P12783237458031368614
-
-`A131562(A001222(n+1))*A325249(A065389(n+2))`
--/
-
-namespace A351023.P12783237458031368614
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A131562 (A001222 (n + 1)).toNat * A325249 (A065389 (n + 2)).toNat
-
-end
-
-end A351023.P12783237458031368614
 
 /-!
 # A351024: Dirichlet g.f.: Product_{k>=2} 1 / (1 + 3 * k^(-s)).
@@ -1961,20 +2052,23 @@ end
 
 end A351029.P997890261346037674
 
-/-! ## A351029.P9853942540472487014
+/-! ## A351029.P5172106520078948629
 
-`A342753(A093784(2*(n+2)))+A116979(n+1)`
+`record[A402809(n+3)]`
 -/
 
-namespace A351029.P9853942540472487014
+namespace A351029.P5172106520078948629
 noncomputable section
 
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A402809 (n + 3)
+
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A342753 (A093784 (2 * (n + 2))).toNat + A116979 (n + 1)
+  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
 
 end
 
-end A351029.P9853942540472487014
+end A351029.P5172106520078948629
 
 /-! ## A351029.P7327443264097392992
 
@@ -2123,20 +2217,20 @@ end
 
 end A351032.P11432709454735686121
 
-/-! ## A351032.P397076371917091244
+/-! ## A351032.P8120552686601532363
 
-`gcd(A047360(n+1), A347445(A347445(n)))`
+`A400195(A041011(n))`
 -/
 
-namespace A351032.P397076371917091244
+namespace A351032.P8120552686601532363
 noncomputable section
 
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (A047360 (n + 1)) (A347445 (A347445 n).toNat)
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A400195 (A041011 n).toNat
 
 end
 
-end A351032.P397076371917091244
+end A351032.P8120552686601532363
 
 /-!
 # A351033: Lexicographically earliest infinite sequence such that a(i) = a(j) => A351031(i) = A351031(j), for all i, j >= 1.
@@ -2289,7 +2383,7 @@ end
 end A351034.P17111705144376534677
 
 /-!
-# A351038: Numbers whose maximal digit in their primorial base expansion is not larger than the maximal exponent in their prime factorization.
+# A351038: Numbers whose maximum digit in their primorial base expansion is not larger than the maximum exponent in their prime factorization.
 
 The programs for A351038, the canonical program `A351038.P17099847767603051375` is in `Seq.B007.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A351038 has offset 1).
 
@@ -2750,7 +2844,7 @@ def P18339231661085163715.Spec : Prop :=
 end A351038
 
 /-!
-# A351039: a(n) = 1 if the maximal digit in the primorial base expansion of n is less than or equal to the maximal exponent in the prime factorization of n.
+# A351039: a(n) = 1 if the maximum digit in the primorial base expansion of n is less than or equal to the maximum exponent in the prime factorization of n.
 
 The programs for A351039, the canonical program `A351039.P10208737902937435618` is in `Seq.B006.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A351039 has offset 1).
 
@@ -4402,7 +4496,7 @@ end
 end A351065.P11696802329949992738
 
 /-!
-# A351067: Number of integers between the n-th and the (n+1)-th primorial such that the maximal exponent in their prime factorization is larger than the maximal digit in their primorial base expansion.
+# A351067: Number of integers between the n-th and the (n+1)-th primorial such that the maximum exponent in their prime factorization is larger than the maximum digit in their primorial base expansion.
 
 The programs for A351067, there is no canonical definition to state claims against.
 -/
@@ -4468,7 +4562,7 @@ end
 end A351067.P7748291557297367889
 
 /-!
-# A351068: Number of integers less than the (n+1)-th primorial such that the maximal exponent in their prime factorization is larger than the maximal digit in their primorial base expansion.
+# A351068: Number of integers less than the (n+1)-th primorial such that the maximum exponent in their prime factorization is larger than the maximum digit in their primorial base expansion.
 
 The programs for A351068, there is no canonical definition to state claims against.
 -/
@@ -4555,7 +4649,7 @@ end
 end A351068.P11870856296631468286
 
 /-!
-# A351069: Number of integers in range A002110(n) .. A002110(1+n)-1 such that the maximal digit in their primorial base expansion is not larger than the maximal exponent in their prime factorization, where A002110(n) gives the n-th primorial.
+# A351069: Number of integers in range A002110(n) .. A002110(1+n)-1 such that the maximum digit in their primorial base expansion is not larger than the maximum exponent in their prime factorization, where A002110(n) gives the n-th primorial.
 
 The programs for A351069, there is no canonical definition to state claims against.
 -/
@@ -4576,7 +4670,7 @@ end
 end A351069.P8203887100226480605
 
 /-!
-# A351070: Number of integers less than the (n+1)-th primorial such that the maximal exponent in their prime factorization is not less than the maximal digit in their primorial base expansion.
+# A351070: Number of integers less than the (n+1)-th primorial such that the maximum exponent in their prime factorization is not less than the maximum digit in their primorial base expansion.
 
 The programs for A351070, there is no canonical definition to state claims against.
 -/
@@ -4807,7 +4901,7 @@ end
 end A351072.P13787362594991277094
 
 /-!
-# A351073: Maximal exponent in the prime factorization of A276156(n).
+# A351073: Maximum exponent in the prime factorization of A276156(n).
 
 The programs for A351073, there is no canonical definition to state claims against.
 -/
@@ -4827,8 +4921,23 @@ end
 
 end A351073.P13310729288491334930
 
+/-! ## A351073.P7180027440860566083
+
+`A402805(A019565(n+1))`
+-/
+
+namespace A351073.P7180027440860566083
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A402805 (A019565 (n + 1)).toNat
+
+end
+
+end A351073.P7180027440860566083
+
 /-!
-# A351074: Difference between the maximal exponent in the prime factorization of A327860(n) and the maximal exponent in the prime factorization of n.
+# A351074: Difference between the maximum exponent in the prime factorization of A327860(n) and the maximum exponent in the prime factorization of n.
 
 The programs for A351074, the canonical program `A351074.P18208455295693580235` is in `Seq.B006.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A351074 has offset 1).
 
@@ -5247,7 +5356,7 @@ theorem P2422707277791436183.correct : P2422707277791436183.Spec := by
 end A351074
 
 /-!
-# A351075: Numbers k such that the maximal exponent in the prime factorization of A327860(k) is less than A051903(k), the maximal exponent in the prime factorization of k.
+# A351075: Numbers k such that the maximum exponent in the prime factorization of A327860(k) is less than A051903(k), the maximum exponent in the prime factorization of k.
 
 The programs for A351075, the canonical program `A351075.P13599918084151824718` is in `Seq.B009.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A351075 has offset 1).
 
@@ -5477,7 +5586,7 @@ def P13244816782831924678.Spec : Prop :=
 end A351075
 
 /-!
-# A351076: Numbers k such that the maximal exponent in the prime factorization of A327860(k) is greater than or equal to A051903(k), the maximal exponent in the prime factorization of k.
+# A351076: Numbers k such that the maximum exponent in the prime factorization of A327860(k) is greater than or equal to A051903(k), the maximum exponent in the prime factorization of k.
 
 The programs for A351076, the canonical program `A351076.P15019775653401421999` is in `Seq.B007.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A351076 has offset 1).
 
@@ -5703,7 +5812,7 @@ def P819646476683857870.Spec : Prop :=
 end A351076
 
 /-!
-# A351077: a(n) = 1 if the maximal exponent in the prime factorization of A327860(n) is greater than or equal to the maximal exponent in the prime factorization of n, otherwise 0.
+# A351077: a(n) = 1 if the maximum exponent in the prime factorization of A327860(n) is greater than or equal to the maximum exponent in the prime factorization of n, otherwise 0.
 
 The programs for A351077, the canonical program `A351077.P14409744040381251601` is in `Seq.B008.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A351077 has offset 1).
 
@@ -7555,7 +7664,7 @@ end
 end A351096.P13168087904852221234
 
 /-!
-# A351097: Difference between {the maximal digit value in primorial base expansion of the arithmetic derivative of n} and {the maximal exponent in the prime factorization of n}.
+# A351097: Difference between {the maximum digit value in primorial base expansion of the arithmetic derivative of n} and {the maximum exponent in the prime factorization of n}.
 
 The programs for A351097, the canonical program `A351097.P8782879779390554871` is in `Seq.B006.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A351097 has offset 1).
 
@@ -7732,7 +7841,7 @@ theorem P6579166851126252249.correct : P6579166851126252249.Spec := by
 end A351097
 
 /-!
-# A351098: Numbers k such that the maximal digit value in primorial base expansion of the arithmetic derivative of k is less than the maximal exponent in the prime factorization of k.
+# A351098: Numbers k such that the maximum digit value in primorial base expansion of the arithmetic derivative of k is less than the maximum exponent in the prime factorization of k.
 
 The programs for A351098, the canonical program `A351098.P13285444556191798594` is in `Seq.B008.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A351098 has offset 1).
 
@@ -7755,6 +7864,32 @@ def P13285444556191798594.Spec : Prop :=
 theorem P13285444556191798594.correct : P13285444556191798594.Spec := by
   intro n
   simp only [A351098, Nat.add_sub_cancel]
+
+end A351098
+
+/-! ## A351098.P9223900119619579535
+
+`filter[A351099(n+1), A369637(#)]`
+-/
+
+namespace A351098.P9223900119619579535
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A351099 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => A369637 (f1 j).toNat = 1) n)
+
+end
+
+end A351098.P9223900119619579535
+
+namespace A351098
+
+/-- `filter[A351099(n+1), A369637(#)]` -/
+def P9223900119619579535.Spec : Prop :=
+  ∀ n, P9223900119619579535.a n = A351098 (n + 1)
 
 end A351098
 
@@ -8223,35 +8358,6 @@ namespace A351098
 /-- `filter[A326139(n+1), A369637(#)]` -/
 def P17742752564422633305.Spec : Prop :=
   ∀ n, P17742752564422633305.a n = A351098 (n + 1)
-
-end A351098
-
-/-! ## A351098.P3887636991008843438
-
-`lt[A351097(n+1), 0]+1`
--/
-
-namespace A351098.P3887636991008843438
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A351097 (n + 1)
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  0
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < (f2 j : ℤ)) n + 1
-
-end
-
-end A351098.P3887636991008843438
-
-namespace A351098
-
-/-- `lt[A351097(n+1), 0]+1` -/
-def P3887636991008843438.Spec : Prop :=
-  ∀ n, (P3887636991008843438.a n : ℤ) = A351098 (n + 1)
 
 end A351098
 

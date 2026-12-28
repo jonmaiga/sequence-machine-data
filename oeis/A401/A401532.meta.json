@@ -1,0 +1,21 @@
+{
+  "description": "Triangle read by rows: T(n,k) is the number of partitions of {1,...,n} in which elements 1 through k belong to blocks of odd cardinality and elements k+1 through n belong to blocks of even cardinality (0 <= k <= n).",
+  "id": "A401532",
+  "mentions": [
+    "A000110",
+    "A003724",
+    "A005046",
+    "A363073",
+    "A401642"
+  ],
+  "tags": [
+    "formulas",
+    "nonn",
+    "tabl"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 78,
+    "source": "oeis-bfile"
+  }
+}

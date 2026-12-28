@@ -1,0 +1,19 @@
+{
+  "description": "a(n) is the smallest prime p such that iteration of A068522 starting at p yields exactly n distinct prime terms, including p itself, followed by a composite term.",
+  "id": "A402612",
+  "mentions": [
+    "A068522"
+  ],
+  "tags": [
+    "base",
+    "hard",
+    "less",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 12,
+    "source": "oeis-entry"
+  }
+}

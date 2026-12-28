@@ -2,9 +2,11 @@
   "description": "Number of cubic (i.e., regular of degree 3) generalized Moore graphs with 2n nodes.",
   "id": "A005007",
   "mentions": [
-    "A006785"
+    "A006785",
+    "A088933"
   ],
   "tags": [
+    "more",
     "nonn",
     "unsolved"
   ],

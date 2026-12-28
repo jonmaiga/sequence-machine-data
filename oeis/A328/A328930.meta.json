@@ -1,5 +1,5 @@
 {
-  "description": "Numbers N such that A328919(N) < A051903(N); numbers N such that {sigma_k(N) mod N: k >= m} is purely periodic with some m < e, where e is the maximal exponent in prime factorization of N.",
+  "description": "Numbers N such that A328919(N) < A051903(N); numbers N such that {sigma_k(N) mod N: k >= m} is purely periodic with some m < e, where e is the maximum exponent in the prime factorization of N.",
   "id": "A328930",
   "mentions": [
     "A000005",

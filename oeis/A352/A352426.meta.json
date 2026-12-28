@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of nonattacking white-square queens on an n X n chessboard.",
+  "description": "Maximum number of nonattacking white-square queens on an n X n chessboard.",
   "id": "A352426",
   "mentions": [
     "A274616",

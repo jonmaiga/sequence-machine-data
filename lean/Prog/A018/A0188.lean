@@ -28,14 +28,14 @@ import Seq.B000.C028
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
-import Seq.B000.C034
-import Seq.B000.C037
+import Seq.B000.C035
+import Seq.B000.C038
 import Seq.B000.C040
-import Seq.B000.C041
+import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
-import Seq.B000.C047
+import Seq.B000.C048
 import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
@@ -96,6 +96,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
@@ -2505,6 +2506,29 @@ namespace A018819
 /-- `abs(Δ[A000123(abs(1-n))])` -/
 def P2168414986721870225.Spec : Prop :=
   ∀ n, P2168414986721870225.a n = A018819 n
+
+end A018819
+
+/-! ## A018819.P3407777959184358682
+
+`A088931(n)+A088567(n)`
+-/
+
+namespace A018819.P3407777959184358682
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A088931 n + A088567 n
+
+end
+
+end A018819.P3407777959184358682
+
+namespace A018819
+
+/-- `A088931(n)+A088567(n)` -/
+def P3407777959184358682.Spec : Prop :=
+  ∀ n, P3407777959184358682.a n = A018819 n
 
 end A018819
 
@@ -5715,24 +5739,6 @@ end A018844.P17402791771720935158
 The programs for A018845, there is no canonical definition to state claims against.
 -/
 
-/-! ## A018845.P10852091818009717804
-
-`A165073(∑[A086645(n)+A017089(2*(n+1))])`
--/
-
-namespace A018845.P10852091818009717804
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A086645 n + A017089 (2 * (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A165073 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
-
-end
-
-end A018845.P10852091818009717804
-
 /-! ## A018845.P10679816063656832636
 
 `A278516(or(A307436(n+1), A324837(n+1)))`
@@ -6406,6 +6412,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A018856.P8001098036787192336
+
+/-! ## A018856.P6719222466643413929
+
+`A180726(A077168(n))`
+-/
+
+namespace A018856.P6719222466643413929
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A180726 (A077168 n).toNat
+
+end
+
+end A018856.P6719222466643413929
 
 /-!
 # A018857: Smallest power of 3 that begins with n.

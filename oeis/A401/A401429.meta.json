@@ -1,0 +1,20 @@
+{
+  "description": "Layer positions A, B, C = 0, 1, 2 of the close-packed stacking whose cubic and hexagonal layers follow the Fibonacci word, starting A, B.",
+  "id": "A401429",
+  "mentions": [
+    "A000201",
+    "A003849",
+    "A005614",
+    "A085002"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 87,
+    "source": "joeis"
+  }
+}

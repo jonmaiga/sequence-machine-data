@@ -1,0 +1,22 @@
+{
+  "description": "Triangle read by rows: T(n,k) = [x^n*y^k] x*y*c(x)*c(x*y*c(x)), 1 <= k <= n, where c(x) is the g.f. of the Catalan numbers A000108.",
+  "id": "A403348",
+  "mentions": [
+    "A000108",
+    "A007318",
+    "A024492",
+    "A106566",
+    "A121988"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn",
+    "tabl"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 55,
+    "source": "oeis-bfile"
+  }
+}

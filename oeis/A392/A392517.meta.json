@@ -8,14 +8,13 @@
     "A392463"
   ],
   "tags": [
+    "easy",
     "formulas",
-    "hard",
-    "more",
     "nonn"
   ],
   "terms": {
     "offset": 1,
-    "size": 23,
-    "source": "oeis-entry"
+    "size": 60,
+    "source": "oeis-bfile"
   }
 }

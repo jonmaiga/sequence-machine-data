@@ -1,8 +1,9 @@
 {
-  "description": "a(n) is the maximal determinant of an n X n symmetric Toeplitz matrix having 1 on the main diagonal and all the first n-1 primes off-diagonal.",
+  "description": "a(n) is the maximum determinant of an n X n symmetric Toeplitz matrix having 1 on the main diagonal and all the first n-1 primes off-diagonal.",
   "id": "A374341",
   "mentions": [
     "A071078",
+    "A350953",
     "A374067",
     "A374240",
     "A374340",
@@ -17,7 +18,7 @@
   ],
   "terms": {
     "offset": 0,
-    "size": 11,
+    "size": 17,
     "source": "oeis-entry"
   }
 }

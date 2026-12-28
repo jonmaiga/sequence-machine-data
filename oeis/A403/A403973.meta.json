@@ -1,0 +1,16 @@
+{
+  "description": "Square array read by anitidiagonals: the 5 X 5 SATOR square in Caesar's code using the 26-letter Latin alphabet.",
+  "id": "A403973",
+  "mentions": [],
+  "tags": [
+    "easy",
+    "fini",
+    "full",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 25,
+    "source": "oeis-entry"
+  }
+}

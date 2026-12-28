@@ -1,5 +1,5 @@
 {
-  "description": "Decimal expansion of greatest x satisfying 3*x^2 - 4*cos(x) = 4*sin(x), negated.",
+  "description": "Decimal expansion of greatest x satisfying 3*x^2 - 4*cos(x) = 4*sin(x).",
   "id": "A200284",
   "mentions": [
     "A199949",

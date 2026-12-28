@@ -11,6 +11,7 @@
     "A001223",
     "A002095",
     "A002808",
+    "A010051",
     "A018252",
     "A023895",
     "A034891",
@@ -38,11 +39,12 @@
     "A379316"
   ],
   "tags": [
+    "formulas",
     "nonn"
   ],
   "terms": {
     "offset": 0,
     "size": 53,
-    "source": "oeis-entry"
+    "source": "joeis"
   }
 }

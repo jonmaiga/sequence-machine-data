@@ -1,11 +1,12 @@
 {
-  "description": "Numbers n such that 2*41^n + 1 is prime.",
+  "description": "Numbers k such that 2*41^k + 1 is prime.",
   "id": "A143252",
   "mentions": [
     "A141802"
   ],
   "tags": [
     "hard",
+    "more",
     "nonn"
   ],
   "terms": {

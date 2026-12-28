@@ -1,0 +1,31 @@
+{
+  "description": "a(n) = p(625*n + 599) / 625, where p(k) is the number of partitions of k.",
+  "id": "A402977",
+  "mentions": [
+    "A000041",
+    "A010829",
+    "A027364",
+    "A399794",
+    "A401612",
+    "A402796",
+    "A402824",
+    "A402826",
+    "A402827",
+    "A402828",
+    "A402831",
+    "A402927",
+    "A402928",
+    "A402929",
+    "A402954",
+    "A402956"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 5,
+    "source": "oeis-bfile"
+  }
+}

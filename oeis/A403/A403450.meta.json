@@ -1,0 +1,22 @@
+{
+  "description": "Expansion of Product_{k>=1} (1 - x^k)^18 * E_4(x).",
+  "id": "A403450",
+  "mentions": [
+    "A004009",
+    "A010824",
+    "A403434",
+    "A403435",
+    "A403436",
+    "A403451"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "sign"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 27,
+    "source": "oeis-bfile"
+  }
+}

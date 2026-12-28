@@ -7,13 +7,15 @@ import Seq.B000.C007
 import Seq.B000.C008
 import Seq.B000.C009
 import Seq.B000.C012
-import Seq.B000.C014
-import Seq.B000.C026
+import Seq.B000.C015
+import Seq.B000.C027
 import Seq.B000.C028
-import Seq.B000.C029
+import Seq.B000.C030
 import Seq.B001.C002
+import Seq.B001.C005
 import Seq.B001.C007
-import Seq.B001.C012
+import Seq.B001.C010
+import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B003.C000
 import Seq.B004.C002
@@ -30,10 +32,8 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
-import Seq.Opaque.C009
+import Seq.Opaque.C008
 import Seq.Opaque.C012
-import Seq.Opaque.C013
-import Seq.Opaque.C014
 import Seq.Opaque.C016
 import Seq.Opaque.C018
 import Seq.Opaque.C019
@@ -106,27 +106,6 @@ end
 end A042811.P14419658842501725474
 
 /-!
-# A042813: Denominators of continued fraction convergents to sqrt(937).
-
-The programs for A042813, there is no canonical definition to state claims against.
--/
-
-/-! ## A042813.P11848471168516146932
-
-`a(n-2)+a(n-1)*A165073(A000583(n))` with `a(0)=1, a(1)=1`
--/
-
-namespace A042813.P11848471168516146932
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1] fun n a =>
-  a (n - 2) + a (n - 1) * A165073 (A000583 n).toNat
-
-end
-
-end A042813.P11848471168516146932
-
-/-!
 # A042815: Denominators of continued fraction convergents to sqrt(938).
 
 The programs for A042815, there is no canonical definition to state claims against.
@@ -168,20 +147,23 @@ end A042815.P17989346439831304389
 The programs for A042817, there is no canonical definition to state claims against.
 -/
 
-/-! ## A042817.P17989731202482151165
+/-! ## A042817.P706890707278559505
 
-`A124495(A041731(n))`
+`filter[A124495(n), A117198(#)]`
 -/
 
-namespace A042817.P17989731202482151165
+namespace A042817.P706890707278559505
 noncomputable section
 
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A124495 n
+
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A124495 (A041731 n).toNat
+  f1 (SequenceMachineLib.nth (fun j => A117198 (f1 j).toNat = 1) n)
 
 end
 
-end A042817.P17989731202482151165
+end A042817.P706890707278559505
 
 /-!
 # A042819: Denominators of continued fraction convergents to sqrt(940).
@@ -365,27 +347,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A042845.P10957770665289934028
-
-/-!
-# A042847: Denominators of continued fraction convergents to sqrt(954).
-
-The programs for A042847, there is no canonical definition to state claims against.
--/
-
-/-! ## A042847.P3656829243481258929
-
-`A333222(A000108(n))+A281896(n)`
--/
-
-namespace A042847.P3656829243481258929
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A333222 (A000108 n).toNat + A281896 n
-
-end
-
-end A042847.P3656829243481258929
 
 /-!
 # A042857: Denominators of continued fraction convergents to sqrt(959).

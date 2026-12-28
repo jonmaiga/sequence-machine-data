@@ -1,0 +1,21 @@
+{
+  "description": "Numbers k such that lambda_k is divisible by a^2 + a^(-2), where Sum_{k>=0} lambda_k*q^k = Product_{j>=1} (1 - q^j)/((1 - a*q^j)*(1 - q^j/a)) is the crank generating function.",
+  "id": "A403008",
+  "mentions": [
+    "A000041",
+    "A001560",
+    "A064391",
+    "A403009"
+  ],
+  "tags": [
+    "fini",
+    "formulas",
+    "full",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 47,
+    "source": "oeis-entry"
+  }
+}

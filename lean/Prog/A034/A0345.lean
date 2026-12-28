@@ -11,11 +11,13 @@ import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
+import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C016
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
+import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
@@ -29,14 +31,18 @@ import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C038
-import Seq.B000.C041
+import Seq.B000.C042
 import Seq.B000.C043
+import Seq.B000.C044
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
+import Seq.B001.C002
+import Seq.B001.C005
 import Seq.B001.C007
 import Seq.B001.C011
 import Seq.B002.C000
+import Seq.B002.C001
 import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B002.C006
@@ -45,7 +51,6 @@ import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C005
 import Seq.B004.C000
-import Seq.B004.C002
 import Seq.B005.C000
 import Seq.B006.C000
 import Seq.B006.C001
@@ -78,7 +83,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -96,21 +100,6 @@ set_option linter.unreachableTactic false
 
 The programs for A034500, there is no canonical definition to state claims against.
 -/
-
-/-! ## A034500.P5222246770465922746
-
-`and(A034499(n+1), A265529(A034499(n+1)))`
--/
-
-namespace A034500.P5222246770465922746
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.land (A034499 (n + 1)) (A265529 (A034499 (n + 1)).toNat)
-
-end
-
-end A034500.P5222246770465922746
 
 /-! ## A034500.P1577402132535164855
 
@@ -802,6 +791,21 @@ end A034508.P5904907869966380170
 The programs for A034509, there is no canonical definition to state claims against.
 -/
 
+/-! ## A034509.P3840732683618722852
+
+`A072088(A034521(n+2))`
+-/
+
+namespace A034509.P3840732683618722852
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A072088 (A034521 (n + 2)).toNat
+
+end
+
+end A034509.P3840732683618722852
+
 /-! ## A034509.P13479779734209555659
 
 `A135551(A017907(n)!²)`
@@ -852,27 +856,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A034510.P11247010932757166792
-
-/-! ## A034510.P4431373613245027409
-
-`∑[A209859(∑[A034520(n+1)])]`
--/
-
-namespace A034510.P4431373613245027409
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A034520 (n + 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A209859 (∑ j ∈ Finset.range (n + 1), f2 j).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A034510.P4431373613245027409
 
 /-! ## A034510.P16901065268925268633
 
@@ -928,6 +911,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A034510.P3875887579214624981
+
+/-! ## A034510.P5834072986235135048
+
+`A160558(A034520(n+1))`
+-/
+
+namespace A034510.P5834072986235135048
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A160558 (A034520 (n + 1)).toNat
+
+end
+
+end A034510.P5834072986235135048
 
 /-!
 # A034511: Multiplicity of highest weight (or singular) vectors associated with character chi_123 of Monster module.
@@ -1050,20 +1048,20 @@ end
 
 end A034512.P5970086981484270427
 
-/-! ## A034512.P4960786606987492046
+/-! ## A034512.P9062228079172445669
 
-`A122357(A034516(n+1))`
+`A251631(A034516(n+1))`
 -/
 
-namespace A034512.P4960786606987492046
+namespace A034512.P9062228079172445669
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A122357 (A034516 (n + 1)).toNat
+  A251631 (A034516 (n + 1)).toNat
 
 end
 
-end A034512.P4960786606987492046
+end A034512.P9062228079172445669
 
 /-! ## A034512.P7137050203348503424
 
@@ -1738,20 +1736,20 @@ end
 
 end A034516.P1735347268305972714
 
-/-! ## A034516.P9369710982067505439
+/-! ## A034516.P12984386015973476012
 
-`A122358(A034512(n+1))`
+`A307284(A034512(n+1))`
 -/
 
-namespace A034516.P9369710982067505439
+namespace A034516.P12984386015973476012
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A122358 (A034512 (n + 1)).toNat
+  A307284 (A034512 (n + 1)).toNat
 
 end
 
-end A034516.P9369710982067505439
+end A034516.P12984386015973476012
 
 /-! ## A034516.P12897859885296838217
 
@@ -2034,21 +2032,6 @@ end
 
 end A034518.P5698306278938441102
 
-/-! ## A034518.P5782836765843003225
-
-`floor(A218552(n)/A329538(n+1))`
--/
-
-namespace A034518.P5782836765843003225
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(A218552 n : ℚ) / (A329538 (n + 1) : ℚ)⌋
-
-end
-
-end A034518.P5782836765843003225
-
 /-! ## A034518.P2443888771280177211
 
 `round(A036647(n)/A262729(n+1))`
@@ -2078,6 +2061,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A034518.P6043221364029210916
+
+/-! ## A034518.P9993997254784066981
+
+`A174847(A034508(n+1))`
+-/
+
+namespace A034518.P9993997254784066981
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A174847 (A034508 (n + 1)).toNat
+
+end
+
+end A034518.P9993997254784066981
 
 /-!
 # A034519: Multiplicity of highest weight (or singular) vectors associated with character chi_131 of Monster module.
@@ -2145,26 +2143,41 @@ end
 
 end A034519.P10263998694801960489
 
+/-! ## A034519.P8387639449492857258
+
+`A343321(A185264(n+1))`
+-/
+
+namespace A034519.P8387639449492857258
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A343321 (A185264 (n + 1)).toNat
+
+end
+
+end A034519.P8387639449492857258
+
 /-!
 # A034520: Multiplicity of highest weight (or singular) vectors associated with character chi_132 of Monster module.
 
 The programs for A034520, there is no canonical definition to state claims against.
 -/
 
-/-! ## A034520.P12352416947404048386
+/-! ## A034520.P3955160797834746972
 
-`A394331(A034526(n+1))`
+`A384319(A034526(n+1))`
 -/
 
-namespace A034520.P12352416947404048386
+namespace A034520.P3955160797834746972
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A394331 (A034526 (n + 1)).toNat
+  A384319 (A034526 (n + 1)).toNat
 
 end
 
-end A034520.P12352416947404048386
+end A034520.P3955160797834746972
 
 /-! ## A034520.P17885137213601528950
 
@@ -2262,21 +2275,6 @@ end
 
 end A034521.P8375298957994886573
 
-/-! ## A034521.P18349899716236257973
-
-`A356859(A034499(n+1))`
--/
-
-namespace A034521.P18349899716236257973
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A356859 (A034499 (n + 1)).toNat
-
-end
-
-end A034521.P18349899716236257973
-
 /-! ## A034521.P11399517713189834878
 
 `A319916(A034531(n+2))`
@@ -2291,6 +2289,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A034521.P11399517713189834878
+
+/-! ## A034521.P4097067709114527776
+
+`A357316(A034505(n+2))`
+-/
+
+namespace A034521.P4097067709114527776
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A357316 (A034505 (n + 2)).toNat
+
+end
+
+end A034521.P4097067709114527776
 
 /-!
 # A034522: Multiplicity of highest weight (or singular) vectors associated with character chi_134 of Monster module.
@@ -2545,6 +2558,36 @@ end
 
 end A034525.P9906496771098388755
 
+/-! ## A034525.P11729447030647093433
+
+`A131138(A034555(n+1))`
+-/
+
+namespace A034525.P11729447030647093433
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A131138 (A034555 (n + 1)).toNat
+
+end
+
+end A034525.P11729447030647093433
+
+/-! ## A034525.P5099210735891988955
+
+`A092106(A034576(n+2))`
+-/
+
+namespace A034525.P5099210735891988955
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A092106 (A034576 (n + 2)).toNat
+
+end
+
+end A034525.P5099210735891988955
+
 /-!
 # A034526: Multiplicity of highest weight (or singular) vectors associated with character chi_138 of Monster module.
 
@@ -2753,21 +2796,6 @@ end
 
 end A034528.P13535531690125763799
 
-/-! ## A034528.P4475972457317116350
-
-`A182839(A034530(n+2))`
--/
-
-namespace A034528.P4475972457317116350
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A182839 (A034530 (n + 2)).toNat
-
-end
-
-end A034528.P4475972457317116350
-
 /-! ## A034528.P15366613347483029810
 
 `A251631(A034531(n+2))`
@@ -2800,6 +2828,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A034528.P17545146938745728837
+
+/-! ## A034528.P17409721244555941743
+
+`A060967(A060970(A036386(A018117(A060971(n)))))`
+-/
+
+namespace A034528.P17409721244555941743
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A060967 (A060970 (A036386 (A018117 (A060971 n).toNat).toNat).toNat).toNat
+
+end
+
+end A034528.P17409721244555941743
 
 /-!
 # A034529: Multiplicity of highest weight (or singular) vectors associated with character chi_141 of Monster module.
@@ -2891,24 +2934,6 @@ end A034529.P16328008239377294455
 The programs for A034530, there is no canonical definition to state claims against.
 -/
 
-/-! ## A034530.P12344993320770440049
-
-`Δ[A347624(A034518(n+1))]`
--/
-
-namespace A034530.P12344993320770440049
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A347624 (A034518 (n + 1)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A034530.P12344993320770440049
-
 /-! ## A034530.P9420638429114339122
 
 `A277727(A034543(n+2)+1)`
@@ -2968,6 +2993,21 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A034530.P11834020902041264187
+
+/-! ## A034530.P17286924281191738023
+
+`A137579(A326411(n))`
+-/
+
+namespace A034530.P17286924281191738023
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A137579 (A326411 n).toNat
+
+end
+
+end A034530.P17286924281191738023
 
 /-!
 # A034531: Multiplicity of highest weight (or singular) vectors associated with character chi_143 of Monster module.
@@ -3041,6 +3081,21 @@ end
 
 end A034531.P11001657570768649271
 
+/-! ## A034531.P12211239189511920579
+
+`A051344(A283100(n+1))`
+-/
+
+namespace A034531.P12211239189511920579
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A051344 (A283100 (n + 1)).toNat
+
+end
+
+end A034531.P12211239189511920579
+
 /-!
 # A034532: Multiplicity of highest weight (or singular) vectors associated with character chi_144 of Monster module.
 
@@ -3095,21 +3150,6 @@ end
 
 end A034532.P16426509590931146609
 
-/-! ## A034532.P3701729910046576858
-
-`and(A034551(n+1), A111242(n+1))`
--/
-
-namespace A034532.P3701729910046576858
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.land (A034551 (n + 1)) (A111242 (n + 1))
-
-end
-
-end A034532.P3701729910046576858
-
 /-! ## A034532.P23872158151492518
 
 `and(A034551(n+1), A128528(n+1))`
@@ -3124,6 +3164,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A034532.P23872158151492518
+
+/-! ## A034532.P10317058101351120832
+
+`and(A034551(n+1), A173052(n+1))`
+-/
+
+namespace A034532.P10317058101351120832
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A034551 (n + 1)) (A173052 (n + 1))
+
+end
+
+end A034532.P10317058101351120832
 
 /-!
 # A034533: Multiplicity of highest weight (or singular) vectors associated with character chi_145 of Monster module.
@@ -3628,6 +3683,21 @@ end
 
 end A034538.P17413995388384892320
 
+/-! ## A034538.P3349426736165143240
+
+`and(A034540(n+1), A335874(n+1))`
+-/
+
+namespace A034538.P3349426736165143240
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A034540 (n + 1)) (A335874 (n + 1))
+
+end
+
+end A034538.P3349426736165143240
+
 /-!
 # A034539: Multiplicity of highest weight (or singular) vectors associated with character chi_151 of Monster module.
 
@@ -3799,36 +3869,6 @@ end
 
 end A034541.P2406927952466729724
 
-/-! ## A034541.P17115238324183577375
-
-`A091245(A034542(n+1)+2)`
--/
-
-namespace A034541.P17115238324183577375
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A091245 (A034542 (n + 1) + 2).toNat
-
-end
-
-end A034541.P17115238324183577375
-
-/-! ## A034541.P7815366154701327138
-
-`A091246(A034542(n+1)+2)`
--/
-
-namespace A034541.P7815366154701327138
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A091246 (A034542 (n + 1) + 2).toNat
-
-end
-
-end A034541.P7815366154701327138
-
 /-! ## A034541.P16520318990257172238
 
 `∑[A144623(A034581(n+1)²)]`
@@ -3864,6 +3904,36 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A034541.P9266879606863823994
+
+/-! ## A034541.P12705662213690605161
+
+`A103122(A034582(n+1))`
+-/
+
+namespace A034541.P12705662213690605161
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A103122 (A034582 (n + 1)).toNat
+
+end
+
+end A034541.P12705662213690605161
+
+/-! ## A034541.P5650468339097077695
+
+`A111660(A034559(n+1))`
+-/
+
+namespace A034541.P5650468339097077695
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A111660 (A034559 (n + 1)).toNat
+
+end
+
+end A034541.P5650468339097077695
 
 /-!
 # A034542: Multiplicity of highest weight (or singular) vectors associated with character chi_154 of Monster module.
@@ -3938,20 +4008,20 @@ end
 
 end A034542.P15144182217423479097
 
-/-! ## A034542.P14569689938021731154
+/-! ## A034542.P10684608021483817295
 
-`A319514(A034559(n+1))+A266728(A034557(n+1))`
+`A070263(A034548(n+1))`
 -/
 
-namespace A034542.P14569689938021731154
+namespace A034542.P10684608021483817295
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A319514 (A034559 (n + 1)).toNat + A266728 (A034557 (n + 1)).toNat
+  A070263 (A034548 (n + 1)).toNat
 
 end
 
-end A034542.P14569689938021731154
+end A034542.P10684608021483817295
 
 /-!
 # A034543: Multiplicity of highest weight (or singular) vectors associated with character chi_155 of Monster module.
@@ -4133,21 +4203,6 @@ end A034544.P1417887877717012016
 The programs for A034545, there is no canonical definition to state claims against.
 -/
 
-/-! ## A034545.P9855437961319679715
-
-`A153883(A034514(n+2))`
--/
-
-namespace A034545.P9855437961319679715
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A153883 (A034514 (n + 2)).toNat
-
-end
-
-end A034545.P9855437961319679715
-
 /-! ## A034545.P145348298817742005
 
 `lcm(6, ∑[A025459(C(n, 32))])`
@@ -4214,6 +4269,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A034545.P8543081824581762132
+
+/-! ## A034545.P17965875675447336486
+
+`A211317(A034558(n+1))`
+-/
+
+namespace A034545.P17965875675447336486
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A211317 (A034558 (n + 1)).toNat
+
+end
+
+end A034545.P17965875675447336486
 
 /-!
 # A034546: Multiplicity of highest weight (or singular) vectors associated with character chi_158 of Monster module.
@@ -4332,6 +4402,21 @@ end
 
 end A034547.P5958366670149871029
 
+/-! ## A034547.P9835268185356357412
+
+`A116447(A034535(n+2))`
+-/
+
+namespace A034547.P9835268185356357412
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A116447 (A034535 (n + 2)).toNat
+
+end
+
+end A034547.P9835268185356357412
+
 /-! ## A034547.P17187956189838055232
 
 `∑[A125186(A034566(n+1))]`
@@ -4364,21 +4449,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A034547.P3366185996504397607
-
-/-! ## A034547.P7173855879722743874
-
-`and(A034560(n+1), A193415(n+1))`
--/
-
-namespace A034547.P7173855879722743874
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.land (A034560 (n + 1)) (A193415 (n + 1))
-
-end
-
-end A034547.P7173855879722743874
 
 /-!
 # A034548: Multiplicity of highest weight (or singular) vectors associated with character chi_160 of Monster module.
@@ -4616,6 +4686,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A034550.P4569360491086940757
+
+/-! ## A034550.P14845039964386269268
+
+`A070517(A185255(n+1))`
+-/
+
+namespace A034550.P14845039964386269268
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A070517 (A185255 (n + 1)).toNat
+
+end
+
+end A034550.P14845039964386269268
 
 /-!
 # A034551: Multiplicity of highest weight (or singular) vectors associated with character chi_163 of Monster module.
@@ -4881,6 +4966,21 @@ end
 
 end A034554.P7278156952375265006
 
+/-! ## A034554.P4258753683584194427
+
+`A072088(A034562(n+1))`
+-/
+
+namespace A034554.P4258753683584194427
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A072088 (A034562 (n + 1)).toNat
+
+end
+
+end A034554.P4258753683584194427
+
 /-! ## A034554.P10123151460306144097
 
 `A338333(A034479(n+1))`
@@ -4911,6 +5011,21 @@ end
 
 end A034554.P15317923048285471462
 
+/-! ## A034554.P14657709590073178352
+
+`and(A034562(n+1), A118165(n))`
+-/
+
+namespace A034554.P14657709590073178352
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A034562 (n + 1)) (A118165 n)
+
+end
+
+end A034554.P14657709590073178352
+
 /-!
 # A034555: Multiplicity of highest weight (or singular) vectors associated with character chi_167 of Monster module.
 
@@ -4931,21 +5046,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A034555.P5054923860611282183
-
-/-! ## A034555.P2807758241156754534
-
-`A122331(A034564(n+1))`
--/
-
-namespace A034555.P2807758241156754534
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A122331 (A034564 (n + 1)).toNat
-
-end
-
-end A034555.P2807758241156754534
 
 /-! ## A034555.P2293883251306617047
 
@@ -4977,20 +5077,35 @@ end
 
 end A034555.P9145870233611515167
 
-/-! ## A034555.P4776859819806340252
+/-! ## A034555.P3429559038117483027
 
-`and(A034564(n+1), A091082(n+1))`
+`and(A034564(n+1), A095742(n+1))`
 -/
 
-namespace A034555.P4776859819806340252
+namespace A034555.P3429559038117483027
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.land (A034564 (n + 1)) (A091082 (n + 1))
+  Int.land (A034564 (n + 1)) (A095742 (n + 1))
 
 end
 
-end A034555.P4776859819806340252
+end A034555.P3429559038117483027
+
+/-! ## A034555.P5138301052725964514
+
+`and(A034564(n+1), A162828(n+1))`
+-/
+
+namespace A034555.P5138301052725964514
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A034564 (n + 1)) (A162828 (n + 1))
+
+end
+
+end A034555.P5138301052725964514
 
 /-!
 # A034556: Multiplicity of highest weight (or singular) vectors associated with character chi_168 of Monster module.
@@ -5200,21 +5315,6 @@ end
 
 end A034558.P1311183328742279170
 
-/-! ## A034558.P9531231693623385020
-
-`A266728(A034545(n+1))`
--/
-
-namespace A034558.P9531231693623385020
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A266728 (A034545 (n + 1)).toNat
-
-end
-
-end A034558.P9531231693623385020
-
 /-! ## A034558.P14234854652544803793
 
 `A282629(n+4)%A365543(A034574(n+1))`
@@ -5266,21 +5366,6 @@ end
 
 end A034559.P11294848839023203196
 
-/-! ## A034559.P15337092164694348053
-
-`A122312(A034557(n+1))+A034532(n+1)`
--/
-
-namespace A034559.P15337092164694348053
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A122312 (A034557 (n + 1)).toNat + A034532 (n + 1)
-
-end
-
-end A034559.P15337092164694348053
-
 /-! ## A034559.P11267873082328514223
 
 `A034560(n+1)-A005136(A034535(n+1))`
@@ -5310,6 +5395,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A034559.P10881815434114717500
+
+/-! ## A034559.P2228809154102656851
+
+`A095274(A034548(n+1))`
+-/
+
+namespace A034559.P2228809154102656851
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A095274 (A034548 (n + 1)).toNat
+
+end
+
+end A034559.P2228809154102656851
 
 /-!
 # A034560: Multiplicity of highest weight (or singular) vectors associated with character chi_172 of Monster module.
@@ -5386,20 +5486,20 @@ end
 
 end A034560.P2312285348730902722
 
-/-! ## A034560.P5821807955120366925
+/-! ## A034560.P17698084643445930418
 
-`A091245(A034576(n+1))`
+`A097089(A034559(n+1))`
 -/
 
-namespace A034560.P5821807955120366925
+namespace A034560.P17698084643445930418
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A091245 (A034576 (n + 1)).toNat
+  A097089 (A034559 (n + 1)).toNat
 
 end
 
-end A034560.P5821807955120366925
+end A034560.P17698084643445930418
 
 /-!
 # A034561: Multiplicity of highest weight (or singular) vectors associated with character chi_173 of Monster module.
@@ -5587,20 +5687,20 @@ end
 
 end A034564.P10303436996118010188
 
-/-! ## A034564.P548362768473243256
+/-! ## A034564.P350410565636182536
 
-`A122332(A034555(n+1))`
+`A380408(A034555(n+1))`
 -/
 
-namespace A034564.P548362768473243256
+namespace A034564.P350410565636182536
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A122332 (A034555 (n + 1)).toNat
+  A380408 (A034555 (n + 1)).toNat
 
 end
 
-end A034564.P548362768473243256
+end A034564.P350410565636182536
 
 /-! ## A034564.P680315536822290558
 
@@ -5671,21 +5771,6 @@ end
 
 end A034565.P11154811212130815819
 
-/-! ## A034565.P11881419819276292765
-
-`A319611(A034532(n+2))`
--/
-
-namespace A034565.P11881419819276292765
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A319611 (A034532 (n + 2)).toNat
-
-end
-
-end A034565.P11881419819276292765
-
 /-! ## A034565.P12462266182128957231
 
 `A282530(2^A017909(n))`
@@ -5733,6 +5818,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A034565.P3148167959758595365
+
+/-! ## A034565.P17385256982055093050
+
+`A005137(A034537(n+1))`
+-/
+
+namespace A034565.P17385256982055093050
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A005137 (A034537 (n + 1)).toNat
+
+end
+
+end A034565.P17385256982055093050
 
 /-!
 # A034566: Multiplicity of highest weight (or singular) vectors associated with character chi_178 of Monster module.
@@ -5785,35 +5885,35 @@ end
 
 end A034566.P12929853173957307099
 
-/-! ## A034566.P17554728857893193369
+/-! ## A034566.P9235404680061422058
 
-`A089858(A034580(n+1))`
+`A103122(A034548(n+1))`
 -/
 
-namespace A034566.P17554728857893193369
+namespace A034566.P9235404680061422058
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A089858 (A034580 (n + 1)).toNat
+  A103122 (A034548 (n + 1)).toNat
 
 end
 
-end A034566.P17554728857893193369
+end A034566.P9235404680061422058
 
-/-! ## A034566.P3735785380056246042
+/-! ## A034566.P12247942939467312475
 
-`A089860(A034581(n+1))`
+`A116575(A034532(n+1))`
 -/
 
-namespace A034566.P3735785380056246042
+namespace A034566.P12247942939467312475
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A089860 (A034581 (n + 1)).toNat
+  A116575 (A034532 (n + 1)).toNat
 
 end
 
-end A034566.P3735785380056246042
+end A034566.P12247942939467312475
 
 /-!
 # A034567: Multiplicity of highest weight (or singular) vectors associated with character chi_179 of Monster module.
@@ -5965,20 +6065,20 @@ end
 
 end A034568.P3853539571093755366
 
-/-! ## A034568.P10500384248649106787
+/-! ## A034568.P9161005630843475871
 
-`A091245(A034542(n+1)+1)`
+`and(A034574(n+1), A185264(n))`
 -/
 
-namespace A034568.P10500384248649106787
+namespace A034568.P9161005630843475871
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A091245 (A034542 (n + 1) + 1).toNat
+  Int.land (A034574 (n + 1)) (A185264 n)
 
 end
 
-end A034568.P10500384248649106787
+end A034568.P9161005630843475871
 
 /-!
 # A034569: Multiplicity of highest weight (or singular) vectors associated with character chi_181 of Monster module.
@@ -6070,36 +6170,6 @@ end A034569.P18122271555616480142
 The programs for A034570, there is no canonical definition to state claims against.
 -/
 
-/-! ## A034570.P5493696520856697061
-
-`A265560(A034554(n+1))`
--/
-
-namespace A034570.P5493696520856697061
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A265560 (A034554 (n + 1)).toNat
-
-end
-
-end A034570.P5493696520856697061
-
-/-! ## A034570.P7946056769764552448
-
-`A099379(or(n%2, A185238(n)))`
--/
-
-namespace A034570.P7946056769764552448
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A099379 (Int.lor ((n % 2 : ℕ) : ℤ) (A185238 n)).toNat
-
-end
-
-end A034570.P7946056769764552448
-
 /-! ## A034570.P16159581190275774553
 
 `A185283(∑[∑[A034562(n+1)²]])`
@@ -6150,6 +6220,36 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A034570.P7300146214244577130
+
+/-! ## A034570.P6614382326623568191
+
+`A106451(A034562(n+1))`
+-/
+
+namespace A034570.P6614382326623568191
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A106451 (A034562 (n + 1)).toNat
+
+end
+
+end A034570.P6614382326623568191
+
+/-! ## A034570.P11418065692004726654
+
+`A168068(A034561(n+1))`
+-/
+
+namespace A034570.P11418065692004726654
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A168068 (A034561 (n + 1)).toNat
+
+end
+
+end A034570.P11418065692004726654
 
 /-!
 # A034571: Multiplicity of highest weight (or singular) vectors associated with character chi_183 of Monster module.
@@ -6205,21 +6305,6 @@ end
 
 end A034571.P16369020007771147237
 
-/-! ## A034571.P14003879793094617463
-
-`A034580(n+1)-A231923(A034573(n+1))`
--/
-
-namespace A034571.P14003879793094617463
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A034580 (n + 1) - A231923 (A034573 (n + 1)).toNat
-
-end
-
-end A034571.P14003879793094617463
-
 /-! ## A034571.P7807247562614801363
 
 `A153112(A034541(n+1))+A131209(A034557(n+1))`
@@ -6234,6 +6319,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A034571.P7807247562614801363
+
+/-! ## A034571.P7671399170441392277
+
+`A285007(A322058(n))`
+-/
+
+namespace A034571.P7671399170441392277
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A285007 (A322058 n).toNat
+
+end
+
+end A034571.P7671399170441392277
 
 /-!
 # A034572: Multiplicity of highest weight (or singular) vectors associated with character chi_184 of Monster module.
@@ -6328,36 +6428,6 @@ end A034572.P15470287445070208212
 The programs for A034573, there is no canonical definition to state claims against.
 -/
 
-/-! ## A034573.P11416748309215533106
-
-`A265560(A034554(n+1)+2)-2`
--/
-
-namespace A034573.P11416748309215533106
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A265560 (A034554 (n + 1) + 2).toNat - 2
-
-end
-
-end A034573.P11416748309215533106
-
-/-! ## A034573.P2090291319799134878
-
-`A265560(A034562(n+1)+2)-2`
--/
-
-namespace A034573.P2090291319799134878
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A265560 (A034562 (n + 1) + 2).toNat - 2
-
-end
-
-end A034573.P2090291319799134878
-
 /-! ## A034573.P13650555157102844220
 
 `(2*(n+4))%A311385(A185238(n))`
@@ -6406,6 +6476,36 @@ end
 
 end A034573.P7648468910036395194
 
+/-! ## A034573.P4898461410729949470
+
+`A097089(A185238(n))`
+-/
+
+namespace A034573.P4898461410729949470
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A097089 (A185238 n).toNat
+
+end
+
+end A034573.P4898461410729949470
+
+/-! ## A034573.P17024809637173230864
+
+`A039663(A034578(n+1))`
+-/
+
+namespace A034573.P17024809637173230864
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A039663 (A034578 (n + 1)).toNat
+
+end
+
+end A034573.P17024809637173230864
+
 /-!
 # A034574: Multiplicity of highest weight (or singular) vectors associated with character chi_186 of Monster module.
 
@@ -6448,21 +6548,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A034574.P1361279473422966814
-
-/-! ## A034574.P12625872933471829485
-
-`A305820(A034571(n+1))`
--/
-
-namespace A034574.P12625872933471829485
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A305820 (A034571 (n + 1)).toNat
-
-end
-
-end A034574.P12625872933471829485
 
 /-! ## A034574.P11898542516087806050
 
@@ -6672,24 +6757,6 @@ end
 
 end A034577.P14743928870384032776
 
-/-! ## A034577.P6401823870473087714
-
-`A172310(A034502(n+1))%∑[xor(n, n+2)]`
--/
-
-namespace A034577.P6401823870473087714
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.xor n (n + 2)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A172310 (A034502 (n + 1)).toNat) ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ)
-
-end
-
-end A034577.P6401823870473087714
-
 /-! ## A034577.P12345059800158112859
 
 `A055998(∑[A305615(A034551(n+1))])`
@@ -6708,21 +6775,6 @@ end
 
 end A034577.P12345059800158112859
 
-/-! ## A034577.P17835606694832496837
-
-`A172310(A034502(n+1))%A046974(n)`
--/
-
-namespace A034577.P17835606694832496837
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A172310 (A034502 (n + 1)).toNat) (A046974 n)
-
-end
-
-end A034577.P17835606694832496837
-
 /-! ## A034577.P15354299581842869463
 
 `A140203(A034559(n+1))`
@@ -6737,6 +6789,36 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A034577.P15354299581842869463
+
+/-! ## A034577.P10119152970739823141
+
+`A324780(A034532(n+1))`
+-/
+
+namespace A034577.P10119152970739823141
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A324780 (A034532 (n + 1)).toNat
+
+end
+
+end A034577.P10119152970739823141
+
+/-! ## A034577.P4252643215459476508
+
+`A325101(A034551(n+1))`
+-/
+
+namespace A034577.P4252643215459476508
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A325101 (A034551 (n + 1)).toNat
+
+end
+
+end A034577.P4252643215459476508
 
 /-!
 # A034578: Multiplicity of highest weight (or singular) vectors associated with character chi_190 of Monster module.
@@ -6847,21 +6929,6 @@ end
 
 end A034579.P1944262973158013750
 
-/-! ## A034579.P7823220902968696965
-
-`A305820(A034535(n+2))`
--/
-
-namespace A034579.P7823220902968696965
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A305820 (A034535 (n + 2)).toNat
-
-end
-
-end A034579.P7823220902968696965
-
 /-! ## A034579.P7929056109695258970
 
 `A259361(A034566(n+1)²)`
@@ -6891,6 +6958,36 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A034579.P9046844921611527902
+
+/-! ## A034579.P13967597319937816611
+
+`A055570(A034571(n+1))`
+-/
+
+namespace A034579.P13967597319937816611
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A055570 (A034571 (n + 1)).toNat
+
+end
+
+end A034579.P13967597319937816611
+
+/-! ## A034579.P480769269307573770
+
+`A072088(A034581(n+1))`
+-/
+
+namespace A034579.P480769269307573770
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A072088 (A034581 (n + 1)).toNat
+
+end
+
+end A034579.P480769269307573770
 
 /-!
 # A034580: Multiplicity of highest weight (or singular) vectors associated with character chi_192 of Monster module.
@@ -6979,21 +7076,6 @@ end A034580.P1646038549501051916
 The programs for A034581, there is no canonical definition to state claims against.
 -/
 
-/-! ## A034581.P4106949530851187553
-
-`A123493(A034579(n+1))`
--/
-
-namespace A034581.P4106949530851187553
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A123493 (A034579 (n + 1)).toNat
-
-end
-
-end A034581.P4106949530851187553
-
 /-! ## A034581.P7455211201930674587
 
 `A283303(A314992(C(n, 32)))`
@@ -7063,21 +7145,6 @@ end
 
 end A034582.P9021755211273420982
 
-/-! ## A034582.P3924412509718429031
-
-`A123717(A034559(n+1))`
--/
-
-namespace A034582.P3924412509718429031
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A123717 (A034559 (n + 1)).toNat
-
-end
-
-end A034582.P3924412509718429031
-
 /-! ## A034582.P10456484017376986929
 
 `A140281(A034551(n+1))`
@@ -7092,6 +7159,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A034582.P10456484017376986929
+
+/-! ## A034582.P17169448693012385209
+
+`A335372(A034548(n+1))`
+-/
+
+namespace A034582.P17169448693012385209
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A335372 (A034548 (n + 1)).toNat
+
+end
+
+end A034582.P17169448693012385209
 
 /-!
 # A034583: Dimension of an irreducible R-module for Clifford algebra Cl_n.
@@ -7385,6 +7467,29 @@ def P2643315041648743890.Spec : Prop :=
 theorem P2643315041648743890.correct : P2643315041648743890.Spec := by
   intro n
   simp only [A034584]
+
+end A034584
+
+/-! ## A034584.P6318502382984449473
+
+`floor((n+1)/2+(-1)^floor(n/4)*((n+1)%4+3*n%4-5)/8)`
+-/
+
+namespace A034584.P6318502382984449473
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ⌊(n + 1 : ℚ) / 2 + (-1 : ℚ) ^ (⌊(n : ℚ) / 4⌋ : ℤ) * ((((n + 1) % 4 + 3 * (n % 4) : ℕ) : ℤ) - 5 : ℚ) / 8⌋
+
+end
+
+end A034584.P6318502382984449473
+
+namespace A034584
+
+/-- `floor((n+1)/2+(-1)^floor(n/4)*((n+1)%4+3*n%4-5)/8)` -/
+def P6318502382984449473.Spec : Prop :=
+  ∀ n, P6318502382984449473.a n = A034584 n
 
 end A034584
 

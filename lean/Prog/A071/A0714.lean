@@ -25,15 +25,17 @@ import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C027
+import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
-import Seq.B000.C034
+import Seq.B000.C035
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
+import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C048
@@ -103,7 +105,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged_references
@@ -724,6 +725,32 @@ namespace A071403
 /-- `filter[A079947(n+1), A378901(#)]` -/
 def P3138263614156746548.Spec : Prop :=
   ∀ n, P3138263614156746548.a n = A071403 (n + 1)
+
+end A071403
+
+/-! ## A071403.P14932159578337238018
+
+`filter[A133622(n+1), A378901(#)]`
+-/
+
+namespace A071403.P14932159578337238018
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A133622 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => A378901 (f1 j).toNat = 1) n)
+
+end
+
+end A071403.P14932159578337238018
+
+namespace A071403
+
+/-- `filter[A133622(n+1), A378901(#)]` -/
+def P14932159578337238018.Spec : Prop :=
+  ∀ n, P14932159578337238018.a n = A071403 (n + 1)
 
 end A071403
 
@@ -1652,30 +1679,26 @@ def P6512538403356134120.Spec : Prop :=
 
 end A071408
 
-/-! ## A071408.P7310463840883162585
+/-! ## A071408.P9871066384579026584
 
-`A032765(n+1)-1`
+`2*A130518(n+1)+n`
 -/
 
-namespace A071408.P7310463840883162585
+namespace A071408.P9871066384579026584
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A032765 (n + 1) - 1
+  2 * A130518 (n + 1) + (n : ℤ)
 
 end
 
-end A071408.P7310463840883162585
+end A071408.P9871066384579026584
 
 namespace A071408
 
-/-- `A032765(n+1)-1` -/
-def P7310463840883162585.Spec : Prop :=
-  ∀ n, P7310463840883162585.a n = A071408 (n + 1)
-
-/-- Found by the tactic `floor_residues_references`. -/
-theorem P7310463840883162585.correct : P7310463840883162585.Spec := by
-  sequence_tactic Tactics.floor_residues_references [A071408] [A071408.P7310463840883162585.a, A071408.P8896339472637545559.a] [A032765, A032765.P11160371011652700691.a]
+/-- `2*A130518(n+1)+n` -/
+def P9871066384579026584.Spec : Prop :=
+  ∀ n, P9871066384579026584.a n = A071408 (n + 1)
 
 end A071408
 
@@ -1703,7 +1726,7 @@ end A071409.P2479825830594385305
 /-!
 # A071411: "Sum of n first primes" minus "sum of first n nonprimes".
 
-The programs for A071411, the canonical program `A071411.P1894007710603126055` is in `Seq.B004.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A071411 has offset 1).
+The programs for A071411, the canonical program `A071411.P1894007710603126055` is in `Seq.B004.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A071411 has offset 1).
 
 The definition of A071411 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A051349, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -1712,7 +1735,7 @@ The definition of A071411 is `conditional`: the Lean definition is an OEIS formu
 
 `A007504(n+1)-A051349(n+1)`
 
-The canonical program, it is in `Seq.B004.C001`.
+The canonical program, it is in `Seq.B004.C000`.
 -/
 
 namespace A071411
@@ -5239,21 +5262,6 @@ end
 
 end A071429.P3783232690464803129
 
-/-! ## A071429.P3000521010086009615
-
-`A179759(A000045(n)+55)`
--/
-
-namespace A071429.P3000521010086009615
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A179759 (A000045 n + 55).toNat
-
-end
-
-end A071429.P3000521010086009615
-
 /-! ## A071429.P3373343988604810720
 
 `A057536(C(A057560(n+1), A057554(3*n+2)))`
@@ -5268,21 +5276,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A071429.P3373343988604810720
-
-/-! ## A071429.P6095723170561210515
-
-`A028422(n+1)+and(1, A058952(3*n+4))`
--/
-
-namespace A071429.P6095723170561210515
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A028422 (n + 1) + Int.land 1 (A058952 (3 * n + 4))
-
-end
-
-end A071429.P6095723170561210515
 
 /-!
 # A071430: Sprague-Grundy values for octal game .16.
@@ -5421,21 +5414,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A071432.P9962005813496949510
-
-/-! ## A071432.P13755094185020964647
-
-`A341259(A073149(n+1))`
--/
-
-namespace A071432.P13755094185020964647
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A341259 (A073149 (n + 1)).toNat
-
-end
-
-end A071432.P13755094185020964647
 
 /-!
 # A071433: Sprague-Grundy values for octal game .37.
@@ -5590,24 +5568,6 @@ end
 
 end A071444.P13023726740414471996
 
-/-! ## A071444.P18106259075680392270
-
-`A278182(A036788(n+1)%Δ[A060109(n)])`
--/
-
-namespace A071444.P18106259075680392270
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A060109 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A278182 (Int.tmod (A036788 (n + 1)) (f1 (n + 1) - f1 n)).toNat
-
-end
-
-end A071444.P18106259075680392270
-
 /-!
 # A071445: Sprague-Grundy values for octal game .1107.
 
@@ -5751,21 +5711,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A071450.P14774801235673584920
-
-/-! ## A071450.P10491666608273738792
-
-`A352515(A379504(n+2)+A304179(n+1))`
--/
-
-namespace A071450.P10491666608273738792
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A352515 (A379504 (n + 2) + A304179 (n + 1)).toNat
-
-end
-
-end A071450.P10491666608273738792
 
 /-! ## A071450.P3002979807873712769
 
@@ -6022,21 +5967,6 @@ end
 
 end A071460.P17797038572490226214
 
-/-! ## A071460.P2048567223509690250
-
-`A179765(A007875(n+2)+A000073(n))`
--/
-
-namespace A071460.P2048567223509690250
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A179765 (A007875 (n + 2) + A000073 n).toNat
-
-end
-
-end A071460.P2048567223509690250
-
 /-!
 # A071461: Sprague-Grundy values for octal games .124 and .1241.
 
@@ -6244,21 +6174,6 @@ end
 
 end A071462.P13276632461741689041
 
-/-! ## A071462.P150911899699172694
-
-`xor(A071466(n+1)%A102306(n+1), A000035(n))`
--/
-
-namespace A071462.P150911899699172694
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.xor (Int.tmod (A071466 (n + 1)) (A102306 (n + 1))) (A000035 n)
-
-end
-
-end A071462.P150911899699172694
-
 /-!
 # A071464: Sprague-Grundy values for octal games .127 and .1271.
 
@@ -6300,42 +6215,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A071465.P412592802611101680
-
-/-!
-# A071466: Sprague-Grundy values for octal game .135.
-
-The programs for A071466, there is no canonical definition to state claims against.
--/
-
-/-! ## A071466.P17085914835594099774
-
-`xor(A071462(n+1)%A102306(n+1), A000035(n))`
--/
-
-namespace A071466.P17085914835594099774
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.xor (Int.tmod (A071462 (n + 1)) (A102306 (n + 1))) (A000035 n)
-
-end
-
-end A071466.P17085914835594099774
-
-/-! ## A071466.P17113185713039299491
-
-`xor(A071462(n+1)%A297570(n), A000035(n))`
--/
-
-namespace A071466.P17113185713039299491
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.xor (Int.tmod (A071462 (n + 1)) (A297570 n)) (A000035 n)
-
-end
-
-end A071466.P17113185713039299491
 
 /-!
 # A071467: Sprague-Grundy values for octal game .136.
@@ -6867,4 +6746,19 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A071496.P15846690984340681499
+
+/-! ## A071496.P11630487361375896115
+
+`and(A071502(n+1), A335067(n+1))`
+-/
+
+namespace A071496.P11630487361375896115
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A071502 (n + 1)) (A335067 (n + 1))
+
+end
+
+end A071496.P11630487361375896115
 

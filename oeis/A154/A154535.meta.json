@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that n^16+(n+1)^16 is a prime.",
+  "description": "Numbers k such that k^16 + (k+1)^16 is prime.",
   "id": "A154535",
   "mentions": [],
   "tags": [

@@ -2,13 +2,20 @@
   "description": "Integers 0..n then 0..n then 0..n+1 then 0..n+1 etc.",
   "id": "A055087",
   "mentions": [
+    "A000196",
+    "A000267",
     "A002262",
+    "A028391",
     "A073189",
+    "A122197",
     "A160271",
-    "A199474"
+    "A199474",
+    "A206224",
+    "A322832"
   ],
   "tags": [
     "easy",
+    "formulas",
     "nonn",
     "tabf"
   ],

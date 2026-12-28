@@ -5,21 +5,17 @@ import Seq.B000.C002
 import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C008
-import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
-import Seq.B000.C013
+import Seq.B000.C015
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
-import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C029
 import Seq.B000.C030
-import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
-import Seq.B000.C034
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
@@ -27,10 +23,10 @@ import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
-import Seq.B000.C052
 import Seq.B000.C053
 import Seq.B001.C001
 import Seq.B001.C002
+import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C008
 import Seq.B001.C014
@@ -38,16 +34,14 @@ import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C003
 import Seq.B002.C005
-import Seq.B002.C006
 import Seq.B003.C000
 import Seq.B003.C002
-import Seq.B003.C003
 import Seq.B003.C004
 import Seq.B004.C000
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B006.C000
-import Seq.B007.C000
+import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B009.C000
 import Seq.B010.C000
@@ -99,20 +93,35 @@ end
 
 end A146600.P10934795496450354534
 
-/-! ## A146600.P10197882962077882051
+/-! ## A146600.P6823563282936246357
 
-`A347644(A036421(n+1))`
+`A167662(A146861(n+1))`
 -/
 
-namespace A146600.P10197882962077882051
+namespace A146600.P6823563282936246357
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A347644 (A036421 (n + 1)).toNat
+  A167662 (A146861 (n + 1)).toNat
 
 end
 
-end A146600.P10197882962077882051
+end A146600.P6823563282936246357
+
+/-! ## A146600.P2313168289185704642
+
+`A210524(A146616(n+1))`
+-/
+
+namespace A146600.P2313168289185704642
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A210524 (A146616 (n + 1)).toNat
+
+end
+
+end A146600.P2313168289185704642
 
 /-! ## A146600.P16124865095428784232
 
@@ -129,35 +138,20 @@ end
 
 end A146600.P16124865095428784232
 
-/-! ## A146600.P1672855329609783295
+/-! ## A146600.P11900405363119300120
 
-`A239526(A398730(n+1))`
+`A330774(A147137(n+1))`
 -/
 
-namespace A146600.P1672855329609783295
+namespace A146600.P11900405363119300120
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A239526 (A398730 (n + 1)).toNat
+  A330774 (A147137 (n + 1)).toNat
 
 end
 
-end A146600.P1672855329609783295
-
-/-! ## A146600.P5064750545305419388
-
-`A122651(A342513(A003238(A342499(A325325(n+1)))))`
--/
-
-namespace A146600.P5064750545305419388
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A122651 (A342513 (A003238 (A342499 (A325325 (n + 1)).toNat).toNat).toNat).toNat
-
-end
-
-end A146600.P5064750545305419388
+end A146600.P11900405363119300120
 
 /-!
 # A146602: Number of n X n binary arrays with all ones connected only in a 1000-1111-0001 pattern in any orientation.
@@ -185,24 +179,6 @@ end A146602.P12049564606948872795
 
 The programs for A146604, there is no canonical definition to state claims against.
 -/
-
-/-! ## A146604.P10472120769069760494
-
-`A146602(∑[A059841(n)]-A091247(3*n))`
--/
-
-namespace A146604.P10472120769069760494
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A059841 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A146602 (∑ j ∈ Finset.range (n + 1), f1 j - A091247 (3 * n)).toNat
-
-end
-
-end A146604.P10472120769069760494
 
 /-! ## A146604.P15338036338768198329
 
@@ -240,35 +216,20 @@ end A146604.P12648465679242511277
 The programs for A146605, there is no canonical definition to state claims against.
 -/
 
-/-! ## A146605.P13014528714818120560
+/-! ## A146605.P12250265125205436983
 
-`A146607(2*(n+2))`
+`A146607(2*n+3)`
 -/
 
-namespace A146605.P13014528714818120560
+namespace A146605.P12250265125205436983
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A146607 (2 * (n + 2))
+  A146607 (2 * n + 3)
 
 end
 
-end A146605.P13014528714818120560
-
-/-! ## A146605.P2414673284709075247
-
-`A347732(A006981(n))`
--/
-
-namespace A146605.P2414673284709075247
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A347732 (A006981 n).toNat
-
-end
-
-end A146605.P2414673284709075247
+end A146605.P12250265125205436983
 
 /-! ## A146605.P7253516077127690879
 
@@ -336,20 +297,35 @@ end
 
 end A146606.P1892931576310959212
 
-/-! ## A146606.P9736609879105753714
+/-! ## A146606.P6947013769223022897
 
-`A298534(A147335(n+2))`
+`A359077(A147464(n+1))`
 -/
 
-namespace A146606.P9736609879105753714
+namespace A146606.P6947013769223022897
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A298534 (A147335 (n + 2)).toNat
+  A359077 (A147464 (n + 1)).toNat
 
 end
 
-end A146606.P9736609879105753714
+end A146606.P6947013769223022897
+
+/-! ## A146606.P9738711927438912829
+
+`A147380(A382083(n+1))`
+-/
+
+namespace A146606.P9738711927438912829
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A147380 (A382083 (n + 1)).toNat
+
+end
+
+end A146606.P9738711927438912829
 
 /-!
 # A146607: Number of n X n binary arrays symmetric about the diagonal and under 90 degree rotation with all ones connected only in a 1000-1111-0001 pattern in any orientation.
@@ -372,6 +348,21 @@ end
 
 end A146607.P8555975077537152527
 
+/-! ## A146607.P15064369416230813486
+
+`A130499(A147167(n+1))`
+-/
+
+namespace A146607.P15064369416230813486
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A130499 (A147167 (n + 1)).toNat
+
+end
+
+end A146607.P15064369416230813486
+
 /-! ## A146607.P15956223112955121155
 
 `A347179(A147190(n+1))`
@@ -386,21 +377,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A146607.P15956223112955121155
-
-/-! ## A146607.P9942480164152639105
-
-`or(n%A194982(A147449(n+1)), A147433(n+1))`
--/
-
-namespace A146607.P9942480164152639105
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (Int.tmod (n : ℤ) (A194982 (A147449 (n + 1)).toNat)) (A147433 (n + 1))
-
-end
-
-end A146607.P9942480164152639105
 
 /-! ## A146607.P10122139022356506734
 
@@ -453,56 +429,26 @@ end
 
 end A146608.P8281829428771627944
 
-/-! ## A146608.P10103532770995835893
-
-`A147158(n+3)+A290966(3*(n+1))%A146606(n+1)`
--/
-
-namespace A146608.P10103532770995835893
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A147158 (n + 3) + Int.tmod (A290966 (3 * (n + 1))) (A146606 (n + 1))
-
-end
-
-end A146608.P10103532770995835893
-
-/-! ## A146608.P7180345055836413707
-
-`A147158(n+3)+A002769(3*n+4)%A146606(n+1)`
--/
-
-namespace A146608.P7180345055836413707
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A147158 (n + 3) + Int.tmod (A002769 (3 * n + 4)) (A146606 (n + 1))
-
-end
-
-end A146608.P7180345055836413707
-
 /-!
 # A146610: Number of n X n binary arrays with all ones connected only in a 1000-1111-0110 pattern in any orientation.
 
 The programs for A146610, there is no canonical definition to state claims against.
 -/
 
-/-! ## A146610.P4219219765706073234
+/-! ## A146610.P3483299691073243307
 
-`A146612(2*(n+2))`
+`A146612(2*n+3)`
 -/
 
-namespace A146610.P4219219765706073234
+namespace A146610.P3483299691073243307
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A146612 (2 * (n + 2))
+  A146612 (2 * n + 3)
 
 end
 
-end A146610.P4219219765706073234
+end A146610.P3483299691073243307
 
 /-!
 # A146611: Number of n X n binary arrays symmetric under horizontal reflection with all ones connected only in a 1000-1111-0110 pattern in any orientation.
@@ -546,20 +492,80 @@ end A146611.P752188954703981959
 The programs for A146612, there is no canonical definition to state claims against.
 -/
 
-/-! ## A146612.P3656290145200088046
+/-! ## A146612.P11348950919276056806
 
-`A146841(A070939(2^n))`
+`A146644(A077168(n))`
 -/
 
-namespace A146612.P3656290145200088046
+namespace A146612.P11348950919276056806
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A146841 (A070939 (2 ^ n)).toNat
+  A146644 (A077168 n).toNat
 
 end
 
-end A146612.P3656290145200088046
+end A146612.P11348950919276056806
+
+/-! ## A146612.P5073985729318776167
+
+`A146841(A055646(n+1))`
+-/
+
+namespace A146612.P5073985729318776167
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A146841 (A055646 (n + 1)).toNat
+
+end
+
+end A146612.P5073985729318776167
+
+/-! ## A146612.P12417009289907178895
+
+`A059806(A146644(n+1))`
+-/
+
+namespace A146612.P12417009289907178895
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A059806 (A146644 (n + 1)).toNat
+
+end
+
+end A146612.P12417009289907178895
+
+/-! ## A146612.P7532033279248924814
+
+`A060653(A146841(n+1))`
+-/
+
+namespace A146612.P7532033279248924814
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A060653 (A146841 (n + 1)).toNat
+
+end
+
+end A146612.P7532033279248924814
+
+/-! ## A146612.P17429680146951797645
+
+`A147180(A065673(n+1))`
+-/
+
+namespace A146612.P17429680146951797645
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A147180 (A065673 (n + 1)).toNat
+
+end
+
+end A146612.P17429680146951797645
 
 /-!
 # A146613: Number of n X n binary arrays symmetric about main diagonal with all ones connected only in a 1000-1111-0110 pattern in any orientation.
@@ -588,41 +594,56 @@ end A146613.P13109288344010064740
 The programs for A146614, there is no canonical definition to state claims against.
 -/
 
-/-! ## A146614.P564884124445812917
+/-! ## A146614.P1229794068425990671
 
-`A146734(n+1)+xor(A147182(n+1), A147220(n+1))`
+`A146670(A043317(n+1))`
 -/
 
-namespace A146614.P564884124445812917
+namespace A146614.P1229794068425990671
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A146734 (n + 1) + Int.xor (A147182 (n + 1)) (A147220 (n + 1))
+  A146670 (A043317 (n + 1)).toNat
 
 end
 
-end A146614.P564884124445812917
+end A146614.P1229794068425990671
+
+/-! ## A146614.P6123113704136328861
+
+`A097449(A146670(n+1))`
+-/
+
+namespace A146614.P6123113704136328861
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A097449 (A146670 (n + 1)).toNat
+
+end
+
+end A146614.P6123113704136328861
+
+/-! ## A146614.P5457167651543241106
+
+`A117924(A146803(n+1))`
+-/
+
+namespace A146614.P5457167651543241106
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A117924 (A146803 (n + 1)).toNat
+
+end
+
+end A146614.P5457167651543241106
 
 /-!
 # A146615: Number of n X n binary arrays symmetric about the diagonal and under 90 degree rotation with all ones connected only in a 1000-1111-0110 pattern in any orientation.
 
 The programs for A146615, there is no canonical definition to state claims against.
 -/
-
-/-! ## A146615.P7655435916941034119
-
-`A146703(n+1)+A117923(A147502(n+1))-A147502(n+1)`
--/
-
-namespace A146615.P7655435916941034119
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A146703 (n + 1) + A117923 (A147502 (n + 1)).toNat - A147502 (n + 1)
-
-end
-
-end A146615.P7655435916941034119
 
 /-! ## A146615.P6930703889501959325
 
@@ -654,26 +675,71 @@ end
 
 end A146615.P954872400391457395
 
-/-! ## A146615.P3675575459201104114
+/-! ## A146615.P14343519947074390331
 
-`A117923(A146631(n+1))`
+`A146639(A067033(n+1))`
 -/
 
-namespace A146615.P3675575459201104114
+namespace A146615.P14343519947074390331
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A117923 (A146631 (n + 1)).toNat
+  A146639 (A067033 (n + 1)).toNat
 
 end
 
-end A146615.P3675575459201104114
+end A146615.P14343519947074390331
+
+/-! ## A146615.P8381990177952055367
+
+`A072088(A146639(n+1))`
+-/
+
+namespace A146615.P8381990177952055367
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A072088 (A146639 (n + 1)).toNat
+
+end
+
+end A146615.P8381990177952055367
+
+/-! ## A146615.P15916503420545227350
+
+`A072089(A146671(n+1))`
+-/
+
+namespace A146615.P15916503420545227350
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A072089 (A146671 (n + 1)).toNat
+
+end
+
+end A146615.P15916503420545227350
 
 /-!
 # A146616: Number of n X n binary arrays symmetric under 90 degree rotation with all ones connected only in a 1000-1111-0110 pattern in any orientation.
 
 The programs for A146616, there is no canonical definition to state claims against.
 -/
+
+/-! ## A146616.P13482436636982792704
+
+`A140202(A146781(n+1))`
+-/
+
+namespace A146616.P13482436636982792704
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A140202 (A146781 (n + 1)).toNat
+
+end
+
+end A146616.P13482436636982792704
 
 /-! ## A146616.P1790685795208918737
 
@@ -777,41 +843,20 @@ end
 
 end A146618.P1103140320058508234
 
-/-! ## A146618.P12755631853247906002
+/-! ## A146618.P6639849527390142808
 
-`∏{d}[A062545(n), A146620(#)]`
+`A177407(A015163(n))`
 -/
 
-namespace A146618.P12755631853247906002
+namespace A146618.P6639849527390142808
 noncomputable section
 
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A062545 n
-
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∏ d ∈ Nat.divisors (f1 n).natAbs, A146620 d
+  A177407 (A015163 n).toNat
 
 end
 
-end A146618.P12755631853247906002
-
-/-! ## A146618.P14182545651201026395
-
-`∏{d}[A144396(n+1), A146620(#)]`
--/
-
-namespace A146618.P14182545651201026395
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A144396 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∏ d ∈ Nat.divisors (f1 n).natAbs, A146620 d
-
-end
-
-end A146618.P14182545651201026395
+end A146618.P6639849527390142808
 
 /-!
 # A146620: Number of n X n binary arrays symmetric under horizontal and vertical reflection with all ones connected only in a 1001-1111 pattern in any orientation.
@@ -878,21 +923,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A146620.P17237639234278569678
-
-/-! ## A146620.P1837361122763548745
-
-`or(A147348(n+2), A147351(A147340(n+3)))`
--/
-
-namespace A146620.P1837361122763548745
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (A147348 (n + 2)) (A147351 (A147340 (n + 3)).toNat)
-
-end
-
-end A146620.P1837361122763548745
 
 /-!
 # A146621: Number of n X n binary arrays symmetric about main diagonal with all ones connected only in a 1001-1111 pattern in any orientation.
@@ -981,41 +1011,26 @@ end
 
 end A146622.P16136918383424882379
 
-/-! ## A146622.P10175993236906864686
-
-`A066169(ceil(A024207(n)/A212008(3*n+4)))`
--/
-
-namespace A146622.P10175993236906864686
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A066169 ⌈(A024207 n : ℚ) / (A212008 (3 * n + 4) : ℚ)⌉.toNat
-
-end
-
-end A146622.P10175993236906864686
-
 /-!
 # A146624: Number of n X n binary arrays symmetric under 90 degree rotation with all ones connected only in a 1001-1111 pattern in any orientation.
 
 The programs for A146624, there is no canonical definition to state claims against.
 -/
 
-/-! ## A146624.P9649634493382139144
+/-! ## A146624.P14822506762917592989
 
-`A140435(A060455(n+1)+1)`
+`A262882(A147089(n+2))`
 -/
 
-namespace A146624.P9649634493382139144
+namespace A146624.P14822506762917592989
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A140435 (A060455 (n + 1) + 1).toNat
+  A262882 (A147089 (n + 2)).toNat
 
 end
 
-end A146624.P9649634493382139144
+end A146624.P14822506762917592989
 
 /-! ## A146624.P706029487048566
 
@@ -1059,20 +1074,20 @@ end A146625.P15815602236430877385
 The programs for A146626, there is no canonical definition to state claims against.
 -/
 
-/-! ## A146626.P17803684966296765421
+/-! ## A146626.P18413422298337588763
 
-`A146628(2*(n+2))`
+`A146628(2*n+3)`
 -/
 
-namespace A146626.P17803684966296765421
+namespace A146626.P18413422298337588763
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A146628 (2 * (n + 2))
+  A146628 (2 * n + 3)
 
 end
 
-end A146626.P17803684966296765421
+end A146626.P18413422298337588763
 
 /-!
 # A146627: Number of n X n binary arrays symmetric under horizontal reflection with all ones connected only in a 1010-1111-0010 pattern in any orientation.
@@ -1137,20 +1152,20 @@ end A146627.P2516924604090841147
 The programs for A146628, there is no canonical definition to state claims against.
 -/
 
-/-! ## A146628.P16237161717930241411
+/-! ## A146628.P13528733091405873512
 
-`A146636(A060695(n+1))`
+`A146636(A077168(n))`
 -/
 
-namespace A146628.P16237161717930241411
+namespace A146628.P13528733091405873512
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A146636 (A060695 (n + 1)).toNat
+  A146636 (A077168 n).toNat
 
 end
 
-end A146628.P16237161717930241411
+end A146628.P13528733091405873512
 
 /-! ## A146628.P11713014432500780652
 
@@ -1188,24 +1203,6 @@ end
 
 end A146629.P11252746064389421055
 
-/-! ## A146629.P17844623054615619968
-
-`∏{d}[A144396(n+1), A146631(#)]`
--/
-
-namespace A146629.P17844623054615619968
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A144396 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∏ d ∈ Nat.divisors (f1 n).natAbs, A146631 d
-
-end
-
-end A146629.P17844623054615619968
-
 /-!
 # A146630: Number of n X n binary arrays symmetric about both diagonal and antidiagonal with all ones connected only in a 1010-1111-0010 pattern in any orientation.
 
@@ -1227,71 +1224,71 @@ end
 
 end A146630.P8653169677551668383
 
-/-! ## A146630.P12016559081151014197
+/-! ## A146630.P1172925437941235929
 
-`A146710(A051053(n)+1)`
+`A146710(A043317(n+1))`
 -/
 
-namespace A146630.P12016559081151014197
+namespace A146630.P1172925437941235929
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A146710 (A051053 n + 1).toNat
+  A146710 (A043317 (n + 1)).toNat
 
 end
 
-end A146630.P12016559081151014197
+end A146630.P1172925437941235929
 
-/-! ## A146630.P1200903676331978097
+/-! ## A146630.P14480137369547500482
 
-`A146843(A051053(n)+2)`
+`A089867(A146638(n+1))`
 -/
 
-namespace A146630.P1200903676331978097
+namespace A146630.P14480137369547500482
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A146843 (A051053 n + 2).toNat
+  A089867 (A146638 (n + 1)).toNat
 
 end
 
-end A146630.P1200903676331978097
+end A146630.P14480137369547500482
+
+/-! ## A146630.P12136654977714333189
+
+`A097449(A146710(n+1))`
+-/
+
+namespace A146630.P12136654977714333189
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A097449 (A146710 (n + 1)).toNat
+
+end
+
+end A146630.P12136654977714333189
+
+/-! ## A146630.P5135747405950558473
+
+`A345965(A147458(n+1))`
+-/
+
+namespace A146630.P5135747405950558473
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A345965 (A147458 (n + 1)).toNat
+
+end
+
+end A146630.P5135747405950558473
 
 /-!
 # A146631: Number of n X n binary arrays symmetric about the diagonal and under 90 degree rotation with all ones connected only in a 1010-1111-0010 pattern in any orientation.
 
 The programs for A146631, there is no canonical definition to state claims against.
 -/
-
-/-! ## A146631.P11472126224759453843
-
-`A147056(n+1)+A146607(n+1)-A117923(A147433(n+1))`
--/
-
-namespace A146631.P11472126224759453843
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A147056 (n + 1) + A146607 (n + 1) - A117923 (A147433 (n + 1)).toNat
-
-end
-
-end A146631.P11472126224759453843
-
-/-! ## A146631.P9127241224382765908
-
-`A147167(n+1)+A146703(n+1)-A368729(A146607(n+1))`
--/
-
-namespace A146631.P9127241224382765908
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A147167 (n + 1) + A146703 (n + 1) - A368729 (A146607 (n + 1)).toNat
-
-end
-
-end A146631.P9127241224382765908
 
 /-! ## A146631.P3668968055304249470
 
@@ -1308,35 +1305,65 @@ end
 
 end A146631.P3668968055304249470
 
-/-! ## A146631.P18274523239900532773
+/-! ## A146631.P9418272026068574723
 
-`A117923(A146466(n+1))`
+`A146804(A067033(n+1))`
 -/
 
-namespace A146631.P18274523239900532773
+namespace A146631.P9418272026068574723
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A117923 (A146466 (n + 1)).toNat
+  A146804 (A067033 (n + 1)).toNat
 
 end
 
-end A146631.P18274523239900532773
+end A146631.P9418272026068574723
 
-/-! ## A146631.P17243803024247752194
+/-! ## A146631.P2607551673408952520
 
-`A130573(A146639(n+1))`
+`A072089(A146410(n+1))`
 -/
 
-namespace A146631.P17243803024247752194
+namespace A146631.P2607551673408952520
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A130573 (A146639 (n + 1)).toNat
+  A072089 (A146410 (n + 1)).toNat
 
 end
 
-end A146631.P17243803024247752194
+end A146631.P2607551673408952520
+
+/-! ## A146631.P5398299226375294742
+
+`A147056(A076084(n+1))`
+-/
+
+namespace A146631.P5398299226375294742
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A147056 (A076084 (n + 1)).toNat
+
+end
+
+end A146631.P5398299226375294742
+
+/-! ## A146631.P3541820979517783984
+
+`A089230(A147152(n+1))`
+-/
+
+namespace A146631.P3541820979517783984
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A089230 (A147152 (n + 1)).toNat
+
+end
+
+end A146631.P3541820979517783984
 
 /-!
 # A146632: Number of n X n binary arrays symmetric under 90 degree rotation with all ones connected only in a 1010-1111-0010 pattern in any orientation.
@@ -1374,36 +1401,6 @@ end
 
 end A146632.P7117551454365179737
 
-/-! ## A146632.P494307704786441832
-
-`or(A323352(n), A336138(A146696(n+1)))`
--/
-
-namespace A146632.P494307704786441832
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (A323352 n) (A336138 (A146696 (n + 1)).toNat)
-
-end
-
-end A146632.P494307704786441832
-
-/-! ## A146632.P5324836355789699308
-
-`or(A094526(A001578(n+1)), A147221(n+1))`
--/
-
-namespace A146632.P5324836355789699308
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (A094526 (A001578 (n + 1)).toNat) (A147221 (n + 1))
-
-end
-
-end A146632.P5324836355789699308
-
 /-! ## A146632.P4593882831008694054
 
 `A196186(A019500(n))`
@@ -1418,6 +1415,36 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A146632.P4593882831008694054
+
+/-! ## A146632.P11037742697705873836
+
+`A071854(A148169(n))`
+-/
+
+namespace A146632.P11037742697705873836
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A071854 (A148169 n).toNat
+
+end
+
+end A146632.P11037742697705873836
+
+/-! ## A146632.P17423280880498741066
+
+`A106285(A229885(n))`
+-/
+
+namespace A146632.P17423280880498741066
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A106285 (A229885 n).toNat
+
+end
+
+end A146632.P17423280880498741066
 
 /-!
 # A146633: Number of n X n binary arrays symmetric under 180 degree rotation with all ones connected only in a 1010-1111-0010 pattern in any orientation.
@@ -1476,20 +1503,20 @@ end A146633.P12730887837498492248
 The programs for A146634, there is no canonical definition to state claims against.
 -/
 
-/-! ## A146634.P12598480674689638998
+/-! ## A146634.P15152533514492677504
 
-`A146636(2*(n+2))`
+`A146636(2*n+3)`
 -/
 
-namespace A146634.P12598480674689638998
+namespace A146634.P15152533514492677504
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A146636 (2 * (n + 2))
+  A146636 (2 * n + 3)
 
 end
 
-end A146634.P12598480674689638998
+end A146634.P15152533514492677504
 
 /-!
 # A146635: Number of n X n binary arrays symmetric under horizontal reflection with all ones connected only in a 1010-1111-0100 pattern in any orientation.
@@ -1511,21 +1538,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A146635.P17954710613636053846
-
-/-! ## A146635.P3050576209800127082
-
-`or(A146575(A146622(n+1)), A146627(n+1))`
--/
-
-namespace A146635.P3050576209800127082
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (A146575 (A146622 (n + 1)).toNat) (A146627 (n + 1))
-
-end
-
-end A146635.P3050576209800127082
 
 /-!
 # A146636: Number of n X n binary arrays symmetric under horizontal and vertical reflection with all ones connected only in a 1010-1111-0100 pattern in any orientation.
@@ -1569,24 +1581,6 @@ end
 
 end A146637.P1322295668577113088
 
-/-! ## A146637.P3786867183774909838
-
-`∏{d}[n+1, A146639(A005408(#))]`
--/
-
-namespace A146637.P3786867183774909838
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∏ d ∈ Nat.divisors (f1 n), A146639 (A005408 d).toNat
-
-end
-
-end A146637.P3786867183774909838
-
 /-!
 # A146638: Number of n X n binary arrays symmetric about both diagonal and antidiagonal with all ones connected only in a 1010-1111-0100 pattern in any orientation.
 
@@ -1608,6 +1602,51 @@ end
 
 end A146638.P8763765041615627112
 
+/-! ## A146638.P5038797111943834460
+
+`A089867(A146630(n+1))`
+-/
+
+namespace A146638.P5038797111943834460
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A089867 (A146630 (n + 1)).toNat
+
+end
+
+end A146638.P5038797111943834460
+
+/-! ## A146638.P1706093945942561905
+
+`A089868(A146710(n+1))`
+-/
+
+namespace A146638.P1706093945942561905
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A089868 (A146710 (n + 1)).toNat
+
+end
+
+end A146638.P1706093945942561905
+
+/-! ## A146638.P5727652690293005867
+
+`A210524(A146803(n+1))`
+-/
+
+namespace A146638.P5727652690293005867
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A210524 (A146803 (n + 1)).toNat
+
+end
+
+end A146638.P5727652690293005867
+
 /-! ## A146638.P6959095491429983208
 
 `A071854(A398786(n+1))`
@@ -1623,71 +1662,11 @@ end
 
 end A146638.P6959095491429983208
 
-/-! ## A146638.P5109609567447718177
-
-`A146710(n+1)-A184955(A007092(n))`
--/
-
-namespace A146638.P5109609567447718177
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A146710 (n + 1) - A184955 (A007092 n).toNat
-
-end
-
-end A146638.P5109609567447718177
-
-/-! ## A146638.P4443973617226080465
-
-`and(A039653(A007283(n)), A146710(n+1))`
--/
-
-namespace A146638.P4443973617226080465
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.land (A039653 (A007283 n).toNat) (A146710 (n + 1))
-
-end
-
-end A146638.P4443973617226080465
-
-/-! ## A146638.P18077185692570273921
-
-`and(A146710(n+1), A183613(A051053(n)))`
--/
-
-namespace A146638.P18077185692570273921
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.land (A146710 (n + 1)) (A183613 (A051053 n).toNat)
-
-end
-
-end A146638.P18077185692570273921
-
 /-!
 # A146639: Number of n X n binary arrays symmetric about the diagonal and under 90 degree rotation with all ones connected only in a 1010-1111-0100 pattern in any orientation.
 
 The programs for A146639, there is no canonical definition to state claims against.
 -/
-
-/-! ## A146639.P3979185069541916098
-
-`A147502(n+1)+A146703(n+1)-A117923(A147502(n+1))`
--/
-
-namespace A146639.P3979185069541916098
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A147502 (n + 1) + A146703 (n + 1) - A117923 (A147502 (n + 1)).toNat
-
-end
-
-end A146639.P3979185069541916098
 
 /-! ## A146639.P14945826349565387296
 
@@ -1709,6 +1688,21 @@ end A146639.P14945826349565387296
 
 The programs for A146640, there is no canonical definition to state claims against.
 -/
+
+/-! ## A146640.P8286717558582129759
+
+`A285054(A146720(n+1))`
+-/
+
+namespace A146640.P8286717558582129759
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A285054 (A146720 (n + 1)).toNat
+
+end
+
+end A146640.P8286717558582129759
 
 /-! ## A146640.P3045251334912286623
 
@@ -1746,36 +1740,6 @@ end
 
 end A146640.P15382710012718939983
 
-/-! ## A146640.P12687107225274336359
-
-`A332640(A146644(n+1))+A146781(n+1)`
--/
-
-namespace A146640.P12687107225274336359
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A332640 (A146644 (n + 1)).toNat + A146781 (n + 1)
-
-end
-
-end A146640.P12687107225274336359
-
-/-! ## A146640.P8602956050171486573
-
-`A332640(A146652(n+1))+A146781(n+1)`
--/
-
-namespace A146640.P8602956050171486573
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A332640 (A146652 (n + 1)).toNat + A146781 (n + 1)
-
-end
-
-end A146640.P8602956050171486573
-
 /-! ## A146640.P10520942035473279855
 
 `A093697(A019500(n))`
@@ -1790,6 +1754,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A146640.P10520942035473279855
+
+/-! ## A146640.P10329212336421795296
+
+`A146720(A082743(n))`
+-/
+
+namespace A146640.P10329212336421795296
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A146720 (A082743 n).toNat
+
+end
+
+end A146640.P10329212336421795296
 
 /-!
 # A146641: Number of n X n binary arrays symmetric under 180 degree rotation with all ones connected only in a 1010-1111-0100 pattern in any orientation.
@@ -1836,38 +1815,20 @@ end A146641.P9470661830373970059
 The programs for A146642, there is no canonical definition to state claims against.
 -/
 
-/-! ## A146642.P12089468758474513011
+/-! ## A146642.P11459546615292423956
 
-`A146644(2*(n+2))`
+`A146644(2*n+3)`
 -/
 
-namespace A146642.P12089468758474513011
+namespace A146642.P11459546615292423956
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A146644 (2 * (n + 2))
+  A146644 (2 * n + 3)
 
 end
 
-end A146642.P12089468758474513011
-
-/-! ## A146642.P10503938954585655633
-
-`∏{d}[A062545(n), A146644(#)]`
--/
-
-namespace A146642.P10503938954585655633
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A062545 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∏ d ∈ Nat.divisors (f1 n).natAbs, A146644 d
-
-end
-
-end A146642.P10503938954585655633
+end A146642.P11459546615292423956
 
 /-!
 # A146643: Number of n X n binary arrays symmetric under horizontal reflection with all ones connected only in a 1010-1111-1000 pattern in any orientation.
@@ -1911,20 +1872,20 @@ end A146643.P11047394483652766239
 The programs for A146645, there is no canonical definition to state claims against.
 -/
 
-/-! ## A146645.P17067588490542575375
+/-! ## A146645.P4344317900611615978
 
-`A146647(2*(n+2))`
+`A146647(2*n+3)`
 -/
 
-namespace A146645.P17067588490542575375
+namespace A146645.P4344317900611615978
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A146647 (2 * (n + 2))
+  A146647 (2 * n + 3)
 
 end
 
-end A146645.P17067588490542575375
+end A146645.P4344317900611615978
 
 /-!
 # A146646: Number of n X n binary arrays symmetric about both diagonal and antidiagonal with all ones connected only in a 1010-1111-1000 pattern in any orientation.
@@ -1932,80 +1893,50 @@ end A146645.P17067588490542575375
 The programs for A146646, there is no canonical definition to state claims against.
 -/
 
-/-! ## A146646.P10940390880161942338
+/-! ## A146646.P13071013782585600869
 
-`A147258(n+1)+C(A270061(n), 3)`
+`A146718(A043317(n+1))`
 -/
 
-namespace A146646.P10940390880161942338
+namespace A146646.P13071013782585600869
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A147258 (n + 1) + (Nat.choose (A270061 n).toNat 3 : ℤ)
+  A146718 (A043317 (n + 1)).toNat
 
 end
 
-end A146646.P10940390880161942338
+end A146646.P13071013782585600869
 
-/-! ## A146646.P7010265492895533208
+/-! ## A146646.P6270641961821314647
 
-`A147258(n+1)+C(A147152(n+1), 2)`
+`A147258(A055648(n+1))`
 -/
 
-namespace A146646.P7010265492895533208
+namespace A146646.P6270641961821314647
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A147258 (n + 1) + (Nat.choose (A147152 (n + 1)).toNat 2 : ℤ)
+  A147258 (A055648 (n + 1)).toNat
 
 end
 
-end A146646.P7010265492895533208
+end A146646.P6270641961821314647
 
-/-! ## A146646.P16179566095985053511
+/-! ## A146646.P218957103905733260
 
-`A147258(n+1)+10%A147152(n+3)`
+`A089867(A147258(n+1))`
 -/
 
-namespace A146646.P16179566095985053511
+namespace A146646.P218957103905733260
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A147258 (n + 1) + Int.tmod 10 (A147152 (n + 3))
+  A089867 (A147258 (n + 1)).toNat
 
 end
 
-end A146646.P16179566095985053511
-
-/-! ## A146646.P12361528516955296953
-
-`A147258(n+1)+A112967(A131361(n))`
--/
-
-namespace A146646.P12361528516955296953
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A147258 (n + 1) + A112967 (A131361 n).toNat
-
-end
-
-end A146646.P12361528516955296953
-
-/-! ## A146646.P16255627939205739256
-
-`A308977(A237714(n))+A147258(n+1)`
--/
-
-namespace A146646.P16255627939205739256
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A308977 (A237714 n).toNat + A147258 (n + 1)
-
-end
-
-end A146646.P16255627939205739256
+end A146646.P218957103905733260
 
 /-!
 # A146647: Number of n X n binary arrays symmetric about the diagonal and under 90 degree rotation with all ones connected only in a 1010-1111-1000 pattern in any orientation.
@@ -2013,20 +1944,20 @@ end A146646.P16255627939205739256
 The programs for A146647, there is no canonical definition to state claims against.
 -/
 
-/-! ## A146647.P13411049860175927131
+/-! ## A146647.P1201329064751009207
 
-`A368729(A146607(n+1))-A095753(A003108(n))`
+`A247233(A146780(n+1))`
 -/
 
-namespace A146647.P13411049860175927131
+namespace A146647.P1201329064751009207
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A368729 (A146607 (n + 1)).toNat - A095753 (A003108 n).toNat
+  A247233 (A146780 (n + 1)).toNat
 
 end
 
-end A146647.P13411049860175927131
+end A146647.P1201329064751009207
 
 /-! ## A146647.P7770026283302350783
 
@@ -2042,21 +1973,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A146647.P7770026283302350783
-
-/-! ## A146647.P11226627321892007662
-
-`A194982(A147449(n+1))+A147167(n+1)-A147402(n+1)`
--/
-
-namespace A146647.P11226627321892007662
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A194982 (A147449 (n + 1)).toNat + A147167 (n + 1) - A147402 (n + 1)
-
-end
-
-end A146647.P11226627321892007662
 
 /-! ## A146647.P3736583904257316606
 
@@ -2087,6 +2003,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A146647.P16272057763039861074
+
+/-! ## A146647.P7568820839091839850
+
+`A146719(A067033(n+1))`
+-/
+
+namespace A146647.P7568820839091839850
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A146719 (A067033 (n + 1)).toNat
+
+end
+
+end A146647.P7568820839091839850
 
 /-!
 # A146648: Number of n X n binary arrays symmetric under 90 degree rotation with all ones connected only in a 1010-1111-1000 pattern in any orientation.
@@ -2196,38 +2127,35 @@ end A146649.P13255137534818304487
 The programs for A146650, there is no canonical definition to state claims against.
 -/
 
-/-! ## A146650.P13651727177888909130
+/-! ## A146650.P10811781012414602200
 
-`A146652(2*(n+2))`
+`A146652(2*n+3)`
 -/
 
-namespace A146650.P13651727177888909130
+namespace A146650.P10811781012414602200
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A146652 (2 * (n + 2))
+  A146652 (2 * n + 3)
 
 end
 
-end A146650.P13651727177888909130
+end A146650.P10811781012414602200
 
-/-! ## A146650.P15232262014391393647
+/-! ## A146650.P18069168004245048517
 
-`filter[A324843(n+1), A205987(#)]`
+`A146684(A175817(n+1))`
 -/
 
-namespace A146650.P15232262014391393647
+namespace A146650.P18069168004245048517
 noncomputable section
 
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A324843 (n + 1)
-
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => A205987 (f1 j).toNat = 1) n)
+  A146684 (A175817 (n + 1)).toNat
 
 end
 
-end A146650.P15232262014391393647
+end A146650.P18069168004245048517
 
 /-!
 # A146651: Number of n X n binary arrays symmetric under horizontal reflection with all ones connected only in a 1100-0100-1111 pattern in any orientation.
@@ -2295,21 +2223,6 @@ end
 
 end A146651.P4342997131052916313
 
-/-! ## A146651.P866565259574111922
-
-`or(A146776(n+1), A343252(A212385(n)))`
--/
-
-namespace A146651.P866565259574111922
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (A146776 (n + 1)) (A343252 (A212385 n).toNat)
-
-end
-
-end A146651.P866565259574111922
-
 /-!
 # A146652: Number of n X n binary arrays symmetric under horizontal and vertical reflection with all ones connected only in a 1100-0100-1111 pattern in any orientation.
 
@@ -2334,26 +2247,86 @@ end
 
 end A146652.P16832534768580081401
 
+/-! ## A146652.P4405336493069731813
+
+`A000026(A146684(n+1))`
+-/
+
+namespace A146652.P4405336493069731813
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000026 (A146684 (n + 1)).toNat
+
+end
+
+end A146652.P4405336493069731813
+
+/-! ## A146652.P6785966523804378560
+
+`A146684(A032951(n+1))`
+-/
+
+namespace A146652.P6785966523804378560
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A146684 (A032951 (n + 1)).toNat
+
+end
+
+end A146652.P6785966523804378560
+
+/-! ## A146652.P15398645143579070312
+
+`A146684(A077168(n))`
+-/
+
+namespace A146652.P15398645143579070312
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A146684 (A077168 n).toNat
+
+end
+
+end A146652.P15398645143579070312
+
+/-! ## A146652.P11188392841969958239
+
+`A028899(A146040(n+1))`
+-/
+
+namespace A146652.P11188392841969958239
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028899 (A146040 (n + 1)).toNat
+
+end
+
+end A146652.P11188392841969958239
+
 /-!
 # A146653: Number of n X n binary arrays symmetric about main diagonal with all ones connected only in a 1100-0100-1111 pattern in any orientation.
 
 The programs for A146653, there is no canonical definition to state claims against.
 -/
 
-/-! ## A146653.P3829687215364288500
+/-! ## A146653.P3588306595782503194
 
-`A146655(2*(n+2))`
+`A146655(2*n+3)`
 -/
 
-namespace A146653.P3829687215364288500
+namespace A146653.P3588306595782503194
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A146655 (2 * (n + 2))
+  A146655 (2 * n + 3)
 
 end
 
-end A146653.P3829687215364288500
+end A146653.P3588306595782503194
 
 /-!
 # A146654: Number of n X n binary arrays symmetric about both diagonal and antidiagonal with all ones connected only in a 1100-0100-1111 pattern in any orientation.
@@ -2442,6 +2415,21 @@ end A146654.P2713505699167262076
 The programs for A146655, there is no canonical definition to state claims against.
 -/
 
+/-! ## A146655.P10947916658104515321
+
+`A146687(A067033(n+1))`
+-/
+
+namespace A146655.P10947916658104515321
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A146687 (A067033 (n + 1)).toNat
+
+end
+
+end A146655.P10947916658104515321
+
 /-! ## A146655.P11195716982161790934
 
 `A118759(A146687(n+1))`
@@ -2457,71 +2445,86 @@ end
 
 end A146655.P11195716982161790934
 
-/-! ## A146655.P10363580573868562811
+/-! ## A146655.P2132614185751264116
 
-`A018851(A146687(n+1)²)`
+`A210524(A146812(n+1))`
 -/
 
-namespace A146655.P10363580573868562811
+namespace A146655.P2132614185751264116
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A018851 (A146687 (n + 1) ^ 2).toNat
+  A210524 (A146812 (n + 1)).toNat
 
 end
 
-end A146655.P10363580573868562811
+end A146655.P2132614185751264116
 
-/-! ## A146655.P13326744816465214625
+/-! ## A146655.P2495643467405247138
 
-`A046692(A146687(n+1)²)`
+`A329577(A146442(n+1))`
 -/
 
-namespace A146655.P13326744816465214625
+namespace A146655.P2495643467405247138
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A046692 (A146687 (n + 1) ^ 2).toNat
+  A329577 (A146442 (n + 1)).toNat
 
 end
 
-end A146655.P13326744816465214625
+end A146655.P2495643467405247138
 
-/-! ## A146655.P3795844859241414403
+/-! ## A146655.P16998205235192617363
 
-`A195637(A146687(n+1)²)`
+`A365099(A147236(n+1))`
 -/
 
-namespace A146655.P3795844859241414403
+namespace A146655.P16998205235192617363
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A195637 (A146687 (n + 1) ^ 2).toNat
+  A365099 (A147236 (n + 1)).toNat
 
 end
 
-end A146655.P3795844859241414403
-
-/-! ## A146655.P6815318464446989010
-
-`A346487(A146687(n+1)²)`
--/
-
-namespace A146655.P6815318464446989010
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A346487 (A146687 (n + 1) ^ 2).toNat
-
-end
-
-end A146655.P6815318464446989010
+end A146655.P16998205235192617363
 
 /-!
 # A146656: Number of n X n binary arrays symmetric under 90 degree rotation with all ones connected only in a 1100-0100-1111 pattern in any orientation.
 
 The programs for A146656, there is no canonical definition to state claims against.
 -/
+
+/-! ## A146656.P911232302047902822
+
+`A146688(A081408(n))`
+-/
+
+namespace A146656.P911232302047902822
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A146688 (A081408 n).toNat
+
+end
+
+end A146656.P911232302047902822
+
+/-! ## A146656.P7279020456704164566
+
+`A040004(A146688(n+1))`
+-/
+
+namespace A146656.P7279020456704164566
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A040004 (A146688 (n + 1)).toNat
+
+end
+
+end A146656.P7279020456704164566
 
 /-! ## A146656.P13322561246623723760
 
@@ -2567,27 +2570,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A146656.P5000052883835959409
-
-/-! ## A146656.P8700339992458013690
-
-`fp[Δ[A013706(n+2)]]`
--/
-
-namespace A146656.P8700339992458013690
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A013706 (n + 2 + 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (n + 1) - f2 n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => (n : ℤ) < f1 j) 0
-
-end
-
-end A146656.P8700339992458013690
 
 /-!
 # A146657: Number of n X n binary arrays symmetric under 180 degree rotation with all ones connected only in a 1100-0100-1111 pattern in any orientation.
@@ -2766,20 +2748,20 @@ end A146660.P6121566579375619145
 The programs for A146661, there is no canonical definition to state claims against.
 -/
 
-/-! ## A146661.P2451894100386364815
+/-! ## A146661.P13237052636433661088
 
-`A146663(2*(n+2))`
+`A146663(2*n+3)`
 -/
 
-namespace A146661.P2451894100386364815
+namespace A146661.P13237052636433661088
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A146663 (2 * (n + 2))
+  A146663 (2 * n + 3)
 
 end
 
-end A146661.P2451894100386364815
+end A146661.P13237052636433661088
 
 /-!
 # A146662: Number of n X n binary arrays symmetric about both diagonal and antidiagonal with all ones connected only in a 1100-0111-0001 pattern in any orientation.
@@ -2817,6 +2799,21 @@ end
 
 end A146662.P10313773367089600827
 
+/-! ## A146662.P11573677051159137144
+
+`A004438(A146441(n+1))`
+-/
+
+namespace A146662.P11573677051159137144
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004438 (A146441 (n + 1)).toNat
+
+end
+
+end A146662.P11573677051159137144
+
 /-! ## A146662.P18151244102663320159
 
 `A156724(A006979(n)+1)`
@@ -2832,20 +2829,20 @@ end
 
 end A146662.P18151244102663320159
 
-/-! ## A146662.P16601845916806978442
+/-! ## A146662.P10816120616220339407
 
-`A157966(A146268(n+1))`
+`A135579(A146401(n+1))`
 -/
 
-namespace A146662.P16601845916806978442
+namespace A146662.P10816120616220339407
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A157966 (A146268 (n + 1)).toNat
+  A135579 (A146401 (n + 1)).toNat
 
 end
 
-end A146662.P16601845916806978442
+end A146662.P10816120616220339407
 
 /-!
 # A146663: Number of n X n binary arrays symmetric about the diagonal and under 90 degree rotation with all ones connected only in a 1100-0111-0001 pattern in any orientation.
@@ -2853,20 +2850,65 @@ end A146662.P16601845916806978442
 The programs for A146663, there is no canonical definition to state claims against.
 -/
 
-/-! ## A146663.P17242545092508594822
+/-! ## A146663.P9880942986469063162
 
-`A362981(A147433(n+3))`
+`A004438(A147214(n+1))`
 -/
 
-namespace A146663.P17242545092508594822
+namespace A146663.P9880942986469063162
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A362981 (A147433 (n + 3)).toNat
+  A004438 (A147214 (n + 1)).toNat
 
 end
 
-end A146663.P17242545092508594822
+end A146663.P9880942986469063162
+
+/-! ## A146663.P17255433144954471346
+
+`A194965(A147187(n+1))`
+-/
+
+namespace A146663.P17255433144954471346
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A194965 (A147187 (n + 1)).toNat
+
+end
+
+end A146663.P17255433144954471346
+
+/-! ## A146663.P5022880260827842317
+
+`A257738(A146442(n+1))`
+-/
+
+namespace A146663.P5022880260827842317
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A257738 (A146442 (n + 1)).toNat
+
+end
+
+end A146663.P5022880260827842317
+
+/-! ## A146663.P5703982938546710529
+
+`A258266(A146695(n+1))`
+-/
+
+namespace A146663.P5703982938546710529
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A258266 (A146695 (n + 1)).toNat
+
+end
+
+end A146663.P5703982938546710529
 
 /-! ## A146663.P15384245711286176785
 
@@ -2883,56 +2925,26 @@ end
 
 end A146663.P15384245711286176785
 
-/-! ## A146663.P18110859537186991011
-
-`A175427(A147120(n+1))+A147449(n+3)`
--/
-
-namespace A146663.P18110859537186991011
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A175427 (A147120 (n + 1)).toNat + A147449 (n + 3)
-
-end
-
-end A146663.P18110859537186991011
-
-/-! ## A146663.P13366139053419663008
-
-`A175427(A147175(n+1))+A147449(n+3)`
--/
-
-namespace A146663.P13366139053419663008
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A175427 (A147175 (n + 1)).toNat + A147449 (n + 3)
-
-end
-
-end A146663.P13366139053419663008
-
-/-! ## A146663.P8089414950170140749
-
-`A105362(A146607(n+3))-A077600(A146607(n+1))`
--/
-
-namespace A146663.P8089414950170140749
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A105362 (A146607 (n + 3)).toNat - A077600 (A146607 (n + 1)).toNat
-
-end
-
-end A146663.P8089414950170140749
-
 /-!
 # A146664: Number of n X n binary arrays symmetric under 90 degree rotation with all ones connected only in a 1100-0111-0001 pattern in any orientation.
 
 The programs for A146664, there is no canonical definition to state claims against.
 -/
+
+/-! ## A146664.P10626433637469903990
+
+`A347406(A147137(n+1))`
+-/
+
+namespace A146664.P10626433637469903990
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A347406 (A147137 (n + 1)).toNat
+
+end
+
+end A146664.P10626433637469903990
 
 /-! ## A146664.P2422543328339173362
 
@@ -2985,20 +2997,20 @@ end
 
 end A146664.P13620379450805470337
 
-/-! ## A146664.P9761871883591256377
+/-! ## A146664.P10710873449466558551
 
-`A122362(A010750(n))`
+`A146672(A082743(n))`
 -/
 
-namespace A146664.P9761871883591256377
+namespace A146664.P10710873449466558551
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A122362 (A010750 n).toNat
+  A146672 (A082743 n).toNat
 
 end
 
-end A146664.P9761871883591256377
+end A146664.P10710873449466558551
 
 /-!
 # A146666: Number of n X n binary arrays with all ones connected only in a 1100-0111-0110 pattern in any orientation.
@@ -3120,51 +3132,6 @@ end
 
 end A146670.P3125150309042369982
 
-/-! ## A146670.P7679418251479241158
-
-`or(A270061(n)%A147220(n+1), A146614(n+1))`
--/
-
-namespace A146670.P7679418251479241158
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (Int.tmod (A270061 n) (A147220 (n + 1))) (A146614 (n + 1))
-
-end
-
-end A146670.P7679418251479241158
-
-/-! ## A146670.P403220208430431176
-
-`or(A147182(n+1)-A147220(n+1), A146614(n+1))`
--/
-
-namespace A146670.P403220208430431176
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (A147182 (n + 1) - A147220 (n + 1)) (A146614 (n + 1))
-
-end
-
-end A146670.P403220208430431176
-
-/-! ## A146670.P1951902060075138054
-
-`or(A061827(n+1)%A147220(n+1), A146614(n+1))`
--/
-
-namespace A146670.P1951902060075138054
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (Int.tmod (A061827 (n + 1)) (A147220 (n + 1))) (A146614 (n + 1))
-
-end
-
-end A146670.P1951902060075138054
-
 /-!
 # A146671: Number of n X n binary arrays symmetric about the diagonal and under 90 degree rotation with all ones connected only in a 1100-0111-0110 pattern in any orientation.
 
@@ -3251,21 +3218,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A146672.P6528587875607878050
-
-/-! ## A146672.P8300011814368843883
-
-`or(A001222(A147266(2*(n+2))), A147215(n+1))`
--/
-
-namespace A146672.P8300011814368843883
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (A001222 (A147266 (2 * (n + 2))).toNat) (A147215 (n + 1))
-
-end
-
-end A146672.P8300011814368843883
 
 /-!
 # A146673: Number of n X n binary arrays symmetric under 180 degree rotation with all ones connected only in a 1100-0111-0110 pattern in any orientation.
@@ -3435,6 +3387,36 @@ end
 
 end A146678.P8084763475085312794
 
+/-! ## A146678.P11740067522275154245
+
+`A147440(A043318(n+1))`
+-/
+
+namespace A146678.P11740067522275154245
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A147440 (A043318 (n + 1)).toNat
+
+end
+
+end A146678.P11740067522275154245
+
+/-! ## A146678.P6259320339981912634
+
+`A072088(A147440(n+1))`
+-/
+
+namespace A146678.P6259320339981912634
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A072088 (A147440 (n + 1)).toNat
+
+end
+
+end A146678.P6259320339981912634
+
 /-! ## A146678.P8282597762483055372
 
 `A085735(A146417(n+1))`
@@ -3450,26 +3432,86 @@ end
 
 end A146678.P8282597762483055372
 
+/-! ## A146678.P6620985995897097158
+
+`A197640(A147478(n+1))`
+-/
+
+namespace A146678.P6620985995897097158
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A197640 (A147478 (n + 1)).toNat
+
+end
+
+end A146678.P6620985995897097158
+
 /-!
 # A146680: Number of n X n binary arrays symmetric under 90 degree rotation with all ones connected only in a 1100-0111-1100 pattern in any orientation.
 
 The programs for A146680, there is no canonical definition to state claims against.
 -/
 
-/-! ## A146680.P9800095022068953291
+/-! ## A146680.P1346007325322697683
 
-`A291168(A008822(n))`
+`A147479(A043316(n+1))`
 -/
 
-namespace A146680.P9800095022068953291
+namespace A146680.P1346007325322697683
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A291168 (A008822 n).toNat
+  A147479 (A043316 (n + 1)).toNat
 
 end
 
-end A146680.P9800095022068953291
+end A146680.P1346007325322697683
+
+/-! ## A146680.P4019078815250594375
+
+`A088847(A147479(n+1))`
+-/
+
+namespace A146680.P4019078815250594375
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A088847 (A147479 (n + 1)).toNat
+
+end
+
+end A146680.P4019078815250594375
+
+/-! ## A146680.P12078069384837012679
+
+`A338941(A147031(n+2))`
+-/
+
+namespace A146680.P12078069384837012679
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A338941 (A147031 (n + 2)).toNat
+
+end
+
+end A146680.P12078069384837012679
+
+/-! ## A146680.P2850819493653093630
+
+`A147479(A081408(n))`
+-/
+
+namespace A146680.P2850819493653093630
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A147479 (A081408 n).toNat
+
+end
+
+end A146680.P2850819493653093630
 
 /-! ## A146680.P17182602558099900760
 
@@ -3485,36 +3527,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A146680.P17182602558099900760
-
-/-! ## A146680.P17643352254705412868
-
-`A089865(A146236(n+1))`
--/
-
-namespace A146680.P17643352254705412868
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A089865 (A146236 (n + 1)).toNat
-
-end
-
-end A146680.P17643352254705412868
-
-/-! ## A146680.P14548641660510179094
-
-`A106744(A250665(n+1))`
--/
-
-namespace A146680.P14548641660510179094
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A106744 (A250665 (n + 1)).toNat
-
-end
-
-end A146680.P14548641660510179094
 
 /-!
 # A146682: Number of n X n binary arrays with all ones connected only in a 1100-1000-1111 pattern in any orientation.
@@ -3636,20 +3648,20 @@ end A146689.P9833398041999091520
 The programs for A146690, there is no canonical definition to state claims against.
 -/
 
-/-! ## A146690.P7067796846288520594
+/-! ## A146690.P3027666785127824754
 
-`A146692(2*(n+2))`
+`A146692(2*n+3)`
 -/
 
-namespace A146690.P7067796846288520594
+namespace A146690.P3027666785127824754
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A146692 (2 * (n + 2))
+  A146692 (2 * n + 3)
 
 end
 
-end A146690.P7067796846288520594
+end A146690.P3027666785127824754
 
 /-!
 # A146691: Number of n X n binary arrays symmetric under horizontal reflection with all ones connected only in a 1100-1100-0111 pattern in any orientation.
@@ -3759,6 +3771,21 @@ end A146693.P11790096771465686230
 The programs for A146694, there is no canonical definition to state claims against.
 -/
 
+/-! ## A146694.P4789582330290559637
+
+`A138234(A146803(n+1))`
+-/
+
+namespace A146694.P4789582330290559637
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A138234 (A146803 (n + 1)).toNat
+
+end
+
+end A146694.P4789582330290559637
+
 /-! ## A146694.P11888085161727697690
 
 `A366066(A322262(n))`
@@ -3804,35 +3831,20 @@ end
 
 end A146694.P17155696221680373956
 
-/-! ## A146694.P2102411877334379215
+/-! ## A146694.P8717516236776751873
 
-`A156724(A196876(n+1))`
+`A117924(A146393(n+1))`
 -/
 
-namespace A146694.P2102411877334379215
+namespace A146694.P8717516236776751873
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A156724 (A196876 (n + 1)).toNat
+  A117924 (A146393 (n + 1)).toNat
 
 end
 
-end A146694.P2102411877334379215
-
-/-! ## A146694.P3614565031928113138
-
-`A147502(A282760(n+1))`
--/
-
-namespace A146694.P3614565031928113138
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A147502 (A282760 (n + 1)).toNat
-
-end
-
-end A146694.P3614565031928113138
+end A146694.P8717516236776751873
 
 /-!
 # A146695: Number of n X n binary arrays symmetric about the diagonal and under 90 degree rotation with all ones connected only in a 1100-1100-0111 pattern in any orientation.
@@ -3840,35 +3852,35 @@ end A146694.P3614565031928113138
 The programs for A146695, there is no canonical definition to state claims against.
 -/
 
-/-! ## A146695.P12584192322047019932
+/-! ## A146695.P6134423313502349851
 
-`A147056(n+1)+2%A146930(n+2)`
+`A117924(A147214(n+1))`
 -/
 
-namespace A146695.P12584192322047019932
+namespace A146695.P6134423313502349851
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A147056 (n + 1) + Int.tmod 2 (A146930 (n + 2))
+  A117924 (A147214 (n + 1)).toNat
 
 end
 
-end A146695.P12584192322047019932
+end A146695.P6134423313502349851
 
-/-! ## A146695.P9973210047473369110
+/-! ## A146695.P4955757435625719388
 
-`A117923(or(A147016(n+1), A147433(n+3)))`
+`A345965(A146442(n+1))`
 -/
 
-namespace A146695.P9973210047473369110
+namespace A146695.P4955757435625719388
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A117923 (Int.lor (A147016 (n + 1)) (A147433 (n + 3))).toNat
+  A345965 (A146442 (n + 1)).toNat
 
 end
 
-end A146695.P9973210047473369110
+end A146695.P4955757435625719388
 
 /-! ## A146695.P9835299744016124831
 
@@ -3920,21 +3932,6 @@ end A146695.P6076487650865398878
 
 The programs for A146696, there is no canonical definition to state claims against.
 -/
-
-/-! ## A146696.P15331153710105126720
-
-`A147215(n+1)-A054740(A147215(n+1))`
--/
-
-namespace A146696.P15331153710105126720
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A147215 (n + 1) - A054740 (A147215 (n + 1)).toNat
-
-end
-
-end A146696.P15331153710105126720
 
 /-! ## A146696.P9858459491635884913
 
@@ -4002,6 +3999,21 @@ end
 
 end A146696.P13644156667549660156
 
+/-! ## A146696.P14703035683493634662
+
+`A205810(A006967(n))`
+-/
+
+namespace A146696.P14703035683493634662
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A205810 (A006967 n).toNat
+
+end
+
+end A146696.P14703035683493634662
+
 /-!
 # A146697: Number of n X n binary arrays symmetric under 180 degree rotation with all ones connected only in a 1100-1100-0111 pattern in any orientation.
 
@@ -4022,36 +4034,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A146697.P2440513074979925344
-
-/-! ## A146697.P13168962826722166010
-
-`or(1, A339218(A067829(n+1)))`
--/
-
-namespace A146697.P13168962826722166010
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor 1 (A339218 (A067829 (n + 1)).toNat)
-
-end
-
-end A146697.P13168962826722166010
-
-/-! ## A146697.P16229730037632482790
-
-`or(1, A339218(A175075(n+1)))`
--/
-
-namespace A146697.P16229730037632482790
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor 1 (A339218 (A175075 (n + 1)).toNat)
-
-end
-
-end A146697.P16229730037632482790
 
 /-! ## A146697.P7691062007624270457
 
@@ -4074,20 +4056,20 @@ end A146697.P7691062007624270457
 The programs for A146698, there is no canonical definition to state claims against.
 -/
 
-/-! ## A146698.P14916310396406625809
+/-! ## A146698.P15629924642360747977
 
-`A146700(2*(n+2))`
+`A146700(2*n+3)`
 -/
 
-namespace A146698.P14916310396406625809
+namespace A146698.P15629924642360747977
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A146700 (2 * (n + 2))
+  A146700 (2 * n + 3)
 
 end
 
-end A146698.P14916310396406625809
+end A146698.P15629924642360747977
 
 /-!
 # A146699: Number of n X n binary arrays symmetric under horizontal reflection with all ones connected only in a 1100-1111-0010 pattern in any orientation.

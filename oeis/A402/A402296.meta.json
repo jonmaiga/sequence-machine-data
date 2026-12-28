@@ -1,0 +1,19 @@
+{
+  "description": "Recaman transform of triangular numbers.",
+  "id": "A402296",
+  "mentions": [
+    "A000217",
+    "A005132",
+    "A006509",
+    "A053461",
+    "A397813"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 67,
+    "source": "oeis-bfile"
+  }
+}

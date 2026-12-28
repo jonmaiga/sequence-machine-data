@@ -1,0 +1,18 @@
+{
+  "description": "Number of connected unlabeled block graphs on 2n+1 vertices in which every vertex has even degree.",
+  "id": "A401856",
+  "mentions": [
+    "A035053",
+    "A318601",
+    "A398771"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 30,
+    "source": "oeis-bfile"
+  }
+}

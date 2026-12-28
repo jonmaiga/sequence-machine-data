@@ -11,9 +11,9 @@ import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
-import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
+import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
@@ -25,16 +25,15 @@ import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
-import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
-import Seq.B000.C034
 import Seq.B000.C035
-import Seq.B000.C038
+import Seq.B000.C039
 import Seq.B000.C041
 import Seq.B000.C042
+import Seq.B000.C043
 import Seq.B000.C045
 import Seq.B000.C047
 import Seq.B000.C049
@@ -53,7 +52,6 @@ import Seq.B001.C013
 import Seq.B001.C014
 import Seq.B002.C001
 import Seq.B002.C002
-import Seq.B002.C007
 import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C001
@@ -110,21 +108,6 @@ set_option linter.unreachableTactic false
 
 The programs for A398600, there is no canonical definition to state claims against.
 -/
-
-/-! ## A398600.P4006072599534477836
-
-`A250250(A091202(n!))`
--/
-
-namespace A398600.P4006072599534477836
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A250250 (A091202 (Nat.factorial n)).toNat
-
-end
-
-end A398600.P4006072599534477836
 
 /-! ## A398600.P6010432873512398336
 
@@ -309,36 +292,6 @@ end
 
 end A398620.P14559183401028536133
 
-/-! ## A398620.P3408525850690433348
-
-`A368728(A035301(n))`
--/
-
-namespace A398620.P3408525850690433348
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A368728 (A035301 n).toNat
-
-end
-
-end A398620.P3408525850690433348
-
-/-! ## A398620.P1166979465600848686
-
-`A194978(A264392(n+1))`
--/
-
-namespace A398620.P1166979465600848686
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A194978 (A264392 (n + 1)).toNat
-
-end
-
-end A398620.P1166979465600848686
-
 /-! ## A398620.P9349850404954483847
 
 `∑[∑[A000120(A002137(n))]]`
@@ -502,21 +455,6 @@ end
 
 end A398630.P1951657881224432994
 
-/-! ## A398630.P13163552703289769703
-
-`A346307(A117117(n))`
--/
-
-namespace A398630.P13163552703289769703
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A346307 (A117117 n).toNat
-
-end
-
-end A398630.P13163552703289769703
-
 /-! ## A398630.P9720887898272593336
 
 `A136691(A358165(n))`
@@ -531,6 +469,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A398630.P9720887898272593336
+
+/-! ## A398630.P2540447411528304266
+
+`A288723(A081966(n+2))`
+-/
+
+namespace A398630.P2540447411528304266
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A288723 (A081966 (n + 2)).toNat
+
+end
+
+end A398630.P2540447411528304266
 
 /-!
 # A398634: Square array A(n,k), n >= 0, k >= 0, read by antidiagonals downwards, where A(n,k) is the number of permutations p of [n] such that |p(i+1)-p(i)| <> k for all 1 <= i < n.
@@ -567,36 +520,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A398634.P16839520597504563789
-
-/-! ## A398634.P31813355639214792
-
-`col(n)!%A265014(A013609(n+2))`
--/
-
-namespace A398634.P31813355639214792
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Nat.factorial (SequenceMachineLib.triCol n) : ℤ) (A265014 (A013609 (n + 2)).toNat)
-
-end
-
-end A398634.P31813355639214792
-
-/-! ## A398634.P12800557426409986306
-
-`A389570(n)%A368519(A000040(n+5))`
--/
-
-namespace A398634.P12800557426409986306
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A389570 n) (A368519 (A000040 (n + 5)).toNat)
-
-end
-
-end A398634.P12800557426409986306
 
 /-!
 # A398638: Number of quasi-cubic graphs on 2*n + 1 vertices.
@@ -865,6 +788,21 @@ end
 
 end A398644.P12608348815916739098
 
+/-! ## A398644.P11350532239028189414
+
+`A079978(A091948(A000361(2*n+1)²))`
+-/
+
+namespace A398644.P11350532239028189414
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A079978 (A091948 (A000361 (2 * n + 1) ^ 2).toNat).toNat
+
+end
+
+end A398644.P11350532239028189414
+
 /-! ## A398644.P10231244291057197940
 
 `A056029(A004188(n))`
@@ -974,6 +912,36 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A398649.P9281155134118883444
+
+/-! ## A398649.P15214853837631519188
+
+`A214527(n+1)%A097400(n)`
+-/
+
+namespace A398649.P15214853837631519188
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A214527 (n + 1)) (A097400 n)
+
+end
+
+end A398649.P15214853837631519188
+
+/-! ## A398649.P11593222802944251416
+
+`A352439(n+1)%A097400(n)`
+-/
+
+namespace A398649.P11593222802944251416
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A352439 (n + 1)) (A097400 n)
+
+end
+
+end A398649.P11593222802944251416
 
 /-!
 # A398650: Number of composite numbers less than the n-th primorial that have a common factor greater than 1 with the (n-1)-th primorial.
@@ -8009,27 +7977,6 @@ theorem P3681087345552598065.correct : P3681087345552598065.Spec := by
   simp only [A398679, Nat.add_sub_cancel]
 
 end A398679
-
-/-!
-# A398683: Numbers k such that C(k,5) = C(x,5) + C(y,5) + C(z,5) is solvable, where k > x >= y >= z > 5.
-
-The programs for A398683, there is no canonical definition to state claims against.
--/
-
-/-! ## A398683.P14399173827714740717
-
-`A368603(A212589(n)+8)`
--/
-
-namespace A398683.P14399173827714740717
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A368603 (A212589 n + 8).toNat
-
-end
-
-end A398683.P14399173827714740717
 
 /-!
 # A398687: Triangle T(n,k) read by rows that has the A001710(n)-th permutation in reverse colex order of [1,...,n] as row n.

@@ -1,0 +1,22 @@
+{
+  "description": "Numbers k such that A025487(k) can be written as a quotient in which every divisor d > 1 of A025487(k) occurs exactly once as a factor of the numerator or denominator.",
+  "id": "A402175",
+  "mentions": [
+    "A000005",
+    "A000583",
+    "A007955",
+    "A025487",
+    "A046523",
+    "A124832",
+    "A182358",
+    "A402176"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 59,
+    "source": "joeis"
+  }
+}

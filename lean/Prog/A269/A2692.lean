@@ -38,7 +38,7 @@ import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
-import Seq.B000.C042
+import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
@@ -47,7 +47,6 @@ import Seq.B000.C052
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
-import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
@@ -90,7 +89,6 @@ import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
-import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Tactics.Generated.keepers_merged
@@ -3504,6 +3502,32 @@ def P17351797436024327579.Spec : Prop :=
 
 end A269237
 
+/-! ## A269237.P9683696762064939077
+
+`(n+1)*∑[A069128(n+1)]`
+-/
+
+namespace A269237.P9683696762064939077
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A069128 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (n + 1 : ℤ) * (∑ j ∈ Finset.range (n + 1), f1 j)
+
+end
+
+end A269237.P9683696762064939077
+
+namespace A269237
+
+/-- `(n+1)*∑[A069128(n+1)]` -/
+def P9683696762064939077.Spec : Prop :=
+  ∀ n, P9683696762064939077.a n = A269237 n
+
+end A269237
+
 /-! ## A269237.P1127956031628112765
 
 `(n+2)*A006564(n+1)-(n+1)`
@@ -3555,6 +3579,29 @@ def P1335406740405513848.Spec : Prop :=
 /-- Found by the tactic `unfold_references`. -/
 theorem P1335406740405513848.correct : P1335406740405513848.Spec := by
   sequence_tactic Tactics.unfold_references [A269237] [A269237.P1335406740405513848.a, A269237.P5983247258928371231.a] [A000217, A000217.P10269402890581615239.a, A062786, A062786.P7119948337593956357.a] {features := ["choose"]}
+
+end A269237
+
+/-! ## A269237.P12820693953988522085
+
+`(n+1)*A063522(n+1)`
+-/
+
+namespace A269237.P12820693953988522085
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (n + 1 : ℤ) * A063522 (n + 1)
+
+end
+
+end A269237.P12820693953988522085
+
+namespace A269237
+
+/-- `(n+1)*A063522(n+1)` -/
+def P12820693953988522085.Spec : Prop :=
+  ∀ n, P12820693953988522085.a n = A269237 n
 
 end A269237
 
@@ -8743,20 +8790,20 @@ end A269275.P3882077468724672368
 The programs for A269276, there is no canonical definition to state claims against.
 -/
 
-/-! ## A269276.P14496135702682928944
+/-! ## A269276.P14829137461111279915
 
-`A160124(A053122(n)²)`
+`A070678(A337956(n+1))`
 -/
 
-namespace A269276.P14496135702682928944
+namespace A269276.P14829137461111279915
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A160124 (A053122 n ^ 2).toNat
+  A070678 (A337956 (n + 1)).toNat
 
 end
 
-end A269276.P14496135702682928944
+end A269276.P14829137461111279915
 
 /-!
 # A269277: Number of 2 X n 0..3 arrays with some element plus some horizontally or antidiagonally adjacent neighbor totalling three exactly once.

@@ -23,11 +23,12 @@
     "easy",
     "formulas",
     "nice",
-    "nonn"
+    "nonn",
+    "tabl"
   ],
   "terms": {
-    "offset": 0,
-    "size": 105,
-    "source": "joeis"
+    "offset": 1,
+    "size": 104,
+    "source": "oeis-bfile"
   }
 }

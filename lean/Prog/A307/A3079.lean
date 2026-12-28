@@ -16,6 +16,7 @@ import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
+import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
@@ -29,9 +30,9 @@ import Seq.B000.C026
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
-import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C041
 import Seq.B000.C042
@@ -963,20 +964,20 @@ end
 
 end A307909.P5529653389643748773
 
-/-! ## A307909.P10886928728228408346
+/-! ## A307909.P1334763650277297673
 
-`A328869(A191317(n))`
+`A082447(A099950(n+1))`
 -/
 
-namespace A307909.P10886928728228408346
+namespace A307909.P1334763650277297673
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A328869 (A191317 n).toNat
+  A082447 (A099950 (n + 1)).toNat
 
 end
 
-end A307909.P10886928728228408346
+end A307909.P1334763650277297673
 
 /-!
 # A307910: Square array A(n,k), n >= 0, k >= 0, read by antidiagonals, where column k is the expansion of 1/sqrt(1 - 2*k*x + k*(k-4)*x^2).
@@ -3853,21 +3854,6 @@ end A307966
 The programs for A307968, there is no canonical definition to state claims against.
 -/
 
-/-! ## A307968.P14853749836204607598
-
-`A292861(n)+A124762(A351790(n))`
--/
-
-namespace A307968.P14853749836204607598
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A292861 n + A124762 (A351790 n).toNat
-
-end
-
-end A307968.P14853749836204607598
-
 /-! ## A307968.P14041610590647473600
 
 `A030599(A026713(n))*A292861(n)`
@@ -4247,27 +4233,6 @@ end
 
 end A307973.P5352033550331651934
 
-/-! ## A307973.P18207922382147194290
-
-`lt[A333382(A375126(n)), A138532(n+2)]`
--/
-
-namespace A307973.P18207922382147194290
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A333382 (A375126 n).toNat
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A138532 (n + 2)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
-
-end
-
-end A307973.P18207922382147194290
-
 /-! ## A307973.P13973127450718613136
 
 `lt[A035195(A297794(n+1)), A138532(n+2)]`
@@ -4288,6 +4253,27 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A307973.P13973127450718613136
+
+/-! ## A307973.P8617427212976152784
+
+`eq[A098873(n+1), A100047(n)]`
+-/
+
+namespace A307973.P8617427212976152784
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A098873 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A100047 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
+
+end
+
+end A307973.P8617427212976152784
 
 /-!
 # A307975: G.f. A(x) satisfies: A(x) = x * exp(Sum_{k>=1} (A(x^k) + sigma(k)*x^k)/k).
@@ -4370,6 +4356,21 @@ end
 
 end A307976.P14828625552226397281
 
+/-! ## A307976.P7039836010002166027
+
+`A305930(A028283(n+1))`
+-/
+
+namespace A307976.P7039836010002166027
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A305930 (A028283 (n + 1)).toNat
+
+end
+
+end A307976.P7039836010002166027
+
 /-! ## A307976.P13168788266128788008
 
 `A123621(A360272(n+1))`
@@ -4420,21 +4421,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A307978.P13309502758925491925
-
-/-! ## A307978.P13745097331839941565
-
-`A046521(n+2)*A339659(A324886(n+2))`
--/
-
-namespace A307978.P13745097331839941565
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A046521 (n + 2) * A339659 (A324886 (n + 2)).toNat
-
-end
-
-end A307978.P13745097331839941565
 
 /-!
 # A307979: Expansion of e.g.f. exp((cosh(x) - cos(x))/2) (even powers only).
@@ -4796,6 +4782,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A307984.P11664615869920014404
+
+/-! ## A307984.P14983283521404910329
+
+`A370585(A077168(n))`
+-/
+
+namespace A307984.P14983283521404910329
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A370585 (A077168 n).toNat
+
+end
+
+end A307984.P14983283521404910329
 
 /-!
 # A307985: Number of integer-sided triangles with perimeter n and sides a, b, and c such that a <= b <= c and b|n.
@@ -5944,52 +5945,6 @@ def P7008256544090265412.Spec : Prop :=
 
 end A307990
 
-/-! ## A307990.P10417163246119240895
-
-`A124766(A358831(n)%A151880(n))`
--/
-
-namespace A307990.P10417163246119240895
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A124766 (Int.tmod (A358831 n) (A151880 n)).toNat
-
-end
-
-end A307990.P10417163246119240895
-
-namespace A307990
-
-/-- `A124766(A358831(n)%A151880(n))` -/
-def P10417163246119240895.Spec : Prop :=
-  ∀ n, P10417163246119240895.a n = A307990 (n + 1)
-
-end A307990
-
-/-! ## A307990.P9905825522087145406
-
-`A124761(A064722(n+1)+A028364(n))`
--/
-
-namespace A307990.P9905825522087145406
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A124761 (A064722 (n + 1) + A028364 n).toNat
-
-end
-
-end A307990.P9905825522087145406
-
-namespace A307990
-
-/-- `A124761(A064722(n+1)+A028364(n))` -/
-def P9905825522087145406.Spec : Prop :=
-  ∀ n, P9905825522087145406.a n = A307990 (n + 1)
-
-end A307990
-
 /-!
 # A307994: G.f. A(x) satisfies: A(x) = x + x^2 + x^3 + x^4 * (1 + A(x) + A(x^2) + A(x^3) + ...).
 
@@ -6220,6 +6175,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A307998.P13526242510458581334
+
+/-! ## A307998.P9394490132697535184
+
+`A058318(A178618(n))`
+-/
+
+namespace A307998.P9394490132697535184
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A058318 (A178618 n).toNat
+
+end
+
+end A307998.P9394490132697535184
 
 /-!
 # A307999: G.f. A(x) satisfies: 1 = Sum_{n>=0} x^n * (1 - (-1)^n*A(x))^(n+1), where A(0) = 0.

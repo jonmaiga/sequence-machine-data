@@ -1,0 +1,24 @@
+{
+  "description": "Numbers k such that lambda_k == -(a - 1 + a^(-1)) (mod a^2 + a^(-2)), where Sum_{k>=0} lambda_k*q^k = Product_{j>=1} (1 - q^j)/((1 - a*q^j)*(1 - q^j/a)) is the crank generating function.",
+  "id": "A403013",
+  "mentions": [
+    "A000041",
+    "A052002",
+    "A064391",
+    "A403008",
+    "A403009",
+    "A403011",
+    "A403012"
+  ],
+  "tags": [
+    "fini",
+    "formulas",
+    "full",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 23,
+    "source": "oeis-entry"
+  }
+}

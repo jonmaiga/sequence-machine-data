@@ -1,0 +1,19 @@
+{
+  "description": "Number of 4-abundant numbers (A068404) not exceeding 10^n.",
+  "id": "A403731",
+  "mentions": [
+    "A068404",
+    "A302992",
+    "A403730",
+    "A403732"
+  ],
+  "tags": [
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 5,
+    "size": 12,
+    "source": "oeis-entry"
+  }
+}

@@ -1,15 +1,17 @@
 {
-  "description": "This sequence needs a proper definition.",
+  "description": "Triangle read by rows: T(n, k) is the coefficient of x^k in P_n(x) for n >= 0 and 0 <= k <= n, where Sum_{n>=0} P_n(x)*t^n/n! = exp(x*t) / (2*t^3 + 3*t^2 - 1).",
   "id": "A137943",
-  "mentions": [],
+  "mentions": [
+    "A053088"
+  ],
   "tags": [
+    "formulas",
     "sign",
-    "tabl",
-    "uned"
+    "tabl"
   ],
   "terms": {
     "offset": 1,
-    "size": 50,
-    "source": "oeis-entry"
+    "size": 55,
+    "source": "joeis"
   }
 }

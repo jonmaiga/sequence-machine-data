@@ -1,0 +1,20 @@
+{
+  "description": "Triangular numbers whose number of divisors is a highly composite number.",
+  "id": "A403593",
+  "mentions": [
+    "A000005",
+    "A000217",
+    "A002182",
+    "A076711",
+    "A116541",
+    "A403596"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 50,
+    "source": "oeis-bfile"
+  }
+}

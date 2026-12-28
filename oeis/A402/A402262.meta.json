@@ -1,0 +1,19 @@
+{
+  "description": "Integers whose binary expansions, when prefixed by 0, have nondecreasing lengths of maximal alternating-bit runs.",
+  "id": "A402262",
+  "mentions": [
+    "A000041",
+    "A129594",
+    "A194602"
+  ],
+  "tags": [
+    "base",
+    "less",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 56,
+    "source": "joeis"
+  }
+}

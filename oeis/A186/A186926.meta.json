@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of isosceles right triangles in a set of n points in the plane.",
+  "description": "Maximum number of isosceles right triangles in a set of n points in the plane.",
   "id": "A186926",
   "mentions": [
     "A051602",

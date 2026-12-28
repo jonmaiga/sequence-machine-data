@@ -1,0 +1,18 @@
+{
+  "description": "Number of permutations of [n] in which every cycle has an equal number of cyclic ascents and cyclic descents.",
+  "id": "A403177",
+  "mentions": [
+    "A000085",
+    "A008292",
+    "A025585"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 25,
+    "source": "oeis-bfile"
+  }
+}

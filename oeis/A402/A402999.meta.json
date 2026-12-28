@@ -1,0 +1,17 @@
+{
+  "description": "Number of reduced 8 X n Latin rectangles.",
+  "id": "A402999",
+  "mentions": [
+    "A001009"
+  ],
+  "tags": [
+    "hard",
+    "nonn",
+    "unreviewed"
+  ],
+  "terms": {
+    "offset": 8,
+    "size": 7,
+    "source": "oeis-bfile"
+  }
+}

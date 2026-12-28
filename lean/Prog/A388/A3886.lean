@@ -12,20 +12,20 @@ import Seq.B002.C006
 import Seq.B004.C000
 import Seq.B004.C002
 import Seq.B006.C001
+import Seq.B008.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C007
 import Seq.Opaque.C008
-import Seq.Opaque.C013
+import Seq.Opaque.C012
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C017
 import Seq.Opaque.C019
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 /-!
@@ -265,27 +265,6 @@ end
 
 end A388654.P14062354146398091998
 
-/-! ## A388654.P17092618425698355230
-
-`lt[A367580(n+1), A057521(n+1)]+1`
--/
-
-namespace A388654.P17092618425698355230
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A367580 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A057521 (n + 1)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n + 1
-
-end
-
-end A388654.P17092618425698355230
-
 /-! ## A388654.P4737036915371049877
 
 `∩[A010434(n+1), A225353(n+1)]`
@@ -307,6 +286,28 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A388654.P4737036915371049877
+
+/-! ## A388654.P15087511511799909899
+
+`∩[A010434(n+1), A299117(n+1)]`
+-/
+
+namespace A388654.P15087511511799909899
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A010434 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A299117 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A388654.P15087511511799909899
 
 /-!
 # A388655: Continued fraction expansion of 6*Sum_{k>=0} 12^(-2^k).

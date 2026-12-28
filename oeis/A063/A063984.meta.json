@@ -1,5 +1,5 @@
 {
-  "description": "Minimal number of integer points in the Euclidean plane which are contained in the interior of any convex n-gon whose vertices have integer coordinates.",
+  "description": "Minimum number of integer points in the Euclidean plane which are contained in the interior of any convex n-gon whose vertices have integer coordinates.",
   "id": "A063984",
   "mentions": [
     "A070911",

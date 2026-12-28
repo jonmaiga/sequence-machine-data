@@ -1,8 +1,9 @@
 {
-  "description": "Sum of digits of zero-absent composite a(n) equals number of prime factors.",
+  "description": "Composite numbers without 0 whose sum of digits and number of prime factors counted with multiplicity are equal.",
   "id": "A050690",
   "mentions": [
     "A050689",
+    "A052382",
     "A057531",
     "A057532",
     "A063737",
@@ -19,6 +20,6 @@
   "terms": {
     "offset": 1,
     "size": 24,
-    "source": "oeis-entry"
+    "source": "oeis-bfile"
   }
 }

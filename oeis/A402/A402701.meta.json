@@ -1,0 +1,21 @@
+{
+  "description": "Array read by upwards antidiagonals: T(n,k) is the coefficient of x^n in ((1 - (k^2 + 1)*x)/(1 - x))^(-1/k) for n >= 0, k >= 1.",
+  "id": "A402701",
+  "mentions": [
+    "A000027",
+    "A011782",
+    "A085362",
+    "A361375"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn",
+    "tabl"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 55,
+    "source": "joeis"
+  }
+}

@@ -31,7 +31,7 @@ import Seq.B000.C029
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
-import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C044
@@ -49,7 +49,7 @@ import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
-import Seq.B001.C012
+import Seq.B001.C013
 import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
@@ -58,6 +58,7 @@ import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B002.C007
+import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C003
@@ -69,6 +70,7 @@ import Seq.B005.C001
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B006.C002
+import Seq.B008.C000
 import Seq.B009.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
@@ -81,11 +83,10 @@ import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
-import Seq.Opaque.C010
 import Seq.Opaque.C012
 import Seq.Opaque.C013
+import Seq.Opaque.C015
 import Seq.Opaque.C016
-import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
@@ -2794,6 +2795,29 @@ def P13652254460340086708.Spec : Prop :=
 /-- Found by the tactic `unfold_grind_references`. -/
 theorem P13652254460340086708.correct : P13652254460340086708.Spec := by
   sequence_tactic Tactics.unfold_grind_references [A074508] [A074508.P13652254460340086708.a, A074508.P7041777955413014859.a] [A024088, A024088.P4916598862229937563.a, A074556, A074556.P4378652583454655488.a]
+
+end A074508
+
+/-! ## A074508.P4918998411642980543
+
+`A334781(A167614(n+2))`
+-/
+
+namespace A074508.P4918998411642980543
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A334781 (A167614 (n + 2)).toNat
+
+end
+
+end A074508.P4918998411642980543
+
+namespace A074508
+
+/-- `A334781(A167614(n+2))` -/
+def P4918998411642980543.Spec : Prop :=
+  ∀ n, P4918998411642980543.a n = A074508 n
 
 end A074508
 
@@ -18056,21 +18080,6 @@ end
 
 end A074586.P2538860821278207496
 
-/-! ## A074586.P13878657784390013354
-
-`A125936(A114706(n+1))`
--/
-
-namespace A074586.P13878657784390013354
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A125936 (A114706 (n + 1)).toNat
-
-end
-
-end A074586.P13878657784390013354
-
 /-! ## A074586.P5577692181348364232
 
 `A162352(A321331(n)+2)`
@@ -19127,6 +19136,29 @@ def P3220873197047039030.Spec : Prop :=
 
 end A074592
 
+/-! ## A074592.P15817423680740174078
+
+`A028233(A084365(n+1))`
+-/
+
+namespace A074592.P15817423680740174078
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028233 (A084365 (n + 1)).toNat
+
+end
+
+end A074592.P15817423680740174078
+
+namespace A074592
+
+/-- `A028233(A084365(n+1))` -/
+def P15817423680740174078.Spec : Prop :=
+  ∀ n, P15817423680740174078.a n = A074592 (n + 1)
+
+end A074592
+
 /-! ## A074592.P7302074135042068815
 
 `A361119(A361103(n+1))`
@@ -19147,29 +19179,6 @@ namespace A074592
 /-- `A361119(A361103(n+1))` -/
 def P7302074135042068815.Spec : Prop :=
   ∀ n, P7302074135042068815.a n = A074592 (n + 1)
-
-end A074592
-
-/-! ## A074592.P144775927668287297
-
-`A308480(A084365(n+1))`
--/
-
-namespace A074592.P144775927668287297
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A308480 (A084365 (n + 1)).toNat
-
-end
-
-end A074592.P144775927668287297
-
-namespace A074592
-
-/-- `A308480(A084365(n+1))` -/
-def P144775927668287297.Spec : Prop :=
-  ∀ n, P144775927668287297.a n = A074592 (n + 1)
 
 end A074592
 
@@ -19270,6 +19279,29 @@ namespace A074593
 /-- `A002034(A084365(n+1))` -/
 def P5463474803730799344.Spec : Prop :=
   ∀ n, P5463474803730799344.a n = A074593 (n + 1)
+
+end A074593
+
+/-! ## A074593.P12825804808851704548
+
+`A111089(A361102(n+2))`
+-/
+
+namespace A074593.P12825804808851704548
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A111089 (A361102 (n + 2)).toNat
+
+end
+
+end A074593.P12825804808851704548
+
+namespace A074593
+
+/-- `A111089(A361102(n+2))` -/
+def P12825804808851704548.Spec : Prop :=
+  ∀ n, P12825804808851704548.a n = A074593 (n + 1)
 
 end A074593
 
@@ -19405,6 +19437,29 @@ def P9122962199308881932.Spec : Prop :=
 
 end A074594
 
+/-! ## A074594.P16362675899581694699
+
+`A001222(A084365(n+1))`
+-/
+
+namespace A074594.P16362675899581694699
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001222 (A084365 (n + 1)).toNat
+
+end
+
+end A074594.P16362675899581694699
+
+namespace A074594
+
+/-- `A001222(A084365(n+1))` -/
+def P16362675899581694699.Spec : Prop :=
+  ∀ n, P16362675899581694699.a n = A074594 (n + 1)
+
+end A074594
+
 /-! ## A074594.P15318810274639473834
 
 `∑{p}[A024619(n+1), A001222(#)]`
@@ -19428,32 +19483,6 @@ namespace A074594
 /-- `∑{p}[A024619(n+1), A001222(#)]` -/
 def P15318810274639473834.Spec : Prop :=
   ∀ n, P15318810274639473834.a n = A074594 (n + 1)
-
-end A074594
-
-/-! ## A074594.P16090737151703896233
-
-`A001222(∏{p}[A024619(n+1), #])`
--/
-
-namespace A074594.P16090737151703896233
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A024619 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001222 (∏ p ∈ Nat.primeFactors (f1 n).natAbs, p)
-
-end
-
-end A074594.P16090737151703896233
-
-namespace A074594
-
-/-- `A001222(∏{p}[A024619(n+1), #])` -/
-def P16090737151703896233.Spec : Prop :=
-  ∀ n, P16090737151703896233.a n = A074594 (n + 1)
 
 end A074594
 
@@ -19596,29 +19625,6 @@ namespace A074594
 /-- `A158210(A360529(n+1))` -/
 def P11896744339679670002.Spec : Prop :=
   ∀ n, P11896744339679670002.a n = A074594 (n + 1)
-
-end A074594
-
-/-! ## A074594.P9069246285919786636
-
-`A001222(A084365(n+1)²)/2`
--/
-
-namespace A074594.P9069246285919786636
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A001222 (A084365 (n + 1) ^ 2).toNat : ℚ) / 2
-
-end
-
-end A074594.P9069246285919786636
-
-namespace A074594
-
-/-- `A001222(A084365(n+1)²)/2` -/
-def P9069246285919786636.Spec : Prop :=
-  ∀ n, P9069246285919786636.a n = (A074594 (n + 1) : ℚ)
 
 end A074594
 

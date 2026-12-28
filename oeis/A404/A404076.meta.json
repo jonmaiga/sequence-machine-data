@@ -1,0 +1,17 @@
+{
+  "description": "Number of 3-dimensional plasma partitions of 2*n+7.",
+  "id": "A404076",
+  "mentions": [
+    "A053253",
+    "A095913",
+    "A404077"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 41,
+    "source": "oeis-bfile"
+  }
+}

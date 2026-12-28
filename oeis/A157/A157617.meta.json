@@ -1,5 +1,5 @@
 {
-  "description": "On an n X n board, a(n) is the maximal number of squares covered by a self-avoiding cycle made of alternated vertical and horizontal unit length steps.",
+  "description": "On an n X n board, a(n) is the maximum number of squares covered by a self-avoiding cycle made of alternated vertical and horizontal unit length steps.",
   "id": "A157617",
   "mentions": [
     "A157615",

@@ -1,5 +1,5 @@
 {
-  "description": "The maximal number of solutions for a given row of a skyscraper puzzle of size n X n.",
+  "description": "The maximum number of solutions for a given row of a skyscraper puzzle of size n X n.",
   "id": "A218531",
   "mentions": [
     "A132393"

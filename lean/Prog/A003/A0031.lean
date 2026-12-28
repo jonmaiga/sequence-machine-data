@@ -18,29 +18,28 @@ import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
-import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
+import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
+import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C036
-import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
-import Seq.B000.C044
+import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C049
@@ -55,7 +54,9 @@ import Seq.B001.C007
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
+import Seq.B001.C012
 import Seq.B001.C013
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -3552,7 +3553,7 @@ end
 end A003140.P18342588065000235014
 
 /-!
-# A003141: Minimal number of arcs whose reversal yields a transitive tournament.
+# A003141: Minimum number of arcs whose reversal yields a transitive tournament.
 
 The programs for A003141, there is no canonical definition to state claims against.
 -/
@@ -3656,6 +3657,21 @@ end A003141.P10871147787565262708
 The programs for A003142, there is no canonical definition to state claims against.
 -/
 
+/-! ## A003142.P5270287782109064591
+
+`A369464(A178778(n))`
+-/
+
+namespace A003142.P5270287782109064591
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A369464 (A178778 n).toNat
+
+end
+
+end A003142.P5270287782109064591
+
 /-! ## A003142.P4908351431549134394
 
 `A183112(n)+A055498(n)`
@@ -3685,21 +3701,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A003142.P16518858730312301342
-
-/-! ## A003142.P9241909813675073370
-
-`A333106(n)-A139800(n)`
--/
-
-namespace A003142.P9241909813675073370
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A333106 n - A139800 n
-
-end
-
-end A003142.P9241909813675073370
 
 /-!
 # A003143: a(2*n) = floor( 17*2^n/14 ), a(2*n+1) = floor( 12*2^n/7 ).
@@ -11560,6 +11561,32 @@ def P11419949374463217944.Spec : Prop :=
 
 end A003169
 
+/-! ## A003169.P5350066232302237804
+
+`A193091(∑[n]+n)`
+-/
+
+namespace A003169.P5350066232302237804
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A193091 (∑ j ∈ Finset.range (n + 1), f1 j + n)
+
+end
+
+end A003169.P5350066232302237804
+
+namespace A003169
+
+/-- `A193091(∑[n]+n)` -/
+def P5350066232302237804.Spec : Prop :=
+  ∀ n, P5350066232302237804.a n = A003169 (n + 1)
+
+end A003169
+
 /-! ## A003169.P198743859321289559
 
 `A007165(2*(1+n))`
@@ -11609,32 +11636,6 @@ def P10409391122055818636.Spec : Prop :=
 
 end A003169
 
-/-! ## A003169.P13877306204280516645
-
-`record[A100326(A053616(n)+n)]`
--/
-
-namespace A003169.P13877306204280516645
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A100326 (A053616 n + (n : ℤ)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A003169.P13877306204280516645
-
-namespace A003169
-
-/-- `record[A100326(A053616(n)+n)]` -/
-def P13877306204280516645.Spec : Prop :=
-  ∀ n, P13877306204280516645.a n = A003169 (n + 1)
-
-end A003169
-
 /-! ## A003169.P4061940977991544751
 
 `record[A100326(A326822(n)+n)]`
@@ -11658,32 +11659,6 @@ namespace A003169
 /-- `record[A100326(A326822(n)+n)]` -/
 def P4061940977991544751.Spec : Prop :=
   ∀ n, P4061940977991544751.a n = A003169 (n + 1)
-
-end A003169
-
-/-! ## A003169.P14378520162331960634
-
-`record[(1-A053616(n))*A100326(n)]`
--/
-
-namespace A003169.P14378520162331960634
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (1 - A053616 n) * A100326 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A003169.P14378520162331960634
-
-namespace A003169
-
-/-- `record[(1-A053616(n))*A100326(n)]` -/
-def P14378520162331960634.Spec : Prop :=
-  ∀ n, P14378520162331960634.a n = A003169 (n + 1)
 
 end A003169
 
@@ -13986,99 +13961,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A003190.P2701788445321735389
-
-/-!
-# A003192: Length of uncrossed knight's path on an n X n board.
-
-The programs for A003192, there is no canonical definition to state claims against.
--/
-
-/-! ## A003192.P3342444105996888079
-
-`∑[∑[a(n-5)²]]` with `a(0)=0, a(1)=0, a(2)=2, a(3)=1, a(4)=2, a(5)=2`
--/
-
-namespace A003192.P3342444105996888079
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.rec [0, 0, 2, 1, 2, 2] fun n f2 =>
-  f2 (n - 5) ^ 2
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A003192.P3342444105996888079
-
-/-! ## A003192.P7598923654847616653
-
-`A259195(1+6*n)`
--/
-
-namespace A003192.P7598923654847616653
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A259195 (1 + 6 * n)
-
-end
-
-end A003192.P7598923654847616653
-
-/-! ## A003192.P16589328156986308739
-
-`round(log(A205499(n+1))²)`
--/
-
-namespace A003192.P16589328156986308739
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway (Real.log (A205499 (n + 1) : ℝ) ^ 2)
-
-end
-
-end A003192.P16589328156986308739
-
-/-! ## A003192.P6503842180216916052
-
-`∑[floor(log(A102647(n+3)))]`
--/
-
-namespace A003192.P6503842180216916052
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊Real.log (A102647 (n + 3) : ℝ)⌋
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A003192.P6503842180216916052
-
-/-! ## A003192.P6120759935322419341
-
-`round(∑[log2(A073128(n+2))])`
--/
-
-namespace A003192.P6120759935322419341
-noncomputable section
-
-def f1 : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  Real.logb 2 (A073128 (n + 2) : ℝ)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway (∑ j ∈ Finset.range (n + 1), f1 j)
-
-end
-
-end A003192.P6120759935322419341
 
 /-!
 # A003194: Susceptibility series for b.c.c. lattice.

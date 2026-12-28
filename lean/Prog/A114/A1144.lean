@@ -23,6 +23,7 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
+import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
@@ -30,10 +31,10 @@ import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C033
-import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
@@ -51,6 +52,7 @@ import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C009
 import Seq.B001.C011
+import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C001
@@ -71,6 +73,7 @@ import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B007.C000
+import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B009.C000
 import Seq.Opaque.C000
@@ -3057,6 +3060,21 @@ end
 
 end A114423.P5215529632733992191
 
+/-! ## A114423.P8590767299249946564
+
+`A335449(A134151(n+1))`
+-/
+
+namespace A114423.P8590767299249946564
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A335449 (A134151 (n + 1)).toNat
+
+end
+
+end A114423.P8590767299249946564
+
 /-! ## A114423.P4169995015253223367
 
 `A181502(A136170(n))+A152656(n)`
@@ -3086,21 +3104,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A114423.P13537225566920191325
-
-/-! ## A114423.P3585590658669112400
-
-`A347706(A187829(n+1))+A152656(n)`
--/
-
-namespace A114423.P3585590658669112400
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A347706 (A187829 (n + 1)).toNat + A152656 n
-
-end
-
-end A114423.P3585590658669112400
 
 /-!
 # A114425: Product of the first n 3-almost primes (A014612).
@@ -4878,19 +4881,34 @@ end
 
 end A114440.P6631728249966168153
 
-/-! ## A114440.P9543995753619017461
+/-! ## A114440.P3784419866336766859
 
-`∩[A342191(n+1), A356349(n+1)]`
+`A097569(A132264(n+1))`
 -/
 
-namespace A114440.P9543995753619017461
+namespace A114440.P3784419866336766859
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A097569 (A132264 (n + 1)).toNat
+
+end
+
+end A114440.P3784419866336766859
+
+/-! ## A114440.P2141085250390159210
+
+`∩[A308560(n+1), A343951(n+1)]`
+-/
+
+namespace A114440.P2141085250390159210
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A342191 (n + 1)
+  A308560 (n + 1)
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A356349 (n + 1)
+  A343951 (n + 1)
 
 open Classical in
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
@@ -4898,7 +4916,7 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A114440.P9543995753619017461
+end A114440.P2141085250390159210
 
 /-!
 # A114441: Indices of 3-almost prime pentagonal numbers.
@@ -7845,6 +7863,29 @@ def P7574142810285863563.Spec : Prop :=
 
 end A114458
 
+/-! ## A114458.P1471788742997890022
+
+`A137735(A017257(n+1))`
+-/
+
+namespace A114458.P1471788742997890022
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A137735 (A017257 (n + 1)).toNat
+
+end
+
+end A114458.P1471788742997890022
+
+namespace A114458
+
+/-- `A137735(A017257(n+1))` -/
+def P1471788742997890022.Spec : Prop :=
+  ∀ n, P1471788742997890022.a n = A114458 (n + 1)
+
+end A114458
+
 /-! ## A114458.P13705393152325115243
 
 `A339183(A099048(n+1))`
@@ -8290,21 +8331,6 @@ end
 
 end A114463.P9009075193955973960
 
-/-! ## A114463.P15906570087631627869
-
-`A135331(A024656(n))`
--/
-
-namespace A114463.P15906570087631627869
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A135331 (A024656 n).toNat
-
-end
-
-end A114463.P15906570087631627869
-
 /-!
 # A114464: Number of Dyck paths of semilength n having no ascents of length 2 that start at an even level.
 
@@ -8329,21 +8355,6 @@ end
 
 end A114464.P10214500835392297201
 
-/-! ## A114464.P13405191896372768507
-
-`A172311(A000083(n))`
--/
-
-namespace A114464.P13405191896372768507
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A172311 (A000083 n).toNat
-
-end
-
-end A114464.P13405191896372768507
-
 /-! ## A114464.P2704144214967146060
 
 `A081727(A151416(n))`
@@ -8358,6 +8369,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A114464.P2704144214967146060
+
+/-! ## A114464.P137948597904331194
+
+`A304882(A101499(n))`
+-/
+
+namespace A114464.P137948597904331194
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A304882 (A101499 n).toNat
+
+end
+
+end A114464.P137948597904331194
 
 /-! ## A114464.P4029370515514155965
 
@@ -8785,21 +8811,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A114471.P16578228022954345145
-
-/-! ## A114471.P6268465404941082993
-
-`A124768(A225642(n+5))+A069700(n+1)`
--/
-
-namespace A114471.P6268465404941082993
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A124768 (A225642 (n + 5)).toNat + A069700 (n + 1)
-
-end
-
-end A114471.P6268465404941082993
 
 /-! ## A114471.P2578767112340141932
 
@@ -9793,10 +9804,6 @@ namespace A114480
 def P2768911366078675372.Spec : Prop :=
   ∀ n, P2768911366078675372.a n = A114480 (n + 1)
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P2768911366078675372.correct : P2768911366078675372.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A114480] [A114480.P2768911366078675372.a, A114480.P7868779738620357469.a] [A000045, A000045.P11838749114346432762.a]
-
 end A114480
 
 /-! ## A114480.P13824078918643189795
@@ -10266,21 +10273,6 @@ end
 
 end A114483.P16026277667219474047
 
-/-! ## A114483.P12263314386975352625
-
-`A250104(A137560(n))`
--/
-
-namespace A114483.P12263314386975352625
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A250104 (A137560 n).toNat
-
-end
-
-end A114483.P12263314386975352625
-
 /-! ## A114483.P3112441655422284184
 
 `A286990(A226085(n+2))`
@@ -10316,6 +10308,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A114483.P11678122777475406457
+
+/-! ## A114483.P935366690398267473
+
+`A153778(A312893(n+1))`
+-/
+
+namespace A114483.P935366690398267473
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A153778 (A312893 (n + 1)).toNat
+
+end
+
+end A114483.P935366690398267473
 
 /-!
 # A114485: Number of decimal digits in !(10^n), where !x is the subfactorial.
@@ -10658,30 +10665,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A114492.P9314812903507365945
-
-/-!
-# A114494: Triangle read by rows: T(n,k) is number of hill-free Dyck paths of semilength n and having k returns to the x-axis. (A Dyck path is said to be hill-free if it has no peaks at level 1.)
-
-The programs for A114494, there is no canonical definition to state claims against.
--/
-
-/-! ## A114494.P3792861423258065914
-
-`A059365(record[gcd(n, A059341(n))])`
--/
-
-namespace A114494.P3792861423258065914
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (n : ℤ) (A059341 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A059365 (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n))
-
-end
-
-end A114494.P3792861423258065914
 
 /-!
 # A114495: Number of returns to the x-axis in all hill-free Dyck paths of semilength n (a Dyck path is said to be hill-free if it has no peaks at level 1).
@@ -11244,6 +11227,32 @@ namespace A114496
 /-- `A209414((n+1)²+n²)` -/
 def P6160988810134141723.Spec : Prop :=
   ∀ n, P6160988810134141723.a n = A114496 n
+
+end A114496
+
+/-! ## A114496.P10185587851801735374
+
+`A297898(4*∑[n])`
+-/
+
+namespace A114496.P10185587851801735374
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A297898 (4 * (∑ j ∈ Finset.range (n + 1), f1 j))
+
+end
+
+end A114496.P10185587851801735374
+
+namespace A114496
+
+/-- `A297898(4*∑[n])` -/
+def P10185587851801735374.Spec : Prop :=
+  ∀ n, P10185587851801735374.a n = A114496 n
 
 end A114496
 

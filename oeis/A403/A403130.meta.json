@@ -1,0 +1,20 @@
+{
+  "description": "Decimal expansion of Sum_{k>=0} 1/2^Fibonacci(2*k).",
+  "id": "A403130",
+  "mentions": [
+    "A000045",
+    "A000301",
+    "A001906",
+    "A157196",
+    "A402755"
+  ],
+  "tags": [
+    "cons",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 89,
+    "source": "joeis"
+  }
+}

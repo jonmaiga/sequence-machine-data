@@ -13,22 +13,20 @@ import Seq.B000.C012
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
-import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C023
-import Seq.B000.C026
+import Seq.B000.C024
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
-import Seq.B000.C031
-import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
+import Seq.B000.C040
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C048
@@ -46,6 +44,7 @@ import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B001.C014
+import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -59,6 +58,7 @@ import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C004
 import Seq.B003.C005
+import Seq.B003.C006
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
@@ -75,6 +75,7 @@ import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B009.C000
 import Seq.B010.C000
+import Seq.B011.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -88,7 +89,6 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
-import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -100,7 +100,6 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
-import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.unfold_grind_references
@@ -132,6 +131,21 @@ end
 
 end A318800.P17483860855941753013
 
+/-! ## A318800.P12243180199086136336
+
+`A004180(A318853(n))`
+-/
+
+namespace A318800.P12243180199086136336
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004180 (A318853 n).toNat
+
+end
+
+end A318800.P12243180199086136336
+
 /-!
 # A318801: Number of rooted trees with n nodes such that no more than seven subtrees of the same size extend from the same node.
 
@@ -152,6 +166,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A318801.P5410364011925827627
+
+/-! ## A318801.P671828660864514893
+
+`A004181(A318854(n))`
+-/
+
+namespace A318801.P671828660864514893
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004181 (A318854 n).toNat
+
+end
+
+end A318801.P671828660864514893
 
 /-!
 # A318802: Number of rooted trees with n nodes such that no more than eight subtrees of the same size extend from the same node.
@@ -174,6 +203,21 @@ end
 
 end A318802.P12446741290327266158
 
+/-! ## A318802.P1683715970635337632
+
+`A004178(A318855(n))`
+-/
+
+namespace A318802.P1683715970635337632
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004178 (A318855 n).toNat
+
+end
+
+end A318802.P1683715970635337632
+
 /-!
 # A318803: Number of rooted trees with n nodes such that no more than nine subtrees of the same size extend from the same node.
 
@@ -194,6 +238,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A318803.P9890431344219232650
+
+/-! ## A318803.P518803174785844824
+
+`A004178(A318856(n))`
+-/
+
+namespace A318803.P518803174785844824
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004178 (A318856 n).toNat
+
+end
+
+end A318803.P518803174785844824
 
 /-!
 # A318804: Number of rooted trees with n nodes such that no more than ten subtrees of the same size extend from the same node.
@@ -216,8 +275,68 @@ end
 
 end A318804.P13349274925271837180
 
+/-! ## A318804.P7578573494110361602
+
+`A318857(n)%A001665(n)`
+-/
+
+namespace A318804.P7578573494110361602
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A318857 n) (A001665 n)
+
+end
+
+end A318804.P7578573494110361602
+
+/-! ## A318804.P10320526926506567974
+
+`A318857(n*A057427(A213920(n)))`
+-/
+
+namespace A318804.P10320526926506567974
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A318857 ((n : ℤ) * A057427 (A213920 n).toNat).toNat
+
+end
+
+end A318804.P10320526926506567974
+
+/-! ## A318804.P2384332157160581942
+
+`A004178(A318857(n))`
+-/
+
+namespace A318804.P2384332157160581942
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004178 (A318857 n).toNat
+
+end
+
+end A318804.P2384332157160581942
+
+/-! ## A318804.P9184675489889427026
+
+`A057427(A318801(n))*A318857(n)`
+-/
+
+namespace A318804.P9184675489889427026
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057427 (A318801 n).toNat * A318857 n
+
+end
+
+end A318804.P9184675489889427026
+
 /-!
-# A318805: Array read by antidiagonals: T(n,k) is the number of inequivalent symmetric nonnegative integer n X n matrices with sum of elements equal to k, under row and column permutations.
+# A318805: Array read by antidiagonals: T(n,k) is the number of equivalence classes of nonnegative integer n X n matrices with sum of elements equal to k that are invariant under transposition, where equivalence is under independent row and column permutations.
 
 The programs for A318805, there is no canonical definition to state claims against.
 -/
@@ -402,21 +521,6 @@ end
 
 end A318808.P10253104293939922219
 
-/-! ## A318808.P12331770125555257417
-
-`A339553(A323707(n+1))`
--/
-
-namespace A318808.P12331770125555257417
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A339553 (A323707 (n + 1)).toNat
-
-end
-
-end A318808.P12331770125555257417
-
 /-! ## A318808.P5503932458928159598
 
 `A025435(A218575(n))`
@@ -462,191 +566,122 @@ end
 
 end A318808.P17983410277453463623
 
+/-! ## A318808.P12250105760986072589
+
+`A375149(A004687(n+1))`
+-/
+
+namespace A318808.P12250105760986072589
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A375149 (A004687 (n + 1)).toNat
+
+end
+
+end A318808.P12250105760986072589
+
 /-!
 # A318809: Number of necklace permutations of the multiset of prime indices of n > 1.
 
 The programs for A318809, there is no canonical definition to state claims against.
 -/
 
-/-! ## A318809.P15671876611695881365
+/-! ## A318809.P4046518443094295755
 
-`10%floor(∏{e}[(n+1)², 2-acot(#)])+1`
+`A121657(A036820(n))`
 -/
 
-namespace A318809.P15671876611695881365
+namespace A318809.P4046518443094295755
 noncomputable section
 
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (n + 1) ^ 2
-
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod 10 ⌊∏ p ∈ Nat.primeFactors (f1 n), (2 - SequenceMachineLib.acot (Nat.factorization (f1 n) p : ℝ))⌋ + 1
+  A121657 (A036820 n).toNat
 
 end
 
-end A318809.P15671876611695881365
+end A318809.P4046518443094295755
 
-/-! ## A318809.P2024282228785930730
+/-! ## A318809.P2745878725185371857
 
-`ceil(floor(∏{e}[(n+1)², 2-acot(#)])²/7)`
+`A212177(A050165(n))`
 -/
 
-namespace A318809.P2024282228785930730
+namespace A318809.P2745878725185371857
 noncomputable section
 
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (n + 1) ^ 2
-
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈(⌊∏ p ∈ Nat.primeFactors (f1 n), (2 - SequenceMachineLib.acot (Nat.factorization (f1 n) p : ℝ))⌋ ^ 2 : ℚ) / 7⌉
+  A212177 (A050165 n).toNat
 
 end
 
-end A318809.P2024282228785930730
+end A318809.P2745878725185371857
 
-/-! ## A318809.P11341623909312886054
+/-! ## A318809.P4575498361804911078
 
-`∏{p}[1-floor(∏{e}[(n+1)², 2-acot(#)]), #]`
+`A358235(A257352(n))`
 -/
 
-namespace A318809.P11341623909312886054
+namespace A318809.P4575498361804911078
 noncomputable section
 
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (n + 1) ^ 2
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A358235 (A257352 n).toNat
 
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  1 - ⌊∏ p ∈ Nat.primeFactors (f2 n), (2 - SequenceMachineLib.acot (Nat.factorization (f2 n) p : ℝ))⌋
+end
+
+end A318809.P4575498361804911078
+
+/-! ## A318809.P4032152088668953910
+
+`gcd(A038606(n+1), A208645(n))`
+-/
+
+namespace A318809.P4032152088668953910
+noncomputable section
 
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∏ p ∈ Nat.primeFactors (f1 n).natAbs, p
+  Int.gcd (A038606 (n + 1)) (A208645 n)
 
 end
 
-end A318809.P11341623909312886054
+end A318809.P4032152088668953910
 
-/-! ## A318809.P4814358060481750889
+/-! ## A318809.P7084458670346468809
 
-`ceil(floor(∑{e}[n+1, #]!/∏{e}[n+1, #!])/5)`
+`A319679(A190582(n+1))`
 -/
 
-namespace A318809.P4814358060481750889
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈(⌊(Nat.factorial (∑ p ∈ Nat.primeFactors (f1 n), Nat.factorization (f1 n) p) : ℚ) / ((∏ p ∈ Nat.primeFactors (f2 n), Nat.factorial (Nat.factorization (f2 n) p) : ℕ) : ℚ)⌋ : ℚ) / 5⌉
-
-end
-
-end A318809.P4814358060481750889
-
-/-! ## A318809.P7139083624777316044
-
-`ceil(ceil(∑{e}[n+1, #]!/∏{e}[n+1, #!])/5)`
--/
-
-namespace A318809.P7139083624777316044
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈(⌈(Nat.factorial (∑ p ∈ Nat.primeFactors (f1 n), Nat.factorization (f1 n) p) : ℚ) / ((∏ p ∈ Nat.primeFactors (f2 n), Nat.factorial (Nat.factorization (f2 n) p) : ℕ) : ℚ)⌉ : ℚ) / 5⌉
-
-end
-
-end A318809.P7139083624777316044
-
-/-! ## A318809.P18027763284326088913
-
-`floor(sqrt(A334933(n+1)))`
--/
-
-namespace A318809.P18027763284326088913
+namespace A318809.P7084458670346468809
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.sqrt (A334933 (n + 1))
+  A319679 (A190582 (n + 1)).toNat
 
 end
 
-end A318809.P18027763284326088913
+end A318809.P7084458670346468809
 
-/-! ## A318809.P4710838402753332544
+/-!
+# A318810: Number of necklace permutations of a multiset whose multiplicities are the prime indices of n > 1.
 
-`ceil(A008480(n+1)/5)`
+The programs for A318810, there is no canonical definition to state claims against.
 -/
 
-namespace A318809.P4710838402753332544
+/-! ## A318810.P3087641167537597698
+
+`A318809(A181821(n+1))`
+-/
+
+namespace A318810.P3087641167537597698
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈(A008480 (n + 1) : ℚ) / 5⌉
+  A318809 (A181821 (n + 1)).toNat
 
 end
 
-end A318809.P4710838402753332544
-
-/-! ## A318809.P5811629385233252302
-
-`ceil(A050320(n+1)/e)`
--/
-
-namespace A318809.P5811629385233252302
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈(A050320 (n + 1) : ℝ) / Real.exp 1⌉
-
-end
-
-end A318809.P5811629385233252302
-
-/-! ## A318809.P1774472756824005749
-
-`∏{p}[1-A086971(n+1), #]`
--/
-
-namespace A318809.P1774472756824005749
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  1 - A086971 (n + 1)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∏ p ∈ Nat.primeFactors (f1 n).natAbs, p
-
-end
-
-end A318809.P1774472756824005749
-
-/-! ## A318809.P3068643880602460198
-
-`A000045(floor(∏{e}[(n+1)², 2-acot(#)]))`
--/
-
-namespace A318809.P3068643880602460198
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (n + 1) ^ 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000045 ⌊∏ p ∈ Nat.primeFactors (f1 n), (2 - SequenceMachineLib.acot (Nat.factorization (f1 n) p : ℝ))⌋.toNat
-
-end
-
-end A318809.P3068643880602460198
+end A318810.P3087641167537597698
 
 /-!
 # A318811: Expansion of e.g.f. exp(Sum_{k>=1} phi(k)*x^k), where phi is the Euler totient function A000010.
@@ -723,6 +758,21 @@ end
 
 end A318812.P7335846724909115460
 
+/-! ## A318812.P11283869232503357188
+
+`A317176(A061898(n+1))`
+-/
+
+namespace A318812.P11283869232503357188
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A317176 (A061898 (n + 1)).toNat
+
+end
+
+end A318812.P11283869232503357188
+
 /-! ## A318812.P5849826980607559693
 
 `A094838(A292504(n+1))`
@@ -738,20 +788,20 @@ end
 
 end A318812.P5849826980607559693
 
-/-! ## A318812.P9565781967795919214
+/-! ## A318812.P2602899735754922375
 
-`A085576(A330773(n))`
+`and(A090887(n+1), A317176(n+1))`
 -/
 
-namespace A318812.P9565781967795919214
+namespace A318812.P2602899735754922375
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A085576 (A330773 n).toNat
+  Int.land (A090887 (n + 1)) (A317176 (n + 1))
 
 end
 
-end A318812.P9565781967795919214
+end A318812.P2602899735754922375
 
 /-!
 # A318813: Number of balanced reduced multisystems with n atoms all equal to 1.
@@ -859,7 +909,7 @@ end
 end A318814.P10573661069407267856
 
 /-!
-# A318817: Number of rooted trees with n nodes such that two equals the maximal number of subtrees of the same size extending from the same node.
+# A318817: Number of rooted trees with n nodes such that two equals the maximum number of subtrees of the same size extending from the same node.
 
 The programs for A318817, there is no canonical definition to state claims against.
 -/
@@ -898,7 +948,7 @@ end
 end A318817.P2513297567728182214
 
 /-!
-# A318818: Number of rooted trees with n nodes such that three equals the maximal number of subtrees of the same size extending from the same node.
+# A318818: Number of rooted trees with n nodes such that three equals the maximum number of subtrees of the same size extending from the same node.
 
 The programs for A318818, there is no canonical definition to state claims against.
 -/
@@ -937,7 +987,7 @@ end
 end A318818.P11752349503092075428
 
 /-!
-# A318819: Number of rooted trees with n nodes such that four equals the maximal number of subtrees of the same size extending from the same node.
+# A318819: Number of rooted trees with n nodes such that four equals the maximum number of subtrees of the same size extending from the same node.
 
 The programs for A318819, there is no canonical definition to state claims against.
 -/
@@ -973,7 +1023,7 @@ end
 end A318819.P5045223322220840230
 
 /-!
-# A318820: Number of rooted trees with n nodes such that five equals the maximal number of subtrees of the same size extending from the same node.
+# A318820: Number of rooted trees with n nodes such that five equals the maximum number of subtrees of the same size extending from the same node.
 
 The programs for A318820, there is no canonical definition to state claims against.
 -/
@@ -1026,8 +1076,23 @@ end
 
 end A318820.P7930641685321844874
 
+/-! ## A318820.P8925490505520259647
+
+`A106614(A318862(n+5))`
+-/
+
+namespace A318820.P8925490505520259647
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A106614 (A318862 (n + 5)).toNat
+
+end
+
+end A318820.P8925490505520259647
+
 /-!
-# A318821: Number of rooted trees with n nodes such that six equals the maximal number of subtrees of the same size extending from the same node.
+# A318821: Number of rooted trees with n nodes such that six equals the maximum number of subtrees of the same size extending from the same node.
 
 The programs for A318821, there is no canonical definition to state claims against.
 -/
@@ -1062,8 +1127,38 @@ end
 
 end A318821.P14488765317697858484
 
+/-! ## A318821.P7132779279486945052
+
+`A269165(A318863(n+6))`
+-/
+
+namespace A318821.P7132779279486945052
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A269165 (A318863 (n + 6)).toNat
+
+end
+
+end A318821.P7132779279486945052
+
+/-! ## A318821.P6515685904796709335
+
+`A004180(A318863(n+6))`
+-/
+
+namespace A318821.P6515685904796709335
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004180 (A318863 (n + 6)).toNat
+
+end
+
+end A318821.P6515685904796709335
+
 /-!
-# A318822: Number of rooted trees with n nodes such that seven equals the maximal number of subtrees of the same size extending from the same node.
+# A318822: Number of rooted trees with n nodes such that seven equals the maximum number of subtrees of the same size extending from the same node.
 
 The programs for A318822, there is no canonical definition to state claims against.
 -/
@@ -1098,6 +1193,21 @@ end
 
 end A318822.P8799773838467784178
 
+/-! ## A318822.P8794196897006251856
+
+`A004180(A318864(n+7))`
+-/
+
+namespace A318822.P8794196897006251856
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004180 (A318864 (n + 7)).toNat
+
+end
+
+end A318822.P8794196897006251856
+
 /-! ## A318822.P15551624988307892211
 
 `A230772(A294814(n+1))`
@@ -1114,7 +1224,7 @@ end
 end A318822.P15551624988307892211
 
 /-!
-# A318823: Number of rooted trees with n nodes such that eight equals the maximal number of subtrees of the same size extending from the same node.
+# A318823: Number of rooted trees with n nodes such that eight equals the maximum number of subtrees of the same size extending from the same node.
 
 The programs for A318823, there is no canonical definition to state claims against.
 -/
@@ -1134,8 +1244,23 @@ end
 
 end A318823.P5945154305316391318
 
+/-! ## A318823.P9651958598937384991
+
+`A004184(A318865(n+8))`
+-/
+
+namespace A318823.P9651958598937384991
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004184 (A318865 (n + 8)).toNat
+
+end
+
+end A318823.P9651958598937384991
+
 /-!
-# A318824: Number of rooted trees with n nodes such that nine equals the maximal number of subtrees of the same size extending from the same node.
+# A318824: Number of rooted trees with n nodes such that nine equals the maximum number of subtrees of the same size extending from the same node.
 
 The programs for A318824, there is no canonical definition to state claims against.
 -/
@@ -1155,8 +1280,38 @@ end
 
 end A318824.P3105817422526165031
 
+/-! ## A318824.P16801666782015412441
+
+`A004184(A318866(n+9))`
+-/
+
+namespace A318824.P16801666782015412441
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004184 (A318866 (n + 9)).toNat
+
+end
+
+end A318824.P16801666782015412441
+
+/-! ## A318824.P15204842055915042210
+
+`A154470(A318825(n))`
+-/
+
+namespace A318824.P15204842055915042210
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A154470 (A318825 (n + 10)).toNat
+
+end
+
+end A318824.P15204842055915042210
+
 /-!
-# A318825: Number of rooted trees with n nodes such that ten equals the maximal number of subtrees of the same size extending from the same node.
+# A318825: Number of rooted trees with n nodes such that ten equals the maximum number of subtrees of the same size extending from the same node.
 
 The programs for A318825, there is no canonical definition to state claims against.
 -/
@@ -1175,6 +1330,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A318825.P17081043483063066489
+
+/-! ## A318825.P3739552601633310114
+
+`A004184(A318867(n))`
+-/
+
+namespace A318825.P3739552601633310114
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004184 (A318867 (n + 10)).toNat
+
+end
+
+end A318825.P3739552601633310114
 
 /-!
 # A318827: a(n) = n - gcd(n - 1, phi(n)).
@@ -2445,21 +2615,6 @@ end
 
 end A318831.P18142733382642707236
 
-/-! ## A318831.P12843960064718529298
-
-`row(A198329(3*A000010(n+1)))`
--/
-
-namespace A318831.P12843960064718529298
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.triRow (A198329 (3 * A000010 (n + 1)).toNat).toNat
-
-end
-
-end A318831.P12843960064718529298
-
 /-! ## A318831.P15189855169967273527
 
 `A299920(A256607(n+1)%A334827(n+3))`
@@ -2474,6 +2629,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A318831.P15189855169967273527
+
+/-! ## A318831.P5684234863991356665
+
+`A124765(A218756(n+1))`
+-/
+
+namespace A318831.P5684234863991356665
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A124765 (A218756 (n + 1)).toNat
+
+end
+
+end A318831.P5684234863991356665
 
 /-!
 # A318832: Restricted growth sequence transform of A278222(A000203(n)).
@@ -3252,21 +3422,6 @@ end
 
 end A318837.P8669293320926609453
 
-/-! ## A318837.P899965309057780812
-
-`A238598(A036234(A186181(n)^A032742(n+1)))`
--/
-
-namespace A318837.P899965309057780812
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A238598 (A036234 (SequenceMachineLib.roundAway ((A186181 n : ℚ) ^ (A032742 (n + 1) : ℤ))).toNat).toNat
-
-end
-
-end A318837.P899965309057780812
-
 /-! ## A318837.P16748577852093776779
 
 `A054571(n+1)+A026492(∑[A048584(n)])`
@@ -3284,21 +3439,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A318837.P16748577852093776779
-
-/-! ## A318837.P1028182712555257687
-
-`A266119(A324158(n+1))-1`
--/
-
-namespace A318837.P1028182712555257687
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A266119 (A324158 (n + 1)).toNat - 1
-
-end
-
-end A318837.P1028182712555257687
 
 /-! ## A318837.P6162553173203261625
 
@@ -5326,7 +5466,7 @@ end
 end A318858.P7284875512588065770
 
 /-!
-# A318859: Number of rooted trees with n nodes such that two equals the maximal number of isomorphic subtrees extending from the same node.
+# A318859: Number of rooted trees with n nodes such that two equals the maximum number of isomorphic subtrees extending from the same node.
 
 The programs for A318859, there is no canonical definition to state claims against.
 -/
@@ -5459,7 +5599,7 @@ end
 end A318859.P28176746012783053
 
 /-!
-# A318860: Number of rooted trees with n nodes such that three equals the maximal number of isomorphic subtrees extending from the same node.
+# A318860: Number of rooted trees with n nodes such that three equals the maximum number of isomorphic subtrees extending from the same node.
 
 The programs for A318860, there is no canonical definition to state claims against.
 -/
@@ -5516,7 +5656,7 @@ end
 end A318860.P7655249272672928302
 
 /-!
-# A318861: Number of rooted trees with n nodes such that four equals the maximal number of isomorphic subtrees extending from the same node.
+# A318861: Number of rooted trees with n nodes such that four equals the maximum number of isomorphic subtrees extending from the same node.
 
 The programs for A318861, there is no canonical definition to state claims against.
 -/
@@ -5540,7 +5680,7 @@ end
 end A318861.P16381073109753809295
 
 /-!
-# A318862: Number of rooted trees with n nodes such that five equals the maximal number of isomorphic subtrees extending from the same node.
+# A318862: Number of rooted trees with n nodes such that five equals the maximum number of isomorphic subtrees extending from the same node.
 
 The programs for A318862, there is no canonical definition to state claims against.
 -/
@@ -5561,7 +5701,7 @@ end
 end A318862.P13787815056164666556
 
 /-!
-# A318863: Number of rooted trees with n nodes such that six equals the maximal number of isomorphic subtrees extending from the same node.
+# A318863: Number of rooted trees with n nodes such that six equals the maximum number of isomorphic subtrees extending from the same node.
 
 The programs for A318863, there is no canonical definition to state claims against.
 -/
@@ -5582,7 +5722,7 @@ end
 end A318863.P9953997251645049849
 
 /-!
-# A318864: Number of rooted trees with n nodes such that seven equals the maximal number of isomorphic subtrees extending from the same node.
+# A318864: Number of rooted trees with n nodes such that seven equals the maximum number of isomorphic subtrees extending from the same node.
 
 The programs for A318864, there is no canonical definition to state claims against.
 -/
@@ -5603,7 +5743,7 @@ end
 end A318864.P17565903264874219560
 
 /-!
-# A318865: Number of rooted trees with n nodes such that eight equals the maximal number of isomorphic subtrees extending from the same node.
+# A318865: Number of rooted trees with n nodes such that eight equals the maximum number of isomorphic subtrees extending from the same node.
 
 The programs for A318865, there is no canonical definition to state claims against.
 -/
@@ -5624,7 +5764,7 @@ end
 end A318865.P16824147541506720412
 
 /-!
-# A318866: Number of rooted trees with n nodes such that nine equals the maximal number of isomorphic subtrees extending from the same node.
+# A318866: Number of rooted trees with n nodes such that nine equals the maximum number of isomorphic subtrees extending from the same node.
 
 The programs for A318866, there is no canonical definition to state claims against.
 -/
@@ -5645,7 +5785,7 @@ end
 end A318866.P13993142584658256572
 
 /-!
-# A318867: Number of rooted trees with n nodes such that ten equals the maximal number of isomorphic subtrees extending from the same node.
+# A318867: Number of rooted trees with n nodes such that ten equals the maximum number of isomorphic subtrees extending from the same node.
 
 The programs for A318867, there is no canonical definition to state claims against.
 -/
@@ -5884,72 +6024,26 @@ def P11082029390611428500.Spec : Prop :=
 
 end A318871
 
-/-! ## A318871.P9733657493601660521
+/-! ## A318871.P10167221233520445760
 
-`A330225(n+1)-A258857(A052409(n+1))`
+`A330225(A187829(n+1))`
 -/
 
-namespace A318871.P9733657493601660521
+namespace A318871.P10167221233520445760
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A330225 (n + 1) - A258857 (A052409 (n + 1)).toNat
+  A330225 (A187829 (n + 1)).toNat
 
 end
 
-end A318871.P9733657493601660521
+end A318871.P10167221233520445760
 
 namespace A318871
 
-/-- `A330225(n+1)-A258857(A052409(n+1))` -/
-def P9733657493601660521.Spec : Prop :=
-  ∀ n, P9733657493601660521.a n = A318871 (n + 1)
-
-end A318871
-
-/-! ## A318871.P2198274611904796262
-
-`A330225(n+1)-A093003(A316789(n+1))`
--/
-
-namespace A318871.P2198274611904796262
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A330225 (n + 1) - A093003 (A316789 (n + 1)).toNat
-
-end
-
-end A318871.P2198274611904796262
-
-namespace A318871
-
-/-- `A330225(n+1)-A093003(A316789(n+1))` -/
-def P2198274611904796262.Spec : Prop :=
-  ∀ n, P2198274611904796262.a n = A318871 (n + 1)
-
-end A318871
-
-/-! ## A318871.P3296371705780354395
-
-`A330225(n+1)-and(A007814(n+1), A330197(n+3))`
--/
-
-namespace A318871.P3296371705780354395
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A330225 (n + 1) - Int.land (A007814 (n + 1)) (A330197 (n + 3))
-
-end
-
-end A318871.P3296371705780354395
-
-namespace A318871
-
-/-- `A330225(n+1)-and(A007814(n+1), A330197(n+3))` -/
-def P3296371705780354395.Spec : Prop :=
-  ∀ n, P3296371705780354395.a n = A318871 (n + 1)
+/-- `A330225(A187829(n+1))` -/
+def P10167221233520445760.Spec : Prop :=
+  ∀ n, P10167221233520445760.a n = A318871 (n + 1)
 
 end A318871
 
@@ -6555,52 +6649,6 @@ def P14084251817221042832.Spec : Prop :=
 
 end A318875
 
-/-! ## A318875.P18429616513481480053
-
-`val(n+1, 2)*A325770((n+1)/2^val(n+1, 2))`
--/
-
-namespace A318875.P18429616513481480053
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (SequenceMachineLib.valuation (n + 1) 2 : ℤ) * A325770 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (2 ^ SequenceMachineLib.valuation (n + 1) 2 : ℚ))).toNat
-
-end
-
-end A318875.P18429616513481480053
-
-namespace A318875
-
-/-- `val(n+1, 2)*A325770((n+1)/2^val(n+1, 2))` -/
-def P18429616513481480053.Spec : Prop :=
-  ∀ n, P18429616513481480053.a n = A318875 (n + 1)
-
-end A318875
-
-/-! ## A318875.P8556834443675958526
-
-`val(n+1, 2)*A356225((n+1)/2^val(n+1, 2))`
--/
-
-namespace A318875.P8556834443675958526
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (SequenceMachineLib.valuation (n + 1) 2 : ℤ) * A356225 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (2 ^ SequenceMachineLib.valuation (n + 1) 2 : ℚ))).toNat
-
-end
-
-end A318875.P8556834443675958526
-
-namespace A318875
-
-/-- `val(n+1, 2)*A356225((n+1)/2^val(n+1, 2))` -/
-def P8556834443675958526.Spec : Prop :=
-  ∀ n, P8556834443675958526.a n = A318875 (n + 1)
-
-end A318875
-
 /-! ## A318875.P18404372876785351406
 
 `A183063(n+1)-A007814(A000217(2*(n+1)))`
@@ -6792,29 +6840,6 @@ namespace A318876
 /-- `A326988(n+1)-A023443(∑{d}[n+1, #*A323170(#)])` -/
 def P245413748095930969.Spec : Prop :=
   ∀ n, P245413748095930969.a n = A318876 (n + 1)
-
-end A318876
-
-/-! ## A318876.P9834582285574123663
-
-`A000593(n+1)%(A124774(n)*A201072(n+1))`
--/
-
-namespace A318876.P9834582285574123663
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A000593 (n + 1)) (A124774 n * A201072 (n + 1))
-
-end
-
-end A318876.P9834582285574123663
-
-namespace A318876
-
-/-- `A000593(n+1)%(A124774(n)*A201072(n+1))` -/
-def P9834582285574123663.Spec : Prop :=
-  ∀ n, P9834582285574123663.a n = A318876 (n + 1)
 
 end A318876
 
@@ -7501,21 +7526,6 @@ end
 
 end A318880.P11973298964082736762
 
-/-! ## A318880.P13091865587718090149
-
-`and(A028920(A170851(n)), A179527(n+1))`
--/
-
-namespace A318880.P13091865587718090149
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.land (A028920 (A170851 n).toNat) (A179527 (n + 1))
-
-end
-
-end A318880.P13091865587718090149
-
 /-! ## A318880.P8818286303978137553
 
 `A162741(A124859(n+1))%A162741(A083258(n+1))`
@@ -7530,6 +7540,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A318880.P8818286303978137553
+
+/-! ## A318880.P18096364396932889882
+
+`A066618(n+1)%A062557(n)`
+-/
+
+namespace A318880.P18096364396932889882
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A066618 (n + 1)) (A062557 n)
+
+end
+
+end A318880.P18096364396932889882
 
 /-!
 # A318881: Restricted growth sequence transform of A277906, the least number with same prime signature as phi(n).
@@ -7794,21 +7819,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A318883.P8940393263986715898
-
-/-! ## A318883.P1549613589450953850
-
-`A097033(A063919(n+1))%A170851(n)`
--/
-
-namespace A318883.P1549613589450953850
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A097033 (A063919 (n + 1)).toNat) (A170851 n)
-
-end
-
-end A318883.P1549613589450953850
 
 /-! ## A318883.P6263994692536826165
 
@@ -8962,7 +8972,7 @@ end
 end A318898.P9733117104497217361
 
 /-!
-# A318899: Number of n-node rooted trees in which three equals the maximal number of nodes in paths starting at a leaf and ending at the first branching node or at the root.
+# A318899: Number of n-node rooted trees in which three equals the maximum number of nodes in paths starting at a leaf and ending at the first branching node or at the root.
 
 The programs for A318899, there is no canonical definition to state claims against.
 -/

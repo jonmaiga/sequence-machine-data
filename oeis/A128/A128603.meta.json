@@ -1,5 +1,5 @@
 {
-  "description": "Numbers dividing p^6 for p a prime.",
+  "description": "Numbers greater than 1 dividing p^6 for some prime p.",
   "id": "A128603",
   "mentions": [
     "A000001",

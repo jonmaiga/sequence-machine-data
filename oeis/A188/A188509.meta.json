@@ -1,5 +1,5 @@
 {
-  "description": "Triangle read by rows: T(n,k) (n >= 1, 1 <= k <= n) is the maximal number of colors in a vertex coloring of the cube graph Q_n such that no subgraph Q_k is a rainbow.",
+  "description": "Triangle read by rows: T(n,k) (n >= 1, 1 <= k <= n) is the maximum number of colors in a vertex coloring of the cube graph Q_n such that no subgraph Q_k is a rainbow.",
   "id": "A188509",
   "mentions": [],
   "tags": [

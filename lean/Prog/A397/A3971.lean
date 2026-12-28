@@ -14,13 +14,12 @@ import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
-import Seq.B000.C019
+import Seq.B000.C018
 import Seq.B000.C020
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C025
 import Seq.B000.C026
-import Seq.B000.C028
+import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
@@ -29,7 +28,6 @@ import Seq.B000.C036
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
-import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C046
 import Seq.B000.C047
@@ -47,12 +45,11 @@ import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
-import Seq.B001.C014
 import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
-import Seq.B002.C004
+import Seq.B002.C005
 import Seq.B002.C007
 import Seq.B002.C008
 import Seq.B003.C000
@@ -93,7 +90,6 @@ import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
-import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
@@ -4329,21 +4325,6 @@ end
 
 end A397150.P3005723894141232204
 
-/-! ## A397150.P7183234708797469431
-
-`n-A124766(A000041(n)-A383092(n))`
--/
-
-namespace A397150.P7183234708797469431
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n : ℤ) - A124766 (A000041 n - A383092 n).toNat
-
-end
-
-end A397150.P7183234708797469431
-
 /-! ## A397150.P13765234999736579064
 
 `A004526(lt[A043517(3*n+5), A096891(2*(n+2))])`
@@ -4854,27 +4835,6 @@ end
 
 end A397167.P14876315226061259945
 
-/-! ## A397167.P10344908183875474873
-
-`col(lt[A329429(n), A056239(3*(n+1))])`
--/
-
-namespace A397167.P10344908183875474873
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A329429 n
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A056239 (3 * (n + 1))
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.triCol (SequenceMachineLib.nth (fun j => f1 j < f2 j) n)
-
-end
-
-end A397167.P10344908183875474873
-
 /-! ## A397167.P11794895544011891455
 
 `A002260(∑[A118383(7*(n*floor(n/6)+1))])-1`
@@ -5048,41 +5008,20 @@ end
 
 end A397171.P17325868756807368933
 
-/-! ## A397171.P15430158319191479803
+/-! ## A397171.P7731067404476216550
 
-`p?[∑[A352517(2*n+1)]]`
+`A334990(A089438(n+2))`
 -/
 
-namespace A397171.P15430158319191479803
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A352517 (2 * n + 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
-
-end
-
-end A397171.P15430158319191479803
-
-/-! ## A397171.P1191402008722365593
-
-`A300271(A089438(n+2))`
--/
-
-namespace A397171.P1191402008722365593
+namespace A397171.P7731067404476216550
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A300271 (A089438 (n + 2)).toNat
+  A334990 (A089438 (n + 2)).toNat
 
 end
 
-end A397171.P1191402008722365593
+end A397171.P7731067404476216550
 
 /-! ## A397171.P5532652901206195807
 
@@ -5104,6 +5043,27 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A397171.P5532652901206195807
+
+/-! ## A397171.P9254220054516228179
+
+`eq[A321452(n), A337939(n+1)]`
+-/
+
+namespace A397171.P9254220054516228179
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A321452 n
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A337939 (n + 1)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
+
+end
+
+end A397171.P9254220054516228179
 
 /-!
 # A397172: Number of primes in n-th block of A280864.
@@ -5207,21 +5167,6 @@ end
 
 end A397173.P2523513350733345075
 
-/-! ## A397173.P14076228109119165734
-
-`A333381(gcd(A000740(n+1), A111035(n+3)))`
--/
-
-namespace A397173.P14076228109119165734
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A333381 (Int.gcd (A000740 (n + 1)) (A111035 (n + 3)))
-
-end
-
-end A397173.P14076228109119165734
-
 /-! ## A397173.P12689864363385669194
 
 `A060778(A359908(3*(n+1))^A340853(n+1))`
@@ -5266,6 +5211,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A397173.P9286250786404423691
+
+/-! ## A397173.P12474272540396865869
+
+`A380698(A023652(n+1))`
+-/
+
+namespace A397173.P12474272540396865869
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A380698 (A023652 (n + 1)).toNat
+
+end
+
+end A397173.P12474272540396865869
 
 /-!
 # A397175: Numbers that appear in A399995.
@@ -5584,20 +5544,23 @@ end
 
 end A397178.P7400040088475482819
 
-/-! ## A397178.P10774220082621975543
+/-! ## A397178.P8058009114235764017
 
-`A344652(A162643(n+1)+A004086(n))`
+`A379144(∑[n+1]+1)`
 -/
 
-namespace A397178.P10774220082621975543
+namespace A397178.P8058009114235764017
 noncomputable section
 
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A344652 (A162643 (n + 1) + A004086 n).toNat
+  A379144 (∑ j ∈ Finset.range (n + 1), f1 j + 1)
 
 end
 
-end A397178.P10774220082621975543
+end A397178.P8058009114235764017
 
 /-!
 # A397179: The rows of triangle A397178 converge to this sequence.
@@ -6294,21 +6257,6 @@ end
 
 end A397185.P10556616019302083820
 
-/-! ## A397185.P18118151141567222657
-
-`A373948(A063886(n))+A000225(n)`
--/
-
-namespace A397185.P18118151141567222657
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A373948 (A063886 n).toNat + A000225 n
-
-end
-
-end A397185.P18118151141567222657
-
 /-! ## A397185.P15045148203377383314
 
 `A354711(A018170(n))`
@@ -6323,6 +6271,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A397185.P15045148203377383314
+
+/-! ## A397185.P16748037833253106545
+
+`A001650(A148985(n+1))`
+-/
+
+namespace A397185.P16748037833253106545
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001650 (A148985 (n + 1)).toNat
+
+end
+
+end A397185.P16748037833253106545
 
 /-!
 # A397187: a(n) = ((n + 1)^prime(n) - n^prime(n) - 1)/prime(n).

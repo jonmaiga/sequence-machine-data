@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of partitions of n into any number k of distinct prime parts or 0 if there are no such partitions.",
+  "description": "Maximum number of partitions of n into any number k of distinct prime parts or 0 if there are no such partitions.",
   "id": "A219182",
   "mentions": [
     "A219180"

@@ -1,0 +1,20 @@
+{
+  "description": "Maximum number of edges in a 3-uniform hypergraph on n vertices containing no complete 3-uniform hypergraph on 5 vertices.",
+  "id": "A403844",
+  "mentions": [
+    "A000292",
+    "A111384",
+    "A403853"
+  ],
+  "tags": [
+    "formulas",
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 17,
+    "source": "oeis-entry"
+  }
+}

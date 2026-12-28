@@ -1,0 +1,24 @@
+{
+  "description": "Number of zeros in the binary expansion of the n-th triangular number.",
+  "id": "A403608",
+  "mentions": [
+    "A000217",
+    "A023416",
+    "A050493",
+    "A078565",
+    "A090002",
+    "A090048",
+    "A403796"
+  ],
+  "tags": [
+    "base",
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 91,
+    "source": "oeis-bfile"
+  }
+}

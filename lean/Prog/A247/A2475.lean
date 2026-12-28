@@ -30,16 +30,16 @@ import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C031
-import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C036
 import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C043
 import Seq.B000.C044
-import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -53,7 +53,7 @@ import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
-import Seq.B001.C014
+import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -72,7 +72,6 @@ import Seq.B004.C002
 import Seq.B004.C003
 import Seq.B004.C004
 import Seq.B005.C000
-import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B005.C003
 import Seq.B006.C000
@@ -1449,7 +1448,7 @@ end A247512.P8849289439484590407
 /-!
 # A247513: Number of elements in the set {(x,y,z): 1<=x,y,z<=n, gcd(x,y,z)=1, lcm(x,y,z)=n}.
 
-The programs for A247513, the canonical program `A247513.P11269454306953394611` is in `Seq.B005.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A247513 has offset 1).
+The programs for A247513, the canonical program `A247513.P11269454306953394611` is in `Seq.B005.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A247513 has offset 1).
 
 The definition of A247513 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1458,7 +1457,7 @@ The definition of A247513 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `6^A001221(n+1)*A005361(n+1)`
 
-The canonical program, it is in `Seq.B005.C001`.
+The canonical program, it is in `Seq.B005.C002`.
 -/
 
 namespace A247513
@@ -5663,27 +5662,6 @@ end
 end A247547.P13504545624238133665
 
 /-!
-# A247549: Numbers n for which A242720(n) = prime(n)*(prime(n)+8)+3.
-
-The programs for A247549, there is no canonical definition to state claims against.
--/
-
-/-! ## A247549.P13732461214818327810
-
-`or(A115055(3*n+1), A353852(A084967(n+1)))`
--/
-
-namespace A247549.P13732461214818327810
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (A115055 (3 * n + 1)) (A353852 (A084967 (n + 1)).toNat)
-
-end
-
-end A247549.P13732461214818327810
-
-/-!
 # A247555: A permutation of the nonnegative numbers: a(4n) = 8n, a(4n+1) = 2n + 1, a(4n+2) = 4n + 2, a(4n+3) = 8n + 4.
 
 The programs for A247555, the canonical program `A247555.P7775120721378656668` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A247555 has offset 0).
@@ -6531,21 +6509,6 @@ end A247560
 
 The programs for A247561, there is no canonical definition to state claims against.
 -/
-
-/-! ## A247561.P13059725890518968468
-
-`A206718(A120253(2*(n+2)))+n+4`
--/
-
-namespace A247561.P13059725890518968468
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A206718 (A120253 (2 * (n + 2))).toNat + (n + 4 : ℤ)
-
-end
-
-end A247561.P13059725890518968468
 
 /-! ## A247561.P5730714170574865502
 
@@ -7602,21 +7565,6 @@ end
 
 end A247577.P4213259459002778274
 
-/-! ## A247577.P3114191078127361834
-
-`A000035(n+1)+A281873(n+2)*A293485(n+2)`
--/
-
-namespace A247577.P3114191078127361834
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000035 (n + 1) + A281873 (n + 2) * A293485 (n + 2)
-
-end
-
-end A247577.P3114191078127361834
-
 /-!
 # A247578: Base-17 state complexity of partitioned deterministic finite automaton (PDFA) for the periodic sequence (123...n)*.
 
@@ -7685,6 +7633,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A247578.P9600575107233044121
+
+/-! ## A247578.P14452456037583361695
+
+`A390753((n+2)^4)`
+-/
+
+namespace A247578.P14452456037583361695
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A390753 ((n + 2) ^ 4)
+
+end
+
+end A247578.P14452456037583361695
 
 /-!
 # A247579: Base-18 state complexity of partitioned deterministic finite automaton (PDFA) for the periodic sequence (123...n)*.
@@ -9753,4 +9716,19 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A247599.P4218864999900882587
+
+/-! ## A247599.P13510084967764785841
+
+`A207709(A191614(n+1))`
+-/
+
+namespace A247599.P13510084967764785841
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A207709 (A191614 (n + 1)).toNat
+
+end
+
+end A247599.P13510084967764785841
 

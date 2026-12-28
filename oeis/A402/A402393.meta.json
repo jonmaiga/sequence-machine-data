@@ -1,0 +1,22 @@
+{
+  "description": "a(n) is the largest j >= 0 such that 3^j*n reaches 1 in exactly j fewer Collatz steps than n: A006577(3^j*n) = A006577(n) - j.",
+  "id": "A402393",
+  "mentions": [
+    "A006577",
+    "A006666",
+    "A006667",
+    "A070976",
+    "A400965",
+    "A402035",
+    "A402694"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 107,
+    "source": "oeis-bfile"
+  }
+}

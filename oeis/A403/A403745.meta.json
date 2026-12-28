@@ -1,0 +1,21 @@
+{
+  "description": "Number of nonisomorphic asymmetric connected unicyclic graphs on n vertices.",
+  "id": "A403745",
+  "mentions": [
+    "A000220",
+    "A003400",
+    "A004111",
+    "A006545",
+    "A032175",
+    "A352765"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 37,
+    "source": "oeis-entry"
+  }
+}

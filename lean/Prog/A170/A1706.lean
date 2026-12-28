@@ -1,11 +1,11 @@
 import SequenceMachineLib.Basic
 import Seq.B000.C001
-import Seq.B000.C018
+import Seq.B000.C019
 import Seq.B003.C002
 import Seq.Opaque.C002
 import Seq.Opaque.C008
 import Seq.Opaque.C009
-import Seq.Opaque.C011
+import Seq.Opaque.C010
 import Seq.Opaque.C012
 import Seq.Opaque.C017
 import Seq.Opaque.C022

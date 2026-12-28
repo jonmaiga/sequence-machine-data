@@ -2,11 +2,13 @@
   "description": "Number of integer partitions of n that can be partitioned into constant blocks with a common sum.",
   "id": "A383093",
   "mentions": [
+    "A000005",
     "A000009",
     "A000041",
     "A000688",
     "A001055",
     "A006171",
+    "A008683",
     "A045778",
     "A047966",
     "A050361",

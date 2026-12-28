@@ -1,0 +1,24 @@
+{
+  "description": "Numbers k such that sigma(k) = phi(k) + pi(k) + omega(k)^6.",
+  "id": "A403752",
+  "mentions": [
+    "A000010",
+    "A000203",
+    "A000720",
+    "A001221",
+    "A399859",
+    "A399860",
+    "A403750",
+    "A403751"
+  ],
+  "tags": [
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 12,
+    "source": "oeis-entry"
+  }
+}

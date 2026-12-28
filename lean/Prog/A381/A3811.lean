@@ -27,9 +27,10 @@ import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C031
 import Seq.B000.C035
+import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
-import Seq.B000.C041
+import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C045
 import Seq.B000.C046
@@ -37,6 +38,7 @@ import Seq.B000.C047
 import Seq.B000.C050
 import Seq.B000.C051
 import Seq.B000.C052
+import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C003
@@ -66,6 +68,7 @@ import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
+import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B006.C002
@@ -97,7 +100,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
@@ -569,20 +571,20 @@ end
 
 end A381106.P14758483078146689736
 
-/-! ## A381106.P5536059282258821969
+/-! ## A381106.P1149639495102378670
 
-`A361850(A261649(n))`
+`A376556(A042971(n+2))`
 -/
 
-namespace A381106.P5536059282258821969
+namespace A381106.P1149639495102378670
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A361850 (A261649 n).toNat
+  A376556 (A042971 (n + 2)).toNat
 
 end
 
-end A381106.P5536059282258821969
+end A381106.P1149639495102378670
 
 /-!
 # A381107: Expansion of e.g.f. -log(1-x) * (exp(x) - 1) / (1-x).
@@ -2120,21 +2122,6 @@ end
 
 end A381128.P15525635659732266931
 
-/-! ## A381128.P1382695904904998133
-
-`A250120(n)+A184159(A242882(n))`
--/
-
-namespace A381128.P1382695904904998133
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A250120 n + A184159 (A242882 n).toNat
-
-end
-
-end A381128.P1382695904904998133
-
 /-!
 # A381129: A version of the Josephus problem: a(n) is the surviving integer under the spelling version of the elimination process, called Down-SpellUnder.
 
@@ -2537,6 +2524,21 @@ end
 
 end A381132.P3852408479230199542
 
+/-! ## A381132.P14265486307562083406
+
+`A363487(A065642(n+1))`
+-/
+
+namespace A381132.P14265486307562083406
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A363487 (A065642 (n + 1)).toNat
+
+end
+
+end A381132.P14265486307562083406
+
 /-! ## A381132.P6264422787776997946
 
 `A108230(A034684(n+1)²)`
@@ -2551,6 +2553,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A381132.P6264422787776997946
+
+/-! ## A381132.P17420224245245607713
+
+`A364192(A034684((n+1)²))`
+-/
+
+namespace A381132.P17420224245245607713
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A364192 (A034684 ((n + 1) ^ 2)).toNat
+
+end
+
+end A381132.P17420224245245607713
 
 /-! ## A381132.P1710591830044525290
 
@@ -2886,27 +2903,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A381137.P7799246315404846028
-
-/-!
-# A381138: a(n) is the number of divisors d of n such that tau(n^(1 + d) + d) = 2^omega(n^(1 + d) + d), where tau = A000005 and omega = A001221.
-
-The programs for A381138, there is no canonical definition to state claims against.
--/
-
-/-! ## A381138.P3519296843613123614
-
-`C(A034444(n+1), A374757(A325338(n+4)))`
--/
-
-namespace A381138.P3519296843613123614
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.choose (A034444 (n + 1)).toNat (A374757 (A325338 (n + 4)).toNat).toNat
-
-end
-
-end A381138.P3519296843613123614
 
 /-!
 # A381140: Expansion of e.g.f. exp( -LambertW(-x * cosh(x)) ).
@@ -3372,28 +3368,6 @@ end
 
 end A381159.P15159183669750046222
 
-/-! ## A381159.P12567941257839326299
-
-`∪[A000960(3*n+4), A381431(A000961(n+1))]`
--/
-
-namespace A381159.P12567941257839326299
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000960 (3 * n + 4)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A381431 (A000961 (n + 1)).toNat
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A381159.P12567941257839326299
-
 /-! ## A381159.P10590205611091193667
 
 `∪[A036116(n+1), A070770(A061335(n+1))]`
@@ -3770,6 +3744,21 @@ end
 
 end A381186.P9642246957686930789
 
+/-! ## A381186.P14896651274349747274
+
+`3^floor(log2(A269857(A129361(2*n))))`
+-/
+
+namespace A381186.P14896651274349747274
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  3 ^ Nat.log 2 (A269857 (A129361 (2 * n)).toNat).toNat
+
+end
+
+end A381186.P14896651274349747274
+
 /-! ## A381186.P11225872401294359227
 
 `A072404(A150138(n))`
@@ -3802,21 +3791,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A381186.P5467837695765990215
-
-/-! ## A381186.P14896651274349747274
-
-`3^floor(log2(A269857(A129361(2*n))))`
--/
-
-namespace A381186.P14896651274349747274
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  3 ^ Nat.log 2 (A269857 (A129361 (2 * n)).toNat).toNat
-
-end
-
-end A381186.P14896651274349747274
 
 /-!
 # A381187: Triangle T(n,k) read by rows whose n-th row is the lexicographically first n-tuple of ordered positive integers with sum A380887(n) and product A380887(n) * 100^(n-1).
@@ -4981,20 +4955,20 @@ end
 
 end A381198.P5838222741812191606
 
-/-! ## A381198.P2421496788709898060
+/-! ## A381198.P15143159441408973499
 
-`A060818(A327526(2*n+1))²`
+`A095175(A089684(n+1))`
 -/
 
-namespace A381198.P2421496788709898060
+namespace A381198.P15143159441408973499
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A060818 (A327526 (2 * n + 1)).toNat ^ 2
+  A095175 (A089684 (n + 1)).toNat
 
 end
 
-end A381198.P2421496788709898060
+end A381198.P15143159441408973499
 
 /-!
 # A381199: a(n) = (4*n)!/((n!)^2*(2*n)!)*Sum_{k=0..n} binomial(n,k)^2*binomial(2*k,k).

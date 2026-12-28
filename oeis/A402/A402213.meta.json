@@ -1,0 +1,19 @@
+{
+  "description": "Number of integers k in 1..10^n that do not occur in the Collatz trajectory of any smaller positive integer.",
+  "id": "A402213",
+  "mentions": [
+    "A061641",
+    "A070167",
+    "A177729"
+  ],
+  "tags": [
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 14,
+    "source": "oeis-entry"
+  }
+}

@@ -23,17 +23,15 @@ import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
+import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
-import Seq.B000.C032
 import Seq.B000.C033
-import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
-import Seq.B000.C042
 import Seq.B000.C043
-import Seq.B000.C044
+import Seq.B000.C045
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -44,7 +42,6 @@ import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C012
-import Seq.B001.C013
 import Seq.B001.C014
 import Seq.B001.C015
 import Seq.B002.C000
@@ -5757,6 +5754,24 @@ end
 
 end A101781.P10370572663633053697
 
+/-! ## A101781.P4968599434973615633
+
+`filter[A085869(n+1), A353463(#)]`
+-/
+
+namespace A101781.P4968599434973615633
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A085869 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => A353463 (f1 j).toNat = 1) n)
+
+end
+
+end A101781.P4968599434973615633
+
 /-!
 # A101782: Upper bound of twin prime pairs whose digital reverse is prime.
 
@@ -6023,6 +6038,28 @@ end
 
 end A101782.P10477187840107254589
 
+/-! ## A101782.P1680624365762038209
+
+`∩[A007500(n+1), A359198(n+1)]`
+-/
+
+namespace A101782.P1680624365762038209
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007500 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A359198 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A101782.P1680624365762038209
+
 /-! ## A101782.P11816627778137974043
 
 `∩[A007500(n+1), A067531(n+1)]`
@@ -6175,28 +6212,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A101782.P7152525741073466072
-
-/-! ## A101782.P12663710063223227629
-
-`∩[A007500(n+1), A088685(n+1)]`
--/
-
-namespace A101782.P12663710063223227629
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007500 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A088685 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A101782.P12663710063223227629
 
 /-!
 # A101783: Lower bound twin primes such that their digital reverse is prime and a lower bound twin prime.
@@ -6650,6 +6665,36 @@ end A101783.P8727896830001007525
 The programs for A101784, there is no canonical definition to state claims against.
 -/
 
+/-! ## A101784.P15366507966260018892
+
+`A101802(A062399(n+1))`
+-/
+
+namespace A101784.P15366507966260018892
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A101802 (A062399 (n + 1)).toNat
+
+end
+
+end A101784.P15366507966260018892
+
+/-! ## A101784.P17432303703973430156
+
+`A101802(A032555(n+1))`
+-/
+
+namespace A101784.P17432303703973430156
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A101802 (A032555 (n + 1)).toNat
+
+end
+
+end A101784.P17432303703973430156
+
 /-! ## A101784.P13804842370019947880
 
 `A258653(A188677(n+2))`
@@ -6681,7 +6726,7 @@ end
 end A101784.P2397721868680294436
 
 /-!
-# A101785: G.f. satisfies: A(x) = 1 + x*A(x)/(1 - x^2*A(x)^2).
+# A101785: G.f. A(x) satisfies A(x) = 1 + x*A(x)/(1 - x^2*A(x)^2).
 
 The programs for A101785, there is no canonical definition to state claims against.
 -/
@@ -6737,6 +6782,21 @@ end
 
 end A101785.P730313431535849706
 
+/-! ## A101785.P4198469993951879141
+
+`A403183(A354651(n+1))`
+-/
+
+namespace A101785.P4198469993951879141
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A403183 (A354651 (n + 1)).toNat
+
+end
+
+end A101785.P4198469993951879141
+
 /-! ## A101785.P18250320756870344126
 
 `A227911(A025256(n+2))`
@@ -6753,7 +6813,7 @@ end
 end A101785.P18250320756870344126
 
 /-!
-# A101786: G.f. satisfies: A(x) = 1 + x*A(x)/(1 - 2*x^2*A(x)^2).
+# A101786: G.f. A(x) satisfies A(x) = 1 + x*A(x)/(1 - 2*x^2*A(x)^2).
 
 The programs for A101786, there is no canonical definition to state claims against.
 -/
@@ -8954,6 +9014,28 @@ end
 
 end A101795.P17149052890753081085
 
+/-! ## A101795.P5592627924495021041
+
+`∩[A023272(n+1), A230809(n+1)]`
+-/
+
+namespace A101795.P5592627924495021041
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A023272 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A230809 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A101795.P5592627924495021041
+
 /-! ## A101795.P13094736981248285558
 
 `∩[A002515(n+1), A023272(n+1)]`
@@ -9019,28 +9101,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A101795.P1396411699354231169
-
-/-! ## A101795.P1623580489519723138
-
-`∩[A023272(n+1), A141302(n+1)]`
--/
-
-namespace A101795.P1623580489519723138
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A023272 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A141302 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A101795.P1623580489519723138
 
 /-!
 # A101796: Primes of the form 8*k-1 such that 4*k-1, 16*k-1 and 32*k-1 are also primes.
@@ -9320,6 +9380,28 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A101797.P6788138422919524453
+
+/-! ## A101797.P1219728331356104811
+
+`∩[A101793(n+1), A230809(n+1)]`
+-/
+
+namespace A101797.P1219728331356104811
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A101793 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A230809 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A101797.P1219728331356104811
 
 /-! ## A101797.P2234580810764578902
 

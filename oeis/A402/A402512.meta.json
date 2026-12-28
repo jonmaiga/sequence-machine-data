@@ -1,0 +1,19 @@
+{
+  "description": "Record values in A398764.",
+  "id": "A402512",
+  "mentions": [
+    "A398764",
+    "A402510",
+    "A402511"
+  ],
+  "tags": [
+    "formulas",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 31,
+    "source": "oeis-entry"
+  }
+}

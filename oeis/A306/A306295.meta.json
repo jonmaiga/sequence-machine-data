@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of coalescent histories among non-matching pairs consisting of a caterpillar gene tree and a caterpillar species tree with n+2 leaves.",
+  "description": "Maximum number of coalescent histories among non-matching pairs consisting of a caterpillar gene tree and a caterpillar species tree with n+2 leaves.",
   "id": "A306295",
   "mentions": [
     "A000108",
@@ -12,6 +12,6 @@
   "terms": {
     "offset": 1,
     "size": 27,
-    "source": "oeis-entry"
+    "source": "joeis"
   }
 }

@@ -1,0 +1,22 @@
+{
+  "description": "Minimum sum of n nonnegative integers whose scalar products with the n! permutations of (1,...,n) are all distinct.",
+  "id": "A402995",
+  "mentions": [
+    "A007673",
+    "A175176",
+    "A381243",
+    "A381244",
+    "A402996"
+  ],
+  "tags": [
+    "formulas",
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 6,
+    "source": "oeis-entry"
+  }
+}

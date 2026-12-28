@@ -5,8 +5,8 @@ import Seq.B000.C001
 import Seq.B000.C005
 import Seq.B000.C008
 import Seq.B000.C009
-import Seq.B000.C022
-import Seq.B000.C032
+import Seq.B000.C023
+import Seq.B000.C033
 import Seq.B000.C039
 import Seq.B000.C046
 import Seq.B001.C000
@@ -25,7 +25,6 @@ import Seq.Opaque.C006
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C014
 import Seq.Opaque.C015

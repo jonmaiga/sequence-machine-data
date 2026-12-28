@@ -24,6 +24,7 @@ import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
+import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C031
@@ -32,20 +33,19 @@ import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
-import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
-import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
-import Seq.B000.C052
+import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C008
+import Seq.B001.C010
 import Seq.B001.C013
 import Seq.B001.C014
 import Seq.B002.C000
@@ -61,7 +61,6 @@ import Seq.B003.C004
 import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C001
-import Seq.B004.C003
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
@@ -94,7 +93,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -691,6 +689,27 @@ end
 
 end A218906.P18097618545379876646
 
+/-! ## A218906.P16485732359782867696
+
+`∑[A116681(∑[n+2])]`
+-/
+
+namespace A218906.P16485732359782867696
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 2
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A116681 (∑ j ∈ Finset.range (n + 1), f2 j)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A218906.P16485732359782867696
+
 /-! ## A218906.P6173216830954558695
 
 `∑[A290307(A034856(n+2))]`
@@ -708,24 +727,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A218906.P6173216830954558695
-
-/-! ## A218906.P9331622527594611911
-
-`∑[A027356(A081267(n+1))]`
--/
-
-namespace A218906.P9331622527594611911
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A027356 (A081267 (n + 1)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A218906.P9331622527594611911
 
 /-!
 # A218907: Triangle, read by rows, of integer partitions of n by kernel size k.
@@ -773,21 +774,6 @@ end
 
 end A218907.P15210347251506499053
 
-/-! ## A218907.P8330035433000296896
-
-`A340524(A394223(n+1))`
--/
-
-namespace A218907.P8330035433000296896
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A340524 (A394223 (n + 1)).toNat
-
-end
-
-end A218907.P8330035433000296896
-
 /-! ## A218907.P3720260263672896802
 
 `A091297(A037105(n))`
@@ -817,6 +803,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A218907.P3142540064599728280
+
+/-! ## A218907.P17404818270400133155
+
+`A263835(A095100(n+2))`
+-/
+
+namespace A218907.P17404818270400133155
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A263835 (A095100 (n + 2)).toNat
+
+end
+
+end A218907.P17404818270400133155
 
 /-!
 # A218909: Number of conjugacy classes of abelian subgroups of the symmetric group.
@@ -1199,20 +1200,20 @@ end A218917.P5931176521221029007
 The programs for A218918, there is no canonical definition to state claims against.
 -/
 
-/-! ## A218918.P10668431360853316906
+/-! ## A218918.P12426992258578085958
 
-`A192646(A116404(n))`
+`A213883(A098619(n))`
 -/
 
-namespace A218918.P10668431360853316906
+namespace A218918.P12426992258578085958
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A192646 (A116404 n).toNat
+  A213883 (A098619 n).toNat
 
 end
 
-end A218918.P10668431360853316906
+end A218918.P12426992258578085958
 
 /-! ## A218918.P14110202282038413160
 
@@ -1331,41 +1332,11 @@ end
 
 end A218921.P10671211417194350807
 
-/-! ## A218921.P15422898505989933666
-
-`A335239(A148271(n))+1`
--/
-
-namespace A218921.P15422898505989933666
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A335239 (A148271 n).toNat + 1
-
-end
-
-end A218921.P15422898505989933666
-
 /-!
 # A218922: Number of incidences in the poset of conjugacy classes of subgroups of the alternating group.
 
 The programs for A218922, there is no canonical definition to state claims against.
 -/
-
-/-! ## A218922.P1443137549022173510
-
-`A105702(2*a(n-2))` with `a(0)=1, a(1)=1, a(2)=1, a(3)=3`
--/
-
-namespace A218922.P1443137549022173510
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1, 1, 3] fun n a =>
-  A105702 (2 * a (n - 2)).toNat
-
-end
-
-end A218922.P1443137549022173510
 
 /-! ## A218922.P6608132818763511847
 
@@ -1382,23 +1353,20 @@ end
 
 end A218922.P6608132818763511847
 
-/-! ## A218922.P7026281291448099024
+/-! ## A218922.P2100160202065773706
 
-`A328674(A382079(∑[n]))`
+`A180442(A364450(n+1))`
 -/
 
-namespace A218922.P7026281291448099024
+namespace A218922.P2100160202065773706
 noncomputable section
 
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A328674 (A382079 (∑ j ∈ Finset.range (n + 1), f1 j)).toNat
+  A180442 (A364450 (n + 1)).toNat
 
 end
 
-end A218922.P7026281291448099024
+end A218922.P2100160202065773706
 
 /-!
 # A218923: Number of incidences in the subgroup lattice of the symmetric group.
@@ -1964,24 +1932,6 @@ end A218942.P9627217308610859865
 The programs for A218943, there is no canonical definition to state claims against.
 -/
 
-/-! ## A218943.P7820358482676852209
-
-`A088931(∑[A051013(n)])+1`
--/
-
-namespace A218943.P7820358482676852209
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A051013 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A088931 (∑ j ∈ Finset.range (n + 1), f1 j).toNat + 1
-
-end
-
-end A218943.P7820358482676852209
-
 /-! ## A218943.P12106662162582486517
 
 `A386285(A000045(1+∑[n]))`
@@ -2283,21 +2233,6 @@ end
 
 end A218956.P5621828515602932100
 
-/-! ## A218956.P7836442076753785133
-
-`xor(8, A147381(3*n+5)+8)`
--/
-
-namespace A218956.P7836442076753785133
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.xor 8 (A147381 (3 * n + 5) + 8)
-
-end
-
-end A218956.P7836442076753785133
-
 /-! ## A218956.P13797384560742884668
 
 `A090863(A069728(n))`
@@ -2312,6 +2247,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A218956.P13797384560742884668
+
+/-! ## A218956.P2728596155463556256
+
+`A122089(A246555(n))`
+-/
+
+namespace A218956.P2728596155463556256
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A122089 (A246555 n).toNat
+
+end
+
+end A218956.P2728596155463556256
 
 /-!
 # A218957: Total number of maximal abelian subgroups of the symmetric group, counting conjugates as distinct.
@@ -2838,21 +2788,6 @@ end
 
 end A218969.P14688336264132908186
 
-/-! ## A218969.P12692985871309718434
-
-`A299278(A319719(n+2))%A349052(n)`
--/
-
-namespace A218969.P12692985871309718434
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A299278 (A319719 (n + 2)).toNat) (A349052 n)
-
-end
-
-end A218969.P12692985871309718434
-
 /-!
 # A218970: Number of connected cyclic conjugacy classes of subgroups of the symmetric group.
 
@@ -2888,36 +2823,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A218970.P6513231450499151646
-
-/-! ## A218970.P15094534042324460365
-
-`A340998(A000065(n))+A018783(n)`
--/
-
-namespace A218970.P15094534042324460365
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A340998 ((A000065 n).toNat + 140) + A018783 n
-
-end
-
-end A218970.P15094534042324460365
-
-/-! ## A218970.P10021337787857045265
-
-`A341027(A047967(n))+A018783(n)`
--/
-
-namespace A218970.P10021337787857045265
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A341027 ((A047967 n).toNat + 220) + A018783 n
-
-end
-
-end A218970.P10021337787857045265
 
 /-! ## A218970.P16567892423294720648
 
@@ -3363,27 +3268,6 @@ end A218980.P10914342626288395690
 
 The programs for A218981, there is no canonical definition to state claims against.
 -/
-
-/-! ## A218981.P14491331810441104238
-
-`lt[A318467(n+1), A366207(A395082(n))]`
--/
-
-namespace A218981.P14491331810441104238
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A318467 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A366207 (A395082 n).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
-
-end
-
-end A218981.P14491331810441104238
 
 /-! ## A218981.P8863540546542173642
 
@@ -6689,27 +6573,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A218993.P1499631688108834497
-
-/-!
-# A218994: Integers m that belong to at least two distinct Lucas sequences U(P,Q) with P>0 different from m, |Q|=1, and (P,Q) different from (3,1).
-
-The programs for A218994, there is no canonical definition to state claims against.
--/
-
-/-! ## A218994.P4464873868874762241
-
-`A033996(A107822(a(n-2)+6))` with `a(0)=0, a(1)=1, a(2)=5`
--/
-
-namespace A218994.P4464873868874762241
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0, 1, 5] fun n a =>
-  A033996 (A107822 (a (n - 2) + 6).toNat).toNat
-
-end
-
-end A218994.P4464873868874762241
 
 /-!
 # A218996: Unmatched value maps: number of n X n binary arrays indicating the locations of corresponding elements not equal to any horizontal, diagonal or antidiagonal neighbor in a random 0..2 n X n array.

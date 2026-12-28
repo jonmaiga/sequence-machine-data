@@ -1,0 +1,14 @@
+{
+  "description": "a(n) is the minimum number of edges of any sum-free edge saturated graph with n vertices.",
+  "id": "A399668",
+  "mentions": [],
+  "tags": [
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 9,
+    "source": "oeis-entry"
+  }
+}

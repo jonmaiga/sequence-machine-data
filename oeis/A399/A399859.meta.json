@@ -1,0 +1,20 @@
+{
+  "description": "Numbers k such that sigma(k) = phi(k) + pi(k) + omega(k)^2.",
+  "id": "A399859",
+  "mentions": [
+    "A000010",
+    "A000203",
+    "A000720",
+    "A001221"
+  ],
+  "tags": [
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 12,
+    "source": "oeis-entry"
+  }
+}

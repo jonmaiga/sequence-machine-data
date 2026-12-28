@@ -1,5 +1,5 @@
 {
-  "description": "Let f(n) be the minimal number of distinct nonzero tetrahedral numbers that add to n (or -1 if n is not a sum of distinct tetrahedral numbers); sequence gives numbers n for which f(n) = 5.",
+  "description": "Let f(n) be the minimum number of distinct nonzero tetrahedral numbers that add to n (or -1 if n is not a sum of distinct tetrahedral numbers); sequence gives numbers n for which f(n) = 5.",
   "id": "A102804",
   "mentions": [
     "A000292",

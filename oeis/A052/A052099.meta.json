@@ -4,17 +4,21 @@
   "mentions": [
     "A052070",
     "A052093",
+    "A052094",
+    "A052095",
+    "A052096",
+    "A052097",
     "A052098"
   ],
   "tags": [
     "base",
     "fini",
-    "more",
+    "full",
     "nonn"
   ],
   "terms": {
     "offset": 1,
-    "size": 7,
-    "source": "oeis-entry"
+    "size": 8,
+    "source": "oeis-bfile"
   }
 }

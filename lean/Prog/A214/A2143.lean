@@ -12,8 +12,10 @@ import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
+import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
+import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C019
 import Seq.B000.C020
@@ -50,7 +52,7 @@ import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
-import Seq.B001.C014
+import Seq.B001.C013
 import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
@@ -61,7 +63,6 @@ import Seq.B002.C006
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
-import Seq.B003.C003
 import Seq.B003.C004
 import Seq.B003.C005
 import Seq.B004.C000
@@ -2946,27 +2947,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A214326.P1891946200972648
-
-/-! ## A214326.P13158379274520868037
-
-`A063431(∑[A281082(∑[2*n])])`
--/
-
-namespace A214326.P13158379274520868037
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 * n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A281082 (∑ j ∈ Finset.range (n + 1), f2 j)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A063431 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
-
-end
-
-end A214326.P13158379274520868037
 
 /-! ## A214326.P8922994545001541578
 
@@ -7035,21 +7015,6 @@ end
 
 end A214374.P8471616600655730470
 
-/-! ## A214374.P273180128791765946
-
-`A320950(n)-A353846(A000621(n+5))`
--/
-
-namespace A214374.P273180128791765946
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A320950 n - A353846 (A000621 (n + 5)).toNat
-
-end
-
-end A214374.P273180128791765946
-
 /-!
 # A214375: Irregular array T(n,k) of the numbers of non-extendable (complete) non-self-adjacent simple paths ending at each of a minimal subset of nodes within a square lattice bounded by rectangles with nodal dimensions n and 8, n >= 2.
 
@@ -8444,7 +8409,7 @@ end A214395
 
 The programs for A214398, the canonical program `A214398.P18344074257619641285` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A214398 has offset 1).
 
-The definition of A214398 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1035 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A214398 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 4126 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A214398.P18344074257619641285

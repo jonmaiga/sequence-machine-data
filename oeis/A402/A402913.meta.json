@@ -1,0 +1,16 @@
+{
+  "description": "Record values of absolute differences between consecutive first-occurrence positions in the Van Eck sequence.",
+  "id": "A402913",
+  "mentions": [
+    "A171862"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 39,
+    "source": "oeis-entry"
+  }
+}

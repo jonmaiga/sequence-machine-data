@@ -1,0 +1,19 @@
+{
+  "description": "Number of labeled loopless digraphs on n vertices having exactly one simple directed cycle.",
+  "id": "A402337",
+  "mentions": [
+    "A003024",
+    "A089479",
+    "A089482",
+    "A403753"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 16,
+    "source": "oeis-bfile"
+  }
+}

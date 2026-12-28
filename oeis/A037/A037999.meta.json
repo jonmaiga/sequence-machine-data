@@ -1,7 +1,9 @@
 {
-  "description": "Numbers whose maximal base-9 run length is 4.",
+  "description": "Numbers whose maximum base-9 run length is 4.",
   "id": "A037999",
-  "mentions": [],
+  "mentions": [
+    "A043283"
+  ],
   "tags": [
     "base",
     "nonn"

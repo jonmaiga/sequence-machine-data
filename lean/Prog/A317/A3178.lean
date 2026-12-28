@@ -13,24 +13,26 @@ import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C018
+import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C026
+import Seq.B000.C025
 import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
-import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
+import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C046
+import Seq.B000.C048
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
@@ -503,6 +505,50 @@ end
 
 end A317804.P10092971380611347400
 
+/-! ## A317804.P11899761830847783108
+
+`∩[A181818(n+1), A356940(n+1)]`
+-/
+
+namespace A317804.P11899761830847783108
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A181818 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A356940 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A317804.P11899761830847783108
+
+/-! ## A317804.P10118783463090187809
+
+`∩[A181818(n+1), A324842(n+1)]`
+-/
+
+namespace A317804.P10118783463090187809
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A181818 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A324842 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A317804.P10118783463090187809
+
 /-!
 # A317805: Lexicographically earliest sequence of nonnegative terms such that for any n > 0 and k > 0, a(n) AND a(n + k) <> a(n + 2*k) (where AND denotes the bitwise AND operator).
 
@@ -888,6 +934,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A317815.P328656650403524099
+
+/-! ## A317815.P13350296951434391748
+
+`A105069(A306344(n))`
+-/
+
+namespace A317815.P13350296951434391748
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A105069 (A306344 n).toNat
+
+end
+
+end A317815.P13350296951434391748
 
 /-!
 # A317816: Number of nXn 0..1 arrays with every element unequal to 1, 2 or 3 horizontally, vertically or antidiagonally adjacent elements, with upper left element zero.
@@ -1874,6 +1935,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A317836.P15310029429989604917
+
+/-! ## A317836.P14815541381265741975
+
+`A090106(A317826(n))`
+-/
+
+namespace A317836.P14815541381265741975
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A090106 (A317826 n).toNat
+
+end
+
+end A317836.P14815541381265741975
 
 /-!
 # A317837: a(n) = Sum_{d|n, d<n} A002487(d).
@@ -4883,10 +4959,6 @@ namespace A317849
 def P7249382511053700018.Spec : Prop :=
   ∀ n, P7249382511053700018.a n = A317849 (n + 1)
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P7249382511053700018.correct : P7249382511053700018.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A317849] [A317849.P7249382511053700018.f1, A317849.P7249382511053700018.a, A317849.P6957443756652081945.f1, A317849.P6957443756652081945.a] [A025169, A025169.P17253545654404444570.a, A000045, A000045.P11838749114346432762.a]
-
 end A317849
 
 /-! ## A317849.P6981122040480887875
@@ -5144,10 +5216,6 @@ namespace A317849
 def P10585964170442166368.Spec : Prop :=
   ∀ n, P10585964170442166368.a n = A317849 (n + 1)
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P10585964170442166368.correct : P10585964170442166368.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A317849] [A317849.P10585964170442166368.a, A317849.P6957443756652081945.f1, A317849.P6957443756652081945.a] [A000217, A000217.P10269402890581615239.a, A027941, A027941.P8226647174057246379.a, A000045, A000045.P11838749114346432762.a]
-
 end A317849
 
 /-!
@@ -5378,21 +5446,6 @@ end
 
 end A317854.P12395133403455301152
 
-/-! ## A317854.P15007104590954569597
-
-`A349797(A046530(3*n+1))+A317754(n+1)`
--/
-
-namespace A317854.P15007104590954569597
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A349797 (A046530 (3 * n + 1)).toNat + A317754 (n + 1)
-
-end
-
-end A317854.P15007104590954569597
-
 /-! ## A317854.P4750973039534754261
 
 `or(A317754(n+1)%A317766(n+1), A317742(n+1))`
@@ -5492,6 +5545,24 @@ end
 
 end A317857.P6721708384019006869
 
+/-! ## A317857.P14502408617057029455
+
+`A318552(∑[n+1]+2)`
+-/
+
+namespace A317857.P14502408617057029455
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A318552 (∑ j ∈ Finset.range (n + 1), f1 j + 2)
+
+end
+
+end A317857.P14502408617057029455
+
 /-! ## A317857.P4569142355405584077
 
 `record[A010054(n)*A317863(n+2)]`
@@ -5545,24 +5616,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A317857.P12852235787388034661
-
-/-! ## A317857.P4636457496951731498
-
-`A318214(∑[n+1]+2)`
--/
-
-namespace A317857.P4636457496951731498
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A318214 (∑ j ∈ Finset.range (n + 1), f1 j + 2)
-
-end
-
-end A317857.P4636457496951731498
 
 /-!
 # A317858: Number of nX3 0..1 arrays with every element unequal to 1, 2 or 4 horizontally, vertically or antidiagonally adjacent elements, with upper left element zero.
@@ -5681,36 +5734,6 @@ end A317862.P10560681242093712663
 The programs for A317863, there is no canonical definition to state claims against.
 -/
 
-/-! ## A317863.P1290641027818260261
-
-`A318552(n+1)-A124763(A099594(n))`
--/
-
-namespace A317863.P1290641027818260261
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A318552 (n + 1) - A124763 (A099594 n).toNat
-
-end
-
-end A317863.P1290641027818260261
-
-/-! ## A317863.P10344196864713751981
-
-`A318552(n+1)-A124763(A174545(n))`
--/
-
-namespace A317863.P10344196864713751981
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A318552 (n + 1) - A124763 (A174545 n).toNat
-
-end
-
-end A317863.P10344196864713751981
-
 /-! ## A317863.P10294217147429868808
 
 `A318552(n+1)-A163510(A157273(n))`
@@ -5755,6 +5778,36 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A317863.P12688857576635531051
+
+/-! ## A317863.P14199292629559382205
+
+`A318214(A043320(n+1))`
+-/
+
+namespace A317863.P14199292629559382205
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A318214 (A043320 (n + 1)).toNat
+
+end
+
+end A317863.P14199292629559382205
+
+/-! ## A317863.P11164603345641699775
+
+`A318214(A077168(n))`
+-/
+
+namespace A317863.P11164603345641699775
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A318214 (A077168 n).toNat
+
+end
+
+end A317863.P11164603345641699775
 
 /-!
 # A317865: Number of nXn 0..1 arrays with every element unequal to 2, 3 or 5 horizontally, vertically or antidiagonally adjacent elements, with upper left element zero.
@@ -5926,6 +5979,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A317871.P14450316304604768778
+
+/-! ## A317871.P4820253004631796534
+
+`A208478(A124975(n+1))`
+-/
+
+namespace A317871.P4820253004631796534
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A208478 (A124975 (n + 1)).toNat
+
+end
+
+end A317871.P4820253004631796534
 
 /-!
 # A317873: Number of digits in 2^(n!).
@@ -6413,26 +6481,20 @@ end
 
 end A317882.P14716809295795709458
 
-/-! ## A317882.P1160684898076845228
+/-! ## A317882.P14677266398616454724
 
-`A003114(eq[0, A060638(n)])`
+`A376635(A403136(n+2))`
 -/
 
-namespace A317882.P1160684898076845228
+namespace A317882.P14677266398616454724
 noncomputable section
 
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  0
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A060638 n
-
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003114 (SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n)
+  A376635 (A403136 (n + 2)).toNat
 
 end
 
-end A317882.P1160684898076845228
+end A317882.P14677266398616454724
 
 /-!
 # A317883: Number of free pure achiral multifunctions with one atom and n positions.
@@ -6494,21 +6556,6 @@ end
 
 end A317883.P6119541124535587258
 
-/-! ## A317883.P263482455345507269
-
-`A189672(A293606(n)+A003106(n))`
--/
-
-namespace A317883.P263482455345507269
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A189672 (A293606 n + A003106 n).toNat
-
-end
-
-end A317883.P263482455345507269
-
 /-! ## A317883.P7676365334741039137
 
 `A000194(A171966(n)*A320665(n))`
@@ -6523,6 +6570,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A317883.P7676365334741039137
+
+/-! ## A317883.P4014271548558804819
+
+`A351846(A323786(n))`
+-/
+
+namespace A317883.P4014271548558804819
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A351846 (A323786 n).toNat
+
+end
+
+end A317883.P4014271548558804819
 
 /-!
 # A317884: Number of series-reduced achiral free pure multifunctions (with empty expressions allowed) with one atom and n positions.
@@ -6846,6 +6908,32 @@ def P12433483924228129913.Spec : Prop :=
 
 end A317890
 
+/-! ## A317890.P12308982112490177628
+
+`A320364(∑[n+1]+2)`
+-/
+
+namespace A317890.P12308982112490177628
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A320364 (∑ j ∈ Finset.range (n + 1), f1 j + 2)
+
+end
+
+end A317890.P12308982112490177628
+
+namespace A317890
+
+/-- `A320364(∑[n+1]+2)` -/
+def P12308982112490177628.Spec : Prop :=
+  ∀ n, P12308982112490177628.a n = A317890 (n + 1)
+
+end A317890
+
 /-!
 # A317891: Number of nX3 0..1 arrays with every element unequal to 2, 3 or 4 horizontally, vertically or antidiagonally adjacent elements, with upper left element zero.
 
@@ -6870,20 +6958,20 @@ end
 
 end A317891.P1135835943139034372
 
-/-! ## A317891.P640478338231476710
+/-! ## A317891.P11597757779927080747
 
-`A239456(A029888(n))`
+`A065716(A296665(n+1))`
 -/
 
-namespace A317891.P640478338231476710
+namespace A317891.P11597757779927080747
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A239456 (A029888 n).toNat
+  A065716 (A296665 (n + 1)).toNat
 
 end
 
-end A317891.P640478338231476710
+end A317891.P11597757779927080747
 
 /-!
 # A317892: Number of nX4 0..1 arrays with every element unequal to 2, 3 or 4 horizontally, vertically or antidiagonally adjacent elements, with upper left element zero.

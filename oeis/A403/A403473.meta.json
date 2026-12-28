@@ -1,0 +1,16 @@
+{
+  "description": "Expansion of (Sum_{k>=0} binomial(4*k,k)^2 * x^k)^(1/8).",
+  "id": "A403473",
+  "mentions": [
+    "A403424"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 17,
+    "source": "joeis"
+  }
+}

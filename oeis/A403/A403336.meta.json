@@ -1,0 +1,22 @@
+{
+  "description": "Primes p >= 5, p != 7, for which the iteration of K_6(u) = (u^3 - 43*u)/42 on GF(p) collapses every element into {-1, 0, 1}.",
+  "id": "A403336",
+  "mentions": [
+    "A398745",
+    "A401173",
+    "A401667",
+    "A402938",
+    "A403335"
+  ],
+  "tags": [
+    "formulas",
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 18,
+    "source": "oeis-entry"
+  }
+}

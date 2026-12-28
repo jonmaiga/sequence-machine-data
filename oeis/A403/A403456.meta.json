@@ -1,0 +1,25 @@
+{
+  "description": "Expansion of Product_{k>=1} (1 - x^k)^8 * E_2(x).",
+  "id": "A403456",
+  "mentions": [
+    "A000731",
+    "A006352",
+    "A403439",
+    "A403440",
+    "A403441",
+    "A403442",
+    "A403447",
+    "A403448",
+    "A403449"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "sign"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 46,
+    "source": "oeis-bfile"
+  }
+}

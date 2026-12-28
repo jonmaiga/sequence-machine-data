@@ -20,7 +20,6 @@ import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
-import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C025
@@ -28,9 +27,8 @@ import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C031
-import Seq.B000.C032
 import Seq.B000.C033
-import Seq.B000.C035
+import Seq.B000.C034
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C040
@@ -41,7 +39,7 @@ import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
-import Seq.B000.C051
+import Seq.B000.C052
 import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
@@ -60,7 +58,6 @@ import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C007
 import Seq.B003.C000
-import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C006
 import Seq.B004.C000
@@ -68,6 +65,7 @@ import Seq.B005.C000
 import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B006.C001
+import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B008.C000
 import Seq.B009.C000
@@ -95,7 +93,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -132,27 +129,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A257100.P8511731999791369016
-
-/-! ## A257100.P8358784945944342859
-
-`xor(∏{p}[n+1, -1%#], A353862(∏{e}[n+1, #^#]))`
--/
-
-namespace A257100.P8358784945944342859
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.xor (∏ p ∈ Nat.primeFactors (f1 n), Int.tmod (-1) (p : ℤ)) (A353862 (∏ p ∈ Nat.primeFactors (f2 n), Nat.factorization (f2 n) p ^ Nat.factorization (f2 n) p))
-
-end
-
-end A257100.P8358784945944342859
 
 /-! ## A257100.P1077285848021182626
 
@@ -507,21 +483,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [0, 0, 0, 1] fun n a =>
 end
 
 end A257109.P5480051072032932203
-
-/-! ## A257109.P7676339502368085754
-
-`A379679(A334200(3*n+4)+A008292(n+1))`
--/
-
-namespace A257109.P7676339502368085754
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A379679 (A334200 (3 * n + 4) + A008292 (n + 1)).toNat
-
-end
-
-end A257109.P7676339502368085754
 
 /-!
 # A257110: Primes which are not the sums of two consecutive non-Fibonacci numbers.
@@ -2288,21 +2249,6 @@ end
 
 end A257130.P2769808095610499995
 
-/-! ## A257130.P396055902467251111
-
-`A276877(A259386(n+1)+1)`
--/
-
-namespace A257130.P396055902467251111
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A276877 (A259386 (n + 1) + 1).toNat
-
-end
-
-end A257130.P396055902467251111
-
 /-! ## A257130.P15730610894152180420
 
 `record[A114225(2*n)-A025480(n)]`
@@ -2384,27 +2330,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1, 1] fun n a =>
 end
 
 end A257133.P3908403990516256409
-
-/-!
-# A257142: Triangle read by rows: T(n,m) = Sum_{k=0..n} C(k-1,m-1)*C(k,m-1)*C(n+k-1,n-k)/m.
-
-The programs for A257142, there is no canonical definition to state claims against.
--/
-
-/-! ## A257142.P17834415146747498429
-
-`A089850(or(A125662(n), A157228(n+1)))`
--/
-
-namespace A257142.P17834415146747498429
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A089850 (Int.lor (A125662 n) (A157228 (n + 1))).toNat
-
-end
-
-end A257142.P17834415146747498429
 
 /-!
 # A257143: a(2*n) = 3*n if n>0, a(2*n + 1) = 2*n + 1, a(0) = 1.
@@ -5288,6 +5213,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A257178.P10518292460221400171
+
+/-! ## A257178.P6722989680002335898
+
+`A154470(A257363(n))`
+-/
+
+namespace A257178.P6722989680002335898
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A154470 (A257363 n).toNat
+
+end
+
+end A257178.P6722989680002335898
 
 /-!
 # A257179: Expansion of (1 + x^5) / ((1 - x) * (1 + x^4)) in powers of x.

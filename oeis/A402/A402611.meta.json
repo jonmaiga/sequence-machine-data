@@ -1,0 +1,17 @@
+{
+  "description": "Column of the leftmost maximum entry in the n-th row of A032531.",
+  "id": "A402611",
+  "mentions": [
+    "A032531",
+    "A400354",
+    "A401242"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 87,
+    "source": "oeis-bfile"
+  }
+}

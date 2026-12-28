@@ -5,7 +5,7 @@
       "a": "Peter Luschny",
       "d": "2026-10-25",
       "ix": "C(col(n), row(n)-col(n))*C(row(n)+2*col(n), row(n)+col(n))/(row(n)+col(n)+1)",
-      "mt": 62,
+      "mt": 6215,
       "px": [
         "n",
         "col",
@@ -42,18 +42,6 @@
       "tags": [
         "proven",
         "definition"
-      ]
-    },
-    {
-      "d": "2022-06-27",
-      "ix": "A285867(C(n, A219347(n)))",
-      "mt": 12,
-      "px": [
-        "n",
-        "n",
-        "A219347",
-        "C",
-        "A285867"
       ]
     },
     {

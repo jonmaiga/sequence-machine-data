@@ -1,0 +1,24 @@
+{
+  "description": "a(1) = 1; if a(n) = x has occurred c times in a(1), ..., a(n), then a(n+1) = x+1 if a(c) is the largest term so far, and min(a(c), x+1) otherwise.",
+  "id": "A402724",
+  "mentions": [
+    "A004001",
+    "A014221",
+    "A087816",
+    "A093879",
+    "A239281",
+    "A317015",
+    "A402725",
+    "A402726"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 96,
+    "source": "oeis-bfile"
+  }
+}

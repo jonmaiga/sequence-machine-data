@@ -1,21 +1,23 @@
 {
-  "description": "Triangle: Number of self-converse monoids of order n with k idempotents.",
+  "description": "Triangle read by rows: T(n,k) is the number of self-converse monoids of order n with exactly k idempotents (1 <= k <= n).",
   "id": "A058144",
   "mentions": [
     "A000001",
     "A058122",
     "A058132",
+    "A058137",
     "A058145",
-    "A058146"
+    "A058146",
+    "A058147"
   ],
   "tags": [
-    "more",
+    "formulas",
     "nonn",
     "tabl"
   ],
   "terms": {
     "offset": 1,
-    "size": 29,
+    "size": 55,
     "source": "oeis-entry"
   }
 }

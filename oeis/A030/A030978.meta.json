@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of non-attacking knights on an n X n board.",
+  "description": "Maximum number of non-attacking knights on an n X n board.",
   "id": "A030978",
   "mentions": [
     "A000982",

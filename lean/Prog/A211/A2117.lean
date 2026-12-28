@@ -20,20 +20,20 @@ import Seq.B000.C017
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
-import Seq.B000.C022
+import Seq.B000.C023
 import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B000.C030
-import Seq.B000.C031
 import Seq.B000.C032
-import Seq.B000.C034
+import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C038
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B001.C000
+import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
@@ -46,6 +46,7 @@ import Seq.B001.C013
 import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C002
+import Seq.B002.C003
 import Seq.B002.C005
 import Seq.B002.C006
 import Seq.B003.C000
@@ -89,7 +90,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.floor_residues
 import Tactics.Generated.keepers_merged
@@ -139,6 +139,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A211700.P766117764687553554
+
+/-! ## A211700.P9753434029848063375
+
+`A131138(A129116(n+1))`
+-/
+
+namespace A211700.P9753434029848063375
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A131138 (A129116 (n + 1)).toNat
+
+end
+
+end A211700.P9753434029848063375
 
 /-!
 # A211701: Rectangular array by antidiagonals, n >= 1, k >= 1: R(n,k) = n + [n/2] + ... + [n/k], where [ ]=floor.
@@ -852,20 +867,20 @@ end
 
 end A211706.P7160815611851940586
 
-/-! ## A211706.P13246529132870853099
+/-! ## A211706.P10081479601468821712
 
-`A377868(A367612(n+4)+A160172(2*(n+1)))`
+`A260456(A003549(n+1))`
 -/
 
-namespace A211706.P13246529132870853099
+namespace A211706.P10081479601468821712
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A377868 (A367612 (n + 4) + A160172 (2 * (n + 1))).toNat
+  A260456 (A003549 (n + 1)).toNat
 
 end
 
-end A211706.P13246529132870853099
+end A211706.P10081479601468821712
 
 /-!
 # A211707: Rectangular array: R(n,k)=n+[n/2+1/2]+...+[n/k+1/2], where [ ]=floor and k>=1, by antidiagonals.
@@ -1287,7 +1302,7 @@ def P7776126345578157670.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P7776126345578157670.correct : P7776126345578157670.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A211710] [A211710.P7776126345578157670.a, A211710.P13955364698227816698.a] [A020706, A020706.P17542088062975438782.a, A000045, A000045.P11838749114346432762.a]
+  sequence_tactic Tactics.keepers_merged_references [A211710] [A211710.P7776126345578157670.a, A211710.P13955364698227816698.a] [A020706, A020706.P17542088062975438782.a, A000045, A000045.P1633355882836688186.a]
 
 end A211710
 
@@ -1395,7 +1410,7 @@ def P15880061984263340122.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P15880061984263340122.correct : P15880061984263340122.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A211710] [A211710.P15880061984263340122.a, A211710.P13955364698227816698.a] [A000045, A000045.P11838749114346432762.a]
+  sequence_tactic Tactics.keepers_merged_references [A211710] [A211710.P15880061984263340122.a, A211710.P13955364698227816698.a] [A000045, A000045.P1633355882836688186.a]
 
 end A211710
 
@@ -2671,21 +2686,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A211768.P7908546521269979340
-
-/-! ## A211768.P2443357704824736215
-
-`A347625(A190162(n))`
--/
-
-namespace A211768.P2443357704824736215
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A347625 (A190162 n).toNat
-
-end
-
-end A211768.P2443357704824736215
 
 /-! ## A211768.P16075067301053615304
 
@@ -4457,6 +4457,28 @@ end
 
 end A211777.P17251656780318921229
 
+/-! ## A211777.P8479552882621761685
+
+`∪[A100726(n+1), A211778(n+1)]`
+-/
+
+namespace A211777.P8479552882621761685
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A100726 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A211778 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A211777.P8479552882621761685
+
 /-! ## A211777.P6437818973866803950
 
 `∪[A211778(n+1), A216883(n+1)]`
@@ -4690,7 +4712,7 @@ end
 end A211778.P11034944219404931758
 
 /-!
-# A211779: a(n) = Sum_{d_<n | n} sigma(d_<n), where d_<n = divisors of n that are less than n, sigma(x) = A000203(x).
+# A211779: a(n) = Sum_{d|n, d<n} sigma(d), where sigma(x) = A000203(x).
 
 The programs for A211779, the canonical program `A211779.P11493622072280912374` is in `Seq.B002.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A211779 has offset 1).
 
@@ -5646,37 +5668,34 @@ end
 
 end A211781.P15835113557931550936
 
-/-! ## A211781.P15582148242463905638
+/-! ## A211781.P5871781358891595181
 
-`filter[A363727(n+1), A358672(#)]`
+`A061340(A348283(n+2))`
 -/
 
-namespace A211781.P15582148242463905638
+namespace A211781.P5871781358891595181
 noncomputable section
 
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A363727 (n + 1)
-
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => A358672 (f1 j).toNat = 1) n)
+  A061340 (A348283 (n + 2)).toNat
 
 end
 
-end A211781.P15582148242463905638
+end A211781.P5871781358891595181
 
-/-! ## A211781.P14930517360993031634
+/-! ## A211781.P13829401265550900682
 
-`∩[A097296(n+1), A363727(n+1)]`
+`∩[A139316(n+1), A371022(n+1)]`
 -/
 
-namespace A211781.P14930517360993031634
+namespace A211781.P13829401265550900682
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A097296 (n + 1)
+  A139316 (n + 1)
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A363727 (n + 1)
+  A371022 (n + 1)
 
 open Classical in
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
@@ -5684,7 +5703,29 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A211781.P14930517360993031634
+end A211781.P13829401265550900682
+
+/-! ## A211781.P12213379555282182570
+
+`∩[A285304(n+1), A348283(n+1)]`
+-/
+
+namespace A211781.P12213379555282182570
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A285304 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A348283 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A211781.P12213379555282182570
 
 /-!
 # A211782: Rectangular array: R(n,k)=[n/F(2)]+[n/F(3)]+...+[n/F(k+1)], where [ ]=floor and F=A000045 (Fibonacci numbers), by antidiagonals.
@@ -7097,21 +7138,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A211794.P8731151860124055645
-
-/-! ## A211794.P16269503019416917004
-
-`A321412(A005195(n))+A189488(n)`
--/
-
-namespace A211794.P16269503019416917004
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A321412 (A005195 n).toNat + A189488 n
-
-end
-
-end A211794.P16269503019416917004
 
 /-!
 # A211795: Number of (w,x,y,z) with all terms in {1,...,n} and w*x < 2*y*z.

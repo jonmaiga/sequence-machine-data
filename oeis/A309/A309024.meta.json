@@ -2,7 +2,16 @@
   "description": "Inert rational primes in the intersection of all Q(sqrt(-d)) where d is a Heegner number.",
   "id": "A309024",
   "mentions": [
+    "A002145",
     "A003173",
+    "A003625",
+    "A003627",
+    "A003628",
+    "A184902",
+    "A191060",
+    "A191063",
+    "A191077",
+    "A296915",
     "A307836"
   ],
   "tags": [

@@ -1,0 +1,18 @@
+{
+  "description": "Triangle read by rows: T(n,k) = Sum_{j=0..min(k,n-k)} binomial(n,j), 0 <= k <= n; row sums give A323988.",
+  "id": "A403544",
+  "mentions": [
+    "A026670",
+    "A191386",
+    "A323988"
+  ],
+  "tags": [
+    "nonn",
+    "tabl"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 78,
+    "source": "oeis-entry"
+  }
+}

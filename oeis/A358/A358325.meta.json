@@ -1,5 +1,5 @@
 {
-  "description": "a(n) is the minimal absolute value of determinant of a nonsingular n X n symmetric Toeplitz matrix using the integers 0 to n - 1.",
+  "description": "a(n) is the minimum absolute value of determinant of a nonsingular n X n symmetric Toeplitz matrix using the integers 0 to n - 1.",
   "id": "A358325",
   "mentions": [
     "A356865",

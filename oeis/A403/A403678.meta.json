@@ -1,0 +1,19 @@
+{
+  "description": "Largest k such that every set of n real numbers contains a k-element subset in which no sum of two distinct elements lies in the original set.",
+  "id": "A403678",
+  "mentions": [
+    "A000194",
+    "A401005",
+    "A403580"
+  ],
+  "tags": [
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 59,
+    "source": "oeis-entry"
+  }
+}

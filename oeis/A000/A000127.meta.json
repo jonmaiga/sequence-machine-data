@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of regions obtained by joining n points around a circle by straight lines. Also number of regions in 4-space formed by n-1 hyperplanes.",
+  "description": "Maximum number of regions obtained by joining n points around a circle by straight lines. Also number of regions in 4-space formed by n-1 hyperplanes.",
   "id": "A000127",
   "mentions": [
     "A000012",

@@ -1,14 +1,19 @@
 {
-  "description": "Zarankiewicz's problem.",
+  "description": "Zarankiewicz's problem for n X (n-1) binary matrices: a(n) is the least number of ones that forces an all-ones 2 X 3 submatrix.",
   "id": "A006623",
-  "mentions": [],
+  "mentions": [
+    "A001197",
+    "A006613",
+    "A006617"
+  ],
   "tags": [
+    "formulas",
     "more",
     "nonn"
   ],
   "terms": {
     "offset": 4,
-    "size": 8,
+    "size": 14,
     "source": "oeis-entry"
   }
 }

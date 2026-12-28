@@ -7,12 +7,11 @@ import Seq.B000.C007
 import Seq.B000.C010
 import Seq.B000.C012
 import Seq.B000.C014
-import Seq.B000.C022
+import Seq.B000.C023
 import Seq.B000.C026
-import Seq.B000.C029
 import Seq.B000.C034
 import Seq.B000.C041
-import Seq.B000.C052
+import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C004
@@ -31,6 +30,7 @@ import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B007.C000
+import Seq.B007.C001
 import Seq.Opaque.C000
 import Seq.Opaque.C002
 import Seq.Opaque.C003
@@ -45,7 +45,6 @@ import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C020
-import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
@@ -329,6 +328,21 @@ end
 
 end A012111.P11666783841971138713
 
+/-! ## A012111.P17382985032165008194
+
+`A140516(A146616(n+2))`
+-/
+
+namespace A012111.P17382985032165008194
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A140516 (A146616 (n + 2)).toNat
+
+end
+
+end A012111.P17382985032165008194
+
 /-! ## A012111.P15355618636425980420
 
 `or(1, A210530(A152094(n)))`
@@ -358,21 +372,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A012111.P12928666311975161658
-
-/-! ## A012111.P2860104639401426768
-
-`A002972(A276371(abs(2-n)))`
--/
-
-namespace A012111.P2860104639401426768
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A002972 (A276371 |2 - (n : ℤ)|.toNat).toNat
-
-end
-
-end A012111.P2860104639401426768
 
 /-!
 # A012113: Expansion of e.g.f. tan(arcsin(arcsinh(x))) (odd powers only).
@@ -618,27 +617,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A012127.P312353156645649695
-
-/-!
-# A012130: arctanh(arcsin(tanh(x)))=x+1/3!*x^3+9/5!*x^5+169/7!*x^7+6513/9!*x^9...
-
-The programs for A012130, there is no canonical definition to state claims against.
--/
-
-/-! ## A012130.P12604269713876099650
-
-`A348742(A005130(n))-A172201(n+1)`
--/
-
-namespace A012130.P12604269713876099650
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A348742 (A005130 n).toNat - A172201 (n + 1)
-
-end
-
-end A012130.P12604269713876099650
 
 /-!
 # A012131: Expansion of e.g.f. cosh(arcsin(tanh(x))) (even powers only).
@@ -2380,27 +2358,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A012192.P18221379259627275394
-
-/-!
-# A012193: sech(arctan(sin(x)))=1-1/2!*x^2+17/4!*x^4-721/6!*x^6+58337/8!*x^8...
-
-The programs for A012193, there is no canonical definition to state claims against.
--/
-
-/-! ## A012193.P16577042958253044618
-
-`A291207(A033537(n)+1)`
--/
-
-namespace A012193.P16577042958253044618
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A291207 (A033537 n + 1).toNat
-
-end
-
-end A012193.P16577042958253044618
 
 /-!
 # A012195: arcsin(arctan(arcsin(x)))=x+12/5!*x^5+80/7!*x^7+13776/9!*x^9...

@@ -1,9 +1,13 @@
 {
   "description": "Smallest nontrivial extension of n-th palindromic prime which is a prime.",
   "id": "A030680",
-  "mentions": [],
+  "mentions": [
+    "A002385",
+    "A030665"
+  ],
   "tags": [
     "base",
+    "formulas",
     "nonn"
   ],
   "terms": {

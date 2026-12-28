@@ -1,0 +1,22 @@
+{
+  "description": "a(n) is the least g such that a g-Golomb ruler with g+n marks can have diameter g+2n-2.",
+  "id": "A400044",
+  "mentions": [
+    "A003057",
+    "A006463",
+    "A392517",
+    "A393905",
+    "A400045"
+  ],
+  "tags": [
+    "formulas",
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 31,
+    "source": "oeis-entry"
+  }
+}

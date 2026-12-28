@@ -1,0 +1,18 @@
+{
+  "description": "Zero forcing number of the generalized Petersen graph P(n,3).",
+  "id": "A403124",
+  "mentions": [
+    "A010731",
+    "A077105"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 7,
+    "size": 87,
+    "source": "joeis"
+  }
+}

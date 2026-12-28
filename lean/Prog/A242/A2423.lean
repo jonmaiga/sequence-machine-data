@@ -4,7 +4,6 @@ import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
 import Seq.B000.C003
-import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C007
@@ -24,11 +23,10 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C025
 import Seq.B000.C026
+import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
-import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
@@ -40,8 +38,8 @@ import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C042
 import Seq.B000.C043
-import Seq.B000.C044
 import Seq.B000.C045
+import Seq.B000.C046
 import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
@@ -51,7 +49,7 @@ import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
-import Seq.B001.C008
+import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
@@ -66,7 +64,6 @@ import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
-import Seq.B003.C003
 import Seq.B003.C004
 import Seq.B003.C005
 import Seq.B004.C000
@@ -81,6 +78,7 @@ import Seq.B006.C001
 import Seq.B007.C000
 import Seq.B009.C000
 import Seq.B010.C000
+import Seq.B011.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -752,21 +750,6 @@ end A242307.P9537115822599392028
 The programs for A242308, there is no canonical definition to state claims against.
 -/
 
-/-! ## A242308.P16549907499025723308
-
-`A335458(A002473(3*n+1)%A035985(n))`
--/
-
-namespace A242308.P16549907499025723308
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A335458 (Int.tmod (A002473 (3 * n + 1)) (A035985 n)).toNat
-
-end
-
-end A242308.P16549907499025723308
-
 /-! ## A242308.P16046829075871296863
 
 `A031346(A241626(n+4)+A000326(3*(n+1)))`
@@ -841,7 +824,7 @@ end A242309.P1059987332285391245
 /-!
 # A242312: Digital roots in Pascal's triangle, triangle read by rows, 0 <= k <= n.
 
-The programs for A242312, the canonical program `A242312.P5495476097644624386` is in `Seq.B002.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A242312 has offset 0).
+The programs for A242312, the canonical program `A242312.P5495476097644624386` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A242312 has offset 0).
 
 The definition of A242312 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A096145, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -850,7 +833,7 @@ The definition of A242312 is `conditional`: the Lean definition is an OEIS formu
 
 `A010888(A096145(n))`
 
-The canonical program, it is in `Seq.B002.C005`.
+The canonical program, it is in `Seq.B001.C010`.
 -/
 
 namespace A242312
@@ -1120,6 +1103,29 @@ def P4539881864542446802.Spec : Prop :=
 
 end A242312
 
+/-! ## A242312.P10187774477217301378
+
+`dr(A118433(n))`
+-/
+
+namespace A242312.P10187774477217301378
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.digitalRoot (A118433 n)
+
+end
+
+end A242312.P10187774477217301378
+
+namespace A242312
+
+/-- `dr(A118433(n))` -/
+def P10187774477217301378.Spec : Prop :=
+  ∀ n, (P10187774477217301378.a n : ℤ) = A242312 n
+
+end A242312
+
 /-! ## A242312.P12261369343211461149
 
 `dr(A130595(n))`
@@ -1281,29 +1287,6 @@ namespace A242312
 /-- `dr(A172171(n+1))` -/
 def P8077401879073851294.Spec : Prop :=
   ∀ n, (P8077401879073851294.a n : ℤ) = A242312 n
-
-end A242312
-
-/-! ## A242312.P11269919738869226014
-
-`dr(A172179(n+1))`
--/
-
-namespace A242312.P11269919738869226014
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.digitalRoot (A172179 (n + 1))
-
-end
-
-end A242312.P11269919738869226014
-
-namespace A242312
-
-/-- `dr(A172179(n+1))` -/
-def P11269919738869226014.Spec : Prop :=
-  ∀ n, (P11269919738869226014.a n : ℤ) = A242312 n
 
 end A242312
 
@@ -2902,33 +2885,6 @@ end
 end A242334.P6860474179779058962
 
 /-!
-# A242337: Numbers k such that k*6^k - 1 is semiprime.
-
-The programs for A242337, there is no canonical definition to state claims against.
--/
-
-/-! ## A242337.P18222537177693023362
-
-`lt[A248975(A328625(n)), A159819(n+4)]`
--/
-
-namespace A242337.P18222537177693023362
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A248975 (A328625 n).toNat
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A159819 (n + 4)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
-
-end
-
-end A242337.P18222537177693023362
-
-/-!
 # A242340: Numbers k such that k*9^k-1 is semiprime.
 
 The programs for A242340, there is no canonical definition to state claims against.
@@ -3504,66 +3460,6 @@ def P1185340160731886009.Spec : Prop :=
   ∀ n, (P1185340160731886009.a n : ℤ) = A242344 (n + 1)
 
 end A242344
-
-/-!
-# A242347: Number of decimal digits of A008559.
-
-The programs for A242347, there is no canonical definition to state claims against.
--/
-
-/-! ## A242347.P8118142821890960247
-
-`∑[A294695(n)-A282947(A066304(n))]`
--/
-
-namespace A242347.P8118142821890960247
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A294695 n - A282947 (A066304 n).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A242347.P8118142821890960247
-
-/-! ## A242347.P628542708292888866
-
-`∑[A294796(n)]-A282947(A066304(n))`
--/
-
-namespace A242347.P628542708292888866
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A294796 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j - A282947 (A066304 n).toNat
-
-end
-
-end A242347.P628542708292888866
-
-/-! ## A242347.P6061776423233629208
-
-`∑[A294802(n)-A282947(A066304(n))]`
--/
-
-namespace A242347.P6061776423233629208
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A294802 n - A282947 (A066304 n).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A242347.P6061776423233629208
 
 /-!
 # A242348: a(n) = A242251(n)/n.
@@ -4368,6 +4264,21 @@ end
 
 end A242359.P16401796945992379646
 
+/-! ## A242359.P3705173859891027694
+
+`A282904(A353036(n+1))`
+-/
+
+namespace A242359.P3705173859891027694
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A282904 (A353036 (n + 1)).toNat
+
+end
+
+end A242359.P3705173859891027694
+
 /-!
 # A242360: Irregular triangular array of numerators of the positive rational numbers ordered as in Comments.
 
@@ -4388,27 +4299,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A242360.P14900275757352519480
-
-/-!
-# A242361: Irregular triangular array of denominators of the positive rational numbers ordered as in Comments.
-
-The programs for A242361, there is no canonical definition to state claims against.
--/
-
-/-! ## A242361.P15046861181654080137
-
-`A333224(gcd(A057089(n+1), A100650(n)))`
--/
-
-namespace A242361.P15046861181654080137
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A333224 (Int.gcd (A057089 (n + 1)) (A100650 n))
-
-end
-
-end A242361.P15046861181654080137
 
 /-!
 # A242362: Plane partitions into odd parts.
@@ -4446,21 +4336,6 @@ end
 
 end A242362.P12701086086671982446
 
-/-! ## A242362.P1979981888221065152
-
-`A089657(A018063(n))`
--/
-
-namespace A242362.P1979981888221065152
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A089657 (A018063 n).toNat
-
-end
-
-end A242362.P1979981888221065152
-
 /-! ## A242362.P17738869009046041364
 
 `A099257(A147622(n))`
@@ -4490,6 +4365,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A242362.P17258731126967143340
+
+/-! ## A242362.P6533412255199559560
+
+`A259899(A304677(n))`
+-/
+
+namespace A242362.P6533412255199559560
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A259899 (A304677 n).toNat
+
+end
+
+end A242362.P6533412255199559560
 
 /-!
 # A242363: Irregular triangular array of numerators of the positive rational numbers ordered as in Comments.
@@ -7668,6 +7558,21 @@ end
 
 end A242397.P17298640842758884423
 
+/-! ## A242397.P10487711835141247514
+
+`A115721(A204991(n+1))`
+-/
+
+namespace A242397.P10487711835141247514
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A115721 (A204991 (n + 1)).toNat
+
+end
+
+end A242397.P10487711835141247514
+
 /-! ## A242397.P1404303773940990453
 
 `A317756(A222353(n+1))`
@@ -7682,21 +7587,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A242397.P1404303773940990453
-
-/-! ## A242397.P17777678389623252991
-
-`A055090(A298163(n+2))`
--/
-
-namespace A242397.P17777678389623252991
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A055090 (A298163 (n + 2)).toNat
-
-end
-
-end A242397.P17777678389623252991
 
 /-!
 # A242398: Partial sums of the number of primes separating successive pairs of twin primes.

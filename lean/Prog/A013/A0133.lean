@@ -14,20 +14,17 @@ import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C018
 import Seq.B000.C020
-import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C026
 import Seq.B000.C027
-import Seq.B000.C030
 import Seq.B000.C031
-import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C044
 import Seq.B000.C047
 import Seq.B001.C000
 import Seq.B001.C002
-import Seq.B001.C003
 import Seq.B001.C006
 import Seq.B001.C010
 import Seq.B001.C012
@@ -51,11 +48,11 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C014
-import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.generating_function
@@ -291,34 +288,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A013307.P486142995238890846
-
-/-!
-# A013308: Numerator of [x^n] of the Taylor series arccosh(exp(x)-arctan(x)).
-
-The programs for A013308, there is no canonical definition to state claims against.
--/
-
-/-! ## A013308.P4352420348112271740
-
-`A319192(∑[ceil(3^(n-1))])+char[1]+n`
--/
-
-namespace A013308.P4352420348112271740
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈(3 : ℚ) ^ ((n : ℤ) - 1 : ℤ)⌉
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A319192 (∑ j ∈ Finset.range (n + 1), f1 j).toNat + (((if ∃ j, f2 j = n then 1 else 0) + n : ℕ) : ℤ)
-
-end
-
-end A013308.P4352420348112271740
 
 /-!
 # A013309: Expansion of e.g.f.: exp(exp(x)-cos(x))=1+x+3/2!*x^2+8/3!*x^3+29/4!*x^4+112/5!*x^5...
@@ -917,35 +886,6 @@ def P18421861130735302018.Spec : Prop :=
 
 end A013326
 
-/-! ## A013326.P17220418399791888092
-
-`∑[A325396(A325358(∑[n]))]`
--/
-
-namespace A013326.P17220418399791888092
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A325396 (A325358 (∑ j ∈ Finset.range (n + 1), f2 j)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A013326.P17220418399791888092
-
-namespace A013326
-
-/-- `∑[A325396(A325358(∑[n]))]` -/
-def P17220418399791888092.Spec : Prop :=
-  ∀ n, P17220418399791888092.a n = A013326 n
-
-end A013326
-
 /-!
 # A013327: Expansion of e.g.f.: exp(exp(x)-sec(x))=1+x+1/2!*x^2+2/3!*x^3+1/4!*x^4-8/5!*x^5...
 
@@ -1047,21 +987,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A013329.P10157721227545846688
-
-/-! ## A013329.P1028647715747246820
-
-`A176270(2*n)*A265572(A065601(n))`
--/
-
-namespace A013329.P1028647715747246820
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A176270 (2 * n) * A265572 (A065601 n).toNat
-
-end
-
-end A013329.P1028647715747246820
 
 /-!
 # A013333: sinh(exp(x)-sec(x)) = x + 2/3!*x^3 - 4/4!*x^4 + 12/5!*x^5 - 120/6!*x^6 + ...
@@ -1287,27 +1212,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A013341.P9520723521798185420
-
-/-!
-# A013342: Expansion of e.g.f.: exp(sin(x)-arcsin(x))=1-2/3!*x^3-8/5!*x^5+40/6!*x^6-226/7!*x^7...
-
-The programs for A013342, there is no canonical definition to state claims against.
--/
-
-/-! ## A013342.P12006429851932244018
-
-`A013489(n)*A122188(ceil(2^(n-1)))`
--/
-
-namespace A013342.P12006429851932244018
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A013489 n * A122188 ⌈(2 : ℚ) ^ ((n : ℤ) - 1 : ℤ)⌉.toNat
-
-end
-
-end A013342.P12006429851932244018
 
 /-!
 # A013343: -sin(sin(x)-arcsin(x))=2/3!*x^3+8/5!*x^5+226/7!*x^7+8784/9!*x^9...
@@ -1569,21 +1473,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A013351.P2618341884623312405
-
-/-! ## A013351.P2923368910335204796
-
-`A013490(n)*A122188(ceil(2^(n-1)))`
--/
-
-namespace A013351.P2923368910335204796
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A013490 n * A122188 ⌈(2 : ℚ) ^ ((n : ℤ) - 1 : ℤ)⌉.toNat
-
-end
-
-end A013351.P2923368910335204796
 
 /-! ## A013351.P5792461376048887495
 

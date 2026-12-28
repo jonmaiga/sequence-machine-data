@@ -24,6 +24,7 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
+import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
@@ -31,8 +32,8 @@ import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
+import Seq.B000.C033
 import Seq.B000.C034
-import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
@@ -44,8 +45,9 @@ import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C048
-import Seq.B000.C050
+import Seq.B000.C051
 import Seq.B000.C052
 import Seq.B001.C000
 import Seq.B001.C002
@@ -61,14 +63,16 @@ import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B001.C014
+import Seq.B001.C015
 import Seq.B002.C000
+import Seq.B002.C003
 import Seq.B003.C002
+import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B009.C000
-import Seq.Opaque.C000
 import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C005
@@ -78,9 +82,9 @@ import Seq.Opaque.C011
 import Seq.Opaque.C013
 import Seq.Opaque.C015
 import Seq.Opaque.C016
+import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -15841,9 +15845,9 @@ namespace A077949
 def P713951144410794252.Spec : Prop :=
   ∀ n, P713951144410794252.a n = A077949 n
 
-/-- Found by the tactic `keepers_merged_references`. -/
+/-- Found by the tactic `window7_closers_references`. -/
 theorem P713951144410794252.correct : P713951144410794252.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A077949] [A077949.P713951144410794252.a, A077949.P12379121586562352093.a] [A000045, A000045.P11838749114346432762.a, A298179, A298179.P5760581522706010281.a]
+  sequence_tactic Tactics.window7_closers_references [A077949] [A077949.P713951144410794252.a, A077949.P12379121586562352093.a] [A000045, A000045.P1633355882836688186.a, A298179, A298179.P5760581522706010281.a]
 
 end A077949
 
@@ -27547,20 +27551,20 @@ end
 
 end A077982.P17066800695322385397
 
-/-! ## A077982.P12635068199745378105
+/-! ## A077982.P14659167265781894626
 
-`A371734(A270810(n+1))`
+`A324852(A324842(A120383(A324842(n+1))))`
 -/
 
-namespace A077982.P12635068199745378105
+namespace A077982.P14659167265781894626
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A371734 (A270810 (n + 1)).toNat
+  A324852 (A324842 (A120383 (A324842 (n + 1)).toNat).toNat).toNat
 
 end
 
-end A077982.P12635068199745378105
+end A077982.P14659167265781894626
 
 /-!
 # A077983: Expansion of 1/(1 + 2*x - 2*x^2 + x^3).

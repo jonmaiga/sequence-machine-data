@@ -22,6 +22,7 @@ import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
+import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C025
@@ -34,11 +35,9 @@ import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
-import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
-import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
@@ -57,15 +56,14 @@ import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
-import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C003
 import Seq.B002.C004
-import Seq.B002.C005
 import Seq.B002.C006
 import Seq.B002.C008
 import Seq.B003.C000
@@ -121,6 +119,7 @@ import Tactics.common_recurrence
 import Tactics.generating_function
 import Tactics.recursion_induction
 import Tactics.recursion_induction_closers
+import Tactics.recursion_induction_references
 import Tactics.unfold_references
 
 set_option linter.unusedSimpArgs false
@@ -677,29 +676,6 @@ def P17645766840728547950.Spec : Prop :=
 
 end A164506
 
-/-! ## A164506.P5380289179570448446
-
-`A164440(n+4)-A125005(A164507(n))`
--/
-
-namespace A164506.P5380289179570448446
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A164440 (n + 4) - A125005 (A164507 n).toNat
-
-end
-
-end A164506.P5380289179570448446
-
-namespace A164506
-
-/-- `A164440(n+4)-A125005(A164507(n))` -/
-def P5380289179570448446.Spec : Prop :=
-  ∀ n, P5380289179570448446.a n = A164506 (n + 4)
-
-end A164506
-
 /-!
 # A164507: Number of binary strings of length n with no substrings equal to 0011, 0110, or 1100.
 
@@ -799,26 +775,26 @@ def P4111913603151576187.Spec : Prop :=
 
 end A164507
 
-/-! ## A164507.P7012850271265278095
+/-! ## A164507.P9286735935331554212
 
-`A258632(A344611(n))`
+`A061266(A000243(n+2))`
 -/
 
-namespace A164507.P7012850271265278095
+namespace A164507.P9286735935331554212
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A258632 (A344611 n).toNat
+  A061266 (A000243 (n + 2)).toNat
 
 end
 
-end A164507.P7012850271265278095
+end A164507.P9286735935331554212
 
 namespace A164507
 
-/-- `A258632(A344611(n))` -/
-def P7012850271265278095.Spec : Prop :=
-  ∀ n, P7012850271265278095.a n = A164507 n
+/-- `A061266(A000243(n+2))` -/
+def P9286735935331554212.Spec : Prop :=
+  ∀ n, P9286735935331554212.a n = A164507 n
 
 end A164507
 
@@ -3150,7 +3126,7 @@ end
 end A164520.P380234804308002394
 
 /-!
-# A164523: Nonnegative numbers n such that 6*2^n-1 is prime.
+# A164523: Nonnegative numbers k such that 6*2^k - 1 is prime.
 
 The programs for A164523, there is no canonical definition to state claims against.
 -/
@@ -3613,24 +3589,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A164530.P8191986347079591452
-
-/-! ## A164530.P6217343481258708484
-
-`∑[gcd(A286088(n), A355734(3*n+5)+1)]`
--/
-
-namespace A164530.P6217343481258708484
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (A286088 n) (A355734 (3 * n + 5) + 1)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A164530.P6217343481258708484
 
 /-!
 # A164532: a(n) = 6*a(n-2) for n > 2; a(1) = 1, a(2) = 4.
@@ -10987,6 +10945,21 @@ end
 
 end A164555.P18195664909016395942
 
+/-! ## A164555.P7301311723562091794
+
+`A336898(n)*A358625(n)`
+-/
+
+namespace A164555.P7301311723562091794
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A336898 n * A358625 n
+
+end
+
+end A164555.P7301311723562091794
+
 /-! ## A164555.P17296474716989204564
 
 `A027641(n)^A000034(n)`
@@ -11121,21 +11094,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A164555.P10021248827066853033
-
-/-! ## A164555.P1570853958194269443
-
-`A027641(n)*A129110(n+2)`
--/
-
-namespace A164555.P1570853958194269443
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A027641 n * A129110 (n + 2)
-
-end
-
-end A164555.P1570853958194269443
 
 /-!
 # A164556: Primes expressible as the sum of (at least two) consecutive primes in at least 5 ways.
@@ -11648,6 +11606,21 @@ end
 
 end A164558.P3244513931428892347
 
+/-! ## A164558.P18425080767215644513
+
+`A235774(n)+A027642(n)+A027642(n)`
+-/
+
+namespace A164558.P18425080767215644513
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A235774 n + A027642 n + A027642 n
+
+end
+
+end A164558.P18425080767215644513
+
 /-!
 # A164559: a(n) = 6^n/3 - 1.
 
@@ -12137,6 +12110,33 @@ namespace A164559
 /-- `floor(A198797(n)/2)` -/
 def P3073248568949164181.Spec : Prop :=
   ∀ n, P3073248568949164181.a n = A164559 (n + 1)
+
+end A164559
+
+/-! ## A164559.P6614723759139093783
+
+`(A199319(n)-3)/2`
+-/
+
+namespace A164559.P6614723759139093783
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A199319 n - 3 : ℚ) / 2
+
+end
+
+end A164559.P6614723759139093783
+
+namespace A164559
+
+/-- `(A199319(n)-3)/2` -/
+def P6614723759139093783.Spec : Prop :=
+  ∀ n, P6614723759139093783.a n = (A164559 (n + 1) : ℚ)
+
+/-- Found by the tactic `recursion_induction_references`. -/
+theorem P6614723759139093783.correct : P6614723759139093783.Spec := by
+  sequence_tactic Tactics.recursion_induction_references [A164559] [A164559.P6614723759139093783.a, A164559.P1184583066081684961.a] [A199319, A199319.P11870111649505060977.a] {seeds := 1, shifts := [1], recursive := "canonical", features := []}
 
 end A164559
 
@@ -13203,7 +13203,7 @@ end A164565.P9150479587169644558
 
 The programs for A164566, the canonical program `A164566.P13004933412815303573` is in `Seq.B004.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A164566 has offset 1).
 
-The definition of A164566 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A164566 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1983 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A164566.P13004933412815303573

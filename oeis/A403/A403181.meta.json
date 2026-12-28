@@ -1,0 +1,20 @@
+{
+  "description": "Number of partitions of [n] into alternating lists of odd length.",
+  "id": "A403181",
+  "mentions": [
+    "A000111",
+    "A000182",
+    "A006229",
+    "A403178",
+    "A403180"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 25,
+    "source": "joeis"
+  }
+}

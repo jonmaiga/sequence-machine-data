@@ -1,0 +1,30 @@
+{
+  "description": "Triangles visited by a fers moving on a spirally numbered triangular grid always to the lowest available unvisited triangle.",
+  "id": "A401789",
+  "mentions": [
+    "A003154",
+    "A003215",
+    "A033570",
+    "A033581",
+    "A080859",
+    "A139267",
+    "A153808",
+    "A158547",
+    "A316667",
+    "A316884",
+    "A322462",
+    "A322465",
+    "A327131",
+    "A398717"
+  ],
+  "tags": [
+    "formulas",
+    "nonn",
+    "walk"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 66,
+    "source": "joeis"
+  }
+}

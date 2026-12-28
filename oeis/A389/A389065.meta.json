@@ -1,5 +1,5 @@
 {
-  "description": "Numbers that are neither prime powers nor powerful.",
+  "description": "Numbers that are neither powers of primes nor powerful.",
   "id": "A389065",
   "mentions": [
     "A000027",

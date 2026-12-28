@@ -2,8 +2,10 @@
   "description": "a(n) = Sum_{p|n, p prime} sigma_p(p).",
   "id": "A351749",
   "mentions": [
+    "A001221",
     "A010051",
-    "A023887"
+    "A023887",
+    "A351366"
   ],
   "tags": [
     "formulas",
@@ -12,6 +14,6 @@
   "terms": {
     "offset": 1,
     "size": 26,
-    "source": "joeis"
+    "source": "oeis-bfile"
   }
 }

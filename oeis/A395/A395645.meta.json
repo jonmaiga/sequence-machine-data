@@ -1,0 +1,21 @@
+{
+  "description": "Maximum number of 1's that an n-state 2-symbol Turing machine started on a blank tape can leave on the tape when it halts, among machines that halt with all their 1's consecutive.",
+  "id": "A395645",
+  "mentions": [
+    "A004147",
+    "A028444",
+    "A060843",
+    "A337805",
+    "A397960"
+  ],
+  "tags": [
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 5,
+    "source": "oeis-entry"
+  }
+}

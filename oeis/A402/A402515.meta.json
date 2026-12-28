@@ -1,0 +1,19 @@
+{
+  "description": "Number of inequivalent n X n binary matrices with zero permanent, where equivalence means permutations of rows or columns.",
+  "id": "A402515",
+  "mentions": [
+    "A002724",
+    "A054976",
+    "A088672",
+    "A402980"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 17,
+    "source": "oeis-bfile"
+  }
+}

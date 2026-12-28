@@ -9,16 +9,19 @@ import Seq.B000.C008
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
+import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C017
 import Seq.B000.C019
 import Seq.B000.C022
 import Seq.B000.C023
+import Seq.B000.C024
 import Seq.B000.C026
+import Seq.B000.C027
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C035
-import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
@@ -30,7 +33,6 @@ import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C010
 import Seq.B001.C011
-import Seq.B001.C013
 import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
@@ -45,11 +47,13 @@ import Seq.B004.C003
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
+import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
+import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -66,7 +70,6 @@ import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
-import Seq.Opaque.C017
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
@@ -6209,46 +6212,25 @@ end
 end A020147.P4635263235648572054
 
 /-!
-# A020148: Pseudoprimes to base 20.
-
-The programs for A020148, there is no canonical definition to state claims against.
--/
-
-/-! ## A020148.P13819076546789296692
-
-`A316266(A273519(n)+A055927(n+1))`
--/
-
-namespace A020148.P13819076546789296692
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A316266 (A273519 n + A055927 (n + 1)).toNat
-
-end
-
-end A020148.P13819076546789296692
-
-/-!
 # A020156: Pseudoprimes to base 28.
 
 The programs for A020156, there is no canonical definition to state claims against.
 -/
 
-/-! ## A020156.P12780541420268833308
+/-! ## A020156.P6044657727198911656
 
-`A356845(n+1)+A333195(A256209(n))`
+`A356319(A060161(n+1))`
 -/
 
-namespace A020156.P12780541420268833308
+namespace A020156.P6044657727198911656
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A356845 (n + 1) + A333195 (A256209 n).toNat
+  A356319 (A060161 (n + 1)).toNat
 
 end
 
-end A020156.P12780541420268833308
+end A020156.P6044657727198911656
 
 /-!
 # A020158: Pseudoprimes to base 30.
@@ -6276,27 +6258,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A020158.P15955272680317317247
-
-/-!
-# A020172: Pseudoprimes to base 44.
-
-The programs for A020172, there is no canonical definition to state claims against.
--/
-
-/-! ## A020172.P9773196934785773996
-
-`or(1, A256385(A272834(n)))`
--/
-
-namespace A020172.P9773196934785773996
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor 1 (A256385 (A272834 n).toNat)
-
-end
-
-end A020172.P9773196934785773996
 
 /-!
 # A020173: Pseudoprimes to base 45.

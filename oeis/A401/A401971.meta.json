@@ -1,0 +1,19 @@
+{
+  "description": "a(0) = 0. For n >= 0, if there exists an m < n such that a(m) = a(n), take the largest such m and set a(n+1) = abs(a(n) - (n-m)); otherwise a(n+1) = a(n).",
+  "id": "A401971",
+  "mentions": [
+    "A181391",
+    "A308984",
+    "A358338"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 75,
+    "source": "joeis"
+  }
+}

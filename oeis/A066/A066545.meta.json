@@ -1,14 +1,20 @@
 {
-  "description": "Number of spanning trees in the line graph of the product of two complete graph, each of order n, L(K_n x K_n).",
+  "description": "Number of spanning trees in the line graph of the product of two complete graphs, each of order n, L(K_n x K_n).",
   "id": "A066545",
-  "mentions": [],
+  "mentions": [
+    "A066543",
+    "A066544",
+    "A066546",
+    "A193137"
+  ],
   "tags": [
-    "hard",
+    "easy",
+    "formulas",
     "nonn"
   ],
   "terms": {
     "offset": 2,
     "size": 4,
-    "source": "oeis-entry"
+    "source": "oeis-bfile"
   }
 }

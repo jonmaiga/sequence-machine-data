@@ -1,9 +1,12 @@
 {
-  "description": "Decimal expansion of Sum_{n = 1 .. infinity }[ 1 / Sum {i = 1 .. m} d(i)^n] where d(i) are the divisors of n and m = tau(n) is the number of divisors of n.",
+  "description": "Decimal expansion of Sum_{n >= 1} (1 / Sum {i = 1 .. m} d(i)^n) where d(i) are the divisors of n and m = tau(n) is the number of divisors of n.",
   "id": "A199858",
-  "mentions": [],
+  "mentions": [
+    "A023887"
+  ],
   "tags": [
     "cons",
+    "formulas",
     "nonn"
   ],
   "terms": {

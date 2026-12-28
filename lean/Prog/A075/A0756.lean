@@ -27,20 +27,18 @@ import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C030
 import Seq.B000.C031
-import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
-import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
+import Seq.B000.C043
 import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C048
-import Seq.B000.C050
 import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
@@ -53,6 +51,7 @@ import Seq.B001.C008
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C013
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -76,7 +75,6 @@ import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B006.C002
 import Seq.B008.C000
-import Seq.B009.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
@@ -179,20 +177,20 @@ end
 
 end A075603.P14927646947987156494
 
-/-! ## A075603.P2197489848416017958
+/-! ## A075603.P12158183268404424106
 
-`and(A277246(n), A331048(3*n+4))`
+`A139449(n+1)%A105499(n)`
 -/
 
-namespace A075603.P2197489848416017958
+namespace A075603.P12158183268404424106
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.land (A277246 n) (A331048 (3 * n + 4))
+  Int.tmod (A139449 (n + 1)) (A105499 n)
 
 end
 
-end A075603.P2197489848416017958
+end A075603.P12158183268404424106
 
 /-!
 # A075605: Smallest k not a palindrome and not divisible by 10 such that k and R(k) (A004086) both are divisible by the n-th prime.
@@ -782,21 +780,6 @@ end
 
 end A075623.P3400964794042489841
 
-/-! ## A075623.P17414155886355986604
-
-`A109811(n+1)+A047999(A326256(3*n+5))`
--/
-
-namespace A075623.P17414155886355986604
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A109811 (n + 1) + A047999 (A326256 (3 * n + 5)).toNat
-
-end
-
-end A075623.P17414155886355986604
-
 /-! ## A075623.P10756815709567287334
 
 `A088534(A319910(n+1))+A014682(A002378(n))`
@@ -811,6 +794,24 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A075623.P10756815709567287334
+
+/-! ## A075623.P14734536376020603269
+
+`A248863((n+1)²)+∑[n]`
+-/
+
+namespace A075623.P14734536376020603269
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A248863 ((n + 1) ^ 2) + ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ)
+
+end
+
+end A075623.P14734536376020603269
 
 /-!
 # A075624: Final terms of groups in A075621.
@@ -1417,27 +1418,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A075634.P1261521042949894448
-
-/-!
-# A075636: Sums of groups in A075635.
-
-The programs for A075636, there is no canonical definition to state claims against.
--/
-
-/-! ## A075636.P13228911883998372178
-
-`A340104(A168285(n+1)+A045925(n))`
--/
-
-namespace A075636.P13228911883998372178
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A340104 (A168285 (n + 1) + A045925 n).toNat
-
-end
-
-end A075636.P13228911883998372178
 
 /-!
 # A075637: Initial terms of groups in A075635.
@@ -3960,21 +3940,6 @@ end
 
 end A075661.P9478513397867052445
 
-/-! ## A075661.P2718947705607744420
-
-`A000194(lcm(A329382(n+1), A333381(3*n+2)))`
--/
-
-namespace A075661.P2718947705607744420
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000194 (Int.lcm (A329382 (n + 1)) (A333381 (3 * n + 2)))
-
-end
-
-end A075661.P2718947705607744420
-
 /-! ## A075661.P1247459445040726524
 
 `A001221(A078899(n+1)^(A302789(n+1)+2)+1)`
@@ -3990,21 +3955,6 @@ end
 
 end A075661.P1247459445040726524
 
-/-! ## A075661.P8109782819528839155
-
-`A003056(gcd(A003056(n), A383706(3*(n+1))))`
--/
-
-namespace A075661.P8109782819528839155
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003056 (Int.gcd (A003056 n) (A383706 (3 * (n + 1))))
-
-end
-
-end A075661.P8109782819528839155
-
 /-! ## A075661.P5026398816002312882
 
 `A328624(floor(A329345(n+1)%A007511(n+1)/4))`
@@ -4019,6 +3969,36 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A075661.P5026398816002312882
+
+/-! ## A075661.P13202856870370116748
+
+`A093921(A050521(n+1))`
+-/
+
+namespace A075661.P13202856870370116748
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A093921 (A050521 (n + 1)).toNat
+
+end
+
+end A075661.P13202856870370116748
+
+/-! ## A075661.P1903957106317687459
+
+`A136625(A221837(n+1))`
+-/
+
+namespace A075661.P1903957106317687459
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A136625 (A221837 (n + 1)).toNat
+
+end
+
+end A075661.P1903957106317687459
 
 /-!
 # A075662: Where records occur in A063574.
@@ -4070,27 +4050,6 @@ end A075662.P3149727125244363819
 
 The programs for A075663, there is no canonical definition to state claims against.
 -/
-
-/-! ## A075663.P16914680862095196131
-
-`lt[A256696(A371981(3*n+5)), A077099(n+1)]`
--/
-
-namespace A075663.P16914680862095196131
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A256696 (A371981 (3 * n + 5)).toNat
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A077099 (n + 1)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
-
-end
-
-end A075663.P16914680862095196131
 
 /-! ## A075663.P16221290891229653366
 
@@ -5222,7 +5181,7 @@ end A075676
 /-!
 # A075677: Reduced Collatz function R applied to the odd integers: a(n) = R(2n-1), where R(k) = (3k+1)/2^r, with r as large as possible.
 
-The programs for A075677, the canonical program `A075677.P6882598793627865394` is in `Seq.B002.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A075677 has offset 1).
+The programs for A075677, the canonical program `A075677.P6882598793627865394` is in `Seq.B002.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A075677 has offset 1).
 
 The definition of A075677 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -5254,7 +5213,7 @@ end A075677
 
 `A139391(2*n+1)`
 
-The canonical program, it is in `Seq.B002.C002`.
+The canonical program, it is in `Seq.B002.C001`.
 -/
 
 namespace A075677
@@ -5740,6 +5699,36 @@ end A075679.P3018900708682459085
 The programs for A075680, there is no canonical definition to state claims against.
 -/
 
+/-! ## A075680.P12788138200600675596
+
+`A258145(n)-1`
+-/
+
+namespace A075680.P12788138200600675596
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A258145 n - 1
+
+end
+
+end A075680.P12788138200600675596
+
+/-! ## A075680.P12959677063137291903
+
+`A023443(A258145(n))`
+-/
+
+namespace A075680.P12959677063137291903
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A023443 (A258145 n).toNat
+
+end
+
+end A075680.P12959677063137291903
+
 /-! ## A075680.P11838573319782318423
 
 `A171870(n+1)+A057427(n)`
@@ -5887,21 +5876,6 @@ end
 
 end A075680.P7882421572735601263
 
-/-! ## A075680.P4395025192095034719
-
-`A023443(A078719(2*n+1))`
--/
-
-namespace A075680.P4395025192095034719
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A023443 (A078719 (2 * n + 1)).toNat
-
-end
-
-end A075680.P4395025192095034719
-
 /-! ## A075680.P8367461929190472802
 
 `A004526(A220182(2*n+1))`
@@ -6036,21 +6010,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A075680.P2054780415180983522
-
-/-! ## A075680.P10541264269847892316
-
-`A352893(A005940(2*(n+1)))`
--/
-
-namespace A075680.P10541264269847892316
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A352893 (A005940 (2 * (n + 1))).toNat
-
-end
-
-end A075680.P10541264269847892316
 
 /-!
 # A075681: a(n) = (n-1)*(n-2)^3 - A003878(n-3), with a(1) = a(2) = 0 and a(3) = 2.

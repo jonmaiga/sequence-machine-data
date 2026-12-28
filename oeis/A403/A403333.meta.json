@@ -1,0 +1,19 @@
+{
+  "description": "Sum over all spanning trees of the n-ladder graph P_n X K_2 of the total number of edges of the n tree paths joining the two ends of each rung.",
+  "id": "A403333",
+  "mentions": [
+    "A001075",
+    "A001353",
+    "A006235"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 26,
+    "source": "oeis-bfile"
+  }
+}

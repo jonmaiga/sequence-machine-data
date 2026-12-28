@@ -1,5 +1,5 @@
 {
-  "description": "a(n) = smallest number k such that floor(phi(k)/tau(k)) = n.",
+  "description": "a(n) = smallest number k such that floor(phi(k)/tau(k)) = n; a(n) = 0 if no such k exists.",
   "id": "A279508",
   "mentions": [
     "A000005",
@@ -18,6 +18,6 @@
   "terms": {
     "offset": 0,
     "size": 59,
-    "source": "oeis-entry"
+    "source": "oeis-bfile"
   }
 }

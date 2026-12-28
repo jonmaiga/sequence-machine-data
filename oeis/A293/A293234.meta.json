@@ -2,6 +2,8 @@
   "description": "a(n) is the number of proper divisors of n that are square.",
   "id": "A293234",
   "mentions": [
+    "A000005",
+    "A008836",
     "A010052",
     "A013661",
     "A046951",
@@ -9,6 +11,7 @@
     "A293235"
   ],
   "tags": [
+    "easy",
     "formulas",
     "nonn"
   ],

@@ -1,0 +1,20 @@
+{
+  "description": "Number of nonisomorphic rectangular 3-tuple semigroups of order n.",
+  "id": "A403570",
+  "mentions": [
+    "A027851",
+    "A390162",
+    "A397782",
+    "A403571",
+    "A403572"
+  ],
+  "tags": [
+    "nonn",
+    "unreviewed"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 23,
+    "source": "oeis-bfile"
+  }
+}

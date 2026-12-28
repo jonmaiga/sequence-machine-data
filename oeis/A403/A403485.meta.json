@@ -1,0 +1,28 @@
+{
+  "description": "Exponent of the highest power of 2 dividing P(n), where P(n) = A000931(n+5) is the (n+5)-th Padovan number.",
+  "id": "A403485",
+  "mentions": [
+    "A000931",
+    "A007814",
+    "A090739",
+    "A090740",
+    "A227834",
+    "A248174",
+    "A337923",
+    "A403484",
+    "A403486",
+    "A403487",
+    "A403490",
+    "A403491"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 88,
+    "source": "oeis-bfile"
+  }
+}

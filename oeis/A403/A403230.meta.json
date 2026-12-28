@@ -1,0 +1,20 @@
+{
+  "description": "Number of partitions of n in which the mapping from distinct parts to their multiplicities is a permutation consisting of a single cycle.",
+  "id": "A403230",
+  "mentions": [
+    "A000005",
+    "A000041",
+    "A000290",
+    "A010052",
+    "A114640"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 83,
+    "source": "oeis-entry"
+  }
+}

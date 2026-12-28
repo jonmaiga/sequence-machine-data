@@ -1,0 +1,20 @@
+{
+  "description": "Number of numbers k < n not dividing n such that n/gcd(n,k) is a square.",
+  "id": "A403059",
+  "mentions": [
+    "A000010",
+    "A010052",
+    "A046951",
+    "A055210"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 97,
+    "source": "joeis"
+  }
+}

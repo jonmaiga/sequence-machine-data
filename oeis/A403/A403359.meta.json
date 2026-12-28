@@ -1,0 +1,16 @@
+{
+  "description": "A sequence with all nonzero shifted Hankel determinants.",
+  "id": "A403359",
+  "mentions": [
+    "A350330"
+  ],
+  "tags": [
+    "formulas",
+    "sign"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 70,
+    "source": "oeis-entry"
+  }
+}

@@ -10,7 +10,6 @@ import Seq.B000.C007
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
-import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
@@ -23,7 +22,6 @@ import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C030
 import Seq.B000.C031
-import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C042
 import Seq.B000.C044
@@ -36,7 +34,6 @@ import Seq.B001.C005
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
-import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C002
 import Seq.B005.C001
@@ -360,24 +357,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A009605.P2168485511974954201
-
-/-! ## A009605.P1593103151944996103
-
-`A350355(∑[A080876(n)])`
--/
-
-namespace A009605.P1593103151944996103
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A080876 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A350355 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
-
-end
-
-end A009605.P1593103151944996103
 
 /-!
 # A009606: Expansion of e.g.f. sinh(tan(x))*sin(x) (even powers only).
@@ -2227,21 +2206,6 @@ end A009645.P14963473531106613735
 The programs for A009646, there is no canonical definition to state claims against.
 -/
 
-/-! ## A009646.P12107991927011743227
-
-`or(A009601(n), A325181(A009605(n)))`
--/
-
-namespace A009646.P12107991927011743227
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (A009601 n) (A325181 (A009605 n).toNat)
-
-end
-
-end A009646.P12107991927011743227
-
 /-! ## A009646.P17397075578882509355
 
 `A009652(n)-5*A167688(A001147(n))`
@@ -2803,20 +2767,26 @@ end
 
 end A009672.P2077884490438798184
 
-/-! ## A009672.P16418805165890037002
+/-! ## A009672.P10354871622105132629
 
-`4*A344154(a(n-1))` with `a(0)=0, a(1)=1, a(2)=2, a(3)=4`
+`eq[A115728(n), A302850(n+1)]`
 -/
 
-namespace A009672.P16418805165890037002
+namespace A009672.P10354871622105132629
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.rec [0, 1, 2, 4] fun n a =>
-  4 * A344154 (a (n - 1)).toNat
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A115728 n
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A302850 (n + 1)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
 
 end
 
-end A009672.P16418805165890037002
+end A009672.P10354871622105132629
 
 /-!
 # A009673: Expansion of tan(sin(x)*x).

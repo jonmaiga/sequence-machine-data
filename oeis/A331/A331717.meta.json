@@ -2,16 +2,17 @@
   "description": "Number of nonequivalent n-column binary matrices with 2 ones in every column and any number of distinct nonzero rows up to permutation of rows and columns.",
   "id": "A331717",
   "mentions": [
+    "A050535",
     "A331510",
     "A331718"
   ],
   "tags": [
-    "more",
+    "formulas",
     "nonn"
   ],
   "terms": {
     "offset": 0,
-    "size": 9,
-    "source": "oeis-entry"
+    "size": 29,
+    "source": "oeis-bfile"
   }
 }

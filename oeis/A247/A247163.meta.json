@@ -1,5 +1,5 @@
 {
-  "description": "Nonnegative numbers n such that abs(1/4 (n^5 - 133n^4 + 6729n^3 - 158379n^2 + 1720294n - 6823316)) is prime.",
+  "description": "Nonnegative numbers k such that abs((1/4)*(k^5 - 133*k^4 + 6729*k^3 - 158379*k^2 + 1720294*k - 6823316)) is prime.",
   "id": "A247163",
   "mentions": [
     "A005846",

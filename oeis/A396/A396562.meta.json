@@ -1,5 +1,5 @@
 {
-  "description": "a(n) is the minimal number of integer cubes needed to tile an integer cuboid of volume A033942(n).",
+  "description": "a(n) is the minimum number of integer cubes needed to tile an integer cuboid of volume A033942(n).",
   "id": "A396562",
   "mentions": [
     "A004709",

@@ -14,7 +14,6 @@ import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
-import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C021
@@ -22,13 +21,14 @@ import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C028
+import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
+import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C036
-import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
@@ -40,6 +40,7 @@ import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
+import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
@@ -103,27 +104,6 @@ import Tactics.generating_function
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
-
-/-!
-# A323700: Number of rooted uncrossed knight's walks on an infinite chessboard trapped after n moves with first move specified.
-
-The programs for A323700, there is no canonical definition to state claims against.
--/
-
-/-! ## A323700.P6767838351798312620
-
-`A325178(A000162(n+1))+A323699(n+4)`
--/
-
-namespace A323700.P6767838351798312620
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A325178 (A000162 (n + 1)).toNat + A323699 (n + 4)
-
-end
-
-end A323700.P6767838351798312620
 
 /-!
 # A323701: a(n) is the number of primes p such that A007504(n) <= p < A007504(n+1).
@@ -911,26 +891,26 @@ def P17371012106260568556.Spec : Prop :=
 
 end A323703
 
-/-! ## A323703.P4192729382072390479
+/-! ## A323703.P17457306414124011731
 
-`A008612(A001749(n+1))`
+`A283464(A112773(n+1))`
 -/
 
-namespace A323703.P4192729382072390479
+namespace A323703.P17457306414124011731
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008612 (A001749 (n + 1)).toNat
+  A283464 (A112773 (n + 1)).toNat
 
 end
 
-end A323703.P4192729382072390479
+end A323703.P17457306414124011731
 
 namespace A323703
 
-/-- `A008612(A001749(n+1))` -/
-def P4192729382072390479.Spec : Prop :=
-  ∀ n, P4192729382072390479.a n = A323703 (n + 1)
+/-- `A283464(A112773(n+1))` -/
+def P17457306414124011731.Spec : Prop :=
+  ∀ n, P17457306414124011731.a n = A323703 (n + 1)
 
 end A323703
 
@@ -1400,29 +1380,6 @@ theorem P10887426177752263811.correct : P10887426177752263811.Spec := by
 
 end A323709
 
-/-! ## A323709.P18221433397471135485
-
-`a(A203034(n+1))` with `a(0)=2, a(1)=3, a(2)=15, a(3)=60, a(4)=144, a(5)=336, a(6)=788`
--/
-
-namespace A323709.P18221433397471135485
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [2, 3, 15, 60, 144, 336, 788] fun n a =>
-  a (A203034 (n + 1)).toNat
-
-end
-
-end A323709.P18221433397471135485
-
-namespace A323709
-
-/-- `a(A203034(n+1))` -/
-def P18221433397471135485.Spec : Prop :=
-  ∀ n, (P18221433397471135485.a n : ℤ) = A323709 (n + 1)
-
-end A323709
-
 /-!
 # A323710: a(n) is the symmetrical of n via transport of structure from binary trees, where the binary tree of n is built as follows: create a root with value n and recursively apply the rule {write node's value as (2^c)*(2*k+1); if c>0, create a left child with value c; if k>0, create a right child with value k}.
 
@@ -1745,36 +1702,6 @@ end A323718.P13925470191437460656
 The programs for A323719, there is no canonical definition to state claims against.
 -/
 
-/-! ## A323719.P18406539369023306267
-
-`A355735(gcd(A055208(n+2), A257895(n+1)))`
--/
-
-namespace A323719.P18406539369023306267
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A355735 (Int.gcd (A055208 (n + 2)) (A257895 (n + 1)))
-
-end
-
-end A323719.P18406539369023306267
-
-/-! ## A323719.P5101010952526189094
-
-`gcd(A131818(n+1), A359893(A057728(n+1)))`
--/
-
-namespace A323719.P5101010952526189094
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (A131818 (n + 1)) (A359893 (A057728 (n + 1)).toNat)
-
-end
-
-end A323719.P5101010952526189094
-
 /-! ## A323719.P13939737405216757912
 
 `gcd(A144457(n+1), A213211(n))`
@@ -1819,6 +1746,36 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A323719.P12934454197688330987
+
+/-! ## A323719.P104713090043584605
+
+`A262618(A336163(n+1))`
+-/
+
+namespace A323719.P104713090043584605
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A262618 (A336163 (n + 1)).toNat
+
+end
+
+end A323719.P104713090043584605
+
+/-! ## A323719.P1688347775963738886
+
+`gcd(A186409(n+1), A332013(n))`
+-/
+
+namespace A323719.P1688347775963738886
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A186409 (n + 1)) (A332013 n)
+
+end
+
+end A323719.P1688347775963738886
 
 /-!
 # A323723: a(n) = (-2 - (-1)^n*(-2 + n) + n + 2*n^3)/4.
@@ -5579,21 +5536,6 @@ end A323766.P2146490746788735675
 The programs for A323767, there is no canonical definition to state claims against.
 -/
 
-/-! ## A323767.P8556371544185685962
-
-`A347643(A335545(n))`
--/
-
-namespace A323767.P8556371544185685962
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A347643 (A335545 n).toNat
-
-end
-
-end A323767.P8556371544185685962
-
 /-! ## A323767.P1609561987409808585
 
 `A122027(A335545(n))`
@@ -6582,21 +6524,6 @@ end A323788.P975964757177920848
 
 The programs for A323789, there is no canonical definition to state claims against.
 -/
-
-/-! ## A323789.P13030073909668864646
-
-`A181330(A056654(n+1))+A181328(n)`
--/
-
-namespace A323789.P13030073909668864646
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A181330 (A056654 (n + 1)).toNat + A181328 n
-
-end
-
-end A323789.P13030073909668864646
 
 /-! ## A323789.P6357460330993610717
 

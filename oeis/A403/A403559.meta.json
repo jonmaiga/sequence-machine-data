@@ -1,0 +1,16 @@
+{
+  "description": "Positive integers k expressible as k = x + y with 1 <= x < y, tau(x) = tau(y), and sigma(x) = sigma(y), where tau is A000005 and sigma is A000203.",
+  "id": "A403559",
+  "mentions": [
+    "A000005",
+    "A000203"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 47,
+    "source": "oeis-entry"
+  }
+}

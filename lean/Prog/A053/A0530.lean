@@ -23,22 +23,22 @@ import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C028
 import Seq.B000.C029
+import Seq.B000.C031
 import Seq.B000.C033
-import Seq.B000.C034
-import Seq.B000.C037
+import Seq.B000.C035
 import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C043
 import Seq.B000.C045
 import Seq.B000.C047
-import Seq.B000.C051
+import Seq.B000.C052
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
+import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C007
 import Seq.B001.C008
@@ -1377,20 +1377,20 @@ end A053009.P10714042262065289600
 The programs for A053010, there is no canonical definition to state claims against.
 -/
 
-/-! ## A053010.P10210990777268303378
+/-! ## A053010.P12223964643756435931
 
-`A091264(A318032(n+1))`
+`A377730(A183634(n+1))`
 -/
 
-namespace A053010.P10210990777268303378
+namespace A053010.P12223964643756435931
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A091264 (A318032 (n + 1)).toNat
+  A377730 (A183634 (n + 1)).toNat
 
 end
 
-end A053010.P10210990777268303378
+end A053010.P12223964643756435931
 
 /-!
 # A053013: Positions in decimal expansion of Pi where next prime begins.
@@ -4311,6 +4311,28 @@ end
 
 end A053032.P17884082862030697304
 
+/-! ## A053032.P7787364377151735728
+
+`∩[A053031(n+1), A090417(n+1)]`
+-/
+
+namespace A053032.P7787364377151735728
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A053031 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A090417 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A053032.P7787364377151735728
+
 /-! ## A053032.P1531968037934591309
 
 `∩[A053031(n+1), A065091(n+1)]`
@@ -4508,28 +4530,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A053032.P5320070050662289282
-
-/-! ## A053032.P354523287001572972
-
-`∩[A053031(n+1), A053813(n+2)]`
--/
-
-namespace A053032.P354523287001572972
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A053031 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A053813 (n + 2)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A053032.P354523287001572972
 
 /-!
 # A053033: Numbers which are the average of two primes in more ways than any smaller number.
@@ -10347,27 +10347,6 @@ end
 end A053092.P14689083494851551565
 
 /-!
-# A053093: Smallest composite which when sum of prime factors is repeatedly subtracted reaches a prime after n iterations.
-
-The programs for A053093, there is no canonical definition to state claims against.
--/
-
-/-! ## A053093.P6697038916009379827
-
-`A162425(A338450(n+2))`
--/
-
-namespace A053093.P6697038916009379827
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A162425 (A338450 (n + 2)).toNat
-
-end
-
-end A053093.P6697038916009379827
-
-/-!
 # A053094: Primes found after n iterations in A053093.
 
 The programs for A053094, there is no canonical definition to state claims against.
@@ -10408,21 +10387,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A053095.P8028982278056062874
-
-/-! ## A053095.P838722013347262006
-
-`A160124(A005773(n))+A060223(n)`
--/
-
-namespace A053095.P838722013347262006
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A160124 (A005773 n).toNat + A060223 n
-
-end
-
-end A053095.P838722013347262006
 
 /-!
 # A053096: When the Euler phi function is iterated with initial value A002110(n) = primorial, a(n) = number of iterations required to reach the fixed number = 1.

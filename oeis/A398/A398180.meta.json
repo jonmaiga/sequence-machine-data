@@ -1,0 +1,20 @@
+{
+  "description": "Triangle read by rows. T(n, 1) = 1. T(n, k) = (n-1) * Sum_{i=1 .. n-1} T(n-i, k-1).",
+  "id": "A398180",
+  "mentions": [
+    "A000142",
+    "A000255",
+    "A000290",
+    "A125062",
+    "A193657"
+  ],
+  "tags": [
+    "nonn",
+    "tabl"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 55,
+    "source": "joeis"
+  }
+}

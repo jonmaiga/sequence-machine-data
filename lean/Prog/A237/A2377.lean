@@ -12,7 +12,6 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C015
-import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
@@ -22,9 +21,10 @@ import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C029
-import Seq.B000.C033
+import Seq.B000.C034
 import Seq.B000.C037
 import Seq.B000.C038
+import Seq.B000.C049
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
@@ -39,12 +39,12 @@ import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B002.C007
 import Seq.B003.C000
-import Seq.B003.C003
+import Seq.B003.C004
 import Seq.B004.C000
 import Seq.B004.C002
 import Seq.B005.C000
 import Seq.B005.C002
-import Seq.B006.C000
+import Seq.B006.C001
 import Seq.B008.C000
 import Seq.B009.C000
 import Seq.B010.C000
@@ -68,7 +68,9 @@ import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
+import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
 import Tactics.generating_function
 import Tactics.unfold_references
@@ -2576,6 +2578,21 @@ end A237748.P11478209359763798764
 The programs for A237749, there is no canonical definition to state claims against.
 -/
 
+/-! ## A237749.P7679885104901066962
+
+`A357849(n^n)+1`
+-/
+
+namespace A237749.P7679885104901066962
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A357849 (n ^ n) + 1
+
+end
+
+end A237749.P7679885104901066962
+
 /-! ## A237749.P16852748989183480950
 
 `A323107(a(n-1))` with `a(0)=1, a(1)=1, a(2)=1, a(3)=2`
@@ -2590,21 +2607,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1, 1, 2] fun n a =>
 end
 
 end A237749.P16852748989183480950
-
-/-! ## A237749.P11033741328297534491
-
-`A102629(A032045(n))`
--/
-
-namespace A237749.P11033741328297534491
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A102629 (A032045 n).toNat
-
-end
-
-end A237749.P11033741328297534491
 
 /-!
 # A237751: Number of partitions of n such that 2*(greatest part) < (number of parts).
@@ -3271,6 +3273,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A237755.P10694565640584185405
+
+/-! ## A237755.P5497456327333572019
+
+`A361859(n+1)+A361858(n+1)-A237751(n+1)`
+-/
+
+namespace A237755.P5497456327333572019
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A361859 (n + 1) + A361858 (n + 1) - A237751 (n + 1)
+
+end
+
+end A237755.P5497456327333572019
 
 /-!
 # A237757: Number of partitions of n such that 2*(least part) = (number of parts).
@@ -4480,24 +4497,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A237772.P9140323054670591140
-
-/-! ## A237772.P13827226839229468484
-
-`record[(1-A053616(n))*A237779(n+1)]`
--/
-
-namespace A237772.P13827226839229468484
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (1 - A053616 n) * A237779 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A237772.P13827226839229468484
 
 /-! ## A237772.P1762849685791231426
 

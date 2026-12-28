@@ -1,7 +1,12 @@
 {
   "description": "a(n) = (3^(2*n+1) + 2^(n+2))/7.",
   "id": "A176818",
-  "mentions": [],
+  "mentions": [
+    "A000079",
+    "A001019",
+    "A008589",
+    "A013708"
+  ],
   "tags": [
     "easy",
     "formulas",

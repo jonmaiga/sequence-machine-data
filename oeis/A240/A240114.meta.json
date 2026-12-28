@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of points that can be placed on a triangular grid of side n so that no three of them are vertices of an equilateral triangle in any orientation.",
+  "description": "Maximum number of points that can be placed on a triangular grid of side n so that no three of them are vertices of an equilateral triangle in any orientation.",
   "id": "A240114",
   "mentions": [
     "A000332",

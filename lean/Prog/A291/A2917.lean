@@ -30,18 +30,18 @@ import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
-import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
-import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
+import Seq.B000.C040
 import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C050
 import Seq.B001.C000
@@ -64,14 +64,13 @@ import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B002.C006
-import Seq.B002.C007
 import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C004
-import Seq.B003.C005
+import Seq.B003.C006
 import Seq.B004.C000
 import Seq.B004.C002
 import Seq.B004.C003
@@ -100,6 +99,7 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
+import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -192,26 +192,26 @@ end
 
 end A291700.P5550318626728583192
 
+/-! ## A291700.P1410114183019636465
+
+`A143571(A055646(n))`
+-/
+
+namespace A291700.P1410114183019636465
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A143571 (A055646 n).toNat
+
+end
+
+end A291700.P1410114183019636465
+
 /-!
 # A291701: Square array A(n,k), n>=0, k>=0, read by antidiagonals, where column k is the expansion of k-th power of continued fraction 1 - x/(1 - x^2/(1 - x^3/(1 - x^4/(1 - x^5/(1 - ...))))).
 
 The programs for A291701, there is no canonical definition to state claims against.
 -/
-
-/-! ## A291701.P13364151635045277759
-
-`A286352(n)-A125005(A326323(n))`
--/
-
-namespace A291701.P13364151635045277759
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A286352 n - A125005 (A326323 n).toNat
-
-end
-
-end A291701.P13364151635045277759
 
 /-! ## A291701.P3688897351795756044
 
@@ -242,6 +242,30 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A291701.P17686070065093944696
+
+/-!
+# A291702: Main diagonal of A291701.
+
+The programs for A291702, there is no canonical definition to state claims against.
+-/
+
+/-! ## A291702.P6506099727859194451
+
+`A291701(4*∑[n])`
+-/
+
+namespace A291702.P6506099727859194451
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A291701 (4 * (∑ j ∈ Finset.range (n + 1), f1 j))
+
+end
+
+end A291702.P6506099727859194451
 
 /-!
 # A291703: Number of connected dominating sets in the complete tripartite graph K_{n,n,n}.
@@ -762,6 +786,21 @@ end
 
 end A291709.P2617240961467328303
 
+/-! ## A291709.P192907402117841120
+
+`A072088(A326323(n))`
+-/
+
+namespace A291709.P192907402117841120
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A072088 (A326323 n).toNat
+
+end
+
+end A291709.P192907402117841120
+
 /-!
 # A291711: The minimum number of coins needed to pay for n units in the currency system of values 1, 3, 8, 21, 55, 144, ..., Fibonacci(2k), ...
 
@@ -993,50 +1032,20 @@ end
 
 end A291712.P14882770581024368787
 
-/-! ## A291712.P12189037213203474759
+/-! ## A291712.P12768739821377429130
 
-`A175665(A156789(n))`
+`A359306(A380052(n+1))`
 -/
 
-namespace A291712.P12189037213203474759
+namespace A291712.P12768739821377429130
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A175665 (A156789 n).toNat
+  A359306 (A380052 (n + 1)).toNat
 
 end
 
-end A291712.P12189037213203474759
-
-/-! ## A291712.P12482729347491324868
-
-`A379672(A134620(n+1))`
--/
-
-namespace A291712.P12482729347491324868
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A379672 (A134620 (n + 1)).toNat
-
-end
-
-end A291712.P12482729347491324868
-
-/-! ## A291712.P13038188128465109574
-
-`A333381(A300415(n)+1)`
--/
-
-namespace A291712.P13038188128465109574
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A333381 (A300415 n + 1).toNat
-
-end
-
-end A291712.P13038188128465109574
+end A291712.P12768739821377429130
 
 /-!
 # A291713: 144 * preferred ratios of room width / length in Alberti's Ten Books on Architecture.
@@ -1311,28 +1320,6 @@ end A291718.P16002079479291427469
 The programs for A291719, there is no canonical definition to state claims against.
 -/
 
-/-! ## A291719.P6311001629228099944
-
-`∩[A200001(n+1), A356939(n+1)]`
--/
-
-namespace A291719.P6311001629228099944
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A200001 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A356939 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A291719.P6311001629228099944
-
 /-! ## A291719.P14640271518507632513
 
 `eq[2, A141256(A326302(n))]`
@@ -1417,6 +1404,28 @@ end
 
 end A291719.P9581319465096510543
 
+/-! ## A291719.P4513525319889306230
+
+`∩[A010432(n+1), A161604(n+1)]`
+-/
+
+namespace A291719.P4513525319889306230
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A010432 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A161604 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A291719.P4513525319889306230
+
 /-!
 # A291720: Expansion of Product_{k>=1} 1/(1 - x^(k^3))^(k^3).
 
@@ -1482,21 +1491,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A291720.P3212353981358571313
-
-/-! ## A291720.P14251126012999025126
-
-`A161332(A290850(n))`
--/
-
-namespace A291720.P14251126012999025126
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A161332 (A290850 n).toNat
-
-end
-
-end A291720.P14251126012999025126
 
 /-!
 # A291721: Expansion of Product_{k>=1} ((1 + x^(k^3))/(1 - x^(k^3)))^(k^3).
@@ -3454,21 +3448,6 @@ end A291741
 The programs for A291742, there is no canonical definition to state claims against.
 -/
 
-/-! ## A291742.P16066994963585019768
-
-`or(2, A265536(C(n², 2)/6))`
--/
-
-namespace A291742.P16066994963585019768
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor 2 (A265536 (SequenceMachineLib.roundAway ((Nat.choose (n ^ 2) 2 : ℚ) / 6)).toNat)
-
-end
-
-end A291742.P16066994963585019768
-
 /-! ## A291742.P961899286447033325
 
 `A321378(∑[n²+2]-2)+1+n`
@@ -3486,6 +3465,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A291742.P961899286447033325
+
+/-! ## A291742.P1034132582472099494
+
+`A069751(A093041(n))`
+-/
+
+namespace A291742.P1034132582472099494
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A069751 (A093041 n).toNat
+
+end
+
+end A291742.P1034132582472099494
 
 /-!
 # A291743: G.f. A(x) satisfies: A(x - 2*x*A(x)) = x + x*A(x).
@@ -4466,23 +4460,23 @@ end
 
 end A291747.P9143804341845077227
 
-/-! ## A291747.P18263189625891835958
+/-! ## A291747.P10136080389133574964
 
-`filter[A304500(3*n), A005171(#)]`
+`filter[A304497(3*n), A005171(#)]`
 -/
 
-namespace A291747.P18263189625891835958
+namespace A291747.P10136080389133574964
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A304500 (3 * n)
+  A304497 (3 * n)
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   f1 (SequenceMachineLib.nth (fun j => A005171 (f1 j).toNat = 1) n)
 
 end
 
-end A291747.P18263189625891835958
+end A291747.P10136080389133574964
 
 /-!
 # A291748: Expansion of Product_{k>=1} (1 + x^(2*k^2 - 1)).
@@ -4608,21 +4602,6 @@ end
 
 end A291749.P3669132780713002563
 
-/-! ## A291749.P3971032089455908785
-
-`and(A024692(n+1), A128851(n))`
--/
-
-namespace A291749.P3971032089455908785
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.land (A024692 (n + 1)) (A128851 n)
-
-end
-
-end A291749.P3971032089455908785
-
 /-! ## A291749.P7128312494501477402
 
 `and(A024692(n+1), A108859(n+1))`
@@ -4637,6 +4616,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A291749.P7128312494501477402
+
+/-! ## A291749.P13379846198102484981
+
+`and(A024692(n+1), A031639(n+1))`
+-/
+
+namespace A291749.P13379846198102484981
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A024692 (n + 1)) (A031639 (n + 1))
+
+end
+
+end A291749.P13379846198102484981
 
 /-!
 # A291750: a(n) = (1/2)*(2 + ((A003557(n) + A048250(n))^2) - A003557(n) - 3*A048250(n)), where A003557(n) = n divided by largest squarefree divisor of n, and A048250(n) = sum of the squarefree divisors of n.
@@ -4825,21 +4819,6 @@ end
 
 end A291751.P10164373561716701496
 
-/-! ## A291751.P5062874075341608602
-
-`A003991(A291752(n+1))/A144328(A286454(n+1)+1)`
--/
-
-namespace A291751.P5062874075341608602
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A003991 (A291752 (n + 1)).toNat : ℚ) / (A144328 (A286454 (n + 1) + 1).toNat : ℚ)
-
-end
-
-end A291751.P5062874075341608602
-
 /-! ## A291751.P11379002272411706731
 
 `A003991(A291752(n+1))/A329901(A238745(n+1))`
@@ -4854,6 +4833,21 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A291751.P11379002272411706731
+
+/-! ## A291751.P5062874075341608602
+
+`A003991(A291752(n+1))/A144328(A286454(n+1)+1)`
+-/
+
+namespace A291751.P5062874075341608602
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A003991 (A291752 (n + 1)).toNat : ℚ) / (A144328 (A286454 (n + 1) + 1).toNat : ℚ)
+
+end
+
+end A291751.P5062874075341608602
 
 /-!
 # A291752: Compound filter: a(n) = P(A101296(n), A291751(n)), where P(n,k) is sequence A000027 used as a pairing function.
@@ -5224,6 +5218,52 @@ def P12003098220370570118.Spec : Prop :=
 
 end A291759
 
+/-! ## A291759.P9691202921207039380
+
+`A291760(A077168(n))`
+-/
+
+namespace A291759.P9691202921207039380
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A291760 (A077168 n).toNat
+
+end
+
+end A291759.P9691202921207039380
+
+namespace A291759
+
+/-- `A291760(A077168(n))` -/
+def P9691202921207039380.Spec : Prop :=
+  ∀ n, P9691202921207039380.a n = A291759 (n + 1)
+
+end A291759
+
+/-! ## A291759.P17272528117736137056
+
+`A291760(n+1)*A291760(A000079(n+1))`
+-/
+
+namespace A291759.P17272528117736137056
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A291760 (n + 1) * A291760 (A000079 (n + 1)).toNat
+
+end
+
+end A291759.P17272528117736137056
+
+namespace A291759
+
+/-- `A291760(n+1)*A291760(A000079(n+1))` -/
+def P17272528117736137056.Spec : Prop :=
+  ∀ n, P17272528117736137056.a n = A291759 (n + 1)
+
+end A291759
+
 /-!
 # A291760: Binary encoding of 2-digits in ternary representation of A254103(n).
 
@@ -5389,6 +5429,21 @@ end
 
 end A291761.P2826531291079683351
 
+/-! ## A291761.P13956437602315853711
+
+`A319337(A325709(n+1))`
+-/
+
+namespace A291761.P13956437602315853711
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A319337 (A325709 (n + 1)).toNat
+
+end
+
+end A291761.P13956437602315853711
+
 /-!
 # A291763: Binary encoding of 2-digits in ternary representation of A245612(n).
 
@@ -5541,24 +5596,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A291764.P15395509717877004904
-
-/-! ## A291764.P14039776898212058441
-
-`∑[A326029(3*n+10)%2]`
--/
-
-namespace A291764.P14039776898212058441
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A326029 (3 * n + 10)) 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A291764.P14039776898212058441
 
 /-!
 # A291765: Compound filter (sum of proper divisors & prime signature): a(n) = P(A001065(n), A046523(n)), where P(n,k) is sequence A000027 used as a pairing function.
@@ -5806,6 +5843,29 @@ def P9101775441550813995.Spec : Prop :=
 
 end A291770
 
+/-! ## A291770.P15127306754509385383
+
+`A343230(A374363(n+1))`
+-/
+
+namespace A291770.P15127306754509385383
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A343230 (A374363 (n + 1)).toNat
+
+end
+
+end A291770.P15127306754509385383
+
+namespace A291770
+
+/-- `A343230(A374363(n+1))` -/
+def P15127306754509385383.Spec : Prop :=
+  ∀ n, P15127306754509385383.a n = A291770 (n + 1)
+
+end A291770
+
 /-! ## A291770.P429154837427513538
 
 `A289814(A171960(n+1))`
@@ -5849,29 +5909,6 @@ namespace A291770
 /-- `A289813(A256293(n+1))` -/
 def P8319688465366528106.Spec : Prop :=
   ∀ n, P8319688465366528106.a n = A291770 (n + 1)
-
-end A291770
-
-/-! ## A291770.P15127306754509385383
-
-`A343230(A374363(n+1))`
--/
-
-namespace A291770.P15127306754509385383
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A343230 (A374363 (n + 1)).toNat
-
-end
-
-end A291770.P15127306754509385383
-
-namespace A291770
-
-/-- `A343230(A374363(n+1))` -/
-def P15127306754509385383.Spec : Prop :=
-  ∀ n, P15127306754509385383.a n = A291770 (n + 1)
 
 end A291770
 

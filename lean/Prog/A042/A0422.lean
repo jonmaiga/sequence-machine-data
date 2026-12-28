@@ -12,7 +12,7 @@ import Seq.B000.C012
 import Seq.B000.C016
 import Seq.B000.C018
 import Seq.B000.C023
-import Seq.B000.C028
+import Seq.B000.C029
 import Seq.B000.C035
 import Seq.B000.C038
 import Seq.B000.C047
@@ -26,13 +26,13 @@ import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
 import Seq.Opaque.C003
+import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C010
 import Seq.Opaque.C012
 import Seq.Opaque.C013
-import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -563,27 +563,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A042233.P4720358662246598562
-
-/-!
-# A042235: Denominators of continued fraction convergents to sqrt(643).
-
-The programs for A042235, there is no canonical definition to state claims against.
--/
-
-/-! ## A042235.P3962635189405837797
-
-`A238710(A369682(n))`
--/
-
-namespace A042235.P3962635189405837797
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A238710 (A369682 n).toNat
-
-end
-
-end A042235.P3962635189405837797
 
 /-!
 # A042239: Denominators of continued fraction convergents to sqrt(645).
@@ -1117,21 +1096,6 @@ end
 
 end A042261.P13793968974512478013
 
-/-! ## A042261.P9703395331658218983
-
-`A123492(A308867(n+1))+A000041(n)`
--/
-
-namespace A042261.P9703395331658218983
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A123492 (A308867 (n + 1)).toNat + A000041 n
-
-end
-
-end A042261.P9703395331658218983
-
 /-! ## A042261.P1648382499915215051
 
 `A351870(n*A026811(n))+A266773(n)`
@@ -1161,6 +1125,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A042261.P1623640245140187990
+
+/-! ## A042261.P9787288131536248143
+
+`A112596(A082743(n))`
+-/
+
+namespace A042261.P9787288131536248143
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A112596 (A082743 n).toNat
+
+end
+
+end A042261.P9787288131536248143
 
 /-!
 # A042263: Denominators of continued fraction convergents to sqrt(657).
@@ -1395,20 +1374,20 @@ end A042277.P4847041982147978070
 The programs for A042283, there is no canonical definition to state claims against.
 -/
 
-/-! ## A042283.P5441082344329565213
+/-! ## A042283.P15750188770780372364
 
-`a(n-2)+a(n-1)*A335458(a(n-1))` with `a(0)=1, a(1)=1, a(2)=5, a(3)=6`
+`A103866(A041211(n))`
 -/
 
-namespace A042283.P5441082344329565213
+namespace A042283.P15750188770780372364
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1, 5, 6] fun n a =>
-  a (n - 2) + a (n - 1) * A335458 (a (n - 1)).toNat
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A103866 (A041211 n).toNat
 
 end
 
-end A042283.P5441082344329565213
+end A042283.P15750188770780372364
 
 /-!
 # A042285: Denominators of continued fraction convergents to sqrt(668).

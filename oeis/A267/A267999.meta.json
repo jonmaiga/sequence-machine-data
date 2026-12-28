@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n > 1 such that gcd(n, 2^n - 2) = 1.",
+  "description": "Numbers k > 1 such that gcd(k, 2^k - 2) = 1.",
   "id": "A267999",
   "mentions": [
     "A121707",

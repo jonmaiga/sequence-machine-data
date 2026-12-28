@@ -1,5 +1,5 @@
 {
-  "description": "Number of non-isomorphic n X n symmetric binary matrices with an equal number of ones in every row and column up to permutation of rows and columns.",
+  "description": "Number of regular bicolored graphs on 2n unlabeled nodes which are invariant when the two color classes are interchanged.",
   "id": "A333160",
   "mentions": [
     "A122082",

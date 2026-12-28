@@ -8,6 +8,7 @@
     "A007654",
     "A045944",
     "A080883",
+    "A122770",
     "A141130",
     "A141131",
     "A141134",
@@ -18,11 +19,12 @@
   "tags": [
     "easy",
     "formulas",
+    "look",
     "nonn"
   ],
   "terms": {
     "offset": 1,
     "size": 72,
-    "source": "joeis"
+    "source": "oeis-bfile"
   }
 }

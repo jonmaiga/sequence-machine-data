@@ -1,0 +1,17 @@
+{
+  "description": "a(1) = a(2) = a(3) = 1; for n >= 4, a(n) = 1 + floor(5*(a(n-a(n-1)) + a(n-a(n-2)) + a(n-a(n-3)))/12).",
+  "id": "A403125",
+  "mentions": [
+    "A002024",
+    "A399094"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 72,
+    "source": "oeis-bfile"
+  }
+}

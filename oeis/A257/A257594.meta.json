@@ -1,5 +1,5 @@
 {
-  "description": "Consider the hexagonal lattice packing of circles; a(n) is the maximal number of circles that can be enclosed by a closed chain of n circles.",
+  "description": "Consider the hexagonal lattice packing of circles; a(n) is the maximum number of circles that can be enclosed by a closed chain of n circles.",
   "id": "A257594",
   "mentions": [
     "A001399",

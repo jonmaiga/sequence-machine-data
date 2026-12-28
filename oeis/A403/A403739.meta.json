@@ -1,0 +1,21 @@
+{
+  "description": "Number of nonisomorphic asymmetric loopless multigraphs with n vertices and edge multiplicities at most 2.",
+  "id": "A403739",
+  "mentions": [
+    "A003400",
+    "A403735",
+    "A403736",
+    "A403737"
+  ],
+  "tags": [
+    "formulas",
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 12,
+    "source": "oeis-entry"
+  }
+}

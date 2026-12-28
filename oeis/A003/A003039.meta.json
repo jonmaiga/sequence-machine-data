@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of prime implicants of a Boolean function of n variables.",
+  "description": "Maximum number of prime implicants of a Boolean function of n variables.",
   "id": "A003039",
   "mentions": [
     "A109385",

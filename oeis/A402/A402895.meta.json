@@ -1,0 +1,18 @@
+{
+  "description": "Maximum number of edges in a simple graph on n vertices with no cycle of length 5 or 6.",
+  "id": "A402895",
+  "mentions": [
+    "A006856",
+    "A402872"
+  ],
+  "tags": [
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 42,
+    "source": "oeis-entry"
+  }
+}

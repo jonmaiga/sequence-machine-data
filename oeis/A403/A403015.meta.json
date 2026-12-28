@@ -1,0 +1,15 @@
+{
+  "description": "Number of 10-regular labeled graphs on n vertices.",
+  "id": "A403015",
+  "mentions": [
+    "A059441"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 20,
+    "source": "oeis-bfile"
+  }
+}

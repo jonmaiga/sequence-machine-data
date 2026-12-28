@@ -1,0 +1,20 @@
+{
+  "description": "a(n) is the smallest prime p such that exactly n consecutive primes, starting with p, are in A356475 (a maximal run of n terms).",
+  "id": "A402691",
+  "mentions": [
+    "A127345",
+    "A127346",
+    "A204231",
+    "A356475"
+  ],
+  "tags": [
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 9,
+    "source": "oeis-entry"
+  }
+}

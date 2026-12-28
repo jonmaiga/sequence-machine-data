@@ -30,10 +30,13 @@ import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
+import Seq.B000.C033
+import Seq.B000.C034
 import Seq.B000.C035
-import Seq.B000.C037
 import Seq.B000.C038
+import Seq.B000.C039
 import Seq.B000.C040
+import Seq.B000.C042
 import Seq.B000.C044
 import Seq.B000.C046
 import Seq.B000.C047
@@ -46,6 +49,7 @@ import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
+import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C010
 import Seq.B001.C011
@@ -72,7 +76,7 @@ import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B006.C001
 import Seq.B006.C002
-import Seq.B007.C000
+import Seq.B007.C001
 import Seq.B009.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
@@ -86,8 +90,10 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
+import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -96,7 +102,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C024
+import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
@@ -1453,20 +1459,65 @@ end
 
 end A061604.P14916692005409094725
 
-/-! ## A061604.P12400397292581693273
+/-! ## A061604.P12022719442996440325
 
-`A050278(A071926(n+1))`
+`A302096(n+1)%A202361(n+1)`
 -/
 
-namespace A061604.P12400397292581693273
+namespace A061604.P12022719442996440325
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A050278 (A071926 (n + 1)).toNat
+  Int.tmod (A302096 (n + 1)) (A202361 (n + 1))
 
 end
 
-end A061604.P12400397292581693273
+end A061604.P12022719442996440325
+
+/-! ## A061604.P14016674090655154105
+
+`lcm(A123271(n+2), A302096(n+1))`
+-/
+
+namespace A061604.P14016674090655154105
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm (A123271 (n + 2)) (A302096 (n + 1))
+
+end
+
+end A061604.P14016674090655154105
+
+/-! ## A061604.P3612685943724776946
+
+`lcm(A133705(n+1), A302096(n+1))`
+-/
+
+namespace A061604.P3612685943724776946
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm (A133705 (n + 1)) (A302096 (n + 1))
+
+end
+
+end A061604.P3612685943724776946
+
+/-! ## A061604.P10209488844144764397
+
+`A302096(n+1)%A114670(n+1)`
+-/
+
+namespace A061604.P10209488844144764397
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A302096 (n + 1)) (A114670 (n + 1))
+
+end
+
+end A061604.P10209488844144764397
 
 /-!
 # A061605: Ooguri-Vafa invariants of disk domain wall degeneracies for brane I in the O(K) -> P^1 X P^1 geometry.
@@ -1579,64 +1630,143 @@ end A061605
 /-!
 # A061608: Ooguri-Vafa invariants of disk domain wall degeneracies for brane I in the O(K) -> P^1 X P^1 geometry.
 
-The programs for A061608, there is no canonical definition to state claims against.
+The programs for A061608, the canonical program `A061608.P8476242294390230703` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A061608 has offset 0).
+
+The definition of A061608 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 633 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A061608.P14584594856081459319
+/-! ## A061608.P8476242294390230703
 
-`floor(((n+3)/2)²*C(n+3, 3))`
+`A006918(n)+A006470(n+1)`
+
+The canonical program, it is in `Seq.B001.C002`.
 -/
 
-namespace A061608.P14584594856081459319
+namespace A061608
+
+/-- `A006918(n)+A006470(n+1)` -/
+def P8476242294390230703.Spec : Prop :=
+  ∀ n, P8476242294390230703.a n = A061608 n
+
+theorem P8476242294390230703.correct : P8476242294390230703.Spec := by
+  intro n
+  simp only [A061608]
+
+end A061608
+
+/-! ## A061608.P13779904348820788304
+
+`A213780(n+1)+A027800(n)`
+-/
+
+namespace A061608.P13779904348820788304
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊((n + 3 : ℚ) / 2) ^ 2 * (Nat.choose (n + 3) 3 : ℚ)⌋
+  A213780 (n + 1) + A027800 n
 
 end
 
-end A061608.P14584594856081459319
+end A061608.P13779904348820788304
+
+namespace A061608
+
+/-- `A213780(n+1)+A027800(n)` -/
+def P13779904348820788304.Spec : Prop :=
+  ∀ n, P13779904348820788304.a n = A061608 n
+
+end A061608
+
+/-! ## A061608.P271484661778902373
+
+`A006411(n+1)-A206806(n+2)`
+-/
+
+namespace A061608.P271484661778902373
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A006411 (n + 1) - A206806 (n + 2)
+
+end
+
+end A061608.P271484661778902373
+
+namespace A061608
+
+/-- `A006411(n+1)-A206806(n+2)` -/
+def P271484661778902373.Spec : Prop :=
+  ∀ n, P271484661778902373.a n = A061608 n
+
+end A061608
 
 /-!
 # A061609: Ooguri-Vafa invariants of disk domain wall degeneracies for brane I in the O(K) -> P^1 X P^1 geometry.
 
-The programs for A061609, there is no canonical definition to state claims against.
+The programs for A061609, the canonical program `A061609.P15910982557634943112` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A061609 has offset 0).
+
+The definition of A061609 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 598 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A061609.P15910982557634943112
 
 `2*(A104670(n)+A050483(n))`
+
+The canonical program, it is in `Seq.B001.C002`.
 -/
 
-namespace A061609.P15910982557634943112
-noncomputable section
+namespace A061609
 
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  2 * (A104670 n + A050483 n)
+/-- `2*(A104670(n)+A050483(n))` -/
+def P15910982557634943112.Spec : Prop :=
+  ∀ n, P15910982557634943112.a n = A061609 n
 
-end
+theorem P15910982557634943112.correct : P15910982557634943112.Spec := by
+  intro n
+  simp only [A061609]
 
-end A061609.P15910982557634943112
+end A061609
 
 /-!
 # A061612: Ooguri-Vafa invariants of disk domain wall degeneracies for brane I in the O(K) -> P^1 X P^1 geometry.
 
-The programs for A061612, there is no canonical definition to state claims against.
+The programs for A061612, the canonical program `A061612.P6445488098588186236` is in `Seq.B000.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A061612 has offset 0).
+
+The definition of A061612 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 662 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A061612.P6445488098588186236
 
 `∑[∑[∑[∑[5*n+3]+1]]]`
+
+The canonical program, it is in `Seq.B000.C012`.
 -/
 
-namespace A061612.P6445488098588186236
+namespace A061612
+
+/-- `∑[∑[∑[∑[5*n+3]+1]]]` -/
+def P6445488098588186236.Spec : Prop :=
+  ∀ n, (P6445488098588186236.a n : ℤ) = A061612 n
+
+theorem P6445488098588186236.correct : P6445488098588186236.Spec := by
+  intro n
+  simp only [A061612]
+
+end A061612
+
+/-! ## A061612.P17594269215658374428
+
+`∑[∑[∑[∑[a(n-1)+5]]]]` with `a(0)=4, a(1)=8`
+-/
+
+namespace A061612.P17594269215658374428
 noncomputable section
 
-def f4 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  5 * n + 3
+def f4 : ℕ → ℕ := SequenceMachineLib.rec [4, 8] fun n f4 =>
+  f4 (n - 1) + 5
 
 def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f4 j + 1
+  ∑ j ∈ Finset.range (n + 1), f4 j
 
 def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   ∑ j ∈ Finset.range (n + 1), f3 j
@@ -1649,48 +1779,171 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A061612.P6445488098588186236
+end A061612.P17594269215658374428
 
-/-!
-# A061616: Ooguri-Vafa invariants of disk domain wall degeneracies for brane I in the O(K) -> P^1 X P^1 geometry.
+namespace A061612
 
-The programs for A061616, there is no canonical definition to state claims against.
+/-- `∑[∑[∑[∑[a(n-1)+5]]]]` -/
+def P17594269215658374428.Spec : Prop :=
+  ∀ n, (P17594269215658374428.a n : ℤ) = A061612 n
+
+end A061612
+
+/-! ## A061612.P16048194341257149775
+
+`A027800(n)+A005701(n)`
 -/
 
-/-! ## A061616.P2984984753413818980
-
-`A261796(A261754(n+1))+A115523(2*(n+1))`
--/
-
-namespace A061616.P2984984753413818980
+namespace A061612.P16048194341257149775
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A261796 (A261754 (n + 1)).toNat + A115523 (2 * (n + 1))
+  A027800 n + A005701 n
 
 end
 
-end A061616.P2984984753413818980
+end A061612.P16048194341257149775
+
+namespace A061612
+
+/-- `A027800(n)+A005701(n)` -/
+def P16048194341257149775.Spec : Prop :=
+  ∀ n, P16048194341257149775.a n = A061612 n
+
+end A061612
+
+/-! ## A061612.P13530441376846573399
+
+`A257199(n+1)+A059599(n)`
+-/
+
+namespace A061612.P13530441376846573399
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A257199 (n + 1) + A059599 n
+
+end
+
+end A061612.P13530441376846573399
+
+namespace A061612
+
+/-- `A257199(n+1)+A059599(n)` -/
+def P13530441376846573399.Spec : Prop :=
+  ∀ n, P13530441376846573399.a n = A061612 n
+
+end A061612
+
+/-! ## A061612.P7898698387875167976
+
+`A006411(n+1)+A000292(n+1)`
+-/
+
+namespace A061612.P7898698387875167976
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A006411 (n + 1) + A000292 (n + 1)
+
+end
+
+end A061612.P7898698387875167976
+
+namespace A061612
+
+/-- `A006411(n+1)+A000292(n+1)` -/
+def P7898698387875167976.Spec : Prop :=
+  ∀ n, P7898698387875167976.a n = A061612 n
+
+end A061612
+
+/-! ## A061612.P7230245968593063944
+
+`A033455(n+1)+A000574(n+3)`
+-/
+
+namespace A061612.P7230245968593063944
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A033455 (n + 1) + A000574 (n + 3)
+
+end
+
+end A061612.P7230245968593063944
+
+namespace A061612
+
+/-- `A033455(n+1)+A000574(n+3)` -/
+def P7230245968593063944.Spec : Prop :=
+  ∀ n, P7230245968593063944.a n = A061612 n
+
+end A061612
+
+/-! ## A061612.P2798488934976993489
+
+`A051877(n+1)+A033455(n+1)-A271663(n+1)`
+-/
+
+namespace A061612.P2798488934976993489
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A051877 (n + 1) + A033455 (n + 1) - A271663 (n + 1)
+
+end
+
+end A061612.P2798488934976993489
+
+namespace A061612
+
+/-- `A051877(n+1)+A033455(n+1)-A271663(n+1)` -/
+def P2798488934976993489.Spec : Prop :=
+  ∀ n, P2798488934976993489.a n = A061612 n
+
+end A061612
 
 /-!
 # A061620: Ooguri-Vafa invariants of disk domain wall degeneracies for brane I in the O(K) -> P^1 X P^1 geometry.
 
-The programs for A061620, there is no canonical definition to state claims against.
+The programs for A061620, the canonical program `A061620.P7390501717576589683` is in `Seq.B000.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A061620 has offset 0).
+
+The definition of A061620 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 659 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A061620.P7390501717576589683
 
 `∑[∑[∑[4+∑[5*(n+1)]]]]`
+
+The canonical program, it is in `Seq.B000.C012`.
 -/
 
-namespace A061620.P7390501717576589683
+namespace A061620
+
+/-- `∑[∑[∑[4+∑[5*(n+1)]]]]` -/
+def P7390501717576589683.Spec : Prop :=
+  ∀ n, (P7390501717576589683.a n : ℤ) = A061620 n
+
+theorem P7390501717576589683.correct : P7390501717576589683.Spec := by
+  intro n
+  simp only [A061620]
+
+end A061620
+
+/-! ## A061620.P5934460248688246947
+
+`∑[∑[∑[∑[a(n-1)+5]+4]]]` with `a(0)=5`
+-/
+
+namespace A061620.P5934460248688246947
 noncomputable section
 
-def f4 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  5 * (n + 1)
+def f4 : ℕ → ℕ := SequenceMachineLib.rec [5] fun n f4 =>
+  f4 (n - 1) + 5
 
 def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  4 + ∑ j ∈ Finset.range (n + 1), f4 j
+  ∑ j ∈ Finset.range (n + 1), f4 j + 4
 
 def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   ∑ j ∈ Finset.range (n + 1), f3 j
@@ -1703,37 +1956,84 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A061620.P7390501717576589683
+end A061620.P5934460248688246947
 
-/-!
-# A061624: Ooguri-Vafa invariants of disk domain wall degeneracies for brane I in the O(K) -> P^1 X P^1 geometry.
+namespace A061620
 
-The programs for A061624, there is no canonical definition to state claims against.
+/-- `∑[∑[∑[∑[a(n-1)+5]+4]]]` -/
+def P5934460248688246947.Spec : Prop :=
+  ∀ n, (P5934460248688246947.a n : ℤ) = A061620 n
+
+end A061620
+
+/-! ## A061620.P12998602540458191554
+
+`A096942(n)+A027764(n+3)`
 -/
 
-/-! ## A061624.P3223510220070572224
-
-`∑[∑[∑[A274285(3*n+5)]]]`
--/
-
-namespace A061624.P3223510220070572224
+namespace A061620.P12998602540458191554
 noncomputable section
 
-def f3 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A274285 (3 * n + 5)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f3 j
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
+  A096942 n + A027764 (n + 3)
 
 end
 
-end A061624.P3223510220070572224
+end A061620.P12998602540458191554
+
+namespace A061620
+
+/-- `A096942(n)+A027764(n+3)` -/
+def P12998602540458191554.Spec : Prop :=
+  ∀ n, P12998602540458191554.a n = A061620 n
+
+end A061620
+
+/-! ## A061620.P1554347772835241853
+
+`A139798(n+1)+A033455(n+1)`
+-/
+
+namespace A061620.P1554347772835241853
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A139798 (n + 1) + A033455 (n + 1)
+
+end
+
+end A061620.P1554347772835241853
+
+namespace A061620
+
+/-- `A139798(n+1)+A033455(n+1)` -/
+def P1554347772835241853.Spec : Prop :=
+  ∀ n, P1554347772835241853.a n = A061620 n
+
+end A061620
+
+/-! ## A061620.P5878545671451653871
+
+`A174002(n+1)+A033488(n+1)-A033488(n)`
+-/
+
+namespace A061620.P5878545671451653871
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A174002 (n + 1) + A033488 (n + 1) - A033488 n
+
+end
+
+end A061620.P5878545671451653871
+
+namespace A061620
+
+/-- `A174002(n+1)+A033488(n+1)-A033488(n)` -/
+def P5878545671451653871.Spec : Prop :=
+  ∀ n, P5878545671451653871.a n = A061620 n
+
+end A061620
 
 /-!
 # A061629: Ooguri-Vafa invariants of disk degeneracies with boundary class -4 in the O(K) -> P^2 geometry (brane I or II).
@@ -1791,21 +2091,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A061630.P10203916232702414439
-
-/-! ## A061630.P11798569449097146667
-
-`A091263(A068096(n))-A068096(n)`
--/
-
-namespace A061630.P11798569449097146667
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A091263 (A068096 n).toNat - A068096 n
-
-end
-
-end A061630.P11798569449097146667
 
 /-!
 # A061631: Ooguri-Vafa invariants of disk degeneracies with boundary class -2 in the O(K) -> P^2 geometry (brane I or II).
@@ -2898,7 +3183,7 @@ def P16091878713918671629.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P16091878713918671629.correct : P16091878713918671629.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A061647] [A061647.P16091878713918671629.a, A061647.P424203006906339639.a] [A000045, A000045.P11838749114346432762.a]
+  sequence_tactic Tactics.keepers_merged_references [A061647] [A061647.P16091878713918671629.a, A061647.P424203006906339639.a] [A000045, A000045.P1633355882836688186.a]
 
 end A061647
 
@@ -2922,6 +3207,10 @@ namespace A061647
 /-- `A000032(2*(n+1)-1)-A000045(n)*A000045(n+1)` -/
 def P13790297850431212019.Spec : Prop :=
   ∀ n, P13790297850431212019.a n = A061647 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P13790297850431212019.correct : P13790297850431212019.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A061647] [A061647.P13790297850431212019.a, A061647.P424203006906339639.a] [A000032, A000032.P8352177345629330861.a, A000045, A000045.P1633355882836688186.a]
 
 end A061647
 
@@ -3270,7 +3559,7 @@ def P622410003254980561.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P622410003254980561.correct : P622410003254980561.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A061647] [A061647.P622410003254980561.a, A061647.P424203006906339639.a] [A097136, A097136.P11289545139189861540.a, A107387, A107387.P1656422882121895073.a, A000045, A000045.P11838749114346432762.a]
+  sequence_tactic Tactics.keepers_merged_references [A061647] [A061647.P622410003254980561.a, A061647.P424203006906339639.a] [A097136, A097136.P11289545139189861540.a, A107387, A107387.P1656422882121895073.a, A000045, A000045.P1633355882836688186.a]
 
 end A061647
 
@@ -3743,21 +4032,6 @@ end
 
 end A061653.P8717902300755499564
 
-/-! ## A061653.P5779163823309243494
-
-`A000927(A106216(3*n+1)+A056239(n+1))`
--/
-
-namespace A061653.P5779163823309243494
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000927 (A106216 (3 * n + 1) + A056239 (n + 1)).toNat
-
-end
-
-end A061653.P5779163823309243494
-
 /-! ## A061653.P2648809320883895262
 
 `A193073(A255551(2*(n+2))^A212619(3*n+2))`
@@ -3802,6 +4076,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A061653.P17588317845727569485
+
+/-! ## A061653.P2766411648772664253
+
+`A061494(A050338(n+2))`
+-/
+
+namespace A061653.P2766411648772664253
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A061494 (A050338 (n + 2)).toNat
+
+end
+
+end A061653.P2766411648772664253
 
 /-!
 # A061654: a(n) = (3*16^n + 2)/5.
@@ -4129,10 +4418,6 @@ namespace A061667
 def P3447872425284667247.Spec : Prop :=
   ∀ n, P3447872425284667247.a n = A061667 (n + 1)
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P3447872425284667247.correct : P3447872425284667247.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A061667] [A061667.P3447872425284667247.a, A061667.P10306885285819749938.a] [A000045, A000045.P11838749114346432762.a]
-
 end A061667
 
 /-! ## A061667.P10306885285819749938
@@ -4175,10 +4460,6 @@ namespace A061667
 def P6698465324237973844.Spec : Prop :=
   ∀ n, P6698465324237973844.a n = A061667 (n + 1)
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P6698465324237973844.correct : P6698465324237973844.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A061667] [A061667.P6698465324237973844.a, A061667.P10306885285819749938.a] [A000045, A000045.P11838749114346432762.a, A000079, A000079.P10855139691139572931.a, A001906, A001906.P15149022156944616941.a]
-
 end A061667
 
 /-! ## A061667.P2136544800798949973
@@ -4201,10 +4482,6 @@ namespace A061667
 /-- `5*a(n-1)-7*a(n-2)+2*a(n-3)` -/
 def P2136544800798949973.Spec : Prop :=
   ∀ n, P2136544800798949973.a n = A061667 (n + 1)
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P2136544800798949973.correct : P2136544800798949973.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A061667] [A061667.P2136544800798949973.a, A061667.P10306885285819749938.a] [A000045, A000045.P11838749114346432762.a]
 
 end A061667
 
@@ -4231,10 +4508,6 @@ namespace A061667
 /-- `Δ[A105693(n)]` -/
 def P17933005191928659470.Spec : Prop :=
   ∀ n, P17933005191928659470.a n = A061667 (n + 1)
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P17933005191928659470.correct : P17933005191928659470.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A061667] [A061667.P17933005191928659470.f1, A061667.P17933005191928659470.a, A061667.P10306885285819749938.a] [A000045, A000045.P11838749114346432762.a, A105693, A105693.P15022033262549537270.a]
 
 end A061667
 
@@ -4418,10 +4691,6 @@ namespace A061667
 def P12268147928110145160.Spec : Prop :=
   ∀ n, P12268147928110145160.a n = A061667 (n + 1)
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P12268147928110145160.correct : P12268147928110145160.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A061667] [A061667.P12268147928110145160.a, A061667.P10306885285819749938.a] [A000045, A000045.P11838749114346432762.a, A048575, A048575.P12938457523830492032.a]
-
 end A061667
 
 /-! ## A061667.P8663263743717329409
@@ -4444,10 +4713,6 @@ namespace A061667
 /-- `A122367(n+1)-2^n` -/
 def P8663263743717329409.Spec : Prop :=
   ∀ n, P8663263743717329409.a n = A061667 (n + 1)
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P8663263743717329409.correct : P8663263743717329409.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A061667] [A061667.P8663263743717329409.a, A061667.P10306885285819749938.a] [A000045, A000045.P11838749114346432762.a, A122367, A122367.P7867433205098725434.a]
 
 end A061667
 
@@ -4472,10 +4737,6 @@ namespace A061667
 def P10651110900552479690.Spec : Prop :=
   ∀ n, P10651110900552479690.a n = A061667 (n + 1)
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P10651110900552479690.correct : P10651110900552479690.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A061667] [A061667.P10651110900552479690.a, A061667.P10306885285819749938.a] [A000045, A000045.P11838749114346432762.a, A001519, A001519.P3024448327137573148.a]
-
 end A061667
 
 /-! ## A061667.P16294714016013883876
@@ -4498,10 +4759,6 @@ namespace A061667
 /-- `A020695(2*n)-2^n` -/
 def P16294714016013883876.Spec : Prop :=
   ∀ n, P16294714016013883876.a n = A061667 (n + 1)
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P16294714016013883876.correct : P16294714016013883876.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A061667] [A061667.P16294714016013883876.a, A061667.P10306885285819749938.a] [A000045, A000045.P11838749114346432762.a, A020695, A020695.P5292720263086745780.a]
 
 end A061667
 
@@ -4548,10 +4805,6 @@ namespace A061667
 /-- `A001906(n)+2*a(n-1)` -/
 def P6773633496107929960.Spec : Prop :=
   ∀ n, P6773633496107929960.a n = A061667 (n + 1)
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P6773633496107929960.correct : P6773633496107929960.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A061667] [A061667.P6773633496107929960.a, A061667.P10306885285819749938.a] [A000045, A000045.P11838749114346432762.a, A001906, A001906.P15149022156944616941.a]
 
 end A061667
 
@@ -6928,29 +7181,6 @@ def P7278561272535359143.Spec : Prop :=
 
 end A061680
 
-/-! ## A061680.P6516286004645978694
-
-`A293521(A001227(A285573(n+1)))`
--/
-
-namespace A061680.P6516286004645978694
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A293521 (A001227 (A285573 (n + 1)).toNat).toNat
-
-end
-
-end A061680.P6516286004645978694
-
-namespace A061680
-
-/-- `A293521(A001227(A285573(n+1)))` -/
-def P6516286004645978694.Spec : Prop :=
-  ∀ n, P6516286004645978694.a n = A061680 (n + 1)
-
-end A061680
-
 /-!
 # A061681: a(0)=1; a(n) = a(n-1) + lead(a(n-1)) for n > 0 where for an integer x lead(x) is the leading digit in base 10.
 
@@ -7346,24 +7576,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A061689.P6590146340662504353
-
-/-! ## A061689.P14318758931239462176
-
-`record[A061691(A194038(n))]`
--/
-
-namespace A061689.P14318758931239462176
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A061691 (A194038 n).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A061689.P14318758931239462176
 
 /-!
 # A061690: Generalized Stirling numbers.

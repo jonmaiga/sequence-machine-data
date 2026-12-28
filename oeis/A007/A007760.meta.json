@@ -1,5 +1,5 @@
 {
-  "description": "Number of solid partitions of height n in a cube of side n.",
+  "description": "Number of bounded solid partitions (x_i,j,k) with 0 <= x_i,j,k <= n and 0 <= i,j,k <= n.",
   "id": "A007760",
   "mentions": [],
   "tags": [

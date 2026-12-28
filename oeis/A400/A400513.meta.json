@@ -1,0 +1,23 @@
+{
+  "description": "Number of cycles (including fixed points) of the 4-digit Kaprekar map in base n.",
+  "id": "A400513",
+  "mentions": [
+    "A165006",
+    "A165025",
+    "A165045",
+    "A165064",
+    "A165084",
+    "A165103",
+    "A165123"
+  ],
+  "tags": [
+    "base",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 2,
+    "size": 77,
+    "source": "oeis-bfile"
+  }
+}

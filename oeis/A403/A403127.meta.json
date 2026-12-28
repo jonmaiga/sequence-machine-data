@@ -1,0 +1,27 @@
+{
+  "description": "a(n) is the least prime p such that some pair of consecutive p-smooth numbers x, x+1 arises from exactly the n-th power of the fundamental solution of its Pell equation in Størmer's method.",
+  "id": "A403127",
+  "mentions": [
+    "A002071",
+    "A002072",
+    "A117581",
+    "A117582",
+    "A138180",
+    "A145605",
+    "A145606",
+    "A175607",
+    "A285282",
+    "A379345"
+  ],
+  "tags": [
+    "hard",
+    "more",
+    "nonn",
+    "unreviewed"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 10,
+    "source": "oeis-entry"
+  }
+}

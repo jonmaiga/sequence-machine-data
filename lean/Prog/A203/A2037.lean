@@ -13,6 +13,7 @@ import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C020
 import Seq.B000.C023
+import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C027
 import Seq.B000.C028
@@ -20,10 +21,9 @@ import Seq.B000.C029
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C036
-import Seq.B000.C037
 import Seq.B000.C038
-import Seq.B000.C039
 import Seq.B000.C040
+import Seq.B000.C041
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C005
@@ -43,8 +43,6 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
-import Seq.Opaque.C008
-import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
@@ -54,7 +52,6 @@ import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C019
-import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C023
 
@@ -514,20 +511,20 @@ end A203713.P6280024232383169143
 The programs for A203715, there is no canonical definition to state claims against.
 -/
 
-/-! ## A203715.P670475009048589626
+/-! ## A203715.P1022138347932595873
 
-`A161208(A148013(n+1))`
+`A104463(A298409(n))`
 -/
 
-namespace A203715.P670475009048589626
+namespace A203715.P1022138347932595873
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A161208 (A148013 (n + 1)).toNat
+  A104463 (A298409 n).toNat
 
 end
 
-end A203715.P670475009048589626
+end A203715.P1022138347932595873
 
 /-!
 # A203716: E.g.f.: Product_{n>=1} (exp(2*x^n) + 1)/2.
@@ -1470,21 +1467,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A203737.P1814694703081279558
-
-/-! ## A203737.P16630199270043090077
-
-`A203741(A141214(n+1))`
--/
-
-namespace A203737.P16630199270043090077
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A203741 (A141214 (n + 1)).toNat
-
-end
-
-end A203737.P16630199270043090077
 
 /-!
 # A203738: Number of (n+1)X6 0..3 arrays with column and row pair sums b(i,j)=a(i,j)+a(i,j-1) and c(i,j)=a(i,j)+a(i-1,j) nondecreasing in column and row directions, respectively.
@@ -3387,25 +3369,25 @@ end A203776.P13349994653120546398
 /-!
 # A203777: Aliquot sequence starting at 220.
 
-The programs for A203777, the canonical program `A203777.P13121671589113151066` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A203777 has offset 0).
+The programs for A203777, the canonical program `A203777.P8589887232236396256` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A203777 has offset 0).
 
-The definition of A203777 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A203777 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A203777.P13121671589113151066
+/-! ## A203777.P8589887232236396256
 
-`a(n-2)` with `a(0)=220, a(1)=284`
+`ogf((220+284x)/(1-x^2))`
 
 The canonical program, it is in `Seq.B000.C034`.
 -/
 
 namespace A203777
 
-/-- `a(n-2)` -/
-def P13121671589113151066.Spec : Prop :=
-  ∀ n, (P13121671589113151066.a n : ℤ) = A203777 n
+/-- `ogf((220+284x)/(1-x^2))` -/
+def P8589887232236396256.Spec : Prop :=
+  ∀ n, P8589887232236396256.a n = A203777 n
 
-theorem P13121671589113151066.correct : P13121671589113151066.Spec := by
+theorem P8589887232236396256.correct : P8589887232236396256.Spec := by
   intro n
   simp only [A203777]
 

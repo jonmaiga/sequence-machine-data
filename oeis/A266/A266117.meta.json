@@ -1,5 +1,5 @@
 {
-  "description": "Lexicographically first injection of positive integers beginning with a(1) such that a(n)*a(n+1) is a term of A265349, i.e., has no multiple occurrences of any nonzero digit when viewed in factorial base (A007623).",
+  "description": "Lexicographically first injection of positive integers beginning with a(1)=1 such that a(n)*a(n+1) is a term of A265349; i.e., has no multiple occurrences of any nonzero digit when viewed in factorial base (A007623).",
   "id": "A266117",
   "mentions": [
     "A007623",

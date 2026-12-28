@@ -20,6 +20,7 @@ import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
+import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
@@ -37,7 +38,6 @@ import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
-import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
@@ -46,7 +46,7 @@ import Seq.B000.C044
 import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C050
-import Seq.B000.C052
+import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -3879,6 +3879,21 @@ end
 
 end A191415.P13417016945135921674
 
+/-! ## A191415.P1206793921981508696
+
+`A362834(A056220(n+1))`
+-/
+
+namespace A191415.P1206793921981508696
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A362834 (A056220 (n + 1)).toNat
+
+end
+
+end A191415.P1206793921981508696
+
 /-! ## A191415.P11196581343425540898
 
 `A184949(n)*A200370(A133263(n))`
@@ -3893,21 +3908,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A191415.P11196581343425540898
-
-/-! ## A191415.P300639403345368836
-
-`A184949(n)*A211100(A000079(n))`
--/
-
-namespace A191415.P300639403345368836
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A184949 n * A211100 (A000079 n).toNat
-
-end
-
-end A191415.P300639403345368836
 
 /-!
 # A191417: G.f. C(x) satisfies: C(C(x)) - S(S(x)) = x where C(x) = x + 2*x^2*S(x).
@@ -4062,36 +4062,6 @@ end
 
 end A191419.P17612179278825807559
 
-/-! ## A191419.P3886377935119187089
-
-`A077959(n)²*A347628(A088163(n))`
--/
-
-namespace A191419.P3886377935119187089
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A077959 n ^ 2 * A347628 (A088163 n).toNat
-
-end
-
-end A191419.P3886377935119187089
-
-/-! ## A191419.P8335790823529340138
-
-`A077959(2*n)*A347628(A088163(n))`
--/
-
-namespace A191419.P8335790823529340138
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A077959 (2 * n) * A347628 (A088163 n).toNat
-
-end
-
-end A191419.P8335790823529340138
-
 /-! ## A191419.P17487887834689467754
 
 `and(A027746(A041342(n)), A059371(n+2))`
@@ -4107,20 +4077,20 @@ end
 
 end A191419.P17487887834689467754
 
-/-! ## A191419.P16719333280950178861
+/-! ## A191419.P1151730608520705604
 
-`and(A208671(A320894(2*(n+1))), A320898(n))`
+`A230696(n²+n+2)`
 -/
 
-namespace A191419.P16719333280950178861
+namespace A191419.P1151730608520705604
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.land (A208671 (A320894 (2 * (n + 1))).toNat) (A320898 n)
+  A230696 (n ^ 2 + n + 2)
 
 end
 
-end A191419.P16719333280950178861
+end A191419.P1151730608520705604
 
 /-!
 # A191420: Templates for lunar primes in any base (version 3).
@@ -4459,21 +4429,6 @@ end A191437.P9060047694809056202
 The programs for A191439, there is no canonical definition to state claims against.
 -/
 
-/-! ## A191439.P13214707158408095254
-
-`A191723(n+1)-A340998(A017911(n))`
--/
-
-namespace A191439.P13214707158408095254
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A191723 (n + 1) - A340998 ((A017911 n).toNat + 140)
-
-end
-
-end A191439.P13214707158408095254
-
 /-! ## A191439.P1052925069721530941
 
 `A191723(n+1)-(A282535(3*(n+2))+1)%2`
@@ -4617,27 +4572,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A191443.P14164440713658384947
-
-/-!
-# A191444: Dispersion of ([n*sqrt(3)+3/2]), where [ ]=floor, by antidiagonals.
-
-The programs for A191444, there is no canonical definition to state claims against.
--/
-
-/-! ## A191444.P1710060870737349731
-
-`A191733(n+1)+A115861(A115868(n+2))`
--/
-
-namespace A191444.P1710060870737349731
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A191733 (n + 1) + A115861 (A115868 (n + 2)).toNat
-
-end
-
-end A191444.P1710060870737349731
 
 /-!
 # A191446: Dispersion of [n*sqrt(5)], where [ ]=floor, by antidiagonals.
@@ -5384,27 +5318,6 @@ def P4070032994943025804.Spec : Prop :=
   ∀ n, P4070032994943025804.a n = A191452 (n + 1)
 
 end A191452
-
-/-!
-# A191453: Dispersion of (2*floor(3*n/2)), by antidiagonals.
-
-The programs for A191453, there is no canonical definition to state claims against.
--/
-
-/-! ## A191453.P7752333715205789354
-
-`A102450(A191454(n+1))`
--/
-
-namespace A191453.P7752333715205789354
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A102450 (A191454 (n + 1)).toNat
-
-end
-
-end A191453.P7752333715205789354
 
 /-!
 # A191454: Dispersion of (2*floor(n*r)), where r=(golden ratio), by antidiagonals.
@@ -7925,51 +7838,6 @@ theorem P13946036897688860280.correct : P13946036897688860280.Spec := by
 end A191472
 
 /-!
-# A191473: Let a(1) = 3. For n > 1, a(n) is the smallest prime p > a(n-1) such that q = (a(n-1) + p)/4 is prime.
-
-The programs for A191473, there is no canonical definition to state claims against.
--/
-
-/-! ## A191473.P17585369763598580849
-
-`record[p?[A002487(A212008(n))]]`
--/
-
-namespace A191473.P17585369763598580849
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A002487 (A212008 n).toNat
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (SequenceMachineLib.nth (fun j => (f2 j).toNat.Prime) n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A191473.P17585369763598580849
-
-/-! ## A191473.P9454380983876053276
-
-`record[A027748(A191429(n+2))]`
--/
-
-namespace A191473.P9454380983876053276
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A027748 (A191429 (n + 2)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A191473.P9454380983876053276
-
-/-!
 # A191475: Values of i in the numbers of the form 2^i*3^j, i >= 1, j >= 1 (A033845).
 
 The programs for A191475, there is no canonical definition to state claims against.
@@ -8479,27 +8347,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A191477.P940690343483996749
-
-/-!
-# A191478: Number of n X n symmetric binary matrices with each 1 adjacent to no more than 2 king-move neighboring 1s.
-
-The programs for A191478, there is no canonical definition to state claims against.
--/
-
-/-! ## A191478.P17917485885567446939
-
-`A187210(A002577(n))+A002258(n+1)`
--/
-
-namespace A191478.P17917485885567446939
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A187210 (A002577 n).toNat + A002258 (n + 1)
-
-end
-
-end A191478.P17917485885567446939
 
 /-!
 # A191483: Even discriminants of imaginary quadratic fields, negated.

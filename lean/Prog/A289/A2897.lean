@@ -22,7 +22,6 @@ import Seq.B000.C020
 import Seq.B000.C022
 import Seq.B000.C024
 import Seq.B000.C025
-import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C032
@@ -47,6 +46,7 @@ import Seq.B001.C009
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C014
+import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -64,6 +64,7 @@ import Seq.B004.C003
 import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B007.C001
+import Seq.B008.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -73,7 +74,6 @@ import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
-import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
@@ -85,8 +85,6 @@ import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
-import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
@@ -293,21 +291,6 @@ end A289710.P15045505074929342950
 The programs for A289711, there is no canonical definition to state claims against.
 -/
 
-/-! ## A289711.P644426070844722745
-
-`A101818(n+1)-A319058(A289710(n))`
--/
-
-namespace A289711.P644426070844722745
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A101818 (n + 1) - A319058 (A289710 n).toNat
-
-end
-
-end A289711.P644426070844722745
-
 /-! ## A289711.P3436599046317060520
 
 `A008277(n+1)*A018253(A081572(n))`
@@ -322,21 +305,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A289711.P3436599046317060520
-
-/-! ## A289711.P1421455025667643859
-
-`A101818(n+1)/A178340(A035041(n))`
--/
-
-namespace A289711.P1421455025667643859
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A101818 (n + 1) : ℚ) / (A178340 (A035041 n).toNat : ℚ)
-
-end
-
-end A289711.P1421455025667643859
 
 /-!
 # A289713: The order of the semigroup of orientation-preserving partial transformations on n elements.
@@ -3387,27 +3355,6 @@ end A289749.P15214623222064090236
 The programs for A289750, there is no canonical definition to state claims against.
 -/
 
-/-! ## A289750.P7526170338346551019
-
-`p?[2*n+1-p?[A352513(n)]]`
--/
-
-namespace A289750.P7526170338346551019
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A352513 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (2 * n + 1 : ℤ) - f2 (SequenceMachineLib.nth (fun j => (f2 j).toNat.Prime) n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
-
-end
-
-end A289750.P7526170338346551019
-
 /-! ## A289750.P16336370306656640610
 
 `A118917(A089981(n+1))+A003627(n+1)`
@@ -3422,21 +3369,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A289750.P16336370306656640610
-
-/-! ## A289750.P856337487710200108
-
-`or(A003627(n+1), A374515(A170896(n)))`
--/
-
-namespace A289750.P856337487710200108
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (A003627 (n + 1)) (A374515 (A170896 n).toNat)
-
-end
-
-end A289750.P856337487710200108
 
 /-!
 # A289751: Numbers k such that (4*10^k + 137)/3 is prime.
@@ -5154,7 +5086,7 @@ end A289768
 /-!
 # A289769: Decimal representation of the diagonal from the origin to the corner of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 598", based on the 5-celled von Neumann neighborhood.
 
-The programs for A289769, the canonical program `A289769.P5085602509351808486` is in `Seq.B002.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A289769 has offset 0).
+The programs for A289769, the canonical program `A289769.P5085602509351808486` is in `Seq.B007.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A289769 has offset 0).
 
 The definition of A289769 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 333 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -5186,7 +5118,7 @@ end A289769
 
 `A060546(n)*A273911(A004526(n))`
 
-The canonical program, it is in `Seq.B002.C006`.
+The canonical program, it is in `Seq.B007.C001`.
 -/
 
 namespace A289769

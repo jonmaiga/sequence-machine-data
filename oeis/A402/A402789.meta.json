@@ -1,0 +1,19 @@
+{
+  "description": "Row sums of triangle A402788.",
+  "id": "A402789",
+  "mentions": [
+    "A400000",
+    "A401614",
+    "A402788",
+    "A402795"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 64,
+    "source": "joeis"
+  }
+}

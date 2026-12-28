@@ -1,0 +1,20 @@
+{
+  "description": "Square array read by descending antidiagonals: T(n,k) = (n^2 + 4*n + 4*k^2 + 4*k)/4 + n*k + ((-1)^n-1)/8.",
+  "id": "A402920",
+  "mentions": [
+    "A001477",
+    "A402921",
+    "A402922"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn",
+    "tabl"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 70,
+    "source": "oeis-bfile"
+  }
+}

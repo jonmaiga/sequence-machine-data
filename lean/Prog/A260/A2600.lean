@@ -16,19 +16,18 @@ import Seq.B000.C016
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C021
-import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C029
 import Seq.B000.C031
-import Seq.B000.C033
+import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C036
+import Seq.B000.C037
 import Seq.B000.C040
 import Seq.B000.C041
-import Seq.B000.C042
-import Seq.B000.C049
+import Seq.B000.C043
 import Seq.B000.C050
 import Seq.B000.C053
 import Seq.B001.C000
@@ -39,7 +38,7 @@ import Seq.B001.C006
 import Seq.B001.C008
 import Seq.B001.C010
 import Seq.B001.C011
-import Seq.B001.C013
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C003
@@ -47,6 +46,7 @@ import Seq.B002.C005
 import Seq.B002.C006
 import Seq.B003.C000
 import Seq.B003.C002
+import Seq.B003.C003
 import Seq.B003.C004
 import Seq.B004.C000
 import Seq.B004.C004
@@ -57,6 +57,7 @@ import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B006.C002
 import Seq.B007.C000
+import Seq.B008.C000
 import Seq.B009.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
@@ -75,7 +76,6 @@ import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
-import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
@@ -141,27 +141,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A260003.P4639726020860930294
-
-/-! ## A260003.P8001845495055890324
-
-`lt[A300518(A195113(2*(n+1))), A006530(n+1)]-1`
--/
-
-namespace A260003.P8001845495055890324
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A300518 (A195113 (2 * (n + 1))).toNat
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A006530 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (SequenceMachineLib.nth (fun j => f1 j < f2 j) n : ℤ) - 1
-
-end
-
-end A260003.P8001845495055890324
 
 /-! ## A260003.P14474592892269779205
 
@@ -3878,21 +3857,6 @@ end A260072.P2861819776350249240
 The programs for A260073, there is no canonical definition to state claims against.
 -/
 
-/-! ## A260073.P17225840916590355880
-
-`and(A001465(A008480(n+1)), A146435(n+3))`
--/
-
-namespace A260073.P17225840916590355880
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.land (A001465 (A008480 (n + 1)).toNat) (A146435 (n + 3))
-
-end
-
-end A260073.P17225840916590355880
-
 /-! ## A260073.P487941405188145795
 
 `C(A285572(n+1), A285573(A343654(3*n+2)))`
@@ -3952,6 +3916,21 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A260073.P11103684911897427947
+
+/-! ## A260073.P13071617663922256133
+
+`A401162(n+1)%A129352(n)`
+-/
+
+namespace A260073.P13071617663922256133
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A401162 (n + 1)) (A129352 n)
+
+end
+
+end A260073.P13071617663922256133
 
 /-!
 # A260074: Number of permutations p of [n] with no fixed points and cyclic displacement of elements restricted by two: p(i)<>i and (i-p(i) mod n <= 2 or p(i)-i mod n <= 2).
@@ -5291,45 +5270,6 @@ end A260090
 The programs for A260095, there is no canonical definition to state claims against.
 -/
 
-/-! ## A260095.P15436602527226722182
-
-`∏{digits}[record[A239087(n+10)], #]`
--/
-
-namespace A260095.P15436602527226722182
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A239087 (n + 10)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (SequenceMachineLib.nth (fun j => ∀ l < j, f2 l < f2 j) n)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ((SequenceMachineLib.digits10 (f1 n).natAbs).map fun (x : ℕ) => x).prod
-
-end
-
-end A260095.P15436602527226722182
-
-/-! ## A260095.P12078372205630016727
-
-`A007954(record[A239087(n+10)])`
--/
-
-namespace A260095.P12078372205630016727
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A239087 (n + 10)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007954 (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)).toNat
-
-end
-
-end A260095.P12078372205630016727
-
 /-! ## A260095.P12541677704176928245
 
 `A001222(A232646(n+2))*A002260(n+2)`
@@ -5374,6 +5314,36 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A260095.P12085705898641745881
+
+/-! ## A260095.P9589905545766625769
+
+`A353371(A100851(n+1))`
+-/
+
+namespace A260095.P9589905545766625769
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A353371 (A100851 (n + 1)).toNat
+
+end
+
+end A260095.P9589905545766625769
+
+/-! ## A260095.P17936775680333834509
+
+`A318979(A100851(n+1))`
+-/
+
+namespace A260095.P17936775680333834509
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A318979 (A100851 (n + 1)).toNat
+
+end
+
+end A260095.P17936775680333834509
 
 /-!
 # A260096: Numbers whose decimal and hexadecimal representations both have strictly decreasing digits.

@@ -2,10 +2,13 @@
   "description": "Sum of the distinct prime divisors of n^2+1.",
   "id": "A193462",
   "mentions": [
+    "A002522",
+    "A008472",
     "A193432",
     "A193433"
   ],
   "tags": [
+    "formulas",
     "nonn"
   ],
   "terms": {

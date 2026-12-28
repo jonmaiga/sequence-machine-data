@@ -1,0 +1,18 @@
+{
+  "description": "Number of compositions of n whose sum of distinct multiplicities is 3.",
+  "id": "A400466",
+  "mentions": [
+    "A000045",
+    "A000073",
+    "A011782",
+    "A400483"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 40,
+    "source": "oeis-bfile"
+  }
+}

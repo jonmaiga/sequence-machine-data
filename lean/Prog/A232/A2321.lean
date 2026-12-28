@@ -16,25 +16,24 @@ import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
-import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
-import Seq.B000.C026
-import Seq.B000.C028
+import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
+import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C043
-import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C050
 import Seq.B001.C000
+import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C004
 import Seq.B001.C005
@@ -71,7 +70,6 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
-import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -530,42 +528,6 @@ end A232108.P12967383922766887276
 
 The programs for A232109, there is no canonical definition to state claims against.
 -/
-
-/-! ## A232109.P4745889521989535087
-
-`p?[A194968(3*n+2)%A194949(n)]`
--/
-
-namespace A232109.P4745889521989535087
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A194968 (3 * n + 2)) (A194949 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
-
-end
-
-end A232109.P4745889521989535087
-
-/-! ## A232109.P15201933218740743531
-
-`p?[A194968(3*n+5)%A194984(n+1)]`
--/
-
-namespace A232109.P15201933218740743531
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A194968 (3 * n + 5)) (A194984 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
-
-end
-
-end A232109.P15201933218740743531
 
 /-! ## A232109.P9797481828528113322
 
@@ -1345,7 +1307,7 @@ end
 end A232125.P8948002635166447882
 
 /-!
-# A232127: Maximal number of digits that can be appended to prime(n) preserving primality at each step.
+# A232127: Maximum number of digits that can be appended to prime(n) preserving primality at each step.
 
 The programs for A232127, there is no canonical definition to state claims against.
 -/
@@ -2478,21 +2440,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A232161.P9651866229197143514
-
-/-! ## A232161.P14147009438080984208
-
-`A221139(A134810(n+1))+A033930(A221139(n+1))`
--/
-
-namespace A232161.P14147009438080984208
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A221139 (A134810 (n + 1)).toNat + A033930 (A221139 (n + 1)).toNat
-
-end
-
-end A232161.P14147009438080984208
 
 /-!
 # A232162: Number of Weyl group elements, not containing an s_r factor, which contribute nonzero terms to Kostant's weight multiplicity formula when computing the multiplicity of the zero-weight in the adjoint representation for the Lie algebra of type B and rank n.
@@ -4547,21 +4494,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A232183.P1869448655443307853
-
-/-! ## A232183.P2782970962201704445
-
-`A133956(A301318(n+1)+1)`
--/
-
-namespace A232183.P2782970962201704445
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A133956 (A301318 (n + 1) + 1).toNat
-
-end
-
-end A232183.P2782970962201704445
 
 /-! ## A232183.P13766506234698310954
 

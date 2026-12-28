@@ -1,0 +1,24 @@
+{
+  "description": "Array T(n,k) whose n-th row contains sums of n distinct positive n-th powers, n, k >= 1, read by falling antidiagonals.",
+  "id": "A402364",
+  "mentions": [
+    "A000027",
+    "A004431",
+    "A024975",
+    "A031971",
+    "A176197",
+    "A402365",
+    "A402366",
+    "A402367",
+    "A402369"
+  ],
+  "tags": [
+    "nonn",
+    "tabl"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 55,
+    "source": "oeis-entry"
+  }
+}

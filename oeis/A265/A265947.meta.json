@@ -2,14 +2,17 @@
   "description": "Total size of all principal order ideals in the poset of integer partitions of n with the refinement order.",
   "id": "A265947",
   "mentions": [
+    "A000041",
     "A001764",
     "A002846",
     "A063834",
     "A213242",
     "A213385",
-    "A213427"
+    "A213427",
+    "A400901"
   ],
   "tags": [
+    "formulas",
     "nonn"
   ],
   "terms": {

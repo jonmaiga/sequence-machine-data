@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of subgroups in an Abelian group with n elements.",
+  "description": "Maximum number of subgroups in an Abelian group with n elements.",
   "id": "A061034",
   "mentions": [
     "A006116",

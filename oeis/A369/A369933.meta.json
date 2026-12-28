@@ -1,5 +1,5 @@
 {
-  "description": "The maximal exponent in the prime factorization of the exponentially 2^n numbers (A138302).",
+  "description": "The maximum exponent in the prime factorization of the exponentially 2^n numbers (A138302).",
   "id": "A369933",
   "mentions": [
     "A013661",

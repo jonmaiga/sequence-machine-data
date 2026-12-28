@@ -5,7 +5,6 @@ import Seq.B000.C002
 import Seq.B000.C003
 import Seq.B000.C004
 import Seq.B000.C007
-import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C013
 import Seq.B000.C015
@@ -15,12 +14,12 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C028
 import Seq.B000.C029
-import Seq.B000.C031
+import Seq.B000.C032
 import Seq.B000.C035
 import Seq.B000.C037
-import Seq.B000.C038
+import Seq.B000.C039
 import Seq.B000.C044
-import Seq.B000.C048
+import Seq.B000.C049
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
@@ -48,6 +47,7 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
+import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -712,29 +712,6 @@ namespace A296421
 /-- `A214972(or(A002263(n+1), A203567(n+2)))` -/
 def P9543913893247443479.Spec : Prop :=
   ∀ n, P9543913893247443479.a n = A296421 (n + 1)
-
-end A296421
-
-/-! ## A296421.P309881867781488915
-
-`A335450(A001935(n))+A049474(n)`
--/
-
-namespace A296421.P309881867781488915
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A335450 (A001935 n).toNat + A049474 n
-
-end
-
-end A296421.P309881867781488915
-
-namespace A296421
-
-/-- `A335450(A001935(n))+A049474(n)` -/
-def P309881867781488915.Spec : Prop :=
-  ∀ n, P309881867781488915.a n = A296421 (n + 1)
 
 end A296421
 

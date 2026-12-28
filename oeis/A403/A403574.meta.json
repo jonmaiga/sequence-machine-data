@@ -1,0 +1,18 @@
+{
+  "description": "Numbers m >= 8 such that 7, 8, m+1, m+2, ..., 2m can be arranged in a sequence that starts with 7, 8 and contains no monotone 3-term arithmetic progression as a subsequence.",
+  "id": "A403574",
+  "mentions": [
+    "A003278"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn",
+    "unreviewed"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 52,
+    "source": "oeis-entry"
+  }
+}

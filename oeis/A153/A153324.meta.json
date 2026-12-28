@@ -1,15 +1,16 @@
 {
-  "description": "Numbers n such that n^2 is concatenation of eight 2-digit primes.",
+  "description": "Numbers k such that k^2 is a concatenation of eight 2-digit primes.",
   "id": "A153324",
   "mentions": [],
   "tags": [
     "base",
     "fini",
+    "full",
     "nonn"
   ],
   "terms": {
     "offset": 1,
     "size": 21,
-    "source": "oeis-entry"
+    "source": "oeis-bfile"
   }
 }

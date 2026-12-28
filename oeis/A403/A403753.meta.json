@@ -1,0 +1,21 @@
+{
+  "description": "Number of n X n (0,1)-matrices with permanent equal to 2.",
+  "id": "A403753",
+  "mentions": [
+    "A088672",
+    "A089479",
+    "A089482",
+    "A402337",
+    "A403755"
+  ],
+  "tags": [
+    "formulas",
+    "nonn",
+    "unreviewed"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 15,
+    "source": "oeis-entry"
+  }
+}

@@ -21,6 +21,7 @@ import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C022
 import Seq.B000.C023
+import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C029
@@ -1890,21 +1891,6 @@ end
 
 end A226635.P6690216972872997614
 
-/-! ## A226635.P10806270181687276490
-
-`A115180(A195308(n+2))`
--/
-
-namespace A226635.P10806270181687276490
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A115180 (A195308 (n + 2)).toNat
-
-end
-
-end A226635.P10806270181687276490
-
 /-!
 # A226636: Numbers whose base-3 sum of digits is 3.
 
@@ -2004,6 +1990,35 @@ namespace A226636
 /-- `eq[3, A053735(n)]` -/
 def P1207896288114140507.Spec : Prop :=
   ∀ n, (P1207896288114140507.a n : ℤ) = A226636 (n + 1)
+
+end A226636
+
+/-! ## A226636.P9556998182852638216
+
+`eq[3, A119994(n)]`
+-/
+
+namespace A226636.P9556998182852638216
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  3
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A119994 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n
+
+end
+
+end A226636.P9556998182852638216
+
+namespace A226636
+
+/-- `eq[3, A119994(n)]` -/
+def P9556998182852638216.Spec : Prop :=
+  ∀ n, (P9556998182852638216.a n : ℤ) = A226636 (n + 1)
 
 end A226636
 
@@ -3300,7 +3315,7 @@ def P356318972301829538.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P356318972301829538.correct : P356318972301829538.Spec := by
-  sequence_tactic Tactics.unfold_references [A226649] [A226649.P356318972301829538.a, A226649.P1731942579741656874.a] [A000045, A000045.P11838749114346432762.a, A033999, A033999.P17703899380244199787.a, A080513, A080513.P8782509386496499244.a] {features := []}
+  sequence_tactic Tactics.unfold_references [A226649] [A226649.P356318972301829538.a, A226649.P1731942579741656874.a] [A000045, A000045.P1633355882836688186.a, A033999, A033999.P17703899380244199787.a, A080513, A080513.P8782509386496499244.a] {features := []}
 
 end A226649
 
@@ -3582,30 +3597,6 @@ end
 
 end A226653.P16956523913717647364
 
-/-! ## A226653.P4943450819338104372
-
-`p?[lt[A117118(n+5), val(n+1, 2)+1]]`
--/
-
-namespace A226653.P4943450819338104372
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A117118 (n + 5)
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.valuation (n + 1) 2 + 1
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f2 j < (f3 j : ℤ)) n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => (f1 j).Prime) n)
-
-end
-
-end A226653.P4943450819338104372
-
 /-! ## A226653.P10314199007744936675
 
 `∩[A116959(n+1), A203076(n)]`
@@ -3648,6 +3639,49 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A226653.P8960609252192000933
+
+/-! ## A226653.P13527831202464054129
+
+`eq[A269252(n+1), A354366(n+1)]`
+-/
+
+namespace A226653.P13527831202464054129
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A269252 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A354366 (n + 1)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
+
+end
+
+end A226653.P13527831202464054129
+
+/-! ## A226653.P10020777494974269802
+
+`∩[A116959(n+1), A232532(n+1)]`
+-/
+
+namespace A226653.P10020777494974269802
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A116959 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A232532 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A226653.P10020777494974269802
 
 /-!
 # A226657: Smallest of the first four consecutive primes that comprise two sets of primes with difference 2*n.
@@ -4582,36 +4616,6 @@ end
 
 end A226690.P9533226293718167690
 
-/-! ## A226690.P18425740998840252699
-
-`A146263(n+1)%A000005(A225530(n))`
--/
-
-namespace A226690.P18425740998840252699
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A146263 (n + 1)) (A000005 (A225530 n).toNat)
-
-end
-
-end A226690.P18425740998840252699
-
-/-! ## A226690.P4726097315813766569
-
-`A078080(A051852(n+2)-1)`
--/
-
-namespace A226690.P4726097315813766569
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A078080 (A051852 (n + 2) - 1).toNat
-
-end
-
-end A226690.P4726097315813766569
-
 /-! ## A226690.P15351909608087407288
 
 `dr(A049455(n+1)^A176242(n+1))`
@@ -4641,6 +4645,21 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A226690.P1679007631449343349
+
+/-! ## A226690.P14340693716485649014
+
+`A127832(A348113(n+2))`
+-/
+
+namespace A226690.P14340693716485649014
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A127832 (A348113 (n + 2)).toNat
+
+end
+
+end A226690.P14340693716485649014
 
 /-!
 # A226692: The first member of a twin prime pair whose sum equals the sums of k consecutive smaller pairs of twin primes, k=3.
@@ -4707,6 +4726,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A226692.P6274260570740694493
+
+/-! ## A226692.P8712167720873872897
+
+`A038700(A160917(n+1))`
+-/
+
+namespace A226692.P8712167720873872897
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A038700 (A160917 (n + 1)).toNat
+
+end
+
+end A226692.P8712167720873872897
 
 /-!
 # A226693: Squarefree parts of A079896(n), n>= 1.

@@ -2,9 +2,13 @@
   "description": "Mixed Van der Waerden numbers w(n, 3; 2).",
   "id": "A007783",
   "mentions": [
-    "A002886"
+    "A002886",
+    "A171081",
+    "A171082",
+    "A217235"
   ],
   "tags": [
+    "formulas",
     "hard",
     "more",
     "nonn"

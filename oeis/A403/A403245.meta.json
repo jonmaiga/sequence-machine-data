@@ -1,0 +1,21 @@
+{
+  "description": "Number of nonisomorphic simple graphs on n vertices that are not word-representable.",
+  "id": "A403245",
+  "mentions": [
+    "A000088",
+    "A290814",
+    "A319491",
+    "A319492",
+    "A403835"
+  ],
+  "tags": [
+    "formulas",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 11,
+    "source": "oeis-entry"
+  }
+}

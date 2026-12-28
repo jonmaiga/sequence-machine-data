@@ -1,0 +1,21 @@
+{
+  "description": "Number of labeled simple graphs on n vertices in which every vertex belongs to at least one triangle.",
+  "id": "A399494",
+  "mentions": [
+    "A006125",
+    "A213434",
+    "A372172",
+    "A403513"
+  ],
+  "tags": [
+    "formulas",
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 17,
+    "source": "oeis-entry"
+  }
+}

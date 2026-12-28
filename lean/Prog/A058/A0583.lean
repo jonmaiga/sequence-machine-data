@@ -25,12 +25,12 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
+import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
@@ -38,7 +38,6 @@ import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
-import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C043
@@ -108,6 +107,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.induction_first_order
@@ -4724,21 +4724,6 @@ end A058334.P12193923845224469060
 The programs for A058338, there is no canonical definition to state claims against.
 -/
 
-/-! ## A058338.P14176087275127545895
-
-`A338898((n+1)!-row(n))`
--/
-
-namespace A058338.P14176087275127545895
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A338898 (Nat.factorial (n + 1) - SequenceMachineLib.triRow n)
-
-end
-
-end A058338.P14176087275127545895
-
 /-! ## A058338.P13552565004522803717
 
 `A089340(a(n-1))/2` with `a(0)=1, a(1)=1`
@@ -4753,6 +4738,21 @@ def a : ℕ → ℚ := SequenceMachineLib.rec [1, 1] fun n a =>
 end
 
 end A058338.P13552565004522803717
+
+/-! ## A058338.P11745702353155043508
+
+`A007998(A111281(n))`
+-/
+
+namespace A058338.P11745702353155043508
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007998 (A111281 n).toNat
+
+end
+
+end A058338.P11745702353155043508
 
 /-!
 # A058339: Number of solutions to 1 + phi(x) = prime(n), where phi is A000010.
@@ -4774,6 +4774,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A058339.P10499518528838892961
+
+/-! ## A058339.P12887130260664093239
+
+`A081373(A066080(n+1))`
+-/
+
+namespace A058339.P12887130260664093239
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A081373 (A066080 (n + 1)).toNat
+
+end
+
+end A058339.P12887130260664093239
 
 /-! ## A058339.P5481452410903259246
 
@@ -5887,41 +5902,26 @@ end A058345.P8106969767058051307
 The programs for A058346, there is no canonical definition to state claims against.
 -/
 
-/-! ## A058346.P14213331007654860364
+/-! ## A058346.P10325903866321705887
 
-`A368156(ceil(sqrt((n+2)^n)))`
+`A011373(A000045(A083652(n))²)`
 -/
 
-namespace A058346.P14213331007654860364
+namespace A058346.P10325903866321705887
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A368156 ⌈Real.sqrt ((n + 2) ^ n : ℝ)⌉.toNat
+  A011373 (A000045 (A083652 n).toNat ^ 2).toNat
 
 end
 
-end A058346.P14213331007654860364
+end A058346.P10325903866321705887
 
 /-!
 # A058347: Array T(n,k), n,k nonnegative: the total number of checks required by a "double-support" algorithm to find out which rows and columns of each of the n by k zero-one matrices are nonzero.
 
 The programs for A058347, there is no canonical definition to state claims against.
 -/
-
-/-! ## A058347.P14975045482775182750
-
-`A122313(A058547(n))`
--/
-
-namespace A058347.P14975045482775182750
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A122313 (A058547 n).toNat
-
-end
-
-end A058347.P14975045482775182750
 
 /-! ## A058347.P12988008557200789554
 

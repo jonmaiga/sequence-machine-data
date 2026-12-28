@@ -1,5 +1,5 @@
 {
-  "description": "Maximal digit in the primorial base representation of the n-th arithmetic derivative of 128.",
+  "description": "Maximum digit in the primorial base representation of the n-th arithmetic derivative of 128.",
   "id": "A369652",
   "mentions": [
     "A003415",

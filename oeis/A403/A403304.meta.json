@@ -1,0 +1,21 @@
+{
+  "description": "a(n) is the smallest cube which has exactly n permutations of its digits which are also distinct cubes.",
+  "id": "A403304",
+  "mentions": [
+    "A000578",
+    "A034290",
+    "A085546",
+    "A166596",
+    "A166921",
+    "A337245"
+  ],
+  "tags": [
+    "base",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 18,
+    "source": "oeis-bfile"
+  }
+}

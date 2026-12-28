@@ -1,5 +1,5 @@
 {
-  "description": "Numbers whose maximal exponent in their prime factorization is a Fibonacci number.",
+  "description": "Numbers whose maximum exponent in their prime factorization is a Fibonacci number.",
   "id": "A369939",
   "mentions": [
     "A000045",

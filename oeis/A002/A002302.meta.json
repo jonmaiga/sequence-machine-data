@@ -1,8 +1,13 @@
 {
   "description": "Generalized tangent numbers.",
   "id": "A002302",
-  "mentions": [],
+  "mentions": [
+    "A002301",
+    "A008293"
+  ],
   "tags": [
+    "easy",
+    "formulas",
     "nonn"
   ],
   "terms": {

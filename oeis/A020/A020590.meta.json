@@ -1,5 +1,5 @@
 {
-  "description": "Smallest nonempty set S containing prime divisors of 4k+5 for each k in S.",
+  "description": "Primes reachable from every vertex in the orbit of the least prime not dividing 5 under the map k -> prime divisors of 4*k+5.",
   "id": "A020590",
   "mentions": [],
   "tags": [

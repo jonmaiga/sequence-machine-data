@@ -1,0 +1,26 @@
+{
+  "description": "Sizes of successive shells of the wurtzite / lonsdaleite crystal structure, centered on a cation.",
+  "id": "A403158",
+  "mentions": [
+    "A004012",
+    "A004016",
+    "A005870",
+    "A005873",
+    "A005925",
+    "A008264",
+    "A010054",
+    "A217511",
+    "A217512",
+    "A400434",
+    "A401221"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 70,
+    "source": "oeis-bfile"
+  }
+}

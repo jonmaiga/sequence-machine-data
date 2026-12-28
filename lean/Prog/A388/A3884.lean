@@ -4,7 +4,8 @@ import Seq.B000.C000
 import Seq.B000.C003
 import Seq.B000.C010
 import Seq.B000.C011
-import Seq.B000.C022
+import Seq.B000.C015
+import Seq.B000.C023
 import Seq.B000.C029
 import Seq.B000.C052
 import Seq.B001.C000
@@ -20,7 +21,6 @@ import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C003
 import Seq.Opaque.C004
-import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
@@ -499,20 +499,20 @@ end
 
 end A388426.P11819595121091863556
 
-/-! ## A388426.P5009095231202360220
+/-! ## A388426.P5542458658791508544
 
-`A089851(A099759(n))`
+`A137793(A081580(n))`
 -/
 
-namespace A388426.P5009095231202360220
+namespace A388426.P5542458658791508544
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A089851 (A099759 n).toNat
+  A137793 (A081580 n).toNat
 
 end
 
-end A388426.P5009095231202360220
+end A388426.P5542458658791508544
 
 /-!
 # A388427: Composite numbers that are squarefree or prime powers.

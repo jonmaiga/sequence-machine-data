@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of palindromes in a circular binary word of length n.",
+  "description": "Maximum number of palindromes in a circular binary word of length n.",
   "id": "A247000",
   "mentions": [],
   "tags": [

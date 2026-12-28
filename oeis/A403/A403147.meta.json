@@ -1,0 +1,28 @@
+{
+  "description": "Number of primes of the form 24k + 19 less than 10^n.",
+  "id": "A403147",
+  "mentions": [
+    "A006880",
+    "A091127",
+    "A091163",
+    "A141373",
+    "A403141",
+    "A403142",
+    "A403143",
+    "A403144",
+    "A403145",
+    "A403146",
+    "A403148",
+    "A403155"
+  ],
+  "tags": [
+    "formulas",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 19,
+    "source": "oeis-entry"
+  }
+}

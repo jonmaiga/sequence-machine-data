@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of occupied cells in monotonic matrix of order n.",
+  "description": "Maximum number of occupied cells in a monotonic matrix of order n.",
   "id": "A070214",
   "mentions": [
     "A086976",

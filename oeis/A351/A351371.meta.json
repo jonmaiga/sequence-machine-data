@@ -1,13 +1,17 @@
 {
   "description": "a(n) = Sum_{p|n, p prime} (p + n/p).",
   "id": "A351371",
-  "mentions": [],
+  "mentions": [
+    "A008472",
+    "A069359"
+  ],
   "tags": [
+    "formulas",
     "nonn"
   ],
   "terms": {
     "offset": 1,
     "size": 73,
-    "source": "joeis"
+    "source": "oeis-bfile"
   }
 }

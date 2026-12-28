@@ -1,0 +1,17 @@
+{
+  "description": "a(n) = R(C_4,K_n), where R is the graph Ramsey number.",
+  "id": "A403258",
+  "mentions": [
+    "A000791"
+  ],
+  "tags": [
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 10,
+    "source": "oeis-entry"
+  }
+}

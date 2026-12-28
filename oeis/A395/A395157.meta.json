@@ -1,0 +1,18 @@
+{
+  "description": "Number of basic distillation configurations that separate a zeotropic mixture of n components into n pure products, using n-1 distillation columns each having one reboiler and one condenser.",
+  "id": "A395157",
+  "mentions": [
+    "A000108",
+    "A402327"
+  ],
+  "tags": [
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 16,
+    "source": "oeis-entry"
+  }
+}

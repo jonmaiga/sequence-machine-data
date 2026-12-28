@@ -10,26 +10,24 @@ import Seq.B000.C007
 import Seq.B000.C008
 import Seq.B000.C010
 import Seq.B000.C012
+import Seq.B000.C013
 import Seq.B000.C015
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
-import Seq.B000.C020
 import Seq.B000.C021
-import Seq.B000.C022
+import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C028
 import Seq.B000.C029
-import Seq.B000.C034
 import Seq.B000.C035
+import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
-import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C045
-import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
@@ -49,7 +47,6 @@ import Seq.B002.C005
 import Seq.B002.C006
 import Seq.B003.C000
 import Seq.B003.C001
-import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C004
 import Seq.B003.C006
@@ -88,7 +85,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
@@ -168,20 +164,20 @@ end
 
 end A306100.P1819153607396143921
 
-/-! ## A306100.P10863197742074598813
+/-! ## A306100.P11592268536764528415
 
-`A294046(n)%A061395(A339657(3*n+5))`
+`A102705(A384741(n))`
 -/
 
-namespace A306100.P10863197742074598813
+namespace A306100.P11592268536764528415
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A294046 n) (A061395 (A339657 (3 * n + 5)).toNat)
+  A102705 (A384741 n).toNat
 
 end
 
-end A306100.P10863197742074598813
+end A306100.P11592268536764528415
 
 /-!
 # A306101: Square array T(n,k) = number of plane partitions of n with parts colored in (at most) k colors; n, k >= 1; read by antidiagonals.
@@ -1295,28 +1291,6 @@ end
 
 end A306107.P12682801372236146711
 
-/-! ## A306107.P13592735034245392543
-
-`∩[A032865(n+1), A007091(n)]`
--/
-
-namespace A306107.P13592735034245392543
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A032865 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007091 n
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A306107.P13592735034245392543
-
 /-! ## A306107.P14237111627079346521
 
 `∩[A135210(n+1), A306108(n+1)]`
@@ -1404,6 +1378,28 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A306107.P6686744781334904191
+
+/-! ## A306107.P13592735034245392543
+
+`∩[A032865(n+1), A007091(n)]`
+-/
+
+namespace A306107.P13592735034245392543
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A032865 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007091 n
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A306107.P13592735034245392543
 
 /-! ## A306107.P11734652558784162725
 
@@ -2622,21 +2618,6 @@ end
 
 end A306129.P16860659291754633507
 
-/-! ## A306129.P11856412909119636298
-
-`or(A184159(A331562(n)), A304544(n+1))`
--/
-
-namespace A306129.P11856412909119636298
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (A184159 (A331562 n).toNat) (A304544 (n + 1))
-
-end
-
-end A306129.P11856412909119636298
-
 /-! ## A306129.P6406533691178414276
 
 `A309785(A299321(n+1))+A304544(n+1)`
@@ -2666,21 +2647,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A306129.P1956140804333446492
-
-/-! ## A306129.P15203791785503351437
-
-`or(A184159(A215745(n+1)), A304544(n+1))`
--/
-
-namespace A306129.P15203791785503351437
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (A184159 (A215745 (n + 1)).toNat) (A304544 (n + 1))
-
-end
-
-end A306129.P15203791785503351437
 
 /-!
 # A306130: Number of nXn 0..1 arrays with every element unequal to 0, 2, 3, 4, 6 or 7 king-move adjacent elements, with upper left element zero.
@@ -2967,6 +2933,36 @@ end
 
 end A306136.P13941213287597488816
 
+/-! ## A306136.P12416301327812861296
+
+`A004180(A317271(n+1))`
+-/
+
+namespace A306136.P12416301327812861296
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004180 (A317271 (n + 1)).toNat
+
+end
+
+end A306136.P12416301327812861296
+
+/-! ## A306136.P17696899601660830743
+
+`A317271(n+1)%A002762(n)`
+-/
+
+namespace A306136.P17696899601660830743
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A317271 (n + 1)) (A002762 n)
+
+end
+
+end A306136.P17696899601660830743
+
 /-!
 # A306137: Number of nXn 0..1 arrays with every element unequal to 1, 2, 3, 4, 6 or 7 king-move adjacent elements, with upper left element zero.
 
@@ -3182,21 +3178,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A306143.P17388858730074535959
-
-/-! ## A306143.P15528213437881412842
-
-`A304597(n+1)+A166301(A022166(n))`
--/
-
-namespace A306143.P15528213437881412842
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A304597 (n + 1) + A166301 (A022166 n).toNat
-
-end
-
-end A306143.P15528213437881412842
 
 /-! ## A306143.P11866545957460172720
 
@@ -5273,21 +5254,6 @@ end A306168.P11763096383413538004
 The programs for A306169, there is no canonical definition to state claims against.
 -/
 
-/-! ## A306169.P95369035674497879
-
-`A306172(A167499(n+3))`
--/
-
-namespace A306169.P95369035674497879
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A306172 (A167499 (n + 3)).toNat
-
-end
-
-end A306169.P95369035674497879
-
 /-! ## A306169.P14524843116083140665
 
 `A306172(A374005(n+1))`
@@ -5332,21 +5298,6 @@ end A306170.P1517471507762585694
 
 The programs for A306171, there is no canonical definition to state claims against.
 -/
-
-/-! ## A306171.P2086415194425145709
-
-`A306172(A167487(n+5))`
--/
-
-namespace A306171.P2086415194425145709
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A306172 (A167487 (n + 5)).toNat
-
-end
-
-end A306171.P2086415194425145709
 
 /-! ## A306171.P17672452281149217227
 

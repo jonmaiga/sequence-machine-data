@@ -1,9 +1,11 @@
 {
-  "description": "Related to Gilbreath conjecture.",
+  "description": "Numbers m such that A402424(m) > A402424(m-1); equivalently, the distinct values of k + A000232(k). (Related to Gilbreath conjecture).",
   "id": "A001549",
   "mentions": [
     "A000232",
-    "A036277"
+    "A036261",
+    "A036277",
+    "A402424"
   ],
   "tags": [
     "nonn"

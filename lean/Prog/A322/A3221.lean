@@ -21,6 +21,7 @@ import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
+import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
@@ -33,13 +34,13 @@ import Seq.B000.C032
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
+import Seq.B000.C039
 import Seq.B000.C041
 import Seq.B000.C042
-import Seq.B000.C044
 import Seq.B000.C046
 import Seq.B000.C047
-import Seq.B000.C048
 import Seq.B000.C049
+import Seq.B000.C050
 import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
@@ -48,7 +49,6 @@ import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C007
-import Seq.B001.C008
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
@@ -99,7 +99,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -1976,7 +1975,7 @@ end A322126.P2872406217213631192
 /-!
 # A322127: Triangular array, read by rows: T(n,k) = numerator of binomial(n-1, n-k)/k!, 1 <= k <= n.
 
-The programs for A322127, the canonical program `A322127.P10117294907008591163` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A322127 has offset 1).
+The programs for A322127, the canonical program `A322127.P10117294907008591163` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A322127 has offset 1).
 
 The definition of A322127 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2484 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1985,7 +1984,7 @@ The definition of A322127 is `conjectured`: the Lean definition is a formula tha
 
 `A007318(n)/gcd(A007318(n), A166350(n+1))`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A322127
@@ -2792,26 +2791,29 @@ end A322133.P485373557304472515
 /-!
 # A322135: Table of truncated square pyramid numbers, read by antidiagonals.
 
-The programs for A322135, there is no canonical definition to state claims against.
+The programs for A322135, the canonical program `A322135.P16824218187043962130` is in `Seq.B000.C046`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A322135 has offset 1).
+
+The definition of A322135 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A322135.P16824218187043962130
 
 `T(n-1,k-1)+∑[abs(T(n-1,k))]²` with `a(0)=1`
+
+The canonical program, it is in `Seq.B000.C046`.
 -/
 
-namespace A322135.P16824218187043962130
-noncomputable section
+namespace A322135
 
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [1] fun n f1 =>
-  SequenceMachineLib.triUp f1 n
+/-- `T(n-1,k-1)+∑[abs(T(n-1,k))]²` -/
+def P16824218187043962130.Spec : Prop :=
+  ∀ n, (P16824218187043962130.a n : ℤ) = A322135 (n + 1)
 
-def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
-  SequenceMachineLib.triUpLeft a n + (∑ j ∈ Finset.range (n + 1), f1 j) ^ 2
+theorem P16824218187043962130.correct : P16824218187043962130.Spec := by
+  intro n
+  simp only [A322135, Nat.add_sub_cancel]
 
-end
-
-end A322135.P16824218187043962130
+end A322135
 
 /-! ## A322135.P11849200542287982423
 
@@ -2838,6 +2840,14 @@ end
 
 end A322135.P11849200542287982423
 
+namespace A322135
+
+/-- `∑[char[∑[n]]]²+T(n-1,k-1)` -/
+def P11849200542287982423.Spec : Prop :=
+  ∀ n, (P11849200542287982423.a n : ℤ) = A322135 (n + 1)
+
+end A322135
+
 /-! ## A322135.P763947501433791567
 
 `T(n-1,k-1)+(row(n)+1)²` with `a(0)=1`
@@ -2852,6 +2862,14 @@ def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A322135.P763947501433791567
+
+namespace A322135
+
+/-- `T(n-1,k-1)+(row(n)+1)²` -/
+def P763947501433791567.Spec : Prop :=
+  ∀ n, (P763947501433791567.a n : ℤ) = A322135 (n + 1)
+
+end A322135
 
 /-! ## A322135.P14688752238285892209
 
@@ -2871,6 +2889,14 @@ end
 
 end A322135.P14688752238285892209
 
+namespace A322135
+
+/-- `T(n-1,k-1)+∑[row(T(n-1,k))]^2` -/
+def P14688752238285892209.Spec : Prop :=
+  ∀ n, (P14688752238285892209.a n : ℤ) = A322135 (n + 1)
+
+end A322135
+
 /-! ## A322135.P13823764460149914988
 
 `T(n-1,k-1)+(row(n)+1)^2` with `a(0)=1`
@@ -2885,6 +2911,14 @@ def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A322135.P13823764460149914988
+
+namespace A322135
+
+/-- `T(n-1,k-1)+(row(n)+1)^2` -/
+def P13823764460149914988.Spec : Prop :=
+  ∀ n, (P13823764460149914988.a n : ℤ) = A322135 (n + 1)
+
+end A322135
 
 /-! ## A322135.P13912976101370473445
 
@@ -2901,6 +2935,14 @@ end
 
 end A322135.P13912976101370473445
 
+namespace A322135
+
+/-- `T(n,k-1)+(row(n)+1-col(n))²` -/
+def P13912976101370473445.Spec : Prop :=
+  ∀ n, P13912976101370473445.a n = A322135 (n + 1)
+
+end A322135
+
 /-! ## A322135.P11718327788960521861
 
 `T(n-1,k-1)+(row(n)+1)*(row(n)+1)` with `a(0)=1`
@@ -2915,6 +2957,14 @@ def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A322135.P11718327788960521861
+
+namespace A322135
+
+/-- `T(n-1,k-1)+(row(n)+1)*(row(n)+1)` -/
+def P11718327788960521861.Spec : Prop :=
+  ∀ n, (P11718327788960521861.a n : ℤ) = A322135 (n + 1)
+
+end A322135
 
 /-! ## A322135.P9437597243931409286
 
@@ -2931,83 +2981,19 @@ end
 
 end A322135.P9437597243931409286
 
+namespace A322135
+
+/-- `A008935(A089633(n)+1)` -/
+def P9437597243931409286.Spec : Prop :=
+  ∀ n, P9437597243931409286.a n = A322135 (n + 1)
+
+end A322135
+
 /-!
 # A322136: Numbers whose number of prime factors counted with multiplicity exceeds half their sum of prime indices by at least 1.
 
 The programs for A322136, there is no canonical definition to state claims against.
 -/
-
-/-! ## A322136.P13770112380802019934
-
-`lt[n+3, exp(∑{e}[n, #])]`
--/
-
-namespace A322136.P13770112380802019934
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 3
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f2 : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  Real.exp ((∑ p ∈ Nat.primeFactors (f3 n), Nat.factorization (f3 n) p : ℕ) : ℝ)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => (f1 j : ℝ) < f2 j) n
-
-end
-
-end A322136.P13770112380802019934
-
-/-! ## A322136.P15787310090665266530
-
-`lt[n+3, ∏{e}[n, exp(#)]]`
--/
-
-namespace A322136.P15787310090665266530
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 3
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f2 : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  ∏ p ∈ Nat.primeFactors (f3 n), Real.exp (Nat.factorization (f3 n) p : ℝ)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => (f1 j : ℝ) < f2 j) n
-
-end
-
-end A322136.P15787310090665266530
-
-/-! ## A322136.P9419212068841893014
-
-`lt[log(n+3), ∑{e}[n, #]]`
--/
-
-namespace A322136.P9419212068841893014
-noncomputable section
-
-def f1 : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  Real.log (n + 3 : ℝ)
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ p ∈ Nat.primeFactors (f3 n), Nat.factorization (f3 n) p
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < (f2 j : ℝ)) n
-
-end
-
-end A322136.P9419212068841893014
 
 /-! ## A322136.P13976737783847767341
 
@@ -3038,6 +3024,58 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A322136.P169809855675988592
+
+/-! ## A322136.P12777414991486771054
+
+`A008574(A344296(n+1))`
+-/
+
+namespace A322136.P12777414991486771054
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A008574 (A344296 (n + 1)).toNat
+
+end
+
+end A322136.P12777414991486771054
+
+/-! ## A322136.P2431609854462687208
+
+`A004277(A363949(n+1))`
+-/
+
+namespace A322136.P2431609854462687208
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004277 (A363949 (n + 1)).toNat
+
+end
+
+end A322136.P2431609854462687208
+
+/-! ## A322136.P6059140142694172788
+
+`∩[A189917(n+1), A325762(n+1)]`
+-/
+
+namespace A322136.P6059140142694172788
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A189917 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A325762 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A322136.P6059140142694172788
 
 /-!
 # A322137: Number of labeled connected graphs with n edges (the vertices are {1,2,...,k} for some k).
@@ -3128,42 +3166,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A322138.P3464834659640805273
-
-/-!
-# A322139: Number of labeled 2-connected simple graphs with n edges (the vertices are {1,2,...,k} for some k).
-
-The programs for A322139, there is no canonical definition to state claims against.
--/
-
-/-! ## A322139.P10980853866722134309
-
-`A341979(and(2^n, -2))`
--/
-
-namespace A322139.P10980853866722134309
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A341979 ((Int.land (2 ^ n : ℤ) (-2)).toNat + 59)
-
-end
-
-end A322139.P10980853866722134309
-
-/-! ## A322139.P1862987470276892234
-
-`A341979(2^n)+floor(acot(n))`
--/
-
-namespace A322139.P1862987470276892234
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A341979 (2 ^ n + 59) + ⌊SequenceMachineLib.acot (n : ℝ)⌋
-
-end
-
-end A322139.P1862987470276892234
 
 /-!
 # A322140: Number of labeled 2-connected multigraphs with n edges (the vertices are {1,2,...,k} for some k).
@@ -3764,21 +3766,6 @@ end A322155.P15253901830401655011
 The programs for A322156, there is no canonical definition to state claims against.
 -/
 
-/-! ## A322156.P1281946106911369665
-
-`gcd(A358371(2*n+1), A395925(A358374(n+1)))`
--/
-
-namespace A322156.P1281946106911369665
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (A358371 (2 * n + 1)) (A395925 (A358374 (n + 1)).toNat)
-
-end
-
-end A322156.P1281946106911369665
-
 /-! ## A322156.P6607463451235711513
 
 `A034693(A056941(A003972(n+1)+1))`
@@ -4064,33 +4051,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A322160.P4761472091047685069
-
-/-!
-# A322161: Numbers k such that m = 8k^2 + 2k + 33 and 8m - 7 are both primes.
-
-The programs for A322161, there is no canonical definition to state claims against.
--/
-
-/-! ## A322161.P9475917537106814016
-
-`A191969(lt[A087606(3*n+4), A087606(n+1)])`
--/
-
-namespace A322161.P9475917537106814016
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A087606 (3 * n + 4)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A087606 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A191969 (SequenceMachineLib.nth (fun j => f1 j < f2 j) n)
-
-end
-
-end A322161.P9475917537106814016
 
 /-!
 # A322163: Minimal number of steps needed to get from n to 1, where for n > 1 the next step is to either n-1 or max(a,b) for any a > 1 and b > 1 such that ab=n.
@@ -5198,24 +5158,6 @@ end
 
 end A322173.P16283660375737274905
 
-/-! ## A322173.P17210589423853111708
-
-`p?[A184522(A184522(n+1)%A184428(n+1))]`
--/
-
-namespace A322173.P17210589423853111708
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A184522 (Int.tmod (A184522 (n + 1)) (A184428 (n + 1))).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
-
-end
-
-end A322173.P17210589423853111708
-
 /-! ## A322173.P381061440327140177
 
 `A000040(lt[A344120(3*n+4), A001511(n+1)])`
@@ -5275,6 +5217,21 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A322173.P13484391256362579631
+
+/-! ## A322173.P15451059994344511428
+
+`A139637(A162950(n+2))`
+-/
+
+namespace A322173.P15451059994344511428
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A139637 (A162950 (n + 2)).toNat
+
+end
+
+end A322173.P15451059994344511428
 
 /-!
 # A322174: Primes that are not base-6 deletable primes (written in base 10).
@@ -6101,21 +6058,6 @@ end A322185
 The programs for A322186, there is no canonical definition to state claims against.
 -/
 
-/-! ## A322186.P8440931808346300246
-
-`A350949(A000079(n))+A046902(n)`
--/
-
-namespace A322186.P8440931808346300246
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A350949 (A000079 n).toNat + A046902 n
-
-end
-
-end A322186.P8440931808346300246
-
 /-! ## A322186.P3184177952367173995
 
 `A189663(A181375(n+1))+A057428(n)`
@@ -6407,20 +6349,20 @@ end A322190.P12933121988990443011
 The programs for A322191, there is no canonical definition to state claims against.
 -/
 
-/-! ## A322191.P1753849245202010268
+/-! ## A322191.P6610303064145009294
 
-`A112234(A077241(n))`
+`A354721(A270632(n))`
 -/
 
-namespace A322191.P1753849245202010268
+namespace A322191.P6610303064145009294
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A112234 (A077241 n).toNat
+  A354721 (A270632 n).toNat
 
 end
 
-end A322191.P1753849245202010268
+end A322191.P6610303064145009294
 
 /-!
 # A322192: G.f.: exp( Sum_{n>=1} A322191(n)*x^n/n ), where A322191(n) is the coefficient of x^n*y^n/n in log( Product_{n>=1} 1/(1 - (x^(2*n) - y^(2*n))/(x - y)) ).
@@ -6799,21 +6741,6 @@ end A322198.P8873918645270663611
 
 The programs for A322199, there is no canonical definition to state claims against.
 -/
-
-/-! ## A322199.P17793840113081467406
-
-`A269172(A261565(n))-A296515(n)`
--/
-
-namespace A322199.P17793840113081467406
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A269172 (A261565 n).toNat - A296515 n
-
-end
-
-end A322199.P17793840113081467406
 
 /-! ## A322199.P16152899114002069854
 

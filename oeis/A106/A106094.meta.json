@@ -1,14 +1,20 @@
 {
-  "description": "Primes with maximal digit = 8.",
+  "description": "Primes with maximum digit = 8.",
   "id": "A106094",
-  "mentions": [],
+  "mentions": [
+    "A038617",
+    "A106093",
+    "A106100",
+    "A106124",
+    "A284292"
+  ],
   "tags": [
     "base",
     "nonn"
   ],
   "terms": {
     "offset": 1,
-    "size": 41,
+    "size": 48,
     "source": "oeis-bfile"
   }
 }

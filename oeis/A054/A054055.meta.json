@@ -1,5 +1,5 @@
 {
-  "description": "Largest digit of n.",
+  "description": "Maximum digit in the decimal expansion of n.",
   "id": "A054055",
   "mentions": [
     "A007088",

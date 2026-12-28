@@ -9,23 +9,23 @@ import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C009
 import Seq.B000.C011
+import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C019
+import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C026
-import Seq.B000.C028
+import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C033
-import Seq.B000.C034
-import Seq.B000.C036
-import Seq.B000.C039
+import Seq.B000.C035
+import Seq.B000.C037
 import Seq.B000.C040
 import Seq.B000.C046
-import Seq.B000.C050
 import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C002
@@ -33,14 +33,13 @@ import Seq.B001.C003
 import Seq.B001.C005
 import Seq.B002.C000
 import Seq.B002.C005
-import Seq.B002.C006
 import Seq.B003.C000
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
 import Seq.B005.C000
 import Seq.B006.C000
-import Seq.B007.C001
+import Seq.B008.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -53,6 +52,7 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
+import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -3087,21 +3087,6 @@ end
 
 end A126433.P17143466468473594145
 
-/-! ## A126433.P5172210888949349607
-
-`A265577(gcd(A265607(n), A265609(n)))`
--/
-
-namespace A126433.P5172210888949349607
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A265577 (Int.gcd (A265607 n) (A265609 n))
-
-end
-
-end A126433.P5172210888949349607
-
 /-! ## A126433.P11303549171240409283
 
 `A213408(A185810(n))`
@@ -3116,6 +3101,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A126433.P11303549171240409283
+
+/-! ## A126433.P10838890514051532629
+
+`A232550(A024177(n+1))`
+-/
+
+namespace A126433.P10838890514051532629
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A232550 (A024177 (n + 1)).toNat
+
+end
+
+end A126433.P10838890514051532629
 
 /-!
 # A126436: Number of composites between successive values of A014612.
@@ -4340,29 +4340,6 @@ def P14802236740238192907.Spec : Prop :=
 
 end A126454
 
-/-! ## A126454.P17217839697278210574
-
-`A225471(n)-A171918(A014210(n))`
--/
-
-namespace A126454.P17217839697278210574
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A225471 n - A171918 (A014210 n).toNat
-
-end
-
-end A126454.P17217839697278210574
-
-namespace A126454
-
-/-- `A225471(n)-A171918(A014210(n))` -/
-def P17217839697278210574.Spec : Prop :=
-  ∀ n, P17217839697278210574.a n = A126454 n
-
-end A126454
-
 /-!
 # A126455: Column 0 of triangle A126454; a(n) = C( C(n+2,3) + 2, n).
 
@@ -5234,21 +5211,6 @@ end
 
 end A126472.P18184522834725397947
 
-/-! ## A126472.P16139191095803740383
-
-`A193921(2^n-ceil(xor(1, n)/2))`
--/
-
-namespace A126472.P16139191095803740383
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A193921 ((2 ^ n : ℤ) - ⌈(Nat.xor 1 n : ℚ) / 2⌉).toNat
-
-end
-
-end A126472.P16139191095803740383
-
 /-! ## A126472.P1628441015603781354
 
 `A127123(A307605(n))`
@@ -5263,6 +5225,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A126472.P1628441015603781354
+
+/-! ## A126472.P3342444464930291445
+
+`A345716(A145062(n))`
+-/
+
+namespace A126472.P3342444464930291445
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A345716 (A145062 n).toNat
+
+end
+
+end A126472.P3342444464930291445
 
 /-!
 # A126473: Number of strings over a 5 symbol alphabet with adjacent symbols differing by three or less.

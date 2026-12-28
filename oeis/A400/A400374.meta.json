@@ -1,0 +1,31 @@
+{
+  "description": "Numbers k that are neither powers of primes nor squarefree, such that A010846(k) = A400536(k).",
+  "id": "A400374",
+  "mentions": [
+    "A000961",
+    "A007774",
+    "A007947",
+    "A010846",
+    "A013929",
+    "A024619",
+    "A071364",
+    "A126706",
+    "A138109",
+    "A162306",
+    "A238560",
+    "A332785",
+    "A345381",
+    "A364702",
+    "A400536",
+    "A400719",
+    "A403388"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 41,
+    "source": "oeis-bfile"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "description": "Numbers having no fewer proper factorizations than any predecessor; a(1) = 1.",
+  "id": "A402837",
+  "mentions": [
+    "A000079",
+    "A000961",
+    "A001055",
+    "A005117",
+    "A028422",
+    "A033833",
+    "A080259",
+    "A126706"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 50,
+    "source": "oeis-bfile"
+  }
+}

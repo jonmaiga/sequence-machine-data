@@ -1,0 +1,15 @@
+{
+  "description": "Number of terms in the algebraic normal form over GF(2) of the center cell of elementary cellular automaton Rule 27 after n steps, starting from independent cells.",
+  "id": "A403655",
+  "mentions": [],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 41,
+    "source": "oeis-entry"
+  }
+}

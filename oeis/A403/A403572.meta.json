@@ -1,0 +1,20 @@
+{
+  "description": "Number of nonisomorphic rectangular 5-tuple semigroups of order n.",
+  "id": "A403572",
+  "mentions": [
+    "A027851",
+    "A390162",
+    "A397782",
+    "A403570",
+    "A403571"
+  ],
+  "tags": [
+    "nonn",
+    "unreviewed"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 18,
+    "source": "oeis-bfile"
+  }
+}

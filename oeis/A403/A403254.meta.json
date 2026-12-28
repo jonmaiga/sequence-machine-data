@@ -1,0 +1,18 @@
+{
+  "description": "Number of permutations of [n] in which, in every cycle of length k >= 2, the floor(k/2) smallest elements form a contiguous block.",
+  "id": "A403254",
+  "mentions": [
+    "A000984",
+    "A001405",
+    "A403253"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 25,
+    "source": "oeis-entry"
+  }
+}

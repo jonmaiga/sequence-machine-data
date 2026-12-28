@@ -1,5 +1,5 @@
 {
-  "description": "a(n) is the maximal number of circles that can be enclosed by a closed chain of n circles; all circles' centers lie at coordinate points of the planar net 6.6.6.",
+  "description": "a(n) is the maximum number of circles that can be enclosed by a closed chain of n circles; all circles' centers lie at coordinate points of the planar net 6.6.6.",
   "id": "A258186",
   "mentions": [
     "A257594"

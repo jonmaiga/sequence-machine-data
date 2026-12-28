@@ -24,21 +24,19 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C026
 import Seq.B000.C027
-import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C031
 import Seq.B000.C034
+import Seq.B000.C035
 import Seq.B000.C037
-import Seq.B000.C038
 import Seq.B000.C039
-import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C050
 import Seq.B000.C051
-import Seq.B000.C052
+import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -4078,27 +4076,6 @@ end
 
 end A203253.P14388792371553043565
 
-/-! ## A203253.P871682772039003755
-
-`A123494(∑[∑[n+2]]-dr((n+1)²))`
--/
-
-namespace A203253.P871682772039003755
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 2
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A123494 (∑ j ∈ Finset.range (n + 1), f1 j - SequenceMachineLib.digitalRoot ((n + 1) ^ 2 : ℤ))
-
-end
-
-end A203253.P871682772039003755
-
 /-!
 # A203254: G.f.: A(x) = exp( Sum_{n>=1} G_n(x^n)*x^n/n ) such that G_n(x^n) = Product_{k=0..n-1} A(u^k*x) where u is an n-th root of unity.
 
@@ -4119,21 +4096,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A203254.P11571807041214767833
-
-/-! ## A203254.P3560903543314890328
-
-`A342192(a(n-2))` with `a(0)=1, a(1)=1, a(2)=2, a(3)=4`
--/
-
-namespace A203254.P3560903543314890328
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1, 2, 4] fun n a =>
-  A342192 (a (n - 2)).toNat
-
-end
-
-end A203254.P3560903543314890328
 
 /-! ## A203254.P10473514496317540344
 
@@ -4534,27 +4496,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A203264.P12458101411703883955
-
-/-!
-# A203265: L.g.f.: Sum_{n>=1} a(n)*x^n/n = Sum_{n>=1} x^n/n * exp( Sum_{k>=1} 2*a(n*k)*x^(n*k)/k ).
-
-The programs for A203265, there is no canonical definition to state claims against.
--/
-
-/-! ## A203265.P15910992198238374132
-
-`A291636(A152011(n))+A000578(n)`
--/
-
-namespace A203265.P15910992198238374132
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A291636 (A152011 n).toNat + A000578 n
-
-end
-
-end A203265.P15910992198238374132
 
 /-!
 # A203266: G.f.: A(x) = exp( Sum_{n>=1} G_n(x^n)^2 * x^n/n ) such that G_n(x^n) = Product_{k=0..n-1} A(u^k*x) where u is an n-th root of unity.
@@ -5216,21 +5157,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A203285.P4261054042913408455
-
-/-! ## A203285.P8006317538062964643
-
-`4*A341975(A008518(n))`
--/
-
-namespace A203285.P8006317538062964643
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  4 * A341975 ((A008518 n).toNat + 11)
-
-end
-
-end A203285.P8006317538062964643
 
 /-!
 # A203286: Number of arrays of 2n nondecreasing integers in -3..3 with sum zero and equal numbers greater than zero and less than zero.

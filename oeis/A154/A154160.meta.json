@@ -2,6 +2,7 @@
   "description": "Decimal expansion of log_9 (10).",
   "id": "A154160",
   "mentions": [
+    "A104139",
     "A152747",
     "A153205",
     "A153495",
@@ -23,6 +24,7 @@
   ],
   "tags": [
     "cons",
+    "formulas",
     "nonn"
   ],
   "terms": {

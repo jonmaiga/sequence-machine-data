@@ -1,0 +1,20 @@
+{
+  "description": "Number of compositions (ordered partitions) of n into distinct parts such that (greatest part) - (least part) >= number of parts.",
+  "id": "A403017",
+  "mentions": [
+    "A032020",
+    "A107461",
+    "A237834",
+    "A238007",
+    "A403016"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 43,
+    "source": "joeis"
+  }
+}

@@ -22,8 +22,7 @@ import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
-import Seq.B000.C026
-import Seq.B000.C028
+import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C032
@@ -35,8 +34,9 @@ import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
-import Seq.B000.C043
+import Seq.B000.C044
 import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
@@ -52,10 +52,9 @@ import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B001.C014
 import Seq.B002.C000
-import Seq.B002.C001
 import Seq.B002.C003
 import Seq.B002.C006
-import Seq.B002.C007
+import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C003
@@ -82,7 +81,6 @@ import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
-import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
@@ -1010,26 +1008,20 @@ end
 
 end A268913.P5800301165490677055
 
-/-! ## A268913.P459072574988634779
+/-! ## A268913.P7321455667314790693
 
-`lt[A354598(n+8), A326456(A126760(n))]`
+`A308078(A296754(n+2))`
 -/
 
-namespace A268913.P459072574988634779
+namespace A268913.P7321455667314790693
 noncomputable section
 
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A354598 (n + 8)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A326456 (A126760 n).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A308078 (A296754 (n + 2)).toNat
 
 end
 
-end A268913.P459072574988634779
+end A268913.P7321455667314790693
 
 /-!
 # A268914: Minimum difference between two distinct primes whose sum is 2*prime(n), n>4.
@@ -1262,24 +1254,6 @@ end
 
 end A268917.P7548730556018834140
 
-/-! ## A268917.P17816392617382377033
-
-`Δ[-A335474(A113340(n))]`
--/
-
-namespace A268917.P17816392617382377033
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  -A335474 (A113340 n).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A268917.P17816392617382377033
-
 /-! ## A268917.P8951458421028536975
 
 `Δ[A136626(A047874(n+1))]`
@@ -1354,21 +1328,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A268921.P2657843798000790289
-
-/-! ## A268921.P7440482233688120890
-
-`A037012(A180565(n+1)%A084579(n+1))`
--/
-
-namespace A268921.P7440482233688120890
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A037012 (Int.tmod (A180565 (n + 1)) (A084579 (n + 1))).toNat
-
-end
-
-end A268921.P7440482233688120890
 
 /-! ## A268921.P16502851846361473291
 
@@ -4141,27 +4100,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A268949.P11291156509504343707
-
-/-!
-# A268950: Number of perfectly looping walks containing n pieces from the set described in the links.
-
-The programs for A268950, there is no canonical definition to state claims against.
--/
-
-/-! ## A268950.P11889208313520912068
-
-`A351290(A246565(n)-A191617(n+1))`
--/
-
-namespace A268950.P11889208313520912068
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A351290 (A246565 n - A191617 (n + 1)).toNat
-
-end
-
-end A268950.P11889208313520912068
 
 /-!
 # A268951: Number of growing tree trajectories (T(1),T(2),...,T(n)), where T(k) is an unlabeled tree on k nodes and T(k) can be obtained from T(k+1) by deletion of a leaf.

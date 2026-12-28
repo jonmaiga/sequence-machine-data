@@ -3,14 +3,16 @@
   "id": "A204903",
   "mentions": [
     "A204892",
-    "A204900"
+    "A204895",
+    "A204900",
+    "A204902"
   ],
   "tags": [
     "nonn"
   ],
   "terms": {
     "offset": 1,
-    "size": 90,
-    "source": "joeis"
+    "size": 104,
+    "source": "oeis-bfile"
   }
 }

@@ -1,0 +1,18 @@
+{
+  "description": "The terms of Recaman's sequence sorted into increasing order.",
+  "id": "A402298",
+  "mentions": [
+    "A001477",
+    "A005132",
+    "A064369",
+    "A402297"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 102,
+    "source": "oeis-bfile"
+  }
+}

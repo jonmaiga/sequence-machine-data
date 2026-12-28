@@ -16,14 +16,12 @@ import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C015
 import Seq.B000.C016
-import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
@@ -32,11 +30,11 @@ import Seq.B000.C030
 import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C035
-import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B000.C041
+import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C046
-import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C049
 import Seq.B001.C000
@@ -53,6 +51,7 @@ import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -66,6 +65,7 @@ import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C003
+import Seq.B003.C004
 import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C001
@@ -81,6 +81,7 @@ import Seq.B006.C001
 import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B008.C000
+import Seq.B008.C001
 import Seq.B009.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
@@ -412,35 +413,20 @@ end
 
 end A343804.P8551891565410305499
 
-/-! ## A343804.P7450436329529969297
+/-! ## A343804.P16839135360411534152
 
-`A342526(A058711(n+1))`
+`A371968(A058711(n+1))`
 -/
 
-namespace A343804.P7450436329529969297
+namespace A343804.P16839135360411534152
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A342526 (A058711 (n + 1)).toNat
+  A371968 (A058711 (n + 1)).toNat
 
 end
 
-end A343804.P7450436329529969297
-
-/-! ## A343804.P3393568939178802674
-
-`A335467(A058711(n+1)+1)`
--/
-
-namespace A343804.P3393568939178802674
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A335467 (A058711 (n + 1) + 1).toNat
-
-end
-
-end A343804.P3393568939178802674
+end A343804.P16839135360411534152
 
 /-! ## A343804.P15905320346306166932
 
@@ -492,21 +478,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A343805.P9779647066296022368
-
-/-! ## A343805.P7769983625721714920
-
-`A193596(n)+A091245(A193601(n))`
--/
-
-namespace A343805.P7769983625721714920
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A193596 n + A091245 (A193601 n).toNat
-
-end
-
-end A343805.P7769983625721714920
 
 /-! ## A343805.P8373882234470853722
 
@@ -598,7 +569,7 @@ end A343807.P5006328531192286396
 /-!
 # A343808: Partial sums of A062074.
 
-The programs for A343808, the canonical program `A343808.P10845589115286502046` is in `Seq.B000.C047`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A343808 has offset 0).
+The programs for A343808, the canonical program `A343808.P10845589115286502046` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A343808 has offset 0).
 
 The definition of A343808 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -607,7 +578,7 @@ The definition of A343808 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((3x+36x^2+27x^3)/(1-13x+66x^2-162x^3+189x^4-81x^5))`
 
-The canonical program, it is in `Seq.B000.C047`.
+The canonical program, it is in `Seq.B000.C048`.
 -/
 
 namespace A343808
@@ -1713,6 +1684,24 @@ end
 
 end A343814.P16482741539312007055
 
+/-! ## A343814.P5551861929318728408
+
+`filter[A343812(n+2), A257531(#)]`
+-/
+
+namespace A343814.P5551861929318728408
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A343812 (n + 2)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => A257531 (f1 j).toNat = 1) n)
+
+end
+
+end A343814.P5551861929318728408
+
 /-!
 # A343815: Cyclic numbers (A003277) which set a record for the gap to the next cyclic number.
 
@@ -2080,48 +2069,6 @@ end
 
 end A343822.P9176855399764766287
 
-/-! ## A343822.P17122858800738436001
-
-`lt[A000021(n), A053624(A191711(n+1))]`
--/
-
-namespace A343822.P17122858800738436001
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000021 n
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A053624 (A191711 (n + 1)).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
-
-end
-
-end A343822.P17122858800738436001
-
-/-! ## A343822.P5737160821338953122
-
-`lt[A339659(2*n), sqrt(n)]`
--/
-
-namespace A343822.P5737160821338953122
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A339659 (2 * n)
-
-def f2 : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  Real.sqrt (n : ℝ)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => (f1 j : ℝ) < f2 j) n
-
-end
-
-end A343822.P5737160821338953122
-
 /-! ## A343822.P127932767589810549
 
 `lt[A166861(n), A198532(n+1)]+1`
@@ -2142,6 +2089,27 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A343822.P127932767589810549
+
+/-! ## A343822.P17122858800738436001
+
+`lt[A000021(n), A053624(A191711(n+1))]`
+-/
+
+namespace A343822.P17122858800738436001
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000021 n
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A053624 (A191711 (n + 1)).toNat
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
+
+end
+
+end A343822.P17122858800738436001
 
 /-! ## A343822.P3095823594648505130
 
@@ -2272,7 +2240,7 @@ end A343823.P1990762941744126710
 /-!
 # A343824: Sum of the elements in all pairs (d1, d2) of divisors of n such that d1<=d2, d1|n, d2|n, and d1 + d2 <= n.
 
-The programs for A343824, the canonical program `A343824.P3633517651203966580` is in `Seq.B000.C047`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A343824 has offset 1).
+The programs for A343824, the canonical program `A343824.P3633517651203966580` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A343824 has offset 1).
 
 The definition of A343824 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2316,7 +2284,7 @@ end A343824
 
 `(∑{d}[n+1, #]-(n+1))*∏{e}[n+1, #+1]`
 
-The canonical program, it is in `Seq.B000.C047`.
+The canonical program, it is in `Seq.B000.C048`.
 -/
 
 namespace A343824
@@ -2812,21 +2780,6 @@ end
 
 end A343825.P3681343094532765048
 
-/-! ## A343825.P7354295139100968872
-
-`A014963(A325238(3*(n+1)))*A316269(n+2)`
--/
-
-namespace A343825.P7354295139100968872
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A014963 (A325238 (3 * (n + 1))).toNat * A316269 (n + 2)
-
-end
-
-end A343825.P7354295139100968872
-
 /-! ## A343825.P2714309163266689023
 
 `A316269(n+2)*A333254(A001106(3*n+4))`
@@ -2871,6 +2824,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A343825.P5250508999453527961
+
+/-! ## A343825.P7142028638923830853
+
+`A364503(A336574(n))`
+-/
+
+namespace A343825.P7142028638923830853
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A364503 (A336574 n).toNat
+
+end
+
+end A343825.P7142028638923830853
 
 /-!
 # A343826: Numbers which are the product of two S-primes (A057948) in exactly one way.
@@ -2922,6 +2890,28 @@ end
 
 end A343826.P7217357672190921402
 
+/-! ## A343826.P14489016923753142641
+
+`∩[A054520(n+1), A253881(n+1)]`
+-/
+
+namespace A343826.P14489016923753142641
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A054520 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A253881 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A343826.P14489016923753142641
+
 /-!
 # A343827: Numbers which are the product of two S-primes (A057948) in exactly two ways.
 
@@ -2929,6 +2919,36 @@ The programs for A343827, the canonical program `A343827.P5068146219944331845` i
 
 The definition of A343827 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 423 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
+
+/-! ## A343827.P7115167031660601309
+
+`∩[A057949(n+1), A328961(n+1)]`
+-/
+
+namespace A343827.P7115167031660601309
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057949 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A328961 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A343827.P7115167031660601309
+
+namespace A343827
+
+/-- `∩[A057949(n+1), A328961(n+1)]` -/
+def P7115167031660601309.Spec : Prop :=
+  ∀ n, (P7115167031660601309.a n : ℤ) = A343827 (n + 1)
+
+end A343827
 
 /-! ## A343827.P4560196358046590874
 
@@ -3620,7 +3640,7 @@ end A343831.P11038711433746774602
 /-!
 # A343832: a(n) = Sum_{k=0..n} k! * binomial(n,k) * binomial(2*n+1,k).
 
-The programs for A343832, the canonical program `A343832.P5094622317108676997` is in `Seq.B000.C047`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A343832 has offset 0).
+The programs for A343832, the canonical program `A343832.P5094622317108676997` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A343832 has offset 0).
 
 The definition of A343832 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `∑{#}[n, #!*C(n, #)*C(2*n+1, #)]` (program `A343832.P5094622317108676997`, by `A343832.P5094622317108676997.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -3629,7 +3649,7 @@ The definition of A343832 is `verified`: the Lean definition is proven equivalen
 
 `∑{#}[n, #!*C(n, #)*C(2*n+1, #)]`
 
-The canonical program, it is in `Seq.B000.C047`.
+The canonical program, it is in `Seq.B000.C048`.
 -/
 
 namespace A343832
@@ -4042,7 +4062,7 @@ end A343839.P12321636029062570173
 /-!
 # A343840: a(n) = Sum_{k=0..n}(-1)^(n-k)*binomial(n, k)*|A021009(n, k)|.
 
-The programs for A343840, the canonical program `A343840.P3970207243346139042` is in `Seq.B000.C047`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A343840 has offset 0).
+The programs for A343840, the canonical program `A343840.P3970207243346139042` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A343840 has offset 0).
 
 The definition of A343840 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4051,7 +4071,7 @@ The definition of A343840 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{#}[n, (-1)^#*#!*C(n, #)^3]`
 
-The canonical program, it is in `Seq.B000.C047`.
+The canonical program, it is in `Seq.B000.C048`.
 -/
 
 namespace A343840
@@ -4093,7 +4113,7 @@ end A343841.P490897542511601452
 /-!
 # A343842: Series expansion of 1/sqrt(8*x^2 + 1), even powers only.
 
-The programs for A343842, the canonical program `A343842.P221225612940849452` is in `Seq.B000.C047`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A343842 has offset 0).
+The programs for A343842, the canonical program `A343842.P221225612940849452` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A343842 has offset 0).
 
 The definition of A343842 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4102,7 +4122,7 @@ The definition of A343842 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `4*(1-2*n)*a(n-1)/n` with `a(0)=1`
 
-The canonical program, it is in `Seq.B000.C047`.
+The canonical program, it is in `Seq.B000.C048`.
 -/
 
 namespace A343842
@@ -4762,100 +4782,20 @@ end A343845.P15894312669905044784
 The programs for A343846, there is no canonical definition to state claims against.
 -/
 
-/-! ## A343846.P15314261205008436961
+/-! ## A343846.P4584525437056825191
 
-`comp[A321189(n)²]*A373430(n)`
+`A137501(A109449((n+1)*2*n))`
 -/
 
-namespace A343846.P15314261205008436961
+namespace A343846.P4584525437056825191
 noncomputable section
 
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A321189 n ^ 2
-
-open Classical in
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n : ℤ) * A373430 n
+  A137501 (A109449 ((n + 1) * (2 * n))).toNat
 
 end
 
-end A343846.P15314261205008436961
-
-/-! ## A343846.P17056776778672679369
-
-`comp[A057520(n+1)²]*A373430(n)`
--/
-
-namespace A343846.P17056776778672679369
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A057520 (n + 1) ^ 2
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n : ℤ) * A373430 n
-
-end
-
-end A343846.P17056776778672679369
-
-/-! ## A343846.P7206141484588177778
-
-`comp[A373854(n+1)²]*A373430(n)`
--/
-
-namespace A343846.P7206141484588177778
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A373854 (n + 1) ^ 2
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n : ℤ) * A373430 n
-
-end
-
-end A343846.P7206141484588177778
-
-/-! ## A343846.P6824103743585210851
-
-`comp[A389923(n+1)²]*A373430(n)`
--/
-
-namespace A343846.P6824103743585210851
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A389923 (n + 1) ^ 2
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n : ℤ) * A373430 n
-
-end
-
-end A343846.P6824103743585210851
-
-/-! ## A343846.P17316229644423576050
-
-`comp[A003622(2*n+1)²]*A373430(n)`
--/
-
-namespace A343846.P17316229644423576050
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003622 (2 * n + 1) ^ 2
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n : ℤ) * A373430 n
-
-end
-
-end A343846.P17316229644423576050
+end A343846.P4584525437056825191
 
 /-!
 # A343847: T(n, k) = (n - k)! * [x^(n-k)] exp(k*x/(1 - x))/(1 - x). Triangle read by rows, T(n, k) for 0 <= k <= n.
@@ -4951,7 +4891,7 @@ end A343849.P6704218266388989322
 /-!
 # A343850: Integer part of the area of an irregular hexagon, formed by the regular overlap of two regular pentagons each of side length n.
 
-The programs for A343850, the canonical program `A343850.P12068198282639319983` is in `Seq.B000.C047`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A343850 has offset 1).
+The programs for A343850, the canonical program `A343850.P12068198282639319983` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A343850 has offset 1).
 
 The definition of A343850 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4960,7 +4900,7 @@ The definition of A343850 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `floor(2*(n+1)²*cos(π/10)*(1+sin(π/10)))`
 
-The canonical program, it is in `Seq.B000.C047`.
+The canonical program, it is in `Seq.B000.C048`.
 -/
 
 namespace A343850
@@ -6162,7 +6102,7 @@ end A343860.P178710818136979188
 /-!
 # A343861: Coefficient triangle of generalized Laguerre polynomials n!*L(n,n,x) (rising powers of x).
 
-The programs for A343861, the canonical program `A343861.P9571632417045054495` is in `Seq.B000.C047`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A343861 has offset 0).
+The programs for A343861, the canonical program `A343861.P9571632417045054495` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A343861 has offset 0).
 
 The definition of A343861 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -6171,7 +6111,7 @@ The definition of A343861 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(-1)^col(n)*row(n)!*C(2*row(n), row(n)-col(n))/col(n)!`
 
-The canonical program, it is in `Seq.B000.C047`.
+The canonical program, it is in `Seq.B000.C048`.
 -/
 
 namespace A343861
@@ -6231,7 +6171,7 @@ end A343861
 /-!
 # A343863: Square array T(n,k), n >= 0, k >= 0, read by antidiagonals, where T(n,k) = (n!)^k * Sum_{j=1..n} (1/j!)^k.
 
-The programs for A343863, the canonical program `A343863.P15416828852499650423` is in `Seq.B000.C047`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A343863 has offset 0).
+The programs for A343863, the canonical program `A343863.P15416828852499650423` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A343863 has offset 0).
 
 The definition of A343863 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -6240,7 +6180,7 @@ The definition of A343863 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `col(n)^(row(n)-col(n))*T(n-1,k-1)+1` with `a(0)=1`
 
-The canonical program, it is in `Seq.B000.C047`.
+The canonical program, it is in `Seq.B000.C048`.
 -/
 
 namespace A343863
@@ -6787,21 +6727,6 @@ end
 
 end A343873.P9761485147790214380
 
-/-! ## A343873.P4619817266140222091
-
-`A054923(n)-val(A372287(2*(n+2)), 5)`
--/
-
-namespace A343873.P4619817266140222091
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A054923 n - (SequenceMachineLib.valuation (A372287 (2 * (n + 2))).toNat 5 : ℤ)
-
-end
-
-end A343873.P4619817266140222091
-
 /-! ## A343873.P4366218768639355001
 
 `A054923(n)-A178798(A080934(n))`
@@ -6883,21 +6808,6 @@ end
 
 end A343874.P4266092050905905848
 
-/-! ## A343874.P14402993129237912808
-
-`A347552(A335461(n+1))`
--/
-
-namespace A343874.P14402993129237912808
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A347552 (A335461 (n + 1)).toNat
-
-end
-
-end A343874.P14402993129237912808
-
 /-! ## A343874.P6095206984016230815
 
 `A105150(A266493(n+2))`
@@ -6912,6 +6822,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A343874.P6095206984016230815
+
+/-! ## A343874.P1591443704302877769
+
+`A167439(A266632(n+2))`
+-/
+
+namespace A343874.P1591443704302877769
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A167439 (A266632 (n + 2)).toNat
+
+end
+
+end A343874.P1591443704302877769
 
 /-!
 # A343875: Array read by antidiagonals: T(n,k) is the number of n X n nonnegative integer matrices with sum of elements equal to k, up to rotations and reflections.
@@ -6978,6 +6903,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A343875.P2539115764372525856
+
+/-! ## A343875.P924744121260001834
+
+`A245574(A266632(n+2))`
+-/
+
+namespace A343875.P924744121260001834
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A245574 (A266632 (n + 2)).toNat
+
+end
+
+end A343875.P924744121260001834
 
 /-!
 # A343876: a(n) = n * Sum_{d|n} d^mu(d).
@@ -8126,7 +8066,7 @@ end A343882.P13326497428938724297
 /-!
 # A343884: Expansion of e.g.f. exp( x/(1-x)^2 ) / (1-x)^2.
 
-The programs for A343884, the canonical program `A343884.P18195044028567549185` is in `Seq.B000.C047`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A343884 has offset 0).
+The programs for A343884, the canonical program `A343884.P18195044028567549185` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A343884 has offset 0).
 
 The definition of A343884 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -8135,7 +8075,7 @@ The definition of A343884 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `n!*∑{#}[n, C(n+#+1, n-#)/#!]`
 
-The canonical program, it is in `Seq.B000.C047`.
+The canonical program, it is in `Seq.B000.C048`.
 -/
 
 namespace A343884
@@ -8250,7 +8190,7 @@ end A343884
 /-!
 # A343885: a(n) = a(n-1) - a(n-2) + a(n-3) + a(n-4), with a(1) = a(2) = a(3) = a(4) = 1.
 
-The programs for A343885, the canonical program `A343885.P887640869059184422` is in `Seq.B000.C047`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A343885 has offset 1).
+The programs for A343885, the canonical program `A343885.P887640869059184422` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A343885 has offset 1).
 
 The definition of A343885 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `a(n-1)-a(n-2)+a(n-3)+a(n-4)` (program `A343885.P887640869059184422`, by `A343885.P887640869059184422.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -8259,7 +8199,7 @@ The definition of A343885 is `verified`: the Lean definition is proven equivalen
 
 `a(n-1)-a(n-2)+a(n-3)+a(n-4)` with `a(0)=1, a(1)=1, a(2)=1, a(3)=1`
 
-The canonical program, it is in `Seq.B000.C047`.
+The canonical program, it is in `Seq.B000.C048`.
 -/
 
 namespace A343885
@@ -8451,6 +8391,21 @@ end
 
 end A343887.P1628829596052386060
 
+/-! ## A343887.P14451953354241379415
+
+`A327051(A253914(n+1))`
+-/
+
+namespace A343887.P14451953354241379415
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A327051 (A253914 (n + 1)).toNat
+
+end
+
+end A343887.P14451953354241379415
+
 /-!
 # A343888: Smallest positive integer such that the decimal representations of a(n) and of a(n)+9n (both without leading zeros) are permutations of each other.
 
@@ -8517,20 +8472,20 @@ end
 
 end A343888.P8601357048070508738
 
-/-! ## A343888.P11871758262682509385
+/-! ## A343888.P11625742251703090491
 
-`A239217(A239138(n+2))+10`
+`A171904(A056525(A171901(n+1)))+n+1`
 -/
 
-namespace A343888.P11871758262682509385
+namespace A343888.P11625742251703090491
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A239217 (A239138 (n + 2)).toNat + 10
+  A171904 (A056525 (A171901 (n + 1)).toNat).toNat + (n + 1 : ℤ)
 
 end
 
-end A343888.P11871758262682509385
+end A343888.P11625742251703090491
 
 /-!
 # A343889: Integer k of the pairs (k, m) ordered by m with 1 < k < m such that k has the same prime divisors as m, and, k+1 has the same prime divisors as m+1.
@@ -8628,7 +8583,7 @@ end A343889.P5953307755958847968
 /-!
 # A343890: Coefficient triangle of generalized Laguerre polynomials n!*L(n,n+1,x) (rising powers of x).
 
-The programs for A343890, the canonical program `A343890.P2883393544285969652` is in `Seq.B000.C047`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A343890 has offset 0).
+The programs for A343890, the canonical program `A343890.P2883393544285969652` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A343890 has offset 0).
 
 The definition of A343890 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -8637,7 +8592,7 @@ The definition of A343890 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(-1)^col(n)*row(n)!*C(2*row(n)+1, row(n)-col(n))/col(n)!`
 
-The canonical program, it is in `Seq.B000.C047`.
+The canonical program, it is in `Seq.B000.C048`.
 -/
 
 namespace A343890
@@ -8998,7 +8953,7 @@ end A343895.P422655492997842945
 /-!
 # A343896: a(n) = Sum_{k=0..n} (-1)^(n-k) * k! * binomial(n,k) * binomial(2*n+1,k).
 
-The programs for A343896, the canonical program `A343896.P9004107595756724286` is in `Seq.B000.C047`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A343896 has offset 0).
+The programs for A343896, the canonical program `A343896.P9004107595756724286` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A343896 has offset 0).
 
 The definition of A343896 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A343896.anchor (n : ℕ) : (A343896 n : ℚ) = ∑ k ∈ Finset.range (n + 1), (-1 : ℚ) ^ ((n : ℤ) - (k : ℤ) : ℤ) * (Nat.factorial k : ℚ) * (Nat.choose n k : ℚ) * (Nat.choose (2 * n + 1) k : ℚ)` in `Proof.A343.A343896`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -9007,7 +8962,7 @@ The definition of A343896 is `verified`: an anchor theorem with a hand-written p
 
 `∑{#}[n, (-1)^(n-#)*#!*C(n, #)*C(2*n+1, #)]`
 
-The canonical program, it is in `Seq.B000.C047`.
+The canonical program, it is in `Seq.B000.C048`.
 -/
 
 namespace A343896
@@ -9047,7 +9002,7 @@ end A343896
 /-!
 # A343898: a(n) = Sum_{k=0..n} (k!)^3 * binomial(n,k).
 
-The programs for A343898, the canonical program `A343898.P15866903213874732875` is in `Seq.B000.C047`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A343898 has offset 0).
+The programs for A343898, the canonical program `A343898.P15866903213874732875` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A343898 has offset 0).
 
 The definition of A343898 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `∑{#}[n, #!^3*C(n, #)]` (program `A343898.P15866903213874732875`, by `A343898.P15866903213874732875.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -9056,7 +9011,7 @@ The definition of A343898 is `verified`: the Lean definition is proven equivalen
 
 `∑{#}[n, #!^3*C(n, #)]`
 
-The canonical program, it is in `Seq.B000.C047`.
+The canonical program, it is in `Seq.B000.C048`.
 -/
 
 namespace A343898
@@ -9074,7 +9029,7 @@ end A343898
 /-!
 # A343899: a(n) = Sum_{k=0..n} (k!)^k * binomial(n,k).
 
-The programs for A343899, the canonical program `A343899.P13985663077001397150` is in `Seq.B000.C047`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A343899 has offset 0).
+The programs for A343899, the canonical program `A343899.P13985663077001397150` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A343899 has offset 0).
 
 The definition of A343899 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `∑{#}[n, #!^#*C(n, #)]` (program `A343899.P13985663077001397150`, by `A343899.P13985663077001397150.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -9083,7 +9038,7 @@ The definition of A343899 is `verified`: the Lean definition is proven equivalen
 
 `∑{#}[n, #!^#*C(n, #)]`
 
-The canonical program, it is in `Seq.B000.C047`.
+The canonical program, it is in `Seq.B000.C048`.
 -/
 
 namespace A343899

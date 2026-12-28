@@ -1,0 +1,20 @@
+{
+  "description": "Numbers m such that two different pairs (a, b) with tau(a) = 3 and tau(b) = m give the same ratio a/b.",
+  "id": "A403412",
+  "mentions": [
+    "A000005",
+    "A001221",
+    "A001248",
+    "A005563",
+    "A117741"
+  ],
+  "tags": [
+    "easy",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 66,
+    "source": "joeis"
+  }
+}

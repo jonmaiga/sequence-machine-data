@@ -1,0 +1,16 @@
+{
+  "description": "Minimum number of colors needed to color the edges of the complete graph K_n so that every copy of K_4 contains edges of at least 5 distinct colors.",
+  "id": "A403799",
+  "mentions": [],
+  "tags": [
+    "formulas",
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 4,
+    "size": 12,
+    "source": "oeis-entry"
+  }
+}

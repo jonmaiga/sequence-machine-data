@@ -1,0 +1,18 @@
+{
+  "description": "Numbers k such that there are oblong numbers (A002378) with 2k digits such that the digits are concatenations of two consecutive numbers.",
+  "id": "A402898",
+  "mentions": [
+    "A002378",
+    "A400935",
+    "A402899"
+  ],
+  "tags": [
+    "base",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 62,
+    "source": "oeis-bfile"
+  }
+}

@@ -1,7 +1,13 @@
 {
-  "description": "Primes with maximal digit 6.",
+  "description": "Primes with maximum digit = 6.",
   "id": "A106096",
-  "mentions": [],
+  "mentions": [
+    "A036960",
+    "A106100",
+    "A106122",
+    "A106123",
+    "A284291"
+  ],
   "tags": [
     "base",
     "easy",

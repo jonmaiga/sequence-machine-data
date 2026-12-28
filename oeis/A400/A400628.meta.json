@@ -1,0 +1,17 @@
+{
+  "description": "Maximum number of edges in a simple graph on n vertices containing no C_5, no K_{2,3}, and no butterfly graph (two triangles sharing exactly one vertex) as a subgraph.",
+  "id": "A400628",
+  "mentions": [
+    "A400627"
+  ],
+  "tags": [
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 31,
+    "source": "oeis-entry"
+  }
+}

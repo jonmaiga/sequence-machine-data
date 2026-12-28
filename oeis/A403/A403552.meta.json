@@ -1,0 +1,24 @@
+{
+  "description": "Expansion of (Sum_{k>=0} binomial(2*k,k)^4 * x^k)^(1/4).",
+  "id": "A403552",
+  "mentions": [
+    "A002894",
+    "A002897",
+    "A089624",
+    "A127776",
+    "A186284",
+    "A186420",
+    "A403475",
+    "A403551"
+  ],
+  "tags": [
+    "formulas",
+    "nonn",
+    "unreviewed"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 16,
+    "source": "joeis"
+  }
+}

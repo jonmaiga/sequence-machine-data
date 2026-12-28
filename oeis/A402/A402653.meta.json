@@ -1,0 +1,21 @@
+{
+  "description": "Numbers that have two different factorizations into the same number of factors > 1 with the same sum.",
+  "id": "A402653",
+  "mentions": [
+    "A000005",
+    "A001055",
+    "A001221",
+    "A001222",
+    "A254836",
+    "A402652",
+    "A402655"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 51,
+    "source": "joeis"
+  }
+}

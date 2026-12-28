@@ -32,7 +32,6 @@ import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
-import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C036
@@ -42,12 +41,14 @@ import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
+import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C049
+import Seq.B000.C050
 import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
@@ -114,7 +115,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -349,6 +349,29 @@ def P7745777057821884496.Spec : Prop :=
 
 end A053200
 
+/-! ## A053200.P10870508995797019476
+
+`ceil(A134060(n)/3)%A028310(A003056(n))`
+-/
+
+namespace A053200.P10870508995797019476
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod ⌈(A134060 n : ℚ) / 3⌉ (A028310 (A003056 n).toNat)
+
+end
+
+end A053200.P10870508995797019476
+
+namespace A053200
+
+/-- `ceil(A134060(n)/3)%A028310(A003056(n))` -/
+def P10870508995797019476.Spec : Prop :=
+  ∀ n, P10870508995797019476.a n = A053200 n
+
+end A053200
+
 /-! ## A053200.P11060991750232245771
 
 `ceil(A135087(n)/4)%A028310(A003056(n))`
@@ -510,29 +533,6 @@ def P6837154777040181479.Spec : Prop :=
 
 end A053200
 
-/-! ## A053200.P10870508995797019476
-
-`ceil(A134060(n)/3)%A028310(A003056(n))`
--/
-
-namespace A053200.P10870508995797019476
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌈(A134060 n : ℚ) / 3⌉ (A028310 (A003056 n).toNat)
-
-end
-
-end A053200.P10870508995797019476
-
-namespace A053200
-
-/-- `ceil(A134060(n)/3)%A028310(A003056(n))` -/
-def P10870508995797019476.Spec : Prop :=
-  ∀ n, P10870508995797019476.a n = A053200 n
-
-end A053200
-
 /-! ## A053200.P6730587538893174450
 
 `A103306(n)%A003056(1+n)`
@@ -666,6 +666,29 @@ The programs for A053202, the canonical program `A053202.P1784300704206056415` i
 The definition of A053202 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 9720 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A053202.P9722549222683024345
+
+`A144394(n+4)%A350361(n+1)`
+-/
+
+namespace A053202.P9722549222683024345
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A144394 (n + 4)) (A350361 (n + 1))
+
+end
+
+end A053202.P9722549222683024345
+
+namespace A053202
+
+/-- `A144394(n+4)%A350361(n+1)` -/
+def P9722549222683024345.Spec : Prop :=
+  ∀ n, P9722549222683024345.a n = A053202 (n + 4)
+
+end A053202
+
 /-! ## A053202.P1784300704206056415
 
 `A053201(2*A133196(1+n)+n)`
@@ -734,29 +757,6 @@ namespace A053202
 /-- `A053200(lt[3, A244372(n+1)])` -/
 def P6570494128659852021.Spec : Prop :=
   ∀ n, P6570494128659852021.a n = A053202 (n + 4)
-
-end A053202
-
-/-! ## A053202.P9722549222683024345
-
-`A144394(n+4)%A350361(n+1)`
--/
-
-namespace A053202.P9722549222683024345
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A144394 (n + 4)) (A350361 (n + 1))
-
-end
-
-end A053202.P9722549222683024345
-
-namespace A053202
-
-/-- `A144394(n+4)%A350361(n+1)` -/
-def P9722549222683024345.Spec : Prop :=
-  ∀ n, P9722549222683024345.a n = A053202 (n + 4)
 
 end A053202
 
@@ -1720,6 +1720,32 @@ def P1546841367208614493.Spec : Prop :=
 
 end A053208
 
+/-! ## A053208.P11546641055272705207
+
+`A358125(∑[n+1]+n)`
+-/
+
+namespace A053208.P11546641055272705207
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A358125 (∑ j ∈ Finset.range (n + 1), f1 j + n)
+
+end
+
+end A053208.P11546641055272705207
+
+namespace A053208
+
+/-- `A358125(∑[n+1]+n)` -/
+def P11546641055272705207.Spec : Prop :=
+  ∀ n, P11546641055272705207.a n = A053208 n
+
+end A053208
+
 /-!
 # A053209: Row sums of A051598.
 
@@ -2178,6 +2204,32 @@ def P13900022718128142211.Spec : Prop :=
 /-- Found by the tactic `window7_closers_references`. -/
 theorem P13900022718128142211.correct : P13900022718128142211.Spec := by
   sequence_tactic Tactics.window7_closers_references [A053209] [A053209.P13900022718128142211.a, A053209.P17662316802954712760.a] [A046698, A046698.P7385547556069971027.a, A048491, A048491.P7822580525472508904.a]
+
+end A053209
+
+/-! ## A053209.P6222377365241738305
+
+`∑[A129523((n+1)²)]`
+-/
+
+namespace A053209.P6222377365241738305
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A129523 ((n + 1) ^ 2)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A053209.P6222377365241738305
+
+namespace A053209
+
+/-- `∑[A129523((n+1)²)]` -/
+def P6222377365241738305.Spec : Prop :=
+  ∀ n, P6222377365241738305.a n = A053209 n
 
 end A053209
 
@@ -4303,6 +4355,29 @@ namespace A053219
 /-- `A062111(n)+2^(row(n)-col(n))` -/
 def P1163193855390214692.Spec : Prop :=
   ∀ n, P1163193855390214692.a n = (A053219 (n + 1) : ℚ)
+
+end A053219
+
+/-! ## A053219.P2142239862671801419
+
+`A091264(n)+A047858(n)`
+-/
+
+namespace A053219.P2142239862671801419
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A091264 n + A047858 n
+
+end
+
+end A053219.P2142239862671801419
+
+namespace A053219
+
+/-- `A091264(n)+A047858(n)` -/
+def P2142239862671801419.Spec : Prop :=
+  ∀ n, P2142239862671801419.a n = A053219 (n + 1)
 
 end A053219
 
@@ -9163,29 +9238,6 @@ def P14585566098540106488.Spec : Prop :=
 
 end A053231
 
-/-! ## A053231.P2697782901346826102
-
-`A049376(gcd(A330437(n+2), A356237(3*n+5)))`
--/
-
-namespace A053231.P2697782901346826102
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A049376 (Int.gcd (A330437 (n + 2)) (A356237 (3 * n + 5)))
-
-end
-
-end A053231.P2697782901346826102
-
-namespace A053231
-
-/-- `A049376(gcd(A330437(n+2), A356237(3*n+5)))` -/
-def P2697782901346826102.Spec : Prop :=
-  ∀ n, P2697782901346826102.a n = A053231 (n + 1)
-
-end A053231
-
 /-! ## A053231.P14481273953738211860
 
 `gcd(2-char[∑[n]], A179387(n+1))²`
@@ -9240,6 +9292,29 @@ namespace A053231
 /-- `gcd(2-char[xor(n, 2*n)], A274733(n+1))²` -/
 def P6456033644356548318.Spec : Prop :=
   ∀ n, (P6456033644356548318.a n : ℤ) = A053231 (n + 1)
+
+end A053231
+
+/-! ## A053231.P12818823295863290917
+
+`A104686(A115154(n))`
+-/
+
+namespace A053231.P12818823295863290917
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A104686 (A115154 n).toNat
+
+end
+
+end A053231.P12818823295863290917
+
+namespace A053231
+
+/-- `A104686(A115154(n))` -/
+def P12818823295863290917.Spec : Prop :=
+  ∀ n, P12818823295863290917.a n = A053231 (n + 1)
 
 end A053231
 
@@ -13369,20 +13444,20 @@ end
 
 end A053259.P12880100831432682031
 
-/-! ## A053259.P9685942582851073676
+/-! ## A053259.P11239427596861630944
 
-`A064852(gcd(A000120(n+3), A331706(n)))`
+`A169675(A049738(n))`
 -/
 
-namespace A053259.P9685942582851073676
+namespace A053259.P11239427596861630944
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A064852 (Int.gcd (A000120 (n + 3)) (A331706 n))
+  A169675 (A049738 n).toNat
 
 end
 
-end A053259.P9685942582851073676
+end A053259.P11239427596861630944
 
 /-!
 # A053260: Coefficients of the '5th-order' mock theta function psi_0(q).
@@ -13420,39 +13495,6 @@ end
 
 end A053260.P6798185238704643758
 
-/-! ## A053260.P4618023457285020688
-
-`A097795(∑[A034258(n+1)]+10)`
--/
-
-namespace A053260.P4618023457285020688
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A034258 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A097795 (∑ j ∈ Finset.range (n + 1), f1 j + 10).toNat
-
-end
-
-end A053260.P4618023457285020688
-
-/-! ## A053260.P653312730108629963
-
-`A097795(A101881(n)+7)`
--/
-
-namespace A053260.P653312730108629963
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A097795 (A101881 n + 7).toNat
-
-end
-
-end A053260.P653312730108629963
-
 /-! ## A053260.P938575402109959851
 
 `A008676(lt[A003114(n), A195161(n)])`
@@ -13473,6 +13515,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A053260.P938575402109959851
+
+/-! ## A053260.P2225035309656172583
+
+`A196942(A358667(n+1))`
+-/
+
+namespace A053260.P2225035309656172583
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A196942 (A358667 (n + 1)).toNat
+
+end
+
+end A053260.P2225035309656172583
 
 /-!
 # A053261: Coefficients of the '5th-order' mock theta function psi_1(q).
@@ -14765,27 +14822,6 @@ end
 end A053270.P18374572851108989144
 
 /-!
-# A053271: Coefficients of the '6th-order' mock theta function sigma(q).
-
-The programs for A053271, there is no canonical definition to state claims against.
--/
-
-/-! ## A053271.P7108226845235167267
-
-`ceil(A056830(n)/A208810(n+1))`
--/
-
-namespace A053271.P7108226845235167267
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈(A056830 n : ℚ) / (A208810 (n + 1) : ℚ)⌉
-
-end
-
-end A053271.P7108226845235167267
-
-/-!
 # A053274: Coefficients of the '6th-order' mock theta function gamma(q).
 
 The programs for A053274, there is no canonical definition to state claims against.
@@ -14975,30 +15011,6 @@ end
 end A053277.P4333485597829536718
 
 /-!
-# A053278: A '7th-order' mock theta function.
-
-The programs for A053278, there is no canonical definition to state claims against.
--/
-
-/-! ## A053278.P9399592508874367660
-
-`∑[A340998(A151705(n)-A011686(n))]`
--/
-
-namespace A053278.P9399592508874367660
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A340998 ((A151705 n - A011686 n).toNat + 140)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A053278.P9399592508874367660
-
-/-!
 # A053279: A '7th-order' mock theta function.
 
 The programs for A053279, there is no canonical definition to state claims against.
@@ -15024,21 +15036,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A053279.P17302311315354879963
-
-/-! ## A053279.P547964551228647751
-
-`A110654(A139631(n)%A155173(3*n+2))`
--/
-
-namespace A053279.P547964551228647751
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A110654 (Int.tmod (A139631 n) (A155173 (3 * n + 2))).toNat
-
-end
-
-end A053279.P547964551228647751
 
 /-! ## A053279.P14876227750760403646
 
@@ -15069,6 +15066,36 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A053279.P10353315476309786024
+
+/-! ## A053279.P3628838922694476395
+
+`A005090(A145027(n+1))`
+-/
+
+namespace A053279.P3628838922694476395
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A005090 (A145027 (n + 1)).toNat
+
+end
+
+end A053279.P3628838922694476395
+
+/-! ## A053279.P18394960442641979178
+
+`A353414(A343977(n+1))`
+-/
+
+namespace A053279.P18394960442641979178
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A353414 (A343977 (n + 1)).toNat
+
+end
+
+end A053279.P18394960442641979178
 
 /-!
 # A053280: A '7th-order' mock theta function.
@@ -15279,21 +15306,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A053283.P14220424169895077370
-
-/-! ## A053283.P12618713815026480084
-
-`A262045(2^n)-A007814(n+3)`
--/
-
-namespace A053283.P12618713815026480084
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A262045 (2 ^ n) - A007814 (n + 3)
-
-end
-
-end A053283.P12618713815026480084
 
 /-!
 # A053284: Coefficients of the '10th-order' mock theta function chi(q).

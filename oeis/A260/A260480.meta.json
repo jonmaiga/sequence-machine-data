@@ -1,8 +1,7 @@
 {
-  "description": "Positions of 0 in the infinite palindromic word at A260455.",
+  "description": "Positions of 1 in the infinite palindromic word at A260455.",
   "id": "A260480",
   "mentions": [
-    "A240455",
     "A260390",
     "A260455",
     "A260479"

@@ -44,6 +44,9 @@ Every sequence has a page that explains its code, e.g. [A000217 in Lean](https:/
 Contributions go in `Proof/` and `Tactics/`, see [`CONTRIBUTING.md`](../CONTRIBUTING.md). Everything else is overwritten
 at every release.
 
+`Proof/`, `Tactics/` and `SequenceMachineLib/` are under Apache 2.0, the rest is under CC BY-SA 4.0, see
+[License](../README.md#license).
+
 ## Build
 
 With [elan](https://github.com/leanprover/elan) installed:

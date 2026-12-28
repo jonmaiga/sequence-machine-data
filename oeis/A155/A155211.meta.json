@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that n^4+(n+1)^4 is a prime.",
+  "description": "Numbers k such that k^4 + (k+1)^4 is prime.",
   "id": "A155211",
   "mentions": [
     "A153504",

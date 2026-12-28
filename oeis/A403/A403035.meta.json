@@ -1,0 +1,22 @@
+{
+  "description": "Numbers k >= 2 such that the convex hull of the points (x,y) with 1 <= x,y <= k-1 and x*y == 1 (mod k) has more than 2*(tau(k-1) - 1) vertices, where tau = A000005.",
+  "id": "A403035",
+  "mentions": [
+    "A000005",
+    "A319410",
+    "A403029",
+    "A403030",
+    "A403031",
+    "A403032",
+    "A403033",
+    "A403034"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 61,
+    "source": "joeis"
+  }
+}

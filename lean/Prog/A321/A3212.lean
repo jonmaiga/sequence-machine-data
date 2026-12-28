@@ -23,6 +23,7 @@ import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
+import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
@@ -30,14 +31,15 @@ import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
+import Seq.B000.C032
 import Seq.B000.C034
-import Seq.B000.C036
+import Seq.B000.C035
 import Seq.B000.C037
-import Seq.B000.C039
+import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C045
 import Seq.B000.C046
-import Seq.B000.C049
+import Seq.B000.C050
 import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
@@ -50,12 +52,12 @@ import Seq.B001.C008
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
+import Seq.B001.C013
 import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C003
-import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B002.C006
 import Seq.B002.C007
@@ -71,6 +73,7 @@ import Seq.B005.C002
 import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
+import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
@@ -98,7 +101,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C024
+import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -861,21 +864,6 @@ end
 
 end A321208.P6607645000319071139
 
-/-! ## A321208.P14203742310068642764
-
-`A088980(A321048(n+2))`
--/
-
-namespace A321208.P14203742310068642764
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A088980 (A321048 (n + 2)).toNat
-
-end
-
-end A321208.P14203742310068642764
-
 /-!
 # A321211: Let S be the sequence of integer sets defined by these rules: S(1) = {1}, and for any n > 1, S(n) = {n} U S(pi(n)) U S(n - pi(n)) (where X U Y denotes the union of the sets X and Y and pi is the prime counting function); a(n) = the number of elements of S(n).
 
@@ -1602,7 +1590,7 @@ end A321213.P10980381366055454444
 /-!
 # A321214: a(n) = ((2 + sqrt(5))^p + (2 - sqrt(5))^p - 2^(p+1))/p where p = prime(n).
 
-The programs for A321214, the canonical program `A321214.P15948427911145872196` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A321214 has offset 1).
+The programs for A321214, the canonical program `A321214.P15948427911145872196` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A321214 has offset 1).
 
 The definition of A321214 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1657,7 +1645,7 @@ end A321214
 
 `((2+sqrt(5))^A000040(n+1)+(2-sqrt(5))^A000040(n+1)-2^(A000040(n+1)+1))/A000040(n+1)`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A321214
@@ -2306,7 +2294,7 @@ end A321221.P17880876215425152873
 /-!
 # A321222: a(n) = Sum_{d|n} mu(d)*d^n.
 
-The programs for A321222, the canonical program `A321222.P3125412610723867688` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A321222 has offset 1).
+The programs for A321222, the canonical program `A321222.P3125412610723867688` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A321222 has offset 1).
 
 The definition of A321222 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `∑{d}[n+1, A008683(#)*#^(n+1)]` (program `A321222.P3125412610723867688`, by `A321222.P3125412610723867688.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -2315,7 +2303,7 @@ The definition of A321222 is `verified`: the Lean definition is proven equivalen
 
 `∑{d}[n+1, A008683(#)*#^(n+1)]`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A321222
@@ -2660,6 +2648,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A321229.P12508761633180113017
+
+/-! ## A321229.P15231098593736032915
+
+`A357504(A006452(n))`
+-/
+
+namespace A321229.P15231098593736032915
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A357504 (A006452 n).toNat
+
+end
+
+end A321229.P15231098593736032915
 
 /-!
 # A321230: Number of set partitions of [n^2] into n n-element subsets having the same sum.
@@ -3532,7 +3535,7 @@ end A321234
 /-!
 # A321236: a(n) = Sum_{d|n} mu(d)^2*d^n.
 
-The programs for A321236, the canonical program `A321236.P16064771929679065257` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A321236 has offset 1).
+The programs for A321236, the canonical program `A321236.P16064771929679065257` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A321236 has offset 1).
 
 The definition of A321236 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `∑{d}[n+1, A008683(#)²*#^(n+1)]` (program `A321236.P16064771929679065257`, by `A321236.P16064771929679065257.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -3541,7 +3544,7 @@ The definition of A321236 is `verified`: the Lean definition is proven equivalen
 
 `∑{d}[n+1, A008683(#)²*#^(n+1)]`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A321236
@@ -4744,21 +4747,6 @@ end
 
 end A321252.P2246394097797112117
 
-/-! ## A321252.P8291798347255955031
-
-`A317492(A185725(3*n+5))%A363719(n+1)`
--/
-
-namespace A321252.P8291798347255955031
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A317492 (A185725 (3 * n + 5)).toNat) (A363719 (n + 1))
-
-end
-
-end A321252.P8291798347255955031
-
 /-! ## A321252.P7255334413491144433
 
 `A205745(25*A254750(n+1))`
@@ -4788,6 +4776,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A321252.P7665167371932794760
+
+/-! ## A321252.P2947440077317099102
+
+`A007814(A136920(n+2))`
+-/
+
+namespace A321252.P2947440077317099102
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007814 (A136920 (n + 2)).toNat
+
+end
+
+end A321252.P2947440077317099102
 
 /-!
 # A321253: Number of non-isomorphic strict connected weight-n multiset partitions with multiset density -1.
@@ -6467,20 +6470,20 @@ end A321279.P11759685124480493771
 The programs for A321282, there is no canonical definition to state claims against.
 -/
 
-/-! ## A321282.P2365441849339112100
+/-! ## A321282.P8628617081091944142
 
-`A174302(n*(1-n)²)`
+`A320438(A026789(n))`
 -/
 
-namespace A321282.P2365441849339112100
+namespace A321282.P8628617081091944142
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A174302 ((n : ℤ) * (1 - (n : ℤ)) ^ 2).toNat
+  A320438 (A026789 n).toNat
 
 end
 
-end A321282.P2365441849339112100
+end A321282.P8628617081091944142
 
 /-!
 # A321283: Number of non-isomorphic multiset partitions of weight n in which the part sizes are relatively prime.
@@ -6630,33 +6633,6 @@ end
 end A321289.P9597254492696933668
 
 /-!
-# A321290: Smallest positive number for which the 3rd power cannot be written as sum of 3rd powers of any subset of previous terms.
-
-The programs for A321290, there is no canonical definition to state claims against.
--/
-
-/-! ## A321290.P15536375963342817454
-
-`eq[A025428(A299759(2*(n+1))), A214015(n)]`
--/
-
-namespace A321290.P15536375963342817454
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A025428 (A299759 (2 * (n + 1))).toNat
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A214015 n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
-
-end
-
-end A321290.P15536375963342817454
-
-/-!
 # A321291: Smallest positive number for which the 4th power cannot be written as sum of 4th powers of any subset of previous terms.
 
 The programs for A321291, there is no canonical definition to state claims against.
@@ -6772,27 +6748,6 @@ end A321291.P1113558378902350901
 
 The programs for A321292, there is no canonical definition to state claims against.
 -/
-
-/-! ## A321292.P11262442437501949303
-
-`lt[A115323(A115323(n)), A076784(2*(n+1))]`
--/
-
-namespace A321292.P11262442437501949303
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A115323 (A115323 n).toNat
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A076784 (2 * (n + 1))
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
-
-end
-
-end A321292.P11262442437501949303
 
 /-! ## A321292.P6009331742445519777
 

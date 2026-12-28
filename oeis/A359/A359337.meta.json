@@ -1,5 +1,5 @@
 {
-  "description": "Irregular triangle read by rows: the n-th row gives the exponents of the powers of x corresponding to the maximal coefficient of the product x^2*(x^2 + x^3)*(x^2 + x^3 + x^5)*...*(x^2 + x^3 + x^5 + ... + x^prime(n)).",
+  "description": "Irregular triangle read by rows: the n-th row gives the exponents of the powers of x corresponding to the maximum coefficient of the product x^2*(x^2 + x^3)*(x^2 + x^3 + x^5)*...*(x^2 + x^3 + x^5 + ... + x^prime(n)).",
   "id": "A359337",
   "mentions": [
     "A000040",

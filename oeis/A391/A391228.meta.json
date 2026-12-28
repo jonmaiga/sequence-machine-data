@@ -45,11 +45,12 @@
     "A391233"
   ],
   "tags": [
+    "formulas",
     "nonn"
   ],
   "terms": {
     "offset": 1,
     "size": 59,
-    "source": "oeis-entry"
+    "source": "joeis"
   }
 }

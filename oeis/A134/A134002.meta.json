@@ -1,7 +1,8 @@
 {
-  "description": "Positive integers n such that n(n+5)=a(a+5)+b(b+5) is solvable in positive integers.",
+  "description": "Positive integers k such that k*(k+5) = a*(a+5)+b*(b+5) is solvable in positive integers.",
   "id": "A134002",
   "mentions": [
+    "A000005",
     "A012132",
     "A027861",
     "A134003"

@@ -8,9 +8,10 @@ import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C007
 import Seq.B000.C022
-import Seq.B000.C028
-import Seq.B000.C038
+import Seq.B000.C023
+import Seq.B000.C029
 import Seq.B000.C039
+import Seq.B000.C040
 import Seq.B001.C001
 import Seq.B001.C010
 import Seq.Opaque.C001
@@ -6170,7 +6171,7 @@ theorem P8330213316256738660.correct : P8330213316256738660.Spec := by
 end A028033
 
 /-!
-# A028034: Expansion of 1/((1-3x)(1-4x)(1-6x)(1-9x)).
+# A028034: Expansion of g.f. 1/((1-3*x)*(1-4*x)*(1-6*x)*(1-9*x)).
 
 The programs for A028034, the canonical program `A028034.P2548755882178282930` is in `Seq.B000.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A028034 has offset 0).
 

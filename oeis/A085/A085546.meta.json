@@ -1,16 +1,20 @@
 {
-  "description": "Starting term of the smallest n-chain of numbers whose squares are permutations of the same digits.",
+  "description": "Smallest positive integer k such that there are exactly n squares that are anagrams of k^2 (no leading zeros, including k^2 itself).",
   "id": "A085546",
   "mentions": [
-    "A045879"
+    "A045879",
+    "A166596",
+    "A166921",
+    "A337245",
+    "A403304"
   ],
   "tags": [
     "base",
     "nonn"
   ],
   "terms": {
-    "offset": 2,
-    "size": 41,
+    "offset": 1,
+    "size": 42,
     "source": "oeis-bfile"
   }
 }

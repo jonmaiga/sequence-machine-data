@@ -1,5 +1,5 @@
 {
-  "description": "Number of ways the maximal number of domicules can be placed on an n X n square.",
+  "description": "Number of ways the maximum number of domicules can be placed on an n X n square.",
   "id": "A243510",
   "mentions": [
     "A239273",

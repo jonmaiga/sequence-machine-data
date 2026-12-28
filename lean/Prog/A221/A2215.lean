@@ -13,23 +13,24 @@ import Seq.B000.C012
 import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C017
-import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
+import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C026
-import Seq.B000.C028
+import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B000.C030
+import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C036
+import Seq.B000.C037
 import Seq.B000.C039
-import Seq.B000.C040
 import Seq.B000.C041
-import Seq.B000.C042
+import Seq.B000.C043
 import Seq.B000.C045
+import Seq.B000.C046
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
@@ -65,7 +66,6 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -1666,21 +1666,6 @@ end
 
 end A221524.P103120179033530959
 
-/-! ## A221524.P10638687145793836973
-
-`A162427(A252754(n+1))%A203717(n+1)`
--/
-
-namespace A221524.P10638687145793836973
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A162427 (A252754 (n + 1)).toNat) (A203717 (n + 1))
-
-end
-
-end A221524.P10638687145793836973
-
 /-!
 # A221525: Number of 0..n arrays of length 5 with each element differing from at least one neighbor by 2 or more.
 
@@ -1965,21 +1950,6 @@ end
 
 end A221528.P10653302847283601837
 
-/-! ## A221528.P14333620905884468752
-
-`A005843(A220525(n)+A220525(n))`
--/
-
-namespace A221528.P14333620905884468752
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005843 (A220525 n + A220525 n).toNat
-
-end
-
-end A221528.P14333620905884468752
-
 /-! ## A221528.P15950390141577909632
 
 `A008574(A220525(n))-A000007(n)`
@@ -2025,20 +1995,20 @@ end
 
 end A221528.P6350743968229408777
 
-/-! ## A221528.P12090175267076003450
+/-! ## A221528.P14333620905884468752
 
-`A008574(A220525(n))-A029433(A000120(n))`
+`A005843(A220525(n)+A220525(n))`
 -/
 
-namespace A221528.P12090175267076003450
+namespace A221528.P14333620905884468752
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008574 (A220525 n).toNat - A029433 (A000120 n).toNat
+  A005843 (A220525 n + A220525 n).toNat
 
 end
 
-end A221528.P12090175267076003450
+end A221528.P14333620905884468752
 
 /-!
 # A221529: Triangle read by rows: T(n,k) = A000203(k)*A000041(n-k), 1 <= k <= n.
@@ -4182,6 +4152,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A221559.P9912401798341889453
+
+/-! ## A221559.P3190776135090247979
+
+`A221561(A351374(n+1))`
+-/
+
+namespace A221559.P3190776135090247979
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A221561 (A351374 (n + 1)).toNat
+
+end
+
+end A221559.P3190776135090247979
 
 /-!
 # A221560: Consecutive values produced by the C++ ranlux48_base random number generator with the default seed (19780503).

@@ -1,0 +1,17 @@
+{
+  "description": "Irregular triangle read by rows: row n lists, in increasing order, the numbers of the binary generating rules with memory n that produce a de Bruijn sequence of order n from every initial condition.",
+  "id": "A401011",
+  "mentions": [
+    "A001969",
+    "A016031"
+  ],
+  "tags": [
+    "nonn",
+    "tabf"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 34,
+    "source": "oeis-bfile"
+  }
+}

@@ -5,13 +5,12 @@
     "A012264"
   ],
   "tags": [
-    "easy",
     "nice",
     "nonn"
   ],
   "terms": {
     "offset": 0,
-    "size": 63,
+    "size": 75,
     "source": "oeis-bfile"
   }
 }

@@ -1,7 +1,10 @@
 {
   "description": "Triangle of coefficients of Euler polynomials 2^n*E_n(x) (exponents in decreasing order).",
   "id": "A004175",
-  "mentions": [],
+  "mentions": [
+    "A004174",
+    "A099932"
+  ],
   "tags": [
     "easy",
     "nice",

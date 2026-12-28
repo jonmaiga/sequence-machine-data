@@ -18,11 +18,12 @@ import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C025
+import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C030
 import Seq.B000.C034
+import Seq.B000.C035
 import Seq.B000.C037
 import Seq.B000.C039
 import Seq.B000.C040
@@ -32,10 +33,12 @@ import Seq.B000.C048
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
+import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C005
 import Seq.B001.C008
 import Seq.B001.C009
+import Seq.B001.C010
 import Seq.B002.C001
 import Seq.B002.C003
 import Seq.B002.C005
@@ -59,7 +62,6 @@ import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
-import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
@@ -338,20 +340,20 @@ end A119003.P12068125668880299277
 The programs for A119004, there is no canonical definition to state claims against.
 -/
 
-/-! ## A119004.P11693574806893727988
+/-! ## A119004.P9271169134424809956
 
-`A128718(A123467(n+1))`
+`A154367(a(n-1))` with `a(0)=1, a(1)=1, a(2)=1`
 -/
 
-namespace A119004.P11693574806893727988
+namespace A119004.P9271169134424809956
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A128718 (A123467 (n + 1)).toNat
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1, 1] fun n a =>
+  A154367 (a (n - 1)).toNat
 
 end
 
-end A119004.P11693574806893727988
+end A119004.P9271169134424809956
 
 /-!
 # A119005: Number of n X n real symmetric (+1,-1)-matrices having maximal determinant (=A119003(n)).

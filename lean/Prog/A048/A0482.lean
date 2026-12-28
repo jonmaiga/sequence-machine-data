@@ -16,10 +16,12 @@ import Seq.B000.C012
 import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C018
+import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C023
 import Seq.B000.C024
+import Seq.B000.C025
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
@@ -27,9 +29,8 @@ import Seq.B000.C031
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
-import Seq.B000.C039
 import Seq.B000.C040
-import Seq.B000.C042
+import Seq.B000.C041
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C046
@@ -37,6 +38,7 @@ import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
+import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C011
 import Seq.B001.C012
@@ -57,6 +59,7 @@ import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B005.C000
+import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B007.C000
@@ -86,6 +89,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
 import Tactics.Generated.window7_closers_references
@@ -2615,21 +2619,6 @@ end
 
 end A048220.P1581438284805422658
 
-/-! ## A048220.P14916563799345019078
-
-`A368216(A242706(n+1))`
--/
-
-namespace A048220.P14916563799345019078
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A368216 (A242706 (n + 1)).toNat
-
-end
-
-end A048220.P14916563799345019078
-
 /-! ## A048220.P2628195430508769630
 
 `A347981(A308267(n+1))`
@@ -2659,6 +2648,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A048220.P6192572758648123811
+
+/-! ## A048220.P1329853517149963188
+
+`A389616(A285639(n+1))`
+-/
+
+namespace A048220.P1329853517149963188
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A389616 (A285639 (n + 1)).toNat
+
+end
+
+end A048220.P1329853517149963188
 
 /-!
 # A048221: a(n)=T(2n-1,n), array T given by A048212.
@@ -4109,21 +4113,6 @@ end
 
 end A048232.P15329106657113614250
 
-/-! ## A048232.P7977520238400919979
-
-`A124767(A004006(3*n+1))+A079944(n+4)`
--/
-
-namespace A048232.P7977520238400919979
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A124767 (A004006 (3 * n + 1)).toNat + A079944 (n + 4)
-
-end
-
-end A048232.P7977520238400919979
-
 /-!
 # A048233: a(n)=least m such that column m of T contains n, array T given by A048225.
 
@@ -5565,6 +5554,36 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A048249.P13930157726419769223
+
+/-! ## A048249.P3707858078332122137
+
+`A319841(2^(n+1))`
+-/
+
+namespace A048249.P3707858078332122137
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A319841 (2 ^ (n + 1))
+
+end
+
+end A048249.P3707858078332122137
+
+/-! ## A048249.P3086719550663617548
+
+`A319907(2^(n+1))+n`
+-/
+
+namespace A048249.P3086719550663617548
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A319907 (2 ^ (n + 1)) + (n : ℤ)
+
+end
+
+end A048249.P3086719550663617548
 
 /-!
 # A048250: Sum of the squarefree divisors of n.
@@ -9867,21 +9886,6 @@ end A048283.P6213241524829285891
 The programs for A048284, there is no canonical definition to state claims against.
 -/
 
-/-! ## A048284.P11131221612588968040
-
-`A089229(n+1)-A358372(A290744(n+1))`
--/
-
-namespace A048284.P11131221612588968040
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A089229 (n + 1) - A358372 (A290744 (n + 1)).toNat
-
-end
-
-end A048284.P11131221612588968040
-
 /-! ## A048284.P3322319009334704935
 
 `A307206(n+1)-A000035(A107113(n))`
@@ -10106,6 +10110,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A048288.P15451921936729386537
+
+/-! ## A048288.P12164679738135293196
+
+`A113177(A110757(n+1))`
+-/
+
+namespace A048288.P12164679738135293196
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A113177 (A110757 (n + 1)).toNat
+
+end
+
+end A048288.P12164679738135293196
 
 /-! ## A048288.P14626998477366883916
 

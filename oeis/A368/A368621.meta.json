@@ -1,5 +1,5 @@
 {
-  "description": "a(n) is the n-digit denominator of the fraction h/k with h and k coprime positive integers at which abs(h/k-e) is minimal.",
+  "description": "a(n) is the n-digit denominator of the fraction h/k with h and k coprime positive integers at which abs(h/k-e) is minimum.",
   "id": "A368621",
   "mentions": [
     "A001113",

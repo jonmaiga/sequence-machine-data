@@ -1,0 +1,22 @@
+{
+  "description": "Numbers k such that 28 * d * k - 1 and 28 * d * k + 1 are twin primes for d = 1, 2, 4, 7, and 14, the aliquot divisors of 28.",
+  "id": "A403201",
+  "mentions": [
+    "A000396",
+    "A001097",
+    "A002997",
+    "A006972",
+    "A018254",
+    "A067199",
+    "A290811",
+    "A403198"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 20,
+    "source": "oeis-bfile"
+  }
+}

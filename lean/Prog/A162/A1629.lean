@@ -24,7 +24,6 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
@@ -40,6 +39,7 @@ import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
+import Seq.B000.C044
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -49,7 +49,8 @@ import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
-import Seq.B001.C011
+import Seq.B001.C010
+import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C001
@@ -73,6 +74,7 @@ import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
+import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B007.C000
@@ -118,30 +120,6 @@ import Tactics.unfold_references
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
-
-/-!
-# A162900: a(1)=1. For n >= 2, a(n) is the smallest integer > a(n-1) such that gcd(n, a(n)) = p^k, where p is a prime, k >= 1.
-
-The programs for A162900, there is no canonical definition to state claims against.
--/
-
-/-! ## A162900.P18364273225812873737
-
-`record[A076984(n+1)*A353741(n)]`
--/
-
-namespace A162900.P18364273225812873737
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A076984 (n + 1) * A353741 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A162900.P18364273225812873737
 
 /-!
 # A162902: An increasing sequence of alternatingly squarefree and nonsquarefree numbers.
@@ -1465,21 +1443,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A162908.P10534891624318934537
-
-/-! ## A162908.P9094446900012828507
-
-`A124762(A000048(n))+A000005(n+3)`
--/
-
-namespace A162908.P9094446900012828507
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A124762 (A000048 n).toNat + A000005 (n + 3)
-
-end
-
-end A162908.P9094446900012828507
 
 /-! ## A162908.P1910207098129189318
 
@@ -3822,21 +3785,6 @@ end
 
 end A162925.P3219611502015309581
 
-/-! ## A162925.P7318186884160165712
-
-`A003947(n)-A341980(A018007(n))`
--/
-
-namespace A162925.P7318186884160165712
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003947 n - A341980 ((A018007 n).toNat + 78)
-
-end
-
-end A162925.P7318186884160165712
-
 /-!
 # A162926: Numerators of fractions converging to square root 3 satisfying: a(n)=1/a(n-1)+1/a(n-2)+ 1/a(n-3) or denominators of reciprocal satisfying: a(n)=1/(a(n-1)+ a(n-2)+ a(n-3)) with a(1,2,3)= 1.
 
@@ -5441,6 +5389,29 @@ def P5263059734426489869.Spec : Prop :=
 
 end A162939
 
+/-! ## A162939.P15522275931921201374
+
+`A328203(A075643(n+2))`
+-/
+
+namespace A162939.P15522275931921201374
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A328203 (A075643 (n + 2)).toNat
+
+end
+
+end A162939.P15522275931921201374
+
+namespace A162939
+
+/-- `A328203(A075643(n+2))` -/
+def P15522275931921201374.Spec : Prop :=
+  ∀ n, P15522275931921201374.a n = A162939 (n + 1)
+
+end A162939
+
 /-! ## A162939.P10899840932966318001
 
 `A026143(A006005(n+1))`
@@ -5553,29 +5524,6 @@ namespace A162939
 /-- `A134172(A072055(n+1))` -/
 def P1184635022880147838.Spec : Prop :=
   ∀ n, P1184635022880147838.a n = A162939 (n + 1)
-
-end A162939
-
-/-! ## A162939.P1346545684574754307
-
-`A131739(A100484(n+1))`
--/
-
-namespace A162939.P1346545684574754307
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A131739 (A100484 (n + 1)).toNat
-
-end
-
-end A162939.P1346545684574754307
-
-namespace A162939
-
-/-- `A131739(A100484(n+1))` -/
-def P1346545684574754307.Spec : Prop :=
-  ∀ n, P1346545684574754307.a n = A162939 (n + 1)
 
 end A162939
 
@@ -8729,6 +8677,33 @@ theorem P2623708500756833112.correct : P2623708500756833112.Spec := by
 
 end A162959
 
+/-! ## A162959.P8374872722521546334
+
+`A259593(n+1)-A237250(n+2)`
+-/
+
+namespace A162959.P8374872722521546334
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A259593 (n + 1) - A237250 (n + 2)
+
+end
+
+end A162959.P8374872722521546334
+
+namespace A162959
+
+/-- `A259593(n+1)-A237250(n+2)` -/
+def P8374872722521546334.Spec : Prop :=
+  ∀ n, P8374872722521546334.a n = A162959 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P8374872722521546334.correct : P8374872722521546334.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A162959] [A162959.P8374872722521546334.a, A162959.P11587294834534836958.a] [A237250, A237250.P5058989911834232645.a, A259593, A259593.P18165950714788455209.a]
+
+end A162959
+
 /-!
 # A162960: Number of reduced words of length n in Coxeter group on 9 generators S_i with relations (S_i)^2 = (S_i S_j)^4 = I.
 
@@ -8818,21 +8793,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A162961.P17888110824554639232
-
-/-! ## A162961.P10145746494635808558
-
-`A344005(n+1)+A333381(A297108(n+1))`
--/
-
-namespace A162961.P10145746494635808558
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A344005 (n + 1) + A333381 (A297108 (n + 1)).toNat
-
-end
-
-end A162961.P10145746494635808558
 
 /-!
 # A162963: a(n) = 5*a(n-2) for n > 2; a(1) = 2, a(2) = 5.

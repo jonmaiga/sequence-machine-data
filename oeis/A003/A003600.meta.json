@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of pieces obtained by slicing a torus (or a bagel) with n cuts: (n^3 + 3*n^2 + 8*n)/6 (n > 0).",
+  "description": "Maximum number of pieces obtained by slicing a torus (or a bagel) with n cuts: (n^3 + 3*n^2 + 8*n)/6 (n > 0).",
   "id": "A003600",
   "mentions": [
     "A000124",

@@ -13,8 +13,10 @@ import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
+import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
+import Seq.B000.C016
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
@@ -26,6 +28,7 @@ import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
+import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C035
@@ -66,6 +69,7 @@ import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B007.C000
+import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B009.C000
 import Seq.B010.C000
@@ -90,8 +94,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
-import Seq.Opaque.C024
+import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -210,27 +213,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A026101.P12678916982242524838
-
-/-! ## A026101.P10821188107986539075
-
-`∑[A325368(∑[A261131(2*(n+2))])]`
--/
-
-namespace A026101.P10821188107986539075
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A261131 (2 * (n + 2))
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A325368 (∑ j ∈ Finset.range (n + 1), f2 j).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A026101.P10821188107986539075
 
 /-!
 # A026102: a(n) = T(2n-1,n), where T is the array in A026098.
@@ -2937,21 +2919,6 @@ end
 
 end A026120.P15690626352128940299
 
-/-! ## A026120.P2455678547454037335
-
-`A108746(A055645(n)+floor(acot(n))-1)`
--/
-
-namespace A026120.P2455678547454037335
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A108746 (A055645 n + (⌊SequenceMachineLib.acot (n : ℝ)⌋ - 1)).toNat
-
-end
-
-end A026120.P2455678547454037335
-
 /-!
 # A026121: a(n) = 3^n*(3^n-1)/2.
 
@@ -5046,21 +5013,6 @@ end A026132
 
 The programs for A026133, there is no canonical definition to state claims against.
 -/
-
-/-! ## A026133.P15099967314717696128
-
-`A026162(n)-A307598(A081123(n))`
--/
-
-namespace A026133.P15099967314717696128
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A026162 n - A307598 (A081123 n).toNat
-
-end
-
-end A026133.P15099967314717696128
 
 /-! ## A026133.P7945769601543973464
 

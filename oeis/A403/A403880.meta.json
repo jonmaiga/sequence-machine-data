@@ -1,0 +1,20 @@
+{
+  "description": "Expansion of G(x^2)*G(x^3), where G(x) = Product_{k>=0} 1/((1 - x^(5*k+1))*(1 - x^(5*k+4))) is the Rogers-Ramanujan function.",
+  "id": "A403880",
+  "mentions": [
+    "A001622",
+    "A003105",
+    "A003106",
+    "A003114",
+    "A403881"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 64,
+    "source": "oeis-bfile"
+  }
+}

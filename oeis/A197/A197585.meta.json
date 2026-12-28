@@ -1,5 +1,5 @@
 {
-  "description": "Decimal expansion of least x > 0 having cos(2*Pi*x) = cos(x)^2.",
+  "description": "Decimal expansion of least x > 0 having sin(2*Pi*x) = sin(x)^2.",
   "id": "A197585",
   "mentions": [
     "A197133",

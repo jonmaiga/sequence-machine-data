@@ -1,0 +1,21 @@
+{
+  "description": "Expansion of Product_{k>=1} (1 - x^k)^22 * E_4(x).",
+  "id": "A403453",
+  "mentions": [
+    "A004009",
+    "A010828",
+    "A403428",
+    "A403443",
+    "A403446"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "sign"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 27,
+    "source": "oeis-bfile"
+  }
+}

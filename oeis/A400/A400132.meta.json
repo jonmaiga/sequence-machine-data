@@ -4,6 +4,7 @@
   "mentions": [
     "A000040",
     "A000290",
+    "A006880",
     "A007504",
     "A264858"
   ],
@@ -13,7 +14,7 @@
   ],
   "terms": {
     "offset": 1,
-    "size": 7,
+    "size": 8,
     "source": "oeis-entry"
   }
 }

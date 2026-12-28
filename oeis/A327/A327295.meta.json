@@ -1,5 +1,5 @@
 {
-  "description": "Numbers k such that e(k) > 1 and k == e(k) (mod lambda(k)), where e(k) = A051903(k) is the maximal exponent in prime factorization of k.",
+  "description": "Numbers k such that e(k) > 1 and k == e(k) (mod lambda(k)), where e(k) = A051903(k) is the maximum exponent in the prime factorization of k.",
   "id": "A327295",
   "mentions": [
     "A000010",

@@ -29,17 +29,17 @@ import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C036
-import Seq.B000.C037
 import Seq.B000.C038
+import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
-import Seq.B000.C044
+import Seq.B000.C043
+import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
-import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C006
 import Seq.B001.C007
@@ -54,7 +54,9 @@ import Seq.B002.C006
 import Seq.B003.C000
 import Seq.B003.C002
 import Seq.B003.C003
+import Seq.B003.C004
 import Seq.B004.C001
+import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B006.C002
 import Seq.B007.C000
@@ -67,7 +69,6 @@ import Seq.Opaque.C001
 import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
-import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
@@ -84,7 +85,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers_references
@@ -4506,24 +4506,6 @@ end A126579.P10151215633634683490
 The programs for A126580, there is no canonical definition to state claims against.
 -/
 
-/-! ## A126580.P2327380389088719621
-
-`∏[A098382(lcm(n, a(n-1)))]` with `a(0)=1`
--/
-
-namespace A126580.P2327380389088719621
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.rec [1] fun n f1 =>
-  A098382 (Int.lcm (n : ℤ) (f1 (n - 1)))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∏ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A126580.P2327380389088719621
-
 /-! ## A126580.P3459197337384060558
 
 `A145890(A108122(n))`
@@ -5648,27 +5630,23 @@ end
 
 end A126589.P6545617427669031312
 
-/-! ## A126589.P3842135347576580515
+/-! ## A126589.P6871209374369926845
 
-`∩[A337534(n+1), A360247(n+1)]`
+`filter[A175251(n+1), A075802(#)]`
 -/
 
-namespace A126589.P3842135347576580515
+namespace A126589.P6871209374369926845
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A337534 (n + 1)
+  A175251 (n + 1)
 
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A360247 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => A075802 (f1 j).toNat = 1) n)
 
 end
 
-end A126589.P3842135347576580515
+end A126589.P6871209374369926845
 
 /-!
 # A126590: Multiples of 3 or 5 but not both.
@@ -6244,26 +6222,26 @@ def P166784194087611632.Spec : Prop :=
 
 end A126594
 
-/-! ## A126594.P18029853472705065787
+/-! ## A126594.P2417491082127947516
 
-`A363895(n+2)-A014707(A185237(n))`
+`A363943(A064988(n+2))`
 -/
 
-namespace A126594.P18029853472705065787
+namespace A126594.P2417491082127947516
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A363895 (n + 2) - A014707 (A185237 n).toNat
+  A363943 (A064988 (n + 2)).toNat
 
 end
 
-end A126594.P18029853472705065787
+end A126594.P2417491082127947516
 
 namespace A126594
 
-/-- `A363895(n+2)-A014707(A185237(n))` -/
-def P18029853472705065787.Spec : Prop :=
-  ∀ n, P18029853472705065787.a n = A126594 (n + 2)
+/-- `A363943(A064988(n+2))` -/
+def P2417491082127947516.Spec : Prop :=
+  ∀ n, P2417491082127947516.a n = A126594 (n + 2)
 
 end A126594
 

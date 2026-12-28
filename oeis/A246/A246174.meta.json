@@ -1,5 +1,5 @@
 {
-  "description": "Triangle read by rows: T(n,k) is the number of vertex pairs at distance k of the Lucas cube Lambda(n) (1<=k<=n).",
+  "description": "Triangle read by rows: T(n,k) is the number of vertex pairs at distance k of the Lucas cube Lambda(n) (1<=k<=2*floor(n/2), n>=2).",
   "id": "A246174",
   "mentions": [
     "A099920",
@@ -14,6 +14,6 @@
   "terms": {
     "offset": 2,
     "size": 60,
-    "source": "oeis-entry"
+    "source": "joeis"
   }
 }

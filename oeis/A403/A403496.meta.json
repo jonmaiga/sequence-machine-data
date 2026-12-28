@@ -1,0 +1,20 @@
+{
+  "description": "Number of strongly connected digraphs on n labeled nodes in which every node has in-degree at most 3.",
+  "id": "A403496",
+  "mentions": [
+    "A000125",
+    "A000142",
+    "A003030",
+    "A403295",
+    "A403495"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 14,
+    "source": "oeis-bfile"
+  }
+}

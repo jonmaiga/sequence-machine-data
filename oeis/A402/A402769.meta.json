@@ -1,0 +1,25 @@
+{
+  "description": "Powerful numbers that are not products of primorials.",
+  "id": "A402769",
+  "mentions": [
+    "A001694",
+    "A002110",
+    "A025487",
+    "A061742",
+    "A062739",
+    "A082695",
+    "A181800",
+    "A244623",
+    "A369361"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 51,
+    "source": "oeis-bfile"
+  }
+}

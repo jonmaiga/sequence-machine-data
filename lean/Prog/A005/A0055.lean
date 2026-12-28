@@ -12,7 +12,7 @@ import Seq.B000.C008
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
-import Seq.B000.C013
+import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
@@ -23,7 +23,6 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
@@ -42,11 +41,12 @@ import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
+import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C048
-import Seq.B000.C051
 import Seq.B000.C052
+import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -60,7 +60,7 @@ import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
-import Seq.B001.C013
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -99,6 +99,7 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
+import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -2917,7 +2918,7 @@ def P12081994608070743400.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P12081994608070743400.correct : P12081994608070743400.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A005522] [A005522.P12081994608070743400.f1, A005522.P12081994608070743400.a, A005522.P10018832916922347540.a] [A000045, A000045.P11838749114346432762.a, A032908, A032908.P15819255478356776617.a]
+  sequence_tactic Tactics.keepers_merged_references [A005522] [A005522.P12081994608070743400.f1, A005522.P12081994608070743400.a, A005522.P10018832916922347540.a] [A000045, A000045.P1633355882836688186.a, A032908, A032908.P15819255478356776617.a]
 
 end A005522
 
@@ -3122,7 +3123,7 @@ def P17576309120782581239.Spec : Prop :=
 end A005524
 
 /-!
-# A005525: Maximal number of rational points on a curve of genus 2 over GF(q), where q = A246655(n) is the n-th prime power > 1.
+# A005525: Maximum number of rational points on a curve of genus 2 over GF(q), where q = A246655(n) is the n-th prime power > 1.
 
 The programs for A005525, there is no canonical definition to state claims against.
 -/
@@ -5992,6 +5993,29 @@ def P14559916793505875270.Spec : Prop :=
 
 end A005559
 
+/-! ## A005559.P9722061105097600154
+
+`A145596(A000982(n+1))`
+-/
+
+namespace A005559.P9722061105097600154
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A145596 (A000982 (n + 1)).toNat
+
+end
+
+end A005559.P9722061105097600154
+
+namespace A005559
+
+/-- `A145596(A000982(n+1))` -/
+def P9722061105097600154.Spec : Prop :=
+  ∀ n, P9722061105097600154.a n = A005559 (n + 1)
+
+end A005559
+
 /-! ## A005559.P1707874390509587253
 
 `A052174(1+∑[1+n])`
@@ -6101,6 +6125,21 @@ end A005559
 
 The programs for A005560, there is no canonical definition to state claims against.
 -/
+
+/-! ## A005560.P3414040535930528923
+
+`A145597(A061925(n+1))`
+-/
+
+namespace A005560.P3414040535930528923
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A145597 (A061925 (n + 1)).toNat
+
+end
+
+end A005560.P3414040535930528923
 
 /-! ## A005560.P11766372133204830024
 
@@ -10090,21 +10129,6 @@ end
 
 end A005575.P13893868118558018493
 
-/-! ## A005575.P9285665221811176909
-
-`A259095(2*(n+1)²)`
--/
-
-namespace A005575.P9285665221811176909
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A259095 (2 * (n + 1) ^ 2)
-
-end
-
-end A005575.P9285665221811176909
-
 /-! ## A005575.P6253732462709477618
 
 `A000785(n+2)-A259096(n+2)`
@@ -10119,6 +10143,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A005575.P6253732462709477618
+
+/-! ## A005575.P9285665221811176909
+
+`A259095(2*(n+1)²)`
+-/
+
+namespace A005575.P9285665221811176909
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A259095 (2 * (n + 1) ^ 2)
+
+end
+
+end A005575.P9285665221811176909
 
 /-! ## A005575.P15629820695125794732
 

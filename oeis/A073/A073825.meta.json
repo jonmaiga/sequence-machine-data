@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that Sum_{k=1..n} k^k is prime.",
+  "description": "Numbers k such that Sum_{j=1..n} j^j is prime.",
   "id": "A073825",
   "mentions": [
     "A001923",

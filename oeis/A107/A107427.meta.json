@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of simple triangular regions that can be formed by drawing n line segments in the Euclidean plane.",
+  "description": "Maximum number of simple triangular regions that can be formed by drawing n line segments in the Euclidean plane.",
   "id": "A107427",
   "mentions": [
     "A000124"

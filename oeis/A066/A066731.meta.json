@@ -2,7 +2,8 @@
   "description": "f-triperfect numbers, where f(n) = sigma(n) and f-triperfect numbers are defined similarly to f-perfect numbers in A066218.",
   "id": "A066731",
   "mentions": [
-    "A066218"
+    "A066218",
+    "A221219"
   ],
   "tags": [
     "nonn"

@@ -2502,21 +2502,6 @@ end A041791.P10836745166952951207
 The programs for A041793, there is no canonical definition to state claims against.
 -/
 
-/-! ## A041793.P6888553047928778655
-
-`A325620(A019362(n+1))`
--/
-
-namespace A041793.P6888553047928778655
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A325620 (A019362 (n + 1)).toNat
-
-end
-
-end A041793.P6888553047928778655
-
 /-! ## A041793.P3841443516273918260
 
 `A138234(record[Δ[A054540(n)]])`

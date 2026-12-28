@@ -14,12 +14,13 @@
     "A325875"
   ],
   "tags": [
+    "formulas",
     "more",
     "nonn"
   ],
   "terms": {
     "offset": 0,
-    "size": 11,
+    "size": 16,
     "source": "oeis-entry"
   }
 }

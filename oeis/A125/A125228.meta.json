@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of squares of side 1 in a disk of radius n.",
+  "description": "Maximum number of squares of side 1 in a disk of radius n.",
   "id": "A125228",
   "mentions": [
     "A001182",

@@ -28,6 +28,7 @@ import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C038
 import Seq.B000.C040
+import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C049
@@ -42,7 +43,7 @@ import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C010
 import Seq.B001.C011
-import Seq.B001.C012
+import Seq.B001.C013
 import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
@@ -70,6 +71,7 @@ import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
+import Seq.B008.C001
 import Seq.B009.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
@@ -92,7 +94,7 @@ import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
-import Seq.Opaque.C021
+import Seq.Opaque.C022
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
@@ -1710,32 +1712,20 @@ end
 
 end A283020.P1975750709848689090
 
-/-!
-# A283022: Numbers k such that the number of primes of the form k - x is not equal to the number of primes of the form k + y where x, y are divisors of k.
+/-! ## A283020.P8971709905696112883
 
-The programs for A283022, there is no canonical definition to state claims against.
+`A134269(A256525(n+1))`
 -/
 
-/-! ## A283022.P11716059786007051994
-
-`eq[A135895(A318361(2*n+3)), A329313(n)]`
--/
-
-namespace A283022.P11716059786007051994
+namespace A283020.P8971709905696112883
 noncomputable section
 
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A135895 (A318361 (2 * n + 3)).toNat
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A329313 n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A134269 (A256525 (n + 1)).toNat
 
 end
 
-end A283022.P11716059786007051994
+end A283020.P8971709905696112883
 
 /-!
 # A283023: Expansion of f(-x, -x^5)^2 / (f(x^2, x^10) * f(x^6, x^18)) in powers of x where f(, ) is Ramanujan's general theta function.
@@ -3800,6 +3790,43 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A283052.P8520461720046293084
+
+/-! ## A283052.P9874646096087533795
+
+`∩[A368812(n+1), A402837(n+1)]`
+-/
+
+namespace A283052.P9874646096087533795
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A368812 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A402837 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A283052.P9874646096087533795
+
+/-! ## A283052.P18057893548429644186
+
+`A109680(A377138(n+1))`
+-/
+
+namespace A283052.P18057893548429644186
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A109680 (A377138 (n + 1)).toNat
+
+end
+
+end A283052.P18057893548429644186
 
 /-! ## A283052.P13819023784620269104
 

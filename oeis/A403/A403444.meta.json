@@ -1,0 +1,21 @@
+{
+  "description": "Expansion of Product_{k>=1} (1 - x^k)^10 * E_6(x).",
+  "id": "A403444",
+  "mentions": [
+    "A010818",
+    "A010828",
+    "A013973",
+    "A403427",
+    "A403445"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "sign"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 27,
+    "source": "oeis-bfile"
+  }
+}

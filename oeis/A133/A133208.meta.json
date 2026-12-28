@@ -1,7 +1,10 @@
 {
   "description": "a(n) is the smallest number k such that k^n has the same digits as some other n-th power without leading zeros.",
   "id": "A133208",
-  "mentions": [],
+  "mentions": [
+    "A085546",
+    "A403304"
+  ],
   "tags": [
     "base",
     "nonn"

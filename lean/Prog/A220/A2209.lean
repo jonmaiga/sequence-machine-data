@@ -14,27 +14,27 @@ import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C015
+import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C023
-import Seq.B000.C025
+import Seq.B000.C024
 import Seq.B000.C026
+import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
-import Seq.B000.C033
-import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
-import Seq.B000.C040
-import Seq.B000.C042
+import Seq.B000.C041
+import Seq.B000.C043
 import Seq.B000.C046
 import Seq.B000.C047
-import Seq.B000.C048
+import Seq.B000.C049
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
@@ -51,7 +51,7 @@ import Seq.B002.C002
 import Seq.B002.C003
 import Seq.B002.C005
 import Seq.B002.C006
-import Seq.B002.C007
+import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
@@ -86,6 +86,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -1205,36 +1206,6 @@ end
 
 end A220907.P13899658572884453128
 
-/-! ## A220907.P15933599849914366844
-
-`A182724(n+1)-A215513(n+1)`
--/
-
-namespace A220907.P15933599849914366844
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A182724 (n + 1) - A215513 (n + 1)
-
-end
-
-end A220907.P15933599849914366844
-
-/-! ## A220907.P17806157539194567575
-
-`A162329(n+1)-A268191(n+1)`
--/
-
-namespace A220907.P17806157539194567575
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A162329 (n + 1) - A268191 (n + 1)
-
-end
-
-end A220907.P17806157539194567575
-
 /-! ## A220907.P12510629230123648082
 
 `A194552(n+1)-A195820(n+1)`
@@ -1249,6 +1220,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A220907.P12510629230123648082
+
+/-! ## A220907.P15933599849914366844
+
+`A182724(n+1)-A215513(n+1)`
+-/
+
+namespace A220907.P15933599849914366844
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A182724 (n + 1) - A215513 (n + 1)
+
+end
+
+end A220907.P15933599849914366844
 
 /-! ## A220907.P1504462411077084141
 
@@ -1294,6 +1280,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A220907.P4991081218810044819
+
+/-! ## A220907.P17806157539194567575
+
+`A162329(n+1)-A268191(n+1)`
+-/
+
+namespace A220907.P17806157539194567575
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A162329 (n + 1) - A268191 (n + 1)
+
+end
+
+end A220907.P17806157539194567575
 
 /-! ## A220907.P6863441522826952075
 
@@ -1406,6 +1407,21 @@ end
 
 end A220908.P17320406001593003691
 
+/-! ## A220908.P12037506616452829196
+
+`2*(A194552(n+1)-A195820(n+1))`
+-/
+
+namespace A220908.P12037506616452829196
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  2 * (A194552 (n + 1) - A195820 (n + 1))
+
+end
+
+end A220908.P12037506616452829196
+
 /-! ## A220908.P2252381448867316081
 
 `A220907(n+1)+A220907(1+n)`
@@ -1450,21 +1466,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A220908.P6672084273328196749
-
-/-! ## A220908.P12037506616452829196
-
-`2*(A194552(n+1)-A195820(n+1))`
--/
-
-namespace A220908.P12037506616452829196
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  2 * (A194552 (n + 1) - A195820 (n + 1))
-
-end
-
-end A220908.P12037506616452829196
 
 /-!
 # A220909: The second crank moment function M_2(n).
@@ -4114,6 +4115,21 @@ end
 
 end A220945.P9614581498855066536
 
+/-! ## A220945.P4380333707978368386
+
+`A079978(A125221(n+1))`
+-/
+
+namespace A220945.P4380333707978368386
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A079978 (A125221 (n + 1)).toNat
+
+end
+
+end A220945.P4380333707978368386
+
 /-!
 # A220946: Expansion of (1+2*x+2*x^2-x^3)/((1-x)*(1+x)*(1-3x^2)).
 
@@ -4693,21 +4709,6 @@ end
 
 end A220951.P12603835765209263382
 
-/-! ## A220951.P18205770587418394721
-
-`A087821(A163685(n+1))`
--/
-
-namespace A220951.P18205770587418394721
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A087821 (A163685 (n + 1)).toNat
-
-end
-
-end A220951.P18205770587418394721
-
 /-!
 # A220952: A twisted enumeration of the nonnegative integers.
 
@@ -5044,21 +5045,6 @@ end
 
 end A220962.P4737232747445918161
 
-/-! ## A220962.P10437573399979724920
-
-`A162298(A083920(n))%A027465(n)`
--/
-
-namespace A220962.P10437573399979724920
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A162298 (A083920 n).toNat) (A027465 n)
-
-end
-
-end A220962.P10437573399979724920
-
 /-! ## A220962.P103261390682612355
 
 `char[A007401(1+n)]*A162298(A083920(n))`
@@ -5078,35 +5064,50 @@ end
 
 end A220962.P103261390682612355
 
-/-! ## A220962.P951531448622176196
+/-! ## A220962.P5504185588719665654
 
-`A162298(n+1-A183110(n+1))%A027465(n)`
+`A013596(A217654(n))`
 -/
 
-namespace A220962.P951531448622176196
+namespace A220962.P5504185588719665654
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A162298 ((n + 1 : ℤ) - A183110 (n + 1)).toNat) (A027465 n)
+  A013596 (A217654 n).toNat
 
 end
 
-end A220962.P951531448622176196
+end A220962.P5504185588719665654
 
-/-! ## A220962.P2730898093622831051
+/-! ## A220962.P14052088980395113449
 
-`(A162298(A083920(n))+A000007(n))%A193845(n)`
+`A160114(A103524(n+2))`
 -/
 
-namespace A220962.P2730898093622831051
+namespace A220962.P14052088980395113449
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A162298 (A083920 n).toNat + A000007 n) (A193845 n)
+  A160114 (A103524 (n + 2)).toNat
 
 end
 
-end A220962.P2730898093622831051
+end A220962.P14052088980395113449
+
+/-! ## A220962.P5665178114802566890
+
+`A014256(A298643(n+3))`
+-/
+
+namespace A220962.P5665178114802566890
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A014256 (A298643 (n + 3)).toNat
+
+end
+
+end A220962.P5665178114802566890
 
 /-!
 # A220963: Faulhaber's triangle: triangle of denominators of coefficients of power-sum polynomials.
@@ -5345,21 +5346,6 @@ end
 
 end A220967.P5294972627193429799
 
-/-! ## A220967.P10716704631979886427
-
-`A172305(A022168(n))^A109004(n)`
--/
-
-namespace A220967.P10716704631979886427
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A172305 (A022168 n).toNat : ℚ) ^ (A109004 n : ℤ)
-
-end
-
-end A220967.P10716704631979886427
-
 /-! ## A220967.P7093746189240493324
 
 `A221590(n+1)-A184963(A172349(n))`
@@ -5404,6 +5390,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A220967.P17645178305335037040
+
+/-! ## A220967.P9778296512285507251
+
+`A221590(A381225(n))`
+-/
+
+namespace A220967.P9778296512285507251
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A221590 (A381225 n).toNat
+
+end
+
+end A220967.P9778296512285507251
 
 /-!
 # A220968: Positions in A030229 where odd terms occur.

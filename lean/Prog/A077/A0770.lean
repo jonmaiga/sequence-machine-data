@@ -23,7 +23,9 @@ import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
+import Seq.B000.C023
 import Seq.B000.C024
+import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
@@ -34,16 +36,13 @@ import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C036
-import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
-import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
-import Seq.B000.C048
 import Seq.B000.C049
 import Seq.B000.C050
 import Seq.B001.C000
@@ -435,21 +434,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A077003.P2104830468154597165
-
-/-! ## A077003.P12083630607720494615
-
-`or(A035053(n), A107017(A064731(n+1)))`
--/
-
-namespace A077003.P12083630607720494615
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (A035053 n) (A107017 (A064731 (n + 1)).toNat)
-
-end
-
-end A077003.P12083630607720494615
 
 /-!
 # A077005: Smallest k such that prime(n) divides k*prime(n-1) + 1, n > 1.
@@ -5775,6 +5759,21 @@ end
 
 end A077029.P10037243547598215027
 
+/-! ## A077029.P14283781036260316970
+
+`A354907(A376923(n))`
+-/
+
+namespace A077029.P14283781036260316970
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A354907 (A376923 n).toNat
+
+end
+
+end A077029.P14283781036260316970
+
 /-! ## A077029.P16666590084038335538
 
 `A290054(n)-A010815(A335219(3*n+1))`
@@ -6595,26 +6594,26 @@ end
 
 end A077040.P14332186903134298556
 
-/-! ## A077040.P7574088446419857183
+/-! ## A077040.P14974892926889222376
 
-`eq[A016413(n), A240491(n)]`
+`eq[A308479(n+1), A321452(n)]`
 -/
 
-namespace A077040.P7574088446419857183
+namespace A077040.P14974892926889222376
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A016413 n
+  A308479 (n + 1)
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A240491 n
+  A321452 n
 
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   SequenceMachineLib.nth (fun j => f1 j = f2 j) n
 
 end
 
-end A077040.P7574088446419857183
+end A077040.P14974892926889222376
 
 /-!
 # A077042: Square array read by falling antidiagonals of central polynomial coefficients: largest coefficient in expansion of (1 + x + x^2 + ... + x^(n-1))^k = ((1-x^n)/(1-x))^k, i.e., the coefficient of x^floor(k*(n-1)/2) and of x^ceiling(k*(n-1)/2); also number of compositions of floor(k*(n+1)/2) into exactly k positive integers each no more than n.
@@ -8796,6 +8795,21 @@ end
 
 end A077054.P2080685284761580202
 
+/-! ## A077054.P6415329626387402291
+
+`A078592(n)+A078592(n)-A005316(n)`
+-/
+
+namespace A077054.P6415329626387402291
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A078592 n + A078592 n - A005316 n
+
+end
+
+end A077054.P6415329626387402291
+
 /-! ## A077054.P7721214157162185011
 
 `A077014(2*n)/2`
@@ -8811,20 +8825,20 @@ end
 
 end A077054.P7721214157162185011
 
-/-! ## A077054.P6415329626387402291
+/-! ## A077054.P2169735277863238825
 
-`A078592(n)+A078592(n)-A005316(n)`
+`A259974((n+1)²)`
 -/
 
-namespace A077054.P6415329626387402291
+namespace A077054.P2169735277863238825
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A078592 n + A078592 n - A005316 n
+  A259974 ((n + 1) ^ 2)
 
 end
 
-end A077054.P6415329626387402291
+end A077054.P2169735277863238825
 
 /-! ## A077054.P14427253904823424861
 
@@ -8841,23 +8855,8 @@ end
 
 end A077054.P14427253904823424861
 
-/-! ## A077054.P13505550910739312331
-
-`A076876(A004273(n))`
--/
-
-namespace A077054.P13505550910739312331
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A076876 (A004273 n).toNat
-
-end
-
-end A077054.P13505550910739312331
-
 /-!
-# A077055: Call two meanders from A005316 equivalent if they differ by a reflection in the Y axis (if n even) or by reflections in the X or Y axes (if n odd). Sequence gives number of inequivalent meanders with n crossings.
+# A077055: Number of distinct meander shapes with n crossings of a line.
 
 The programs for A077055, there is no canonical definition to state claims against.
 -/
@@ -10375,32 +10374,29 @@ def P306583935603197092.Spec : Prop :=
 
 end A077064
 
-/-! ## A077064.P8903305242546429917
+/-! ## A077064.P8042434968742710953
 
-`eq[A080400(n+1), n]`
+`filter[A281664(n+1), A008966(#)]`
 -/
 
-namespace A077064.P8903305242546429917
+namespace A077064.P8042434968742710953
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A080400 (n + 1)
+  A281664 (n + 1)
 
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j = (f2 j : ℤ)) n
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => A008966 (f1 j).toNat = 1) n)
 
 end
 
-end A077064.P8903305242546429917
+end A077064.P8042434968742710953
 
 namespace A077064
 
-/-- `eq[A080400(n+1), n]` -/
-def P8903305242546429917.Spec : Prop :=
-  ∀ n, (P8903305242546429917.a n : ℤ) = A077064 (n + 1)
+/-- `filter[A281664(n+1), A008966(#)]` -/
+def P8042434968742710953.Spec : Prop :=
+  ∀ n, P8042434968742710953.a n = A077064 (n + 1)
 
 end A077064
 
@@ -13196,20 +13192,20 @@ end A077074.P11792148210280036717
 The programs for A077075, there is no canonical definition to state claims against.
 -/
 
-/-! ## A077075.P17965295020540676966
+/-! ## A077075.P4109949965109936834
 
-`floor(log(A187006(n+1)))+2`
+`round(log2(A189860(n+1)+2))`
 -/
 
-namespace A077075.P17965295020540676966
+namespace A077075.P4109949965109936834
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊Real.log (A187006 (n + 1) : ℝ)⌋ + 2
+  SequenceMachineLib.roundAway (Real.logb 2 (A189860 (n + 1) + 2 : ℝ))
 
 end
 
-end A077075.P17965295020540676966
+end A077075.P4109949965109936834
 
 /-! ## A077075.P1582726506076677322
 
@@ -13225,21 +13221,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A077075.P1582726506076677322
-
-/-! ## A077075.P4109949965109936834
-
-`round(log2(A189860(n+1)+2))`
--/
-
-namespace A077075.P4109949965109936834
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway (Real.logb 2 (A189860 (n + 1) + 2 : ℝ))
-
-end
-
-end A077075.P4109949965109936834
 
 /-! ## A077075.P706556952912899833
 
@@ -14394,60 +14375,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A077089.P5883709680002439672
-
-/-!
-# A077090: When iteration of f(x) = phi(sigma(x) - phi(x)) is started at initial values listed here it ends up in a cycle of length greater than 1.
-
-The programs for A077090, there is no canonical definition to state claims against.
--/
-
-/-! ## A077090.P17690484862266447187
-
-`A176100(lt[A265135(n+1), A186358(2*(n+2))])`
--/
-
-namespace A077090.P17690484862266447187
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A265135 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A186358 (2 * (n + 2))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A176100 (SequenceMachineLib.nth (fun j => f1 j < f2 j) n)
-
-end
-
-end A077090.P17690484862266447187
-
-/-!
-# A077091: Composites c, such that when iteration of f(k) = phi(sigma(k)-phi(k)) is started at c it ends at a fixed point > 1.
-
-The programs for A077091, there is no canonical definition to state claims against.
--/
-
-/-! ## A077091.P6357569693037702601
-
-`lt[A382340(A035444(n)), A319916(n)]`
--/
-
-namespace A077091.P6357569693037702601
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A382340 (A035444 n).toNat
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A319916 n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
-
-end
-
-end A077091.P6357569693037702601
 
 /-!
 # A077094: Numbers k such that iterating phi(sigma(k)-phi(k)) starting from k leads to the fixed point 4.

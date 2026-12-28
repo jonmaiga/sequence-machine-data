@@ -3,6 +3,7 @@ import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
+import Seq.B000.C003
 import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
@@ -23,19 +24,19 @@ import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C026
 import Seq.B000.C027
-import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
+import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C037
-import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C044
 import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C049
 import Seq.B000.C050
 import Seq.B000.C053
@@ -43,9 +44,8 @@ import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
-import Seq.B001.C005
+import Seq.B001.C004
 import Seq.B001.C007
-import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B001.C014
@@ -71,11 +71,11 @@ import Seq.B004.C003
 import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
+import Seq.B005.C002
 import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B006.C002
-import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B008.C001
@@ -1039,6 +1039,28 @@ end A397405
 The programs for A397410, there is no canonical definition to state claims against.
 -/
 
+/-! ## A397410.P11388892118041406048
+
+`∩[A079151(n+1), A403738(n+1)]`
+-/
+
+namespace A397410.P11388892118041406048
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A079151 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A403738 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A397410.P11388892118041406048
+
 /-! ## A397410.P5656450900677735935
 
 `A235154(lt[A325406(n), A395745(n+3)])`
@@ -1563,6 +1585,29 @@ def P6376394957161914760.Spec : Prop :=
 
 end A397412
 
+/-! ## A397412.P933304698403183066
+
+`A364988((n+1)/A003557(A003557(n+1)))`
+-/
+
+namespace A397412.P933304698403183066
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A364988 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (A003557 (A003557 (n + 1)).toNat : ℚ))).toNat
+
+end
+
+end A397412.P933304698403183066
+
+namespace A397412
+
+/-- `A364988((n+1)/A003557(A003557(n+1)))` -/
+def P933304698403183066.Spec : Prop :=
+  ∀ n, P933304698403183066.a n = A397412 (n + 1)
+
+end A397412
+
 /-! ## A397412.P4946522298564559208
 
 `(A217038(n+2)-A217038(n+1))*A007947(n+1)`
@@ -1828,20 +1873,20 @@ end
 
 end A397420.P12620871681789858177
 
-/-! ## A397420.P13635256937904422424
+/-! ## A397420.P14262038988696315263
 
-`A122291(A258219(n))`
+`A167904(A258219(n))`
 -/
 
-namespace A397420.P13635256937904422424
+namespace A397420.P14262038988696315263
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A122291 (A258219 n).toNat
+  A167904 (A258219 n).toNat
 
 end
 
-end A397420.P13635256937904422424
+end A397420.P14262038988696315263
 
 /-!
 # A397421: Triangle read by rows: T(n, k) = binomial(n+k, n) * Stirling2(n, k) * n^k.
@@ -1888,29 +1933,6 @@ def P5494168866610696871.Spec : Prop :=
 theorem P5494168866610696871.correct : P5494168866610696871.Spec := by
   intro n
   simp only [A397422]
-
-end A397422
-
-/-! ## A397422.P9030681103780634716
-
-`A206487(A221446(n+1))*A397421(n)`
--/
-
-namespace A397422.P9030681103780634716
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A206487 (A221446 (n + 1)).toNat * A397421 n
-
-end
-
-end A397422.P9030681103780634716
-
-namespace A397422
-
-/-- `A206487(A221446(n+1))*A397421(n)` -/
-def P9030681103780634716.Spec : Prop :=
-  ∀ n, P9030681103780634716.a n = A397422 n
 
 end A397422
 
@@ -2502,7 +2524,7 @@ end
 end A397433.P8543023016541084157
 
 /-!
-# A397437: Growth function of the reflection group of a four-dimensional orthoscheme with distinct edge lengths.
+# A397437: Number of elements of word-length n in the reflection group of a 4-dimensional orthoscheme with generic edge lengths.
 
 The programs for A397437, the canonical program `A397437.P2934526097843624774` is in `Seq.B000.C053`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A397437 has offset 0).
 
@@ -2579,7 +2601,7 @@ def P7524166537673441642.Spec : Prop :=
 end A397437
 
 /-!
-# A397438: Growth function of the reflection group of a six-dimensional orthoscheme with distinct edge lengths.
+# A397438: Number of elements of word-length n in the reflection group of a 6-dimensional orthoscheme with generic edge lengths.
 
 The programs for A397438, the canonical program `A397438.P9704635539638965306` is in `Seq.B000.C053`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A397438 has offset 0).
 
@@ -2633,7 +2655,7 @@ theorem P9704635539638965306.correct : P9704635539638965306.Spec := by
 end A397438
 
 /-!
-# A397439: Growth function of the reflection group of a three-dimensional orthoscheme with distinct edge lengths.
+# A397439: Number of elements of word-length n in the reflection group of a 3-dimensional orthoscheme with generic edge lengths.
 
 The programs for A397439, the canonical program `A397439.P2030397398083014680` is in `Seq.B000.C053`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A397439 has offset 0).
 
@@ -3236,21 +3258,6 @@ end
 
 end A397443.P11628664071972692433
 
-/-! ## A397443.P6680508768772461294
-
-`round(log2(A330074(n+2)))`
--/
-
-namespace A397443.P6680508768772461294
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway (Real.logb 2 (A330074 (n + 2) : ℝ))
-
-end
-
-end A397443.P6680508768772461294
-
 /-! ## A397443.P16488429354349400213
 
 `A279551(A010894(3*n+2))+A052488(n+1)`
@@ -3301,6 +3308,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A397443.P14021572581025076026
+
+/-! ## A397443.P9092337528515789793
+
+`A276611(A064363(n+1))`
+-/
+
+namespace A397443.P9092337528515789793
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A276611 (A064363 (n + 1)).toNat
+
+end
+
+end A397443.P9092337528515789793
 
 /-!
 # A397444: Anion excess of a saturated rock-salt (NaCl) cube with n atoms along each edge: a(n) = 3*n^2 + 1 - (-1)^n.
@@ -4197,20 +4219,20 @@ end A397450
 The programs for A397453, there is no canonical definition to state claims against.
 -/
 
-/-! ## A397453.P16754677992578779844
+/-! ## A397453.P7888545566426619313
 
-`A354235(A299291(n))`
+`A334757(A262464(n+1))`
 -/
 
-namespace A397453.P16754677992578779844
+namespace A397453.P7888545566426619313
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A354235 (A299291 n).toNat
+  A334757 (A262464 (n + 1)).toNat
 
 end
 
-end A397453.P16754677992578779844
+end A397453.P7888545566426619313
 
 /-!
 # A397456: Number of consecutive n-digit prime pairs with gap 6.

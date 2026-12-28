@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that n^3 + 4 is prime.",
+  "description": "Numbers k such that k^3 + 4 is prime.",
   "id": "A073573",
   "mentions": [
     "A067200"

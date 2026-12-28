@@ -1,5 +1,5 @@
 {
-  "description": "Decimal expansion of least x>0 satisfying (cos(x))^2+(sin(3*Pi*x))^2=1.",
+  "description": "Decimal expansion of second-smallest x>0 satisfying (cos(x))^2+(sin(3*Pi*x))^2=1.",
   "id": "A197837",
   "mentions": [
     "A197739",
@@ -7,6 +7,7 @@
   ],
   "tags": [
     "cons",
+    "formulas",
     "nonn"
   ],
   "terms": {

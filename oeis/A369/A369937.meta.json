@@ -1,5 +1,5 @@
 {
-  "description": "Numbers whose maximal exponent in their prime factorization is square.",
+  "description": "Numbers whose maximum exponent in their prime factorization is square.",
   "id": "A369937",
   "mentions": [
     "A000290",

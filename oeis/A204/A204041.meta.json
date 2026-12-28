@@ -1,5 +1,5 @@
 {
-  "description": "Square Gaussian integer factorial, product of all Gaussian integers except 0 having a real or imaginary part less than or equal to n.",
+  "description": "Square Gaussian integer factorial, product of all nonzero Gaussian integers a + b*i with -n <= a,b <= n.",
   "id": "A204041",
   "mentions": [
     "A204043",

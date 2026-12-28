@@ -1,5 +1,5 @@
 {
-  "description": "Smallest number k such that the symmetric representation of sigma(k) has at least one part of width n.",
+  "description": "a(n) is the smallest number k such that the maximum width of the symmetric representation of sigma(k) equals n.",
   "id": "A250070",
   "mentions": [
     "A000203",

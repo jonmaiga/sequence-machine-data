@@ -1,14 +1,15 @@
 {
   "description": "Number of maximal matchings in the n X n king graph.",
   "id": "A297489",
-  "mentions": [],
+  "mentions": [
+    "A378790"
+  ],
   "tags": [
-    "more",
     "nonn"
   ],
   "terms": {
     "offset": 1,
-    "size": 7,
-    "source": "oeis-entry"
+    "size": 13,
+    "source": "oeis-bfile"
   }
 }

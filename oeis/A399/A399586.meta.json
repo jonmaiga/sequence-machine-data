@@ -1,0 +1,22 @@
+{
+  "description": "Sum of the numbers k in [1..n] such that n/gcd(n,k) is divisible by a square > 1.",
+  "id": "A399586",
+  "mentions": [
+    "A000217",
+    "A007947",
+    "A008683",
+    "A244963",
+    "A402997",
+    "A403002"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 79,
+    "source": "joeis"
+  }
+}

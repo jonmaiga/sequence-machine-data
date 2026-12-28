@@ -1,0 +1,17 @@
+{
+  "description": "Number of partitions of n in which the mapping from parts to their multiplicities is a permutation consisting only of fixed points and adjacent transpositions.",
+  "id": "A403241",
+  "mentions": [
+    "A403230",
+    "A403231"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 99,
+    "source": "oeis-bfile"
+  }
+}

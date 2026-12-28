@@ -12,10 +12,11 @@ import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
+import Seq.B000.C013
 import Seq.B000.C017
 import Seq.B000.C019
-import Seq.B000.C026
-import Seq.B000.C028
+import Seq.B000.C027
+import Seq.B000.C029
 import Seq.B000.C033
 import Seq.B000.C041
 import Seq.B000.C043
@@ -25,14 +26,13 @@ import Seq.B001.C000
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C005
-import Seq.B001.C007
+import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B002.C000
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B004.C000
 import Seq.B005.C000
-import Seq.Opaque.C000
 import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
@@ -41,7 +41,6 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C011
 import Seq.Opaque.C012
-import Seq.Opaque.C013
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C018
@@ -1644,21 +1643,6 @@ end A042383.P14812372055552982631
 
 The programs for A042385, there is no canonical definition to state claims against.
 -/
-
-/-! ## A042385.P16992280989146375618
-
-`A301726(A000045(n)%A002079(n))`
--/
-
-namespace A042385.P16992280989146375618
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A301726 (Int.tmod (A000045 n) (A002079 n)).toNat
-
-end
-
-end A042385.P16992280989146375618
 
 /-! ## A042385.P17305237175721170340
 

@@ -1,0 +1,22 @@
+{
+  "description": "Number of regular pentagons bounded by the sides and diagonals of a regular 5n-gon.",
+  "id": "A401089",
+  "mentions": [
+    "A005449",
+    "A006561",
+    "A007678",
+    "A033568",
+    "A067152",
+    "A238822",
+    "A331450"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 47,
+    "source": "oeis-entry"
+  }
+}

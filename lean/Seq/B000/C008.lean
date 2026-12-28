@@ -7,6 +7,179 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A037078.P3480676586563159969
+
+`3*a(n-2)+a(n-3)-3*a(n-5)` with `a(0)=0, a(1)=1, a(2)=2, a(3)=3, a(4)=7`
+-/
+
+namespace A037078.P3480676586563159969
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [0, 1, 2, 3, 7] fun n a =>
+  3 * a (n - 2) + a (n - 3) - 3 * a (n - 5)
+
+end
+
+end A037078.P3480676586563159969
+
+noncomputable section
+
+/-- A037078: In ternary expansion of n, reading from right to left, digits occur in order ...,0,1,2,0,1,2,...
+
+Offset 0, canonical program `A037078.P3480676586563159969`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A037078 (n : ℕ) : ℤ :=
+  A037078.P3480676586563159969.a n
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A037078.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A037079.P15258508037725472484
+
+`(a(n-2)+1)%3+3*a(n-2)` with `a(0)=0, a(1)=1, a(2)=2`
+-/
+
+namespace A037079.P15258508037725472484
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [0, 1, 2] fun n a =>
+  (a (n - 2) + 1) % 3 + 3 * a (n - 2)
+
+end
+
+end A037079.P15258508037725472484
+
+noncomputable section
+
+/-- A037079: In ternary expansion of n, reading from left to right, digits occur in order ...,0,1,2,0,1,2,...
+
+Offset 0, canonical program `A037079.P15258508037725472484`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 420 terms. -/
+def A037079 (n : ℕ) : ℤ :=
+  (A037079.P15258508037725472484.a n : ℤ)
+
+end
+
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 420 terms. -/
+def A037079.provenance : SequenceMachineLib.Provenance := .conjectured
+
+/-! ## A037085.P10307067740225399944
+
+`floor(n*π²)`
+-/
+
+namespace A037085.P10307067740225399944
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ⌊(n : ℝ) * Real.pi ^ 2⌋
+
+end
+
+end A037085.P10307067740225399944
+
+noncomputable section
+
+/-- A037085: Beatty sequence for Pi^2.
+
+Offset 0, canonical program `A037085.P10307067740225399944`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A037085 (n : ℕ) : ℤ :=
+  A037085.P10307067740225399944.a n
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A037085.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A037086.P12022782348025281506
+
+`floor(n*sqrt(π))`
+-/
+
+namespace A037086.P12022782348025281506
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ⌊(n : ℝ) * Real.sqrt Real.pi⌋
+
+end
+
+end A037086.P12022782348025281506
+
+noncomputable section
+
+/-- A037086: Beatty sequence for sqrt(Pi).
+
+Offset 0, canonical program `A037086.P12022782348025281506`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A037086 (n : ℕ) : ℤ :=
+  A037086.P12022782348025281506.a n
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A037086.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A037087.P3414121346300097063
+
+`floor(n*e^(1/e))`
+-/
+
+namespace A037087.P3414121346300097063
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ⌊(n : ℝ) * Real.exp 1 ^ (1 / Real.exp 1)⌋
+
+end
+
+end A037087.P3414121346300097063
+
+noncomputable section
+
+/-- A037087: Beatty sequence for e^(1/e).
+
+Offset 0, canonical program `A037087.P3414121346300097063`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A037087 (n : ℕ) : ℤ :=
+  A037087.P3414121346300097063.a n
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A037087.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A037096.P10314557715155311087
+
+`∑{#}[2^n-1, floor(3^#/2^n)%2*2^#]`
+
+The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+-/
+
+namespace A037096.P10314557715155311087
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (2 ^ n : ℤ) - 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ k ∈ Finset.range (f1 n + 1).toNat, Int.tmod ⌊(3 ^ k : ℚ) / (2 ^ n : ℚ)⌋ 2 * (2 ^ k : ℤ)
+
+end
+
+end A037096.P10314557715155311087
+
+noncomputable section
+
+/-- A037096: Periodic vertical binary vectors computed for powers of 3: a(n) = Sum_{k=0 .. (2^n)-1} (floor((3^k)/(2^n)) mod 2) * 2^k.
+
+Offset 0, canonical program `A037096.P10314557715155311087`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `∑{#}[2^n-1, floor(3^#/2^n)%2*2^#]` (program `A037096.P10314557715155311087`, by `A037096.P10314557715155311087.correct`). Lean does not check the parsing of the name. -/
+def A037096 (n : ℕ) : ℤ :=
+  A037096.P10314557715155311087.a n
+
+end
+
+/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `∑{#}[2^n-1, floor(3^#/2^n)%2*2^#]` (program `A037096.P10314557715155311087`, by `A037096.P10314557715155311087.correct`). Lean does not check the parsing of the name. -/
+def A037096.provenance : SequenceMachineLib.Provenance := .verified
+
 /-! ## A037123.P656767004676487668
 
 `∑[∑{digits}[n, #]]`
@@ -11475,6 +11648,90 @@ end
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A038227.provenance : SequenceMachineLib.Provenance := .assumedProven
 
+/-! ## A038228.P8901394031617175002
+
+`10*T(n-1,k-1)+3*T(n-1,k)` with `a(0)=1`
+-/
+
+namespace A038228.P8901394031617175002
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  10 * SequenceMachineLib.triUpLeft a n + 3 * SequenceMachineLib.triUp a n
+
+end
+
+end A038228.P8901394031617175002
+
+noncomputable section
+
+/-- A038228: Triangle whose (i,j)-th entry is binomial(i,j)*3^(i-j)*10^j.
+
+Offset 0, canonical program `A038228.P8901394031617175002`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038228 (n : ℕ) : ℤ :=
+  (A038228.P8901394031617175002.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038228.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A038229.P1405001752117003938
+
+`11*T(n-1,k-1)+3*T(n-1,k)` with `a(0)=1`
+-/
+
+namespace A038229.P1405001752117003938
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  11 * SequenceMachineLib.triUpLeft a n + 3 * SequenceMachineLib.triUp a n
+
+end
+
+end A038229.P1405001752117003938
+
+noncomputable section
+
+/-- A038229: Triangle whose (i,j)-th entry is binomial(i,j)*3^(i-j)*11^j.
+
+Offset 0, canonical program `A038229.P1405001752117003938`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038229 (n : ℕ) : ℤ :=
+  (A038229.P1405001752117003938.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038229.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A038230.P16922676763286961111
+
+`12*T(n-1,k-1)+3*T(n-1,k)` with `a(0)=1`
+-/
+
+namespace A038230.P16922676763286961111
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  12 * SequenceMachineLib.triUpLeft a n + 3 * SequenceMachineLib.triUp a n
+
+end
+
+end A038230.P16922676763286961111
+
+noncomputable section
+
+/-- A038230: Triangle whose (i,j)-th entry is binomial(i,j)*3^(i-j)*12^j.
+
+Offset 0, canonical program `A038230.P16922676763286961111`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038230 (n : ℕ) : ℤ :=
+  (A038230.P16922676763286961111.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038230.provenance : SequenceMachineLib.Provenance := .assumedProven
+
 /-! ## A038231.P8834405961696806127
 
 `4^(row(n)-col(n))*C(row(n), col(n))`
@@ -11502,6 +11759,34 @@ end
 
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A038231.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A038232.P5743306562854871682
+
+`2*T(n-1,k-1)+4*T(n-1,k)` with `a(0)=1`
+-/
+
+namespace A038232.P5743306562854871682
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  2 * SequenceMachineLib.triUpLeft a n + 4 * SequenceMachineLib.triUp a n
+
+end
+
+end A038232.P5743306562854871682
+
+noncomputable section
+
+/-- A038232: Triangle whose (i,j)-th entry is binomial(i,j)*4^(i-j)*2^j.
+
+Offset 0, canonical program `A038232.P5743306562854871682`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038232 (n : ℕ) : ℤ :=
+  (A038232.P5743306562854871682.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038232.provenance : SequenceMachineLib.Provenance := .assumedProven
 
 /-! ## A038233.P17441653373916019193
 
@@ -11587,6 +11872,34 @@ end
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A038235.provenance : SequenceMachineLib.Provenance := .assumedProven
 
+/-! ## A038236.P4819483591204527144
+
+`6*T(n-1,k-1)+4*T(n-1,k)` with `a(0)=1`
+-/
+
+namespace A038236.P4819483591204527144
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  6 * SequenceMachineLib.triUpLeft a n + 4 * SequenceMachineLib.triUp a n
+
+end
+
+end A038236.P4819483591204527144
+
+noncomputable section
+
+/-- A038236: Triangle whose (i,j)-th entry is binomial(i,j)*4^(i-j)*6^j.
+
+Offset 0, canonical program `A038236.P4819483591204527144`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038236 (n : ℕ) : ℤ :=
+  (A038236.P4819483591204527144.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038236.provenance : SequenceMachineLib.Provenance := .assumedProven
+
 /-! ## A038237.P16165870057961011501
 
 `ogf((1+3x-3x^2-4x^3+x^4+x^5)/(1-10x^2+15x^4-7x^6+x^8))`
@@ -11614,6 +11927,146 @@ end
 
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A038237.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A038238.P13322955640161769677
+
+`8*T(n-1,k-1)+4*T(n-1,k)` with `a(0)=1`
+-/
+
+namespace A038238.P13322955640161769677
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  8 * SequenceMachineLib.triUpLeft a n + 4 * SequenceMachineLib.triUp a n
+
+end
+
+end A038238.P13322955640161769677
+
+noncomputable section
+
+/-- A038238: Triangle whose (i,j)-th entry is binomial(i,j)*4^(i-j)*8^j.
+
+Offset 0, canonical program `A038238.P13322955640161769677`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038238 (n : ℕ) : ℤ :=
+  (A038238.P13322955640161769677.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038238.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A038239.P2981352907215660811
+
+`9*T(n-1,k-1)+4*T(n-1,k)` with `a(0)=1`
+-/
+
+namespace A038239.P2981352907215660811
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  9 * SequenceMachineLib.triUpLeft a n + 4 * SequenceMachineLib.triUp a n
+
+end
+
+end A038239.P2981352907215660811
+
+noncomputable section
+
+/-- A038239: Triangle whose (i,j)-th entry is binomial(i,j)*4^(i-j)*9^j.
+
+Offset 0, canonical program `A038239.P2981352907215660811`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038239 (n : ℕ) : ℤ :=
+  (A038239.P2981352907215660811.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038239.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A038240.P4611793272381339663
+
+`10*T(n-1,k-1)+4*T(n-1,k)` with `a(0)=1`
+-/
+
+namespace A038240.P4611793272381339663
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  10 * SequenceMachineLib.triUpLeft a n + 4 * SequenceMachineLib.triUp a n
+
+end
+
+end A038240.P4611793272381339663
+
+noncomputable section
+
+/-- A038240: Triangle whose (i,j)-th entry is binomial(i,j)*4^(i-j)*10^j.
+
+Offset 0, canonical program `A038240.P4611793272381339663`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038240 (n : ℕ) : ℤ :=
+  (A038240.P4611793272381339663.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038240.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A038241.P3252641599562712255
+
+`11*T(n-1,k-1)+4*T(n-1,k)` with `a(0)=1`
+-/
+
+namespace A038241.P3252641599562712255
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  11 * SequenceMachineLib.triUpLeft a n + 4 * SequenceMachineLib.triUp a n
+
+end
+
+end A038241.P3252641599562712255
+
+noncomputable section
+
+/-- A038241: Triangle whose (i,j)-th entry is binomial(i,j)*4^(i-j)*11^j.
+
+Offset 0, canonical program `A038241.P3252641599562712255`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038241 (n : ℕ) : ℤ :=
+  (A038241.P3252641599562712255.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038241.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A038242.P6666247404635354114
+
+`12*T(n-1,k-1)+4*T(n-1,k)` with `a(0)=1`
+-/
+
+namespace A038242.P6666247404635354114
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  12 * SequenceMachineLib.triUpLeft a n + 4 * SequenceMachineLib.triUp a n
+
+end
+
+end A038242.P6666247404635354114
+
+noncomputable section
+
+/-- A038242: Triangle whose (i,j)-th entry is binomial(i,j)*4^(i-j)*12^j.
+
+Offset 0, canonical program `A038242.P6666247404635354114`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038242 (n : ℕ) : ℤ :=
+  (A038242.P6666247404635354114.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038242.provenance : SequenceMachineLib.Provenance := .assumedProven
 
 /-! ## A038243.P1894942819557594392
 
@@ -11643,6 +12096,34 @@ end
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A038243.provenance : SequenceMachineLib.Provenance := .assumedProven
 
+/-! ## A038244.P14777502445624303457
+
+`2*T(n-1,k-1)+5*T(n-1,k)` with `a(0)=1`
+-/
+
+namespace A038244.P14777502445624303457
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  2 * SequenceMachineLib.triUpLeft a n + 5 * SequenceMachineLib.triUp a n
+
+end
+
+end A038244.P14777502445624303457
+
+noncomputable section
+
+/-- A038244: Triangle whose (i,j)-th entry is binomial(i,j)*5^(i-j)*2^j.
+
+Offset 0, canonical program `A038244.P14777502445624303457`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038244 (n : ℕ) : ℤ :=
+  (A038244.P14777502445624303457.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038244.provenance : SequenceMachineLib.Provenance := .assumedProven
+
 /-! ## A038245.P14384880555569588840
 
 `3*T(n-1,k-1)+5*T(n-1,k)` with `a(0)=1`
@@ -11670,6 +12151,90 @@ end
 
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A038245.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A038246.P16842652765082679995
+
+`4*T(n-1,k-1)+5*T(n-1,k)` with `a(0)=1`
+-/
+
+namespace A038246.P16842652765082679995
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  4 * SequenceMachineLib.triUpLeft a n + 5 * SequenceMachineLib.triUp a n
+
+end
+
+end A038246.P16842652765082679995
+
+noncomputable section
+
+/-- A038246: Triangle whose (i,j)-th entry is binomial(i,j)*5^(i-j)*4^j.
+
+Offset 0, canonical program `A038246.P16842652765082679995`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038246 (n : ℕ) : ℤ :=
+  (A038246.P16842652765082679995.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038246.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A038247.P9752536309608233605
+
+`5*(T(n-1,k-1)+T(n-1,k))` with `a(0)=1`
+-/
+
+namespace A038247.P9752536309608233605
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  5 * (SequenceMachineLib.triUpLeft a n + SequenceMachineLib.triUp a n)
+
+end
+
+end A038247.P9752536309608233605
+
+noncomputable section
+
+/-- A038247: Triangle whose (i,j)-th entry is binomial(i,j)*5^(i-j)*5^j.
+
+Offset 0, canonical program `A038247.P9752536309608233605`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038247 (n : ℕ) : ℤ :=
+  (A038247.P9752536309608233605.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038247.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A038248.P14278835198855826105
+
+`6*T(n-1,k-1)+5*T(n-1,k)` with `a(0)=1`
+-/
+
+namespace A038248.P14278835198855826105
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  6 * SequenceMachineLib.triUpLeft a n + 5 * SequenceMachineLib.triUp a n
+
+end
+
+end A038248.P14278835198855826105
+
+noncomputable section
+
+/-- A038248: Triangle whose (i,j)-th entry is binomial(i,j)*5^(i-j)*6^j.
+
+Offset 0, canonical program `A038248.P14278835198855826105`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038248 (n : ℕ) : ℤ :=
+  (A038248.P14278835198855826105.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038248.provenance : SequenceMachineLib.Provenance := .assumedProven
 
 /-! ## A038249.P454573317015566703
 
@@ -11699,6 +12264,146 @@ end
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A038249.provenance : SequenceMachineLib.Provenance := .assumedProven
 
+/-! ## A038250.P18307874169742912506
+
+`8*T(n-1,k-1)+5*T(n-1,k)` with `a(0)=1`
+-/
+
+namespace A038250.P18307874169742912506
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  8 * SequenceMachineLib.triUpLeft a n + 5 * SequenceMachineLib.triUp a n
+
+end
+
+end A038250.P18307874169742912506
+
+noncomputable section
+
+/-- A038250: Triangle whose (i,j)-th entry is binomial(i,j)*5^(i-j)*8^j.
+
+Offset 0, canonical program `A038250.P18307874169742912506`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038250 (n : ℕ) : ℤ :=
+  (A038250.P18307874169742912506.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038250.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A038251.P15774194094590725154
+
+`9*T(n-1,k-1)+5*T(n-1,k)` with `a(0)=1`
+-/
+
+namespace A038251.P15774194094590725154
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  9 * SequenceMachineLib.triUpLeft a n + 5 * SequenceMachineLib.triUp a n
+
+end
+
+end A038251.P15774194094590725154
+
+noncomputable section
+
+/-- A038251: Triangle whose (i,j)-th entry is binomial(i,j)*5^(i-j)*9^j.
+
+Offset 0, canonical program `A038251.P15774194094590725154`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038251 (n : ℕ) : ℤ :=
+  (A038251.P15774194094590725154.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038251.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A038252.P12763603314289074881
+
+`10*T(n-1,k-1)+5*T(n-1,k)` with `a(0)=1`
+-/
+
+namespace A038252.P12763603314289074881
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  10 * SequenceMachineLib.triUpLeft a n + 5 * SequenceMachineLib.triUp a n
+
+end
+
+end A038252.P12763603314289074881
+
+noncomputable section
+
+/-- A038252: Triangle whose (i,j)-th entry is binomial(i,j)*5^(i-j)*10^j.
+
+Offset 0, canonical program `A038252.P12763603314289074881`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038252 (n : ℕ) : ℤ :=
+  (A038252.P12763603314289074881.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038252.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A038253.P5437231264855959570
+
+`11*T(n-1,k-1)+5*T(n-1,k)` with `a(0)=1`
+-/
+
+namespace A038253.P5437231264855959570
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  11 * SequenceMachineLib.triUpLeft a n + 5 * SequenceMachineLib.triUp a n
+
+end
+
+end A038253.P5437231264855959570
+
+noncomputable section
+
+/-- A038253: Triangle whose (i,j)-th entry is binomial(i,j)*5^(i-j)*11^j.
+
+Offset 0, canonical program `A038253.P5437231264855959570`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038253 (n : ℕ) : ℤ :=
+  (A038253.P5437231264855959570.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038253.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A038254.P7572633812572944293
+
+`12*T(n-1,k-1)+5*T(n-1,k)` with `a(0)=1`
+-/
+
+namespace A038254.P7572633812572944293
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  12 * SequenceMachineLib.triUpLeft a n + 5 * SequenceMachineLib.triUp a n
+
+end
+
+end A038254.P7572633812572944293
+
+noncomputable section
+
+/-- A038254: Triangle whose (i,j)-th entry is binomial(i,j)*5^(i-j)*12^j.
+
+Offset 0, canonical program `A038254.P7572633812572944293`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038254 (n : ℕ) : ℤ :=
+  (A038254.P7572633812572944293.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038254.provenance : SequenceMachineLib.Provenance := .assumedProven
+
 /-! ## A038255.P6995662156257013709
 
 `T(n-1,k-1)+6*T(n-1,k)` with `a(0)=1`
@@ -11726,6 +12431,90 @@ end
 
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A038255.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A038256.P8710651601701739260
+
+`2*T(n-1,k-1)+6*T(n-1,k)` with `a(0)=1`
+-/
+
+namespace A038256.P8710651601701739260
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  2 * SequenceMachineLib.triUpLeft a n + 6 * SequenceMachineLib.triUp a n
+
+end
+
+end A038256.P8710651601701739260
+
+noncomputable section
+
+/-- A038256: Triangle whose (i,j)-th entry is binomial(i,j)*6^(i-j)*2^j.
+
+Offset 0, canonical program `A038256.P8710651601701739260`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038256 (n : ℕ) : ℤ :=
+  (A038256.P8710651601701739260.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038256.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A038257.P12979373003815463159
+
+`3*T(n-1,k-1)+6*T(n-1,k)` with `a(0)=1`
+-/
+
+namespace A038257.P12979373003815463159
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  3 * SequenceMachineLib.triUpLeft a n + 6 * SequenceMachineLib.triUp a n
+
+end
+
+end A038257.P12979373003815463159
+
+noncomputable section
+
+/-- A038257: Triangle whose (i,j)-th entry is binomial(i,j)*6^(i-j)*3^j.
+
+Offset 0, canonical program `A038257.P12979373003815463159`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038257 (n : ℕ) : ℤ :=
+  (A038257.P12979373003815463159.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038257.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A038258.P1208705629712061021
+
+`4*T(n-1,k-1)+6*T(n-1,k)` with `a(0)=1`
+-/
+
+namespace A038258.P1208705629712061021
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  4 * SequenceMachineLib.triUpLeft a n + 6 * SequenceMachineLib.triUp a n
+
+end
+
+end A038258.P1208705629712061021
+
+noncomputable section
+
+/-- A038258: Triangle whose (i,j)-th entry is binomial(i,j)*6^(i-j)*4^j.
+
+Offset 0, canonical program `A038258.P1208705629712061021`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038258 (n : ℕ) : ℤ :=
+  (A038258.P1208705629712061021.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038258.provenance : SequenceMachineLib.Provenance := .assumedProven
 
 /-! ## A038259.P5565653641316612107
 
@@ -11785,6 +12574,230 @@ end
 /-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `C(row(n), col(n))*6^row(n)` (program `A038260.P3014761372194110206`, by `A038260.P3014761372194110206.correct`). Lean does not check the parsing of the name. -/
 def A038260.provenance : SequenceMachineLib.Provenance := .verified
 
+/-! ## A038262.P11760133289561731644
+
+`8*T(n-1,k-1)+6*T(n-1,k)` with `a(0)=1`
+-/
+
+namespace A038262.P11760133289561731644
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  8 * SequenceMachineLib.triUpLeft a n + 6 * SequenceMachineLib.triUp a n
+
+end
+
+end A038262.P11760133289561731644
+
+noncomputable section
+
+/-- A038262: Triangle whose (i,j)-th entry is binomial(i,j)*6^(i-j)*8^j.
+
+Offset 0, canonical program `A038262.P11760133289561731644`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038262 (n : ℕ) : ℤ :=
+  (A038262.P11760133289561731644.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038262.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A038263.P9283669619682311938
+
+`9*T(n-1,k-1)+6*T(n-1,k)` with `a(0)=1`
+-/
+
+namespace A038263.P9283669619682311938
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  9 * SequenceMachineLib.triUpLeft a n + 6 * SequenceMachineLib.triUp a n
+
+end
+
+end A038263.P9283669619682311938
+
+noncomputable section
+
+/-- A038263: Triangle whose (i,j)-th entry is binomial(i,j)*6^(i-j)*9^j.
+
+Offset 0, canonical program `A038263.P9283669619682311938`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038263 (n : ℕ) : ℤ :=
+  (A038263.P9283669619682311938.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038263.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A038264.P17669750135668424949
+
+`10*T(n-1,k-1)+6*T(n-1,k)` with `a(0)=1`
+-/
+
+namespace A038264.P17669750135668424949
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  10 * SequenceMachineLib.triUpLeft a n + 6 * SequenceMachineLib.triUp a n
+
+end
+
+end A038264.P17669750135668424949
+
+noncomputable section
+
+/-- A038264: Triangle whose (i,j)-th entry is binomial(i,j)*6^(i-j)*10^j.
+
+Offset 0, canonical program `A038264.P17669750135668424949`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038264 (n : ℕ) : ℤ :=
+  (A038264.P17669750135668424949.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038264.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A038265.P17776694281452803810
+
+`11*T(n-1,k-1)+6*T(n-1,k)` with `a(0)=1`
+-/
+
+namespace A038265.P17776694281452803810
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  11 * SequenceMachineLib.triUpLeft a n + 6 * SequenceMachineLib.triUp a n
+
+end
+
+end A038265.P17776694281452803810
+
+noncomputable section
+
+/-- A038265: Triangle whose (i,j)-th entry is binomial(i,j)*6^(i-j)*11^j.
+
+Offset 0, canonical program `A038265.P17776694281452803810`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038265 (n : ℕ) : ℤ :=
+  (A038265.P17776694281452803810.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038265.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A038266.P16734954693569786785
+
+`12*T(n-1,k-1)+6*T(n-1,k)` with `a(0)=1`
+-/
+
+namespace A038266.P16734954693569786785
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  12 * SequenceMachineLib.triUpLeft a n + 6 * SequenceMachineLib.triUp a n
+
+end
+
+end A038266.P16734954693569786785
+
+noncomputable section
+
+/-- A038266: Triangle whose (i,j)-th entry is binomial(i,j)*6^(i-j)*12^j.
+
+Offset 0, canonical program `A038266.P16734954693569786785`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038266 (n : ℕ) : ℤ :=
+  (A038266.P16734954693569786785.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038266.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A038268.P3850433656402422964
+
+`2*T(n-1,k-1)+7*T(n-1,k)` with `a(0)=1`
+-/
+
+namespace A038268.P3850433656402422964
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  2 * SequenceMachineLib.triUpLeft a n + 7 * SequenceMachineLib.triUp a n
+
+end
+
+end A038268.P3850433656402422964
+
+noncomputable section
+
+/-- A038268: Triangle whose (i,j)-th entry is binomial(i,j)*7^(i-j)*2^j.
+
+Offset 0, canonical program `A038268.P3850433656402422964`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038268 (n : ℕ) : ℤ :=
+  (A038268.P3850433656402422964.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038268.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A038269.P372436472013187396
+
+`3*T(n-1,k-1)+7*T(n-1,k)` with `a(0)=1`
+-/
+
+namespace A038269.P372436472013187396
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  3 * SequenceMachineLib.triUpLeft a n + 7 * SequenceMachineLib.triUp a n
+
+end
+
+end A038269.P372436472013187396
+
+noncomputable section
+
+/-- A038269: Triangle whose (i,j)-th entry is binomial(i,j)*7^(i-j)*3^j.
+
+Offset 0, canonical program `A038269.P372436472013187396`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038269 (n : ℕ) : ℤ :=
+  (A038269.P372436472013187396.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038269.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A038270.P7991221118488378755
+
+`4*T(n-1,k-1)+7*T(n-1,k)` with `a(0)=1`
+-/
+
+namespace A038270.P7991221118488378755
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  4 * SequenceMachineLib.triUpLeft a n + 7 * SequenceMachineLib.triUp a n
+
+end
+
+end A038270.P7991221118488378755
+
+noncomputable section
+
+/-- A038270: Triangle whose (i,j)-th entry is binomial(i,j)*7^(i-j)*4^j.
+
+Offset 0, canonical program `A038270.P7991221118488378755`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038270 (n : ℕ) : ℤ :=
+  (A038270.P7991221118488378755.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038270.provenance : SequenceMachineLib.Provenance := .assumedProven
+
 /-! ## A038271.P1797927681041959924
 
 `5*T(n-1,k-1)+7*T(n-1,k)` with `a(0)=1`
@@ -11813,33 +12826,145 @@ end
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A038271.provenance : SequenceMachineLib.Provenance := .assumedProven
 
-/-! ## A038273.P13152149577791254037
+/-! ## A038272.P9764077542087252917
 
-`7*(T(n-1,k)+T(n-1,k-1))` with `a(0)=1`
+`6*T(n-1,k-1)+7*T(n-1,k)` with `a(0)=1`
 -/
 
-namespace A038273.P13152149577791254037
+namespace A038272.P9764077542087252917
 noncomputable section
 
 def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
-  7 * (SequenceMachineLib.triUp a n + SequenceMachineLib.triUpLeft a n)
+  6 * SequenceMachineLib.triUpLeft a n + 7 * SequenceMachineLib.triUp a n
 
 end
 
-end A038273.P13152149577791254037
+end A038272.P9764077542087252917
+
+noncomputable section
+
+/-- A038272: Triangle whose (i,j)-th entry is binomial(i,j)*7^(i-j)*6^j.
+
+Offset 0, canonical program `A038272.P9764077542087252917`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038272 (n : ℕ) : ℤ :=
+  (A038272.P9764077542087252917.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038272.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A038273.P10772257982953325847
+
+`7*(T(n-1,k-1)+T(n-1,k))` with `a(0)=1`
+-/
+
+namespace A038273.P10772257982953325847
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  7 * (SequenceMachineLib.triUpLeft a n + SequenceMachineLib.triUp a n)
+
+end
+
+end A038273.P10772257982953325847
 
 noncomputable section
 
 /-- A038273: Triangle whose (i,j)-th entry is binomial(i,j)*7^(i-j)*7^j.
 
-Offset 0, canonical program `A038273.P13152149577791254037`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 4040 terms. -/
+Offset 0, canonical program `A038273.P10772257982953325847`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A038273 (n : ℕ) : ℤ :=
-  (A038273.P13152149577791254037.a n : ℤ)
+  (A038273.P10772257982953325847.a n : ℤ)
 
 end
 
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 4040 terms. -/
-def A038273.provenance : SequenceMachineLib.Provenance := .conjectured
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038273.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A038274.P16358276289026116120
+
+`8*T(n-1,k-1)+7*T(n-1,k)` with `a(0)=1`
+-/
+
+namespace A038274.P16358276289026116120
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  8 * SequenceMachineLib.triUpLeft a n + 7 * SequenceMachineLib.triUp a n
+
+end
+
+end A038274.P16358276289026116120
+
+noncomputable section
+
+/-- A038274: Triangle whose (i,j)-th entry is binomial(i,j)*7^(i-j)*8^j.
+
+Offset 0, canonical program `A038274.P16358276289026116120`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038274 (n : ℕ) : ℤ :=
+  (A038274.P16358276289026116120.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038274.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A038275.P236193212548750843
+
+`9*T(n-1,k-1)+7*T(n-1,k)` with `a(0)=1`
+-/
+
+namespace A038275.P236193212548750843
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  9 * SequenceMachineLib.triUpLeft a n + 7 * SequenceMachineLib.triUp a n
+
+end
+
+end A038275.P236193212548750843
+
+noncomputable section
+
+/-- A038275: Triangle whose (i,j)-th entry is binomial(i,j)*7^(i-j)*9^j.
+
+Offset 0, canonical program `A038275.P236193212548750843`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038275 (n : ℕ) : ℤ :=
+  (A038275.P236193212548750843.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038275.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A038276.P9405727498404701815
+
+`10*T(n-1,k-1)+7*T(n-1,k)` with `a(0)=1`
+-/
+
+namespace A038276.P9405727498404701815
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  10 * SequenceMachineLib.triUpLeft a n + 7 * SequenceMachineLib.triUp a n
+
+end
+
+end A038276.P9405727498404701815
+
+noncomputable section
+
+/-- A038276: Triangle whose (i,j)-th entry is binomial(i,j)*7^(i-j)*10^j.
+
+Offset 0, canonical program `A038276.P9405727498404701815`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038276 (n : ℕ) : ℤ :=
+  (A038276.P9405727498404701815.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038276.provenance : SequenceMachineLib.Provenance := .assumedProven
 
 /-! ## A038277.P7195542012123561106
 
@@ -11869,6 +12994,34 @@ end
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A038277.provenance : SequenceMachineLib.Provenance := .assumedProven
 
+/-! ## A038278.P11986452264841393687
+
+`12*T(n-1,k-1)+7*T(n-1,k)` with `a(0)=1`
+-/
+
+namespace A038278.P11986452264841393687
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  12 * SequenceMachineLib.triUpLeft a n + 7 * SequenceMachineLib.triUp a n
+
+end
+
+end A038278.P11986452264841393687
+
+noncomputable section
+
+/-- A038278: Triangle whose (i,j)-th entry is binomial(i,j)*7^(i-j)*12^j.
+
+Offset 0, canonical program `A038278.P11986452264841393687`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038278 (n : ℕ) : ℤ :=
+  (A038278.P11986452264841393687.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038278.provenance : SequenceMachineLib.Provenance := .assumedProven
+
 /-! ## A038279.P2260381576075463828
 
 `8*T(n-1,k)+T(n-1,k-1)` with `a(0)=1`
@@ -11896,6 +13049,118 @@ end
 
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A038279.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A038280.P16214284292011458226
+
+`2*T(n-1,k-1)+8*T(n-1,k)` with `a(0)=1`
+-/
+
+namespace A038280.P16214284292011458226
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  2 * SequenceMachineLib.triUpLeft a n + 8 * SequenceMachineLib.triUp a n
+
+end
+
+end A038280.P16214284292011458226
+
+noncomputable section
+
+/-- A038280: Triangle whose (i,j)-th entry is binomial(i,j)*8^(i-j)*2^j.
+
+Offset 0, canonical program `A038280.P16214284292011458226`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038280 (n : ℕ) : ℤ :=
+  (A038280.P16214284292011458226.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038280.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A038281.P15169091214090951374
+
+`3*T(n-1,k-1)+8*T(n-1,k)` with `a(0)=1`
+-/
+
+namespace A038281.P15169091214090951374
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  3 * SequenceMachineLib.triUpLeft a n + 8 * SequenceMachineLib.triUp a n
+
+end
+
+end A038281.P15169091214090951374
+
+noncomputable section
+
+/-- A038281: Triangle whose (i,j)-th entry is binomial(i,j)*8^(i-j)*3^j.
+
+Offset 0, canonical program `A038281.P15169091214090951374`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038281 (n : ℕ) : ℤ :=
+  (A038281.P15169091214090951374.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038281.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A038282.P1135574659498677111
+
+`4*T(n-1,k-1)+8*T(n-1,k)` with `a(0)=1`
+-/
+
+namespace A038282.P1135574659498677111
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  4 * SequenceMachineLib.triUpLeft a n + 8 * SequenceMachineLib.triUp a n
+
+end
+
+end A038282.P1135574659498677111
+
+noncomputable section
+
+/-- A038282: Triangle whose (i,j)-th entry is binomial(i,j)*8^(i-j)*4^j.
+
+Offset 0, canonical program `A038282.P1135574659498677111`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038282 (n : ℕ) : ℤ :=
+  (A038282.P1135574659498677111.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038282.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A038283.P937838463739738689
+
+`5*T(n-1,k-1)+8*T(n-1,k)` with `a(0)=1`
+-/
+
+namespace A038283.P937838463739738689
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  5 * SequenceMachineLib.triUpLeft a n + 8 * SequenceMachineLib.triUp a n
+
+end
+
+end A038283.P937838463739738689
+
+noncomputable section
+
+/-- A038283: Triangle whose (i,j)-th entry is binomial(i,j)*8^(i-j)*5^j.
+
+Offset 0, canonical program `A038283.P937838463739738689`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038283 (n : ℕ) : ℤ :=
+  (A038283.P937838463739738689.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038283.provenance : SequenceMachineLib.Provenance := .assumedProven
 
 /-! ## A038284.P15687811607323607646
 
@@ -11953,6 +13218,34 @@ end
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A038285.provenance : SequenceMachineLib.Provenance := .assumedProven
 
+/-! ## A038286.P10251353784650403397
+
+`8*(T(n-1,k-1)+T(n-1,k))` with `a(0)=1`
+-/
+
+namespace A038286.P10251353784650403397
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  8 * (SequenceMachineLib.triUpLeft a n + SequenceMachineLib.triUp a n)
+
+end
+
+end A038286.P10251353784650403397
+
+noncomputable section
+
+/-- A038286: Triangle whose (i,j)-th entry is binomial(i,j)*8^(i-j)*8^j.
+
+Offset 0, canonical program `A038286.P10251353784650403397`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038286 (n : ℕ) : ℤ :=
+  (A038286.P10251353784650403397.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038286.provenance : SequenceMachineLib.Provenance := .assumedProven
+
 /-! ## A038287.P11280140605012105066
 
 `9*T(n-1,k-1)+8*T(n-1,k)` with `a(0)=1`
@@ -11980,6 +13273,90 @@ end
 
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A038287.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A038288.P14375375348064575137
+
+`10*T(n-1,k-1)+8*T(n-1,k)` with `a(0)=1`
+-/
+
+namespace A038288.P14375375348064575137
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  10 * SequenceMachineLib.triUpLeft a n + 8 * SequenceMachineLib.triUp a n
+
+end
+
+end A038288.P14375375348064575137
+
+noncomputable section
+
+/-- A038288: Triangle whose (i,j)-th entry is binomial(i,j)*8^(i-j)*10^j.
+
+Offset 0, canonical program `A038288.P14375375348064575137`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038288 (n : ℕ) : ℤ :=
+  (A038288.P14375375348064575137.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038288.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A038289.P17422170762356347242
+
+`11*T(n-1,k-1)+8*T(n-1,k)` with `a(0)=1`
+-/
+
+namespace A038289.P17422170762356347242
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  11 * SequenceMachineLib.triUpLeft a n + 8 * SequenceMachineLib.triUp a n
+
+end
+
+end A038289.P17422170762356347242
+
+noncomputable section
+
+/-- A038289: Triangle whose (i,j)-th entry is binomial(i,j)*8^(i-j)*11^j.
+
+Offset 0, canonical program `A038289.P17422170762356347242`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038289 (n : ℕ) : ℤ :=
+  (A038289.P17422170762356347242.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038289.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A038290.P2651100484278142857
+
+`12*T(n-1,k-1)+8*T(n-1,k)` with `a(0)=1`
+-/
+
+namespace A038290.P2651100484278142857
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  12 * SequenceMachineLib.triUpLeft a n + 8 * SequenceMachineLib.triUp a n
+
+end
+
+end A038290.P2651100484278142857
+
+noncomputable section
+
+/-- A038290: Triangle whose (i,j)-th entry is binomial(i,j)*8^(i-j)*12^j.
+
+Offset 0, canonical program `A038290.P2651100484278142857`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038290 (n : ℕ) : ℤ :=
+  (A038290.P2651100484278142857.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038290.provenance : SequenceMachineLib.Provenance := .assumedProven
 
 /-! ## A038291.P15717241667707051866
 
@@ -12009,6 +13386,314 @@ end
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A038291.provenance : SequenceMachineLib.Provenance := .assumedProven
 
+/-! ## A038292.P5039867382334243777
+
+`2*T(n-1,k-1)+9*T(n-1,k)` with `a(0)=1`
+-/
+
+namespace A038292.P5039867382334243777
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  2 * SequenceMachineLib.triUpLeft a n + 9 * SequenceMachineLib.triUp a n
+
+end
+
+end A038292.P5039867382334243777
+
+noncomputable section
+
+/-- A038292: Triangle whose (i,j)-th entry is binomial(i,j)*9^(i-j)*2^j.
+
+Offset 0, canonical program `A038292.P5039867382334243777`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038292 (n : ℕ) : ℤ :=
+  (A038292.P5039867382334243777.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038292.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A038293.P15801429622284424798
+
+`3*T(n-1,k-1)+9*T(n-1,k)` with `a(0)=1`
+-/
+
+namespace A038293.P15801429622284424798
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  3 * SequenceMachineLib.triUpLeft a n + 9 * SequenceMachineLib.triUp a n
+
+end
+
+end A038293.P15801429622284424798
+
+noncomputable section
+
+/-- A038293: Triangle whose (i,j)-th entry is binomial(i,j)*9^(i-j)*3^j.
+
+Offset 0, canonical program `A038293.P15801429622284424798`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038293 (n : ℕ) : ℤ :=
+  (A038293.P15801429622284424798.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038293.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A038294.P1675035609535815106
+
+`4*T(n-1,k-1)+9*T(n-1,k)` with `a(0)=1`
+-/
+
+namespace A038294.P1675035609535815106
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  4 * SequenceMachineLib.triUpLeft a n + 9 * SequenceMachineLib.triUp a n
+
+end
+
+end A038294.P1675035609535815106
+
+noncomputable section
+
+/-- A038294: Triangle whose (i,j)-th entry is binomial(i,j)*9^(i-j)*4^j.
+
+Offset 0, canonical program `A038294.P1675035609535815106`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038294 (n : ℕ) : ℤ :=
+  (A038294.P1675035609535815106.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038294.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A038295.P4812595356853765497
+
+`5*T(n-1,k-1)+9*T(n-1,k)` with `a(0)=1`
+-/
+
+namespace A038295.P4812595356853765497
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  5 * SequenceMachineLib.triUpLeft a n + 9 * SequenceMachineLib.triUp a n
+
+end
+
+end A038295.P4812595356853765497
+
+noncomputable section
+
+/-- A038295: Triangle whose (i,j)-th entry is binomial(i,j)*9^(i-j)*5^j.
+
+Offset 0, canonical program `A038295.P4812595356853765497`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038295 (n : ℕ) : ℤ :=
+  (A038295.P4812595356853765497.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038295.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A038296.P11600268784696738297
+
+`6*T(n-1,k-1)+9*T(n-1,k)` with `a(0)=1`
+-/
+
+namespace A038296.P11600268784696738297
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  6 * SequenceMachineLib.triUpLeft a n + 9 * SequenceMachineLib.triUp a n
+
+end
+
+end A038296.P11600268784696738297
+
+noncomputable section
+
+/-- A038296: Triangle whose (i,j)-th entry is binomial(i,j)*9^(i-j)*6^j.
+
+Offset 0, canonical program `A038296.P11600268784696738297`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038296 (n : ℕ) : ℤ :=
+  (A038296.P11600268784696738297.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038296.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A038297.P11834228706328311424
+
+`7*T(n-1,k-1)+9*T(n-1,k)` with `a(0)=1`
+-/
+
+namespace A038297.P11834228706328311424
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  7 * SequenceMachineLib.triUpLeft a n + 9 * SequenceMachineLib.triUp a n
+
+end
+
+end A038297.P11834228706328311424
+
+noncomputable section
+
+/-- A038297: Triangle whose (i,j)-th entry is binomial(i,j)*9^(i-j)*7^j.
+
+Offset 0, canonical program `A038297.P11834228706328311424`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038297 (n : ℕ) : ℤ :=
+  (A038297.P11834228706328311424.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038297.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A038298.P4617896043089191591
+
+`8*T(n-1,k-1)+9*T(n-1,k)` with `a(0)=1`
+-/
+
+namespace A038298.P4617896043089191591
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  8 * SequenceMachineLib.triUpLeft a n + 9 * SequenceMachineLib.triUp a n
+
+end
+
+end A038298.P4617896043089191591
+
+noncomputable section
+
+/-- A038298: Triangle whose (i,j)-th entry is binomial(i,j)*9^(i-j)*8^j.
+
+Offset 0, canonical program `A038298.P4617896043089191591`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038298 (n : ℕ) : ℤ :=
+  (A038298.P4617896043089191591.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038298.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A038299.P10022356774824597676
+
+`9*(T(n-1,k-1)+T(n-1,k))` with `a(0)=1`
+-/
+
+namespace A038299.P10022356774824597676
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  9 * (SequenceMachineLib.triUpLeft a n + SequenceMachineLib.triUp a n)
+
+end
+
+end A038299.P10022356774824597676
+
+noncomputable section
+
+/-- A038299: Triangle whose (i,j)-th entry is binomial(i,j)*9^(i-j)*9^j.
+
+Offset 0, canonical program `A038299.P10022356774824597676`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038299 (n : ℕ) : ℤ :=
+  (A038299.P10022356774824597676.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038299.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A038300.P7669772854057174415
+
+`10*T(n-1,k-1)+9*T(n-1,k)` with `a(0)=1`
+-/
+
+namespace A038300.P7669772854057174415
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  10 * SequenceMachineLib.triUpLeft a n + 9 * SequenceMachineLib.triUp a n
+
+end
+
+end A038300.P7669772854057174415
+
+noncomputable section
+
+/-- A038300: Triangle whose (i,j)-th entry is binomial(i,j)*9^(i-j)*10^j.
+
+Offset 0, canonical program `A038300.P7669772854057174415`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038300 (n : ℕ) : ℤ :=
+  (A038300.P7669772854057174415.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038300.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A038301.P805663297418880400
+
+`11*T(n-1,k-1)+9*T(n-1,k)` with `a(0)=1`
+-/
+
+namespace A038301.P805663297418880400
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  11 * SequenceMachineLib.triUpLeft a n + 9 * SequenceMachineLib.triUp a n
+
+end
+
+end A038301.P805663297418880400
+
+noncomputable section
+
+/-- A038301: Triangle whose (i,j)-th entry is binomial(i,j)*9^(i-j)*11^j.
+
+Offset 0, canonical program `A038301.P805663297418880400`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038301 (n : ℕ) : ℤ :=
+  (A038301.P805663297418880400.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038301.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A038302.P1352382833084290060
+
+`12*T(n-1,k-1)+9*T(n-1,k)` with `a(0)=1`
+-/
+
+namespace A038302.P1352382833084290060
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  12 * SequenceMachineLib.triUpLeft a n + 9 * SequenceMachineLib.triUp a n
+
+end
+
+end A038302.P1352382833084290060
+
+noncomputable section
+
+/-- A038302: Triangle whose (i,j)-th entry is binomial(i,j)*9^(i-j)*12^j.
+
+Offset 0, canonical program `A038302.P1352382833084290060`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038302 (n : ℕ) : ℤ :=
+  (A038302.P1352382833084290060.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038302.provenance : SequenceMachineLib.Provenance := .assumedProven
+
 /-! ## A038303.P11464826789693520715
 
 `10*T(n-1,k)+T(n-1,k-1)` with `a(0)=1`
@@ -12037,6 +13722,202 @@ end
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A038303.provenance : SequenceMachineLib.Provenance := .assumedProven
 
+/-! ## A038304.P14431636069812442120
+
+`2*T(n-1,k-1)+10*T(n-1,k)` with `a(0)=1`
+-/
+
+namespace A038304.P14431636069812442120
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  2 * SequenceMachineLib.triUpLeft a n + 10 * SequenceMachineLib.triUp a n
+
+end
+
+end A038304.P14431636069812442120
+
+noncomputable section
+
+/-- A038304: Triangle whose (i,j)-th entry is binomial(i,j)*10^(i-j)*2^j.
+
+Offset 0, canonical program `A038304.P14431636069812442120`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038304 (n : ℕ) : ℤ :=
+  (A038304.P14431636069812442120.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038304.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A038305.P2280904948665396029
+
+`3*T(n-1,k-1)+10*T(n-1,k)` with `a(0)=1`
+-/
+
+namespace A038305.P2280904948665396029
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  3 * SequenceMachineLib.triUpLeft a n + 10 * SequenceMachineLib.triUp a n
+
+end
+
+end A038305.P2280904948665396029
+
+noncomputable section
+
+/-- A038305: Triangle whose (i,j)-th entry is binomial(i,j)*10^(i-j)*3^j.
+
+Offset 0, canonical program `A038305.P2280904948665396029`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038305 (n : ℕ) : ℤ :=
+  (A038305.P2280904948665396029.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038305.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A038306.P5751657034862738755
+
+`4*T(n-1,k-1)+10*T(n-1,k)` with `a(0)=1`
+-/
+
+namespace A038306.P5751657034862738755
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  4 * SequenceMachineLib.triUpLeft a n + 10 * SequenceMachineLib.triUp a n
+
+end
+
+end A038306.P5751657034862738755
+
+noncomputable section
+
+/-- A038306: Triangle whose (i,j)-th entry is binomial(i,j)*10^(i-j)*4^j.
+
+Offset 0, canonical program `A038306.P5751657034862738755`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038306 (n : ℕ) : ℤ :=
+  (A038306.P5751657034862738755.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038306.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A038307.P9758263587815543959
+
+`5*T(n-1,k-1)+10*T(n-1,k)` with `a(0)=1`
+-/
+
+namespace A038307.P9758263587815543959
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  5 * SequenceMachineLib.triUpLeft a n + 10 * SequenceMachineLib.triUp a n
+
+end
+
+end A038307.P9758263587815543959
+
+noncomputable section
+
+/-- A038307: Triangle whose (i,j)-th entry is binomial(i,j)*10^(i-j)*5^j.
+
+Offset 0, canonical program `A038307.P9758263587815543959`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038307 (n : ℕ) : ℤ :=
+  (A038307.P9758263587815543959.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038307.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A038308.P3074764155497701830
+
+`6*T(n-1,k-1)+10*T(n-1,k)` with `a(0)=1`
+-/
+
+namespace A038308.P3074764155497701830
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  6 * SequenceMachineLib.triUpLeft a n + 10 * SequenceMachineLib.triUp a n
+
+end
+
+end A038308.P3074764155497701830
+
+noncomputable section
+
+/-- A038308: Triangle whose (i,j)-th entry is binomial(i,j)*10^(i-j)*6^j.
+
+Offset 0, canonical program `A038308.P3074764155497701830`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038308 (n : ℕ) : ℤ :=
+  (A038308.P3074764155497701830.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038308.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A038309.P8432487629853480408
+
+`7*T(n-1,k-1)+10*T(n-1,k)` with `a(0)=1`
+-/
+
+namespace A038309.P8432487629853480408
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  7 * SequenceMachineLib.triUpLeft a n + 10 * SequenceMachineLib.triUp a n
+
+end
+
+end A038309.P8432487629853480408
+
+noncomputable section
+
+/-- A038309: Triangle whose (i,j)-th entry is binomial(i,j)*10^(i-j)*7^j.
+
+Offset 0, canonical program `A038309.P8432487629853480408`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038309 (n : ℕ) : ℤ :=
+  (A038309.P8432487629853480408.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038309.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A038310.P6711616039423519081
+
+`8*T(n-1,k-1)+10*T(n-1,k)` with `a(0)=1`
+-/
+
+namespace A038310.P6711616039423519081
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  8 * SequenceMachineLib.triUpLeft a n + 10 * SequenceMachineLib.triUp a n
+
+end
+
+end A038310.P6711616039423519081
+
+noncomputable section
+
+/-- A038310: Triangle whose (i,j)-th entry is binomial(i,j)*10^(i-j)*8^j.
+
+Offset 0, canonical program `A038310.P6711616039423519081`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038310 (n : ℕ) : ℤ :=
+  (A038310.P6711616039423519081.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038310.provenance : SequenceMachineLib.Provenance := .assumedProven
+
 /-! ## A038311.P6548359371239666693
 
 `9*T(n-1,k-1)+10*T(n-1,k)` with `a(0)=1`
@@ -12064,6 +13945,34 @@ end
 
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A038311.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A038312.P7846180103694280931
+
+`10*(T(n-1,k-1)+T(n-1,k))` with `a(0)=1`
+-/
+
+namespace A038312.P7846180103694280931
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  10 * (SequenceMachineLib.triUpLeft a n + SequenceMachineLib.triUp a n)
+
+end
+
+end A038312.P7846180103694280931
+
+noncomputable section
+
+/-- A038312: Triangle whose (i,j)-th entry is binomial(i,j)*10^(i-j)*10^j.
+
+Offset 0, canonical program `A038312.P7846180103694280931`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038312 (n : ℕ) : ℤ :=
+  (A038312.P7846180103694280931.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A038312.provenance : SequenceMachineLib.Provenance := .assumedProven
 
 /-! ## A038313.P4686850154791518533
 
@@ -26345,1908 +28254,4 @@ end
 
 /-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041425.anchor (n : ℕ) : (A041425 n : ℝ) = (GenContFract.of (√228 : ℝ)).dens n` in `Proof.A041.A041425`. -/
 def A041425.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041428.P1622638234478473699
-
-`ogf((15+91x+15x^2-x^3)/(1-182x^2+x^4))`
--/
-
-namespace A041428.P1622638234478473699
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [15, 91, 15, -1] [1, 0, -182, 0, 1] n
-
-end
-
-end A041428.P1622638234478473699
-
-noncomputable section
-
-/-- A041428: Numerators of continued fraction convergents to sqrt(230).
-
-Offset 0, canonical program `A041428.P1622638234478473699`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041428.anchor (n : ℕ) : (A041428 n : ℝ) = (GenContFract.of (√230 : ℝ)).nums n` in `Proof.A041.A041428`. -/
-def A041428 (n : ℕ) : ℤ :=
-  A041428.P1622638234478473699.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041428.anchor (n : ℕ) : (A041428 n : ℝ) = (GenContFract.of (√230 : ℝ)).nums n` in `Proof.A041.A041428`. -/
-def A041428.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041429.P6901508832610064429
-
-`ogf((1+6x-x^2)/(1-182x^2+x^4))`
--/
-
-namespace A041429.P6901508832610064429
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 6, -1] [1, 0, -182, 0, 1] n
-
-end
-
-end A041429.P6901508832610064429
-
-noncomputable section
-
-/-- A041429: Denominators of continued fraction convergents to sqrt(230).
-
-Offset 0, canonical program `A041429.P6901508832610064429`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041429.anchor (n : ℕ) : (A041429 n : ℝ) = (GenContFract.of (√230 : ℝ)).dens n` in `Proof.A041.A041429`. -/
-def A041429 (n : ℕ) : ℤ :=
-  A041429.P6901508832610064429.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041429.anchor (n : ℕ) : (A041429 n : ℝ) = (GenContFract.of (√230 : ℝ)).dens n` in `Proof.A041.A041429`. -/
-def A041429.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041430.P1782977973169194638
-
-`ogf((15+76x+15x^2-x^3)/(1-152x^2+x^4))`
--/
-
-namespace A041430.P1782977973169194638
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [15, 76, 15, -1] [1, 0, -152, 0, 1] n
-
-end
-
-end A041430.P1782977973169194638
-
-noncomputable section
-
-/-- A041430: Numerators of continued fraction convergents to sqrt(231).
-
-Offset 0, canonical program `A041430.P1782977973169194638`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041430.anchor (n : ℕ) : (A041430 n : ℝ) = (GenContFract.of (√231 : ℝ)).nums n` in `Proof.A041.A041430`. -/
-def A041430 (n : ℕ) : ℤ :=
-  A041430.P1782977973169194638.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041430.anchor (n : ℕ) : (A041430 n : ℝ) = (GenContFract.of (√231 : ℝ)).nums n` in `Proof.A041.A041430`. -/
-def A041430.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041431.P2027833437948310289
-
-`152*a(n-2)-a(n-4)` with `a(0)=1, a(1)=5, a(2)=151, a(3)=760`
--/
-
-namespace A041431.P2027833437948310289
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 5, 151, 760] fun n a =>
-  152 * a (n - 2) - a (n - 4)
-
-end
-
-end A041431.P2027833437948310289
-
-noncomputable section
-
-/-- A041431: Denominators of continued fraction convergents to sqrt(231).
-
-Offset 0, canonical program `A041431.P2027833437948310289`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041431.anchor (n : ℕ) : (A041431 n : ℝ) = (GenContFract.of (√231 : ℝ)).dens n` in `Proof.A041.A041431`. -/
-def A041431 (n : ℕ) : ℤ :=
-  A041431.P2027833437948310289.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041431.anchor (n : ℕ) : (A041431 n : ℝ) = (GenContFract.of (√231 : ℝ)).dens n` in `Proof.A041.A041431`. -/
-def A041431.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041438.P6517690476659819892
-
-`ogf((15+46x+15x^2-x^3)/(1-92x^2+x^4))`
--/
-
-namespace A041438.P6517690476659819892
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [15, 46, 15, -1] [1, 0, -92, 0, 1] n
-
-end
-
-end A041438.P6517690476659819892
-
-noncomputable section
-
-/-- A041438: Numerators of continued fraction convergents to sqrt(235).
-
-Offset 0, canonical program `A041438.P6517690476659819892`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041438.anchor (n : ℕ) : (A041438 n : ℝ) = (GenContFract.of (√235 : ℝ)).nums n` in `Proof.A041.A041438`. -/
-def A041438 (n : ℕ) : ℤ :=
-  A041438.P6517690476659819892.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041438.anchor (n : ℕ) : (A041438 n : ℝ) = (GenContFract.of (√235 : ℝ)).nums n` in `Proof.A041.A041438`. -/
-def A041438.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041439.P10419158337699377257
-
-`92*a(n-2)-a(n-4)` with `a(0)=1, a(1)=3, a(2)=91, a(3)=276`
--/
-
-namespace A041439.P10419158337699377257
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 3, 91, 276] fun n a =>
-  92 * a (n - 2) - a (n - 4)
-
-end
-
-end A041439.P10419158337699377257
-
-noncomputable section
-
-/-- A041439: Denominators of continued fraction convergents to sqrt(235).
-
-Offset 0, canonical program `A041439.P10419158337699377257`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041439.anchor (n : ℕ) : (A041439 n : ℝ) = (GenContFract.of (√235 : ℝ)).dens n` in `Proof.A041.A041439`. -/
-def A041439 (n : ℕ) : ℤ :=
-  A041439.P10419158337699377257.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041439.anchor (n : ℕ) : (A041439 n : ℝ) = (GenContFract.of (√235 : ℝ)).dens n` in `Proof.A041.A041439`. -/
-def A041439.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041448.P15061804610161447109
-
-`ogf((15+31x+15x^2-x^3)/(1-62x^2+x^4))`
--/
-
-namespace A041448.P15061804610161447109
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [15, 31, 15, -1] [1, 0, -62, 0, 1] n
-
-end
-
-end A041448.P15061804610161447109
-
-noncomputable section
-
-/-- A041448: Numerators of continued fraction convergents to sqrt(240).
-
-Offset 0, canonical program `A041448.P15061804610161447109`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041448.anchor (n : ℕ) : (A041448 n : ℝ) = (GenContFract.of (√240 : ℝ)).nums n` in `Proof.A041.A041448`. -/
-def A041448 (n : ℕ) : ℤ :=
-  A041448.P15061804610161447109.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041448.anchor (n : ℕ) : (A041448 n : ℝ) = (GenContFract.of (√240 : ℝ)).nums n` in `Proof.A041.A041448`. -/
-def A041448.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041449.P12210422637638911024
-
-`62*a(n-2)-a(n-4)` with `a(0)=1, a(1)=2, a(2)=61, a(3)=124`
--/
-
-namespace A041449.P12210422637638911024
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2, 61, 124] fun n a =>
-  62 * a (n - 2) - a (n - 4)
-
-end
-
-end A041449.P12210422637638911024
-
-noncomputable section
-
-/-- A041449: Denominators of continued fraction convergents to sqrt(240).
-
-Offset 0, canonical program `A041449.P12210422637638911024`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041449.anchor (n : ℕ) : (A041449 n : ℝ) = (GenContFract.of (√240 : ℝ)).dens n` in `Proof.A041.A041449`. -/
-def A041449 (n : ℕ) : ℤ :=
-  A041449.P12210422637638911024.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041449.anchor (n : ℕ) : (A041449 n : ℝ) = (GenContFract.of (√240 : ℝ)).dens n` in `Proof.A041.A041449`. -/
-def A041449.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041464.P8075414937990553294
-
-`ogf((15+16x+47x^2+63x^3+47x^4-16x^5+15x^6-x^7)/(1-126x^4+x^8))`
--/
-
-namespace A041464.P8075414937990553294
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [15, 16, 47, 63, 47, -16, 15, -1] [1, 0, 0, 0, -126, 0, 0, 0, 1] n
-
-end
-
-end A041464.P8075414937990553294
-
-noncomputable section
-
-/-- A041464: Numerators of continued fraction convergents to sqrt(248).
-
-Offset 0, canonical program `A041464.P8075414937990553294`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041464.anchor (n : ℕ) : (A041464 n : ℝ) = (GenContFract.of (√248 : ℝ)).nums n` in `Proof.A041.A041464`. -/
-def A041464 (n : ℕ) : ℤ :=
-  A041464.P8075414937990553294.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041464.anchor (n : ℕ) : (A041464 n : ℝ) = (GenContFract.of (√248 : ℝ)).nums n` in `Proof.A041.A041464`. -/
-def A041464.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041465.P14264061000374031653
-
-`126*a(n-4)-a(n-8)` with `a(0)=1, a(1)=1, a(2)=3, a(3)=4, a(4)=123, a(5)=127, a(6)=377, a(7)=504`
--/
-
-namespace A041465.P14264061000374031653
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1, 3, 4, 123, 127, 377, 504] fun n a =>
-  126 * a (n - 4) - a (n - 8)
-
-end
-
-end A041465.P14264061000374031653
-
-noncomputable section
-
-/-- A041465: Denominators of continued fraction convergents to sqrt(248).
-
-Offset 0, canonical program `A041465.P14264061000374031653`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041465.anchor (n : ℕ) : (A041465 n : ℝ) = (GenContFract.of (√248 : ℝ)).dens n` in `Proof.A041.A041465`. -/
-def A041465 (n : ℕ) : ℤ :=
-  A041465.P14264061000374031653.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041465.anchor (n : ℕ) : (A041465 n : ℝ) = (GenContFract.of (√248 : ℝ)).dens n` in `Proof.A041.A041465`. -/
-def A041465.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041472.P9264905360067401112
-
-`ogf((15+16x+111x^2+127x^3+111x^4-16x^5+15x^6-x^7)/(1-254x^4+x^8))`
--/
-
-namespace A041472.P9264905360067401112
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [15, 16, 111, 127, 111, -16, 15, -1] [1, 0, 0, 0, -254, 0, 0, 0, 1] n
-
-end
-
-end A041472.P9264905360067401112
-
-noncomputable section
-
-/-- A041472: Numerators of continued fraction convergents to sqrt(252).
-
-Offset 0, canonical program `A041472.P9264905360067401112`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041472.anchor (n : ℕ) : (A041472 n : ℝ) = (GenContFract.of (√252 : ℝ)).nums n` in `Proof.A041.A041472`. -/
-def A041472 (n : ℕ) : ℤ :=
-  A041472.P9264905360067401112.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041472.anchor (n : ℕ) : (A041472 n : ℝ) = (GenContFract.of (√252 : ℝ)).nums n` in `Proof.A041.A041472`. -/
-def A041472.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041473.P17087818268559922236
-
-`ogf((1+x+7x^2+8x^3-7x^4+x^5-x^6)/(1-254x^4+x^8))`
--/
-
-namespace A041473.P17087818268559922236
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 1, 7, 8, -7, 1, -1] [1, 0, 0, 0, -254, 0, 0, 0, 1] n
-
-end
-
-end A041473.P17087818268559922236
-
-noncomputable section
-
-/-- A041473: Denominators of continued fraction convergents to sqrt(252).
-
-Offset 0, canonical program `A041473.P17087818268559922236`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041473.anchor (n : ℕ) : (A041473 n : ℝ) = (GenContFract.of (√252 : ℝ)).dens n` in `Proof.A041.A041473`. -/
-def A041473 (n : ℕ) : ℤ :=
-  A041473.P17087818268559922236.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041473.anchor (n : ℕ) : (A041473 n : ℝ) = (GenContFract.of (√252 : ℝ)).dens n` in `Proof.A041.A041473`. -/
-def A041473.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041476.P6733921093853630762
-
-`ogf((15+16x+239x^2+255x^3+239x^4-16x^5+15x^6-x^7)/(1-510x^4+x^8))`
--/
-
-namespace A041476.P6733921093853630762
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [15, 16, 239, 255, 239, -16, 15, -1] [1, 0, 0, 0, -510, 0, 0, 0, 1] n
-
-end
-
-end A041476.P6733921093853630762
-
-noncomputable section
-
-/-- A041476: Numerators of continued fraction convergents to sqrt(254).
-
-Offset 0, canonical program `A041476.P6733921093853630762`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041476.anchor (n : ℕ) : (A041476 n : ℝ) = (GenContFract.of (√254 : ℝ)).nums n` in `Proof.A041.A041476`. -/
-def A041476 (n : ℕ) : ℤ :=
-  A041476.P6733921093853630762.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041476.anchor (n : ℕ) : (A041476 n : ℝ) = (GenContFract.of (√254 : ℝ)).nums n` in `Proof.A041.A041476`. -/
-def A041476.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041477.P5585359810057735737
-
-`ogf((1+x+15x^2+16x^3-15x^4+x^5-x^6)/(1-510x^4+x^8))`
--/
-
-namespace A041477.P5585359810057735737
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 1, 15, 16, -15, 1, -1] [1, 0, 0, 0, -510, 0, 0, 0, 1] n
-
-end
-
-end A041477.P5585359810057735737
-
-noncomputable section
-
-/-- A041477: Denominators of continued fraction convergents to sqrt(254).
-
-Offset 0, canonical program `A041477.P5585359810057735737`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041477.anchor (n : ℕ) : (A041477 n : ℝ) = (GenContFract.of (√254 : ℝ)).dens n` in `Proof.A041.A041477`. -/
-def A041477 (n : ℕ) : ℤ :=
-  A041477.P5585359810057735737.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041477.anchor (n : ℕ) : (A041477 n : ℝ) = (GenContFract.of (√254 : ℝ)).dens n` in `Proof.A041.A041477`. -/
-def A041477.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041478.P1179460211020322223
-
-`32*a(n-2)-a(n-4)` with `a(0)=15, a(1)=16, a(2)=495, a(3)=511`
--/
-
-namespace A041478.P1179460211020322223
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [15, 16, 495, 511] fun n a =>
-  32 * a (n - 2) - a (n - 4)
-
-end
-
-end A041478.P1179460211020322223
-
-noncomputable section
-
-/-- A041478: Numerators of continued fraction convergents to sqrt(255).
-
-Offset 0, canonical program `A041478.P1179460211020322223`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041478.anchor (n : ℕ) : (A041478 n : ℝ) = (GenContFract.of (√255 : ℝ)).nums n` in `Proof.A041.A041478`. -/
-def A041478 (n : ℕ) : ℤ :=
-  A041478.P1179460211020322223.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041478.anchor (n : ℕ) : (A041478 n : ℝ) = (GenContFract.of (√255 : ℝ)).nums n` in `Proof.A041.A041478`. -/
-def A041478.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041479.P2925435912667457627
-
-`32*a(n-2)-a(n-4)` with `a(0)=1, a(1)=1, a(2)=31, a(3)=32`
--/
-
-namespace A041479.P2925435912667457627
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1, 31, 32] fun n a =>
-  32 * a (n - 2) - a (n - 4)
-
-end
-
-end A041479.P2925435912667457627
-
-noncomputable section
-
-/-- A041479: Denominators of continued fraction convergents to sqrt(255).
-
-Offset 0, canonical program `A041479.P2925435912667457627`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041479.anchor (n : ℕ) : (A041479 n : ℝ) = (GenContFract.of (√255 : ℝ)).dens n` in `Proof.A041.A041479`. -/
-def A041479 (n : ℕ) : ℤ :=
-  A041479.P2925435912667457627.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041479.anchor (n : ℕ) : (A041479 n : ℝ) = (GenContFract.of (√255 : ℝ)).dens n` in `Proof.A041.A041479`. -/
-def A041479.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041480.P9004111715685717379
-
-`32*a(n-1)+a(n-2)` with `a(0)=16, a(1)=513`
--/
-
-namespace A041480.P9004111715685717379
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [16, 513] fun n a =>
-  32 * a (n - 1) + a (n - 2)
-
-end
-
-end A041480.P9004111715685717379
-
-noncomputable section
-
-/-- A041480: Numerators of continued fraction convergents to sqrt(257).
-
-Offset 0, canonical program `A041480.P9004111715685717379`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041480.anchor (n : ℕ) : (A041480 n : ℝ) = (GenContFract.of (√257 : ℝ)).nums n` in `Proof.A041.A041480`. -/
-def A041480 (n : ℕ) : ℤ :=
-  (A041480.P9004111715685717379.a n : ℤ)
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041480.anchor (n : ℕ) : (A041480 n : ℝ) = (GenContFract.of (√257 : ℝ)).nums n` in `Proof.A041.A041480`. -/
-def A041480.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041481.P15774706121313836305
-
-`32*a(n-1)+a(n-2)` with `a(0)=1, a(1)=32`
--/
-
-namespace A041481.P15774706121313836305
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [1, 32] fun n a =>
-  32 * a (n - 1) + a (n - 2)
-
-end
-
-end A041481.P15774706121313836305
-
-noncomputable section
-
-/-- A041481: Denominators of continued fraction convergents to sqrt(257).
-
-Offset 0, canonical program `A041481.P15774706121313836305`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041481.anchor (n : ℕ) : (A041481 n : ℝ) = (GenContFract.of (√257 : ℝ)).dens n` in `Proof.A041.A041481`. -/
-def A041481 (n : ℕ) : ℤ :=
-  (A041481.P15774706121313836305.a n : ℤ)
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041481.anchor (n : ℕ) : (A041481 n : ℝ) = (GenContFract.of (√257 : ℝ)).dens n` in `Proof.A041.A041481`. -/
-def A041481.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041482.P3853164236718822807
-
-`ogf((16+257x+16x^2-x^3)/(1-514x^2+x^4))`
--/
-
-namespace A041482.P3853164236718822807
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [16, 257, 16, -1] [1, 0, -514, 0, 1] n
-
-end
-
-end A041482.P3853164236718822807
-
-noncomputable section
-
-/-- A041482: Numerators of continued fraction convergents to sqrt(258).
-
-Offset 0, canonical program `A041482.P3853164236718822807`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041482.anchor (n : ℕ) : (A041482 n : ℝ) = (GenContFract.of (√258 : ℝ)).nums n` in `Proof.A041.A041482`. -/
-def A041482 (n : ℕ) : ℤ :=
-  A041482.P3853164236718822807.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041482.anchor (n : ℕ) : (A041482 n : ℝ) = (GenContFract.of (√258 : ℝ)).nums n` in `Proof.A041.A041482`. -/
-def A041482.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041483.P9978855197741268548
-
-`ogf((1+16x-x^2)/(1-514x^2+x^4))`
--/
-
-namespace A041483.P9978855197741268548
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 16, -1] [1, 0, -514, 0, 1] n
-
-end
-
-end A041483.P9978855197741268548
-
-noncomputable section
-
-/-- A041483: Denominators of continued fraction convergents to sqrt(258).
-
-Offset 0, canonical program `A041483.P9978855197741268548`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041483.anchor (n : ℕ) : (A041483 n : ℝ) = (GenContFract.of (√258 : ℝ)).dens n` in `Proof.A041.A041483`. -/
-def A041483 (n : ℕ) : ℤ :=
-  A041483.P9978855197741268548.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041483.anchor (n : ℕ) : (A041483 n : ℝ) = (GenContFract.of (√258 : ℝ)).dens n` in `Proof.A041.A041483`. -/
-def A041483.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041486.P2004875329500029528
-
-`ogf((16+129x+16x^2-x^3)/(1-258x^2+x^4))`
--/
-
-namespace A041486.P2004875329500029528
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [16, 129, 16, -1] [1, 0, -258, 0, 1] n
-
-end
-
-end A041486.P2004875329500029528
-
-noncomputable section
-
-/-- A041486: Numerators of continued fraction convergents to sqrt(260).
-
-Offset 0, canonical program `A041486.P2004875329500029528`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041486.anchor (n : ℕ) : (A041486 n : ℝ) = (GenContFract.of (√260 : ℝ)).nums n` in `Proof.A041.A041486`. -/
-def A041486 (n : ℕ) : ℤ :=
-  A041486.P2004875329500029528.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041486.anchor (n : ℕ) : (A041486 n : ℝ) = (GenContFract.of (√260 : ℝ)).nums n` in `Proof.A041.A041486`. -/
-def A041486.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041487.P13768263578995308418
-
-`ogf((1+8x-x^2)/(1-258x^2+x^4))`
--/
-
-namespace A041487.P13768263578995308418
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 8, -1] [1, 0, -258, 0, 1] n
-
-end
-
-end A041487.P13768263578995308418
-
-noncomputable section
-
-/-- A041487: Denominators of continued fraction convergents to sqrt(260).
-
-Offset 0, canonical program `A041487.P13768263578995308418`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041487.anchor (n : ℕ) : (A041487 n : ℝ) = (GenContFract.of (√260 : ℝ)).dens n` in `Proof.A041.A041487`. -/
-def A041487 (n : ℕ) : ℤ :=
-  A041487.P13768263578995308418.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041487.anchor (n : ℕ) : (A041487 n : ℝ) = (GenContFract.of (√260 : ℝ)).dens n` in `Proof.A041.A041487`. -/
-def A041487.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041494.P17327335274612610127
-
-`ogf((16+65x+16x^2-x^3)/(1-130x^2+x^4))`
--/
-
-namespace A041494.P17327335274612610127
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [16, 65, 16, -1] [1, 0, -130, 0, 1] n
-
-end
-
-end A041494.P17327335274612610127
-
-noncomputable section
-
-/-- A041494: Numerators of continued fraction convergents to sqrt(264).
-
-Offset 0, canonical program `A041494.P17327335274612610127`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041494.anchor (n : ℕ) : (A041494 n : ℝ) = (GenContFract.of (√264 : ℝ)).nums n` in `Proof.A041.A041494`. -/
-def A041494 (n : ℕ) : ℤ :=
-  A041494.P17327335274612610127.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041494.anchor (n : ℕ) : (A041494 n : ℝ) = (GenContFract.of (√264 : ℝ)).nums n` in `Proof.A041.A041494`. -/
-def A041494.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041495.P14440834958764098737
-
-`130*a(n-2)-a(n-4)` with `a(0)=1, a(1)=4, a(2)=129, a(3)=520`
--/
-
-namespace A041495.P14440834958764098737
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 4, 129, 520] fun n a =>
-  130 * a (n - 2) - a (n - 4)
-
-end
-
-end A041495.P14440834958764098737
-
-noncomputable section
-
-/-- A041495: Denominators of continued fraction convergents to sqrt(264).
-
-Offset 0, canonical program `A041495.P14440834958764098737`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041495.anchor (n : ℕ) : (A041495 n : ℝ) = (GenContFract.of (√264 : ℝ)).dens n` in `Proof.A041.A041495`. -/
-def A041495 (n : ℕ) : ℤ :=
-  A041495.P14440834958764098737.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041495.anchor (n : ℕ) : (A041495 n : ℝ) = (GenContFract.of (√264 : ℝ)).dens n` in `Proof.A041.A041495`. -/
-def A041495.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041504.P17117789972309414542
-
-`ogf((16+33x+82x^2+33x^3-16x^4+x^5)/(1-164x^3-x^6))`
--/
-
-namespace A041504.P17117789972309414542
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [16, 33, 82, 33, -16, 1] [1, 0, 0, -164, 0, 0, -1] n
-
-end
-
-end A041504.P17117789972309414542
-
-noncomputable section
-
-/-- A041504: Numerators of continued fraction convergents to sqrt(269).
-
-Offset 0, canonical program `A041504.P17117789972309414542`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041504.anchor (n : ℕ) : (A041504 n : ℝ) = (GenContFract.of (√269 : ℝ)).nums n` in `Proof.A041.A041504`. -/
-def A041504 (n : ℕ) : ℤ :=
-  A041504.P17117789972309414542.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041504.anchor (n : ℕ) : (A041504 n : ℝ) = (GenContFract.of (√269 : ℝ)).nums n` in `Proof.A041.A041504`. -/
-def A041504.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041505.P5522797116918286836
-
-`164*a(n-3)+a(n-6)` with `a(0)=1, a(1)=2, a(2)=5, a(3)=162, a(4)=329, a(5)=820`
--/
-
-namespace A041505.P5522797116918286836
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [1, 2, 5, 162, 329, 820] fun n a =>
-  164 * a (n - 3) + a (n - 6)
-
-end
-
-end A041505.P5522797116918286836
-
-noncomputable section
-
-/-- A041505: Denominators of continued fraction convergents to sqrt(269).
-
-Offset 0, canonical program `A041505.P5522797116918286836`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041505.anchor (n : ℕ) : (A041505 n : ℝ) = (GenContFract.of (√269 : ℝ)).dens n` in `Proof.A041.A041505`. -/
-def A041505 (n : ℕ) : ℤ :=
-  (A041505.P5522797116918286836.a n : ℤ)
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041505.anchor (n : ℕ) : (A041505 n : ℝ) = (GenContFract.of (√269 : ℝ)).dens n` in `Proof.A041.A041505`. -/
-def A041505.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041510.P12099896148885497788
-
-`ogf((16+33x+16x^2-x^3)/(1-66x^2+x^4))`
--/
-
-namespace A041510.P12099896148885497788
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [16, 33, 16, -1] [1, 0, -66, 0, 1] n
-
-end
-
-end A041510.P12099896148885497788
-
-noncomputable section
-
-/-- A041510: Numerators of continued fraction convergents to sqrt(272).
-
-Offset 0, canonical program `A041510.P12099896148885497788`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041510.anchor (n : ℕ) : (A041510 n : ℝ) = (GenContFract.of (√272 : ℝ)).nums n` in `Proof.A041.A041510`. -/
-def A041510 (n : ℕ) : ℤ :=
-  A041510.P12099896148885497788.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041510.anchor (n : ℕ) : (A041510 n : ℝ) = (GenContFract.of (√272 : ℝ)).nums n` in `Proof.A041.A041510`. -/
-def A041510.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041511.P6997673176157051633
-
-`66*a(n-2)-a(n-4)` with `a(0)=1, a(1)=2, a(2)=65, a(3)=132`
--/
-
-namespace A041511.P6997673176157051633
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2, 65, 132] fun n a =>
-  66 * a (n - 2) - a (n - 4)
-
-end
-
-end A041511.P6997673176157051633
-
-noncomputable section
-
-/-- A041511: Denominators of continued fraction convergents to sqrt(272).
-
-Offset 0, canonical program `A041511.P6997673176157051633`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041511.anchor (n : ℕ) : (A041511 n : ℝ) = (GenContFract.of (√272 : ℝ)).dens n` in `Proof.A041.A041511`. -/
-def A041511 (n : ℕ) : ℤ :=
-  A041511.P6997673176157051633.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041511.anchor (n : ℕ) : (A041511 n : ℝ) = (GenContFract.of (√272 : ℝ)).dens n` in `Proof.A041.A041511`. -/
-def A041511.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041516.P13235723902728570632
-
-`ogf((16+17x+33x^2+83x^3+116x^4+199x^5+116x^6-83x^7+33x^8-17x^9+16x^10-x^11)/(1-398x^6+x^12))`
--/
-
-namespace A041516.P13235723902728570632
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [16, 17, 33, 83, 116, 199, 116, -83, 33, -17, 16, -1] [1, 0, 0, 0, 0, 0, -398, 0, 0, 0, 0, 0, 1] n
-
-end
-
-end A041516.P13235723902728570632
-
-noncomputable section
-
-/-- A041516: Numerators of continued fraction convergents to sqrt(275).
-
-Offset 0, canonical program `A041516.P13235723902728570632`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041516.anchor (n : ℕ) : (A041516 n : ℝ) = (GenContFract.of (√275 : ℝ)).nums n` in `Proof.A041.A041516`. -/
-def A041516 (n : ℕ) : ℤ :=
-  A041516.P13235723902728570632.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041516.anchor (n : ℕ) : (A041516 n : ℝ) = (GenContFract.of (√275 : ℝ)).nums n` in `Proof.A041.A041516`. -/
-def A041516.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041517.P4033029511593543562
-
-`ogf((1+x+2x^2+5x^3+7x^4+12x^5-7x^6+5x^7-2x^8+x^9-x^10)/(1-398x^6+x^12))`
--/
-
-namespace A041517.P4033029511593543562
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 1, 2, 5, 7, 12, -7, 5, -2, 1, -1] [1, 0, 0, 0, 0, 0, -398, 0, 0, 0, 0, 0, 1] n
-
-end
-
-end A041517.P4033029511593543562
-
-noncomputable section
-
-/-- A041517: Denominators of continued fraction convergents to sqrt(275).
-
-Offset 0, canonical program `A041517.P4033029511593543562`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041517.anchor (n : ℕ) : (A041517 n : ℝ) = (GenContFract.of (√275 : ℝ)).dens n` in `Proof.A041.A041517`. -/
-def A041517 (n : ℕ) : ℤ :=
-  A041517.P4033029511593543562.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041517.anchor (n : ℕ) : (A041517 n : ℝ) = (GenContFract.of (√275 : ℝ)).dens n` in `Proof.A041.A041517`. -/
-def A041517.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041526.P238575344356915672
-
-`ogf((16+17x+50x^2+67x^3+184x^4+251x^5+184x^6-67x^7+50x^8-17x^9+16x^10-x^11)/(1-502x^6+x^12))`
--/
-
-namespace A041526.P238575344356915672
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [16, 17, 50, 67, 184, 251, 184, -67, 50, -17, 16, -1] [1, 0, 0, 0, 0, 0, -502, 0, 0, 0, 0, 0, 1] n
-
-end
-
-end A041526.P238575344356915672
-
-noncomputable section
-
-/-- A041526: Numerators of continued fraction convergents to sqrt(280).
-
-Offset 0, canonical program `A041526.P238575344356915672`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041526.anchor (n : ℕ) : (A041526 n : ℝ) = (GenContFract.of (√280 : ℝ)).nums n` in `Proof.A041.A041526`. -/
-def A041526 (n : ℕ) : ℤ :=
-  A041526.P238575344356915672.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041526.anchor (n : ℕ) : (A041526 n : ℝ) = (GenContFract.of (√280 : ℝ)).nums n` in `Proof.A041.A041526`. -/
-def A041526.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041527.P7011761153782652071
-
-`ogf((1+x+3x^2+4x^3+11x^4+15x^5-11x^6+4x^7-3x^8+x^9-x^10)/(1-502x^6+x^12))`
--/
-
-namespace A041527.P7011761153782652071
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 1, 3, 4, 11, 15, -11, 4, -3, 1, -1] [1, 0, 0, 0, 0, 0, -502, 0, 0, 0, 0, 0, 1] n
-
-end
-
-end A041527.P7011761153782652071
-
-noncomputable section
-
-/-- A041527: Denominators of continued fraction convergents to sqrt(280).
-
-Offset 0, canonical program `A041527.P7011761153782652071`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041527.anchor (n : ℕ) : (A041527 n : ℝ) = (GenContFract.of (√280 : ℝ)).dens n` in `Proof.A041.A041527`. -/
-def A041527 (n : ℕ) : ℤ :=
-  A041527.P7011761153782652071.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041527.anchor (n : ℕ) : (A041527 n : ℝ) = (GenContFract.of (√280 : ℝ)).dens n` in `Proof.A041.A041527`. -/
-def A041527.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041540.P8712831895448670463
-
-`ogf((16+17x+271x^2+288x^3+271x^4-17x^5+16x^6-x^7)/(1-576x^4+x^8))`
--/
-
-namespace A041540.P8712831895448670463
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [16, 17, 271, 288, 271, -17, 16, -1] [1, 0, 0, 0, -576, 0, 0, 0, 1] n
-
-end
-
-end A041540.P8712831895448670463
-
-noncomputable section
-
-/-- A041540: Numerators of continued fraction convergents to sqrt(287).
-
-Offset 0, canonical program `A041540.P8712831895448670463`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041540.anchor (n : ℕ) : (A041540 n : ℝ) = (GenContFract.of (√287 : ℝ)).nums n` in `Proof.A041.A041540`. -/
-def A041540 (n : ℕ) : ℤ :=
-  A041540.P8712831895448670463.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041540.anchor (n : ℕ) : (A041540 n : ℝ) = (GenContFract.of (√287 : ℝ)).nums n` in `Proof.A041.A041540`. -/
-def A041540.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041541.P13497465800960470372
-
-`ogf((1+x+16x^2+17x^3-16x^4+x^5-x^6)/(1-576x^4+x^8))`
--/
-
-namespace A041541.P13497465800960470372
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 1, 16, 17, -16, 1, -1] [1, 0, 0, 0, -576, 0, 0, 0, 1] n
-
-end
-
-end A041541.P13497465800960470372
-
-noncomputable section
-
-/-- A041541: Denominators of continued fraction convergents to sqrt(287).
-
-Offset 0, canonical program `A041541.P13497465800960470372`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041541.anchor (n : ℕ) : (A041541 n : ℝ) = (GenContFract.of (√287 : ℝ)).dens n` in `Proof.A041.A041541`. -/
-def A041541 (n : ℕ) : ℤ :=
-  A041541.P13497465800960470372.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041541.anchor (n : ℕ) : (A041541 n : ℝ) = (GenContFract.of (√287 : ℝ)).dens n` in `Proof.A041.A041541`. -/
-def A041541.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041542.P17967975116226753103
-
-`ogf((16+17x+16x^2-x^3)/(1-34x^2+x^4))`
--/
-
-namespace A041542.P17967975116226753103
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [16, 17, 16, -1] [1, 0, -34, 0, 1] n
-
-end
-
-end A041542.P17967975116226753103
-
-noncomputable section
-
-/-- A041542: Numerators of continued fraction convergents to sqrt(288).
-
-Offset 0, canonical program `A041542.P17967975116226753103`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041542.anchor (n : ℕ) : (A041542 n : ℝ) = (GenContFract.of (√288 : ℝ)).nums n` in `Proof.A041.A041542`. -/
-def A041542 (n : ℕ) : ℤ :=
-  A041542.P17967975116226753103.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041542.anchor (n : ℕ) : (A041542 n : ℝ) = (GenContFract.of (√288 : ℝ)).nums n` in `Proof.A041.A041542`. -/
-def A041542.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041543.P16764524027776922696
-
-`34*a(n-2)-a(n-4)` with `a(0)=1, a(1)=1, a(2)=33, a(3)=34`
--/
-
-namespace A041543.P16764524027776922696
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1, 33, 34] fun n a =>
-  34 * a (n - 2) - a (n - 4)
-
-end
-
-end A041543.P16764524027776922696
-
-noncomputable section
-
-/-- A041543: Denominators of continued fraction convergents to sqrt(288).
-
-Offset 0, canonical program `A041543.P16764524027776922696`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041543.anchor (n : ℕ) : (A041543 n : ℝ) = (GenContFract.of (√288 : ℝ)).dens n` in `Proof.A041.A041543`. -/
-def A041543 (n : ℕ) : ℤ :=
-  A041543.P16764524027776922696.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041543.anchor (n : ℕ) : (A041543 n : ℝ) = (GenContFract.of (√288 : ℝ)).dens n` in `Proof.A041.A041543`. -/
-def A041543.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041544.P880033035995074248
-
-`34*a(n-1)+a(n-2)` with `a(0)=17, a(1)=579`
--/
-
-namespace A041544.P880033035995074248
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [17, 579] fun n a =>
-  34 * a (n - 1) + a (n - 2)
-
-end
-
-end A041544.P880033035995074248
-
-noncomputable section
-
-/-- A041544: Numerators of continued fraction convergents to sqrt(290).
-
-Offset 0, canonical program `A041544.P880033035995074248`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041544.anchor (n : ℕ) : (A041544 n : ℝ) = (GenContFract.of (√290 : ℝ)).nums n` in `Proof.A041.A041544`. -/
-def A041544 (n : ℕ) : ℤ :=
-  (A041544.P880033035995074248.a n : ℤ)
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041544.anchor (n : ℕ) : (A041544 n : ℝ) = (GenContFract.of (√290 : ℝ)).nums n` in `Proof.A041.A041544`. -/
-def A041544.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041545.P9868295837258837890
-
-`34*a(n-1)+a(n-2)` with `a(0)=1, a(1)=34`
--/
-
-namespace A041545.P9868295837258837890
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [1, 34] fun n a =>
-  34 * a (n - 1) + a (n - 2)
-
-end
-
-end A041545.P9868295837258837890
-
-noncomputable section
-
-/-- A041545: Denominators of continued fraction convergents to sqrt(290).
-
-Offset 0, canonical program `A041545.P9868295837258837890`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041545.anchor (n : ℕ) : (A041545 n : ℝ) = (GenContFract.of (√290 : ℝ)).dens n` in `Proof.A041.A041545`. -/
-def A041545 (n : ℕ) : ℤ :=
-  (A041545.P9868295837258837890.a n : ℤ)
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041545.anchor (n : ℕ) : (A041545 n : ℝ) = (GenContFract.of (√290 : ℝ)).dens n` in `Proof.A041.A041545`. -/
-def A041545.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041546.P12891401969673406696
-
-`ogf((17+290x+17x^2-x^3)/(1-580x^2+x^4))`
--/
-
-namespace A041546.P12891401969673406696
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [17, 290, 17, -1] [1, 0, -580, 0, 1] n
-
-end
-
-end A041546.P12891401969673406696
-
-noncomputable section
-
-/-- A041546: Numerators of continued fraction convergents to sqrt(291).
-
-Offset 0, canonical program `A041546.P12891401969673406696`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041546.anchor (n : ℕ) : (A041546 n : ℝ) = (GenContFract.of (√291 : ℝ)).nums n` in `Proof.A041.A041546`. -/
-def A041546 (n : ℕ) : ℤ :=
-  A041546.P12891401969673406696.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041546.anchor (n : ℕ) : (A041546 n : ℝ) = (GenContFract.of (√291 : ℝ)).nums n` in `Proof.A041.A041546`. -/
-def A041546.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041547.P16435029769042094295
-
-`ogf((1+17x-x^2)/(1-580x^2+x^4))`
--/
-
-namespace A041547.P16435029769042094295
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 17, -1] [1, 0, -580, 0, 1] n
-
-end
-
-end A041547.P16435029769042094295
-
-noncomputable section
-
-/-- A041547: Denominators of continued fraction convergents to sqrt(291).
-
-Offset 0, canonical program `A041547.P16435029769042094295`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041547.anchor (n : ℕ) : (A041547 n : ℝ) = (GenContFract.of (√291 : ℝ)).dens n` in `Proof.A041.A041547`. -/
-def A041547 (n : ℕ) : ℤ :=
-  A041547.P16435029769042094295.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041547.anchor (n : ℕ) : (A041547 n : ℝ) = (GenContFract.of (√291 : ℝ)).dens n` in `Proof.A041.A041547`. -/
-def A041547.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041562.P17108755239350421731
-
-`ogf((17+52x+121x^2+415x^3+121x^4-52x^5+17x^6-x^7)/(1-830x^4+x^8))`
--/
-
-namespace A041562.P17108755239350421731
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [17, 52, 121, 415, 121, -52, 17, -1] [1, 0, 0, 0, -830, 0, 0, 0, 1] n
-
-end
-
-end A041562.P17108755239350421731
-
-noncomputable section
-
-/-- A041562: Numerators of continued fraction convergents to sqrt(299).
-
-Offset 0, canonical program `A041562.P17108755239350421731`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041562.anchor (n : ℕ) : (A041562 n : ℝ) = (GenContFract.of (√299 : ℝ)).nums n` in `Proof.A041.A041562`. -/
-def A041562 (n : ℕ) : ℤ :=
-  A041562.P17108755239350421731.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041562.anchor (n : ℕ) : (A041562 n : ℝ) = (GenContFract.of (√299 : ℝ)).nums n` in `Proof.A041.A041562`. -/
-def A041562.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041563.P8950862397391013436
-
-`ogf((1+3x+7x^2+24x^3-7x^4+3x^5-x^6)/(1-830x^4+x^8))`
--/
-
-namespace A041563.P8950862397391013436
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 3, 7, 24, -7, 3, -1] [1, 0, 0, 0, -830, 0, 0, 0, 1] n
-
-end
-
-end A041563.P8950862397391013436
-
-noncomputable section
-
-/-- A041563: Denominators of continued fraction convergents to sqrt(299).
-
-Offset 0, canonical program `A041563.P8950862397391013436`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041563.anchor (n : ℕ) : (A041563 n : ℝ) = (GenContFract.of (√299 : ℝ)).dens n` in `Proof.A041.A041563`. -/
-def A041563 (n : ℕ) : ℤ :=
-  A041563.P8950862397391013436.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041563.anchor (n : ℕ) : (A041563 n : ℝ) = (GenContFract.of (√299 : ℝ)).dens n` in `Proof.A041.A041563`. -/
-def A041563.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041574.P13413354022334547587
-
-`ogf((17+35x+227x^2+489x^3+227x^4-35x^5+17x^6-x^7)/(1-978x^4+x^8))`
--/
-
-namespace A041574.P13413354022334547587
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [17, 35, 227, 489, 227, -35, 17, -1] [1, 0, 0, 0, -978, 0, 0, 0, 1] n
-
-end
-
-end A041574.P13413354022334547587
-
-noncomputable section
-
-/-- A041574: Numerators of continued fraction convergents to sqrt(305).
-
-Offset 0, canonical program `A041574.P13413354022334547587`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041574.anchor (n : ℕ) : (A041574 n : ℝ) = (GenContFract.of (√305 : ℝ)).nums n` in `Proof.A041.A041574`. -/
-def A041574 (n : ℕ) : ℤ :=
-  A041574.P13413354022334547587.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041574.anchor (n : ℕ) : (A041574 n : ℝ) = (GenContFract.of (√305 : ℝ)).nums n` in `Proof.A041.A041574`. -/
-def A041574.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041575.P8330549800298713460
-
-`ogf((1+2x+13x^2+28x^3-13x^4+2x^5-x^6)/(1-978x^4+x^8))`
--/
-
-namespace A041575.P8330549800298713460
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 2, 13, 28, -13, 2, -1] [1, 0, 0, 0, -978, 0, 0, 0, 1] n
-
-end
-
-end A041575.P8330549800298713460
-
-noncomputable section
-
-/-- A041575: Denominators of continued fraction convergents to sqrt(305).
-
-Offset 0, canonical program `A041575.P8330549800298713460`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041575.anchor (n : ℕ) : (A041575 n : ℝ) = (GenContFract.of (√305 : ℝ)).dens n` in `Proof.A041.A041575`. -/
-def A041575 (n : ℕ) : ℤ :=
-  A041575.P8330549800298713460.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041575.anchor (n : ℕ) : (A041575 n : ℝ) = (GenContFract.of (√305 : ℝ)).dens n` in `Proof.A041.A041575`. -/
-def A041575.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041576.P6080802460357929324
-
-`ogf((17+35x+17x^2-x^3)/(1-70x^2+x^4))`
--/
-
-namespace A041576.P6080802460357929324
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [17, 35, 17, -1] [1, 0, -70, 0, 1] n
-
-end
-
-end A041576.P6080802460357929324
-
-noncomputable section
-
-/-- A041576: Numerators of continued fraction convergents to sqrt(306).
-
-Offset 0, canonical program `A041576.P6080802460357929324`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041576.anchor (n : ℕ) : (A041576 n : ℝ) = (GenContFract.of (√306 : ℝ)).nums n` in `Proof.A041.A041576`. -/
-def A041576 (n : ℕ) : ℤ :=
-  A041576.P6080802460357929324.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041576.anchor (n : ℕ) : (A041576 n : ℝ) = (GenContFract.of (√306 : ℝ)).nums n` in `Proof.A041.A041576`. -/
-def A041576.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041577.P544785945498735798
-
-`70*a(n-2)-a(n-4)` with `a(0)=1, a(1)=2, a(2)=69, a(3)=140`
--/
-
-namespace A041577.P544785945498735798
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2, 69, 140] fun n a =>
-  70 * a (n - 2) - a (n - 4)
-
-end
-
-end A041577.P544785945498735798
-
-noncomputable section
-
-/-- A041577: Denominators of continued fraction convergents to sqrt(306).
-
-Offset 0, canonical program `A041577.P544785945498735798`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041577.anchor (n : ℕ) : (A041577 n : ℝ) = (GenContFract.of (√306 : ℝ)).dens n` in `Proof.A041.A041577`. -/
-def A041577 (n : ℕ) : ℤ :=
-  A041577.P544785945498735798.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041577.anchor (n : ℕ) : (A041577 n : ℝ) = (GenContFract.of (√306 : ℝ)).dens n` in `Proof.A041.A041577`. -/
-def A041577.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041580.P2007781096684343928
-
-`ogf((17+18x+35x^2+158x^3+193x^4+351x^5+193x^6-158x^7+35x^8-18x^9+17x^10-x^11)/(1-702x^6+x^12))`
--/
-
-namespace A041580.P2007781096684343928
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [17, 18, 35, 158, 193, 351, 193, -158, 35, -18, 17, -1] [1, 0, 0, 0, 0, 0, -702, 0, 0, 0, 0, 0, 1] n
-
-end
-
-end A041580.P2007781096684343928
-
-noncomputable section
-
-/-- A041580: Numerators of continued fraction convergents to sqrt(308).
-
-Offset 0, canonical program `A041580.P2007781096684343928`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041580.anchor (n : ℕ) : (A041580 n : ℝ) = (GenContFract.of (√308 : ℝ)).nums n` in `Proof.A041.A041580`. -/
-def A041580 (n : ℕ) : ℤ :=
-  A041580.P2007781096684343928.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041580.anchor (n : ℕ) : (A041580 n : ℝ) = (GenContFract.of (√308 : ℝ)).nums n` in `Proof.A041.A041580`. -/
-def A041580.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041581.P8700521349599848660
-
-`ogf((1+x+2x^2+9x^3+11x^4+20x^5-11x^6+9x^7-2x^8+x^9-x^10)/(1-702x^6+x^12))`
--/
-
-namespace A041581.P8700521349599848660
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 1, 2, 9, 11, 20, -11, 9, -2, 1, -1] [1, 0, 0, 0, 0, 0, -702, 0, 0, 0, 0, 0, 1] n
-
-end
-
-end A041581.P8700521349599848660
-
-noncomputable section
-
-/-- A041581: Denominators of continued fraction convergents to sqrt(308).
-
-Offset 0, canonical program `A041581.P8700521349599848660`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041581.anchor (n : ℕ) : (A041581 n : ℝ) = (GenContFract.of (√308 : ℝ)).dens n` in `Proof.A041.A041581`. -/
-def A041581 (n : ℕ) : ℤ :=
-  A041581.P8700521349599848660.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041581.anchor (n : ℕ) : (A041581 n : ℝ) = (GenContFract.of (√308 : ℝ)).dens n` in `Proof.A041.A041581`. -/
-def A041581.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041588.P5205327415122672903
-
-`ogf((17+18x+35x^2+53x^3+35x^4-18x^5+17x^6-x^7)/(1-106x^4+x^8))`
--/
-
-namespace A041588.P5205327415122672903
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [17, 18, 35, 53, 35, -18, 17, -1] [1, 0, 0, 0, -106, 0, 0, 0, 1] n
-
-end
-
-end A041588.P5205327415122672903
-
-noncomputable section
-
-/-- A041588: Numerators of continued fraction convergents to sqrt(312).
-
-Offset 0, canonical program `A041588.P5205327415122672903`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041588.anchor (n : ℕ) : (A041588 n : ℝ) = (GenContFract.of (√312 : ℝ)).nums n` in `Proof.A041.A041588`. -/
-def A041588 (n : ℕ) : ℤ :=
-  A041588.P5205327415122672903.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041588.anchor (n : ℕ) : (A041588 n : ℝ) = (GenContFract.of (√312 : ℝ)).nums n` in `Proof.A041.A041588`. -/
-def A041588.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041589.P14866040070306637471
-
-`106*a(n-4)-a(n-8)` with `a(0)=1, a(1)=1, a(2)=2, a(3)=3, a(4)=104, a(5)=107, a(6)=211, a(7)=318`
--/
-
-namespace A041589.P14866040070306637471
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1, 2, 3, 104, 107, 211, 318] fun n a =>
-  106 * a (n - 4) - a (n - 8)
-
-end
-
-end A041589.P14866040070306637471
-
-noncomputable section
-
-/-- A041589: Denominators of continued fraction convergents to sqrt(312).
-
-Offset 0, canonical program `A041589.P14866040070306637471`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041589.anchor (n : ℕ) : (A041589 n : ℝ) = (GenContFract.of (√312 : ℝ)).dens n` in `Proof.A041.A041589`. -/
-def A041589 (n : ℕ) : ℤ :=
-  A041589.P14866040070306637471.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041589.anchor (n : ℕ) : (A041589 n : ℝ) = (GenContFract.of (√312 : ℝ)).dens n` in `Proof.A041.A041589`. -/
-def A041589.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041592.P9112581468993484237
-
-`ogf((17+18x+53x^2+71x^3+124x^4+319x^5+443x^6+319x^7-124x^8+71x^9-53x^10+18x^11-17x^12+x^13)/(1-886x^7-x^14))`
--/
-
-namespace A041592.P9112581468993484237
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [17, 18, 53, 71, 124, 319, 443, 319, -124, 71, -53, 18, -17, 1] [1, 0, 0, 0, 0, 0, 0, -886, 0, 0, 0, 0, 0, 0, -1] n
-
-end
-
-end A041592.P9112581468993484237
-
-noncomputable section
-
-/-- A041592: Numerators of continued fraction convergents to sqrt(314).
-
-Offset 0, canonical program `A041592.P9112581468993484237`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041592.anchor (n : ℕ) : (A041592 n : ℝ) = (GenContFract.of (√314 : ℝ)).nums n` in `Proof.A041.A041592`. -/
-def A041592 (n : ℕ) : ℤ :=
-  A041592.P9112581468993484237.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041592.anchor (n : ℕ) : (A041592 n : ℝ) = (GenContFract.of (√314 : ℝ)).nums n` in `Proof.A041.A041592`. -/
-def A041592.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041593.P10494356657372404152
-
-`ogf((1+x+3x^2+4x^3+7x^4+18x^5+25x^6-18x^7+7x^8-4x^9+3x^10-x^11+x^12)/(1-886x^7-x^14))`
--/
-
-namespace A041593.P10494356657372404152
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 1, 3, 4, 7, 18, 25, -18, 7, -4, 3, -1, 1] [1, 0, 0, 0, 0, 0, 0, -886, 0, 0, 0, 0, 0, 0, -1] n
-
-end
-
-end A041593.P10494356657372404152
-
-noncomputable section
-
-/-- A041593: Denominators of continued fraction convergents to sqrt(314).
-
-Offset 0, canonical program `A041593.P10494356657372404152`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041593.anchor (n : ℕ) : (A041593 n : ℝ) = (GenContFract.of (√314 : ℝ)).dens n` in `Proof.A041.A041593`. -/
-def A041593 (n : ℕ) : ℤ :=
-  A041593.P10494356657372404152.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041593.anchor (n : ℕ) : (A041593 n : ℝ) = (GenContFract.of (√314 : ℝ)).dens n` in `Proof.A041.A041593`. -/
-def A041593.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041594.P17749284863470477240
-
-`ogf((17+18x+53x^2+71x^3+53x^4-18x^5+17x^6-x^7)/(1-142x^4+x^8))`
--/
-
-namespace A041594.P17749284863470477240
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [17, 18, 53, 71, 53, -18, 17, -1] [1, 0, 0, 0, -142, 0, 0, 0, 1] n
-
-end
-
-end A041594.P17749284863470477240
-
-noncomputable section
-
-/-- A041594: Numerators of continued fraction convergents to sqrt(315).
-
-Offset 0, canonical program `A041594.P17749284863470477240`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041594.anchor (n : ℕ) : (A041594 n : ℝ) = (GenContFract.of (√315 : ℝ)).nums n` in `Proof.A041.A041594`. -/
-def A041594 (n : ℕ) : ℤ :=
-  A041594.P17749284863470477240.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041594.anchor (n : ℕ) : (A041594 n : ℝ) = (GenContFract.of (√315 : ℝ)).nums n` in `Proof.A041.A041594`. -/
-def A041594.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041595.P2806147427049675241
-
-`142*a(n-4)-a(n-8)` with `a(0)=1, a(1)=1, a(2)=3, a(3)=4, a(4)=139, a(5)=143, a(6)=425, a(7)=568`
--/
-
-namespace A041595.P2806147427049675241
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1, 3, 4, 139, 143, 425, 568] fun n a =>
-  142 * a (n - 4) - a (n - 8)
-
-end
-
-end A041595.P2806147427049675241
-
-noncomputable section
-
-/-- A041595: Denominators of continued fraction convergents to sqrt(315).
-
-Offset 0, canonical program `A041595.P2806147427049675241`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041595.anchor (n : ℕ) : (A041595 n : ℝ) = (GenContFract.of (√315 : ℝ)).dens n` in `Proof.A041.A041595`. -/
-def A041595 (n : ℕ) : ℤ :=
-  A041595.P2806147427049675241.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041595.anchor (n : ℕ) : (A041595 n : ℝ) = (GenContFract.of (√315 : ℝ)).dens n` in `Proof.A041.A041595`. -/
-def A041595.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041600.P3389583934065174211
-
-`ogf((17+18x+89x^2+107x^3+89x^4-18x^5+17x^6-x^7)/(1-214x^4+x^8))`
--/
-
-namespace A041600.P3389583934065174211
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [17, 18, 89, 107, 89, -18, 17, -1] [1, 0, 0, 0, -214, 0, 0, 0, 1] n
-
-end
-
-end A041600.P3389583934065174211
-
-noncomputable section
-
-/-- A041600: Numerators of continued fraction convergents to sqrt(318).
-
-Offset 0, canonical program `A041600.P3389583934065174211`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041600.anchor (n : ℕ) : (A041600 n : ℝ) = (GenContFract.of (√318 : ℝ)).nums n` in `Proof.A041.A041600`. -/
-def A041600 (n : ℕ) : ℤ :=
-  A041600.P3389583934065174211.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041600.anchor (n : ℕ) : (A041600 n : ℝ) = (GenContFract.of (√318 : ℝ)).nums n` in `Proof.A041.A041600`. -/
-def A041600.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041601.P8580655492511443023
-
-`ogf((1+x+5x^2+6x^3-5x^4+x^5-x^6)/(1-214x^4+x^8))`
--/
-
-namespace A041601.P8580655492511443023
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 1, 5, 6, -5, 1, -1] [1, 0, 0, 0, -214, 0, 0, 0, 1] n
-
-end
-
-end A041601.P8580655492511443023
-
-noncomputable section
-
-/-- A041601: Denominators of continued fraction convergents to sqrt(318).
-
-Offset 0, canonical program `A041601.P8580655492511443023`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041601.anchor (n : ℕ) : (A041601 n : ℝ) = (GenContFract.of (√318 : ℝ)).dens n` in `Proof.A041.A041601`. -/
-def A041601 (n : ℕ) : ℤ :=
-  A041601.P8580655492511443023.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041601.anchor (n : ℕ) : (A041601 n : ℝ) = (GenContFract.of (√318 : ℝ)).dens n` in `Proof.A041.A041601`. -/
-def A041601.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041604.P15022431847190820657
-
-`ogf((17+18x+143x^2+161x^3+143x^4-18x^5+17x^6-x^7)/(1-322x^4+x^8))`
--/
-
-namespace A041604.P15022431847190820657
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [17, 18, 143, 161, 143, -18, 17, -1] [1, 0, 0, 0, -322, 0, 0, 0, 1] n
-
-end
-
-end A041604.P15022431847190820657
-
-noncomputable section
-
-/-- A041604: Numerators of continued fraction convergents to sqrt(320).
-
-Offset 0, canonical program `A041604.P15022431847190820657`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041604.anchor (n : ℕ) : (A041604 n : ℝ) = (GenContFract.of (√320 : ℝ)).nums n` in `Proof.A041.A041604`. -/
-def A041604 (n : ℕ) : ℤ :=
-  A041604.P15022431847190820657.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041604.anchor (n : ℕ) : (A041604 n : ℝ) = (GenContFract.of (√320 : ℝ)).nums n` in `Proof.A041.A041604`. -/
-def A041604.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041605.P3762365479791126084
-
-`ogf((1+x+8x^2+9x^3-8x^4+x^5-x^6)/(1-322x^4+x^8))`
--/
-
-namespace A041605.P3762365479791126084
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 1, 8, 9, -8, 1, -1] [1, 0, 0, 0, -322, 0, 0, 0, 1] n
-
-end
-
-end A041605.P3762365479791126084
-
-noncomputable section
-
-/-- A041605: Denominators of continued fraction convergents to sqrt(320).
-
-Offset 0, canonical program `A041605.P3762365479791126084`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041605.anchor (n : ℕ) : (A041605 n : ℝ) = (GenContFract.of (√320 : ℝ)).dens n` in `Proof.A041.A041605`. -/
-def A041605 (n : ℕ) : ℤ :=
-  A041605.P3762365479791126084.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041605.anchor (n : ℕ) : (A041605 n : ℝ) = (GenContFract.of (√320 : ℝ)).dens n` in `Proof.A041.A041605`. -/
-def A041605.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041606.P15046462279665403279
-
-`ogf((17+18x+197x^2+215x^3+197x^4-18x^5+17x^6-x^7)/(1-430x^4+x^8))`
--/
-
-namespace A041606.P15046462279665403279
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [17, 18, 197, 215, 197, -18, 17, -1] [1, 0, 0, 0, -430, 0, 0, 0, 1] n
-
-end
-
-end A041606.P15046462279665403279
-
-noncomputable section
-
-/-- A041606: Numerators of continued fraction convergents to sqrt(321).
-
-Offset 0, canonical program `A041606.P15046462279665403279`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041606.anchor (n : ℕ) : (A041606 n : ℝ) = (GenContFract.of (√321 : ℝ)).nums n` in `Proof.A041.A041606`. -/
-def A041606 (n : ℕ) : ℤ :=
-  A041606.P15046462279665403279.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041606.anchor (n : ℕ) : (A041606 n : ℝ) = (GenContFract.of (√321 : ℝ)).nums n` in `Proof.A041.A041606`. -/
-def A041606.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041607.P17559577156879771660
-
-`ogf((1+x+11x^2+12x^3-11x^4+x^5-x^6)/(1-430x^4+x^8))`
--/
-
-namespace A041607.P17559577156879771660
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 1, 11, 12, -11, 1, -1] [1, 0, 0, 0, -430, 0, 0, 0, 1] n
-
-end
-
-end A041607.P17559577156879771660
-
-noncomputable section
-
-/-- A041607: Denominators of continued fraction convergents to sqrt(321).
-
-Offset 0, canonical program `A041607.P17559577156879771660`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041607.anchor (n : ℕ) : (A041607 n : ℝ) = (GenContFract.of (√321 : ℝ)).dens n` in `Proof.A041.A041607`. -/
-def A041607 (n : ℕ) : ℤ :=
-  A041607.P17559577156879771660.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041607.anchor (n : ℕ) : (A041607 n : ℝ) = (GenContFract.of (√321 : ℝ)).dens n` in `Proof.A041.A041607`. -/
-def A041607.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041608.P6571989644758806238
-
-`ogf((17+18x+305x^2+323x^3+305x^4-18x^5+17x^6-x^7)/(1-646x^4+x^8))`
--/
-
-namespace A041608.P6571989644758806238
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [17, 18, 305, 323, 305, -18, 17, -1] [1, 0, 0, 0, -646, 0, 0, 0, 1] n
-
-end
-
-end A041608.P6571989644758806238
-
-noncomputable section
-
-/-- A041608: Numerators of continued fraction convergents to sqrt(322).
-
-Offset 0, canonical program `A041608.P6571989644758806238`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041608.anchor (n : ℕ) : (A041608 n : ℝ) = (GenContFract.of (√322 : ℝ)).nums n` in `Proof.A041.A041608`. -/
-def A041608 (n : ℕ) : ℤ :=
-  A041608.P6571989644758806238.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041608.anchor (n : ℕ) : (A041608 n : ℝ) = (GenContFract.of (√322 : ℝ)).nums n` in `Proof.A041.A041608`. -/
-def A041608.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041609.P648749359779937243
-
-`ogf((1+x+17x^2+18x^3-17x^4+x^5-x^6)/(1-646x^4+x^8))`
--/
-
-namespace A041609.P648749359779937243
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 1, 17, 18, -17, 1, -1] [1, 0, 0, 0, -646, 0, 0, 0, 1] n
-
-end
-
-end A041609.P648749359779937243
-
-noncomputable section
-
-/-- A041609: Denominators of continued fraction convergents to sqrt(322).
-
-Offset 0, canonical program `A041609.P648749359779937243`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041609.anchor (n : ℕ) : (A041609 n : ℝ) = (GenContFract.of (√322 : ℝ)).dens n` in `Proof.A041.A041609`. -/
-def A041609 (n : ℕ) : ℤ :=
-  A041609.P648749359779937243.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041609.anchor (n : ℕ) : (A041609 n : ℝ) = (GenContFract.of (√322 : ℝ)).dens n` in `Proof.A041.A041609`. -/
-def A041609.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041610.P5935948347332347874
-
-`ogf((17+18x+17x^2-x^3)/(1-36x^2+x^4))`
--/
-
-namespace A041610.P5935948347332347874
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [17, 18, 17, -1] [1, 0, -36, 0, 1] n
-
-end
-
-end A041610.P5935948347332347874
-
-noncomputable section
-
-/-- A041610: Numerators of continued fraction convergents to sqrt(323).
-
-Offset 0, canonical program `A041610.P5935948347332347874`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041610.anchor (n : ℕ) : (A041610 n : ℝ) = (GenContFract.of (√323 : ℝ)).nums n` in `Proof.A041.A041610`. -/
-def A041610 (n : ℕ) : ℤ :=
-  A041610.P5935948347332347874.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041610.anchor (n : ℕ) : (A041610 n : ℝ) = (GenContFract.of (√323 : ℝ)).nums n` in `Proof.A041.A041610`. -/
-def A041610.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041611.P12058786132409492038
-
-`36*a(n-2)-a(n-4)` with `a(0)=1, a(1)=1, a(2)=35, a(3)=36`
--/
-
-namespace A041611.P12058786132409492038
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1, 35, 36] fun n a =>
-  36 * a (n - 2) - a (n - 4)
-
-end
-
-end A041611.P12058786132409492038
-
-noncomputable section
-
-/-- A041611: Denominators of continued fraction convergents to sqrt(323).
-
-Offset 0, canonical program `A041611.P12058786132409492038`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041611.anchor (n : ℕ) : (A041611 n : ℝ) = (GenContFract.of (√323 : ℝ)).dens n` in `Proof.A041.A041611`. -/
-def A041611 (n : ℕ) : ℤ :=
-  A041611.P12058786132409492038.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041611.anchor (n : ℕ) : (A041611 n : ℝ) = (GenContFract.of (√323 : ℝ)).dens n` in `Proof.A041.A041611`. -/
-def A041611.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041612.P6957339945434818278
-
-`36*a(n-1)+a(n-2)` with `a(0)=18, a(1)=649`
--/
-
-namespace A041612.P6957339945434818278
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [18, 649] fun n a =>
-  36 * a (n - 1) + a (n - 2)
-
-end
-
-end A041612.P6957339945434818278
-
-noncomputable section
-
-/-- A041612: Numerators of continued fraction convergents to sqrt(325).
-
-Offset 0, canonical program `A041612.P6957339945434818278`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041612.anchor (n : ℕ) : (A041612 n : ℝ) = (GenContFract.of (√325 : ℝ)).nums n` in `Proof.A041.A041612`. -/
-def A041612 (n : ℕ) : ℤ :=
-  (A041612.P6957339945434818278.a n : ℤ)
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041612.anchor (n : ℕ) : (A041612 n : ℝ) = (GenContFract.of (√325 : ℝ)).nums n` in `Proof.A041.A041612`. -/
-def A041612.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041613.P2403638931395594304
-
-`36*a(n-1)+a(n-2)` with `a(0)=1, a(1)=36`
--/
-
-namespace A041613.P2403638931395594304
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [1, 36] fun n a =>
-  36 * a (n - 1) + a (n - 2)
-
-end
-
-end A041613.P2403638931395594304
-
-noncomputable section
-
-/-- A041613: Denominators of continued fraction convergents to sqrt(325).
-
-Offset 0, canonical program `A041613.P2403638931395594304`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041613.anchor (n : ℕ) : (A041613 n : ℝ) = (GenContFract.of (√325 : ℝ)).dens n` in `Proof.A041.A041613`. -/
-def A041613 (n : ℕ) : ℤ :=
-  (A041613.P2403638931395594304.a n : ℤ)
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041613.anchor (n : ℕ) : (A041613 n : ℝ) = (GenContFract.of (√325 : ℝ)).dens n` in `Proof.A041.A041613`. -/
-def A041613.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041614.P766505394003163839
-
-`ogf((18+325x+18x^2-x^3)/(1-650x^2+x^4))`
--/
-
-namespace A041614.P766505394003163839
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [18, 325, 18, -1] [1, 0, -650, 0, 1] n
-
-end
-
-end A041614.P766505394003163839
-
-noncomputable section
-
-/-- A041614: Numerators of continued fraction convergents to sqrt(326).
-
-Offset 0, canonical program `A041614.P766505394003163839`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041614.anchor (n : ℕ) : (A041614 n : ℝ) = (GenContFract.of (√326 : ℝ)).nums n` in `Proof.A041.A041614`. -/
-def A041614 (n : ℕ) : ℤ :=
-  A041614.P766505394003163839.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041614.anchor (n : ℕ) : (A041614 n : ℝ) = (GenContFract.of (√326 : ℝ)).nums n` in `Proof.A041.A041614`. -/
-def A041614.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A041615.P3677515370216185125
-
-`ogf((1+18x-x^2)/(1-650x^2+x^4))`
--/
-
-namespace A041615.P3677515370216185125
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 18, -1] [1, 0, -650, 0, 1] n
-
-end
-
-end A041615.P3677515370216185125
-
-noncomputable section
-
-/-- A041615: Denominators of continued fraction convergents to sqrt(326).
-
-Offset 0, canonical program `A041615.P3677515370216185125`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041615.anchor (n : ℕ) : (A041615 n : ℝ) = (GenContFract.of (√326 : ℝ)).dens n` in `Proof.A041.A041615`. -/
-def A041615 (n : ℕ) : ℤ :=
-  A041615.P3677515370216185125.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041615.anchor (n : ℕ) : (A041615 n : ℝ) = (GenContFract.of (√326 : ℝ)).dens n` in `Proof.A041.A041615`. -/
-def A041615.provenance : SequenceMachineLib.Provenance := .verified
 

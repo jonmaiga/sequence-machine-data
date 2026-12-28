@@ -1,0 +1,19 @@
+{
+  "description": "Number of distinct vertices after n subdivisions of the Penrose P3 (rhombus) \"sun\" configuration, built from ten Robinson triangles around a central vertex.",
+  "id": "A400059",
+  "mentions": [
+    "A000032",
+    "A000045",
+    "A001519"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 29,
+    "source": "oeis-bfile"
+  }
+}

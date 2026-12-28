@@ -8,7 +8,6 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C014
-import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
@@ -22,8 +21,9 @@ import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C006
 import Seq.B001.C008
+import Seq.B001.C009
 import Seq.B001.C012
-import Seq.B001.C013
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B003.C000
@@ -31,7 +31,6 @@ import Seq.B003.C001
 import Seq.B003.C003
 import Seq.B003.C005
 import Seq.B004.C000
-import Seq.B004.C001
 import Seq.B004.C003
 import Seq.B006.C000
 import Seq.B010.C000
@@ -54,9 +53,9 @@ import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
-import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -73,21 +72,6 @@ set_option linter.unreachableTactic false
 
 The programs for A019201, there is no canonical definition to state claims against.
 -/
-
-/-! ## A019201.P7467135819613543865
-
-`and(A056927(10*n+9), A327534(9*n+4))²`
--/
-
-namespace A019201.P7467135819613543865
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.land (A056927 (10 * n + 9)) (A327534 (9 * n + 4)) ^ 2
-
-end
-
-end A019201.P7467135819613543865
 
 /-! ## A019201.P1176706312849225429
 
@@ -133,27 +117,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A019201.P4497562129333669126
-
-/-!
-# A019208: Cycle class sequence c(n) (the number of true cycles of length n in which a certain node is included) for zeolite NES = NU-87 H4[Al4Si64O136].nH2O starting with a T7 atom.
-
-The programs for A019208, there is no canonical definition to state claims against.
--/
-
-/-! ## A019208.P13799872485470579047
-
-`A182635(A324088(n+1))+A019129(n+3)`
--/
-
-namespace A019208.P13799872485470579047
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A182635 (A324088 (n + 1)).toNat + A019129 (n + 3)
-
-end
-
-end A019208.P13799872485470579047
 
 /-!
 # A019215: Cycle class sequence c(n) (the number of true cycles of length n in which a certain node is included) for zeolite RON = Roggianite Ca16[Be8Al16Si32O104(OH)16].19H2O starting with a T3 atom.
@@ -230,36 +193,6 @@ end A019215.P12882941916806013888
 
 The programs for A019216, there is no canonical definition to state claims against.
 -/
-
-/-! ## A019216.P6178498301819344317
-
-`and(A112336(n), A213424(A000045(n)))`
--/
-
-namespace A019216.P6178498301819344317
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.land (A112336 n) (A213424 ((A000045 n).toNat + 10))
-
-end
-
-end A019216.P6178498301819344317
-
-/-! ## A019216.P12039344067682738032
-
-`A113415(n+1)*A343380(A000045(n))`
--/
-
-namespace A019216.P12039344067682738032
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A113415 (n + 1) * A343380 (A000045 n).toNat
-
-end
-
-end A019216.P12039344067682738032
 
 /-! ## A019216.P16855656034440051485
 
@@ -821,7 +754,7 @@ def P1119603416219997577.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P1119603416219997577.correct : P1119603416219997577.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A019274] [A019274.P1119603416219997577.a, A019274.P14139806031149399444.a] [A000071, A000071.P17543778731970887199.a, A000045, A000045.P11838749114346432762.a]
+  sequence_tactic Tactics.keepers_merged_references [A019274] [A019274.P1119603416219997577.a, A019274.P14139806031149399444.a] [A000071, A000071.P17543778731970887199.a, A000045, A000045.P1633355882836688186.a]
 
 end A019274
 
@@ -848,7 +781,7 @@ def P6590142549293988930.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P6590142549293988930.correct : P6590142549293988930.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A019274] [A019274.P6590142549293988930.a, A019274.P14139806031149399444.a] [A000045, A000045.P11838749114346432762.a]
+  sequence_tactic Tactics.keepers_merged_references [A019274] [A019274.P6590142549293988930.a, A019274.P14139806031149399444.a] [A000045, A000045.P1633355882836688186.a]
 
 end A019274
 
@@ -1531,6 +1464,66 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A019280.P15628273079307009134
+
+/-! ## A019280.P10793343653181877927
+
+`A090748(A387051(n))`
+-/
+
+namespace A019280.P10793343653181877927
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A090748 (A387051 n).toNat
+
+end
+
+end A019280.P10793343653181877927
+
+/-! ## A019280.P3849880476450761613
+
+`A090748(n+1)+A025466(n)`
+-/
+
+namespace A019280.P3849880476450761613
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A090748 (n + 1) + A025466 n
+
+end
+
+end A019280.P3849880476450761613
+
+/-! ## A019280.P6685080006118860012
+
+`A090748(n+1)+A025469(n)`
+-/
+
+namespace A019280.P6685080006118860012
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A090748 (n + 1) + A025469 n
+
+end
+
+end A019280.P6685080006118860012
+
+/-! ## A019280.P11208179418153549844
+
+`A090748(n+1)+A066035(n)`
+-/
+
+namespace A019280.P11208179418153549844
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A090748 (n + 1) + A066035 n
+
+end
+
+end A019280.P11208179418153549844
 
 /-!
 # A019283: Let sigma_m (n) be result of applying sum-of-divisors function m times to n; call n (m,k)-perfect if sigma_m (n) = k*n; sequence gives the (2,6)-perfect numbers.

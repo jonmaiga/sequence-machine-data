@@ -1,0 +1,18 @@
+{
+  "description": "Smallest m such that A402788(m) = n.",
+  "id": "A402947",
+  "mentions": [
+    "A400000",
+    "A402788",
+    "A402897"
+  ],
+  "tags": [
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 12,
+    "source": "oeis-entry"
+  }
+}

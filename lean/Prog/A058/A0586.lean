@@ -24,16 +24,18 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C025
+import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C029
+import Seq.B000.C030
 import Seq.B000.C031
-import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
-import Seq.B000.C046
+import Seq.B000.C044
+import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B001.C000
 import Seq.B001.C001
@@ -144,27 +146,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A058602.P4542434169346772317
-
-/-! ## A058602.P622651661011648808
-
-`eq[A000035(A357632(n+1)), A133910(n+1)]`
--/
-
-namespace A058602.P622651661011648808
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000035 (A357632 (n + 1)).toNat
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A133910 (n + 1)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
-
-end
-
-end A058602.P622651661011648808
 
 /-!
 # A058604: McKay-Thompson series of class 27d for Monster.
@@ -1746,21 +1727,6 @@ end
 
 end A058629.P4850350716498119822
 
-/-! ## A058629.P13669046347216916476
-
-`A316846(A002203(n))-A000002(n+1)`
--/
-
-namespace A058629.P13669046347216916476
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A316846 (A002203 n).toNat - A000002 (n + 1)
-
-end
-
-end A058629.P13669046347216916476
-
 /-! ## A058629.P10373507107000840499
 
 `A351874(n)-A109925(A001787(n+1))`
@@ -1811,36 +1777,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A058630.P8403879958464540702
-
-/-! ## A058630.P4010051085252526381
-
-`A321728(n+3)-A000035(A241152(n+2))`
--/
-
-namespace A058630.P4010051085252526381
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A321728 (n + 3) - A000035 (A241152 (n + 2)).toNat
-
-end
-
-end A058630.P4010051085252526381
-
-/-! ## A058630.P1720537978507020742
-
-`A321728(n+3)-A117446(A046315(n+3))`
--/
-
-namespace A058630.P1720537978507020742
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A321728 (n + 3) - A117446 (A046315 (n + 3)).toNat
-
-end
-
-end A058630.P1720537978507020742
 
 /-! ## A058630.P1131573972341641897
 
@@ -2471,6 +2407,24 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A058633.P5015030839134127733
+
+/-! ## A058633.P780258237429670908
+
+`∑[A139399(4*(n+1))]`
+-/
+
+namespace A058633.P780258237429670908
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A139399 (4 * (n + 1))
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A058633.P780258237429670908
 
 /-!
 # A058635: a(n) = Fibonacci(2^n).
@@ -5242,21 +5196,6 @@ end
 
 end A058669.P8581959369592151489
 
-/-! ## A058669.P13975479366984321582
-
-`A022166(n)+A184159(A099594(n))²²`
--/
-
-namespace A058669.P13975479366984321582
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A022166 n + (A184159 (A099594 n).toNat ^ 2) ^ 2
-
-end
-
-end A058669.P13975479366984321582
-
 /-! ## A058669.P2307981971916141328
 
 `A089869(A022166(n))`
@@ -5271,6 +5210,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A058669.P2307981971916141328
+
+/-! ## A058669.P3690401940309841144
+
+`A107602(A059328(n))`
+-/
+
+namespace A058669.P3690401940309841144
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A107602 (A059328 n).toNat
+
+end
+
+end A058669.P3690401940309841144
 
 /-!
 # A058670: McKay-Thompson series of class 41A for Monster.

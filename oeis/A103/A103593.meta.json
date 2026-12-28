@@ -5,15 +5,17 @@
     "A016088",
     "A046024",
     "A103591",
+    "A103594",
     "A103600"
   ],
   "tags": [
+    "hard",
     "more",
     "nonn"
   ],
   "terms": {
     "offset": 1,
-    "size": 10,
+    "size": 11,
     "source": "oeis-entry"
   }
 }

@@ -2,6 +2,7 @@
   "description": "Number of set partitions of [n+4] such that n is the largest element of the last block.",
   "id": "A271755",
   "mentions": [
+    "A000110",
     "A271466"
   ],
   "tags": [

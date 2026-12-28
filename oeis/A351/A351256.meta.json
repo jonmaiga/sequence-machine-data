@@ -1,5 +1,5 @@
 {
-  "description": "Maximal exponent in the prime factorization of A351255(n).",
+  "description": "Maximum exponent in the prime factorization of A351255(n).",
   "id": "A351256",
   "mentions": [
     "A003415",

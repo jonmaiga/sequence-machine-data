@@ -12,7 +12,6 @@ import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C015
-import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
@@ -24,6 +23,7 @@ import Seq.B000.C029
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C040
+import Seq.B000.C041
 import Seq.B000.C043
 import Seq.B000.C046
 import Seq.B000.C047
@@ -41,7 +41,6 @@ import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C003
-import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B002.C006
 import Seq.B003.C000
@@ -68,14 +67,12 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
-import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
-import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Tactics.Generated.keepers_merged
@@ -372,33 +369,6 @@ def P5142383575872539160.Spec : Prop :=
   ∀ n, P5142383575872539160.a n = A203008 n
 
 end A203008
-
-/-!
-# A203009: (n-1)-st elementary symmetric function of first n Lucas numbers, starting with L(0)=2.
-
-The programs for A203009, there is no canonical definition to state claims against.
--/
-
-/-! ## A203009.P11965862235124010583
-
-`A324749(∑[∑[n+1]+1])`
--/
-
-namespace A203009.P11965862235124010583
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A324749 (∑ j ∈ Finset.range (n + 1), f1 j)
-
-end
-
-end A203009.P11965862235124010583
 
 /-!
 # A203010: (n-1)-st elementary symmetric function of first n Lucas numbers, starting with L(1)=1.
@@ -1416,6 +1386,29 @@ def P16224718296836990353.Spec : Prop :=
 
 end A203019
 
+/-! ## A203019.P6314695106506865597
+
+`A128095(A152948(n+1))`
+-/
+
+namespace A203019.P6314695106506865597
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A128095 (A152948 (n + 1)).toNat
+
+end
+
+end A203019.P6314695106506865597
+
+namespace A203019
+
+/-- `A128095(A152948(n+1))` -/
+def P6314695106506865597.Spec : Prop :=
+  ∀ n, P6314695106506865597.a n = A203019 n
+
+end A203019
+
 /-!
 # A203020: Number of nX2 nonnegative integer arrays with adjacent horizontal and vertical element pair sums equal to all values in 0..2nk-n-k-1 (each exactly once).
 
@@ -2109,21 +2102,6 @@ end
 
 end A203031.P10783793988369019418
 
-/-! ## A203031.P11255566382962942587
-
-`A339658(A203491(n+1))`
--/
-
-namespace A203031.P11255566382962942587
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A339658 (A203491 (n + 1)).toNat
-
-end
-
-end A203031.P11255566382962942587
-
 /-!
 # A203032: Number of 2Xn 0..3 arrays with row sums equal and column sums unequal to adjacent columns.
 
@@ -2168,24 +2146,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A203032.P12958795937785107452
-
-/-! ## A203032.P1594918681641605263
-
-`record[A159855(n)*A203031(n+3)]`
--/
-
-namespace A203032.P1594918681641605263
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A159855 n * A203031 (n + 3)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A203032.P1594918681641605263
 
 /-! ## A203032.P5562907181601307562
 
@@ -2246,27 +2206,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A203033.P5819617736150185524
-
-/-! ## A203033.P8058930173694705302
-
-`record[A203031(record[A195081(n+1)])]`
--/
-
-namespace A203033.P8058930173694705302
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A195081 (n + 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A203031 (f2 (SequenceMachineLib.nth (fun j => ∀ l < j, f2 l < f2 j) n)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A203033.P8058930173694705302
 
 /-!
 # A203034: Number of 4Xn 0..3 arrays with row sums equal and column sums unequal to adjacent columns.
@@ -4051,27 +3990,6 @@ end
 
 end A203076.P56089389726497354
 
-/-! ## A203076.P2243778702563470874
-
-`lt[A165161(A105570(n)), 2]`
--/
-
-namespace A203076.P2243778702563470874
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A165161 (A105570 n).toNat
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < (f2 j : ℤ)) n
-
-end
-
-end A203076.P2243778702563470874
-
 /-! ## A203076.P17309321615462383339
 
 `comp[A374037(A122111(n+2)+1)]`
@@ -4090,6 +4008,27 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A203076.P17309321615462383339
+
+/-! ## A203076.P13989835622076927212
+
+`eq[A322308(n), A374036(n)]`
+-/
+
+namespace A203076.P13989835622076927212
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A322308 n
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A374036 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
+
+end
+
+end A203076.P13989835622076927212
 
 /-!
 # A203083: Number of (n+2)X(n+2) binary arrays avoiding patterns 000 and 101 in rows and columns.
@@ -4774,24 +4713,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A203095.P6397140385477490734
-
-/-! ## A203095.P5073940878271293480
-
-`record[A203101(A198453(n+1))]`
--/
-
-namespace A203095.P5073940878271293480
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A203101 (A198453 (n + 1)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A203095.P5073940878271293480
 
 /-!
 # A203096: Number of nX3 0..3 arrays with every nonzero element less than or equal to some horizontal or vertical neighbor.

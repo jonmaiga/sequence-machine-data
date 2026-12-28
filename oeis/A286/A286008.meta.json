@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that 17^n is the highest power of 17 dividing A240751(n).",
+  "description": "Numbers n such that 17^n is the highest power of 17 dividing A240751(n)!.",
   "id": "A286008",
   "mentions": [
     "A005187",
@@ -15,6 +15,6 @@
   "terms": {
     "offset": 1,
     "size": 35,
-    "source": "oeis-entry"
+    "source": "joeis"
   }
 }

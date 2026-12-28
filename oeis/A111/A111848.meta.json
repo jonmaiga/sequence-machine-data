@@ -3,7 +3,6 @@
   "id": "A111848",
   "mentions": [
     "A111818",
-    "A111844",
     "A111845",
     "A111849"
   ],
@@ -16,6 +15,6 @@
   "terms": {
     "offset": 0,
     "size": 45,
-    "source": "oeis-entry"
+    "source": "joeis"
   }
 }

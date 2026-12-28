@@ -5,11 +5,12 @@
     "A241719"
   ],
   "tags": [
+    "formulas",
     "nonn"
   ],
   "terms": {
     "offset": 6,
     "size": 42,
-    "source": "oeis-bfile"
+    "source": "joeis"
   }
 }

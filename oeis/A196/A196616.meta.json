@@ -1,12 +1,13 @@
 {
-  "description": "Decimal expansion of the least x>0 satisfying 6*sec(x)=x.",
+  "description": "Decimal expansion of the second least x>0 satisfying 6*sec(x)=x.",
   "id": "A196616",
   "mentions": [
     "A133868",
     "A196612",
     "A196613",
     "A196614",
-    "A196615"
+    "A196615",
+    "A402868"
   ],
   "tags": [
     "cons",

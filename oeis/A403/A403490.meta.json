@@ -1,0 +1,28 @@
+{
+  "description": "Exponent of the highest power of 2 dividing the n-th Lucas number A000032(n).",
+  "id": "A403490",
+  "mentions": [
+    "A000032",
+    "A007814",
+    "A090739",
+    "A090740",
+    "A227834",
+    "A248174",
+    "A337923",
+    "A403484",
+    "A403485",
+    "A403486",
+    "A403487",
+    "A403491"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 88,
+    "source": "joeis"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "description": "Sequence A006075 gives minimal number of knights needed to cover an n X n board. This sequence gives number of inequivalent solutions using A006075(n) knights.",
+  "description": "Sequence A006075 gives minimum number of knights needed to cover an n X n board. This sequence gives number of inequivalent solutions using A006075(n) knights.",
   "id": "A006076",
   "mentions": [
     "A006075",

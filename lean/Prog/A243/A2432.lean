@@ -15,12 +15,15 @@ import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C020
+import Seq.B000.C021
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
+import Seq.B000.C030
 import Seq.B000.C031
+import Seq.B000.C032
 import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
@@ -28,12 +31,11 @@ import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
-import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
-import Seq.B000.C048
+import Seq.B000.C049
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -60,6 +62,7 @@ import Seq.B004.C002
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
+import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B007.C000
@@ -719,7 +722,7 @@ end A243202.P18293189910159603162
 
 The programs for A243203, the canonical program `A243203.P5495607087422076175` is in `Seq.B002.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A243203 has offset 0).
 
-The definition of A243203 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1326 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A243203 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1653 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A243203.P4568341500240311641
@@ -1615,21 +1618,6 @@ end
 
 end A243222.P15649702260531841836
 
-/-! ## A243222.P2401088525101821642
-
-`A219602(A354832(n+2))`
--/
-
-namespace A243222.P2401088525101821642
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A219602 (A354832 (n + 2)).toNat
-
-end
-
-end A243222.P2401088525101821642
-
 /-!
 # A243223: Number of partitions of n into positive summands in arithmetic progression with common difference 3.
 
@@ -1650,6 +1638,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A243223.P16348698091576775278
+
+/-! ## A243223.P7922211621843484550
+
+`A334463(n+1)/(n+1)-1`
+-/
+
+namespace A243223.P7922211621843484550
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A334463 (n + 1) : ℚ) / (n + 1 : ℚ) - 1
+
+end
+
+end A243223.P7922211621843484550
 
 /-! ## A243223.P6612176680946289949
 
@@ -1714,20 +1717,125 @@ end
 
 end A243223.P7949673705740937332
 
-/-! ## A243223.P7922211621843484550
+/-! ## A243223.P6610535145254336671
 
-`A334463(n+1)/(n+1)-1`
+`A083800(n+1)%A117277(n+1)`
 -/
 
-namespace A243223.P7922211621843484550
+namespace A243223.P6610535145254336671
 noncomputable section
 
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A334463 (n + 1) : ℚ) / (n + 1 : ℚ) - 1
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A083800 (n + 1)) (A117277 (n + 1))
 
 end
 
-end A243223.P7922211621843484550
+end A243223.P6610535145254336671
+
+/-! ## A243223.P1725342013511445294
+
+`A070198(n)%A117277(n+1)`
+-/
+
+namespace A243223.P1725342013511445294
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A070198 n) (A117277 (n + 1))
+
+end
+
+end A243223.P1725342013511445294
+
+/-! ## A243223.P14631630123299142207
+
+`A079782(n+1)%A117277(n+1)`
+-/
+
+namespace A243223.P14631630123299142207
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A079782 (n + 1)) (A117277 (n + 1))
+
+end
+
+end A243223.P14631630123299142207
+
+/-! ## A243223.P912093297731984001
+
+`A083685(n+1)%A117277(n+1)`
+-/
+
+namespace A243223.P912093297731984001
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A083685 (n + 1)) (A117277 (n + 1))
+
+end
+
+end A243223.P912093297731984001
+
+/-! ## A243223.P15506105793589640627
+
+`A121934(n+1)%A117277(n+1)`
+-/
+
+namespace A243223.P15506105793589640627
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A121934 (n + 1)) (A117277 (n + 1))
+
+end
+
+end A243223.P15506105793589640627
+
+/-! ## A243223.P14817581375964034659
+
+`A030494(n+1)%A117277(n+1)`
+-/
+
+namespace A243223.P14817581375964034659
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A030494 (n + 1)) (A117277 (n + 1))
+
+end
+
+end A243223.P14817581375964034659
+
+/-! ## A243223.P1651207601165909637
+
+`A072828(n+1)%A117277(n+1)`
+-/
+
+namespace A243223.P1651207601165909637
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A072828 (n + 1)) (A117277 (n + 1))
+
+end
+
+end A243223.P1651207601165909637
+
+/-! ## A243223.P14822154942499169888
+
+`A086827(n+1)%A117277(n+1)`
+-/
+
+namespace A243223.P14822154942499169888
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A086827 (n + 1)) (A117277 (n + 1))
+
+end
+
+end A243223.P14822154942499169888
 
 /-!
 # A243224: Number of odd divisors d of n such that d > 1 and d(1+d/3)/2 <= n <= 3d(d-1)/2.
@@ -1782,6 +1890,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A243224.P15053039897809429866
+
+/-! ## A243224.P9421749626257726634
+
+`A001227(n+1)-A334463(n+1)/(n+1)`
+-/
+
+namespace A243224.P9421749626257726634
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A001227 (n + 1) : ℚ) - (A334463 (n + 1) : ℚ) / (n + 1 : ℚ)
+
+end
+
+end A243224.P9421749626257726634
 
 /-! ## A243224.P15487006875622425283
 
@@ -1875,21 +1998,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A243224.P16607123738071499708
-
-/-! ## A243224.P9421749626257726634
-
-`A001227(n+1)-A334463(n+1)/(n+1)`
--/
-
-namespace A243224.P9421749626257726634
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A001227 (n + 1) : ℚ) - (A334463 (n + 1) : ℚ) / (n + 1 : ℚ)
-
-end
-
-end A243224.P9421749626257726634
 
 /-!
 # A243225: Numbers which are not the sum of positive integers in an arithmetic progression with common difference 3.
@@ -2074,6 +2182,24 @@ end A243225.P7061272670797593106
 The programs for A243227, there is no canonical definition to state claims against.
 -/
 
+/-! ## A243227.P9266468860178788227
+
+`A285867(4*∑[n])`
+-/
+
+namespace A243227.P9266468860178788227
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A285867 (4 * (∑ j ∈ Finset.range (n + 1), f1 j))
+
+end
+
+end A243227.P9266468860178788227
+
 /-! ## A243227.P462518310793040225
 
 `A130850((n+1)²+n²)`
@@ -2179,7 +2305,7 @@ def P3771600747303506831.Spec : Prop :=
 end A243228
 
 /-!
-# A243237: Number of isoscent sequences of length n with maximal number of ascents.
+# A243237: Number of isoscent sequences of length n with the maximum number of ascents.
 
 The programs for A243237, there is no canonical definition to state claims against.
 -/
@@ -2368,21 +2494,6 @@ end
 
 end A243241.P3196761359851836330
 
-/-! ## A243241.P15793613199381091271
-
-`A076328(n+1)-A224764(n)`
--/
-
-namespace A243241.P15793613199381091271
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A076328 (n + 1) - A224764 n
-
-end
-
-end A243241.P15793613199381091271
-
 /-! ## A243241.P10895003296661412007
 
 `A294405(n+1)+A241839(n+1)`
@@ -2397,21 +2508,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A243241.P10895003296661412007
-
-/-! ## A243241.P10504797483263071567
-
-`abs(A224764(n)-A076328(A005555(n)))`
--/
-
-namespace A243241.P10504797483263071567
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |A224764 n - A076328 (A005555 n).toNat|
-
-end
-
-end A243241.P10504797483263071567
 
 /-! ## A243241.P12911249186192882176
 
@@ -3453,30 +3549,6 @@ end
 
 end A243260.P12165021785457656822
 
-/-! ## A243260.P13388529448937702322
-
-`A353316(lt[∑{digits}[n, 10^#], A006918(n)])`
--/
-
-namespace A243260.P13388529448937702322
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ((SequenceMachineLib.digits10 (f2 n)).map fun (x : ℕ) => 10 ^ x).sum
-
-def f3 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A006918 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A353316 (SequenceMachineLib.nth (fun j => (f1 j : ℤ) < f3 j) n)
-
-end
-
-end A243260.P13388529448937702322
-
 /-!
 # A243261: Decimal expansion of a Shapiro-Drinfeld constant, known as Gauchman's constant, related to the difference of cyclic sums (negated).
 
@@ -3524,21 +3596,6 @@ end A243268.P4352077891207393808
 
 The programs for A243272, there is no canonical definition to state claims against.
 -/
-
-/-! ## A243272.P7070638791558905612
-
-`A324689(A360708(n))`
--/
-
-namespace A243272.P7070638791558905612
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A324689 (A360708 n).toNat
-
-end
-
-end A243272.P7070638791558905612
 
 /-! ## A243272.P13751885774866456483
 
@@ -3850,7 +3907,7 @@ end
 end A243276.P5078427034457241208
 
 /-!
-# A243279: Numbers n such that (46^n - 1)/45 is prime.
+# A243279: Numbers k such that (46^k - 1)/45 is prime.
 
 The programs for A243279, there is no canonical definition to state claims against.
 -/
@@ -6288,6 +6345,29 @@ namespace A243290
 /-- `A263323(A005117(A263323(A000040(n+1))))` -/
 def P8974177196484731959.Spec : Prop :=
   ∀ n, P8974177196484731959.a n = A243290 (n + 1)
+
+end A243290
+
+/-! ## A243290.P12307520420052699671
+
+`A241917(A006530(A005117(n+1)²))`
+-/
+
+namespace A243290.P12307520420052699671
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A241917 (A006530 (A005117 (n + 1) ^ 2).toNat).toNat
+
+end
+
+end A243290.P12307520420052699671
+
+namespace A243290
+
+/-- `A241917(A006530(A005117(n+1)²))` -/
+def P12307520420052699671.Spec : Prop :=
+  ∀ n, P12307520420052699671.a n = A243290 (n + 1)
 
 end A243290
 

@@ -16,6 +16,7 @@ import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
+import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
@@ -30,11 +31,11 @@ import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C031
 import Seq.B000.C033
-import Seq.B000.C034
+import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
-import Seq.B000.C038
 import Seq.B000.C039
+import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
@@ -51,6 +52,7 @@ import Seq.B001.C005
 import Seq.B001.C007
 import Seq.B001.C009
 import Seq.B001.C010
+import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B002.C000
@@ -91,7 +93,6 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C012
-import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -102,6 +103,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers_references
 import Tactics.common_recurrence
@@ -860,21 +862,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A294603.P7646858664509621111
-
-/-! ## A294603.P12262809564147667001
-
-`A194972(n^(round(sqrt(n+1))-1))`
--/
-
-namespace A294603.P12262809564147667001
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A194972 (SequenceMachineLib.roundAway ((n : ℚ) ^ (SequenceMachineLib.roundAway (Real.sqrt (n + 1 : ℝ)) - 1 : ℤ))).toNat
-
-end
-
-end A294603.P12262809564147667001
 
 /-!
 # A294604: Number of ordinary double points of a family of threefolds.
@@ -3941,7 +3928,7 @@ end A294639.P7183682798798805577
 
 The programs for A294640, the canonical program `A294640.P8377777417295216566` is in `Seq.B000.C044`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A294640 has offset 0).
 
-The definition of A294640 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 4101 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A294640 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A294640.P14527746969744777671
@@ -4055,6 +4042,29 @@ def P745585423020365922.Spec : Prop :=
 
 end A294640
 
+/-! ## A294640.P8490878250419049768
+
+`a(A029578(n))*A000265(A124625(n)+1)` with `a(0)=1`
+-/
+
+namespace A294640.P8490878250419049768
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
+  a (A029578 n).toNat * A000265 (A124625 n + 1).toNat
+
+end
+
+end A294640.P8490878250419049768
+
+namespace A294640
+
+/-- `a(A029578(n))*A000265(A124625(n)+1)` -/
+def P8490878250419049768.Spec : Prop :=
+  ∀ n, P8490878250419049768.a n = A294640 n
+
+end A294640
+
 /-! ## A294640.P6799591707206521786
 
 `a(A030109(A030101(n)))*A000265(n)` with `a(0)=1`
@@ -4098,29 +4108,6 @@ namespace A294640
 /-- `a(A129760(n))*A030101(A030101(n))` -/
 def P4397449385256618973.Spec : Prop :=
   ∀ n, P4397449385256618973.a n = A294640 n
-
-end A294640
-
-/-! ## A294640.P8490878250419049768
-
-`a(A029578(n))*A000265(A124625(n)+1)` with `a(0)=1`
--/
-
-namespace A294640.P8490878250419049768
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (A029578 n).toNat * A000265 (A124625 n + 1).toNat
-
-end
-
-end A294640.P8490878250419049768
-
-namespace A294640
-
-/-- `a(A029578(n))*A000265(A124625(n)+1)` -/
-def P8490878250419049768.Spec : Prop :=
-  ∀ n, P8490878250419049768.a n = A294640 n
 
 end A294640
 
@@ -5000,6 +4987,30 @@ def P13972300618829402080.Spec : Prop :=
 end A294650
 
 /-!
+# A294651: Least possible value for the highest denominator in the decomposition of unity as a sum of different unitary fractions the greatest of which is 1/n.
+
+The programs for A294651, there is no canonical definition to state claims against.
+-/
+
+/-! ## A294651.P12355958695819372760
+
+`fp[A402703(n+1)-1]+1`
+-/
+
+namespace A294651.P12355958695819372760
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A402703 (n + 1) - 1
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => (n : ℤ) < f1 j) 0 + 1
+
+end
+
+end A294651.P12355958695819372760
+
+/-!
 # A294652: Positive integers k such that the sum of decimal digits of (4^k - 1) equals 3*k.
 
 The programs for A294652, there is no canonical definition to state claims against.
@@ -5198,20 +5209,20 @@ end
 
 end A294655.P5031054107553986824
 
-/-! ## A294655.P4790493872472648223
+/-! ## A294655.P16552444443838780261
 
-`A237883(A075900(n))`
+`A353355(A402063(n))`
 -/
 
-namespace A294655.P4790493872472648223
+namespace A294655.P16552444443838780261
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A237883 (A075900 n).toNat
+  A353355 (A402063 n).toNat
 
 end
 
-end A294655.P4790493872472648223
+end A294655.P16552444443838780261
 
 /-!
 # A294656: Size of the orbit of n under iteration of the map A125256: x -> smallest odd prime divisor of n^2+1.
@@ -6724,27 +6735,6 @@ end
 end A294688.P6521780327178231749
 
 /-!
-# A294692: Expansion of Product_{k>=1} 1 / (1 - x^k)^(k*(3*k + 2)).
-
-The programs for A294692, there is no canonical definition to state claims against.
--/
-
-/-! ## A294692.P10709299270568304687
-
-`A255052(n)+A195310(A117158(n))`
--/
-
-namespace A294692.P10709299270568304687
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A255052 n + A195310 (A117158 n).toNat
-
-end
-
-end A294692.P10709299270568304687
-
-/-!
 # A294693: Number of permutations of [n] avoiding {1243, 2314, 3412}.
 
 The programs for A294693, the canonical program `A294693.P12702571173373117914` is in `Seq.B000.C044`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A294693 has offset 0).
@@ -7125,81 +7115,26 @@ theorem P14501926527445073112.correct : P14501926527445073112.Spec := by
 
 end A294697
 
-/-! ## A294697.P6363745156209362669
+/-! ## A294697.P8924166376024762744
 
-`A294696(A024646(n))+∑[A335514(n)]`
+`A400720(A307496(n))`
 -/
 
-namespace A294697.P6363745156209362669
+namespace A294697.P8924166376024762744
 noncomputable section
 
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A335514 n
-
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A294696 (A024646 n).toNat + ∑ j ∈ Finset.range (n + 1), f1 j
+  A400720 (A307496 n).toNat
 
 end
 
-end A294697.P6363745156209362669
+end A294697.P8924166376024762744
 
 namespace A294697
 
-/-- `A294696(A024646(n))+∑[A335514(n)]` -/
-def P6363745156209362669.Spec : Prop :=
-  ∀ n, P6363745156209362669.a n = A294697 n
-
-end A294697
-
-/-! ## A294697.P1476614941822770133
-
-`A294696(A024647(n))+∑[A335514(n)]`
--/
-
-namespace A294697.P1476614941822770133
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A335514 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A294696 (A024647 n).toNat + ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A294697.P1476614941822770133
-
-namespace A294697
-
-/-- `A294696(A024647(n))+∑[A335514(n)]` -/
-def P1476614941822770133.Spec : Prop :=
-  ∀ n, P1476614941822770133.a n = A294697 n
-
-end A294697
-
-/-! ## A294697.P91752602936602831
-
-`A294696(A024648(n))+∑[A335514(n)]`
--/
-
-namespace A294697.P91752602936602831
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A335514 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A294696 (A024648 n).toNat + ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A294697.P91752602936602831
-
-namespace A294697
-
-/-- `A294696(A024648(n))+∑[A335514(n)]` -/
-def P91752602936602831.Spec : Prop :=
-  ∀ n, P91752602936602831.a n = A294697 n
+/-- `A400720(A307496(n))` -/
+def P8924166376024762744.Spec : Prop :=
+  ∀ n, P8924166376024762744.a n = A294697 n
 
 end A294697
 

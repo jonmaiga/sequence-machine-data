@@ -6,6 +6,7 @@ import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C010
 import Seq.B000.C011
+import Seq.B000.C012
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C023
@@ -15,8 +16,8 @@ import Seq.B000.C031
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C038
-import Seq.B000.C040
-import Seq.B000.C046
+import Seq.B000.C041
+import Seq.B000.C047
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
@@ -1315,6 +1316,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A197061.P15393142154549560328
+
+/-! ## A197061.P14573279661652867399
+
+`A196169(A114176(n))`
+-/
+
+namespace A197061.P14573279661652867399
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A196169 (A114176 n).toNat
+
+end
+
+end A197061.P14573279661652867399
 
 /-!
 # A197062: Successive records in A152676.

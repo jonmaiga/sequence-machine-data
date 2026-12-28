@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n for which 32n+31 is prime.",
+  "description": "Numbers k such that 32*k + 31 is prime.",
   "id": "A127577",
   "mentions": [
     "A127575",
@@ -10,6 +10,8 @@
     "A127581"
   ],
   "tags": [
+    "easy",
+    "more",
     "nonn"
   ],
   "terms": {

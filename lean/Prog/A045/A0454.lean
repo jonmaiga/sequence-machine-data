@@ -19,6 +19,7 @@ import Seq.B000.C017
 import Seq.B000.C020
 import Seq.B000.C023
 import Seq.B000.C026
+import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C031
@@ -29,8 +30,9 @@ import Seq.B000.C036
 import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C041
-import Seq.B000.C044
+import Seq.B000.C045
 import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C050
 import Seq.B000.C053
 import Seq.B001.C000
@@ -43,12 +45,14 @@ import Seq.B001.C007
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C005
 import Seq.B002.C006
 import Seq.B002.C007
+import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
@@ -63,7 +67,6 @@ import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B005.C003
 import Seq.B006.C000
-import Seq.B006.C002
 import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B009.C000
@@ -91,7 +94,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import Tactics.Generated.window7_closers_references
 import Tactics.unfold_references
 
@@ -37940,6 +37942,32 @@ def P16489173042407215259.Spec : Prop :=
 
 end A045468
 
+/-! ## A045468.P5725562271116976961
+
+`p?[A400074(n+1)]`
+-/
+
+namespace A045468.P5725562271116976961
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A400074 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
+
+end
+
+end A045468.P5725562271116976961
+
+namespace A045468
+
+/-- `p?[A400074(n+1)]` -/
+def P5725562271116976961.Spec : Prop :=
+  ∀ n, P5725562271116976961.a n = A045468 (n + 1)
+
+end A045468
+
 /-! ## A045468.P9337948900810676753
 
 `p?[A219612(n+1)]`
@@ -38292,32 +38320,6 @@ namespace A045468
 /-- `filter[A076518(n+1), A358770(#)]` -/
 def P10615000495964543720.Spec : Prop :=
   ∀ n, P10615000495964543720.a n = A045468 (n + 1)
-
-end A045468
-
-/-! ## A045468.P4009275421097450673
-
-`filter[A336403(n+1), A358751(#)]`
--/
-
-namespace A045468.P4009275421097450673
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A336403 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => A358751 (f1 j).toNat = 1) n)
-
-end
-
-end A045468.P4009275421097450673
-
-namespace A045468
-
-/-- `filter[A336403(n+1), A358751(#)]` -/
-def P4009275421097450673.Spec : Prop :=
-  ∀ n, P4009275421097450673.a n = A045468 (n + 1)
 
 end A045468
 
@@ -40777,31 +40779,6 @@ end
 
 end A045476.P15371940378276775778
 
-/-! ## A045476.P1209508636464776556
-
-`A321728(n+2)+∑[char[∑[n]]]`
--/
-
-namespace A045476.P1209508636464776556
-noncomputable section
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f3 j
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  if ∃ j, f2 j = n then 1 else 0
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A321728 (n + 2) + ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ)
-
-end
-
-end A045476.P1209508636464776556
-
 /-! ## A045476.P12581789296821026799
 
 `A204166(A067331(n+1))`
@@ -40832,6 +40809,21 @@ end
 
 end A045476.P6265821659567913439
 
+/-! ## A045476.P11723695240135598990
+
+`A276611(A019479(n))`
+-/
+
+namespace A045476.P11723695240135598990
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A276611 (A019479 n).toNat
+
+end
+
+end A045476.P11723695240135598990
+
 /-!
 # A045477: Aliquot sequence starting at 840 (reaches 1 at 747th term).
 
@@ -40852,24 +40844,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A045477.P2024875203785042121
-
-/-! ## A045477.P4114105093116726533
-
-`record[A361421(A356958(n+1))]`
--/
-
-namespace A045477.P4114105093116726533
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A361421 (A356958 (n + 1)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A045477.P4114105093116726533
 
 /-! ## A045477.P8816566422264815797
 

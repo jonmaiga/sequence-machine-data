@@ -1,11 +1,13 @@
 {
-  "description": "Decimal expansion of sum(e^(1/n!)-1,n>=0).",
+  "description": "Decimal expansion of Sum_{n>=0} (e^(1/n!) - 1).",
   "id": "A165732",
   "mentions": [
+    "A001113",
     "A165733"
   ],
   "tags": [
     "cons",
+    "formulas",
     "nonn"
   ],
   "terms": {

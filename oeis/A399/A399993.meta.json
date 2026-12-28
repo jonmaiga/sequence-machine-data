@@ -1,0 +1,19 @@
+{
+  "description": "Least middle term of an arithmetic progression of three squares that each have exactly 6*n-3 divisors.",
+  "id": "A399993",
+  "mentions": [
+    "A000005",
+    "A016017",
+    "A071571",
+    "A165498"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 28,
+    "source": "joeis"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "description": "a(n) is the minimal permanent of an n X n symmetric matrix using all the integers from 0 to n*(n + 1)/2 - 1.",
+  "description": "a(n) is the minimum permanent of an n X n symmetric matrix using all the integers from 0 to n*(n + 1)/2 - 1.",
   "id": "A358808",
   "mentions": [
     "A000217",

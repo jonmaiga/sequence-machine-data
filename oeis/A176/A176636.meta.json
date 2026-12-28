@@ -1,7 +1,8 @@
 {
-  "description": "Periodic sequence: Repeat [57, 71].",
+  "description": "Periodic sequence: repeat (57,71).",
   "id": "A176636",
   "mentions": [
+    "A000035",
     "A000079",
     "A176635",
     "A176713"

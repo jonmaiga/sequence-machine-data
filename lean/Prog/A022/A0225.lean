@@ -22,20 +22,20 @@ import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
-import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
+import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C035
-import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C040
+import Seq.B000.C041
 import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C050
-import Seq.B000.C052
+import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -46,9 +46,11 @@ import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C010
 import Seq.B001.C011
+import Seq.B001.C012
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C005
+import Seq.B002.C006
 import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C005
@@ -74,6 +76,7 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C013
+import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -11208,6 +11211,27 @@ end
 
 end A022561.P971414825741257563
 
+/-! ## A022561.P2820065443955306549
+
+`eq[0, A347715(n)]`
+-/
+
+namespace A022561.P2820065443955306549
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  0
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A347715 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n
+
+end
+
+end A022561.P2820065443955306549
+
 /-! ## A022561.P13041571742016360514
 
 `lt[1, A351199(n)]`
@@ -11412,20 +11436,20 @@ end
 
 end A022562.P12835239301837063312
 
-/-! ## A022562.P13149128046421230453
+/-! ## A022562.P12494747025804301026
 
-`A349523(A084261(n))`
+`A180580(A267774(n))`
 -/
 
-namespace A022562.P13149128046421230453
+namespace A022562.P12494747025804301026
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A349523 (A084261 n).toNat
+  A180580 (A267774 n).toNat
 
 end
 
-end A022562.P13149128046421230453
+end A022562.P12494747025804301026
 
 /-!
 # A022563: Number of 2-connected claw-free graphs on n nodes.
@@ -11513,21 +11537,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A022564.P13708685665999658026
-
-/-! ## A022564.P10457355187209281131
-
-`and(A008594(3*n+1), A344608(A344608(n)))`
--/
-
-namespace A022564.P10457355187209281131
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.land (A008594 (3 * n + 1)) (A344608 (A344608 n).toNat)
-
-end
-
-end A022564.P10457355187209281131
 
 /-! ## A022564.P4567657724864018269
 
@@ -11859,6 +11868,27 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A022566.P1460398619958328488
+
+/-! ## A022566.P16548368567335240288
+
+`eq[0, A347716(n)]`
+-/
+
+namespace A022566.P16548368567335240288
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  0
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A347716 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n
+
+end
+
+end A022566.P16548368567335240288
 
 /-! ## A022566.P14998396068698064643
 
@@ -12697,6 +12727,24 @@ end
 
 end A022571.P9038637303807208536
 
+/-! ## A022571.P5370759536251020356
+
+`A359670(∑[n+1]+1)`
+-/
+
+namespace A022571.P5370759536251020356
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A359670 (∑ j ∈ Finset.range (n + 1), f1 j + 1)
+
+end
+
+end A022571.P5370759536251020356
+
 /-!
 # A022572: Expansion of Product_{m>=1} (1+x^m)^7.
 
@@ -12804,6 +12852,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A022573.P14972653298063962978
+
+/-! ## A022573.P1578069851834842422
+
+`A339340(2^n)`
+-/
+
+namespace A022573.P1578069851834842422
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A339340 (2 ^ n)
+
+end
+
+end A022573.P1578069851834842422
 
 /-!
 # A022574: Expansion of Product_{m>=1} (1+x^m)^9.

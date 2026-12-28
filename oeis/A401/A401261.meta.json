@@ -1,0 +1,16 @@
+{
+  "description": "Smallest k such that there exists a 2n X 2n Takuzu puzzle with k clues and exactly one solution.",
+  "id": "A401261",
+  "mentions": [
+    "A253316"
+  ],
+  "tags": [
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 6,
+    "source": "oeis-entry"
+  }
+}

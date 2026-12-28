@@ -1,16 +1,29 @@
 {
-  "description": "This sequence needs a meaningful name.",
+  "description": "Irregular triangle read by rows: T(n, k) (n >= 2, 0 <= k <= 2*n - 1) is the coefficient of x^k in det(S_n - x*I), where S_n is the (2*n - 1) X (2*n - 1) Sylvester matrix of (p(x, n), p(x, n - 1)) and p(x, n) = (x^n - Sum_{i=0..n-1} x^i) is the n-step Fibonacci characteristic polynomial.",
   "id": "A139344",
-  "mentions": [],
+  "mentions": [
+    "A000124",
+    "A000125",
+    "A000217",
+    "A000225",
+    "A000247",
+    "A000297",
+    "A000325",
+    "A002061",
+    "A034856",
+    "A072265",
+    "A139336",
+    "A139343"
+  ],
   "tags": [
+    "formulas",
     "less",
     "sign",
-    "tabf",
-    "uned"
+    "tabf"
   ],
   "terms": {
     "offset": 2,
     "size": 84,
-    "source": "oeis-entry"
+    "source": "oeis-bfile"
   }
 }

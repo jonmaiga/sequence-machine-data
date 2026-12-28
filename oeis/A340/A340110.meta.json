@@ -2,10 +2,12 @@
   "description": "Coreful 4-abundant numbers: numbers k such that csigma(k) > 4*k, where csigma(k) is the sum of the coreful divisors of k (A057723).",
   "id": "A340110",
   "mentions": [
+    "A001694",
     "A005101",
     "A007947",
     "A057723",
     "A068404",
+    "A284318",
     "A307114",
     "A308053",
     "A340109"

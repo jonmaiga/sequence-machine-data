@@ -1,0 +1,17 @@
+{
+  "description": "Maximum number of maximal irredundant sets in a graph on vertices.",
+  "id": "A402887",
+  "mentions": [
+    "A000792"
+  ],
+  "tags": [
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 10,
+    "source": "oeis-entry"
+  }
+}

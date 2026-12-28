@@ -1,5 +1,5 @@
 {
-  "description": "Array read by antidiagonals: T(n,k) is the number of inequivalent symmetric nonnegative integer n X n matrices with sum of elements equal to k, under row and column permutations.",
+  "description": "Array read by antidiagonals: T(n,k) is the number of equivalence classes of nonnegative integer n X n matrices with sum of elements equal to k that are invariant under transposition, where equivalence is under independent row and column permutations.",
   "id": "A318805",
   "mentions": [
     "A316983",
@@ -13,6 +13,6 @@
   "terms": {
     "offset": 1,
     "size": 78,
-    "source": "oeis-entry"
+    "source": "oeis-bfile"
   }
 }

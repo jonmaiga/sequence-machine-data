@@ -2,7 +2,8 @@
   "description": "Smallest n-digit multiple of n with digit sum n.",
   "id": "A077757",
   "mentions": [
-    "A077758"
+    "A077758",
+    "A084029"
   ],
   "tags": [
     "base",

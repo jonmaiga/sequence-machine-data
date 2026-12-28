@@ -1,0 +1,16 @@
+{
+  "description": "Number of compositions of 2*n+1 such that the multiset of multiplicities of their distinct parts equals that of their complementary composition.",
+  "id": "A404004",
+  "mentions": [
+    "A000984",
+    "A011782"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 30,
+    "source": "oeis-bfile"
+  }
+}

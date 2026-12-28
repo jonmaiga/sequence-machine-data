@@ -1,5 +1,5 @@
 {
-  "description": "Largest n-digit number with maximal number of distinct prime divisors.",
+  "description": "Largest n-digit number with the maximum number of distinct prime divisors.",
   "id": "A091800",
   "mentions": [
     "A000005",

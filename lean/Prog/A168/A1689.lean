@@ -1,22 +1,20 @@
 import SequenceMachineLib.Basic
 import Seq.B000.C000
-import Seq.B000.C002
 import Seq.B000.C006
 import Seq.B000.C015
 import Seq.B000.C016
-import Seq.B000.C034
+import Seq.B000.C035
 import Seq.B000.C046
 import Seq.B002.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
-import Seq.Opaque.C003
-import Seq.Opaque.C005
+import Seq.Opaque.C004
 import Seq.Opaque.C007
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
-import Seq.Opaque.C013
+import Seq.Opaque.C012
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C018
@@ -58,21 +56,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A168920.P10286842113047385696
-
-/-! ## A168920.P11877945649299023742
-
-`A003945(n)-A335520(A013609(n+1))`
--/
-
-namespace A168920.P11877945649299023742
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003945 n - A335520 (A013609 (n + 1)).toNat
-
-end
-
-end A168920.P11877945649299023742
 
 /-! ## A168920.P8726233566925362411
 
@@ -211,21 +194,6 @@ end A168922.P8749202282132392244
 
 The programs for A168968, there is no canonical definition to state claims against.
 -/
-
-/-! ## A168968.P11435196082054344586
-
-`floor(3*2^(n-1))-A335520(A013609(n))`
--/
-
-namespace A168968.P11435196082054344586
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊3 * (2 : ℚ) ^ ((n : ℤ) - 1 : ℤ)⌋ - A335520 (A013609 n).toNat
-
-end
-
-end A168968.P11435196082054344586
 
 /-! ## A168968.P8577615389420622290
 

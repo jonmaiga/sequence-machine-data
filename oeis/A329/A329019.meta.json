@@ -1,5 +1,5 @@
 {
-  "description": "a(n) = p(1,n), where p(x,n) is the strong divisibility sequence of polynomials based on sqrt(3/2) as in A328644.",
+  "description": "a(n) = p(2,n), where p(x,n) is the strong divisibility sequence of polynomials based on sqrt(3/2) as in A328644.",
   "id": "A329019",
   "mentions": [
     "A328644",
@@ -12,6 +12,6 @@
   "terms": {
     "offset": 1,
     "size": 21,
-    "source": "oeis-entry"
+    "source": "joeis"
   }
 }

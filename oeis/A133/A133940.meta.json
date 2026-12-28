@@ -1,7 +1,8 @@
 {
-  "description": "Numbers n such that (prime(n)^2 + prime(n+1)^2 + prime(n+2)^2)/3 is prime (A084951).",
+  "description": "Numbers k such that (prime(k)^2 + prime(k+1)^2 + prime(k+2)^2)/3 is prime.",
   "id": "A133940",
   "mentions": [
+    "A075893",
     "A084951",
     "A133529"
   ],
@@ -10,7 +11,7 @@
   ],
   "terms": {
     "offset": 1,
-    "size": 50,
+    "size": 58,
     "source": "oeis-bfile"
   }
 }

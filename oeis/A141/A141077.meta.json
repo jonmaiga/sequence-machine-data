@@ -1,5 +1,5 @@
 {
-  "description": "Prime pairs of form (sum=2*3*5*7*11).",
+  "description": "Prime pairs whose sum is 2*3*5*7*11.",
   "id": "A141077",
   "mentions": [
     "A141076"
@@ -8,12 +8,13 @@
     "easy",
     "fini",
     "formulas",
+    "full",
     "less",
     "nonn"
   ],
   "terms": {
     "offset": 1,
     "size": 46,
-    "source": "oeis-entry"
+    "source": "oeis-bfile"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "description": "The maximum number of squares among the partial sums of any permutation of the integers [1..n].",
+  "description": "Maximum number of squares among the partial sums of any permutation of the integers [1..n].",
   "id": "A280814",
   "mentions": [
     "A000217",

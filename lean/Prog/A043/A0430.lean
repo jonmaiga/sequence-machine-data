@@ -16,19 +16,19 @@ import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C018
+import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C023
 import Seq.B000.C026
 import Seq.B000.C027
-import Seq.B000.C028
+import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C035
-import Seq.B000.C037
 import Seq.B000.C038
-import Seq.B000.C039
+import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B001.C000
 import Seq.B001.C001
@@ -754,6 +754,27 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A043001.P14382105844347237530
+
+/-! ## A043001.P16017989016831709947
+
+`eq[A055947(n), A057078(n)]`
+-/
+
+namespace A043001.P16017989016831709947
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A055947 n
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057078 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
+
+end
+
+end A043001.P16017989016831709947
 
 /-!
 # A043002: Base-3 palindromes that start with 2.
@@ -2059,6 +2080,28 @@ end
 
 end A043005.P4971856055307939477
 
+/-! ## A043005.P12462670063374069360
+
+`∩[A014192(n+1), A106753(n+1)]`
+-/
+
+namespace A043005.P12462670063374069360
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A014192 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A106753 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A043005.P12462670063374069360
+
 /-! ## A043005.P17618900081264924927
 
 `∩[A014192(n+1), A154708(n+1)]`
@@ -2853,6 +2896,28 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A043009.P9005161544630298293
+
+/-! ## A043009.P13250920989751744810
+
+`∩[A029952(n+1), A277601(n+1)]`
+-/
+
+namespace A043009.P13250920989751744810
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A029952 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A277601 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A043009.P13250920989751744810
 
 /-!
 # A043010: Base-6 palindromes that start with 1.
@@ -4198,7 +4263,7 @@ end
 end A043016.P8758675199404438871
 
 /-!
-# A043017: Base-7 palindromes that start with 3.
+# A043017: Base-7 palindromes that start with 3 in base 7.
 
 The programs for A043017, there is no canonical definition to state claims against.
 -/
@@ -19115,6 +19180,35 @@ theorem P7559148084585907233.correct : P7559148084585907233.Spec := by
 
 end A043096
 
+/-! ## A043096.P2077199107173038271
+
+`lt[A321804(n), 0]`
+-/
+
+namespace A043096.P2077199107173038271
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A321804 n
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  0
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j < (f2 j : ℤ)) n
+
+end
+
+end A043096.P2077199107173038271
+
+namespace A043096
+
+/-- `lt[A321804(n), 0]` -/
+def P2077199107173038271.Spec : Prop :=
+  ∀ n, (P2077199107173038271.a n : ℤ) = A043096 (n + 1)
+
+end A043096
+
 /-! ## A043096.P1152254042484875353
 
 `eq[A043562(n), A055642(n)]`
@@ -19364,35 +19458,6 @@ namespace A043096
 /-- `record[A057163(A057163(n*A196368(n)))]` -/
 def P12098067094971357016.Spec : Prop :=
   ∀ n, P12098067094971357016.a n = A043096 (n + 1)
-
-end A043096
-
-/-! ## A043096.P2077199107173038271
-
-`lt[A321804(n), 0]`
--/
-
-namespace A043096.P2077199107173038271
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A321804 n
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  0
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < (f2 j : ℤ)) n
-
-end
-
-end A043096.P2077199107173038271
-
-namespace A043096
-
-/-- `lt[A321804(n), 0]` -/
-def P2077199107173038271.Spec : Prop :=
-  ∀ n, (P2077199107173038271.a n : ℤ) = A043096 (n + 1)
 
 end A043096
 

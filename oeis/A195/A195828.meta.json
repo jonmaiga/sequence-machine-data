@@ -1,5 +1,5 @@
 {
-  "description": "Triangle read by rows with T(n,k) = n - A001082(k), n>=1, k>=1, if (n - A001082(k))>=0.",
+  "description": "Triangle read by rows with T(n,k) = n - A001082(k+1), n>=1, k>=1, if (n - A001082(k+1))>=0.",
   "id": "A195828",
   "mentions": [
     "A000041",
@@ -26,6 +26,6 @@
   "terms": {
     "offset": 1,
     "size": 74,
-    "source": "oeis-entry"
+    "source": "joeis"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "description": "Minimal number of supporters among total of n voters that may make (but not guarantee) their candidate win in a multi-level selection based on the majority vote at each level.",
+  "description": "Minimum number of supporters among total of n voters that may make (but not guarantee) their candidate win in a multi-level selection based on the majority vote at each level.",
   "id": "A290323",
   "mentions": [
     "A003960",

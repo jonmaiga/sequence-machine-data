@@ -9,11 +9,10 @@ import Seq.B000.C011
 import Seq.B000.C016
 import Seq.B000.C024
 import Seq.B000.C025
-import Seq.B000.C026
+import Seq.B000.C027
 import Seq.B000.C031
 import Seq.B000.C042
 import Seq.B001.C000
-import Seq.B001.C003
 import Seq.B001.C007
 import Seq.B002.C001
 import Seq.B002.C002
@@ -24,6 +23,7 @@ import Seq.B005.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
 import Seq.Opaque.C004
+import Seq.Opaque.C005
 import Seq.Opaque.C007
 import Seq.Opaque.C010
 import Seq.Opaque.C013
@@ -60,27 +60,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A042001.P7208869126793912252
-
-/-!
-# A042003: Denominators of continued fraction convergents to sqrt(524).
-
-The programs for A042003, there is no canonical definition to state claims against.
--/
-
-/-! ## A042003.P17979905645233915597
-
-`A184413(A042281(n))`
--/
-
-namespace A042003.P17979905645233915597
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A184413 (A042281 n).toNat
-
-end
-
-end A042003.P17979905645233915597
 
 /-!
 # A042005: Denominators of continued fraction convergents to sqrt(525).
@@ -1367,23 +1346,23 @@ end
 
 end A042075.P9750047100556089029
 
-/-! ## A042075.P15693141951978209027
+/-! ## A042075.P5986564748739138197
 
-`filter[A127006(n+1), A131218(#)]`
+`filter[A127006(n+1), A104606(#)]`
 -/
 
-namespace A042075.P15693141951978209027
+namespace A042075.P5986564748739138197
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A127006 (n + 1)
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => A131218 (f1 j).toNat = 1) n)
+  f1 (SequenceMachineLib.nth (fun j => A104606 (f1 j).toNat = 1) n)
 
 end
 
-end A042075.P15693141951978209027
+end A042075.P5986564748739138197
 
 /-!
 # A042079: Denominators of continued fraction convergents to sqrt(563).
@@ -1509,27 +1488,6 @@ def P13873055401873389416.Spec : Prop :=
   ∀ n, P13873055401873389416.a n = A042081 n
 
 end A042081
-
-/-!
-# A042083: Denominators of continued fraction convergents to sqrt(565).
-
-The programs for A042083, there is no canonical definition to state claims against.
--/
-
-/-! ## A042083.P17404086297960335763
-
-`A079000(A193917(2^n))`
--/
-
-namespace A042083.P17404086297960335763
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A079000 (A193917 (2 ^ n)).toNat
-
-end
-
-end A042083.P17404086297960335763
 
 /-!
 # A042088: Numerators of continued fraction convergents to sqrt(568).

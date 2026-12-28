@@ -1,0 +1,21 @@
+{
+  "description": "Decimal expansion of the limit of the proportion of steps at which a card is read for the first time in the deck process of A402446.",
+  "id": "A402447",
+  "mentions": [
+    "A001696",
+    "A045761",
+    "A268107",
+    "A402125",
+    "A402446"
+  ],
+  "tags": [
+    "cons",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 100,
+    "source": "joeis"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "description": "a(n) is the least number with the property that if x has maximum order modulo n and x' == x (mod a(n)), then x' also has maximum order modulo n.",
+  "id": "A403520",
+  "mentions": [
+    "A002322",
+    "A111725",
+    "A403503",
+    "A403529"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 69,
+    "source": "oeis-bfile"
+  }
+}

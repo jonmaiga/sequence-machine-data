@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that 3*n+7 is prime.",
+  "description": "Numbers k such that 3*k + 7 is prime.",
   "id": "A089953",
   "mentions": [
     "A002476",

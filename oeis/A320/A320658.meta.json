@@ -13,14 +13,16 @@
     "A318284",
     "A320655",
     "A320656",
-    "A320659"
+    "A320659",
+    "A331304"
   ],
   "tags": [
+    "formulas",
     "nonn"
   ],
   "terms": {
     "offset": 1,
-    "size": 86,
-    "source": "oeis-entry"
+    "size": 105,
+    "source": "oeis-bfile"
   }
 }

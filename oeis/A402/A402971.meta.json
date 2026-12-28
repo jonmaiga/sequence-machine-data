@@ -1,0 +1,19 @@
+{
+  "description": "Number of n X n binary matrices with a 0 that is not joined to a 0 on the border by a path of 0s through horizontally or vertically adjacent entries.",
+  "id": "A402971",
+  "mentions": [
+    "A002416",
+    "A059525",
+    "A335445"
+  ],
+  "tags": [
+    "formulas",
+    "hard",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 13,
+    "source": "oeis-bfile"
+  }
+}

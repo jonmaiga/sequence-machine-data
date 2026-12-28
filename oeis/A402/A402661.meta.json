@@ -1,0 +1,18 @@
+{
+  "description": "a(n) = Bernoulli(n, 1) * n# * (n + 1), where n# is the primorial A034386(n).",
+  "id": "A402661",
+  "mentions": [
+    "A005451",
+    "A034386",
+    "A403966"
+  ],
+  "tags": [
+    "formulas",
+    "sign"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 35,
+    "source": "oeis-bfile"
+  }
+}

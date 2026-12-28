@@ -1,0 +1,20 @@
+{
+  "description": "Length of a longest directed cycle in the digraph whose vertices are the n-sided dice with faces drawn from {1..n}, repetition allowed, with an arc X -> Y when X beats Y in exactly floor(n^2/2)+1 of the n^2 face pairs.",
+  "id": "A400035",
+  "mentions": [
+    "A088218",
+    "A121228"
+  ],
+  "tags": [
+    "formulas",
+    "hard",
+    "more",
+    "nonn",
+    "unreviewed"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 11,
+    "source": "oeis-entry"
+  }
+}

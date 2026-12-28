@@ -9,7 +9,7 @@ import Seq.B000.C011
 import Seq.B000.C014
 import Seq.B000.C016
 import Seq.B000.C018
-import Seq.B000.C021
+import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C026
 import Seq.B000.C027
@@ -18,7 +18,7 @@ import Seq.B000.C034
 import Seq.B000.C045
 import Seq.B001.C000
 import Seq.B001.C007
-import Seq.B001.C010
+import Seq.B001.C008
 import Seq.B001.C012
 import Seq.B002.C003
 import Seq.B002.C006
@@ -31,7 +31,6 @@ import Seq.Opaque.C005
 import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
-import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C016
 import Seq.Opaque.C018
@@ -236,6 +235,24 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A154004.P15200593505274122393
+
+/-! ## A154004.P15602742987680458646
+
+`filter[A008861(n), A166280(#)]`
+-/
+
+namespace A154004.P15602742987680458646
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A008861 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => A166280 (f1 j).toNat = 1) n)
+
+end
+
+end A154004.P15602742987680458646
 
 /-!
 # A154005: Number of planar n X n X n binary triangular grids symmetric both under 120 degree rotation and reflection with no more than 14 ones in any 5 X 5 X 5 subtriangle.
@@ -1087,21 +1104,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A154029.P5427437695924739016
-
-/-! ## A154029.P15337960982175840541
-
-`A250120(3*n+1)%A191429(A168264(n+1))`
--/
-
-namespace A154029.P15337960982175840541
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A250120 (3 * n + 1)) (A191429 (A168264 (n + 1)).toNat)
-
-end
-
-end A154029.P15337960982175840541
 
 /-!
 # A154030: Sequence defined by a(2*n) = 2*(n^2 + 2*n) and a(2*n-1) = (2*n)!/n!.

@@ -1,0 +1,21 @@
+{
+  "description": "Number of numbers k < n not dividing n such that n/gcd(n,k) is prime.",
+  "id": "A403054",
+  "mentions": [
+    "A000010",
+    "A001221",
+    "A008472",
+    "A010051",
+    "A055631"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 86,
+    "source": "joeis"
+  }
+}

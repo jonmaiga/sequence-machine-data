@@ -1,0 +1,19 @@
+{
+  "description": "Triangle read by rows: T(n,k) is the number of Dyck paths of semilength n with exactly k symmetric peaks, 0 <= k <= n.",
+  "id": "A401125",
+  "mentions": [
+    "A000108",
+    "A188464",
+    "A401646"
+  ],
+  "tags": [
+    "formulas",
+    "nonn",
+    "tabl"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 66,
+    "source": "oeis-bfile"
+  }
+}

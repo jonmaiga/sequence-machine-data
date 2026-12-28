@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of distinct nonempty substrings of any binary string of length n.",
+  "description": "Maximum number of distinct nonempty substrings of any binary string of length n.",
   "id": "A094913",
   "mentions": [
     "A006697",

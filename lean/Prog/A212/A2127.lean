@@ -45,6 +45,7 @@ import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C049
 import Seq.B000.C052
@@ -59,7 +60,7 @@ import Seq.B001.C007
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
-import Seq.B001.C012
+import Seq.B001.C013
 import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
@@ -78,7 +79,6 @@ import Seq.B004.C000
 import Seq.B004.C002
 import Seq.B005.C000
 import Seq.B005.C001
-import Seq.B005.C002
 import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
@@ -93,8 +93,9 @@ import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
-import Seq.Opaque.C008
+import Seq.Opaque.C007
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C014
 import Seq.Opaque.C016
@@ -8558,29 +8559,6 @@ theorem P13441133664618172830.correct : P13441133664618172830.Spec := by
 
 end A212756
 
-/-! ## A212756.P13406080997827995875
-
-`A083364(n)-and(n, A061978(3*(n+1)))`
--/
-
-namespace A212756.P13406080997827995875
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A083364 n - Int.land (n : ℤ) (A061978 (3 * (n + 1)))
-
-end
-
-end A212756.P13406080997827995875
-
-namespace A212756
-
-/-- `A083364(n)-and(n, A061978(3*(n+1)))` -/
-def P13406080997827995875.Spec : Prop :=
-  ∀ n, P13406080997827995875.a n = A212756 n
-
-end A212756
-
 /-! ## A212756.P8970197538833248730
 
 `A272846(n)+A059906(A272810(n))`
@@ -13530,7 +13508,7 @@ def P14559465030583002167.Spec : Prop :=
 end A212772
 
 /-!
-# A212774: Amounts (in cents) of coins in denominations 1, 5, 10, 25, and 50 (cents) which, when using the minimal number of coins, have equal numbers of all denominations used.
+# A212774: Amounts (in cents) of coins in denominations 1, 5, 10, 25, and 50 (cents) which, when using the minimum number of coins, have equal numbers of all denominations used.
 
 The programs for A212774, there is no canonical definition to state claims against.
 -/
@@ -15523,21 +15501,6 @@ end A212795.P17140957960571303480
 The programs for A212796, there is no canonical definition to state claims against.
 -/
 
-/-! ## A212796.P16940363834828282183
-
-`A340560(n+1)*A368310(n)`
--/
-
-namespace A212796.P16940363834828282183
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A340560 (n + 1) * A368310 n
-
-end
-
-end A212796.P16940363834828282183
-
 /-! ## A212796.P3700113987587091374
 
 `A003991(n+1)*A340560(n+1)`
@@ -15601,7 +15564,7 @@ end A212796.P8183501944535380598
 /-!
 # A212797: Number of spanning trees in C_2 X C_n.
 
-The programs for A212797, the canonical program `A212797.P397483104070687871` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A212797 has offset 1).
+The programs for A212797, the canonical program `A212797.P397483104070687871` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A212797 has offset 1).
 
 The definition of A212797 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -15610,7 +15573,7 @@ The definition of A212797 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `2*(n+1)*A001108(n+1)`
 
-The canonical program, it is in `Seq.B001.C009`.
+The canonical program, it is in `Seq.B001.C010`.
 -/
 
 namespace A212797
@@ -16126,7 +16089,7 @@ end A212797
 /-!
 # A212798: Row 3 of array in A212796.
 
-The programs for A212798, the canonical program `A212798.P16356186654533610421` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A212798 has offset 1).
+The programs for A212798, the canonical program `A212798.P16356186654533610421` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A212798 has offset 1).
 
 The definition of A212798 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -16135,7 +16098,7 @@ The definition of A212798 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `3*(n+1)*A054493(n)²`
 
-The canonical program, it is in `Seq.B001.C009`.
+The canonical program, it is in `Seq.B001.C010`.
 -/
 
 namespace A212798

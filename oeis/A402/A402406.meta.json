@@ -1,0 +1,18 @@
+{
+  "description": "Smallest possible largest element of a set of 2^n distinct primes forming an n-dimensional Hilbert cube {m + Sum_{i in S} s(i) : S subset of {1..n}} with integers 0 < s(1) < ... < s(n).",
+  "id": "A402406",
+  "mentions": [
+    "A000040",
+    "A398220"
+  ],
+  "tags": [
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 6,
+    "source": "oeis-entry"
+  }
+}

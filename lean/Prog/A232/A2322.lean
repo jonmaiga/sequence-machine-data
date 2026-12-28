@@ -18,15 +18,14 @@ import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
-import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
-import Seq.B000.C032
 import Seq.B000.C033
-import Seq.B000.C035
+import Seq.B000.C034
 import Seq.B000.C036
 import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C043
 import Seq.B000.C044
@@ -508,21 +507,6 @@ end A232207.P12549068048802906306
 The programs for A232208, there is no canonical definition to state claims against.
 -/
 
-/-! ## A232208.P2444776061880621514
-
-`round(A005312(n+2)/π)`
--/
-
-namespace A232208.P2444776061880621514
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway ((A005312 (n + 2) : ℝ) / Real.pi)
-
-end
-
-end A232208.P2444776061880621514
-
 /-! ## A232208.P11826833361390152720
 
 `A318832((p?[round(8*n/7)]-n)^n)`
@@ -541,26 +525,20 @@ end
 
 end A232208.P11826833361390152720
 
-/-!
-# A232209: Height of algebraic number 1 + sqrt(2) + ... + sqrt(n).
+/-! ## A232208.P14785511333786885708
 
-The programs for A232209, there is no canonical definition to state claims against.
+`A361978(A317553(n+1))`
 -/
 
-/-! ## A232209.P15313286573296978877
-
-`A006093(n+1)*A319721(A006882(n))`
--/
-
-namespace A232209.P15313286573296978877
+namespace A232208.P14785511333786885708
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A006093 (n + 1) * A319721 (A006882 n).toNat
+  A361978 (A317553 (n + 1)).toNat
 
 end
 
-end A232209.P15313286573296978877
+end A232208.P14785511333786885708
 
 /-!
 # A232210: Let b_k=3...3 consist of k>=1 3's. Then a(n) is the smallest k such that the concatenation prime(n)b_k is prime, or a(n)=0 if there is no such prime.
@@ -4544,23 +4522,23 @@ end
 
 end A232282.P2229391632378945507
 
-/-! ## A232282.P9176947498769556029
+/-! ## A232282.P6467143717883491876
 
-`record[A232281(n+3)/A232295(n+1)]`
+`record[A232281(n+3)/A232266(n)]`
 -/
 
-namespace A232282.P9176947498769556029
+namespace A232282.P6467143717883491876
 noncomputable section
 
 def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A232281 (n + 3) : ℚ) / (A232295 (n + 1) : ℚ)
+  (A232281 (n + 3) : ℚ) / (A232266 n : ℚ)
 
 def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
   f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
 
 end
 
-end A232282.P9176947498769556029
+end A232282.P6467143717883491876
 
 /-! ## A232282.P6388202793804801768
 
@@ -4580,23 +4558,23 @@ end
 
 end A232282.P6388202793804801768
 
-/-! ## A232282.P6467143717883491876
+/-! ## A232282.P9176947498769556029
 
-`record[A232281(n+3)/A232266(n)]`
+`record[A232281(n+3)/A232295(n+1)]`
 -/
 
-namespace A232282.P6467143717883491876
+namespace A232282.P9176947498769556029
 noncomputable section
 
 def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A232281 (n + 3) : ℚ) / (A232266 n : ℚ)
+  (A232281 (n + 3) : ℚ) / (A232295 (n + 1) : ℚ)
 
 def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
   f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
 
 end
 
-end A232282.P6467143717883491876
+end A232282.P9176947498769556029
 
 /-!
 # A232283: Number of 3Xn 0..2 arrays with no element less than a strict majority of its horizontal, diagonal and antidiagonal neighbors.

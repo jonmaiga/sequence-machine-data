@@ -3,7 +3,6 @@ import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
-import Seq.B000.C005
 import Seq.B000.C007
 import Seq.B000.C008
 import Seq.B000.C009
@@ -16,24 +15,23 @@ import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
+import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
-import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
-import Seq.B000.C030
 import Seq.B000.C031
-import Seq.B000.C032
+import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
+import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C047
-import Seq.B000.C049
 import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C002
@@ -43,6 +41,7 @@ import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
+import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B002.C000
 import Seq.B002.C001
@@ -174,24 +173,6 @@ end A153903.P15899357498797029291
 
 The programs for A153906, there is no canonical definition to state claims against.
 -/
-
-/-! ## A153906.P3572485381819381995
-
-`Δ[A179182(a(n-1)+2)]` with `a(0)=1, a(1)=2`
--/
-
-namespace A153906.P3572485381819381995
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.rec [1, 2] fun n f1 =>
-  A179182 (f1 (n - 1) + 2).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A153906.P3572485381819381995
 
 /-! ## A153906.P9697990158256036327
 
@@ -337,59 +318,63 @@ end A153907.P8747714454284417883
 The programs for A153909, there is no canonical definition to state claims against.
 -/
 
-/-! ## A153909.P14031331526151954709
+/-! ## A153909.P10030966810516984886
 
-`A092689(a(n-1)+n)+a(n-1)` with `a(0)=1`
+`∩[A350102(n), A366913(n)]`
 -/
 
-namespace A153909.P14031331526151954709
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A092689 (a (n - 1) + (n : ℤ)).toNat + a (n - 1)
-
-end
-
-end A153909.P14031331526151954709
-
-/-! ## A153909.P6563166996855644950
-
-`A333778(A245388(2+n))`
--/
-
-namespace A153909.P6563166996855644950
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A333778 (A245388 (2 + n)).toNat
-
-end
-
-end A153909.P6563166996855644950
-
-/-!
-# A153913: Number of planar n X n X n binary triangular grids symmetric both under 120 degree rotation and reflection with no more than 2 ones in any 3 X 3 X 3 subtriangle.
-
-The programs for A153913, there is no canonical definition to state claims against.
--/
-
-/-! ## A153913.P15851113350018422920
-
-`∏{p}[A292595(A002721(n)), #]`
--/
-
-namespace A153913.P15851113350018422920
+namespace A153909.P10030966810516984886
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A292595 (A002721 n).toNat
+  A350102 n
 
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A366913 n
+
+open Classical in
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∏ p ∈ Nat.primeFactors (f1 n).natAbs, p
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
 
 end
 
-end A153913.P15851113350018422920
+end A153909.P10030966810516984886
+
+/-!
+# A153912: Number of planar n X n X n binary triangular grids with mirror symmetry about one altitude with no more than 2 ones in any 3 X 3 X 3 subtriangle.
+
+The programs for A153912, there is no canonical definition to state claims against.
+-/
+
+/-! ## A153912.P8230126315101541622
+
+`A053873(A000047(n))`
+-/
+
+namespace A153912.P8230126315101541622
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A053873 (A000047 n).toNat
+
+end
+
+end A153912.P8230126315101541622
+
+/-! ## A153912.P4542586242494677035
+
+`A235037(A149262(n+1))`
+-/
+
+namespace A153912.P4542586242494677035
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A235037 (A149262 (n + 1)).toNat
+
+end
+
+end A153912.P4542586242494677035
 
 /-!
 # A153915: Number of planar n X n X n binary triangular grids with mirror symmetry about one altitude with no more than 2 ones in any 4 X 4 X 4 subtriangle.
@@ -418,21 +403,6 @@ end A153915.P11443338231175853364
 The programs for A153921, there is no canonical definition to state claims against.
 -/
 
-/-! ## A153921.P3396836074699018786
-
-`A117193(A022554(2*n+1)+A005316(n))`
--/
-
-namespace A153921.P3396836074699018786
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A117193 (A022554 (2 * n + 1) + A005316 n).toNat
-
-end
-
-end A153921.P3396836074699018786
-
 /-! ## A153921.P9326825129919105795
 
 `A071073(a(n-1))+1` with `a(0)=1, a(1)=2`
@@ -447,6 +417,21 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2] fun n a =>
 end
 
 end A153921.P9326825129919105795
+
+/-! ## A153921.P11016927797776849867
+
+`A129590(A013025(n))`
+-/
+
+namespace A153921.P11016927797776849867
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A129590 (A013025 n).toNat
+
+end
+
+end A153921.P11016927797776849867
 
 /-!
 # A153922: Number of planar n X n X n binary triangular grids symmetric both under 120 degree rotation and reflection with no more than 3 ones in any 3 X 3 X 3 subtriangle.
@@ -498,27 +483,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A153922.P15998691481441683695
-
-/-!
-# A153925: Number of planar n X n X n binary triangular grids symmetric both under 120 degree rotation and reflection with no more than 3 ones in any 4 X 4 X 4 subtriangle.
-
-The programs for A153925, there is no canonical definition to state claims against.
--/
-
-/-! ## A153925.P7663147505034235596
-
-`A380298(A364605(2*n+3)+A000108(n))-A297816(n+1)`
--/
-
-namespace A153925.P7663147505034235596
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A380298 (A364605 (2 * n + 3) + A000108 n).toNat - A297816 (n + 1)
-
-end
-
-end A153925.P7663147505034235596
 
 /-!
 # A153926: Number of planar n X n X n binary triangular grids symmetric under 120 degree rotation with no more than 3 ones in any 5 X 5 X 5 subtriangle.
@@ -660,27 +624,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A153934.P16509478567460648398
-
-/-!
-# A153937: Number of planar n X n X n binary triangular grids symmetric both under 120 degree rotation and reflection with no more than 4 ones in any 5 X 5 X 5 subtriangle.
-
-The programs for A153937, there is no canonical definition to state claims against.
--/
-
-/-! ## A153937.P14014347184384168911
-
-`A252649(A153946(n))`
--/
-
-namespace A153937.P14014347184384168911
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A252649 (A153946 n).toNat
-
-end
-
-end A153937.P14014347184384168911
 
 /-!
 # A153939: Number of planar n X n X n binary triangular grids with mirror symmetry about one altitude with no more than 5 ones in any 3 X 3 X 3 subtriangle.
@@ -905,21 +848,6 @@ end
 
 end A153953.P17694211898052215420
 
-/-! ## A153953.P719814237757650208
-
-`A347625(A011782(n)-A164116(n))`
--/
-
-namespace A153953.P719814237757650208
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A347625 (A011782 n - A164116 n).toNat
-
-end
-
-end A153953.P719814237757650208
-
 /-! ## A153953.P7244954894437137757
 
 `A002635(A001576(n)-A170950(n+1))`
@@ -1000,6 +928,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A153957.P8312509068352333209
+
+/-! ## A153957.P4446248318277128911
+
+`A228354(A112884(n))`
+-/
+
+namespace A153957.P4446248318277128911
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A228354 (A112884 n).toNat
+
+end
+
+end A153957.P4446248318277128911
 
 /-!
 # A153959: Number of planar n X n X n binary triangular grids symmetric under 120 degree rotation with no more than 8 ones in any 4 X 4 X 4 subtriangle.
@@ -1139,6 +1082,24 @@ end A153963.P4168362222014637707
 The programs for A153965, there is no canonical definition to state claims against.
 -/
 
+/-! ## A153965.P5812157319451997759
+
+`filter[A154005(n), A330887(#)]`
+-/
+
+namespace A153965.P5812157319451997759
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A154005 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => A330887 (f1 j).toNat = 1) n)
+
+end
+
+end A153965.P5812157319451997759
+
 /-! ## A153965.P3064434386733506147
 
 `A002487(n)+A002487(A036733(n))`
@@ -1168,21 +1129,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A153965.P5014807075068309678
-
-/-! ## A153965.P14767067209726525842
-
-`A087061(A258498(n)+A191791(2*n))`
--/
-
-namespace A153965.P14767067209726525842
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A087061 (A258498 n + A191791 (2 * n)).toNat
-
-end
-
-end A153965.P14767067209726525842
 
 /-!
 # A153966: Number of planar n X n X n binary triangular grids with mirror symmetry about one altitude with no more than 9 ones in any 4 X 4 X 4 subtriangle.
@@ -1309,21 +1255,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A153969.P5866195825142993094
-
-/-! ## A153969.P2600471479084750314
-
-`A347657(2^n)+A122461(n+1)`
--/
-
-namespace A153969.P2600471479084750314
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A347657 (2 ^ n) + A122461 (n + 1)
-
-end
-
-end A153969.P2600471479084750314
 
 /-!
 # A153972: a(n) = 2^n + 6.
@@ -4333,7 +4264,7 @@ def P7398278563465789457.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P7398278563465789457.correct : P7398278563465789457.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A153981] [A153981.P7398278563465789457.a, A153981.P8945687476767154746.a] [A000045, A000045.P11838749114346432762.a]
+  sequence_tactic Tactics.keepers_merged_references [A153981] [A153981.P7398278563465789457.a, A153981.P8945687476767154746.a] [A000045, A000045.P1633355882836688186.a]
 
 end A153981
 
@@ -4360,7 +4291,7 @@ def P9767688916397588946.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P9767688916397588946.correct : P9767688916397588946.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A153981] [A153981.P9767688916397588946.a, A153981.P8945687476767154746.a] [A000045, A000045.P11838749114346432762.a]
+  sequence_tactic Tactics.keepers_merged_references [A153981] [A153981.P9767688916397588946.a, A153981.P8945687476767154746.a] [A000045, A000045.P1633355882836688186.a]
 
 end A153981
 
@@ -4387,7 +4318,7 @@ def P6293661932439493707.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P6293661932439493707.correct : P6293661932439493707.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A153981] [A153981.P6293661932439493707.a, A153981.P8945687476767154746.a] [A000045, A000045.P11838749114346432762.a, A153819, A153819.P10153525068020778191.a]
+  sequence_tactic Tactics.keepers_merged_references [A153981] [A153981.P6293661932439493707.a, A153981.P8945687476767154746.a] [A000045, A000045.P1633355882836688186.a, A153819, A153819.P10153525068020778191.a]
 
 end A153981
 
@@ -4414,7 +4345,7 @@ def P427827425830871548.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P427827425830871548.correct : P427827425830871548.Spec := by
-  sequence_tactic Tactics.unfold_references [A153981] [A153981.P427827425830871548.a, A153981.P8945687476767154746.a] [A000045, A000045.P11838749114346432762.a, A153873, A153873.P2413952631112389765.a] {features := []}
+  sequence_tactic Tactics.unfold_references [A153981] [A153981.P427827425830871548.a, A153981.P8945687476767154746.a] [A000045, A000045.P1633355882836688186.a, A153873, A153873.P2413952631112389765.a] {features := []}
 
 end A153981
 
@@ -4460,7 +4391,7 @@ def P2567558155655525082.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P2567558155655525082.correct : P2567558155655525082.Spec := by
-  sequence_tactic Tactics.unfold_references [A153981] [A153981.P2567558155655525082.a, A153981.P8945687476767154746.a] [A000045, A000045.P11838749114346432762.a, A022352, A022352.P10895253600584194026.a] {features := []}
+  sequence_tactic Tactics.unfold_references [A153981] [A153981.P2567558155655525082.a, A153981.P8945687476767154746.a] [A000045, A000045.P1633355882836688186.a, A022352, A022352.P10895253600584194026.a] {features := []}
 
 end A153981
 
@@ -4487,7 +4418,7 @@ def P884978687982308234.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P884978687982308234.correct : P884978687982308234.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A153981] [A153981.P884978687982308234.a, A153981.P8945687476767154746.a] [A000045, A000045.P11838749114346432762.a, A022086, A022086.P12032342305681498850.a, A187893, A187893.P11336405958645449488.a]
+  sequence_tactic Tactics.keepers_merged_references [A153981] [A153981.P884978687982308234.a, A153981.P8945687476767154746.a] [A000045, A000045.P1633355882836688186.a, A022086, A022086.P12032342305681498850.a, A187893, A187893.P11336405958645449488.a]
 
 end A153981
 
@@ -4515,10 +4446,6 @@ namespace A153981
 def P4741326631671683102.Spec : Prop :=
   ∀ n, P4741326631671683102.a n = A153981 n
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P4741326631671683102.correct : P4741326631671683102.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A153981] [A153981.P4741326631671683102.f1, A153981.P4741326631671683102.a, A153981.P8945687476767154746.a] [A000045, A000045.P11838749114346432762.a]
-
 end A153981
 
 /-! ## A153981.P11006316174506034977
@@ -4544,7 +4471,7 @@ def P11006316174506034977.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P11006316174506034977.correct : P11006316174506034977.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A153981] [A153981.P11006316174506034977.a, A153981.P8945687476767154746.a] [A000045, A000045.P11838749114346432762.a, A153388, A153388.P14020568489704575440.a, A155110, A155110.P4227014663594105038.a, A001519, A001519.P3024448327137573148.a]
+  sequence_tactic Tactics.keepers_merged_references [A153981] [A153981.P11006316174506034977.a, A153981.P8945687476767154746.a] [A000045, A000045.P1633355882836688186.a, A153388, A153388.P14020568489704575440.a, A155110, A155110.P4227014663594105038.a, A001519, A001519.P3024448327137573148.a]
 
 end A153981
 
@@ -4594,7 +4521,7 @@ def P320277200922241515.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P320277200922241515.correct : P320277200922241515.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A153981] [A153981.P320277200922241515.a, A153981.P8945687476767154746.a] [A000045, A000045.P11838749114346432762.a, A153819, A153819.P10153525068020778191.a, A153873, A153873.P2413952631112389765.a]
+  sequence_tactic Tactics.keepers_merged_references [A153981] [A153981.P320277200922241515.a, A153981.P8945687476767154746.a] [A000045, A000045.P1633355882836688186.a, A153819, A153819.P10153525068020778191.a, A153873, A153873.P2413952631112389765.a]
 
 end A153981
 
@@ -4733,21 +4660,6 @@ end A153982.P1798033776604684253
 
 The programs for A153985, there is no canonical definition to state claims against.
 -/
-
-/-! ## A153985.P47466479731527982
-
-`A327146(n)+floor(10^(n/5))²`
--/
-
-namespace A153985.P47466479731527982
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A327146 n + ⌊(10 : ℝ) ^ ((n : ℚ) / 5 : ℝ)⌋ ^ 2
-
-end
-
-end A153985.P47466479731527982
 
 /-! ## A153985.P4735196845917188946
 
@@ -4989,24 +4901,6 @@ end A153991.P7726718997413615181
 The programs for A153992, there is no canonical definition to state claims against.
 -/
 
-/-! ## A153992.P7708887337034328103
-
-`A364346(or(xor(n, n+1)+1, ∑[n]+n²))`
--/
-
-namespace A153992.P7708887337034328103
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A364346 (Nat.lor (Nat.xor n (n + 1) + 1) (∑ j ∈ Finset.range (n + 1), f1 j + n ^ 2))
-
-end
-
-end A153992.P7708887337034328103
-
 /-! ## A153992.P223311987623568206
 
 `A354220(A004645(n))`
@@ -5145,21 +5039,6 @@ end A153996.P12486080390392809321
 The programs for A153997, there is no canonical definition to state claims against.
 -/
 
-/-! ## A153997.P11187194653584628231
-
-`A238890(A150699(n))`
--/
-
-namespace A153997.P11187194653584628231
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A238890 (A150699 n).toNat
-
-end
-
-end A153997.P11187194653584628231
-
 /-! ## A153997.P17516296274920604920
 
 `A172471(A109529(∑[n]))`
@@ -5192,30 +5071,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A153997.P16396452221150994910
-
-/-!
-# A153998: Number of planar n X n X n binary triangular grids with mirror symmetry about one altitude with no more than 12 ones in any 5 X 5 X 5 subtriangle.
-
-The programs for A153998, there is no canonical definition to state claims against.
--/
-
-/-! ## A153998.P84425983772997613
-
-`A333778(∑[A214899(n)])`
--/
-
-namespace A153998.P84425983772997613
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A214899 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A333778 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
-
-end
-
-end A153998.P84425983772997613
 
 /-!
 # A153999: Number of planar n X n X n binary triangular grids symmetric both under 120 degree rotation and reflection with no more than 12 ones in any 5 X 5 X 5 subtriangle.

@@ -1,0 +1,23 @@
+{
+  "description": "a(n) = (n - binomial(t+4,5))*2^t + Sum_{k=0..t-1} binomial(k+4,4)*2^k, where t is the largest integer such that binomial(t+4,5) <= n.",
+  "id": "A402860",
+  "mentions": [
+    "A000225",
+    "A007664",
+    "A007665",
+    "A137695",
+    "A182058",
+    "A397675",
+    "A399742"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 58,
+    "source": "joeis"
+  }
+}

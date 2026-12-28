@@ -1,0 +1,24 @@
+{
+  "description": "Numbers k that are not practical and such that sigma(k) >= 3*k.",
+  "id": "A400090",
+  "mentions": [
+    "A005153",
+    "A005820",
+    "A005835",
+    "A006037",
+    "A023197",
+    "A068403",
+    "A083207",
+    "A237287",
+    "A335030"
+  ],
+  "tags": [
+    "less",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 39,
+    "source": "joeis"
+  }
+}

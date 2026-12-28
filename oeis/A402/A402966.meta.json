@@ -1,0 +1,32 @@
+{
+  "description": "Sum of the greatest 5-rough divisor of k that is a unitary divisor of n for integers k from 1 to n.",
+  "id": "A402966",
+  "mentions": [
+    "A065330",
+    "A077610",
+    "A129527",
+    "A145388",
+    "A384047",
+    "A402854",
+    "A402958",
+    "A402959",
+    "A402960",
+    "A402961",
+    "A402962",
+    "A402963",
+    "A402964",
+    "A402965",
+    "A402967"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "mult",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 65,
+    "source": "oeis-bfile"
+  }
+}

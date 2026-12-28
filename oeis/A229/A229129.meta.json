@@ -2,7 +2,6 @@
   "description": "Digital clock palindromic semiprimes.",
   "id": "A229129",
   "mentions": [
-    "A000040",
     "A001358",
     "A002113",
     "A129336",
@@ -17,7 +16,7 @@
   ],
   "terms": {
     "offset": 1,
-    "size": 25,
+    "size": 28,
     "source": "oeis-entry"
   }
 }

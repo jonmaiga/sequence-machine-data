@@ -1,5 +1,5 @@
 {
-  "description": "Number of Dyck paths of semilength n such that the maximal number of peaks per level equals seven.",
+  "description": "Number of Dyck paths of semilength n such that the maximum number of peaks per level equals seven.",
   "id": "A288748",
   "mentions": [
     "A000108",

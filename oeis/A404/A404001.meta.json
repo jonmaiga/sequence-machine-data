@@ -1,0 +1,17 @@
+{
+  "description": "Number of partitions of n such that the sum of the squares of the parts equals that of the conjugate partition.",
+  "id": "A404001",
+  "mentions": [
+    "A000041",
+    "A000700"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 61,
+    "source": "oeis-entry"
+  }
+}

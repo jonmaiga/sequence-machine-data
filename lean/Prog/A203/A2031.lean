@@ -17,7 +17,6 @@ import Seq.B000.C015
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
-import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
@@ -31,6 +30,7 @@ import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
+import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C043
@@ -43,6 +43,7 @@ import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
+import Seq.B001.C007
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C012
@@ -550,20 +551,20 @@ end A203121.P15324849975628616990
 The programs for A203122, there is no canonical definition to state claims against.
 -/
 
-/-! ## A203122.P4079830277061462707
+/-! ## A203122.P6433412041067036641
 
-`A324749(A008194(n))`
+`A333310(A153370(n+2))`
 -/
 
-namespace A203122.P4079830277061462707
+namespace A203122.P6433412041067036641
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A324749 (A008194 n).toNat
+  A333310 (A153370 (n + 2)).toNat
 
 end
 
-end A203122.P4079830277061462707
+end A203122.P6433412041067036641
 
 /-!
 # A203123: Number of nXnXn 0..6 triangular arrays with each element x equal to the number its neighbors equal to 4,3,2,1,1,0,0 for x=0,1,2,3,4,5,6.
@@ -1333,27 +1334,6 @@ end A203136
 The programs for A203147, there is no canonical definition to state claims against.
 -/
 
-/-! ## A203147.P10666339246781524073
-
-`A067176(eq[11, A048151(n+1)])`
--/
-
-namespace A203147.P10666339246781524073
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  11
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A048151 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A067176 (SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n)
-
-end
-
-end A203147.P10666339246781524073
-
 /-! ## A203147.P16709408609383010657
 
 `A093905(eq[10, A193592(n)])`
@@ -1374,6 +1354,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A203147.P16709408609383010657
+
+/-! ## A203147.P10666339246781524073
+
+`A067176(eq[11, A048151(n+1)])`
+-/
+
+namespace A203147.P10666339246781524073
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  11
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A048151 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A067176 (SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n)
+
+end
+
+end A203147.P10666339246781524073
 
 /-! ## A203147.P6365848935444860264
 
@@ -2550,6 +2551,21 @@ end
 
 end A203159.P1311285147692028919
 
+/-! ## A203159.P10101892200546068241
+
+`A249130(A130883(n+1))`
+-/
+
+namespace A203159.P10101892200546068241
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A249130 (A130883 (n + 1)).toNat
+
+end
+
+end A203159.P10101892200546068241
+
 /-! ## A203159.P3155572113488268320
 
 `A000254(n+1)*A038208(∑[n])`
@@ -2582,27 +2598,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A203159.P16890959395412135201
-
-/-! ## A203159.P6630788311681322179
-
-`A000079(n)*A130534(eq[1, A002262(n)])`
--/
-
-namespace A203159.P6630788311681322179
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A002262 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000079 n * A130534 (SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n)
-
-end
-
-end A203159.P6630788311681322179
 
 /-!
 # A203160: (n-1)-st elementary symmetric function of the first n terms of (2,3,1,2,3,1,2,3,1,...)=A010882.
@@ -5278,21 +5273,6 @@ end A203191.P301660109922774495
 
 The programs for A203192, there is no canonical definition to state claims against.
 -/
-
-/-! ## A203192.P6142223471334523829
-
-`A130997(2^A105133(n+1))`
--/
-
-namespace A203192.P6142223471334523829
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A130997 (SequenceMachineLib.roundAway ((2 : ℚ) ^ (A105133 (n + 1) : ℤ))).toNat
-
-end
-
-end A203192.P6142223471334523829
 
 /-! ## A203192.P8677224249337757863
 

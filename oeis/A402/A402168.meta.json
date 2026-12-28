@@ -1,0 +1,18 @@
+{
+  "description": "Numbers x>0 for which there is no integer k>0 such that either x+k is a square and x*k is a triangular number, or x*k is a square and x+k is a triangular number.",
+  "id": "A402168",
+  "mentions": [
+    "A000217",
+    "A000290",
+    "A007913",
+    "A401860"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 68,
+    "source": "oeis-entry"
+  }
+}

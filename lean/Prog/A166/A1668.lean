@@ -22,6 +22,7 @@ import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
+import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
@@ -30,12 +31,12 @@ import Seq.B000.C032
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C036
-import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C043
 import Seq.B000.C044
+import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C048
@@ -59,7 +60,6 @@ import Seq.B002.C004
 import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B004.C001
-import Seq.B004.C002
 import Seq.B004.C003
 import Seq.B005.C000
 import Seq.B005.C001
@@ -77,6 +77,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -2438,29 +2439,6 @@ namespace A166814
 /-- `A166776(n+1)-A166796(n+1)` -/
 def P15603899454058396111.Spec : Prop :=
   ∀ n, P15603899454058396111.a n = A166814 (n + 1)
-
-end A166814
-
-/-! ## A166814.P6133116265366321073
-
-`A002378(n)+A033488(n)-A002415(n)`
--/
-
-namespace A166814.P6133116265366321073
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A002378 n + (A033488 n - A002415 n)
-
-end
-
-end A166814.P6133116265366321073
-
-namespace A166814
-
-/-- `A002378(n)+A033488(n)-A002415(n)` -/
-def P6133116265366321073.Spec : Prop :=
-  ∀ n, P6133116265366321073.a n = A166814 (n + 1)
 
 end A166814
 
@@ -6283,19 +6261,19 @@ def P13368857212464870797.Spec : Prop :=
 
 end A166849
 
-/-! ## A166849.P352798108264573392
+/-! ## A166849.P17900237459377409059
 
-`∩[A028836(n+1), A182986(n+1)]`
+`∩[A028836(n+1), A173135(n+1)]`
 -/
 
-namespace A166849.P352798108264573392
+namespace A166849.P17900237459377409059
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A028836 (n + 1)
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A182986 (n + 1)
+  A173135 (n + 1)
 
 open Classical in
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
@@ -6303,13 +6281,13 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A166849.P352798108264573392
+end A166849.P17900237459377409059
 
 namespace A166849
 
-/-- `∩[A028836(n+1), A182986(n+1)]` -/
-def P352798108264573392.Spec : Prop :=
-  ∀ n, (P352798108264573392.a n : ℤ) = A166849 (n + 1)
+/-- `∩[A028836(n+1), A173135(n+1)]` -/
+def P17900237459377409059.Spec : Prop :=
+  ∀ n, (P17900237459377409059.a n : ℤ) = A166849 (n + 1)
 
 end A166849
 
@@ -6843,7 +6821,7 @@ def P16003206267681881562.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P16003206267681881562.correct : P16003206267681881562.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A166863] [A166863.P16003206267681881562.a, A166863.P13751124381353094113.a] [A000045, A000045.P11838749114346432762.a]
+  sequence_tactic Tactics.keepers_merged_references [A166863] [A166863.P16003206267681881562.a, A166863.P13751124381353094113.a] [A000045, A000045.P1633355882836688186.a]
 
 end A166863
 
@@ -7228,7 +7206,7 @@ def P1325676525187369065.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P1325676525187369065.correct : P1325676525187369065.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A166863] [A166863.P1325676525187369065.a, A166863.P13751124381353094113.a] [A192760, A192760.P1234874715477310428.a, A000045, A000045.P11838749114346432762.a]
+  sequence_tactic Tactics.keepers_merged_references [A166863] [A166863.P1325676525187369065.a, A166863.P13751124381353094113.a] [A192760, A192760.P1234874715477310428.a, A000045, A000045.P1633355882836688186.a]
 
 end A166863
 
@@ -7392,29 +7370,6 @@ namespace A166865
 /-- `and(A000523(n+1), A008805(A164449(n+4)))` -/
 def P15160007557540072819.Spec : Prop :=
   ∀ n, P15160007557540072819.a n = A166865 (n + 1)
-
-end A166865
-
-/-! ## A166865.P15904085106184466661
-
-`and(A339927(A339950(n+1)), A339929(n+5))`
--/
-
-namespace A166865.P15904085106184466661
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.land (A339927 (A339950 (n + 1)).toNat) (A339929 (n + 5))
-
-end
-
-end A166865.P15904085106184466661
-
-namespace A166865
-
-/-- `and(A339927(A339950(n+1)), A339929(n+5))` -/
-def P15904085106184466661.Spec : Prop :=
-  ∀ n, P15904085106184466661.a n = A166865 (n + 1)
 
 end A166865
 
@@ -9650,24 +9605,6 @@ end
 
 end A166892.P5660496690554827441
 
-/-! ## A166892.P15323272820620806362
-
-`record[A097805(n)*A166890(n+1)]`
--/
-
-namespace A166892.P15323272820620806362
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A097805 n * A166890 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A166892.P15323272820620806362
-
 /-!
 # A166893: Column 3 of triangle A166890.
 
@@ -9827,20 +9764,20 @@ end
 
 end A166896.P9591745514405306635
 
-/-! ## A166896.P10819177090428776137
+/-! ## A166896.P8674319545280918893
 
-`A255072(A079146(n+1)-A004526(n))`
+`A115060(A151391(n))`
 -/
 
-namespace A166896.P10819177090428776137
+namespace A166896.P8674319545280918893
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A255072 (A079146 (n + 1) - A004526 n).toNat
+  A115060 (A151391 n).toNat
 
 end
 
-end A166896.P10819177090428776137
+end A166896.P8674319545280918893
 
 /-!
 # A166897: a(n) = Sum_{k=0..[n/2]} C(n-k,k)^3*n/(n-k), n>=1.
@@ -9899,20 +9836,20 @@ end
 
 end A166898.P2514424159614139169
 
-/-! ## A166898.P7200174628322014224
+/-! ## A166898.P4657328087805891080
 
-`A387180(a(n-1))+2` with `a(0)=1, a(1)=1, a(2)=2`
+`A111987(A078483(n))`
 -/
 
-namespace A166898.P7200174628322014224
+namespace A166898.P4657328087805891080
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1, 2] fun n a =>
-  A387180 (a (n - 1)).toNat + 2
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A111987 (A078483 n).toNat
 
 end
 
-end A166898.P7200174628322014224
+end A166898.P4657328087805891080
 
 /-!
 # A166899: a(n) = Sum_{k=0..[n/2]} C(n-k,k)^4*n/(n-k), n>=1.

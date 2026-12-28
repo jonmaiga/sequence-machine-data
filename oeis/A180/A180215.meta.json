@@ -1,14 +1,18 @@
 {
   "description": "Number of permutations of 0..(n-1) representable as 1,4,6,4,1-weighted consecutive sums of 5 adjacent elements of a sequence of n+4 nonnegative integers.",
   "id": "A180215",
-  "mentions": [],
+  "mentions": [
+    "A180213",
+    "A180214"
+  ],
   "tags": [
+    "formulas",
     "more",
     "nonn"
   ],
   "terms": {
     "offset": 1,
-    "size": 24,
+    "size": 37,
     "source": "oeis-entry"
   }
 }

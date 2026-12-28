@@ -1,0 +1,15 @@
+{
+  "description": "Number of live cells in Conway's Game of Life starting with the Gosper glider gun at generation n.",
+  "id": "A402713",
+  "mentions": [],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 66,
+    "source": "joeis"
+  }
+}

@@ -5,7 +5,7 @@
       "a": "Roger L. Bagula and Gary W. Adamson",
       "d": "2026-10-25",
       "ix": "A002415(row(n)-col(n)+3)*A002415(col(n)+3)",
-      "mt": 1326,
+      "mt": 10000,
       "px": [
         "n",
         "row",

@@ -2,7 +2,12 @@
   "description": "Number of length n+3 0..1 arrays with at most one downstep in every n consecutive neighbor pairs.",
   "id": "A255994",
   "mentions": [
-    "A255992"
+    "A255992",
+    "A255993",
+    "A255995",
+    "A255996",
+    "A255997",
+    "A255998"
   ],
   "tags": [
     "formulas",

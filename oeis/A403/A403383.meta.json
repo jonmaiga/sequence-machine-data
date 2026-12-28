@@ -1,0 +1,19 @@
+{
+  "description": "Number of partitions of n into positive nonintegral fractions p/q in lowest terms with 1 <= p <= n and 2 <= q <= n.",
+  "id": "A403383",
+  "mentions": [
+    "A018805",
+    "A115855",
+    "A269926",
+    "A290474"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 17,
+    "source": "oeis-entry"
+  }
+}

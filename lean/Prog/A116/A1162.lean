@@ -11,7 +11,7 @@ import Seq.B000.C020
 import Seq.B000.C023
 import Seq.B000.C026
 import Seq.B000.C027
-import Seq.B000.C032
+import Seq.B000.C033
 import Seq.B000.C038
 import Seq.B000.C045
 import Seq.B000.C046
@@ -47,9 +47,9 @@ import Seq.Opaque.C009
 import Seq.Opaque.C012
 import Seq.Opaque.C014
 import Seq.Opaque.C015
-import Seq.Opaque.C016
 import Seq.Opaque.C018
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged_references
 import Tactics.generating_function
 
@@ -4113,6 +4113,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A116288.P8709562857061928036
+
+/-!
+# A116294: Numbers k such that k*(k+1) gives the concatenation of two numbers m and m+1.
+
+The programs for A116294, there is no canonical definition to state claims against.
+-/
+
+/-! ## A116294.P12824373398499488079
+
+`floor(sqrt(A400935(n+1)))`
+-/
+
+namespace A116294.P12824373398499488079
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.sqrt (A400935 (n + 1))
+
+end
+
+end A116294.P12824373398499488079
 
 /-!
 # A116295: Numbers k such that k*(k+2) gives the concatenation of two numbers m and m+1.

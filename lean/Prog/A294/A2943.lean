@@ -23,6 +23,7 @@ import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
+import Seq.B000.C023
 import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
@@ -32,10 +33,8 @@ import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C035
-import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
-import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C043
@@ -43,6 +42,7 @@ import Seq.B000.C044
 import Seq.B000.C048
 import Seq.B000.C049
 import Seq.B001.C000
+import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
@@ -62,6 +62,7 @@ import Seq.B002.C006
 import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C001
+import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C004
 import Seq.B003.C005
@@ -74,8 +75,6 @@ import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B007.C000
-import Seq.B007.C001
-import Seq.B008.C000
 import Seq.B009.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
@@ -92,7 +91,6 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
-import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -4100,6 +4098,36 @@ end
 
 end A294336.P11051563930568626990
 
+/-! ## A294336.P12533653481861451892
+
+`and(A063156(n+1), A316789(n+1))`
+-/
+
+namespace A294336.P12533653481861451892
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A063156 (n + 1)) (A316789 (n + 1))
+
+end
+
+end A294336.P12533653481861451892
+
+/-! ## A294336.P5815203583327309557
+
+`and(A002223(n+1), A316782(n+1))`
+-/
+
+namespace A294336.P5815203583327309557
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A002223 (n + 1)) (A316782 (n + 1))
+
+end
+
+end A294336.P5815203583327309557
+
 /-!
 # A294337: Number of ways to write 2^n as a finite power-tower a^(b^(c^...)) of positive integers greater than one.
 
@@ -4286,21 +4314,6 @@ end
 
 end A294338.P1206587719558013769
 
-/-! ## A294338.P14117320941158826702
-
-`A124568(A316789(n+1)+1)%10`
--/
-
-namespace A294338.P14117320941158826702
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A124568 (A316789 (n + 1) + 1).toNat) 10
-
-end
-
-end A294338.P14117320941158826702
-
 /-! ## A294338.P16181928710330945322
 
 `∑{d}[A316789(n+1), A114116(A005686(#))+1]`
@@ -4423,6 +4436,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A294338.P11493092625730087237
+
+/-! ## A294338.P5177904730546878020
+
+`A303553(A047968(A295920(n+1))²)`
+-/
+
+namespace A294338.P5177904730546878020
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A303553 (A047968 (A295920 (n + 1)).toNat ^ 2).toNat
+
+end
+
+end A294338.P5177904730546878020
 
 /-!
 # A294339: Number of ways to write 2^n as a finite power-tower of positive integers greater than one, allowing both left and right nesting of parentheses.
@@ -4680,6 +4708,21 @@ end A294342.P6871898692159597877
 The programs for A294343, there is no canonical definition to state claims against.
 -/
 
+/-! ## A294343.P8583902423856793321
+
+`A342521(A034216(n))`
+-/
+
+namespace A294343.P8583902423856793321
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A342521 (A034216 n).toNat
+
+end
+
+end A294343.P8583902423856793321
+
 /-! ## A294343.P14630964032750624467
 
 `A312088(A092649(n+1)-C(n, ceil(n/2)+2))`
@@ -4694,21 +4737,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A294343.P14630964032750624467
-
-/-! ## A294343.P4564090071439981538
-
-`A326336(n)+A060143(A002294(n))`
--/
-
-namespace A294343.P4564090071439981538
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A326336 n + A060143 (A002294 n).toNat
-
-end
-
-end A294343.P4564090071439981538
 
 /-!
 # A294344: a(n) = ((-9*n + 82)*10^n - 1)/81.
@@ -5630,21 +5658,6 @@ end A294355.P12342802618387276620
 The programs for A294356, there is no canonical definition to state claims against.
 -/
 
-/-! ## A294356.P6977870718026010372
-
-`(n!-A326647(A324365(n)))/(-1)^n`
--/
-
-namespace A294356.P6977870718026010372
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ((Nat.factorial n : ℤ) - A326647 (A324365 n).toNat : ℚ) / ((-1) ^ n : ℚ)
-
-end
-
-end A294356.P6977870718026010372
-
 /-! ## A294356.P9268739081226584506
 
 `(n!-A306346(A001372(n)))/(-1)^n`
@@ -5665,27 +5678,6 @@ end A294356.P9268739081226584506
 
 The programs for A294357, there is no canonical definition to state claims against.
 -/
-
-/-! ## A294357.P16843834523662781984
-
-`lt[A349171(A349158(n+1)), A349143(n+3)]`
--/
-
-namespace A294357.P16843834523662781984
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A349171 (A349158 (n + 1)).toNat
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A349143 (n + 3)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
-
-end
-
-end A294357.P16843834523662781984
 
 /-! ## A294357.P334158837842170705
 
@@ -6310,24 +6302,6 @@ end
 
 end A294368.P18105947025938453604
 
-/-! ## A294368.P1757610388526778614
-
-`A296556(n)-Δ[A307598(A100135(n))]`
--/
-
-namespace A294368.P1757610388526778614
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A307598 (A100135 n).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A296556 n - (f1 (n + 1) - f1 n)
-
-end
-
-end A294368.P1757610388526778614
-
 /-! ## A294368.P14456819250917502963
 
 `A296556(n)-A060862(A027518(n+1))`
@@ -6357,6 +6331,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A294368.P17865414216042988452
+
+/-! ## A294368.P14908416553423505110
+
+`A115060(A296556(n))`
+-/
+
+namespace A294368.P14908416553423505110
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A115060 (A296556 n).toNat
+
+end
+
+end A294368.P14908416553423505110
 
 /-!
 # A294370: Lexicographically earliest sequence of distinct positive numbers such that, for any n > 0, a(2*n) = 3*a(n).
@@ -7519,25 +7508,6 @@ end A294390
 The programs for A294391, there is no canonical definition to state claims against.
 -/
 
-/-! ## A294391.P4381426098567918633
-
-`A343378(A022567(n))+comp[2*(n+1)]`
--/
-
-namespace A294391.P4381426098567918633
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 * (n + 1)
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A343378 (A022567 n).toNat + (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n : ℤ)
-
-end
-
-end A294391.P4381426098567918633
-
 /-! ## A294391.P9232322972283394226
 
 `∑[A293429(A293398(n+2)²)]`
@@ -7799,23 +7769,20 @@ end A294394.P677959747044210952
 The programs for A294395, there is no canonical definition to state claims against.
 -/
 
-/-! ## A294395.P10694701513800003064
+/-! ## A294395.P4672306134932789583
 
-`A243496(C(∑[n], 2))`
+`A118570(A047112(n))`
 -/
 
-namespace A294395.P10694701513800003064
+namespace A294395.P4672306134932789583
 noncomputable section
 
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A243496 (Nat.choose (∑ j ∈ Finset.range (n + 1), f1 j) 2)
+  A118570 (A047112 n).toNat
 
 end
 
-end A294395.P10694701513800003064
+end A294395.P4672306134932789583
 
 /-!
 # A294397: Solution of the complementary equation a(n) = a(n-1) + b(n-2) + 1, where a(0) = 1, a(1) = 3, b(0) = 2, b(1) = 4.
@@ -8496,19 +8463,4 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A294399.P18251227040952882083
-
-/-! ## A294399.P12354377918744094806
-
-`A139255(a(n-1))+3` with `a(0)=1, a(1)=3`
--/
-
-namespace A294399.P12354377918744094806
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 3] fun n a =>
-  A139255 (a (n - 1)).toNat + 3
-
-end
-
-end A294399.P12354377918744094806
 

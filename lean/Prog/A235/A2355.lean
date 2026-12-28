@@ -11,16 +11,17 @@ import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C016
-import Seq.B000.C017
+import Seq.B000.C018
 import Seq.B000.C020
 import Seq.B000.C022
 import Seq.B000.C023
+import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C031
 import Seq.B000.C033
-import Seq.B000.C037
+import Seq.B000.C034
 import Seq.B000.C038
 import Seq.B000.C046
 import Seq.B000.C050
@@ -44,6 +45,7 @@ import Seq.B002.C005
 import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C005
+import Seq.B003.C006
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B005.C000
@@ -57,7 +59,6 @@ import Seq.Opaque.C001
 import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
-import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
@@ -606,6 +607,51 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A235507.P10024803260291525771
+
+/-! ## A235507.P16914920738305601582
+
+`lcm(A123271(n+2), A235697(n+1))`
+-/
+
+namespace A235507.P16914920738305601582
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm (A123271 (n + 2)) (A235697 (n + 1))
+
+end
+
+end A235507.P16914920738305601582
+
+/-! ## A235507.P11980194421341906232
+
+`A235697(A385105(A114440(n+1))+n)`
+-/
+
+namespace A235507.P11980194421341906232
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A235697 (A385105 (A114440 (n + 1)).toNat + (n : ℤ)).toNat
+
+end
+
+end A235507.P11980194421341906232
+
+/-! ## A235507.P15519368135716995461
+
+`and(A235697(n+1), A387410(n+1))`
+-/
+
+namespace A235507.P15519368135716995461
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A235697 (n + 1)) (A387410 (n + 1))
+
+end
+
+end A235507.P15519368135716995461
 
 /-!
 # A235510: Number of (n+1) X (1+1) 0..1 arrays with the sum of each 2 X 2 subblock maximum and minimum lexicographically nondecreasing rowwise and columnwise.
@@ -1806,6 +1852,24 @@ end
 
 end A235533.P6104209895494784816
 
+/-! ## A235533.P8643109450135230599
+
+`filter[A390380(n+1), A260444(#)]`
+-/
+
+namespace A235533.P8643109450135230599
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A390380 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => A260444 (f1 j).toNat = 1) n)
+
+end
+
+end A235533.P8643109450135230599
+
 /-! ## A235533.P3547092774279033401
 
 `∩[A390380(n+1), A004771(n)]`
@@ -1871,28 +1935,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A235533.P16125619399287113098
-
-/-! ## A235533.P15312875062479680118
-
-`∩[A004215(n+1), A390380(n+1)]`
--/
-
-namespace A235533.P15312875062479680118
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A004215 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A390380 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A235533.P15312875062479680118
 
 /-!
 # A235534: a(n) = binomial(6*n, 2*n) / (4*n + 1).
@@ -6066,26 +6108,26 @@ theorem P15768815034740778860.correct : P15768815034740778860.Spec := by
 
 end A235593
 
-/-! ## A235593.P3111928261507283767
+/-! ## A235593.P15462101659092678652
 
-`A335512(a(n-1))` with `a(0)=0, a(1)=0, a(2)=0, a(3)=1`
+`A165927(A032095(n+1))`
 -/
 
-namespace A235593.P3111928261507283767
+namespace A235593.P15462101659092678652
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.rec [0, 0, 0, 1] fun n a =>
-  A335512 (a (n - 1)).toNat
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A165927 (A032095 (n + 1)).toNat
 
 end
 
-end A235593.P3111928261507283767
+end A235593.P15462101659092678652
 
 namespace A235593
 
-/-- `A335512(a(n-1))` -/
-def P3111928261507283767.Spec : Prop :=
-  ∀ n, P3111928261507283767.a n = A235593 (n + 1)
+/-- `A165927(A032095(n+1))` -/
+def P15462101659092678652.Spec : Prop :=
+  ∀ n, P15462101659092678652.a n = A235593 (n + 1)
 
 end A235593
 

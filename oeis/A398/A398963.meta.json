@@ -1,0 +1,23 @@
+{
+  "description": "Numbers k such that psi(k) = phi(k) + Omega(k)^10.",
+  "id": "A398963",
+  "mentions": [
+    "A000010",
+    "A001222",
+    "A001615",
+    "A401783",
+    "A402098",
+    "A402099",
+    "A402100"
+  ],
+  "tags": [
+    "fini",
+    "full",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 29,
+    "source": "oeis-bfile"
+  }
+}

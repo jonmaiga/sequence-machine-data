@@ -1,0 +1,20 @@
+{
+  "description": "Decimal expansion of Sum_{k>0} 2/(k^3 + k*(k mod 2)).",
+  "id": "A403249",
+  "mentions": [
+    "A002117",
+    "A020759",
+    "A255986",
+    "A317614"
+  ],
+  "tags": [
+    "cons",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 100,
+    "source": "oeis-entry"
+  }
+}

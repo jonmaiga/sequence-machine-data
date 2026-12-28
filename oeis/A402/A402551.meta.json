@@ -1,0 +1,21 @@
+{
+  "description": "Array read by ascending antidiagonals. Row m is the m-th member of the family of Euler-Bernoulli (or Entringer) triangles.",
+  "id": "A402551",
+  "mentions": [
+    "A008281",
+    "A123110",
+    "A385895",
+    "A385896",
+    "A402550"
+  ],
+  "tags": [
+    "formulas",
+    "nonn",
+    "tabl"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 91,
+    "source": "oeis-entry"
+  }
+}

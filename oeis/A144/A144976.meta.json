@@ -1,5 +1,5 @@
 {
-  "description": "Nonsquarefree numbers k such that k is divisible by the maximal exponent in the prime factorization of k.",
+  "description": "Nonsquarefree numbers k such that k is divisible by the maximum exponent in the prime factorization of k.",
   "id": "A144976",
   "mentions": [
     "A013929",

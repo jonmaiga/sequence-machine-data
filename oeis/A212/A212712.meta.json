@@ -1,7 +1,8 @@
 {
-  "description": "Decimal expansion of (golden ratio)^E.",
+  "description": "Decimal expansion of (golden ratio)^e.",
   "id": "A212712",
   "mentions": [
+    "A001113",
     "A001622",
     "A139341"
   ],

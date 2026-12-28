@@ -1,0 +1,21 @@
+{
+  "description": "Number of ways to write n = x*y with 1 <= x <= n, 1 <= y <= n, where x or y (or both) is divisible by a square > 1.",
+  "id": "A402882",
+  "mentions": [
+    "A000005",
+    "A007427",
+    "A008683",
+    "A048105",
+    "A402325"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 99,
+    "source": "oeis-bfile"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "description": "Minimal exponent in prime factorization of 7-smooth numbers.",
+  "description": "Minimum exponent in prime factorization of 7-smooth numbers.",
   "id": "A086290",
   "mentions": [
     "A002473",

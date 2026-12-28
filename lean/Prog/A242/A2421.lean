@@ -18,22 +18,22 @@ import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
+import Seq.B000.C020
 import Seq.B000.C022
 import Seq.B000.C023
-import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C035
-import Seq.B000.C036
+import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
-import Seq.B000.C042
-import Seq.B000.C044
+import Seq.B000.C043
+import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B001.C000
 import Seq.B001.C001
@@ -48,6 +48,7 @@ import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
+import Seq.B001.C013
 import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
@@ -60,9 +61,8 @@ import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
-import Seq.B003.C003
 import Seq.B003.C004
-import Seq.B003.C005
+import Seq.B003.C006
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
@@ -1406,7 +1406,7 @@ end A242118.P14642795940270463548
 /-!
 # A242119: Primes modulo 18.
 
-The programs for A242119, the canonical program `A242119.P14786692593538733553` is in `Seq.B003.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A242119 has offset 1).
+The programs for A242119, the canonical program `A242119.P14786692593538733553` is in `Seq.B003.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A242119 has offset 1).
 
 The definition of A242119 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1415,7 +1415,7 @@ The definition of A242119 is `conjectured`: the Lean definition is a formula tha
 
 `Δ[A007504(n)]%18`
 
-The canonical program, it is in `Seq.B003.C003`.
+The canonical program, it is in `Seq.B003.C004`.
 -/
 
 namespace A242119
@@ -1903,7 +1903,7 @@ end A242119
 /-!
 # A242120: a(n) = n-th prime modulo 20.
 
-The programs for A242120, the canonical program `A242120.P5605305619577368227` is in `Seq.B003.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A242120 has offset 1).
+The programs for A242120, the canonical program `A242120.P5605305619577368227` is in `Seq.B003.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A242120 has offset 1).
 
 The definition of A242120 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1912,7 +1912,7 @@ The definition of A242120 is `conjectured`: the Lean definition is a formula tha
 
 `Δ[A007504(n)]%20`
 
-The canonical program, it is in `Seq.B003.C003`.
+The canonical program, it is in `Seq.B003.C004`.
 -/
 
 namespace A242120
@@ -2728,7 +2728,7 @@ end A242121
 /-!
 # A242122: a(n) = n-th prime modulo 22.
 
-The programs for A242122, the canonical program `A242122.P11026472970016331892` is in `Seq.B003.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A242122 has offset 1).
+The programs for A242122, the canonical program `A242122.P11026472970016331892` is in `Seq.B003.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A242122 has offset 1).
 
 The definition of A242122 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2737,7 +2737,7 @@ The definition of A242122 is `conjectured`: the Lean definition is a formula tha
 
 `Δ[A007504(n)]%22`
 
-The canonical program, it is in `Seq.B003.C003`.
+The canonical program, it is in `Seq.B003.C004`.
 -/
 
 namespace A242122
@@ -3385,7 +3385,7 @@ end A242123
 /-!
 # A242124: a(n) = n-th prime modulo 26.
 
-The programs for A242124, the canonical program `A242124.P14764696048923988782` is in `Seq.B003.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A242124 has offset 1).
+The programs for A242124, the canonical program `A242124.P14764696048923988782` is in `Seq.B003.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A242124 has offset 1).
 
 The definition of A242124 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3394,7 +3394,7 @@ The definition of A242124 is `conjectured`: the Lean definition is a formula tha
 
 `Δ[A007504(n)]%26`
 
-The canonical program, it is in `Seq.B003.C003`.
+The canonical program, it is in `Seq.B003.C004`.
 -/
 
 namespace A242124
@@ -3701,7 +3701,7 @@ end A242124
 /-!
 # A242125: a(n) = n-th prime modulo 27.
 
-The programs for A242125, the canonical program `A242125.P17476846194852692477` is in `Seq.B003.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A242125 has offset 1).
+The programs for A242125, the canonical program `A242125.P17476846194852692477` is in `Seq.B003.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A242125 has offset 1).
 
 The definition of A242125 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3710,7 +3710,7 @@ The definition of A242125 is `conjectured`: the Lean definition is a formula tha
 
 `Δ[A007504(n)]%27`
 
-The canonical program, it is in `Seq.B003.C003`.
+The canonical program, it is in `Seq.B003.C004`.
 -/
 
 namespace A242125
@@ -4045,7 +4045,7 @@ end A242125
 /-!
 # A242126: a(n) = n-th prime modulo 28.
 
-The programs for A242126, the canonical program `A242126.P4375047865703673267` is in `Seq.B003.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A242126 has offset 1).
+The programs for A242126, the canonical program `A242126.P4375047865703673267` is in `Seq.B003.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A242126 has offset 1).
 
 The definition of A242126 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -4054,7 +4054,7 @@ The definition of A242126 is `conjectured`: the Lean definition is a formula tha
 
 `Δ[A007504(n)]%28`
 
-The canonical program, it is in `Seq.B003.C003`.
+The canonical program, it is in `Seq.B003.C004`.
 -/
 
 namespace A242126
@@ -4488,7 +4488,7 @@ end A242126
 /-!
 # A242127: a(n) = n-th prime modulo 29.
 
-The programs for A242127, the canonical program `A242127.P6707689115882365008` is in `Seq.B003.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A242127 has offset 1).
+The programs for A242127, the canonical program `A242127.P6707689115882365008` is in `Seq.B003.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A242127 has offset 1).
 
 The definition of A242127 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -4497,7 +4497,7 @@ The definition of A242127 is `conjectured`: the Lean definition is a formula tha
 
 `Δ[A007504(n)]%29`
 
-The canonical program, it is in `Seq.B003.C003`.
+The canonical program, it is in `Seq.B003.C004`.
 -/
 
 namespace A242127
@@ -6321,21 +6321,6 @@ end
 
 end A242153.P11473433162174047378
 
-/-! ## A242153.P14889736819197823122
-
-`A106486(A327069(n))`
--/
-
-namespace A242153.P14889736819197823122
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A106486 (A327069 n).toNat
-
-end
-
-end A242153.P14889736819197823122
-
 /-! ## A242153.P6574232462970507774
 
 `Δ[A056811(∑[A223556(n+1)])]`
@@ -7341,24 +7326,6 @@ end
 
 end A242170.P12737420979406188025
 
-/-! ## A242170.P15800764755872518515
-
-`A286516(record[A115990(n)])`
--/
-
-namespace A242170.P15800764755872518515
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A115990 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A286516 (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)).toNat
-
-end
-
-end A242170.P15800764755872518515
-
 /-!
 # A242171: Least prime divisor of B(n) which does not divide any B(k) with k < n, or 1 if such a primitive prime divisor of B(n) does not exist, where B(n) is the n-th Bell number given by A000110.
 
@@ -7997,27 +7964,6 @@ end
 end A242175.P8749932525033022011
 
 /-!
-# A242176: Numbers k such that k*6^k + 1 is prime.
-
-The programs for A242176, there is no canonical definition to state claims against.
--/
-
-/-! ## A242176.P2908718552640848677
-
-`A171644(A327293(n+1))-A298035(n)`
--/
-
-namespace A242176.P2908718552640848677
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A171644 (A327293 (n + 1 + 55)).toNat - A298035 n
-
-end
-
-end A242176.P2908718552640848677
-
-/-!
 # A242179: T(0,0) = 1, T(n+1,2*k) = - T(n,k), T(n+1,2*k+1) = T(n,k), k=0..n, triangle read by rows.
 
 The programs for A242179, the canonical program `A242179.P5047862051123336820` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A242179 has offset 0).
@@ -8612,6 +8558,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A242183.P4360929060269182339
+
+/-! ## A242183.P12524163751686634446
+
+`A300564(A043316(n+1))`
+-/
+
+namespace A242183.P12524163751686634446
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A300564 (A043316 (n + 1)).toNat
+
+end
+
+end A242183.P12524163751686634446
 
 /-!
 # A242186: Positive integers, c, such that there is more than one solution to the equation a^2 + b^3 = c^4, with a, b > 0.
@@ -9529,25 +9490,6 @@ end
 
 end A242192.P8020088244952441728
 
-/-! ## A242192.P11635354360419613688
-
-`char[A300564(n+1)-A008833(A161423(n+1))]`
--/
-
-namespace A242192.P11635354360419613688
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A300564 (n + 1) - A008833 (A161423 (n + 1)).toNat
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  if ∃ j, f1 j = (n : ℤ) then 1 else 0
-
-end
-
-end A242192.P11635354360419613688
-
 /-! ## A242192.P8509128614039674545
 
 `char[A300564(n+1)-A008833(A128772(n+1))]`
@@ -9581,6 +9523,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A242192.P8997756940628785265
+
+/-! ## A242192.P15047334322398991741
+
+`A289242(A321331(n))`
+-/
+
+namespace A242192.P15047334322398991741
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A289242 (A321331 n).toNat
+
+end
+
+end A242192.P15047334322398991741
 
 /-!
 # A242193: Least prime p such that B_{2*n} == 0 (mod p) but there is no k < n with B_{2k} == 0 (mod p), or 1 if such a prime p does not exist, where B_m denotes the m-th Bernoulli number.
@@ -9617,6 +9574,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A242193.P1941329118154590520
+
+/-! ## A242193.P15978119425088253113
+
+`A020639(A246006(2*(n+1)))`
+-/
+
+namespace A242193.P15978119425088253113
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A020639 (A246006 (2 * (n + 1))).toNat
+
+end
+
+end A242193.P15978119425088253113
 
 /-!
 # A242195: Least prime divisor of the n-th tangent number T_n which does not divide any T_k with k < n, or 1 if such a primitive prime divisor of T_n does not exist.

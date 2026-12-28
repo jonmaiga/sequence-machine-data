@@ -1,15 +1,15 @@
 {
-  "description": "Antidiagonal triangle sequence of coefficient expansion of the general prime product polynomial: f(x,n) = (1 + t^2)/Product_{i=1..n} (1 - t^prime(i + 1)).",
+  "description": "Array read by antidiagonals: A(n,k) = [x^k] (1+x^2) / Product_{i=1..n} (1 - x^prime(i + 1)).",
   "id": "A142598",
   "mentions": [],
   "tags": [
-    "formulas",
+    "less",
     "nonn",
-    "uned"
+    "tabl"
   ],
   "terms": {
     "offset": 1,
     "size": 105,
-    "source": "oeis-entry"
+    "source": "joeis"
   }
 }

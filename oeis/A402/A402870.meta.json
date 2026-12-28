@@ -1,0 +1,18 @@
+{
+  "description": "a(n) is the number obtained when the k-digit number n is rounded to nearest tens, then the obtained number is rounded to nearest hundreds, and so on k-1 times. (Examples of rounding: 191->190->200; 135->140->100.)",
+  "id": "A402870",
+  "mentions": [
+    "A008592",
+    "A037124"
+  ],
+  "tags": [
+    "base",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 74,
+    "source": "joeis"
+  }
+}

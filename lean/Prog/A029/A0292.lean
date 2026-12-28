@@ -17,10 +17,10 @@ import Seq.B000.C020
 import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C029
-import Seq.B000.C030
-import Seq.B000.C039
+import Seq.B000.C031
+import Seq.B000.C034
+import Seq.B000.C040
 import Seq.B000.C041
-import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C045
 import Seq.B000.C052
@@ -35,6 +35,7 @@ import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C005
+import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C002
 import Seq.B003.C005
@@ -42,13 +43,16 @@ import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
 import Seq.B005.C000
+import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B007.C000
 import Seq.B008.C000
 import Seq.B009.C000
 import Seq.B010.C000
+import Seq.B011.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
+import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C006
@@ -57,13 +61,11 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C012
-import Seq.Opaque.C015
+import Seq.Opaque.C014
 import Seq.Opaque.C016
 import Seq.Opaque.C017
-import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
-import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Tactics.Generated.keepers_merged_references
 import Tactics.unfold_references
@@ -14585,6 +14587,29 @@ def P3516543499458629240.Spec : Prop :=
 
 end A029290
 
+/-! ## A029290.P902624244317176319
+
+`A037822(A204376(n+2))`
+-/
+
+namespace A029290.P902624244317176319
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A037822 (A204376 (n + 2)).toNat
+
+end
+
+end A029290.P902624244317176319
+
+namespace A029290
+
+/-- `A037822(A204376(n+2))` -/
+def P902624244317176319.Spec : Prop :=
+  ∀ n, P902624244317176319.a n = A029290 n
+
+end A029290
+
 /-!
 # A029291: Expansion of 1/((1-x^3)*(1-x^5)*(1-x^11)*(1-x^12)).
 
@@ -15384,29 +15409,6 @@ def P5933095667977534533.Spec : Prop :=
 
 end A029296
 
-/-! ## A029296.P18057323241222720020
-
-`A284248(3^A025841(n))`
--/
-
-namespace A029296.P18057323241222720020
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A284248 (SequenceMachineLib.roundAway ((3 : ℚ) ^ (A025841 n : ℤ))).toNat
-
-end
-
-end A029296.P18057323241222720020
-
-namespace A029296
-
-/-- `A284248(3^A025841(n))` -/
-def P18057323241222720020.Spec : Prop :=
-  ∀ n, P18057323241222720020.a n = A029296 n
-
-end A029296
-
 /-! ## A029296.P12278642042869741835
 
 `A127327(A001304(n))`
@@ -15764,6 +15766,29 @@ namespace A029299
 /-- `A175834(A390036(n))` -/
 def P5483762680887593537.Spec : Prop :=
   ∀ n, P5483762680887593537.a n = A029299 n
+
+end A029299
+
+/-! ## A029299.P3073639253119546585
+
+`A359244(A051292(n))`
+-/
+
+namespace A029299.P3073639253119546585
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A359244 (A051292 n).toNat
+
+end
+
+end A029299.P3073639253119546585
+
+namespace A029299
+
+/-- `A359244(A051292(n))` -/
+def P3073639253119546585.Spec : Prop :=
+  ∀ n, P3073639253119546585.a n = A029299 n
 
 end A029299
 

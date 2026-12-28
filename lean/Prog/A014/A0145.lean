@@ -14,10 +14,10 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
-import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
+import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
@@ -25,7 +25,6 @@ import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C026
-import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
@@ -33,9 +32,8 @@ import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C036
-import Seq.B000.C037
-import Seq.B000.C039
-import Seq.B000.C042
+import Seq.B000.C038
+import Seq.B000.C040
 import Seq.B000.C043
 import Seq.B000.C045
 import Seq.B000.C047
@@ -47,7 +45,6 @@ import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
-import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C011
@@ -101,7 +98,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C023
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -979,21 +975,6 @@ end A014516.P10817273855628935956
 The programs for A014517, there is no canonical definition to state claims against.
 -/
 
-/-! ## A014517.P9495853986195913821
-
-`A344739(A193919(2*(n+2)))+A014512(n)`
--/
-
-namespace A014517.P9495853986195913821
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A344739 (A193919 (2 * (n + 2))).toNat + A014512 n
-
-end
-
-end A014517.P9495853986195913821
-
 /-! ## A014517.P15080823530914516997
 
 `A014512(n)+A003849(A014516(n))`
@@ -1059,21 +1040,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A014518.P5938762070886830919
-
-/-! ## A014518.P16845722829855525314
-
-`A379671(A026021(n))+A014513(n)`
--/
-
-namespace A014518.P16845722829855525314
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A379671 (A026021 n).toNat + A014513 n
-
-end
-
-end A014518.P16845722829855525314
 
 /-! ## A014518.P6099334397790864221
 
@@ -1556,7 +1522,7 @@ end A014523
 /-!
 # A014524: Number of Hamiltonian paths from NW to SW corners in a grid with 2n rows and 4 columns.
 
-The programs for A014524, the canonical program `A014524.P3685930230095476994` is in `Seq.B000.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A014524 has offset 0).
+The programs for A014524, the canonical program `A014524.P3685930230095476994` is in `Seq.B000.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A014524 has offset 0).
 
 The definition of A014524 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1592,7 +1558,7 @@ end A014524
 
 `7*a(n-1)-9*a(n-2)+7*a(n-3)-a(n-4)` with `a(0)=0, a(1)=1, a(2)=8, a(3)=47`
 
-The canonical program, it is in `Seq.B000.C002`.
+The canonical program, it is in `Seq.B000.C003`.
 -/
 
 namespace A014524
@@ -2628,7 +2594,7 @@ end A014531
 /-!
 # A014532: Form array in which n-th row is obtained by expanding (1+x+x^2)^n and taking the 3rd column from the center.
 
-The programs for A014532, the canonical program `A014532.P3526046777584140773` is in `Seq.B000.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A014532 has offset 1).
+The programs for A014532, the canonical program `A014532.P3526046777584140773` is in `Seq.B000.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A014532 has offset 1).
 
 The definition of A014532 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2637,7 +2603,7 @@ The definition of A014532 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{#}[floor(n/2), C(n+3, n-#)*C(n-#, #)]`
 
-The canonical program, it is in `Seq.B000.C002`.
+The canonical program, it is in `Seq.B000.C003`.
 -/
 
 namespace A014532
@@ -3507,23 +3473,20 @@ end
 
 end A014540.P141705471590131752
 
-/-! ## A014540.P542094413984416113
+/-! ## A014540.P1993805272638182182
 
-`∑[A184158(A000055(n))]`
+`A184156(abs(n-1)!)`
 -/
 
-namespace A014540.P542094413984416113
+namespace A014540.P1993805272638182182
 noncomputable section
 
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A184158 (A000055 n).toNat
-
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
+  A184156 (Nat.factorial |(n : ℤ) - 1|.toNat)
 
 end
 
-end A014540.P542094413984416113
+end A014540.P1993805272638182182
 
 /-!
 # A014541: Inverse of 532nd cyclotomic polynomial.
@@ -3587,27 +3550,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A014543.P592869357198870895
-
-/-! ## A014543.P17120802389717121596
-
-`∑[∑[A350251(A136768(n+1))]]`
--/
-
-namespace A014543.P17120802389717121596
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A350251 (A136768 (n + 1)).toNat
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A014543.P17120802389717121596
 
 /-! ## A014543.P10740332866864030351
 
@@ -3950,7 +3892,7 @@ end A014550
 /-!
 # A014551: Jacobsthal-Lucas numbers.
 
-The programs for A014551, the canonical program `A014551.P15201545406723710920` is in `Seq.B000.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A014551 has offset 0).
+The programs for A014551, the canonical program `A014551.P15201545406723710920` is in `Seq.B000.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A014551 has offset 0).
 
 The definition of A014551 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3986,7 +3928,7 @@ end A014551
 
 `2^n+(-1)^n`
 
-The canonical program, it is in `Seq.B000.C002`.
+The canonical program, it is in `Seq.B000.C003`.
 -/
 
 namespace A014551
@@ -4567,7 +4509,7 @@ end A014555.P2573848010377670301
 /-!
 # A014557: Multiplicity of K_3 in K_n.
 
-The programs for A014557, the canonical program `A014557.P2920936976957213627` is in `Seq.B000.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A014557 has offset 0).
+The programs for A014557, the canonical program `A014557.P2920936976957213627` is in `Seq.B000.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A014557 has offset 0).
 
 The definition of A014557 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4576,7 +4518,7 @@ The definition of A014557 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `C(n, 3)-floor(n/2*floor(((n-1)/2)²))`
 
-The canonical program, it is in `Seq.B000.C002`.
+The canonical program, it is in `Seq.B000.C003`.
 -/
 
 namespace A014557
@@ -5285,7 +5227,7 @@ end A014565.P10994438912029029316
 /-!
 # A014566: Sierpiński numbers of the first kind: n^n + 1.
 
-The programs for A014566, the canonical program `A014566.P17220125683731441908` is in `Seq.B000.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A014566 has offset 0).
+The programs for A014566, the canonical program `A014566.P17220125683731441908` is in `Seq.B000.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A014566 has offset 0).
 
 The definition of A014566 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `n^n+1` (program `A014566.P17220125683731441908`, by `A014566.P17220125683731441908.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -5294,7 +5236,7 @@ The definition of A014566 is `verified`: the Lean definition is proven equivalen
 
 `n^n+1`
 
-The canonical program, it is in `Seq.B000.C002`.
+The canonical program, it is in `Seq.B000.C003`.
 -/
 
 namespace A014566
@@ -7032,7 +6974,7 @@ end A014577
 /-!
 # A014578: Binary expansion of Thue constant (or Roth's constant).
 
-The programs for A014578, the canonical program `A014578.P15504020527935821734` is in `Seq.B000.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A014578 has offset 0).
+The programs for A014578, the canonical program `A014578.P15504020527935821734` is in `Seq.B000.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A014578 has offset 0).
 
 The definition of A014578 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -7041,7 +6983,7 @@ The definition of A014578 is `conjectured`: the Lean definition is a formula tha
 
 `1-a(val(n, 3)%2)` with `a(0)=0`
 
-The canonical program, it is in `Seq.B000.C002`.
+The canonical program, it is in `Seq.B000.C003`.
 -/
 
 namespace A014578
@@ -7539,6 +7481,43 @@ end
 
 end A014580.P12047690123064403332
 
+/-! ## A014580.P18267648686656232493
+
+`∪[A091250(n+1), A091252(n+1)]`
+-/
+
+namespace A014580.P18267648686656232493
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A091250 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A091252 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A014580.P18267648686656232493
+
+/-! ## A014580.P14378050256216606249
+
+`A234750(A234751(n+1))`
+-/
+
+namespace A014580.P14378050256216606249
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A234750 (A234751 (n + 1)).toNat
+
+end
+
+end A014580.P14378050256216606249
+
 /-! ## A014580.P14268034078639963323
 
 `comp[xor(n+1, A091225(n))-1]`
@@ -7836,21 +7815,6 @@ end
 
 end A014580.P5881209883198350850
 
-/-! ## A014580.P14378050256216606249
-
-`A234750(A234751(n+1))`
--/
-
-namespace A014580.P14378050256216606249
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A234750 (A234751 (n + 1)).toNat
-
-end
-
-end A014580.P14378050256216606249
-
 /-! ## A014580.P2677768683892184265
 
 `lt[A091247(n), A091247(2*n)]`
@@ -7871,21 +7835,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A014580.P2677768683892184265
-
-/-! ## A014580.P3909500539608537184
-
-`A305420(a(n-1))` with `a(0)=2`
--/
-
-namespace A014580.P3909500539608537184
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [2] fun n a =>
-  A305420 (a (n - 1)).toNat
-
-end
-
-end A014580.P3909500539608537184
 
 /-!
 # A014581: Inverse of 572nd cyclotomic polynomial.
@@ -8093,6 +8042,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A014586.P14356606628100312218
+
+/-! ## A014586.P11386857980716728327
+
+`A159917(A003389(n+1))`
+-/
+
+namespace A014586.P11386857980716728327
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A159917 (A003389 (n + 1)).toNat
+
+end
+
+end A014586.P11386857980716728327
 
 /-!
 # A014587: Nim function for Take-a-Factorial-Game (a subtraction game).

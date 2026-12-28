@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that binary representation contains bit strings \"10\" and \"01\" (possibly overlapping).",
+  "description": "Numbers k such that binary representation contains bit strings \"10\" and \"01\" (possibly overlapping).",
   "id": "A101082",
   "mentions": [
     "A023758",

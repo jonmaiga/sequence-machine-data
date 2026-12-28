@@ -1,0 +1,17 @@
+{
+  "description": "Number of minimum resolving sets in the n-hypercube graph.",
+  "id": "A403282",
+  "mentions": [
+    "A303735"
+  ],
+  "tags": [
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 16,
+    "source": "oeis-entry"
+  }
+}

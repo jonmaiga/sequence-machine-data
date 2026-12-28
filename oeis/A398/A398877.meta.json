@@ -1,0 +1,19 @@
+{
+  "description": "Fundamental discriminants D > 0 of real quadratic fields such that the class number h(D) is odd and that the narrow class number has h+(D) = 2*h(D).",
+  "id": "A398877",
+  "mentions": [
+    "A003658",
+    "A016105",
+    "A327297",
+    "A391532"
+  ],
+  "tags": [
+    "easy",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 56,
+    "source": "oeis-bfile"
+  }
+}

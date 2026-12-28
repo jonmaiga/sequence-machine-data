@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of elements needed to identify an abelian group of order n by testing the order of random elements.",
+  "description": "Maximum number of elements needed to identify an abelian group of order n by testing the order of random elements.",
   "id": "A181189",
   "mentions": [
     "A000688",

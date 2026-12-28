@@ -1,5 +1,5 @@
 {
-  "description": "Numbers k, not squarefree, such that the maximal digit in the primorial base representation of k' is <= 3, where k' stands for the arithmetic derivative of k, A003415.",
+  "description": "Numbers k, not squarefree, such that the maximum digit in the primorial base representation of k' is <= 3, where k' stands for the arithmetic derivative of k, A003415.",
   "id": "A369639",
   "mentions": [
     "A003415",

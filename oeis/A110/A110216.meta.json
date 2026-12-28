@@ -1,5 +1,5 @@
 {
-  "description": "Total number of coverings of a cubic board with the minimal number of knights.",
+  "description": "Total number of coverings of a cubic board with the minimum number of knights.",
   "id": "A110216",
   "mentions": [
     "A102215",

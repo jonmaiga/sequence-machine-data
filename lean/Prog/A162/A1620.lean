@@ -8,23 +8,20 @@ import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C008
 import Seq.B000.C010
-import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C015
 import Seq.B000.C018
-import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C023
 import Seq.B000.C028
 import Seq.B000.C029
-import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C033
 import Seq.B000.C036
 import Seq.B000.C040
 import Seq.B000.C041
-import Seq.B000.C051
+import Seq.B000.C052
 import Seq.B001.C000
 import Seq.B001.C002
 import Seq.B001.C003
@@ -33,6 +30,7 @@ import Seq.B001.C014
 import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
+import Seq.B002.C002
 import Seq.B002.C004
 import Seq.B002.C007
 import Seq.B002.C008
@@ -1032,27 +1030,6 @@ end A162014.P8880752875624166894
 The programs for A162016, there is no canonical definition to state claims against.
 -/
 
-/-! ## A162016.P11129131106672180584
-
-`lt[A069816(n), A173922(A257588(n))]`
--/
-
-namespace A162016.P11129131106672180584
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A069816 n
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A173922 (A257588 n).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
-
-end
-
-end A162016.P11129131106672180584
-
 /-! ## A162016.P10169204499048794886
 
 `∩[A029942(n+1), A161350(n+1)]`
@@ -1124,6 +1101,21 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A162017.P13190584157798580132
+
+/-! ## A162017.P4782938186521926013
+
+`A162015(A077168(n))`
+-/
+
+namespace A162017.P4782938186521926013
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A162015 (A077168 n).toNat
+
+end
+
+end A162017.P4782938186521926013
 
 /-! ## A162017.P6547636766279168049
 
@@ -3378,27 +3370,6 @@ end
 end A162058.P10760962814213096181
 
 /-!
-# A162059: Number of n X n symmetric binary arrays with rows, considered as graycode numbers, in nondecreasing order, and no more than 4 ones in any row or column.
-
-The programs for A162059, there is no canonical definition to state claims against.
--/
-
-/-! ## A162059.P2283928304506350802
-
-`A293993(2*n)+A226481(n)`
--/
-
-namespace A162059.P2283928304506350802
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A293993 (2 * n) + A226481 n
-
-end
-
-end A162059.P2283928304506350802
-
-/-!
 # A162065: Number of n X n binary arrays with rows and columns, considered as graycode numbers, in nondecreasing order.
 
 The programs for A162065, there is no canonical definition to state claims against.
@@ -3452,23 +3423,20 @@ end A162066.P16176730728874901424
 The programs for A162074, there is no canonical definition to state claims against.
 -/
 
-/-! ## A162074.P5377740890620135392
+/-! ## A162074.P2026120452275540740
 
-`A353848(record[A107230(n)])`
+`A390645(A134964(n+1))`
 -/
 
-namespace A162074.P5377740890620135392
+namespace A162074.P2026120452275540740
 noncomputable section
 
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A107230 n
-
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A353848 (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)).toNat
+  A390645 (A134964 (n + 1)).toNat
 
 end
 
-end A162074.P5377740890620135392
+end A162074.P2026120452275540740
 
 /-!
 # A162075: Number of n X n binary arrays with rows and columns, considered as graycode numbers, in nondecreasing order, and an even number of 1's in each row or column.

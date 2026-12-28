@@ -17,29 +17,27 @@ import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C027
-import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C032
 import Seq.B000.C033
-import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C044
+import Seq.B000.C045
 import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C005
 import Seq.B001.C007
-import Seq.B001.C008
 import Seq.B001.C009
-import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
-import Seq.B002.C005
+import Seq.B002.C006
 import Seq.B003.C000
 import Seq.B003.C003
 import Seq.B003.C004
@@ -67,6 +65,7 @@ import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.offset_window_closers
 
@@ -639,21 +638,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A254218.P1412415766433161436
-
-/-! ## A254218.P16100265069165288649
-
-`A119994(3*(n+1))%A119991(A120025(3*n))`
--/
-
-namespace A254218.P16100265069165288649
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A119994 (3 * (n + 1))) (A119991 (A120025 (3 * n)).toNat)
-
-end
-
-end A254218.P16100265069165288649
 
 /-! ## A254218.P14847731638452770120
 
@@ -1564,7 +1548,7 @@ end A254227.P13862187464714462785
 /-!
 # A254228: Indices of heptagonal numbers (A000566) which are also centered square numbers (A001844).
 
-The programs for A254228, the canonical program `A254228.P11322746967657275339` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A254228 has offset 1).
+The programs for A254228, the canonical program `A254228.P11322746967657275339` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A254228 has offset 1).
 
 The definition of A254228 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1573,7 +1557,7 @@ The definition of A254228 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+40x-178x^2+40x^3+x^4)/(1-x-322x^2+322x^3+x^4-x^5))`
 
-The canonical program, it is in `Seq.B000.C039`.
+The canonical program, it is in `Seq.B000.C040`.
 -/
 
 namespace A254228
@@ -1591,7 +1575,7 @@ end A254228
 /-!
 # A254229: Indices of centered square numbers (A001844) which are also heptagonal numbers (A000566).
 
-The programs for A254229, the canonical program `A254229.P14591705642248970230` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A254229 has offset 1).
+The programs for A254229, the canonical program `A254229.P14591705642248970230` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A254229 has offset 1).
 
 The definition of A254229 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1600,7 +1584,7 @@ The definition of A254229 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+45x-161x^2-45x^3)/(1-x-322x^2+322x^3+x^4-x^5))`
 
-The canonical program, it is in `Seq.B000.C039`.
+The canonical program, it is in `Seq.B000.C040`.
 -/
 
 namespace A254229
@@ -1728,26 +1712,26 @@ end
 
 end A254231.P8777783528158014213
 
-/-! ## A254231.P11087507591918848051
+/-! ## A254231.P303424064842993738
 
-`∏[Δ[A008937(n)]]`
+`∏[A383474(∑[n])]`
 -/
 
-namespace A254231.P11087507591918848051
+namespace A254231.P303424064842993738
 noncomputable section
 
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008937 n
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (n + 1) - f2 n
+  A383474 (∑ j ∈ Finset.range (n + 1), f2 j)
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   ∏ j ∈ Finset.range (n + 1), f1 j
 
 end
 
-end A254231.P11087507591918848051
+end A254231.P303424064842993738
 
 /-!
 # A254232: Product of Perrin numbers A001608(2) * ... * A001608(n).
@@ -2982,7 +2966,7 @@ end A254269.P2673285556496085724
 /-!
 # A254278: Numbers that are smaller than the sum of their deficient divisors.
 
-The programs for A254278, the canonical program `A254278.P16788914304829267329` is in `Seq.B002.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A254278 has offset 1).
+The programs for A254278, the canonical program `A254278.P16788914304829267329` is in `Seq.B002.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A254278 has offset 1).
 
 The definition of A254278 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 8454 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3021,7 +3005,7 @@ end A254278
 
 `record[(2+n)%A187793(n+2)]`
 
-The canonical program, it is in `Seq.B002.C005`.
+The canonical program, it is in `Seq.B002.C006`.
 -/
 
 namespace A254278
@@ -3184,7 +3168,7 @@ end A254278
 /-!
 # A254282: Expansion of (1 - (1 - 27*x)^(1/3)) / (9*x).
 
-The programs for A254282, the canonical program `A254282.P10242504731374827750` is in `Seq.B002.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A254282 has offset 0).
+The programs for A254282, the canonical program `A254282.P10242504731374827750` is in `Seq.B002.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A254282 has offset 0).
 
 The definition of A254282 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A025748, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -3193,7 +3177,7 @@ The definition of A254282 is `conditional`: the Lean definition is an OEIS formu
 
 `3^n*A025748(n+1)`
 
-The canonical program, it is in `Seq.B002.C005`.
+The canonical program, it is in `Seq.B002.C006`.
 -/
 
 namespace A254282
@@ -3356,7 +3340,7 @@ end A254282
 /-!
 # A254283: Indices of hexagonal numbers (A000384) which are also centered triangular numbers (A005448).
 
-The programs for A254283, the canonical program `A254283.P6780270739429103157` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A254283 has offset 1).
+The programs for A254283, the canonical program `A254283.P6780270739429103157` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A254283 has offset 1).
 
 The definition of A254283 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3365,7 +3349,7 @@ The definition of A254283 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+30x-110x^2+30x^3+x^4)/(1-x-194x^2+194x^3+x^4-x^5))`
 
-The canonical program, it is in `Seq.B000.C039`.
+The canonical program, it is in `Seq.B000.C040`.
 -/
 
 namespace A254283
@@ -3475,7 +3459,7 @@ end A254283
 /-!
 # A254284: Indices of centered triangular numbers (A005448) which are also hexagonal numbers (A000384).
 
-The programs for A254284, the canonical program `A254284.P11722740374605908693` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A254284 has offset 1).
+The programs for A254284, the canonical program `A254284.P11722740374605908693` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A254284 has offset 1).
 
 The definition of A254284 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3484,7 +3468,7 @@ The definition of A254284 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+35x-97x^2-35x^3)/(1-x-194x^2+194x^3+x^4-x^5))`
 
-The canonical program, it is in `Seq.B000.C039`.
+The canonical program, it is in `Seq.B000.C040`.
 -/
 
 namespace A254284
@@ -3652,7 +3636,7 @@ end A254285.P13562002775674864543
 /-!
 # A254286: Expansion of (1 - (1-256*x)^(1/4)) / (64*x).
 
-The programs for A254286, the canonical program `A254286.P2241292018537070123` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A254286 has offset 0).
+The programs for A254286, the canonical program `A254286.P2241292018537070123` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A254286 has offset 0).
 
 The definition of A254286 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3684,7 +3668,7 @@ end A254286
 
 `32^n*A048779(n+1)`
 
-The canonical program, it is in `Seq.B001.C010`.
+The canonical program, it is in `Seq.B001.C011`.
 -/
 
 namespace A254286

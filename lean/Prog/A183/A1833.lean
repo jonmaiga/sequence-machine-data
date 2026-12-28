@@ -24,6 +24,7 @@ import Seq.B000.C021
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
+import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
@@ -62,6 +63,7 @@ import Seq.B005.C001
 import Seq.B006.C000
 import Seq.B007.C001
 import Seq.B008.C000
+import Seq.B009.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -76,13 +78,14 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
-import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
+import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C024
+import Seq.Opaque.C022
+import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -1923,6 +1926,33 @@ theorem P4125833854298061231.correct : P4125833854298061231.Spec := by
 
 end A183304
 
+/-! ## A183304.P12547048186935689121
+
+`A326340(n+3)`
+-/
+
+namespace A183304.P12547048186935689121
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A326340 (n + 3)
+
+end
+
+end A183304.P12547048186935689121
+
+namespace A183304
+
+/-- `A326340(n+3)` -/
+def P12547048186935689121.Spec : Prop :=
+  ∀ n, P12547048186935689121.a n = A183304 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P12547048186935689121.correct : P12547048186935689121.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A183304] [A183304.P12547048186935689121.a, A183304.P15615270095175276069.a] [A326340, A326340.P9684308464351512234.a]
+
+end A183304
+
 /-! ## A183304.P349740309466050461
 
 `A335274(n)+A285184(n)`
@@ -2328,33 +2358,6 @@ def P15756989537069828724.Spec : Prop :=
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P15756989537069828724.correct : P15756989537069828724.Spec := by
   sequence_tactic Tactics.keepers_merged_references [A183304] [A183304.P15756989537069828724.a, A183304.P15615270095175276069.a] [A193641, A193641.P7593706893453398985.a, A332647, A332647.P17706881803089414025.a]
-
-end A183304
-
-/-! ## A183304.P18004896540702016324
-
-`A193641(n+2)-A335242(n+2)`
--/
-
-namespace A183304.P18004896540702016324
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A193641 (n + 2) - A335242 (n + 2)
-
-end
-
-end A183304.P18004896540702016324
-
-namespace A183304
-
-/-- `A193641(n+2)-A335242(n+2)` -/
-def P18004896540702016324.Spec : Prop :=
-  ∀ n, P18004896540702016324.a n = A183304 (n + 1)
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P18004896540702016324.correct : P18004896540702016324.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A183304] [A183304.P18004896540702016324.a, A183304.P15615270095175276069.a] [A193641, A193641.P7593706893453398985.a, A335242, A335242.P13167726634393333400.a]
 
 end A183304
 
@@ -3979,20 +3982,20 @@ end
 
 end A183328.P7095353135773350479
 
-/-! ## A183328.P15035210696278560496
+/-! ## A183328.P3436646810249567093
 
-`A332502(A157169(n))`
+`A179390(A372068(n))`
 -/
 
-namespace A183328.P15035210696278560496
+namespace A183328.P3436646810249567093
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A332502 (A157169 n).toNat
+  A179390 (A372068 n).toNat
 
 end
 
-end A183328.P15035210696278560496
+end A183328.P3436646810249567093
 
 /-!
 # A183329: Number of n X n binary arrays with each 1 adjacent to exactly two 0's.
@@ -4475,21 +4478,6 @@ end
 
 end A183335.P13122183121108707413
 
-/-! ## A183335.P3141179978798242986
-
-`A196329(n+1)-A124763(A099594(n))`
--/
-
-namespace A183335.P3141179978798242986
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A196329 (n + 1) - A124763 (A099594 n).toNat
-
-end
-
-end A183335.P3141179978798242986
-
 /-! ## A183335.P2939322696647732329
 
 `A196329(n+1)-A107846(A154336(n))`
@@ -4504,21 +4492,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A183335.P2939322696647732329
-
-/-! ## A183335.P16748616793544576678
-
-`A196329(n+1)-A184159(A174545(n))`
--/
-
-namespace A183335.P16748616793544576678
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A196329 (n + 1) - A184159 (A174545 n).toNat
-
-end
-
-end A183335.P16748616793544576678
 
 /-!
 # A183336: Number of n X 4 binary arrays with each 1 adjacent to exactly one 1 vertically and one 1 horizontally.
@@ -4852,6 +4825,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A183342.P16648234451046766475
+
+/-! ## A183342.P13202112309681652681
+
+`A077430(A146990(n))`
+-/
+
+namespace A183342.P13202112309681652681
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A077430 (A146990 n).toNat
+
+end
+
+end A183342.P13202112309681652681
 
 /-!
 # A183343: Number of n X n binary arrays with each 1 adjacent to exactly one 0 vertically and one 0 horizontally.
@@ -8546,21 +8534,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A183386.P4652159518713383458
-
-/-! ## A183386.P2905138312526992035
-
-`A087845(A082355(A267644(n+1)))`
--/
-
-namespace A183386.P2905138312526992035
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A087845 (A082355 (A267644 (n + 1)).toNat).toNat
-
-end
-
-end A183386.P2905138312526992035
 
 /-! ## A183386.P12342150966043004798
 

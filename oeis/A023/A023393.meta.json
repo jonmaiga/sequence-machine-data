@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of circles of radius 1 that can be packed in a circle of radius n.",
+  "description": "Maximum number of circles of radius 1 that can be packed in a circle of radius n.",
   "id": "A023393",
   "mentions": [
     "A084617",

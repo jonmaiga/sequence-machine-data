@@ -9,12 +9,12 @@ import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C007
 import Seq.B000.C008
-import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
+import Seq.B000.C013
 import Seq.B000.C014
-import Seq.B000.C015
+import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
@@ -23,19 +23,18 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C027
-import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
-import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
+import Seq.B000.C039
 import Seq.B000.C040
-import Seq.B000.C043
 import Seq.B000.C044
-import Seq.B000.C045
+import Seq.B000.C046
 import Seq.B000.C049
 import Seq.B000.C050
+import Seq.B000.C052
 import Seq.B001.C000
 import Seq.B001.C002
 import Seq.B001.C004
@@ -78,11 +77,11 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
-import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
+import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
@@ -459,6 +458,21 @@ end
 
 end A134207.P13164027018750883833
 
+/-! ## A134207.P1397765630428644001
+
+`A133244(A062399(n+1))`
+-/
+
+namespace A134207.P1397765630428644001
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A133244 (A062399 (n + 1)).toNat
+
+end
+
+end A134207.P1397765630428644001
+
 /-!
 # A134208: a(n) = A134207(n) + A134207(n-1).
 
@@ -752,6 +766,21 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A134211.P7885428868148268092
+
+/-! ## A134211.P12575494651292356992
+
+`A162672(A162672(A087097(A087036(n+1))))`
+-/
+
+namespace A134211.P12575494651292356992
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A162672 (A162672 (A087097 (A087036 (n + 1)).toNat).toNat).toNat
+
+end
+
+end A134211.P12575494651292356992
 
 /-!
 # A134212: Positions of 12 after decimal point in decimal expansion of Pi.
@@ -3720,6 +3749,29 @@ def P12986394210019484681.Spec : Prop :=
 
 end A134231
 
+/-! ## A134231.P3562186974051074402
+
+`A004736(n+1)-A112295(n)%A131111(n)`
+-/
+
+namespace A134231.P3562186974051074402
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004736 (n + 1) - Int.tmod (A112295 n) (A131111 n)
+
+end
+
+end A134231.P3562186974051074402
+
+namespace A134231
+
+/-- `A004736(n+1)-A112295(n)%A131111(n)` -/
+def P3562186974051074402.Spec : Prop :=
+  ∀ n, P3562186974051074402.a n = A134231 (n + 1)
+
+end A134231
+
 /-! ## A134231.P10762303095538468302
 
 `A004736(n+1)+A134226(n+1)-A002260(n+1)`
@@ -3838,29 +3890,6 @@ def P3901910971084351283.Spec : Prop :=
 
 end A134231
 
-/-! ## A134231.P3562186974051074402
-
-`A004736(n+1)-A112295(n)%A131111(n)`
--/
-
-namespace A134231.P3562186974051074402
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A004736 (n + 1) - Int.tmod (A112295 n) (A131111 n)
-
-end
-
-end A134231.P3562186974051074402
-
-namespace A134231
-
-/-- `A004736(n+1)-A112295(n)%A131111(n)` -/
-def P3562186974051074402.Spec : Prop :=
-  ∀ n, P3562186974051074402.a n = A134231 (n + 1)
-
-end A134231
-
 /-!
 # A134232: A007318 * M, where M = triangle in which row n consists of n-1 zeros followed by 2n-1, n+1.
 
@@ -3911,29 +3940,6 @@ def P10119047819410906674.Spec : Prop :=
 
 end A134232
 
-/-! ## A134232.P3391869155485371555
-
-`A264751(1+n)+A216973(n)`
--/
-
-namespace A134232.P3391869155485371555
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A264751 (1 + n) + A216973 n
-
-end
-
-end A134232.P3391869155485371555
-
-namespace A134232
-
-/-- `A264751(1+n)+A216973(n)` -/
-def P3391869155485371555.Spec : Prop :=
-  ∀ n, P3391869155485371555.a n = A134232 n
-
-end A134232
-
 /-! ## A134232.P5559928348176176776
 
 `2*A216973(n)+A128133(n+1)`
@@ -3954,6 +3960,29 @@ namespace A134232
 /-- `2*A216973(n)+A128133(n+1)` -/
 def P5559928348176176776.Spec : Prop :=
   ∀ n, P5559928348176176776.a n = A134232 n
+
+end A134232
+
+/-! ## A134232.P3391869155485371555
+
+`A264751(1+n)+A216973(n)`
+-/
+
+namespace A134232.P3391869155485371555
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A264751 (1 + n) + A216973 n
+
+end
+
+end A134232.P3391869155485371555
+
+namespace A134232
+
+/-- `A264751(1+n)+A216973(n)` -/
+def P3391869155485371555.Spec : Prop :=
+  ∀ n, P3391869155485371555.a n = A134232 n
 
 end A134232
 
@@ -5712,29 +5741,6 @@ def P2906724738766771959.Spec : Prop :=
 
 end A134239
 
-/-! ## A134239.P4529645381434102784
-
-`(A097805(n+1)+(A124927(n)+A073423(n)^n)/2)*A002024(n+1)`
--/
-
-namespace A134239.P4529645381434102784
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ((A097805 (n + 1) : ℚ) + (A124927 n + A073423 n ^ n : ℚ) / 2) * (A002024 (n + 1) : ℚ)
-
-end
-
-end A134239.P4529645381434102784
-
-namespace A134239
-
-/-- `(A097805(n+1)+(A124927(n)+A073423(n)^n)/2)*A002024(n+1)` -/
-def P4529645381434102784.Spec : Prop :=
-  ∀ n, P4529645381434102784.a n = (A134239 n : ℚ)
-
-end A134239
-
 /-! ## A134239.P3226090494304095730
 
 `(A097805(n+1)+ceil(A134060(n)/3))*A002024(n+1)`
@@ -5755,6 +5761,29 @@ namespace A134239
 /-- `(A097805(n+1)+ceil(A134060(n)/3))*A002024(n+1)` -/
 def P3226090494304095730.Spec : Prop :=
   ∀ n, P3226090494304095730.a n = A134239 n
+
+end A134239
+
+/-! ## A134239.P4529645381434102784
+
+`(A097805(n+1)+(A124927(n)+A073423(n)^n)/2)*A002024(n+1)`
+-/
+
+namespace A134239.P4529645381434102784
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  ((A097805 (n + 1) : ℚ) + (A124927 n + A073423 n ^ n : ℚ) / 2) * (A002024 (n + 1) : ℚ)
+
+end
+
+end A134239.P4529645381434102784
+
+namespace A134239
+
+/-- `(A097805(n+1)+(A124927(n)+A073423(n)^n)/2)*A002024(n+1)` -/
+def P4529645381434102784.Spec : Prop :=
+  ∀ n, P4529645381434102784.a n = (A134239 n : ℚ)
 
 end A134239
 
@@ -7941,6 +7970,21 @@ end A134262.P9284805946804982061
 The programs for A134264, there is no canonical definition to state claims against.
 -/
 
+/-! ## A134264.P980835235234532006
+
+`A306438(A185974(n))`
+-/
+
+namespace A134264.P980835235234532006
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A306438 (A185974 n).toNat
+
+end
+
+end A134264.P980835235234532006
+
 /-! ## A134264.P13609462873615764677
 
 `A298941(A344122(2+n)/2)`
@@ -8140,33 +8184,6 @@ theorem P13358903498886235129.correct : P13358903498886235129.Spec := by
 end A134267
 
 /-!
-# A134268: a(n+2) = sum_digits[a(n+1)] + sum_digits[a(n)] + sum_digits[a(n+1)]*sum_digits[a(n)], with a(0)=0, a(1)=1.
-
-The programs for A134268, there is no canonical definition to state claims against.
--/
-
-/-! ## A134268.P13657146120985717428
-
-`∑[A143053(∑[A000225(n)])]`
--/
-
-namespace A134268.P13657146120985717428
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000225 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A143053 (∑ j ∈ Finset.range (n + 1), f2 j).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A134268.P13657146120985717428
-
-/-!
 # A134269: Number of solutions to the equation p^k - p^(k-1) = n, where k is a positive integer and p is prime.
 
 The programs for A134269, the canonical program `A134269.P13392884201192576431` is in `Seq.B003.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A134269 has offset 1).
@@ -8262,6 +8279,29 @@ namespace A134269
 /-- `A113045(A166655(n+2))` -/
 def P5698496653137381715.Spec : Prop :=
   ∀ n, P5698496653137381715.a n = A134269 (n + 1)
+
+end A134269
+
+/-! ## A134269.P1578195742431231889
+
+`A100204(A390039(n))`
+-/
+
+namespace A134269.P1578195742431231889
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A100204 (A390039 n).toNat
+
+end
+
+end A134269.P1578195742431231889
+
+namespace A134269
+
+/-- `A100204(A390039(n))` -/
+def P1578195742431231889.Spec : Prop :=
+  ∀ n, P1578195742431231889.a n = A134269 (n + 1)
 
 end A134269
 

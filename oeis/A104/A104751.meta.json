@@ -1,5 +1,5 @@
 {
-  "description": "Decimal expansion of solution to x^(3^x)=3.",
+  "description": "Decimal expansion of solution to x^(3^x) = 3.",
   "id": "A104751",
   "mentions": [
     "A103561",

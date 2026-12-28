@@ -1,0 +1,21 @@
+{
+  "description": "Perfect powers whose number of divisors is a power of 2.",
+  "id": "A403628",
+  "mentions": [
+    "A001597",
+    "A008683",
+    "A036537",
+    "A036966",
+    "A401482"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 41,
+    "source": "oeis-bfile"
+  }
+}

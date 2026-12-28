@@ -2,16 +2,18 @@
   "description": "Values of n for which the decimal number 10...060...01 is an n-digit prime.",
   "id": "A100457",
   "mentions": [
-    "A100028"
+    "A100028",
+    "A171459"
   ],
   "tags": [
     "base",
+    "formulas",
     "more",
     "nonn"
   ],
   "terms": {
     "offset": 1,
-    "size": 11,
+    "size": 13,
     "source": "oeis-entry"
   }
 }

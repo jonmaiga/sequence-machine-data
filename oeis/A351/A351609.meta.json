@@ -1,5 +1,5 @@
 {
-  "description": "Maximal absolute value of the determinant of an n X n symmetric matrix using the integers 1 to n*(n + 1)/2.",
+  "description": "Maximum absolute value of the determinant of an n X n symmetric matrix using the integers 1 to n*(n + 1)/2.",
   "id": "A351609",
   "mentions": [
     "A000217",

@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that (24^n - 1)/23 is prime.",
+  "description": "Numbers k such that (24^k - 1)/23 is prime.",
   "id": "A127998",
   "mentions": [],
   "tags": [

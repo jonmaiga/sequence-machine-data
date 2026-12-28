@@ -1,0 +1,19 @@
+{
+  "description": "Sum of the two squares covered by a 1 X 2 domino moving on a square spirally numbered infinite board by rotating 90 or 180 degrees around the center of one of its occupied squares, always to the unvisited position with the smallest sum.",
+  "id": "A403308",
+  "mentions": [
+    "A316667",
+    "A337254",
+    "A398965",
+    "A399158"
+  ],
+  "tags": [
+    "nonn",
+    "walk"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 76,
+    "source": "joeis"
+  }
+}

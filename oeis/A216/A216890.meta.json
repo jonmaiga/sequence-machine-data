@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that 14*3^n + 1 is prime.",
+  "description": "Numbers k such that 14*3^k + 1 is prime.",
   "id": "A216890",
   "mentions": [
     "A003306",
@@ -8,6 +8,7 @@
     "A056805"
   ],
   "tags": [
+    "more",
     "nonn"
   ],
   "terms": {

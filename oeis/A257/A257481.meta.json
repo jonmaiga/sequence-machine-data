@@ -1,5 +1,5 @@
 {
-  "description": "Consider a hole-less cluster of n circles in the hexagonal lattice packing of circles; a(n) is the maximal number of circles that touch 6 circles.",
+  "description": "Consider a hole-less cluster of n circles in the hexagonal lattice packing of circles; a(n) is the maximum number of circles that touch 6 circles.",
   "id": "A257481",
   "mentions": [
     "A069813",

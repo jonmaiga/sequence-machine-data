@@ -1,0 +1,16 @@
+{
+  "description": "Largest order of a finite group that has a presentation whose relators have total length n.",
+  "id": "A403614",
+  "mentions": [],
+  "tags": [
+    "hard",
+    "more",
+    "nonn",
+    "unreviewed"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 11,
+    "source": "oeis-entry"
+  }
+}

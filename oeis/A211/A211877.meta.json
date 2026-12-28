@@ -1,10 +1,11 @@
 {
-  "description": "Number of involutions in GL(n,4).",
+  "description": "Number of nonzero idempotent n X n matrices over GF(4).",
   "id": "A211877",
   "mentions": [
     "A022168"
   ],
   "tags": [
+    "formulas",
     "nonn"
   ],
   "terms": {

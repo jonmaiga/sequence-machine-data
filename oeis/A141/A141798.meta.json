@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that 2*23^n + 1 is prime.",
+  "description": "Numbers k such that 2*23^k + 1 is prime.",
   "id": "A141798",
   "mentions": [
     "A068231",
@@ -10,6 +10,7 @@
   ],
   "tags": [
     "hard",
+    "more",
     "nonn"
   ],
   "terms": {

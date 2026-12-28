@@ -27,24 +27,21 @@ import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
-import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C036
-import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
-import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
-import Seq.B000.C050
+import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -54,7 +51,7 @@ import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C008
 import Seq.B001.C009
-import Seq.B001.C013
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -66,6 +63,7 @@ import Seq.B003.C000
 import Seq.B003.C003
 import Seq.B003.C004
 import Seq.B003.C005
+import Seq.B003.C006
 import Seq.B004.C000
 import Seq.B004.C002
 import Seq.B004.C003
@@ -82,6 +80,7 @@ import Seq.Opaque.C001
 import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
+import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
@@ -97,7 +96,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C023
+import Seq.Opaque.C022
 import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -2569,26 +2568,26 @@ def P2423467039045903648.Spec : Prop :=
 
 end A045819
 
-/-! ## A045819.P9815743685996295762
+/-! ## A045819.P7576367312713687084
 
-`2*sqrt(A356534(2*n+1))`
+`A092820(2*n+1)/8`
 -/
 
-namespace A045819.P9815743685996295762
+namespace A045819.P7576367312713687084
 noncomputable section
 
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  2 * Real.sqrt (A356534 (2 * n + 1) : ℝ)
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A092820 (2 * n + 1) : ℚ) / 8
 
 end
 
-end A045819.P9815743685996295762
+end A045819.P7576367312713687084
 
 namespace A045819
 
-/-- `2*sqrt(A356534(2*n+1))` -/
-def P9815743685996295762.Spec : Prop :=
-  ∀ n, P9815743685996295762.a n = (A045819 n : ℝ)
+/-- `A092820(2*n+1)/8` -/
+def P7576367312713687084.Spec : Prop :=
+  ∀ n, P7576367312713687084.a n = (A045819 n : ℚ)
 
 end A045819
 
@@ -3636,6 +3635,21 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A045824.P4174320103695431177
+
+/-! ## A045824.P18426213624516187362
+
+`A014809(2*n+1)/8`
+-/
+
+namespace A045824.P18426213624516187362
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A014809 (2 * n + 1) : ℚ) / 8
+
+end
+
+end A045824.P18426213624516187362
 
 /-!
 # A045825: a(n) = A004017(n)/2.
@@ -5586,6 +5600,21 @@ end
 
 end A045834.P8567762248446718517
 
+/-! ## A045834.P8171893842316550126
+
+`A153182(A008586(n)+1)/2`
+-/
+
+namespace A045834.P8171893842316550126
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A153182 (A008586 n + 1).toNat : ℚ) / 2
+
+end
+
+end A045834.P8171893842316550126
+
 /-! ## A045834.P5211951227915630900
 
 `A042948(A006374(4*n+1))`
@@ -5675,21 +5704,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A045834.P4836057878230488880
-
-/-! ## A045834.P8171893842316550126
-
-`A153182(A008586(n)+1)/2`
--/
-
-namespace A045834.P8171893842316550126
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A153182 (A008586 n + 1).toNat : ℚ) / 2
-
-end
-
-end A045834.P8171893842316550126
 
 /-!
 # A045835: Numbers n such that sopfr(Omega(n)) = Omega(sopfr(n)), where Omega(m) is the number and sopfr(m) is the sum of prime factors of m, with repetition respectively.
@@ -7271,6 +7285,21 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A045847.P8838623596751910268
+
+/-! ## A045847.P9789976274396674759
+
+`and(A141311(n+1), A290429(n))`
+-/
+
+namespace A045847.P9789976274396674759
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A141311 (n + 1)) (A290429 n)
+
+end
+
+end A045847.P9789976274396674759
 
 /-!
 # A045848: Number of nonnegative solutions of x1^2 + x2^2 + ... + x6^2 = n.
@@ -10642,6 +10671,66 @@ end
 
 end A045887.P18341764488969401403
 
+/-! ## A045887.P3541150867028096578
+
+`and(A148524(n), A342845(n))`
+-/
+
+namespace A045887.P3541150867028096578
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A148524 n) (A342845 n)
+
+end
+
+end A045887.P3541150867028096578
+
+/-! ## A045887.P3556657563583566326
+
+`and(A148528(n), A342845(n))`
+-/
+
+namespace A045887.P3556657563583566326
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A148528 n) (A342845 n)
+
+end
+
+end A045887.P3556657563583566326
+
+/-! ## A045887.P13392400159065098895
+
+`and(A148930(n), A342845(n))`
+-/
+
+namespace A045887.P13392400159065098895
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A148930 n) (A342845 n)
+
+end
+
+end A045887.P13392400159065098895
+
+/-! ## A045887.P4745205750974236775
+
+`and(A149026(n), A342845(n))`
+-/
+
+namespace A045887.P4745205750974236775
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A149026 n) (A342845 n)
+
+end
+
+end A045887.P4745205750974236775
+
 /-!
 # A045888: Number of distinct odd numbers visible as proper subsequences of n.
 
@@ -10785,6 +10874,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A045888.P13333062385920860576
+
+/-! ## A045888.P14348331151284291175
+
+`and(A149026(n), A342846(n+1))`
+-/
+
+namespace A045888.P14348331151284291175
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A149026 n) (A342846 (n + 1))
+
+end
+
+end A045888.P14348331151284291175
 
 /-!
 # A045889: Partial sums of A045618.

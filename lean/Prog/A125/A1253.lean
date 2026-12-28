@@ -13,11 +13,10 @@ import Seq.B000.C012
 import Seq.B000.C014
 import Seq.B000.C022
 import Seq.B000.C024
-import Seq.B000.C026
-import Seq.B000.C028
+import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B000.C033
-import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -33,6 +32,7 @@ import Seq.B004.C004
 import Seq.B005.C002
 import Seq.B005.C003
 import Seq.B007.C001
+import Seq.B008.C001
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -45,9 +45,7 @@ import Seq.Opaque.C009
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C016
-import Seq.Opaque.C017
 import Seq.Opaque.C018
-import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C023
@@ -387,6 +385,28 @@ end
 
 end A125302.P1454223575991190433
 
+/-! ## A125302.P12545107143879846316
+
+`∩[A305705(n+1), A379722(n+1)]`
+-/
+
+namespace A125302.P12545107143879846316
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A305705 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A379722 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A125302.P12545107143879846316
+
 /-!
 # A125305: Number of 132-segmented permutations of length n.
 
@@ -480,20 +500,20 @@ end
 
 end A125306.P2989830722226280119
 
-/-! ## A125306.P6650879133966893159
+/-! ## A125306.P5050899832389999273
 
-`A316470(A052806(n))`
+`A168115(A151023(n))`
 -/
 
-namespace A125306.P6650879133966893159
+namespace A125306.P5050899832389999273
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A316470 (A052806 n).toNat
+  A168115 (A151023 n).toNat
 
 end
 
-end A125306.P6650879133966893159
+end A125306.P5050899832389999273
 
 /-!
 # A125307: Number of increasing trees with branches of height 1.
@@ -1107,21 +1127,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A125311.P869164990582527949
-
-/-! ## A125311.P5067955153945373900
-
-`A285573(A156881(n))`
--/
-
-namespace A125311.P5067955153945373900
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A285573 (A156881 n).toNat
-
-end
-
-end A125311.P5067955153945373900
 
 /-! ## A125311.P15063015284689291093
 

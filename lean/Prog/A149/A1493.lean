@@ -8,18 +8,15 @@ import Seq.B000.C006
 import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
-import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
-import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
@@ -34,13 +31,11 @@ import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
-import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
-import Seq.B000.C045
+import Seq.B000.C046
 import Seq.B000.C048
 import Seq.B000.C049
-import Seq.B000.C050
 import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
@@ -67,10 +62,10 @@ import Seq.B003.C003
 import Seq.B003.C006
 import Seq.B004.C000
 import Seq.B004.C001
-import Seq.B004.C002
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
+import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B007.C001
 import Seq.B008.C000
@@ -697,20 +692,20 @@ end A149314.P10931221540146057995
 The programs for A149315, there is no canonical definition to state claims against.
 -/
 
-/-! ## A149315.P15789570968897393209
+/-! ## A149315.P1323052008935516178
 
-`A357981(A075900(n))`
+`A223133(A384506(n))`
 -/
 
-namespace A149315.P15789570968897393209
+namespace A149315.P1323052008935516178
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A357981 (A075900 n).toNat
+  A223133 (A384506 n).toNat
 
 end
 
-end A149315.P15789570968897393209
+end A149315.P1323052008935516178
 
 /-! ## A149315.P831856571815147001
 
@@ -937,20 +932,20 @@ end
 
 end A149322.P5348639886723537867
 
-/-! ## A149322.P7962127543973700888
+/-! ## A149322.P15856196349578503568
 
-`A385575(a(n-1))+n+1` with `a(0)=1, a(1)=1`
+`A361978(A099159(n))`
 -/
 
-namespace A149322.P7962127543973700888
+namespace A149322.P15856196349578503568
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1] fun n a =>
-  A385575 (a (n - 1)).toNat + (n + 1 : ℤ)
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A361978 (A099159 n).toNat
 
 end
 
-end A149322.P7962127543973700888
+end A149322.P15856196349578503568
 
 /-!
 # A149323: Number of walks within N^3 (the first octant of Z^3) starting at (0,0,0) and consisting of n steps taken from {(-1, -1, 0), (-1, 1, 0), (0, 0, -1), (0, 1, -1), (1, 0, 1)}.
@@ -1049,56 +1044,26 @@ end
 
 end A149325.P11640968219263073663
 
-/-! ## A149325.P6956539905078881768
+/-! ## A149325.P16774656540117592811
 
-`A161208(A102726(n))+A082458(n)`
+`A360628(a(n-1))+n+1` with `a(0)=1, a(1)=1`
 -/
 
-namespace A149325.P6956539905078881768
+namespace A149325.P16774656540117592811
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A161208 (A102726 n).toNat + A082458 n
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1] fun n a =>
+  A360628 (a (n - 1)).toNat + (n + 1 : ℤ)
 
 end
 
-end A149325.P6956539905078881768
-
-/-! ## A149325.P3400192532988074294
-
-`A161208(A188900(n)%(A061742(n)+1))+A082458(n)`
--/
-
-namespace A149325.P3400192532988074294
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A161208 (Int.tmod (A188900 n) (A061742 n + 1)).toNat + A082458 n
-
-end
-
-end A149325.P3400192532988074294
+end A149325.P16774656540117592811
 
 /-!
 # A149326: Number of walks within N^3 (the first octant of Z^3) starting at (0,0,0) and consisting of n steps taken from {(-1, 0, 0), (-1, 0, 1), (0, -1, 0), (0, 1, -1), (1, 1, 0)}.
 
 The programs for A149326, there is no canonical definition to state claims against.
 -/
-
-/-! ## A149326.P4699878956163786520
-
-`A209657(n)+A160124(A017991(n))`
--/
-
-namespace A149326.P4699878956163786520
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A209657 n + A160124 (A017991 n).toNat
-
-end
-
-end A149326.P4699878956163786520
 
 /-! ## A149326.P6364873806767048056
 
@@ -1151,20 +1116,20 @@ end
 
 end A149327.P12516597977669257658
 
-/-! ## A149327.P13410782772777290201
+/-! ## A149327.P6241575699828741582
 
-`A103530(A193454(n+1)+A100217(n))`
+`A375598(A001333(n))`
 -/
 
-namespace A149327.P13410782772777290201
+namespace A149327.P6241575699828741582
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A103530 (A193454 (n + 1) + A100217 n).toNat
+  A375598 (A001333 n).toNat
 
 end
 
-end A149327.P13410782772777290201
+end A149327.P6241575699828741582
 
 /-!
 # A149328: Number of walks within N^3 (the first octant of Z^3) starting at (0,0,0) and consisting of n steps taken from {(-1, -1, 1), (-1, 0, 0), (0, 1, -1), (1, 0, -1), (1, 0, 1)}.
@@ -1405,21 +1370,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A149332.P11024300400095949557
-
-/-! ## A149332.P1266561889976743003
-
-`A321694(A272144(n))+A149265(n)`
--/
-
-namespace A149332.P1266561889976743003
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A321694 (A272144 n).toNat + A149265 n
-
-end
-
-end A149332.P1266561889976743003
 
 /-! ## A149332.P6831294235797789791
 
@@ -1676,6 +1626,21 @@ end
 
 end A149337.P15639897354149636920
 
+/-! ## A149337.P1306641167944064860
+
+`A204896(A149338(n))`
+-/
+
+namespace A149337.P1306641167944064860
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A204896 (A149338 n).toNat
+
+end
+
+end A149337.P1306641167944064860
+
 /-!
 # A149338: Number of walks within N^3 (the first octant of Z^3) starting at (0,0,0) and consisting of n steps taken from {(-1, -1, 1), (-1, 0, 0), (-1, 1, 1), (0, 1, -1), (1, 0, 1)}.
 
@@ -1798,21 +1763,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A149340.P7127841773303787510
-
-/-! ## A149340.P2132263620715703515
-
-`A265569(A001465(n))+A137953(n)`
--/
-
-namespace A149340.P2132263620715703515
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A265569 (A001465 n).toNat + A137953 n
-
-end
-
-end A149340.P2132263620715703515
 
 /-! ## A149340.P5210038072424863531
 
@@ -1990,21 +1940,6 @@ end A149343.P7544678991188017458
 
 The programs for A149344, there is no canonical definition to state claims against.
 -/
-
-/-! ## A149344.P7852905802263100904
-
-`2*A172154(a(n-2)+2^(n-2))` with `a(0)=1, a(1)=1`
--/
-
-namespace A149344.P7852905802263100904
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1] fun n a =>
-  2 * A172154 (SequenceMachineLib.roundAway ((a (n - 2) : ℚ) + (2 : ℚ) ^ ((n : ℤ) - 2 : ℤ))).toNat
-
-end
-
-end A149344.P7852905802263100904
 
 /-! ## A149344.P919317691435070469
 
@@ -2381,21 +2316,6 @@ end A149351.P16673506800565419632
 The programs for A149352, there is no canonical definition to state claims against.
 -/
 
-/-! ## A149352.P6591932598477428343
-
-`floor(root(A177650(n+1), 7))`
--/
-
-namespace A149352.P6591932598477428343
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(A177650 (n + 1) : ℝ) ^ (1 / (7 : ℝ))⌋
-
-end
-
-end A149352.P6591932598477428343
-
 /-! ## A149352.P7842808311230362990
 
 `A174258(A198944(n))`
@@ -2538,20 +2458,20 @@ end
 
 end A149355.P2744763891760194969
 
-/-! ## A149355.P6537714872816215886
+/-! ## A149355.P8102690192799929167
 
-`A153883(A148644(n))`
+`A358062(A150028(n))`
 -/
 
-namespace A149355.P6537714872816215886
+namespace A149355.P8102690192799929167
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A153883 (A148644 n).toNat
+  A358062 (A150028 n).toNat
 
 end
 
-end A149355.P6537714872816215886
+end A149355.P8102690192799929167
 
 /-!
 # A149356: Number of walks within N^3 (the first octant of Z^3) starting at (0,0,0) and consisting of n steps taken from {(-1, 0, 0), (-1, 0, 1), (0, -1, 0), (0, 1, -1), (1, 0, 1)}.
@@ -2811,21 +2731,6 @@ end A149360.P16762557415700724940
 The programs for A149361, there is no canonical definition to state claims against.
 -/
 
-/-! ## A149361.P5691327467874205973
-
-`A087684(a(n-1))+a(n-1)` with `a(0)=1, a(1)=1, a(2)=4`
--/
-
-namespace A149361.P5691327467874205973
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1, 4] fun n a =>
-  A087684 (a (n - 1)).toNat + a (n - 1)
-
-end
-
-end A149361.P5691327467874205973
-
 /-! ## A149361.P4164666493716934498
 
 `A001462(A153397(n))`
@@ -2840,6 +2745,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A149361.P4164666493716934498
+
+/-! ## A149361.P6269733483342209883
+
+`A178210(A149344(n))`
+-/
+
+namespace A149361.P6269733483342209883
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A178210 (A149344 n).toNat
+
+end
+
+end A149361.P6269733483342209883
 
 /-!
 # A149362: Number of walks within N^3 (the first octant of Z^3) starting at (0,0,0) and consisting of n steps taken from {(-1, 0, 0), (0, -1, 1), (1, 0, -1), (1, 0, 1), (1, 1, -1)}.
@@ -2882,21 +2802,6 @@ end A149362.P7035369828090830393
 
 The programs for A149363, there is no canonical definition to state claims against.
 -/
-
-/-! ## A149363.P2292157922114961168
-
-`A276214(A213092(n+1))`
--/
-
-namespace A149363.P2292157922114961168
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A276214 (A213092 (n + 1)).toNat
-
-end
-
-end A149363.P2292157922114961168
 
 /-! ## A149363.P10219694424750051695
 
@@ -3321,20 +3226,20 @@ end
 
 end A149373.P6757362561260632748
 
-/-! ## A149373.P2962562696387810167
+/-! ## A149373.P4012825020469979265
 
-`A255552(A005725(n))`
+`A076222(A192808(n))`
 -/
 
-namespace A149373.P2962562696387810167
+namespace A149373.P4012825020469979265
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A255552 (A005725 n).toNat
+  A076222 (A192808 n).toNat
 
 end
 
-end A149373.P2962562696387810167
+end A149373.P4012825020469979265
 
 /-!
 # A149374: Number of walks within N^3 (the first octant of Z^3) starting at (0,0,0) and consisting of n steps taken from {(-1, -1, 1), (-1, 1, 1), (0, 0, -1), (0, 1, -1), (1, 0, 1)}.
@@ -3541,21 +3446,6 @@ end
 
 end A149378.P14352272179538723992
 
-/-! ## A149378.P3996541883263259034
-
-`A149379(n)-A348326(A330743(n))`
--/
-
-namespace A149378.P3996541883263259034
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A149379 n - A348326 (A330743 n).toNat
-
-end
-
-end A149378.P3996541883263259034
-
 /-! ## A149378.P9798989200305275109
 
 `and(A149379(n), A222254(A149390(n)))`
@@ -3591,21 +3481,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A149379.P4069738384098806044
-
-/-! ## A149379.P9826744188086462071
-
-`A348326(A330743(n))+A149378(n)`
--/
-
-namespace A149379.P9826744188086462071
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A348326 (A330743 n).toNat + A149378 n
-
-end
-
-end A149379.P9826744188086462071
 
 /-! ## A149379.P7852449524559851274
 
@@ -4154,27 +4029,6 @@ end
 end A149392.P640544788860713542
 
 /-!
-# A149393: Number of walks within N^3 (the first octant of Z^3) starting at (0,0,0) and consisting of n steps taken from {(-1, 0, 0), (-1, 1, 1), (1, -1, 0), (1, 1, -1), (1, 1, 0)}.
-
-The programs for A149393, there is no canonical definition to state claims against.
--/
-
-/-! ## A149393.P10631571851308292
-
-`A149457(n)-A332442(A087949(n))`
--/
-
-namespace A149393.P10631571851308292
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A149457 n - A332442 (A087949 n).toNat
-
-end
-
-end A149393.P10631571851308292
-
-/-!
 # A149394: Number of walks within N^3 (the first octant of Z^3) starting at (0,0,0) and consisting of n steps taken from {(-1, 0, 0), (0, -1, 1), (0, 1, -1), (0, 1, 1), (1, -1, 1)}.
 
 The programs for A149394, there is no canonical definition to state claims against.
@@ -4195,23 +4049,20 @@ end
 
 end A149394.P5765101372769057412
 
-/-! ## A149394.P11471374847473075408
+/-! ## A149394.P6392422719243551378
 
-`floor((A384178(∑[4*n])+2)/2)`
+`A149395(A001096(n))`
 -/
 
-namespace A149394.P11471374847473075408
+namespace A149394.P6392422719243551378
 noncomputable section
 
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  4 * n
-
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(A384178 (∑ j ∈ Finset.range (n + 1), f1 j) + 2 : ℚ) / 2⌋
+  A149395 (A001096 n).toNat
 
 end
 
-end A149394.P11471374847473075408
+end A149394.P6392422719243551378
 
 /-!
 # A149395: Number of walks within N^3 (the first octant of Z^3) starting at (0,0,0) and consisting of n steps taken from {(-1, 0, 1), (-1, 1, 1), (0, -1, 1), (1, 0, -1), (1, 0, 1)}.

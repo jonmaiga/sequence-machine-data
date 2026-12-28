@@ -1,5 +1,5 @@
 {
-  "description": "n^2-79*n+1601 as n runs through the lucky numbers.",
+  "description": "a(n) = A000959(n)^2 - 79*A000959(n) + 1601.",
   "id": "A087867",
   "mentions": [
     "A000959"
@@ -11,6 +11,6 @@
   "terms": {
     "offset": 1,
     "size": 42,
-    "source": "oeis-entry"
+    "source": "joeis"
   }
 }

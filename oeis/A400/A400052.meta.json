@@ -1,0 +1,22 @@
+{
+  "description": "Array read by upwards antidiagonals: T(n,k) is the coefficient of x^n in (1 - (1 - 4*2^k*x)^(2^(-k - 1)))/(2*x) for n >= 0, k >= 0.",
+  "id": "A400052",
+  "mentions": [
+    "A000108",
+    "A000225",
+    "A048779",
+    "A097184",
+    "A159479"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn",
+    "tabl"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 45,
+    "source": "oeis-bfile"
+  }
+}

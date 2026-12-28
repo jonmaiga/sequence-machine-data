@@ -1,0 +1,19 @@
+{
+  "description": "Number of tilings of a 3 X 3 X n box using copies of the seven Soma cube pieces (any number of each, in any orientation).",
+  "id": "A402396",
+  "mentions": [
+    "A233289",
+    "A233506",
+    "A234833",
+    "A237357"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 14,
+    "source": "joeis"
+  }
+}

@@ -2,6 +2,7 @@
   "description": "Number of ways to tile an n X n square with rectangles of integer side lengths so that the widths weakly decrease from left to right along every row and the heights weakly decrease from bottom to top along every column.",
   "id": "A401435",
   "mentions": [
+    "A000041",
     "A182275",
     "A402607",
     "A402657"
@@ -12,7 +13,7 @@
   ],
   "terms": {
     "offset": 1,
-    "size": 7,
+    "size": 14,
     "source": "oeis-entry"
   }
 }

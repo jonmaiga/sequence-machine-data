@@ -1,0 +1,26 @@
+{
+  "description": "Even numbers x such that A007947(x) and x/A007947(x) are both composite.",
+  "id": "A402668",
+  "mentions": [
+    "A001221",
+    "A001222",
+    "A005843",
+    "A007947",
+    "A072357",
+    "A120944",
+    "A179119",
+    "A363101",
+    "A378878",
+    "A402669"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 55,
+    "source": "oeis-bfile"
+  }
+}

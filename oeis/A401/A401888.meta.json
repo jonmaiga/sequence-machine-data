@@ -1,0 +1,17 @@
+{
+  "description": "Number of n X n matrices M over GF(3) satisfying M^2 = 0.",
+  "id": "A401888",
+  "mentions": [
+    "A053722",
+    "A053764"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 15,
+    "source": "joeis"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that phi(n) = reversal(n-20).",
+  "description": "Numbers k such that phi(k) = reversal(k-20).",
   "id": "A230028",
   "mentions": [
     "A000010",
@@ -7,7 +7,6 @@
   ],
   "tags": [
     "base",
-    "bref",
     "more",
     "nonn"
   ],

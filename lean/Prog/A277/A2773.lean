@@ -15,6 +15,7 @@ import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
+import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C019
 import Seq.B000.C020
@@ -22,16 +23,18 @@ import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
+import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
-import Seq.B000.C039
+import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
@@ -45,6 +48,7 @@ import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C013
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -53,7 +57,6 @@ import Seq.B002.C004
 import Seq.B002.C006
 import Seq.B003.C000
 import Seq.B003.C001
-import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C004
 import Seq.B003.C005
@@ -64,8 +67,10 @@ import Seq.B004.C003
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
+import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
+import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
@@ -81,6 +86,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -1058,6 +1064,39 @@ end
 
 end A277318.P1492770765008456397
 
+/-! ## A277318.P6561465069222096310
+
+`A003964(A277316(n+1))`
+-/
+
+namespace A277318.P6561465069222096310
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A003964 (A277316 (n + 1)).toNat
+
+end
+
+end A277318.P6561465069222096310
+
+/-! ## A277318.P3761754736390214764
+
+`filter[A277317(n+1), A086299(#)]`
+-/
+
+namespace A277318.P3761754736390214764
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A277317 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => A086299 (f1 j).toNat = 1) n)
+
+end
+
+end A277318.P3761754736390214764
+
 /-!
 # A277319: Numbers k such that A048675(k) is a prime.
 
@@ -1496,20 +1535,20 @@ end
 
 end A277322.P2477294138479658538
 
-/-! ## A277322.P17663949362666919216
+/-! ## A277322.P18102754828634810865
 
-`A368857(A284010(n+1))`
+`A383330(A284010(n+1))`
 -/
 
-namespace A277322.P17663949362666919216
+namespace A277322.P18102754828634810865
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A368857 (A284010 (n + 1)).toNat
+  A383330 (A284010 (n + 1)).toNat
 
 end
 
-end A277322.P17663949362666919216
+end A277322.P18102754828634810865
 
 /-! ## A277322.P15687289902825046856
 
@@ -3396,21 +3435,6 @@ end
 
 end A277333.P6529572326407873892
 
-/-! ## A277333.P8952017158942337499
-
-`C(A248663(n+1), A141476(A280699(n+1)))`
--/
-
-namespace A277333.P8952017158942337499
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.choose (A248663 (n + 1)).toNat (A141476 (A280699 (n + 1)).toNat).toNat
-
-end
-
-end A277333.P8952017158942337499
-
 /-!
 # A277334: Numbers n, that apart from 2 are all odd and for which n/(largest prime dividing n) is squarefree.
 
@@ -4966,6 +4990,10 @@ namespace A277351
 def P13456765526472349476.Spec : Prop :=
   ∀ n, P13456765526472349476.a n = A277351 (n + 1)
 
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P13456765526472349476.correct : P13456765526472349476.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A277351] [A277351.P13456765526472349476.a, A277351.P1908281764521584213.a] [A020330, A020330.P7025260452739219137.a, A206332, A206332.P9847070516523007032.a, A253608, A253608.P18297123108967360748.a, A000523, A000523.P3314682526375882520.a, A004755, A004755.P18071614157387427853.a]
+
 end A277351
 
 /-! ## A277351.P16688347281556448448
@@ -5012,6 +5040,10 @@ namespace A277351
 def P10809950951733707293.Spec : Prop :=
   ∀ n, P10809950951733707293.a n = A277351 (n + 1)
 
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P10809950951733707293.correct : P10809950951733707293.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A277351] [A277351.P10809950951733707293.a, A277351.P1908281764521584213.a] [A004754, A004754.P4191440086301751928.a, A004756, A004756.P4780538030628569258.a, A020330, A020330.P7025260452739219137.a, A253608, A253608.P18297123108967360748.a, A000523, A000523.P3314682526375882520.a]
+
 end A277351
 
 /-! ## A277351.P16510845895707828818
@@ -5034,6 +5066,10 @@ namespace A277351
 /-- `A004757(n+1)+A020330(n+1)-A004755(n+1)` -/
 def P16510845895707828818.Spec : Prop :=
   ∀ n, P16510845895707828818.a n = A277351 (n + 1)
+
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P16510845895707828818.correct : P16510845895707828818.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A277351] [A277351.P16510845895707828818.a, A277351.P1908281764521584213.a] [A004755, A004755.P18071614157387427853.a, A004757, A004757.P10177305203362355634.a, A020330, A020330.P7025260452739219137.a, A253608, A253608.P18297123108967360748.a, A000523, A000523.P3314682526375882520.a]
 
 end A277351
 
@@ -5058,6 +5094,10 @@ namespace A277351
 def P14203559657723473304.Spec : Prop :=
   ∀ n, P14203559657723473304.a n = A277351 (n + 1)
 
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P14203559657723473304.correct : P14203559657723473304.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A277351] [A277351.P14203559657723473304.a, A277351.P1908281764521584213.a] [A004756, A004756.P4780538030628569258.a, A004758, A004758.P18199958472809387180.a, A020330, A020330.P7025260452739219137.a, A253608, A253608.P18297123108967360748.a, A000523, A000523.P3314682526375882520.a]
+
 end A277351
 
 /-! ## A277351.P1862957488664620270
@@ -5080,6 +5120,10 @@ namespace A277351
 /-- `A004759(n+1)+A020330(n+1)-A004757(n+1)` -/
 def P1862957488664620270.Spec : Prop :=
   ∀ n, P1862957488664620270.a n = A277351 (n + 1)
+
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P1862957488664620270.correct : P1862957488664620270.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A277351] [A277351.P1862957488664620270.a, A277351.P1908281764521584213.a] [A004757, A004757.P10177305203362355634.a, A004759, A004759.P11862259845922477715.a, A020330, A020330.P7025260452739219137.a, A253608, A253608.P18297123108967360748.a, A000523, A000523.P3314682526375882520.a]
 
 end A277351
 
@@ -6426,7 +6470,7 @@ end A277367.P14887922661604982496
 
 The programs for A277368, the canonical program `A277368.P2770458880963617441` is in `Seq.B005.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A277368 has offset 1).
 
-The definition of A277368 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A277368 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1291 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A277368.P2770458880963617441

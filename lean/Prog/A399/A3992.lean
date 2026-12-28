@@ -6,17 +6,19 @@ import Seq.B000.C002
 import Seq.B000.C003
 import Seq.B000.C004
 import Seq.B000.C007
+import Seq.B000.C008
 import Seq.B000.C009
 import Seq.B000.C011
 import Seq.B000.C013
+import Seq.B000.C014
 import Seq.B000.C015
+import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C022
 import Seq.B000.C023
-import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C029
@@ -24,8 +26,11 @@ import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C035
+import Seq.B000.C037
+import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
+import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C050
 import Seq.B000.C052
@@ -38,7 +43,6 @@ import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C009
-import Seq.B001.C014
 import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
@@ -51,9 +55,8 @@ import Seq.B003.C000
 import Seq.B003.C002
 import Seq.B003.C004
 import Seq.B003.C005
-import Seq.B004.C000
 import Seq.B004.C001
-import Seq.B004.C002
+import Seq.B004.C003
 import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C002
@@ -873,21 +876,6 @@ end
 
 end A399212.P17302748215847053469
 
-/-! ## A399212.P9249889700101125796
-
-`and(A359043(2*n)+1, A025426(n))`
--/
-
-namespace A399212.P9249889700101125796
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.land (A359043 (2 * n) + 1) (A025426 n)
-
-end
-
-end A399212.P9249889700101125796
-
 /-! ## A399212.P7337857694194376056
 
 `A000035(A078414(n+1))*A025426(n)`
@@ -902,6 +890,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A399212.P7337857694194376056
+
+/-! ## A399212.P3217021049817298290
+
+`and(A279210(n), A335569(n))`
+-/
+
+namespace A399212.P3217021049817298290
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A279210 n) (A335569 n)
+
+end
+
+end A399212.P3217021049817298290
 
 /-!
 # A399213: a(n) is the smallest nonnegative integer k where exactly n pairs of positive integers (x, y) exist such that x^2 + 8*y^2 = k.
@@ -1241,21 +1244,6 @@ end A399233
 The programs for A399235, there is no canonical definition to state claims against.
 -/
 
-/-! ## A399235.P6926613304114809256
-
-`A364349(A019298(n))+A003415(n)`
--/
-
-namespace A399235.P6926613304114809256
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A364349 (A019298 n).toNat + A003415 n
-
-end
-
-end A399235.P6926613304114809256
-
 /-! ## A399235.P10059010675643771692
 
 `A138999(A126390(n)+Δ[A148314(n)])`
@@ -1309,6 +1297,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A399236.P1572072973817813506
+
+/-! ## A399236.P1227452090758009705
+
+`A400771(A043317(n+1))`
+-/
+
+namespace A399236.P1227452090758009705
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A400771 (A043317 (n + 1)).toNat
+
+end
+
+end A399236.P1227452090758009705
 
 /-!
 # A399238: a(n) = Sum_{k=0..n} binomial(n, k) * T(k), where T(n) = A000081(n) for n >= 1, T(0) = 1.
@@ -1369,21 +1372,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A399238.P16696767675874124505
-
-/-! ## A399238.P14827211494822307266
-
-`A014137(n)-A339089(A045625(n))`
--/
-
-namespace A399238.P14827211494822307266
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A014137 n - A339089 (A045625 n).toNat
-
-end
-
-end A399238.P14827211494822307266
 
 /-!
 # A399239: a(n) = Sum_{k=0..n} (-1)^(n-k) * binomial(n, k) * T(k), where T(n) = A000081(n) for n >= 1, T(0) = 1.
@@ -1673,20 +1661,20 @@ end
 
 end A399247.P13493280677884315774
 
-/-! ## A399247.P14118876263219841991
+/-! ## A399247.P3707831630991059286
 
-`A385815(A385072(n+1)*A385815(n))`
+`A179776(A297194(n))`
 -/
 
-namespace A399247.P14118876263219841991
+namespace A399247.P3707831630991059286
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A385815 (A385072 (n + 1) * A385815 n).toNat
+  A179776 (A297194 n).toNat
 
 end
 
-end A399247.P14118876263219841991
+end A399247.P3707831630991059286
 
 /-! ## A399247.P4555408858481842525
 
@@ -2329,6 +2317,21 @@ end
 
 end A399252.P18138199492946111711
 
+/-! ## A399252.P15805970684468433527
+
+`A403678(A182728(n+1))`
+-/
+
+namespace A399252.P15805970684468433527
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A403678 (A182728 (n + 1)).toNat
+
+end
+
+end A399252.P15805970684468433527
+
 /-! ## A399252.P3267672338182634996
 
 `A084558(A219659(n)+A035342(n+1))`
@@ -2365,21 +2368,6 @@ end
 
 end A399253.P17938165322237646914
 
-/-! ## A399253.P9610057333060436811
-
-`A010054(A144625(n)%A376763(n+1))`
--/
-
-namespace A399253.P9610057333060436811
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A010054 (Int.tmod (A144625 n) (A376763 (n + 1))).toNat
-
-end
-
-end A399253.P9610057333060436811
-
 /-! ## A399253.P8915835830187176776
 
 `A368992(A229565(2*(n+1))%(A368955(n+1)+1))`
@@ -2409,6 +2397,36 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A399253.P15669102603518415532
+
+/-! ## A399253.P6667670720020817243
+
+`A319102(A117433(n))`
+-/
+
+namespace A399253.P6667670720020817243
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A319102 (A117433 n).toNat
+
+end
+
+end A399253.P6667670720020817243
+
+/-! ## A399253.P15329438706442697331
+
+`A071026(A039848(n+1))`
+-/
+
+namespace A399253.P15329438706442697331
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A071026 (A039848 (n + 1)).toNat
+
+end
+
+end A399253.P15329438706442697331
 
 /-!
 # A399255: Rectangular array read by descending antidiagonals: c(n, k) = 1 if floor(k*x^n) = floor(m*x) for some positive integer m, where x = 2+sqrt(2), and c(n, k) = 0 otherwise.
@@ -2446,21 +2464,6 @@ end
 
 end A399255.P1661863540276274252
 
-/-! ## A399255.P9559375090743760113
-
-`C(A377283(2*n+3)%2+1, col(n))%2`
--/
-
-namespace A399255.P9559375090743760113
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.choose (Int.tmod (A377283 (2 * n + 3)) 2 + 1).toNat (SequenceMachineLib.triCol n) % 2
-
-end
-
-end A399255.P9559375090743760113
-
 /-! ## A399255.P14196651038268742470
 
 `A341591(A055236(n))`
@@ -2490,6 +2493,21 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A399255.P6467392934105674746
+
+/-! ## A399255.P1305855552284180770
+
+`A080545(A394080(n))`
+-/
+
+namespace A399255.P1305855552284180770
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A080545 (A394080 n).toNat
+
+end
+
+end A399255.P1305855552284180770
 
 /-!
 # A399256: Rectangular array read by descending antidiagonals: r(n, k) = floor(k*x^n), where x = e.
@@ -2554,21 +2572,6 @@ end
 
 end A399257.P13451272896625346949
 
-/-! ## A399257.P10136857906152847916
-
-`A051731(A194068(3*(n+1))+A051731(n+1))`
--/
-
-namespace A399257.P10136857906152847916
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A051731 (A194068 (3 * (n + 1)) + A051731 (n + 1)).toNat
-
-end
-
-end A399257.P10136857906152847916
-
 /-! ## A399257.P9765677852780734775
 
 `A176405(A161380(n))`
@@ -2583,6 +2586,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A399257.P9765677852780734775
+
+/-! ## A399257.P16205512267379674393
+
+`A371689(A395428(n+1))`
+-/
+
+namespace A399257.P16205512267379674393
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A371689 (A395428 (n + 1)).toNat
+
+end
+
+end A399257.P16205512267379674393
 
 /-!
 # A399258: Rectangular array (r(n, k)), read by descending antidiagonals: r(n, k) = floor(k*Pi^n).
@@ -3282,6 +3300,29 @@ def P11608970703128500472.Spec : Prop :=
 
 end A399266
 
+/-! ## A399266.P3621113174651556883
+
+`A292374(A257055(n+1))`
+-/
+
+namespace A399266.P3621113174651556883
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A292374 (A257055 (n + 1)).toNat
+
+end
+
+end A399266.P3621113174651556883
+
+namespace A399266
+
+/-- `A292374(A257055(n+1))` -/
+def P3621113174651556883.Spec : Prop :=
+  ∀ n, P3621113174651556883.a n = A399266 n
+
+end A399266
+
 /-!
 # A399267: a(n) is the smallest nonnegative integer k where there are exactly n nonnegative integer solutions to x^2 + 8*y^2 = k.
 
@@ -3308,21 +3349,6 @@ end A399267.P3180428235827040983
 
 The programs for A399268, there is no canonical definition to state claims against.
 -/
-
-/-! ## A399268.P3858764746284874870
-
-`A379303(A392405(n))`
--/
-
-namespace A399268.P3858764746284874870
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A379303 (A392405 n).toNat
-
-end
-
-end A399268.P3858764746284874870
 
 /-! ## A399268.P10400018067403842743
 
@@ -3390,21 +3416,6 @@ end
 
 end A399270.P2896380857935327717
 
-/-! ## A399270.P6033475563510450828
-
-`A124766(A052382(n+1)*A258034(n))`
--/
-
-namespace A399270.P6033475563510450828
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A124766 (A052382 (n + 1) * A258034 n).toNat
-
-end
-
-end A399270.P6033475563510450828
-
 /-! ## A399270.P110972827194890645
 
 `A010872(A045852(n))`
@@ -3419,6 +3430,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A399270.P110972827194890645
+
+/-! ## A399270.P13538192360765882936
+
+`A086071(A227970(n))`
+-/
+
+namespace A399270.P13538192360765882936
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A086071 (A227970 n).toNat
+
+end
+
+end A399270.P13538192360765882936
 
 /-!
 # A399275: Number of perfect matchings of the 6 X 2n grid graph embedded on the Klein bottle.
@@ -3471,26 +3497,26 @@ theorem P15390692254121348607.correct : P15390692254121348607.Spec := by
 
 end A399276
 
-/-! ## A399276.P16622372440985118932
+/-! ## A399276.P15154188373968542792
 
-`A087942(A129336(n+1))`
+`A087942(A176540(n+2))`
 -/
 
-namespace A399276.P16622372440985118932
+namespace A399276.P15154188373968542792
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A087942 (A129336 (n + 1)).toNat
+  A087942 (A176540 (n + 2)).toNat
 
 end
 
-end A399276.P16622372440985118932
+end A399276.P15154188373968542792
 
 namespace A399276
 
-/-- `A087942(A129336(n+1))` -/
-def P16622372440985118932.Spec : Prop :=
-  ∀ n, P16622372440985118932.a n = A399276 (n + 1)
+/-- `A087942(A176540(n+2))` -/
+def P15154188373968542792.Spec : Prop :=
+  ∀ n, P15154188373968542792.a n = A399276 (n + 1)
 
 end A399276
 
@@ -3725,21 +3751,6 @@ end
 
 end A399291.P13638053544674719328
 
-/-! ## A399291.P128052447525651831
-
-`A353846(A355257(n+1))`
--/
-
-namespace A399291.P128052447525651831
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A353846 (A355257 (n + 1)).toNat
-
-end
-
-end A399291.P128052447525651831
-
 /-!
 # A399292: Maximum span of an admissible tuple with consecutive gaps at most 2n.
 
@@ -3760,6 +3771,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A399292.P8875794844568468535
+
+/-!
+# A399295: Square array S(n,q), n >= 1, q >= 1, read by descending antidiagonals: S(n,q) = q^n * Product_{i=1..n} (q^i + 1).
+
+The programs for A399295, there is no canonical definition to state claims against.
+-/
+
+/-! ## A399295.P7849850837709830146
+
+`A051128(n+1)*A403243(n+1)`
+-/
+
+namespace A399295.P7849850837709830146
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A051128 (n + 1) * A403243 (n + 1)
+
+end
+
+end A399295.P7849850837709830146
 
 /-!
 # A399299: Numbers that cannot be obtained by removing the first and last digits of a square.

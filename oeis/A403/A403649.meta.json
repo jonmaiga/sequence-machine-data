@@ -1,0 +1,19 @@
+{
+  "description": "a(n) is the smallest superabundant number (A004394) which is divisible by prime(n).",
+  "id": "A403649",
+  "mentions": [
+    "A004394",
+    "A025487",
+    "A086332",
+    "A305025"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 18,
+    "source": "oeis-bfile"
+  }
+}

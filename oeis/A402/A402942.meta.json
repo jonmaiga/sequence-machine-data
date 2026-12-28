@@ -1,0 +1,17 @@
+{
+  "description": "Numbers of the form 3*x*y + x + y with x, y >= 1.",
+  "id": "A402942",
+  "mentions": [
+    "A016777",
+    "A402647",
+    "A402649"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 62,
+    "source": "oeis-entry"
+  }
+}

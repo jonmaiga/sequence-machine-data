@@ -1,5 +1,5 @@
 {
-  "description": "a(n) is the number of j in the range 1 <= j <= n with the same maximal exponent in prime factorization as n.",
+  "description": "a(n) is the number of j in the range 1 <= j <= n with the same maximum exponent in their prime factorization as n.",
   "id": "A357310",
   "mentions": [
     "A000079",

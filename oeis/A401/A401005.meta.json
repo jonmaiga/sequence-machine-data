@@ -1,0 +1,17 @@
+{
+  "description": "Largest k such that every set of n real numbers contains a k-element subset whose 2^k subset sums are all distinct.",
+  "id": "A401005",
+  "mentions": [
+    "A000523"
+  ],
+  "tags": [
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 47,
+    "source": "oeis-entry"
+  }
+}

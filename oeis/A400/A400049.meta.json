@@ -1,0 +1,20 @@
+{
+  "description": "x-coordinate of the endpoint of the walk on the square lattice encoded by the binary expansion of n.",
+  "id": "A400049",
+  "mentions": [
+    "A006068",
+    "A400051",
+    "A402282"
+  ],
+  "tags": [
+    "base",
+    "formulas",
+    "sign",
+    "walk"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 81,
+    "source": "oeis-bfile"
+  }
+}

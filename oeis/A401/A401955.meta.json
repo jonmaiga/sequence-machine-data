@@ -1,0 +1,18 @@
+{
+  "description": "Number of steps to reach 1 by the map x -> (3x+1)/2 if x is odd, 3x/2 if x == 2 (mod 4), and largest odd factor of x if x == 0 (mod 4), or -1 if 1 is never reached.",
+  "id": "A401955",
+  "mentions": [
+    "A000265",
+    "A006577",
+    "A064433",
+    "A064455"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 72,
+    "source": "oeis-bfile"
+  }
+}

@@ -27,8 +27,8 @@ import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C026
-import Seq.B000.C027
 import Seq.B000.C028
+import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
@@ -36,6 +36,7 @@ import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
@@ -43,7 +44,7 @@ import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C045
 import Seq.B000.C047
-import Seq.B000.C048
+import Seq.B000.C049
 import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
@@ -56,7 +57,7 @@ import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
-import Seq.B001.C012
+import Seq.B001.C013
 import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
@@ -77,6 +78,7 @@ import Seq.B004.C003
 import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
+import Seq.B005.C002
 import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
@@ -1074,23 +1076,20 @@ end
 
 end A005806.P3653225285186802747
 
-/-! ## A005806.P5883535290214098320
+/-! ## A005806.P4192607241121662086
 
-`∏[A293994(floor((n/2)²))]`
+`A112338(A148253(n))`
 -/
 
-namespace A005806.P5883535290214098320
+namespace A005806.P4192607241121662086
 noncomputable section
 
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A293994 ⌊((n : ℚ) / 2) ^ 2⌋.toNat
-
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∏ j ∈ Finset.range (n + 1), f1 j
+  A112338 (A148253 n).toNat
 
 end
 
-end A005806.P5883535290214098320
+end A005806.P4192607241121662086
 
 /-!
 # A005807: Sum of adjacent Catalan numbers.
@@ -3165,6 +3164,29 @@ def P7642033076489130440.Spec : Prop :=
 
 end A005812
 
+/-! ## A005812.P8696069830790084109
+
+`A000120(A343231(n))`
+-/
+
+namespace A005812.P8696069830790084109
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000120 (A343231 n).toNat
+
+end
+
+end A005812.P8696069830790084109
+
+namespace A005812
+
+/-- `A000120(A343231(n))` -/
+def P8696069830790084109.Spec : Prop :=
+  ∀ n, P8696069830790084109.a n = A005812 n
+
+end A005812
+
 /-! ## A005812.P865388594940670908
 
 `A053735(A308364(n))`
@@ -3532,29 +3554,6 @@ namespace A005812
 /-- `A001222(A290091(2*n)*A290091(n))` -/
 def P17045137586197546956.Spec : Prop :=
   ∀ n, P17045137586197546956.a n = A005812 n
-
-end A005812
-
-/-! ## A005812.P8696069830790084109
-
-`A000120(A343231(n))`
--/
-
-namespace A005812.P8696069830790084109
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000120 (A343231 n).toNat
-
-end
-
-end A005812.P8696069830790084109
-
-namespace A005812
-
-/-- `A000120(A343231(n))` -/
-def P8696069830790084109.Spec : Prop :=
-  ∀ n, P8696069830790084109.a n = A005812 n
 
 end A005812
 
@@ -9782,6 +9781,21 @@ end
 
 end A005869.P15863716133505473015
 
+/-! ## A005869.P9414990460402423166
+
+`2*A292511(2*n)`
+-/
+
+namespace A005869.P9414990460402423166
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  2 * A292511 (2 * n)
+
+end
+
+end A005869.P9414990460402423166
+
 /-! ## A005869.P13008183484024336161
 
 `2*A238872(Δ[n²])`
@@ -9800,20 +9814,35 @@ end
 
 end A005869.P13008183484024336161
 
-/-! ## A005869.P18380235903753876701
+/-! ## A005869.P6684161137468868976
 
-`A005843(A238872(2*n+1))`
+`A005843(A292511(2*n))`
 -/
 
-namespace A005869.P18380235903753876701
+namespace A005869.P6684161137468868976
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005843 (A238872 (2 * n + 1)).toNat
+  A005843 (A292511 (2 * n)).toNat
 
 end
 
-end A005869.P18380235903753876701
+end A005869.P6684161137468868976
+
+/-! ## A005869.P2078690353018607026
+
+`A238872(2*n+1)+A238872(2*n+1)`
+-/
+
+namespace A005869.P2078690353018607026
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A238872 (2 * n + 1) + A238872 (2 * n + 1)
+
+end
+
+end A005869.P2078690353018607026
 
 /-! ## A005869.P7844732868926678654
 
@@ -9919,36 +9948,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A005869.P3960287119619368901
-
-/-! ## A005869.P9414990460402423166
-
-`2*A292511(2*n)`
--/
-
-namespace A005869.P9414990460402423166
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  2 * A292511 (2 * n)
-
-end
-
-end A005869.P9414990460402423166
-
-/-! ## A005869.P6684161137468868976
-
-`A005843(A292511(2*n))`
--/
-
-namespace A005869.P6684161137468868976
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005843 (A292511 (2 * n)).toNat
-
-end
-
-end A005869.P6684161137468868976
 
 /-! ## A005869.P14099313450731919540
 
@@ -10406,6 +10405,21 @@ end
 
 end A005872.P3803140622984106147
 
+/-! ## A005872.P18096612870921005090
+
+`A005889(A266595(n+1))`
+-/
+
+namespace A005872.P18096612870921005090
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A005889 (A266595 (n + 1)).toNat
+
+end
+
+end A005872.P18096612870921005090
+
 /-! ## A005872.P18087468587489379245
 
 `and(1, n)*A004012(2*n)`
@@ -10799,6 +10813,21 @@ end
 
 end A005875.P17028675136809751731
 
+/-! ## A005875.P16366879308947046424
+
+`2*A153182(n)-A256624(n)`
+-/
+
+namespace A005875.P16366879308947046424
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  2 * A153182 n - A256624 n
+
+end
+
+end A005875.P16366879308947046424
+
 /-! ## A005875.P15724230450818308827
 
 `A246631(n)+A246631(n)-A212885(n)`
@@ -10888,21 +10917,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A005875.P11462847048604642347
-
-/-! ## A005875.P2975579360714118884
-
-`A213384(4*n)`
--/
-
-namespace A005875.P2975579360714118884
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A213384 (4 * n)
-
-end
-
-end A005875.P2975579360714118884
 
 /-!
 # A005876: Theta series of cubic lattice with respect to edge.
@@ -11165,6 +11179,21 @@ end
 
 end A005876.P17122797360139119026
 
+/-! ## A005876.P519437139100137855
+
+`A153182(3*n+n+1)`
+-/
+
+namespace A005876.P519437139100137855
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A153182 (3 * n + (n + 1))
+
+end
+
+end A005876.P519437139100137855
+
 /-! ## A005876.P15366882479038033375
 
 `A083703(8*n+2)`
@@ -11194,21 +11223,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A005876.P16846628653391777716
-
-/-! ## A005876.P5682845561369742651
-
-`A319078(4*n+1)`
--/
-
-namespace A005876.P5682845561369742651
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A319078 (4 * n + 1)
-
-end
-
-end A005876.P5682845561369742651
 
 /-!
 # A005877: Theta series of cubic lattice with respect to square.
@@ -11293,6 +11307,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A005877.P9408050679395749374
+
+/-! ## A005877.P79613738056146753
+
+`A153182(4*n+2)`
+-/
+
+namespace A005877.P79613738056146753
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A153182 (4 * n + 2)
+
+end
+
+end A005877.P79613738056146753
 
 /-! ## A005877.P15978167014984284904
 
@@ -11510,21 +11539,6 @@ end
 
 end A005877.P4112588896971707913
 
-/-! ## A005877.P3726157568970862849
-
-`2*A005884(n)`
--/
-
-namespace A005877.P3726157568970862849
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  2 * A005884 n
-
-end
-
-end A005877.P3726157568970862849
-
 /-!
 # A005878: Theta series of cubic lattice with respect to deep hole.
 
@@ -11575,6 +11589,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A005878.P12023036485387079370
+
+/-! ## A005878.P14156104184484096998
+
+`8*A292511(2*n)`
+-/
+
+namespace A005878.P14156104184484096998
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  8 * A292511 (2 * n)
+
+end
+
+end A005878.P14156104184484096998
 
 /-! ## A005878.P1882563011333768503
 
@@ -11845,21 +11874,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A005878.P17632214944752807445
-
-/-! ## A005878.P11175477370832218394
-
-`2*A072068(A130824(n+1))`
--/
-
-namespace A005878.P11175477370832218394
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  2 * A072068 (A130824 (n + 1)).toNat
-
-end
-
-end A005878.P11175477370832218394
 
 /-!
 # A005879: Theta series of D_4 lattice with respect to deep hole.
@@ -14796,6 +14810,21 @@ end
 
 end A005886.P8111107575858105637
 
+/-! ## A005886.P6224269445374839445
+
+`4*A292511(2*n)`
+-/
+
+namespace A005886.P6224269445374839445
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  4 * A292511 (2 * n)
+
+end
+
+end A005886.P6224269445374839445
+
 /-! ## A005886.P9655599636864239008
 
 `4*A238872(Δ[n²])`
@@ -14978,21 +15007,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A005886.P17802927726194746653
-
-/-! ## A005886.P6224269445374839445
-
-`4*A292511(2*n)`
--/
-
-namespace A005886.P6224269445374839445
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  4 * A292511 (2 * n)
-
-end
-
-end A005886.P6224269445374839445
 
 /-!
 # A005887: Theta series of f.c.c. lattice with respect to octahedral hole.

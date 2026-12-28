@@ -2,6 +2,8 @@
   "description": "Primes congruent to 1 (mod 12).",
   "id": "A068228",
   "mentions": [
+    "A002144",
+    "A002476",
     "A007645",
     "A020672",
     "A033212",

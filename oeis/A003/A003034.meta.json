@@ -1,5 +1,5 @@
 {
-  "description": "Sylvester's problem: minimal number of ordinary lines through n points in the plane.",
+  "description": "Sylvester's problem: minimum number of ordinary lines through n points in the plane.",
   "id": "A003034",
   "mentions": [],
   "tags": [

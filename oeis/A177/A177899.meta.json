@@ -1,12 +1,14 @@
 {
-  "description": "Nonsquarefree numbers that are not in A177880.",
+  "description": "Nonsquarefree numbers in A000452.",
   "id": "A177899",
   "mentions": [
+    "A000452",
     "A005836",
     "A013929",
     "A177880"
   ],
   "tags": [
+    "easy",
     "formulas",
     "nonn"
   ],

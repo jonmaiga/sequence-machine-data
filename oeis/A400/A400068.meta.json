@@ -1,0 +1,20 @@
+{
+  "description": "Number of compositions (ordered partitions) of n such that (greatest part) - (least part) <= 2.",
+  "id": "A400068",
+  "mentions": [
+    "A011782",
+    "A072951",
+    "A117142",
+    "A323119",
+    "A400070"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 36,
+    "source": "joeis"
+  }
+}

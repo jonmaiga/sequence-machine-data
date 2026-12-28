@@ -1,0 +1,25 @@
+{
+  "description": "In Conway's Game of Life, maximum, over patterns repeating with a rectangular tile of area at most n that have a repeating predecessor one generation back, of the least rectangular tile area of such a predecessor.",
+  "id": "A400048",
+  "mentions": [
+    "A001371",
+    "A196447",
+    "A197734",
+    "A222188",
+    "A255016",
+    "A294241",
+    "A323862"
+  ],
+  "tags": [
+    "formulas",
+    "hard",
+    "more",
+    "nonn",
+    "unreviewed"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 21,
+    "source": "oeis-entry"
+  }
+}

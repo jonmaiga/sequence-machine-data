@@ -1,0 +1,17 @@
+{
+  "description": "Triangle read by rows: T(n,k) is the number of permutations in S_n whose order is divisible by k, for 1 <= k <= n.",
+  "id": "A401845",
+  "mentions": [
+    "A000142"
+  ],
+  "tags": [
+    "formulas",
+    "nonn",
+    "tabl"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 45,
+    "source": "joeis"
+  }
+}

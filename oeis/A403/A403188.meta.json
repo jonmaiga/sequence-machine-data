@@ -1,0 +1,22 @@
+{
+  "description": "Least prime factor of (5^n - 3^n)/2.",
+  "id": "A403188",
+  "mentions": [
+    "A005059",
+    "A007775",
+    "A020639",
+    "A398834",
+    "A403186",
+    "A403187",
+    "A403189"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 2,
+    "size": 50,
+    "source": "joeis"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "description": "Decimal expansion of 1/8 + A403667/4.",
+  "id": "A403668",
+  "mentions": [
+    "A002117",
+    "A020821",
+    "A092425",
+    "A403667"
+  ],
+  "tags": [
+    "cons",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 100,
+    "source": "joeis"
+  }
+}

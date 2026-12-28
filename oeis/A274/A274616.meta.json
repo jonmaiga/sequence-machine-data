@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of non-attacking queens on a right triangular board with n cells on each side.",
+  "description": "Maximum number of non-attacking queens on a right triangular board with n cells on each side.",
   "id": "A274616",
   "mentions": [
     "A000170",

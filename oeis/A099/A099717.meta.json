@@ -5,11 +5,12 @@
     "A038205"
   ],
   "tags": [
+    "more",
     "nonn"
   ],
   "terms": {
     "offset": 0,
     "size": 12,
-    "source": "oeis-entry"
+    "source": "joeis"
   }
 }

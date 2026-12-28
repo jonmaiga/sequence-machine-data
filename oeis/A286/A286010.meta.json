@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that 23^n is the highest power of 23 dividing A240751(n).",
+  "description": "Numbers n such that 23^n is the highest power of 23 dividing A240751(n)!.",
   "id": "A286010",
   "mentions": [
     "A005187",
@@ -13,6 +13,6 @@
   "terms": {
     "offset": 1,
     "size": 28,
-    "source": "oeis-entry"
+    "source": "joeis"
   }
 }

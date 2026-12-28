@@ -1,0 +1,21 @@
+{
+  "description": "Primes p such that every trajectory of T(x) = x^2*(x^6 - 7*x^4 + 14*x^2 - 7)^2 in GF(p) eventually reaches one of the two fixed points 0 or 1.",
+  "id": "A400026",
+  "mentions": [
+    "A019434",
+    "A399326",
+    "A401173",
+    "A402659"
+  ],
+  "tags": [
+    "formulas",
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 10,
+    "source": "oeis-entry"
+  }
+}

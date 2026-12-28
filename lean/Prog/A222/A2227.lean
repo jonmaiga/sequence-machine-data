@@ -7,11 +7,9 @@ import Seq.B000.C003
 import Seq.B000.C004
 import Seq.B000.C006
 import Seq.B000.C007
-import Seq.B000.C008
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
-import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C018
@@ -20,7 +18,7 @@ import Seq.B000.C020
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
-import Seq.B000.C028
+import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C032
@@ -29,11 +27,10 @@ import Seq.B000.C034
 import Seq.B000.C036
 import Seq.B000.C038
 import Seq.B000.C039
-import Seq.B000.C040
 import Seq.B000.C041
-import Seq.B000.C044
-import Seq.B000.C046
-import Seq.B000.C049
+import Seq.B000.C042
+import Seq.B000.C045
+import Seq.B000.C047
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C003
@@ -54,6 +51,7 @@ import Seq.B004.C000
 import Seq.B004.C002
 import Seq.B005.C000
 import Seq.B005.C002
+import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B007.C000
 import Seq.B007.C001
@@ -93,21 +91,6 @@ set_option linter.unreachableTactic false
 The programs for A222700, there is no canonical definition to state claims against.
 -/
 
-/-! ## A222700.P464092110635914746
-
-`A222703(A167499(n+3))`
--/
-
-namespace A222700.P464092110635914746
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A222703 (A167499 (n + 3)).toNat
-
-end
-
-end A222700.P464092110635914746
-
 /-! ## A222700.P16271583071481941196
 
 `A222703(A374005(n+1))`
@@ -129,21 +112,6 @@ end A222700.P16271583071481941196
 The programs for A222701, there is no canonical definition to state claims against.
 -/
 
-/-! ## A222701.P7631102669736574083
-
-`A222703(A166136(n+4))`
--/
-
-namespace A222701.P7631102669736574083
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A222703 (A166136 (n + 4)).toNat
-
-end
-
-end A222701.P7631102669736574083
-
 /-! ## A222701.P5949066812556629129
 
 `A222703(A374007(n+1))`
@@ -164,21 +132,6 @@ end A222701.P5949066812556629129
 
 The programs for A222702, there is no canonical definition to state claims against.
 -/
-
-/-! ## A222702.P8128102006391882666
-
-`A222703(A167487(n+5))`
--/
-
-namespace A222702.P8128102006391882666
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A222703 (A167487 (n + 5)).toNat
-
-end
-
-end A222702.P8128102006391882666
 
 /-! ## A222702.P5743147125038004634
 
@@ -341,21 +294,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A222705.P6290161858059803287
-
-/-! ## A222705.P12333399481340653044
-
-`or(A183562(n+5), A307598(A064173(n+1)))`
--/
-
-namespace A222705.P12333399481340653044
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (A183562 (n + 5)) (A307598 (A064173 (n + 1)).toNat)
-
-end
-
-end A222705.P12333399481340653044
 
 /-! ## A222705.P9402235909269750375
 
@@ -1347,24 +1285,6 @@ end A222716
 The programs for A222717, there is no canonical definition to state claims against.
 -/
 
-/-! ## A222717.P7226988354085812868
-
-`p?[A267303(A020656(n+5))%A003278(n+1)]`
--/
-
-namespace A222717.P7226988354085812868
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A267303 (A020656 (n + 5)).toNat) (A003278 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
-
-end
-
-end A222717.P7226988354085812868
-
 /-! ## A222717.P9752658404407534754
 
 `A000040(eq[A114905(3*n+1), A114915(n+1)])`
@@ -1445,24 +1365,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A222718.P14118119035553701082
-
-/-! ## A222718.P3567641074251403495
-
-`record[A222722(n+1)%A038291(n)]`
--/
-
-namespace A222718.P3567641074251403495
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A222722 (n + 1)) (A038291 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A222718.P3567641074251403495
 
 /-!
 # A222719: Number of nX3 0..3 arrays with exactly floor(nX3/2) elements equal to at least one horizontal, vertical or antidiagonal neighbor, with new values introduced in row major 0..3 order.
@@ -4693,21 +4595,6 @@ end
 
 end A222760.P12418258369036449513
 
-/-! ## A222760.P17410651138618947790
-
-`A362777(floor(A049288(2*n+3)/A246653(n)))`
--/
-
-namespace A222760.P17410651138618947790
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A362777 ⌊(A049288 (2 * n + 3) : ℚ) / (A246653 n : ℚ)⌋.toNat
-
-end
-
-end A222760.P17410651138618947790
-
 /-!
 # A222761: Conjectured lower bounds for the Riemann hypothesis function floor(H(k) + exp(H(k))*log(H(k))) - sigma(k).
 
@@ -5867,21 +5754,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A222786.P14835571709509106185
-
-/-! ## A222786.P18398232799851038191
-
-`A316502(A069510(n+1))+A007477(n)`
--/
-
-namespace A222786.P18398232799851038191
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A316502 (A069510 (n + 1)).toNat + A007477 n
-
-end
-
-end A222786.P18398232799851038191
 
 /-! ## A222786.P15172404360360717276
 

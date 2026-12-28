@@ -1,0 +1,17 @@
+{
+  "description": "Number of partitions of n having the same multiset of part multiplicities as their conjugate partitions.",
+  "id": "A403994",
+  "mentions": [
+    "A000041",
+    "A000700"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 65,
+    "source": "oeis-entry"
+  }
+}

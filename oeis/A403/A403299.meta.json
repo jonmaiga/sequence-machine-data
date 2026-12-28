@@ -1,0 +1,18 @@
+{
+  "description": "Number of unordered pairs of distinct triples (a,b,c) in {0,...,n}^3 having equal sums a+b+c and equal differences c-a.",
+  "id": "A403299",
+  "mentions": [
+    "A403300",
+    "A403301"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 40,
+    "source": "joeis"
+  }
+}

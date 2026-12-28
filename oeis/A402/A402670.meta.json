@@ -1,0 +1,31 @@
+{
+  "description": "Even cubefree nonsquares whose factorization into a product of primes contains exactly one square.",
+  "id": "A402670",
+  "mentions": [
+    "A001221",
+    "A001222",
+    "A002110",
+    "A005843",
+    "A007947",
+    "A059956",
+    "A072357",
+    "A088860",
+    "A120944",
+    "A179119",
+    "A363101",
+    "A396919",
+    "A398787",
+    "A402668",
+    "A402671"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 55,
+    "source": "oeis-bfile"
+  }
+}

@@ -2,7 +2,11 @@
   "description": "T(n,k) = Number of n X k 0,1 arrays indicating 2 X 2 subblocks of some larger (n+1) X (k+1) binary array having two adjacent 1's and two adjacent 0's.",
   "id": "A227442",
   "mentions": [
-    "A000079"
+    "A000079",
+    "A227438",
+    "A227439",
+    "A227440",
+    "A227441"
   ],
   "tags": [
     "formulas",

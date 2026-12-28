@@ -33,10 +33,8 @@ import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C034
-import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
-import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
@@ -44,7 +42,6 @@ import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C048
-import Seq.B000.C049
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
@@ -60,6 +57,7 @@ import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B001.C014
+import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -82,6 +80,7 @@ import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B006.C001
+import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
@@ -226,6 +225,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A185202.P560856504532929380
+
+/-! ## A185202.P689416177155487782
+
+`A131173(A340891(n+1))`
+-/
+
+namespace A185202.P689416177155487782
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A131173 (A340891 (n + 1)).toNat
+
+end
+
+end A185202.P689416177155487782
 
 /-!
 # A185204: Triangular array D(n,k) counting disconnected k-regular simple graphs on n vertices with girth at least 4.
@@ -491,21 +505,6 @@ end
 
 end A185207.P7387778630570233939
 
-/-! ## A185207.P14857542651271080784
-
-`A275606(lcm(A174204(n), A267530(n+3)))`
--/
-
-namespace A185207.P14857542651271080784
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A275606 (Int.lcm (A174204 n) (A267530 (n + 3)))
-
-end
-
-end A185207.P14857542651271080784
-
 /-! ## A185207.P17522052819807274021
 
 `A182929(n)%A087162(n+1)`
@@ -550,6 +549,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A185207.P6943015934676492096
+
+/-! ## A185207.P4129780931723542858
+
+`A285657(A016724(n+1))`
+-/
+
+namespace A185207.P4129780931723542858
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A285657 (A016724 (n + 1)).toNat
+
+end
+
+end A185207.P4129780931723542858
 
 /-!
 # A185208: Numbers having no divisors d > 1 such that d + 1 are prime powers.
@@ -1125,28 +1139,6 @@ end A185208
 
 The programs for A185210, there is no canonical definition to state claims against.
 -/
-
-/-! ## A185210.P8844872281906788403
-
-`∩[A228383(n+1), A345918(n+1)]`
--/
-
-namespace A185210.P8844872281906788403
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A228383 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A345918 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A185210.P8844872281906788403
 
 /-! ## A185210.P13250649561311834692
 
@@ -1837,20 +1829,20 @@ end
 
 end A185214.P5020923671505113361
 
-/-! ## A185214.P15093501225051570269
+/-! ## A185214.P3287458454928414751
 
-`A206483(A018057(n))`
+`A303975(A006138(n))`
 -/
 
-namespace A185214.P15093501225051570269
+namespace A185214.P3287458454928414751
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A206483 (A018057 n).toNat
+  A303975 (A006138 n).toNat
 
 end
 
-end A185214.P15093501225051570269
+end A185214.P3287458454928414751
 
 /-!
 # A185215: Number of disconnected regular simple graphs on n vertices with girth at least 5.
@@ -3684,6 +3676,32 @@ def P15869070851488514529.Spec : Prop :=
 
 end A185231
 
+/-! ## A185231.P10474225841449869653
+
+`record[A163961(n+1)]`
+-/
+
+namespace A185231.P10474225841449869653
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A163961 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+
+end
+
+end A185231.P10474225841449869653
+
+namespace A185231
+
+/-- `record[A163961(n+1)]` -/
+def P10474225841449869653.Spec : Prop :=
+  ∀ n, P10474225841449869653.a n = A185231 n
+
+end A185231
+
 /-! ## A185231.P4971597481771486786
 
 `record[Δ[A116533(n+1)]]`
@@ -4119,21 +4137,6 @@ end
 
 end A185238.P12688576903359513004
 
-/-! ## A185238.P14905783696081448662
-
-`A126646(n)%A151551(A034461(n+1))`
--/
-
-namespace A185238.P14905783696081448662
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A126646 n) (A151551 (A034461 (n + 1)).toNat)
-
-end
-
-end A185238.P14905783696081448662
-
 /-! ## A185238.P2438603410367291489
 
 `A106747(and(A034461(n+1), A141214(n)))`
@@ -4178,6 +4181,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A185238.P12248075311257513305
+
+/-! ## A185238.P1753833033636914704
+
+`A122924(A034515(n+1))`
+-/
+
+namespace A185238.P1753833033636914704
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A122924 (A034515 (n + 1)).toNat
+
+end
+
+end A185238.P1753833033636914704
 
 /-!
 # A185240: Numbers k such that (35^k + 1)/36 is prime.
@@ -4343,21 +4361,6 @@ end
 
 end A185245.P8806130269156186181
 
-/-! ## A185245.P7871829763176625047
-
-`A209859(A034487(n+1))`
--/
-
-namespace A185245.P7871829763176625047
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A209859 (A034487 (n + 1)).toNat
-
-end
-
-end A185245.P7871829763176625047
-
 /-! ## A185245.P8642692107517645102
 
 `A302930(A161618(n+1))`
@@ -4373,41 +4376,41 @@ end
 
 end A185245.P8642692107517645102
 
-/-! ## A185245.P12803335775001194491
+/-! ## A185245.P7572016470518222389
 
-`A134653(A034469(n+2))`
+`A185217(A185219(A210718(A185319(n+1))))`
 -/
 
-namespace A185245.P12803335775001194491
+namespace A185245.P7572016470518222389
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A134653 (A034469 (n + 2)).toNat
+  A185217 (A185219 (A210718 (A185319 (n + 1)).toNat).toNat).toNat
 
 end
 
-end A185245.P12803335775001194491
+end A185245.P7572016470518222389
+
+/-! ## A185245.P10706548089403272910
+
+`C(2, A055916(n+3))`
+-/
+
+namespace A185245.P10706548089403272910
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Nat.choose 2 (A055916 (n + 3)).toNat
+
+end
+
+end A185245.P10706548089403272910
 
 /-!
 # A185246: Number of disconnected 4-regular simple graphs on n vertices with girth at least 6.
 
 The programs for A185246, there is no canonical definition to state claims against.
 -/
-
-/-! ## A185246.P14402108067607919219
-
-`A324661(C(A070868(n+1), 14))`
--/
-
-namespace A185246.P14402108067607919219
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A324661 (Nat.choose (A070868 (n + 1)).toNat 14)
-
-end
-
-end A185246.P14402108067607919219
 
 /-! ## A185246.P10960984739354740830
 
@@ -5667,21 +5670,6 @@ end
 
 end A185254.P10045119876618378668
 
-/-! ## A185254.P4724349373591740514
-
-`A339560(A226916(n+3)^A226916(n))`
--/
-
-namespace A185254.P4724349373591740514
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A339560 (SequenceMachineLib.roundAway ((A226916 (n + 3) : ℚ) ^ (A226916 n : ℤ))).toNat
-
-end
-
-end A185254.P4724349373591740514
-
 /-!
 # A185255: Number of disconnected 5-regular simple graphs on 2n vertices with girth at least 5.
 
@@ -6410,27 +6398,6 @@ end
 
 end A185263.P7912606383269658219
 
-/-! ## A185263.P1753312720364707917
-
-`A046854(eq[A000122(n), A379679(n+5)])`
--/
-
-namespace A185263.P1753312720364707917
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000122 n
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A379679 (n + 5)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A046854 (SequenceMachineLib.nth (fun j => f1 j = f2 j) n)
-
-end
-
-end A185263.P1753312720364707917
-
 /-!
 # A185264: Number of disconnected 6-regular simple graphs on n vertices with girth at least 4.
 
@@ -7072,6 +7039,32 @@ namespace A185269
 /-- `p?[A258746(2*A054429(n+2))]` -/
 def P8057439018085094385.Spec : Prop :=
   ∀ n, P8057439018085094385.a n = A185269 (n + 1)
+
+end A185269
+
+/-! ## A185269.P3776754951115508611
+
+`filter[A165199(2*n+1), A171387(#)]`
+-/
+
+namespace A185269.P3776754951115508611
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A165199 (2 * n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => A171387 (f1 j).toNat = 1) n)
+
+end
+
+end A185269.P3776754951115508611
+
+namespace A185269
+
+/-- `filter[A165199(2*n+1), A171387(#)]` -/
+def P3776754951115508611.Spec : Prop :=
+  ∀ n, P3776754951115508611.a n = A185269 (n + 1)
 
 end A185269
 
@@ -8409,27 +8402,6 @@ end
 end A185284.P8147521179569450375
 
 /-!
-# A185285: Triangle T(n,k), read by rows, given by (0, 2, 3, 4, 6, 6, 9, 8, 12, 10, 15, ...) DELTA (1, 0, 1, 0, 1, 0, 1, 0, 1, 0, ...) where DELTA is the operator defined in A084938.
-
-The programs for A185285, there is no canonical definition to state claims against.
--/
-
-/-! ## A185285.P16527993758554790109
-
-`A077011(n+1)%A193902(A086645(n))`
--/
-
-namespace A185285.P16527993758554790109
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A077011 (n + 1)) (A193902 (A086645 n).toNat)
-
-end
-
-end A185285.P16527993758554790109
-
-/-!
 # A185286: Triangle T(n,k) is the number of nonnegative walks of n steps with step sizes 1 and 2, starting at 0 and ending at k.
 
 The programs for A185286, there is no canonical definition to state claims against.
@@ -8569,21 +8541,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A185287.P7447238477638464550
-
-/-! ## A185287.P15091620921657164553
-
-`A167763(n)+A000007(A383351(3*n+4))`
--/
-
-namespace A185287.P15091620921657164553
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A167763 n + A000007 (A383351 (3 * n + 4)).toNat
-
-end
-
-end A185287.P15091620921657164553
 
 /-! ## A185287.P5961100430492684879
 
@@ -9245,6 +9202,29 @@ namespace A185297
 /-- `A008472(A362641(n+2))` -/
 def P9134796558481283339.Spec : Prop :=
   ∀ n, P9134796558481283339.a n = A185297 (n + 2)
+
+end A185297
+
+/-! ## A185297.P640996922781107804
+
+`A350883(2*(n+2))`
+-/
+
+namespace A185297.P640996922781107804
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A350883 (2 * (n + 2))
+
+end
+
+end A185297.P640996922781107804
+
+namespace A185297
+
+/-- `A350883(2*(n+2))` -/
+def P640996922781107804.Spec : Prop :=
+  ∀ n, P640996922781107804.a n = A185297 (n + 2)
 
 end A185297
 

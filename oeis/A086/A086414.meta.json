@@ -1,5 +1,5 @@
 {
-  "description": "Minimal exponent in prime factorization of 3-smooth numbers.",
+  "description": "Minimum exponent in prime factorization of 3-smooth numbers.",
   "id": "A086414",
   "mentions": [
     "A003586",

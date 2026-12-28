@@ -1,5 +1,5 @@
 {
-  "description": "Minimal permanent of an n X n symmetric Toeplitz matrix using the integers 1 to n.",
+  "description": "Minimum permanent of an n X n symmetric Toeplitz matrix using the integers 1 to n.",
   "id": "A351019",
   "mentions": [
     "A204235",

@@ -2,6 +2,7 @@
   "description": "a(n+1) = m + Sum_{j=0..n} (a(j)*a(n-j) + k) for n>=1, with a(0)=1, a(1)=5, k=1 and m=1.",
   "id": "A176648",
   "mentions": [
+    "A176604",
     "A176612",
     "A176645"
   ],

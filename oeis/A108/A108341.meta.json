@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that 997*n - 1009 is prime.",
+  "description": "Numbers k such that 997*k - 1009 is prime.",
   "id": "A108341",
   "mentions": [
     "A101086"

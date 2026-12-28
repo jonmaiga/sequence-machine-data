@@ -1,0 +1,19 @@
+{
+  "description": "Number of ordered pairs of topologies on {1..n} whose interior operators commute.",
+  "id": "A399775",
+  "mentions": [
+    "A000798",
+    "A001035",
+    "A354458",
+    "A399085"
+  ],
+  "tags": [
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 6,
+    "source": "oeis-entry"
+  }
+}

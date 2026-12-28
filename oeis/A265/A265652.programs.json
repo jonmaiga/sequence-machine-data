@@ -5,7 +5,7 @@
       "a": "Franklin T. Adams-Watters",
       "d": "2026-10-25",
       "ix": "A000203(row(n)+1)+A000203(col(n)+1)-A000203(gcd(row(n)+1, col(n)+1))",
-      "mt": 7875,
+      "mt": 10000,
       "px": [
         "n",
         "row",

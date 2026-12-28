@@ -11,23 +11,24 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
+import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
-import Seq.B000.C018
+import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C025
+import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C032
 import Seq.B000.C037
 import Seq.B000.C038
-import Seq.B000.C040
+import Seq.B000.C041
 import Seq.B000.C043
 import Seq.B000.C045
 import Seq.B000.C046
@@ -35,6 +36,7 @@ import Seq.B000.C048
 import Seq.B000.C050
 import Seq.B000.C051
 import Seq.B000.C052
+import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -42,7 +44,7 @@ import Seq.B001.C004
 import Seq.B001.C006
 import Seq.B001.C008
 import Seq.B001.C009
-import Seq.B001.C014
+import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -812,6 +814,21 @@ end A394112
 The programs for A394113, there is no canonical definition to state claims against.
 -/
 
+/-! ## A394113.P17706338012282207479
+
+`A320052(A293317(n))`
+-/
+
+namespace A394113.P17706338012282207479
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A320052 (A293317 n).toNat
+
+end
+
+end A394113.P17706338012282207479
+
 /-! ## A394113.P14518690336740529447
 
 `A117448(Δ[A047009(n)])`
@@ -829,24 +846,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A394113.P14518690336740529447
-
-/-! ## A394113.P3790907747346181461
-
-`Δ[A109497(A000254(n)+6)]`
--/
-
-namespace A394113.P3790907747346181461
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A109497 (A000254 n + 6).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A394113.P3790907747346181461
 
 /-!
 # A394114: G.f. A(x) satisfies A(x)^8-3*A(x)^7+(7x+3)*A(x)^6-(14x+1)*A(x)^5+(13x^2+8x)*A(x)^4-(14x^2+x)*A(x)^3+(7x^3+3x^2)*A(x)^2-3x^3*A(x)+x^4=0.
@@ -914,20 +913,20 @@ end
 
 end A394115.P17744082617436650711
 
-/-! ## A394115.P12083481472816659894
+/-! ## A394115.P2330959023074404061
 
-`A191989(A390853(n))`
+`A033182(A151163(n+1))`
 -/
 
-namespace A394115.P12083481472816659894
+namespace A394115.P2330959023074404061
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A191989 (A390853 n).toNat
+  A033182 (A151163 (n + 1)).toNat
 
 end
 
-end A394115.P12083481472816659894
+end A394115.P2330959023074404061
 
 /-!
 # A394116: G.f. A(x) satisfies A(x)^5-(2x+3)*A(x)^4+(7x+1)*A(x)^3-(4x^2+3x)*A(x)^2+3x^2*A(x)-x^3=0.
@@ -985,6 +984,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A394117.P228107969312298641
+
+/-! ## A394117.P6581535355261141326
+
+`A283827(n²+n+1)`
+-/
+
+namespace A394117.P6581535355261141326
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A283827 (n ^ 2 + (n + 1))
+
+end
+
+end A394117.P6581535355261141326
 
 /-!
 # A394118: G.f. A(x) satisfies A(x)^5-2*A(x)^4+(4x+1)*A(x)^3-5x*A(x)^2+(2x^2+x)*A(x)-x^2=0.
@@ -1211,21 +1225,6 @@ end
 
 end A394124.P12427726763521375219
 
-/-! ## A394124.P7862608621744649313
-
-`A394118(n)-A350847(A087712(n+1))`
--/
-
-namespace A394124.P7862608621744649313
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A394118 n - A350847 (A087712 (n + 1)).toNat
-
-end
-
-end A394124.P7862608621744649313
-
 /-! ## A394124.P14007067314920883614
 
 `A394118(n)-A010054(A132606(n+3))`
@@ -1247,21 +1246,6 @@ end A394124.P14007067314920883614
 The programs for A394125, there is no canonical definition to state claims against.
 -/
 
-/-! ## A394125.P9224674960928682201
-
-`A351596(A176856(n))`
--/
-
-namespace A394125.P9224674960928682201
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A351596 (A176856 n).toNat
-
-end
-
-end A394125.P9224674960928682201
-
 /-! ## A394125.P18353427324747340784
 
 `A059253(A121545(n)²)`
@@ -1276,6 +1260,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A394125.P18353427324747340784
+
+/-! ## A394125.P11246145520411647662
+
+`A193470(A116893(n+1))`
+-/
+
+namespace A394125.P11246145520411647662
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A193470 (A116893 (n + 1)).toNat
+
+end
+
+end A394125.P11246145520411647662
 
 /-!
 # A394126: G.f. A(x) satisfies A(x)^6-3*A(x)^5+(x+3)*A(x)^4-(4x+1)*A(x)^3+4x*A(x)^2-x*A(x)+x^2=0.
@@ -1384,21 +1383,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A394128.P8041464564794531301
-
-/-! ## A394128.P10061932464233401114
-
-`A394118(n)+A350847(A087712(n+1))`
--/
-
-namespace A394128.P10061932464233401114
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A394118 n + A350847 (A087712 (n + 1)).toNat
-
-end
-
-end A394128.P10061932464233401114
 
 /-!
 # A394129: G.f. A(x) satisfies A(x)^5-A(x)^4+(1-3x)*A(x)^3+x*A(x)^2+(2x^2-x)*A(x)+x^3=0.
@@ -1510,21 +1494,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A394131.P11685188021853489639
-
-/-! ## A394131.P12993202552939543609
-
-`A394141(n)+A341024(A100302(n))`
--/
-
-namespace A394131.P12993202552939543609
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A394141 n + A341024 ((A100302 n).toNat + 84)
-
-end
-
-end A394131.P12993202552939543609
 
 /-!
 # A394132: G.f. A(x) satisfies A(x)^5+(x-2)*A(x)^4+(1-x)*A(x)^3+x*A(x)^2-x*A(x)+x^2=0.
@@ -1829,21 +1798,6 @@ end
 
 end A394139.P2052058974285034594
 
-/-! ## A394139.P4465974312939050066
-
-`A316433(A335628(n)+A271513(n))`
--/
-
-namespace A394139.P4465974312939050066
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A316433 (A335628 n + A271513 n).toNat
-
-end
-
-end A394139.P4465974312939050066
-
 /-!
 # A394140: G.f. A(x) satisfies (x+1)*A(x)^5-x*A(x)^4-(2x^2+x)*A(x)^3+(2x^3+3x^2)*A(x)^2-3x^3*A(x)+x^4=0.
 
@@ -2026,6 +1980,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A394144.P3049999843783090975
+
+/-! ## A394144.P11677245611090044663
+
+`eq[2*n+1, A324106(2*n+1)]`
+-/
+
+namespace A394144.P11677245611090044663
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  2 * n + 1
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A324106 (2 * n + 1)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n
+
+end
+
+end A394144.P11677245611090044663
 
 /-!
 # A394145: G.f. A(x) satisfies A(x)^4-2*A(x)^3+x*A(x)^2+x*A(x)-x^2=0.
@@ -2579,21 +2554,6 @@ end
 
 end A394160.P3897272420926098211
 
-/-! ## A394160.P11098118660216555273
-
-`A191921(A375565(n))`
--/
-
-namespace A394160.P11098118660216555273
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A191921 (A375565 n).toNat
-
-end
-
-end A394160.P11098118660216555273
-
 /-!
 # A394161: G.f. A(x) satisfies A(x)^5-3x*A(x)^3+2x^2*A(x)^2+x^2*A(x)-x^3=0.
 
@@ -2690,21 +2650,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A394163.P1565624101868534757
-
-/-! ## A394163.P10115030916354625384
-
-`A130942(A165032(n)+A036774(n))`
--/
-
-namespace A394163.P10115030916354625384
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A130942 (A165032 n + A036774 n).toNat
-
-end
-
-end A394163.P10115030916354625384
 
 /-!
 # A394165: Number of binary words x of length n such that for every prefix of length k, the product of j+1 over all positions j where x_j=1 is at most 2^k.
@@ -3086,21 +3031,6 @@ end
 
 end A394180.P17599345822489716109
 
-/-! ## A394180.P651647787000007082
-
-`A357862(A073431(n))`
--/
-
-namespace A394180.P651647787000007082
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A357862 (A073431 n).toNat
-
-end
-
-end A394180.P651647787000007082
-
 /-! ## A394180.P673880129484935083
 
 `A279367(A192805(n))`
@@ -3115,6 +3045,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A394180.P673880129484935083
+
+/-! ## A394180.P12402996835897828236
+
+`A368887(A122889(n))`
+-/
+
+namespace A394180.P12402996835897828236
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A368887 (A122889 n).toNat
+
+end
+
+end A394180.P12402996835897828236
 
 /-!
 # A394182: Odd k such that there are exactly 2 bases 1 <= b <= k-1 in which k is an Euler-Jacobi pseudoprime.
@@ -3166,28 +3111,6 @@ end
 
 end A394182.P18415843082820933799
 
-/-! ## A394182.P7165249526716769057
-
-`∩[A351290(n+1), A394177(n+1)]`
--/
-
-namespace A394182.P7165249526716769057
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A351290 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A394177 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A394182.P7165249526716769057
-
 /-! ## A394182.P16349849551852377043
 
 `A394177(A077168(n)+A037808(n+4))`
@@ -3203,16 +3126,16 @@ end
 
 end A394182.P16349849551852377043
 
-/-! ## A394182.P11125941711656997857
+/-! ## A394182.P4195711519881488295
 
-`∩[A335469(n+1), A394177(n+1)]`
+`∩[A171524(n+1), A394177(n+1)]`
 -/
 
-namespace A394182.P11125941711656997857
+namespace A394182.P4195711519881488295
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A335469 (n + 1)
+  A171524 (n + 1)
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A394177 (n + 1)
@@ -3223,7 +3146,29 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A394182.P11125941711656997857
+end A394182.P4195711519881488295
+
+/-! ## A394182.P2424097423228590745
+
+`∩[A322547(n+1), A394177(n+1)]`
+-/
+
+namespace A394182.P2424097423228590745
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A322547 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A394177 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A394182.P2424097423228590745
 
 /-!
 # A394184: Number of primitive tessellations of paths of length n in the square lattice, reduced for symmetry (with rotations, reflections, and translations not counted as distinct).
@@ -3249,7 +3194,7 @@ end A394184.P7807933196343926219
 /-!
 # A394185: a(n) = n^3/6 + 3*n^2 + 41*n/6 + 3.
 
-The programs for A394185, the canonical program `A394185.P5619514107203186845` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A394185 has offset 0).
+The programs for A394185, the canonical program `A394185.P5619514107203186845` is in `Seq.B000.C053`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A394185 has offset 0).
 
 The definition of A394185 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A394185.anchor (n : ℕ) : (A394185 n : ℚ) = (n ^ 3 : ℚ) / 6 + (3 * n ^ 2 : ℚ) + (41 * n : ℚ) / 6 + 3` in `Proof.A394.A394185`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -3258,7 +3203,7 @@ The definition of A394185 is `verified`: an anchor theorem with a hand-written p
 
 `n^3/6+3*n²+41*n/6+3`
 
-The canonical program, it is in `Seq.B000.C052`.
+The canonical program, it is in `Seq.B000.C053`.
 -/
 
 namespace A394185
@@ -3486,7 +3431,7 @@ end A394185
 /-!
 # A394186: a(n) = Sum_{k=0..n} binomial(n+k,2*k) * (binomial(n+2*k,k) - binomial(n+2*k,k-1)).
 
-The programs for A394186, the canonical program `A394186.P3706441358124203491` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A394186 has offset 0).
+The programs for A394186, the canonical program `A394186.P3706441358124203491` is in `Seq.B001.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A394186 has offset 0).
 
 The definition of A394186 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3522,7 +3467,7 @@ end A394186
 
 `A071945(C(2*n+1, 2)+n)`
 
-The canonical program, it is in `Seq.B001.C014`.
+The canonical program, it is in `Seq.B001.C015`.
 -/
 
 namespace A394186
@@ -3680,21 +3625,6 @@ end
 
 end A394188.P16016692877999792659
 
-/-! ## A394188.P6769118214046084681
-
-`A318287(A319975(n+2))`
--/
-
-namespace A394188.P6769118214046084681
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A318287 (A319975 (n + 2)).toNat
-
-end
-
-end A394188.P6769118214046084681
-
 /-! ## A394188.P3475511753587438572
 
 `A007690(n)%A220913(n)+1`
@@ -3797,7 +3727,7 @@ end A394189.P12894380939913683890
 /-!
 # A394192: a(n) = n^3 - n^2 + 5*n + 2.
 
-The programs for A394192, the canonical program `A394192.P9267180659231015820` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A394192 has offset 0).
+The programs for A394192, the canonical program `A394192.P9267180659231015820` is in `Seq.B000.C053`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A394192 has offset 0).
 
 The definition of A394192 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `n^3-n²+5*n+2` (program `A394192.P9267180659231015820`, by `A394192.P9267180659231015820.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -3833,7 +3763,7 @@ end A394192
 
 `n^3-n²+5*n+2`
 
-The canonical program, it is in `Seq.B000.C052`.
+The canonical program, it is in `Seq.B000.C053`.
 -/
 
 namespace A394192

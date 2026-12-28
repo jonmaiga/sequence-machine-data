@@ -2,7 +2,9 @@
   "description": "Decimal expansion of log(2)/4 - Pi/24.",
   "id": "A393089",
   "mentions": [
-    "A054777"
+    "A054777",
+    "A100046",
+    "A292828"
   ],
   "tags": [
     "cons",

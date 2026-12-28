@@ -1,0 +1,21 @@
+{
+  "description": "a(n) is the least k such that a number has maximum order modulo n^m, m >= k if and only if it has maximum order modulo n^k.",
+  "id": "A403503",
+  "mentions": [
+    "A002322",
+    "A057775",
+    "A111725",
+    "A403520",
+    "A403529"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 87,
+    "source": "oeis-bfile"
+  }
+}

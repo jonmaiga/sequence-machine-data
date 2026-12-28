@@ -1,9 +1,14 @@
 {
   "description": "Decimal expansion of e^Pi + Pi^e.",
   "id": "A019314",
-  "mentions": [],
+  "mentions": [
+    "A039661",
+    "A059850",
+    "A114594"
+  ],
   "tags": [
     "cons",
+    "formulas",
     "nonn"
   ],
   "terms": {

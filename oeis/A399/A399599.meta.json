@@ -1,0 +1,21 @@
+{
+  "description": "a(1) = 1, a(n) is the smallest number k of the form p_i^m * rad(k) such that A008479(k) = binomial(i+m, m) corresponding to prime power prime(i)^m = A000961(n), where p_i is the i-th smallest distinct prime factor of k.",
+  "id": "A399599",
+  "mentions": [
+    "A000961",
+    "A007947",
+    "A008479",
+    "A369609",
+    "A399598",
+    "A399600"
+  ],
+  "tags": [
+    "easy",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 25,
+    "source": "oeis-bfile"
+  }
+}

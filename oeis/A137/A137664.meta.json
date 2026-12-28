@@ -2,6 +2,7 @@
   "description": "a(n) = (p+1)^p - 1 where p = prime(n).",
   "id": "A137664",
   "mentions": [
+    "A104127",
     "A128356",
     "A128357",
     "A128452",

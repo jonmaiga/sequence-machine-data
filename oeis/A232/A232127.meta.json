@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of digits that can be appended to prime(n) preserving primality at each step.",
+  "description": "Maximum number of digits that can be appended to prime(n) preserving primality at each step.",
   "id": "A232127",
   "mentions": [
     "A000040",

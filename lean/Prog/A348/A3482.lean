@@ -24,21 +24,19 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
+import Seq.B000.C028
+import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C033
-import Seq.B000.C034
 import Seq.B000.C035
-import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
-import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
@@ -794,21 +792,6 @@ end
 
 end A348211.P6822438302812740009
 
-/-! ## A348211.P12824172273028327
-
-`or(A129276(A195892(n+1)), A197648(n+1))`
--/
-
-namespace A348211.P12824172273028327
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (A129276 (A195892 (n + 1)).toNat) (A197648 (n + 1))
-
-end
-
-end A348211.P12824172273028327
-
 /-! ## A348211.P10250841998025914394
 
 `or(A197648(n+1), A242887(A295582(n+3)))`
@@ -838,6 +821,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A348211.P6193142068835551257
+
+/-! ## A348211.P17743943248652504715
+
+`A071483(A022179(n))`
+-/
+
+namespace A348211.P17743943248652504715
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A071483 (A022179 n).toNat
+
+end
+
+end A348211.P17743943248652504715
 
 /-!
 # A348212: Number of transversals in a cyclic diagonal Latin square of order 2n+1.
@@ -1080,6 +1078,21 @@ end
 
 end A348215.P14034452291208494219
 
+/-! ## A348215.P16351024410090666458
+
+`A348158(n+1)%A090106(n+1)`
+-/
+
+namespace A348215.P16351024410090666458
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A348158 (n + 1)) (A090106 (n + 1))
+
+end
+
+end A348215.P16351024410090666458
+
 /-! ## A348215.P4944034891262673543
 
 `A090330(A096134(n+1))`
@@ -1109,6 +1122,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A348215.P2187164779317653430
+
+/-! ## A348215.P13739460877762565749
+
+`A076649(A174500(n+1))`
+-/
+
+namespace A348215.P13739460877762565749
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A076649 (A174500 (n + 1)).toNat
+
+end
+
+end A348215.P13739460877762565749
 
 /-!
 # A348217: a(1) = 2; for n > 1, let d be the largest divisor of n appearing in all previous terms and k the largest value such that a(k) = d, then a(n) = n - k.
@@ -1488,27 +1516,6 @@ def P3892892710632622023.Spec : Prop :=
   ∀ n, P3892892710632622023.a n = A348219 (n + 1)
 
 end A348219
-
-/-!
-# A348221: Denominators of coefficients for numerical integration of certain differential systems (Array A(i,k) read by ascending antidiagonals).
-
-The programs for A348221, there is no canonical definition to state claims against.
--/
-
-/-! ## A348221.P14777931399645286211
-
-`A331778(A159936(n+1)%A331758(2*n+1))`
--/
-
-namespace A348221.P14777931399645286211
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A331778 (Int.tmod (A159936 (n + 1)) (A331758 (2 * n + 1))).toNat
-
-end
-
-end A348221.P14777931399645286211
 
 /-!
 # A348222: Number of uniquely-3-colorable graphs on n vertices.
@@ -8414,6 +8421,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A348287.P17594596158255199455
+
+/-! ## A348287.P14029672077853773177
+
+`A336956(n)-A108782(n)`
+-/
+
+namespace A348287.P14029672077853773177
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A336956 n - A108782 n
+
+end
+
+end A348287.P14029672077853773177
 
 /-!
 # A348289: a(n) = Sum_{k=0..floor(n/8)} binomial(n-4*k,4*k).

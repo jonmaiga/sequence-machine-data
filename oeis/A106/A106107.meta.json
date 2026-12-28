@@ -1,7 +1,12 @@
 {
-  "description": "Primes with minimal digit = 7.",
+  "description": "Primes with minimum digit = 7.",
   "id": "A106107",
-  "mentions": [],
+  "mentions": [
+    "A020472",
+    "A106101",
+    "A106110",
+    "A257668"
+  ],
   "tags": [
     "base",
     "nonn"

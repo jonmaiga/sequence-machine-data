@@ -1,0 +1,19 @@
+{
+  "description": "Decimal expansion of the Gauss compound of the geometric mean and the quasi-arithmetic mean with generator log(x*log(x)), evaluated at 2 and 3.",
+  "id": "A402539",
+  "mentions": [
+    "A010464",
+    "A068521",
+    "A074958"
+  ],
+  "tags": [
+    "cons",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 100,
+    "source": "oeis-entry"
+  }
+}

@@ -28,16 +28,13 @@ import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
-import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
-import Seq.B000.C035
 import Seq.B000.C036
-import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C041
@@ -103,16 +100,15 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
+import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
-import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
@@ -154,32 +150,11 @@ end
 end A188000.P14959360706014274050
 
 /-!
-# A188001: Number of nondecreasing arrangements of n numbers x(i) in -(n+6)..(n+6) with the sum of sign(x(i))*x(i)^2 zero.
-
-The programs for A188001, there is no canonical definition to state claims against.
--/
-
-/-! ## A188001.P6130549031071678175
-
-`A344292(A125691(n+1))`
--/
-
-namespace A188001.P6130549031071678175
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A344292 (A125691 (n + 1)).toNat
-
-end
-
-end A188001.P6130549031071678175
-
-/-!
 # A188003: Number of nondecreasing arrangements of 3 numbers x(i) in -(n+1)..(n+1) with the sum of sign(x(i))*x(i)^2 zero.
 
 The programs for A188003, the canonical program `A188003.P15185431841001096043` is in `Seq.B009.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188003 has offset 1).
 
-The definition of A188003 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 200 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A188003 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1241 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A188003.P15038034181700663460
@@ -202,29 +177,6 @@ namespace A188003
 /-- `ceil(A349538(2+n)/4)` -/
 def P15038034181700663460.Spec : Prop :=
   ∀ n, P15038034181700663460.a n = A188003 (n + 1)
-
-end A188003
-
-/-! ## A188003.P1056568414215377180
-
-`ceil(A211432(n+2)/8)`
--/
-
-namespace A188003.P1056568414215377180
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈(A211432 (n + 2) : ℚ) / 8⌉
-
-end
-
-end A188003.P1056568414215377180
-
-namespace A188003
-
-/-- `ceil(A211432(n+2)/8)` -/
-def P1056568414215377180.Spec : Prop :=
-  ∀ n, P1056568414215377180.a n = A188003 (n + 1)
 
 end A188003
 
@@ -371,6 +323,29 @@ namespace A188003
 /-- `∑[A256452(A004273(n)+5)]` -/
 def P5566153374303100939.Spec : Prop :=
   ∀ n, P5566153374303100939.a n = A188003 (n + 1)
+
+end A188003
+
+/-! ## A188003.P1056568414215377180
+
+`ceil(A211432(n+2)/8)`
+-/
+
+namespace A188003.P1056568414215377180
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ⌈(A211432 (n + 2) : ℚ) / 8⌉
+
+end
+
+end A188003.P1056568414215377180
+
+namespace A188003
+
+/-- `ceil(A211432(n+2)/8)` -/
+def P1056568414215377180.Spec : Prop :=
+  ∀ n, P1056568414215377180.a n = A188003 (n + 1)
 
 end A188003
 
@@ -543,7 +518,7 @@ end A188008.P70858497987412573
 /-!
 # A188009: a(n) = [nr] - [nr-kr] - [kr], where r=(1+sqrt(5))/2, k=2, [ ]=floor.
 
-The programs for A188009, the canonical program `A188009.P134641851213232026` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188009 has offset 1).
+The programs for A188009, the canonical program `A188009.P134641851213232026` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188009 has offset 1).
 
 The definition of A188009 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -938,7 +913,7 @@ end A188009
 
 `A096270(n-A078588(n))`
 
-The canonical program, it is in `Seq.B001.C008`.
+The canonical program, it is in `Seq.B001.C009`.
 -/
 
 namespace A188009
@@ -4659,7 +4634,7 @@ end A188016
 /-!
 # A188017: [nr]-[nr-kr]-[kr], where r=(1+sqrt(5))/2, k=6, [ ]=floor.
 
-The programs for A188017, the canonical program `A188017.P1836281172235948211` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188017 has offset 1).
+The programs for A188017, the canonical program `A188017.P1836281172235948211` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188017 has offset 1).
 
 The definition of A188017 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 5000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -4843,7 +4818,7 @@ end A188017
 
 `char[Δ[6*A060144(n)]+n]`
 
-The canonical program, it is in `Seq.B001.C008`.
+The canonical program, it is in `Seq.B001.C009`.
 -/
 
 namespace A188017
@@ -8239,6 +8214,29 @@ def P168832151254769888.Spec : Prop :=
 
 end A188026
 
+/-! ## A188026.P10359833374051310821
+
+`A134862(A026351(n))`
+-/
+
+namespace A188026.P10359833374051310821
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A134862 (A026351 n).toNat
+
+end
+
+end A188026.P10359833374051310821
+
+namespace A188026
+
+/-- `A134862(A026351(n))` -/
+def P10359833374051310821.Spec : Prop :=
+  ∀ n, P10359833374051310821.a n = A188026 (n + 1)
+
+end A188026
+
 /-! ## A188026.P9340877546042635535
 
 `A188438(comp[floor(ϕ*(n+1))]+1)`
@@ -8574,29 +8572,6 @@ namespace A188026
 /-- `A000201(A188471(n+1))` -/
 def P14894270326075636837.Spec : Prop :=
   ∀ n, P14894270326075636837.a n = A188026 (n + 1)
-
-end A188026
-
-/-! ## A188026.P14487347538194524348
-
-`A026355(A001950(A001950(A026351(n))))`
--/
-
-namespace A188026.P14487347538194524348
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A026355 (A001950 (A001950 (A026351 n).toNat).toNat).toNat
-
-end
-
-end A188026.P14487347538194524348
-
-namespace A188026
-
-/-- `A026355(A001950(A001950(A026351(n))))` -/
-def P14487347538194524348.Spec : Prop :=
-  ∀ n, P14487347538194524348.a n = A188026 (n + 1)
 
 end A188026
 
@@ -13645,7 +13620,7 @@ end A188039
 /-!
 # A188040: Positions of 1 in A188038; complement of A188039.
 
-The programs for A188040, the canonical program `A188040.P2755953208103886192` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188040 has offset 1).
+The programs for A188040, the canonical program `A188040.P2755953208103886192` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188040 has offset 1).
 
 The definition of A188040 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -14074,7 +14049,7 @@ end A188040
 
 `A003152(n+1)-A049472(A049472(n+1))`
 
-The canonical program, it is in `Seq.B001.C008`.
+The canonical program, it is in `Seq.B001.C009`.
 -/
 
 namespace A188040
@@ -14190,7 +14165,7 @@ end A188040
 /-!
 # A188041: a(n) = [n*r]-[k*r]-[n*r-k*r], where r=sqrt(2), k=3, [ ]=floor.
 
-The programs for A188041, the canonical program `A188041.P15409242099086241299` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188041 has offset 1).
+The programs for A188041, the canonical program `A188041.P15409242099086241299` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188041 has offset 1).
 
 The definition of A188041 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -14570,7 +14545,7 @@ end A188041
 
 `A188037(n+1-2*A188037(n+1))`
 
-The canonical program, it is in `Seq.B001.C008`.
+The canonical program, it is in `Seq.B001.C009`.
 -/
 
 namespace A188041
@@ -15141,26 +15116,26 @@ def P13974433662034023195.Spec : Prop :=
 
 end A188043
 
-/-! ## A188043.P13765518586569481337
+/-! ## A188043.P9846259444022127037
 
-`A080754(A003152(n+1)+1)`
+`A080754(A083088(n+1))`
 -/
 
-namespace A188043.P13765518586569481337
+namespace A188043.P9846259444022127037
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A080754 (A003152 (n + 1) + 1).toNat
+  A080754 (A083088 (n + 1)).toNat
 
 end
 
-end A188043.P13765518586569481337
+end A188043.P9846259444022127037
 
 namespace A188043
 
-/-- `A080754(A003152(n+1)+1)` -/
-def P13765518586569481337.Spec : Prop :=
-  ∀ n, P13765518586569481337.a n = A188043 (n + 1)
+/-- `A080754(A083088(n+1))` -/
+def P9846259444022127037.Spec : Prop :=
+  ∀ n, P9846259444022127037.a n = A188043 (n + 1)
 
 end A188043
 
@@ -16181,7 +16156,7 @@ end A188045
 /-!
 # A188046: Positions of 1 in A188044; complement of A188045.
 
-The programs for A188046, the canonical program `A188046.P2805480995859068982` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188046 has offset 1).
+The programs for A188046, the canonical program `A188046.P2805480995859068982` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188046 has offset 1).
 
 The definition of A188046 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -16217,7 +16192,7 @@ end A188046
 
 `∪[A003152(n+1), A285078(n+1)+2]`
 
-The canonical program, it is in `Seq.B001.C008`.
+The canonical program, it is in `Seq.B001.C009`.
 -/
 
 namespace A188046
@@ -16946,7 +16921,7 @@ end A188048
 /-!
 # A188050: a(n) = A016755(n) - A001845(n).
 
-The programs for A188050, the canonical program `A188050.P2437867071037647755` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188050 has offset 0).
+The programs for A188050, the canonical program `A188050.P2437867071037647755` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188050 has offset 0).
 
 The definition of A188050 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -17009,7 +16984,7 @@ end A188050
 
 `A016755(n)-A001845(n)`
 
-The canonical program, it is in `Seq.B001.C008`.
+The canonical program, it is in `Seq.B001.C009`.
 -/
 
 namespace A188050
@@ -17840,6 +17815,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A188057.P879146120698398
+
+/-! ## A188057.P11687807483005203253
+
+`A124196(A093679(n+1))`
+-/
+
+namespace A188057.P11687807483005203253
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A124196 (A093679 (n + 1)).toNat
+
+end
+
+end A188057.P11687807483005203253
 
 /-!
 # A188059: Numbers k with the property that k, k+1 and 2*k+1 are all semiprimes.
@@ -19412,7 +19402,7 @@ end A188067
 /-!
 # A188068: a(n) = [n*r]-[k*r]-[n*r-k*r], where r=sqrt(3), k=1, [ ]=floor.
 
-The programs for A188068, the canonical program `A188068.P12204074435986584008` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188068 has offset 1).
+The programs for A188068, the canonical program `A188068.P12204074435986584008` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188068 has offset 1).
 
 The definition of A188068 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -19421,7 +19411,7 @@ The definition of A188068 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A007538(n+1)-2`
 
-The canonical program, it is in `Seq.B001.C008`.
+The canonical program, it is in `Seq.B001.C009`.
 -/
 
 namespace A188068
@@ -19910,7 +19900,7 @@ end A188068
 /-!
 # A188069: Positions of 0 in A188068; complement of A188070.
 
-The programs for A188069, the canonical program `A188069.P9280577057709919834` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188069 has offset 1).
+The programs for A188069, the canonical program `A188069.P9280577057709919834` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188069 has offset 1).
 
 The definition of A188069 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -20197,7 +20187,7 @@ end A188069
 
 `A198081(n)+A004277(n)`
 
-The canonical program, it is in `Seq.B001.C008`.
+The canonical program, it is in `Seq.B001.C009`.
 -/
 
 namespace A188069
@@ -20900,6 +20890,33 @@ theorem P17843349248502599796.correct : P17843349248502599796.Spec := by
 
 end A188071
 
+/-! ## A188071.P10581849357214588998
+
+`char[A276883(n+2)]`
+-/
+
+namespace A188071.P10581849357214588998
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A276883 (n + 2)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  if ∃ j, f1 j = (n : ℤ) then 1 else 0
+
+end
+
+end A188071.P10581849357214588998
+
+namespace A188071
+
+/-- `char[A276883(n+2)]` -/
+def P10581849357214588998.Spec : Prop :=
+  ∀ n, (P10581849357214588998.a n : ℤ) = A188071 (n + 1)
+
+end A188071
+
 /-! ## A188071.P9115793915113701051
 
 `Δ[fp[A188073(n+1)]]`
@@ -21152,37 +21169,10 @@ def P10478334126125417828.Spec : Prop :=
 
 end A188071
 
-/-! ## A188071.P10581849357214588998
-
-`char[A276883(n+2)]`
--/
-
-namespace A188071.P10581849357214588998
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A276883 (n + 2)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  if ∃ j, f1 j = (n : ℤ) then 1 else 0
-
-end
-
-end A188071.P10581849357214588998
-
-namespace A188071
-
-/-- `char[A276883(n+2)]` -/
-def P10581849357214588998.Spec : Prop :=
-  ∀ n, (P10581849357214588998.a n : ℤ) = A188071 (n + 1)
-
-end A188071
-
 /-!
 # A188072: Positions of 0 in A188071; complement of A188073.
 
-The programs for A188072, the canonical program `A188072.P9285876619016988220` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188072 has offset 1).
+The programs for A188072, the canonical program `A188072.P9285876619016988220` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188072 has offset 1).
 
 The definition of A188072 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -21295,7 +21285,7 @@ end A188072
 
 `A172475(A052928(n))+1+n`
 
-The canonical program, it is in `Seq.B001.C008`.
+The canonical program, it is in `Seq.B001.C009`.
 -/
 
 namespace A188072
@@ -21742,6 +21732,29 @@ namespace A188073
 /-- `A009056(A188085(n+1))` -/
 def P12295895137713919570.Spec : Prop :=
   ∀ n, P12295895137713919570.a n = A188073 (n + 1)
+
+end A188073
+
+/-! ## A188073.P9812789361974933926
+
+`A020725(A276883(n+2))`
+-/
+
+namespace A188073.P9812789361974933926
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A020725 (A276883 (n + 2)).toNat
+
+end
+
+end A188073.P9812789361974933926
+
+namespace A188073
+
+/-- `A020725(A276883(n+2))` -/
+def P9812789361974933926.Spec : Prop :=
+  ∀ n, P9812789361974933926.a n = A188073 (n + 1)
 
 end A188073
 
@@ -23518,6 +23531,29 @@ def P7148710947854928739.Spec : Prop :=
 
 end A188079
 
+/-! ## A188079.P1381231931996450732
+
+`A143668(A158002(n))`
+-/
+
+namespace A188079.P1381231931996450732
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A143668 (A158002 n).toNat
+
+end
+
+end A188079.P1381231931996450732
+
+namespace A188079
+
+/-- `A143668(A158002(n))` -/
+def P1381231931996450732.Spec : Prop :=
+  ∀ n, P1381231931996450732.a n = A188079 (n + 1)
+
+end A188079
+
 /-!
 # A188080: Positions of 0 in A188079; complement of A188081.
 
@@ -24218,7 +24254,7 @@ end A188081
 /-!
 # A188082: [nr+kr]-[nr]-[kr], where r=sqrt(3), k=1, [ ]=floor.
 
-The programs for A188082, the canonical program `A188082.P12794095922554801028` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188082 has offset 1).
+The programs for A188082, the canonical program `A188082.P12794095922554801028` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188082 has offset 1).
 
 The definition of A188082 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -24438,7 +24474,7 @@ end A188082
 
 `Δ[fp[A003511(n+1)]]`
 
-The canonical program, it is in `Seq.B001.C008`.
+The canonical program, it is in `Seq.B001.C009`.
 -/
 
 namespace A188082
@@ -24550,6 +24586,29 @@ namespace A188082
 /-- `A188068(n+2)` -/
 def P12406935629253413048.Spec : Prop :=
   ∀ n, P12406935629253413048.a n = A188082 (n + 1)
+
+end A188082
+
+/-! ## A188082.P4939314565931056539
+
+`A080757(n+1)-1`
+-/
+
+namespace A188082.P4939314565931056539
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A080757 (n + 1) - 1
+
+end
+
+end A188082.P4939314565931056539
+
+namespace A188082
+
+/-- `A080757(n+1)-1` -/
+def P4939314565931056539.Spec : Prop :=
+  ∀ n, P4939314565931056539.a n = A188082 (n + 1)
 
 end A188082
 
@@ -24674,36 +24733,10 @@ def P5677592991733205965.Spec : Prop :=
 
 end A188082
 
-/-! ## A188082.P9562739484392611792
-
-`Δ[A022838(n+1)]-1`
--/
-
-namespace A188082.P9562739484392611792
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A022838 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n - 1
-
-end
-
-end A188082.P9562739484392611792
-
-namespace A188082
-
-/-- `Δ[A022838(n+1)]-1` -/
-def P9562739484392611792.Spec : Prop :=
-  ∀ n, P9562739484392611792.a n = A188082 (n + 1)
-
-end A188082
-
 /-!
 # A188083: [nr+kr]-[nr]-[kr], where r=sqrt(3), k=2, [ ]=floor.
 
-The programs for A188083, the canonical program `A188083.P8593130762785517257` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188083 has offset 1).
+The programs for A188083, the canonical program `A188083.P8593130762785517257` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188083 has offset 1).
 
 The definition of A188083 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -24768,7 +24801,7 @@ end A188083
 
 `A144612(A138466(n+1))`
 
-The canonical program, it is in `Seq.B001.C008`.
+The canonical program, it is in `Seq.B001.C009`.
 -/
 
 namespace A188083
@@ -25055,7 +25088,7 @@ end A188083
 /-!
 # A188084: Positions of 0 in A188083; complement of A188084.
 
-The programs for A188084, the canonical program `A188084.P3866804258431948867` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188084 has offset 1).
+The programs for A188084, the canonical program `A188084.P3866804258431948867` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188084 has offset 1).
 
 The definition of A188084 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -25114,7 +25147,7 @@ end A188084
 
 `A198081(∑[(n+1)%2])+n`
 
-The canonical program, it is in `Seq.B001.C008`.
+The canonical program, it is in `Seq.B001.C009`.
 -/
 
 namespace A188084
@@ -25578,7 +25611,7 @@ end A188084
 /-!
 # A188085: Positions of 1 in A188083; complement of A188084.
 
-The programs for A188085, the canonical program `A188085.P9626362073996813523` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188085 has offset 1).
+The programs for A188085, the canonical program `A188085.P9626362073996813523` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188085 has offset 1).
 
 The definition of A188085 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -25610,7 +25643,7 @@ end A188085
 
 `∑[floor(3/Δ[A195129(n)])]`
 
-The canonical program, it is in `Seq.B001.C008`.
+The canonical program, it is in `Seq.B001.C009`.
 -/
 
 namespace A188085
@@ -26000,6 +26033,29 @@ def P4744064101063138960.Spec : Prop :=
 
 end A188085
 
+/-! ## A188085.P1081933164023010969
+
+`A023443(A276883(n+2))`
+-/
+
+namespace A188085.P1081933164023010969
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A023443 (A276883 (n + 2)).toNat
+
+end
+
+end A188085.P1081933164023010969
+
+namespace A188085
+
+/-- `A023443(A276883(n+2))` -/
+def P1081933164023010969.Spec : Prop :=
+  ∀ n, P1081933164023010969.a n = A188085 (n + 1)
+
+end A188085
+
 /-! ## A188085.P17948071194118479630
 
 `filter[A054086(n+1), A188083(#)]`
@@ -26081,7 +26137,7 @@ end A188085
 /-!
 # A188086: [nr+kr]-[nr]-[kr], where r=sqrt(3), k=3, [ ]=floor.
 
-The programs for A188086, the canonical program `A188086.P10127461063612971264` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188086 has offset 1).
+The programs for A188086, the canonical program `A188086.P10127461063612971264` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188086 has offset 1).
 
 The definition of A188086 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -26173,7 +26229,7 @@ end A188086
 
 `Δ[A195120(n)-A195120(A195120(n))]`
 
-The canonical program, it is in `Seq.B001.C008`.
+The canonical program, it is in `Seq.B001.C009`.
 -/
 
 namespace A188086
@@ -26427,7 +26483,7 @@ end A188086
 /-!
 # A188087: Positions of 0 in A188086; complement of A188088.
 
-The programs for A188087, the canonical program `A188087.P8249051813491709595` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188087 has offset 1).
+The programs for A188087, the canonical program `A188087.P8249051813491709595` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188087 has offset 1).
 
 The definition of A188087 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -26492,7 +26548,7 @@ end A188087
 
 `A215781(round((n+2)/3))+n`
 
-The canonical program, it is in `Seq.B001.C008`.
+The canonical program, it is in `Seq.B001.C009`.
 -/
 
 namespace A188087
@@ -26879,26 +26935,26 @@ def P6346030903562842725.Spec : Prop :=
 
 end A188088
 
-/-! ## A188088.P14720245299244227833
+/-! ## A188088.P16342565114462573319
 
-`A003511(A054406(n+1)+A003511(n+1))`
+`A003511(A276880(n+2)-1)`
 -/
 
-namespace A188088.P14720245299244227833
+namespace A188088.P16342565114462573319
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003511 (A054406 (n + 1) + A003511 (n + 1)).toNat
+  A003511 (A276880 (n + 2) - 1).toNat
 
 end
 
-end A188088.P14720245299244227833
+end A188088.P16342565114462573319
 
 namespace A188088
 
-/-- `A003511(A054406(n+1)+A003511(n+1))` -/
-def P14720245299244227833.Spec : Prop :=
-  ∀ n, P14720245299244227833.a n = A188088 (n + 1)
+/-- `A003511(A276880(n+2)-1)` -/
+def P16342565114462573319.Spec : Prop :=
+  ∀ n, P16342565114462573319.a n = A188088 (n + 1)
 
 end A188088
 

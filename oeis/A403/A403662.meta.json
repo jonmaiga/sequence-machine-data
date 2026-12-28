@@ -1,0 +1,23 @@
+{
+  "description": "Least fundamental discriminant D > 0 of real quadratic fields such that the class group Cl(D) is isomorphic to C_2n (the cyclic group of order 2*n) and that the narrow class group Cl+(D) is isomorphic to C_2n X C_2; or 0 if no such D exists.",
+  "id": "A403662",
+  "mentions": [
+    "A001221",
+    "A060649",
+    "A081364",
+    "A344073",
+    "A391531",
+    "A402324",
+    "A403660",
+    "A403661",
+    "A403663"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 37,
+    "source": "oeis-bfile"
+  }
+}

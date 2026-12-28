@@ -15,7 +15,6 @@ import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
-import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
@@ -32,6 +31,7 @@ import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
+import Seq.B000.C042
 import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C053
@@ -44,7 +44,6 @@ import Seq.B001.C006
 import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
-import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C001
@@ -54,7 +53,6 @@ import Seq.B002.C004
 import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C001
-import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C004
 import Seq.B003.C006
@@ -69,6 +67,7 @@ import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B009.C000
 import Seq.B010.C000
+import Seq.B011.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -2136,57 +2135,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A090237.P370780900169995248
-
-/-!
-# A090238: Triangle T(n, k) read by rows. T(n, k) is the number of lists of k unlabeled permutations whose total length is n.
-
-The programs for A090238, there is no canonical definition to state claims against.
--/
-
-/-! ## A090238.P15881068045001958992
-
-`A265537(A109971(n))`
--/
-
-namespace A090238.P15881068045001958992
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A265537 (A109971 n).toNat
-
-end
-
-end A090238.P15881068045001958992
-
-/-! ## A090238.P16733337883514818407
-
-`A265552(A122538(n))`
--/
-
-namespace A090238.P16733337883514818407
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A265552 (A122538 n).toNat
-
-end
-
-end A090238.P16733337883514818407
-
-/-! ## A090238.P11817007593676058501
-
-`A358694(A049872(n))`
--/
-
-namespace A090238.P11817007593676058501
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A358694 (A049872 n).toNat
-
-end
-
-end A090238.P11817007593676058501
 
 /-!
 # A090239: a(n) = A053838(n) + 2 modulo 3.
@@ -4760,6 +4708,36 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A090271.P13718826403200550624
+
+/-! ## A090271.P5178745723301614669
+
+`A000265(A090272(n+1))`
+-/
+
+namespace A090271.P5178745723301614669
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000265 (A090272 (n + 1)).toNat
+
+end
+
+end A090271.P5178745723301614669
+
+/-! ## A090271.P16157550467711945903
+
+`A090272(A024645(n+1))`
+-/
+
+namespace A090271.P16157550467711945903
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A090272 (A024645 (n + 1)).toNat
+
+end
+
+end A090271.P16157550467711945903
 
 /-!
 # A090273: Numbers with a palindromic digital product.

@@ -1,0 +1,22 @@
+{
+  "description": "Triangle read by rows: T(n,k) is the number of positive integers that reach 1 in exactly n steps of the '3x+1' problem, k of them being tripling steps.",
+  "id": "A402392",
+  "mentions": [
+    "A005186",
+    "A006577",
+    "A006666",
+    "A006667",
+    "A033491",
+    "A177001"
+  ],
+  "tags": [
+    "formulas",
+    "nonn",
+    "tabf"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 96,
+    "source": "joeis"
+  }
+}

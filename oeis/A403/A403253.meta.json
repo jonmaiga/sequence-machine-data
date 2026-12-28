@@ -1,0 +1,18 @@
+{
+  "description": "Number of permutations of [n] in which, in every cycle of length at least 2, the two smallest elements are adjacent and the two largest elements are adjacent.",
+  "id": "A403253",
+  "mentions": [
+    "A000085",
+    "A000142",
+    "A403179"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 25,
+    "source": "oeis-entry"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "description": "Indices of novel terms in A351073, where A351073 is the maximal exponent in the prime factorization of the numbers that are sums of distinct primorial numbers.",
+  "description": "Indices of novel terms in A351073, where A351073 is the maximum exponent in the prime factorization of the numbers that are sums of distinct primorial numbers.",
   "id": "A369648",
   "mentions": [
     "A002110",

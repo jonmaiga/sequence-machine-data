@@ -22,10 +22,12 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C026
+import Seq.B000.C027
 import Seq.B000.C028
-import Seq.B000.C032
+import Seq.B000.C029
+import Seq.B000.C033
 import Seq.B000.C034
-import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
@@ -67,7 +69,6 @@ import Seq.B005.C002
 import Seq.B006.C001
 import Seq.B007.C000
 import Seq.B008.C000
-import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -111,21 +112,6 @@ set_option linter.unreachableTactic false
 The programs for A278700, there is no canonical definition to state claims against.
 -/
 
-/-! ## A278700.P7315302093326551003
-
-`A004526(A346399(n+1)+A166486(2*(n+1)))`
--/
-
-namespace A278700.P7315302093326551003
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A004526 (A346399 (n + 1) + A166486 (2 * (n + 1))).toNat
-
-end
-
-end A278700.P7315302093326551003
-
 /-! ## A278700.P8277176743509416756
 
 `A002375(1+n)-A279103(n+1)`
@@ -140,21 +126,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A278700.P8277176743509416756
-
-/-! ## A278700.P11320323267425845285
-
-`A240708(n+1)-A279103(n+1)`
--/
-
-namespace A278700.P11320323267425845285
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A240708 (n + 1) - A279103 (n + 1)
-
-end
-
-end A278700.P11320323267425845285
 
 /-! ## A278700.P10945651298122683888
 
@@ -235,6 +206,21 @@ end
 
 end A278700.P1758487853693800584
 
+/-! ## A278700.P7315302093326551003
+
+`A004526(A346399(n+1)+A166486(2*(n+1)))`
+-/
+
+namespace A278700.P7315302093326551003
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004526 (A346399 (n + 1) + A166486 (2 * (n + 1))).toNat
+
+end
+
+end A278700.P7315302093326551003
+
 /-! ## A278700.P17237148633115077161
 
 `A045917(n+1)%A000010(n+1)-A279103(n+1)`
@@ -250,6 +236,21 @@ end
 
 end A278700.P17237148633115077161
 
+/-! ## A278700.P8692264224322001928
+
+`A279729(n+1)/(2*(n+1))`
+-/
+
+namespace A278700.P8692264224322001928
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A279729 (n + 1) : ℚ) / (2 * (n + 1) : ℚ)
+
+end
+
+end A278700.P8692264224322001928
+
 /-! ## A278700.P2095742261609776309
 
 `floor(sqrt(A279315(n+1)))`
@@ -264,6 +265,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A278700.P2095742261609776309
+
+/-! ## A278700.P2292816172001471977
+
+`A000194(A279315(n+1))`
+-/
+
+namespace A278700.P2292816172001471977
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000194 (A279315 (n + 1)).toNat
+
+end
+
+end A278700.P2292816172001471977
 
 /-!
 # A278701: Square array A(n, k) read by antidiagonals downwards: A(n,k) = characteristic function of base-n Wieferich primes: 1 if prime(k) is a base-n Wieferich prime, 0 otherwise, where k runs over the positive integers starting from 1.
@@ -489,21 +505,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A278703.P8555395460380825765
-
-/-! ## A278703.P11584974321497990740
-
-`A054635(A144019(3*(n+1)))+A025652(n+1)`
--/
-
-namespace A278703.P11584974321497990740
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A054635 (A144019 (3 * (n + 1))).toNat + A025652 (n + 1)
-
-end
-
-end A278703.P11584974321497990740
 
 /-!
 # A278704: Number of triangles in all simple labeled graphs on n nodes.
@@ -935,7 +936,7 @@ def P1400977507266491081.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P1400977507266491081.correct : P1400977507266491081.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A278708] [A278708.P1400977507266491081.a, A278708.P11084698145813629118.a] [A000045, A000045.P11838749114346432762.a]
+  sequence_tactic Tactics.keepers_merged_references [A278708] [A278708.P1400977507266491081.a, A278708.P11084698145813629118.a] [A000045, A000045.P1633355882836688186.a]
 
 end A278708
 
@@ -991,7 +992,7 @@ def P13189903814773537367.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P13189903814773537367.correct : P13189903814773537367.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A278708] [A278708.P13189903814773537367.a, A278708.P11084698145813629118.a] [A000045, A000045.P11838749114346432762.a, A206564, A206564.P9535093305750716082.a]
+  sequence_tactic Tactics.keepers_merged_references [A278708] [A278708.P13189903814773537367.a, A278708.P11084698145813629118.a] [A000045, A000045.P1633355882836688186.a, A206564, A206564.P9535093305750716082.a]
 
 end A278708
 
@@ -2471,32 +2472,6 @@ def P12221967057494635309.Spec : Prop :=
 
 end A278721
 
-/-! ## A278721.P13573798690681855190
-
-`record[A278727(A286158(n+1)+2)]`
--/
-
-namespace A278721.P13573798690681855190
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A278727 (A286158 (n + 1) + 2).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A278721.P13573798690681855190
-
-namespace A278721
-
-/-- `record[A278727(A286158(n+1)+2)]` -/
-def P13573798690681855190.Spec : Prop :=
-  ∀ n, P13573798690681855190.a n = A278721 (n + 1)
-
-end A278721
-
 /-! ## A278721.P183257644286023052
 
 `record[A010054(n)*A278727(n+2)]`
@@ -3505,20 +3480,65 @@ end
 
 end A278744.P953105631194424361
 
-/-! ## A278744.P17892683888207027045
+/-! ## A278744.P1847907709805122882
 
-`A082091(A029968(n+2))`
+`A072828(n+1)%A071866(n+1)`
 -/
 
-namespace A278744.P17892683888207027045
+namespace A278744.P1847907709805122882
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A082091 (A029968 (n + 2)).toNat
+  Int.tmod (A072828 (n + 1)) (A071866 (n + 1))
 
 end
 
-end A278744.P17892683888207027045
+end A278744.P1847907709805122882
+
+/-! ## A278744.P17996648178986565120
+
+`A127229(n+5)%A071866(n+1)`
+-/
+
+namespace A278744.P17996648178986565120
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A127229 (n + 5)) (A071866 (n + 1))
+
+end
+
+end A278744.P17996648178986565120
+
+/-! ## A278744.P13304551871476442872
+
+`A002223(n+1)%A071866(n+1)`
+-/
+
+namespace A278744.P13304551871476442872
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A002223 (n + 1)) (A071866 (n + 1))
+
+end
+
+end A278744.P13304551871476442872
+
+/-! ## A278744.P12072352280471585642
+
+`A045535(n)%A071866(n+1)`
+-/
+
+namespace A278744.P12072352280471585642
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A045535 n) (A071866 (n + 1))
+
+end
+
+end A278744.P12072352280471585642
 
 /-!
 # A278745: G.f. satisfies: A(x) = x*(1 - x^2*A(x)^2)/(1 + x^2*A(x)^2)^2.
@@ -3543,27 +3563,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A278745.P15901773197527633439
-
-/-!
-# A278747: E.g.f. B(x) is defined by: B(x) = 1 + Integral C(x)*A(x)^2 - C(x)^2*A(x) dx, where A(x) and C(x) are described by A278746 and A278748, respectively.
-
-The programs for A278747, there is no canonical definition to state claims against.
--/
-
-/-! ## A278747.P4103524225610809593
-
-`A034952(n)*A345764(A341247(n+8))`
--/
-
-namespace A278747.P4103524225610809593
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A034952 n * A345764 (A341247 (n + 8)).toNat
-
-end
-
-end A278747.P4103524225610809593
 
 /-!
 # A278749: E.g.f. C(x) + S(x), such that C(x)^2 - S(x)^2 = 1, 3*C(x)^2 - 2*D(x)^3 = 1, and D(x) = 1 + Integral S(x)*C(x) dx.
@@ -5542,21 +5541,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A278769.P2031915341543500980
-
-/-! ## A278769.P14017398433478230248
-
-`A279216(n)+A275947(A061612(n))`
--/
-
-namespace A278769.P14017398433478230248
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A279216 n + A275947 (A061612 n).toNat
-
-end
-
-end A278769.P14017398433478230248
 
 /-!
 # A278771: Number of n X n 0..1 arrays with rows in nondecreasing lexicographic order and columns in nonincreasing lexicographic order, but with exactly two mistakes.

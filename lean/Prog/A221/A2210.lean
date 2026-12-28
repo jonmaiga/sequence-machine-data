@@ -28,10 +28,11 @@ import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
-import Seq.B000.C040
+import Seq.B000.C038
 import Seq.B000.C041
 import Seq.B000.C043
 import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C050
 import Seq.B000.C051
 import Seq.B001.C000
@@ -72,6 +73,7 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
+import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
@@ -82,9 +84,9 @@ import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
+import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
@@ -663,27 +665,6 @@ end A221025.P3028098599177368862
 
 The programs for A221026, there is no canonical definition to state claims against.
 -/
-
-/-! ## A221026.P3353100707272625551
-
-`A221028(eq[7, A131818(n+1)])`
--/
-
-namespace A221026.P3353100707272625551
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  7
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A131818 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A221028 (SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n)
-
-end
-
-end A221026.P3353100707272625551
 
 /-! ## A221026.P9178646038105795775
 
@@ -3206,21 +3187,6 @@ end A221056
 The programs for A221057, there is no canonical definition to state claims against.
 -/
 
-/-! ## A221057.P10531545947479699663
-
-`A182595(A088769(n+1)*A338484(n+1))`
--/
-
-namespace A221057.P10531545947479699663
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A182595 (A088769 (n + 1) * A338484 (n + 1)).toNat
-
-end
-
-end A221057.P10531545947479699663
-
 /-! ## A221057.P8893711112239698563
 
 `A303399(2*(n+1))-A121373(A195441(2*(n+2)))`
@@ -3235,21 +3201,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A221057.P8893711112239698563
-
-/-! ## A221057.P634429514160983032
-
-`A358553(ceil(sqrt(A005578(n)))+1)`
--/
-
-namespace A221057.P634429514160983032
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A358553 (⌈Real.sqrt (A005578 n : ℝ)⌉ + 1).toNat
-
-end
-
-end A221057.P634429514160983032
 
 /-! ## A221057.P6285107995264159964
 
@@ -3283,6 +3234,36 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A221057.P7256753953394778636
+
+/-! ## A221057.P14280187515873233430
+
+`A359211(A082095(n+2))`
+-/
+
+namespace A221057.P14280187515873233430
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A359211 (A082095 (n + 2)).toNat
+
+end
+
+end A221057.P14280187515873233430
+
+/-! ## A221057.P10799747536115868319
+
+`A335885(A355804(A335885(A014574(A335907(n+1)))))`
+-/
+
+namespace A221057.P10799747536115868319
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A335885 (A355804 (A335885 (A014574 (A335907 (n + 1)).toNat).toNat).toNat).toNat
+
+end
+
+end A221057.P10799747536115868319
 
 /-!
 # A221058: Number of inversions in all Dyck prefixes of length n.
@@ -3557,6 +3538,51 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A221062.P4560290542289776696
+
+/-! ## A221062.P7813433010158511696
+
+`A221660(A153679(n+1))`
+-/
+
+namespace A221062.P7813433010158511696
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A221660 (A153679 (n + 1)).toNat
+
+end
+
+end A221062.P7813433010158511696
+
+/-! ## A221062.P8425526076275415676
+
+`A221660(A090106(n+1))`
+-/
+
+namespace A221062.P8425526076275415676
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A221660 (A090106 (n + 1)).toNat
+
+end
+
+end A221062.P8425526076275415676
+
+/-! ## A221062.P15819913393721075413
+
+`and(A221660(n+1), A383046(n+3))`
+-/
+
+namespace A221062.P15819913393721075413
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A221660 (n + 1)) (A383046 (n + 3))
+
+end
+
+end A221062.P15819913393721075413
 
 /-!
 # A221063: Equals one maps: number of 2Xn binary arrays indicating the locations of corresponding elements equal to exactly one of their horizontal and antidiagonal neighbors in a random 0..3 2Xn array.
@@ -5255,35 +5281,20 @@ end A221093.P11198614983717445850
 The programs for A221095, there is no canonical definition to state claims against.
 -/
 
-/-! ## A221095.P18039423481676348690
+/-! ## A221095.P12017131094342035710
 
-`A275845(A001809(n)+1)`
+`A319487(a(n-1))` with `a(0)=1, a(1)=1, a(2)=4`
 -/
 
-namespace A221095.P18039423481676348690
+namespace A221095.P12017131094342035710
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A275845 (A001809 n + 1).toNat
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1, 4] fun n a =>
+  A319487 (a (n - 1)).toNat
 
 end
 
-end A221095.P18039423481676348690
-
-/-! ## A221095.P18280270268281638521
-
-`A243847(A185323(n))+A185323(n)`
--/
-
-namespace A221095.P18280270268281638521
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A243847 (A185323 n).toNat + A185323 n
-
-end
-
-end A221095.P18280270268281638521
+end A221095.P12017131094342035710
 
 /-!
 # A221096: E.g.f. satisfies: A(x) = Sum_{n>=0} log(1 + x*A(x)^(2*n))^n/n!.

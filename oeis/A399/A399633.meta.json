@@ -1,0 +1,20 @@
+{
+  "description": "Number of perfect matchings in the 2n X 2n toroidal grid graph C_2n X C_2n with the diagonal edges from (i,j) to (i+1 mod 2n, j+1 mod 2n) added, i.e., on a 2n X 2n torus of the triangular lattice.",
+  "id": "A399633",
+  "mentions": [
+    "A247548",
+    "A335586",
+    "A401670",
+    "A401988",
+    "A402693"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 10,
+    "source": "oeis-bfile"
+  }
+}

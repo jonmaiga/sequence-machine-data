@@ -1,0 +1,24 @@
+{
+  "description": "With a(1)=1, a(n) is the length of a path P(0)-P(1)-..-P(n) on a plane such that, coming from P(k-1), 0<k<n, a 120 degree left turn is taken in P(k) and, using d(k) as the distance between P(k) and P(0), a(k)-a(k-1) is the least possible step with d(n)<>d(k) for any k<n.",
+  "id": "A400063",
+  "mentions": [
+    "A000290",
+    "A000982",
+    "A001651",
+    "A004116",
+    "A035106",
+    "A077043",
+    "A140144",
+    "A165157",
+    "A184674",
+    "A184676"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 57,
+    "source": "joeis"
+  }
+}

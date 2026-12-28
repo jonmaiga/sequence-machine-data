@@ -21,20 +21,21 @@ import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
+import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C026
+import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
-import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C035
+import Seq.B000.C036
 import Seq.B000.C037
-import Seq.B000.C038
+import Seq.B000.C039
 import Seq.B000.C041
-import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
@@ -93,7 +94,6 @@ import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
-import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Tactics.Generated.keepers_merged
@@ -730,6 +730,21 @@ end
 
 end A215405.P3415473185234318637
 
+/-! ## A215405.P489090259859056231
+
+`A085392(A046310(n+1))`
+-/
+
+namespace A215405.P489090259859056231
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A085392 (A046310 (n + 1)).toNat
+
+end
+
+end A215405.P489090259859056231
+
 /-! ## A215405.P9518087850972799212
 
 `A111089(A109636(n+1))`
@@ -744,21 +759,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A215405.P9518087850972799212
-
-/-! ## A215405.P6301127941243622937
-
-`A085392(A046312(n+1))`
--/
-
-namespace A215405.P6301127941243622937
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A085392 (A046312 (n + 1)).toNat
-
-end
-
-end A215405.P6301127941243622937
 
 /-!
 # A215407: McKay-Thompson series of class 18B for the Monster group with a(0) = 2.
@@ -2399,21 +2399,6 @@ end
 
 end A215422.P8630812866353585447
 
-/-! ## A215422.P10383700339011132380
-
-`A107821(A168655(n+1))`
--/
-
-namespace A215422.P10383700339011132380
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A107821 (A168655 (n + 1)).toNat
-
-end
-
-end A215422.P10383700339011132380
-
 /-! ## A215422.P882100451771606105
 
 `A000006(A148153(n+1))`
@@ -3685,21 +3670,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A215446.P15758001811249813623
-
-/-! ## A215446.P3641739983077308611
-
-`A343231(A001970(2*(n+1))-A025671(n+4))`
--/
-
-namespace A215446.P3641739983077308611
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A343231 (A001970 (2 * (n + 1)) - A025671 (n + 4)).toNat
-
-end
-
-end A215446.P3641739983077308611
 
 /-!
 # A215448: a(0)=1, a(1)=0, a(n) = a(n-1) + a(n-2) + Sum_{i=0...n-1} a(i).
@@ -7635,20 +7605,20 @@ end A215486
 The programs for A215487, there is no canonical definition to state claims against.
 -/
 
-/-! ## A215487.P7691441870247823873
+/-! ## A215487.P18061113015469012862
 
-`A100807(A149987(n))`
+`A110133(A268042(n))`
 -/
 
-namespace A215487.P7691441870247823873
+namespace A215487.P18061113015469012862
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A100807 (A149987 n).toNat
+  A110133 (A268042 n).toNat
 
 end
 
-end A215487.P7691441870247823873
+end A215487.P18061113015469012862
 
 /-!
 # A215488: a(0)=1, a(n) = a(n-1) + a(2*n AND n), where AND is the bitwise AND operator.

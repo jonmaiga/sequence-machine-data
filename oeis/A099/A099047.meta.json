@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that n-1 and n+1 are both composite.",
+  "description": "Numbers k such that k-1 and k+1 are both composite.",
   "id": "A099047",
   "mentions": [
     "A002808",

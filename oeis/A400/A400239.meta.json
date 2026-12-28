@@ -1,0 +1,21 @@
+{
+  "description": "Number of set partitions of {1,...,n} such that the sum of the elements in blocks of even cardinality equals the sum of the elements in blocks of odd cardinality.",
+  "id": "A400239",
+  "mentions": [
+    "A000110",
+    "A003724",
+    "A005046",
+    "A063865",
+    "A361804",
+    "A363073"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 36,
+    "source": "oeis-entry"
+  }
+}

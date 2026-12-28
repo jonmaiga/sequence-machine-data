@@ -26,11 +26,11 @@ import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
-import Seq.B000.C032
 import Seq.B000.C033
+import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C036
-import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C043
@@ -47,13 +47,14 @@ import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B002.C000
 import Seq.B002.C001
-import Seq.B002.C004
+import Seq.B002.C005
 import Seq.B003.C000
 import Seq.B003.C003
 import Seq.B003.C004
 import Seq.B003.C005
 import Seq.B004.C004
 import Seq.B005.C000
+import Seq.B005.C002
 import Seq.B005.C003
 import Seq.B006.C002
 import Seq.Opaque.C000
@@ -395,6 +396,24 @@ end
 
 end A293703.P8413447698845797125
 
+/-! ## A293703.P11809975738505898110
+
+`filter[A095399(2*(n+1)), A402595(#)]`
+-/
+
+namespace A293703.P11809975738505898110
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A095399 (2 * (n + 1))
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => A402595 (f1 j).toNat = 1) n)
+
+end
+
+end A293703.P11809975738505898110
+
 /-!
 # A293704: a(n) is the shift of the longest palindromic subsequence in the first n terms of A293700.
 
@@ -474,6 +493,25 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A293704.P12658084200377155027
+
+/-! ## A293704.P12470262026459478204
+
+`-char[A131305(n)]`
+-/
+
+namespace A293704.P12470262026459478204
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A131305 n
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  -((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A293704.P12470262026459478204
 
 /-!
 # A293706: a(n) is the shift of the longest palindromic subsequence within the first differences of the concatenation of the first n negative and positive roots of floor(tan(k)) = 1.
@@ -634,24 +672,6 @@ end
 
 end A293708.P4299937874216349823
 
-/-! ## A293708.P15128361542533493165
-
-`record[A139770(A347664(n))²]`
--/
-
-namespace A293708.P15128361542533493165
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A139770 (A347664 n).toNat ^ 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A293708.P15128361542533493165
-
 /-! ## A293708.P9186158530638610762
 
 `record[A139770(A014261(n+1))²]`
@@ -687,6 +707,24 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A293708.P5709044283482864344
+
+/-! ## A293708.P17912924156066445514
+
+`filter[A136404(n+1), A349167(#)]`
+-/
+
+namespace A293708.P17912924156066445514
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A136404 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => A349167 (f1 j).toNat = 1) n)
+
+end
+
+end A293708.P17912924156066445514
 
 /-!
 # A293709: Number of Hamiltonian walks on a Sierpinski fractal.

@@ -1,11 +1,12 @@
 {
-  "description": "Lexicographically earliest sequence of nonnegative integers which does not contain a three-term arithmetic, geometric, or harmonic subsequence.",
+  "description": "Lexicographically earliest sequence of distinct nonnegative integers which does not contain a three-term arithmetic, geometric, or harmonic subsequence.",
   "id": "A224853",
   "mentions": [
     "A000452",
     "A003278",
     "A005836",
-    "A225571"
+    "A225571",
+    "A381137"
   ],
   "tags": [
     "look",

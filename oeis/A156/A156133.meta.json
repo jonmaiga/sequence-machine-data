@@ -1,19 +1,19 @@
 {
-  "description": "Denominator coefficients of infinite over the Fibonacci sequence: p(x,n)=(1 - x)*Sum[Fibonacci[k]^n*x^k, {k, 0, Infinity}]; t(n,m)=Coefficients(Denominator(p(x,n)).",
+  "description": "Irregular triangle read by rows: row n (n >= 0) gives the coefficients (in ascending powers of x, with positive leading coefficient) of the denominator of the reduced rational function (1 - x) * Sum_{k>=0} Fibonacci(k)^n * x^k.",
   "id": "A156133",
   "mentions": [
     "A000045",
+    "A010048",
     "A055870"
   ],
   "tags": [
     "formulas",
     "sign",
-    "tabl",
-    "uned"
+    "tabf"
   ],
   "terms": {
     "offset": 0,
-    "size": 58,
+    "size": 62,
     "source": "oeis-entry"
   }
 }

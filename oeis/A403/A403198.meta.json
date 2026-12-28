@@ -1,0 +1,21 @@
+{
+  "description": "Numbers k such that 28 * d * k - 1 is prime for d = 1, 2, 4, 7, and 14, the aliquot divisors of 28.",
+  "id": "A403198",
+  "mentions": [
+    "A000396",
+    "A002997",
+    "A006972",
+    "A018254",
+    "A067199",
+    "A290810",
+    "A403200"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 36,
+    "source": "oeis-bfile"
+  }
+}

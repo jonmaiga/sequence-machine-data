@@ -1,5 +1,5 @@
 {
-  "description": "Smallest prime number Q such that the sum prime(n)+prime(n+1)+Q is a prime number.",
+  "description": "Smallest prime number q such that the sum prime(n)+prime(n+1)+q is a prime number.",
   "id": "A246401",
   "mentions": [
     "A246400"

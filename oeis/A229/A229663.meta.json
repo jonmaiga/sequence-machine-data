@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that (40^n + 1)/41 is prime.",
+  "description": "Numbers k such that (40^k + 1)/41 is prime.",
   "id": "A229663",
   "mentions": [
     "A000978",

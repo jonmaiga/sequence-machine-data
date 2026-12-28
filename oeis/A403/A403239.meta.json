@@ -1,0 +1,24 @@
+{
+  "description": "Number of S_4-symmetric strictly distinct 4-dimensional vector partitions of (n, n, n, n).",
+  "id": "A403239",
+  "mentions": [
+    "A000009",
+    "A144677",
+    "A219561",
+    "A398347",
+    "A399303",
+    "A399578",
+    "A402434",
+    "A402498"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 41,
+    "source": "joeis"
+  }
+}

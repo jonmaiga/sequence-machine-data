@@ -1,5 +1,5 @@
 {
-  "description": "Triangular table T(n,k) = n! / (n-floor(n/3^k))!, read by rows T(1,1), T(2,1), T(2,2), T(3,1), T(3,2), T(3,3), ...",
+  "description": "Triangular array, T(n,k) = n! / (n-floor(n/3^k))!, read by rows.",
   "id": "A254864",
   "mentions": [
     "A000027",
@@ -12,6 +12,7 @@
     "A254876"
   ],
   "tags": [
+    "easy",
     "formulas",
     "nonn",
     "tabl"

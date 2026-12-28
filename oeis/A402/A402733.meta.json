@@ -1,0 +1,24 @@
+{
+  "description": "Triangle read by rows: T(n,k) is the number of equivalence classes of directed acyclic graphs on n labeled nodes, where two graphs are equivalent if they have the same d-separation statements with conditioning sets of size at most k; n >= 2, 0 <= k <= n-2.",
+  "id": "A402733",
+  "mentions": [
+    "A003024",
+    "A003087",
+    "A007984",
+    "A046165",
+    "A368569",
+    "A402734",
+    "A402735"
+  ],
+  "tags": [
+    "hard",
+    "more",
+    "nonn",
+    "tabl"
+  ],
+  "terms": {
+    "offset": 2,
+    "size": 28,
+    "source": "oeis-entry"
+  }
+}

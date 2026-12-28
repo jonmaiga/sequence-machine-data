@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of squares that can be formed from the grid points in a qualifying circular region of the plane that contains exactly n points of a square grid.",
+  "description": "Maximum number of squares that can be formed from the grid points in a qualifying circular region of the plane that contains exactly n points of a square grid.",
   "id": "A348469",
   "mentions": [
     "A051602",

@@ -1,5 +1,5 @@
 {
-  "description": "The maximal exponent in the prime factorization of the largest square dividing n.",
+  "description": "The maximum exponent in the prime factorization of the largest square dividing n.",
   "id": "A372602",
   "mentions": [
     "A007424",

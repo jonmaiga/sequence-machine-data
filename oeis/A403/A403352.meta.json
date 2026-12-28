@@ -1,0 +1,27 @@
+{
+  "description": "Decimal expansion of Sum_{k>=2} floor(k/2) * zeta(k) / (k * 2^k).",
+  "id": "A403352",
+  "mentions": [
+    "A001620",
+    "A002162",
+    "A228725",
+    "A256921",
+    "A350763",
+    "A403353",
+    "A403354",
+    "A403355",
+    "A403356",
+    "A403357",
+    "A403358"
+  ],
+  "tags": [
+    "cons",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 105,
+    "source": "joeis"
+  }
+}

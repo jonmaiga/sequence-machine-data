@@ -1,5 +1,5 @@
 {
-  "description": "Square array A(n,k) = maximal number of regions into which k-space can be divided by n hyperplanes (k >= 1, n >= 0), read by antidiagonals.",
+  "description": "Square array A(n,k) = maximum number of regions into which k-space can be divided by n hyperplanes (k >= 1, n >= 0), read by antidiagonals.",
   "id": "A216274",
   "mentions": [
     "A000124",

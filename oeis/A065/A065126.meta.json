@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n for which sigma_2(n^2) == 3 (mod 10).",
+  "description": "Numbers k for which sigma_2(k^2) == 3 (mod 10).",
   "id": "A065126",
   "mentions": [
     "A000290",

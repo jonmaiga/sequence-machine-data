@@ -13,19 +13,17 @@ import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
-import Seq.B000.C013
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
-import Seq.B000.C018
 import Seq.B000.C019
-import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C026
+import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
@@ -33,7 +31,7 @@ import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C035
-import Seq.B000.C037
+import Seq.B000.C036
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
@@ -41,7 +39,6 @@ import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C045
 import Seq.B000.C046
-import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C050
 import Seq.B001.C000
@@ -56,6 +53,7 @@ import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -63,12 +61,13 @@ import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B002.C006
+import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C004
-import Seq.B003.C005
+import Seq.B003.C006
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
@@ -120,7 +119,7 @@ set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
 
 /-!
-# A141802: Numbers n such that 2*29^n + 1 is prime.
+# A141802: Numbers k such that 2*29^k + 1 is prime.
 
 The programs for A141802, there is no canonical definition to state claims against.
 -/
@@ -1232,6 +1231,24 @@ end
 
 end A141818.P16181130511743755839
 
+/-! ## A141818.P4562328899021887478
+
+`filter[A138980(n), A179801(#)]`
+-/
+
+namespace A141818.P4562328899021887478
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A138980 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => A179801 (f1 j).toNat = 1) n)
+
+end
+
+end A141818.P4562328899021887478
+
 /-!
 # A141819: a(1)=1. a(n) = the smallest integer > a(n-1) that is coprime to the number of 1's in the binary representation of n.
 
@@ -1460,30 +1477,6 @@ end
 end A141823.P2739770543998478796
 
 /-!
-# A141824: Antidiagonals of table A047888 (which counts longest increasing subsequences and pattern avoidances).
-
-The programs for A141824, there is no canonical definition to state claims against.
--/
-
-/-! ## A141824.P6549185674599837536
-
-`A125654(lcm(n+1, ∑{e}[n+1, #]))`
--/
-
-namespace A141824.P6549185674599837536
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A125654 (Nat.lcm (n + 1) (∑ p ∈ Nat.primeFactors (f1 n), Nat.factorization (f1 n) p))
-
-end
-
-end A141824.P6549185674599837536
-
-/-!
 # A141825: Encodes permutations which "avoid" the subsequence "123" based on the mapping described in A051683.
 
 The programs for A141825, there is no canonical definition to state claims against.
@@ -1651,7 +1644,7 @@ end A141826.P6064860641323954293
 /-!
 # A141827: a(n) = (n^3*a(n-1) - 1)/(n - 1) for n >= 2, with a(0) = 1, a(1) = 4.
 
-The programs for A141827, the canonical program `A141827.P13558002811751239954` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141827 has offset 0).
+The programs for A141827, the canonical program `A141827.P13558002811751239954` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141827 has offset 0).
 
 The definition of A141827 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1660,7 +1653,7 @@ The definition of A141827 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(n^3*a(n-1)-1)/(n-1)` with `a(0)=1, a(1)=4`
 
-The canonical program, it is in `Seq.B000.C024`.
+The canonical program, it is in `Seq.B000.C025`.
 -/
 
 namespace A141827
@@ -1772,7 +1765,7 @@ end A141827
 /-!
 # A141828: a(n) = (n^4*a(n-1)-1)/(n-1) for n >= 2, with a(0) = 1, a(1) = 5.
 
-The programs for A141828, the canonical program `A141828.P18226711279540050520` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141828 has offset 0).
+The programs for A141828, the canonical program `A141828.P18226711279540050520` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141828 has offset 0).
 
 The definition of A141828 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1830,7 +1823,7 @@ end A141828
 
 `(n^4*a(n-1)-1)/(n-1)` with `a(0)=1, a(1)=5`
 
-The canonical program, it is in `Seq.B000.C024`.
+The canonical program, it is in `Seq.B000.C025`.
 -/
 
 namespace A141828
@@ -2078,30 +2071,6 @@ end A141830.P18108578894164702210
 The programs for A141831, there is no canonical definition to state claims against.
 -/
 
-/-! ## A141831.P17021203620045980149
-
-`p?[lt[A317358(n+1), A329273(n+1)]]`
--/
-
-namespace A141831.P17021203620045980149
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A317358 (n + 1)
-
-def f3 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A329273 (n + 1)
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f2 j < f3 j) n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => (f1 j).Prime) n)
-
-end
-
-end A141831.P17021203620045980149
-
 /-! ## A141831.P5747821290723703706
 
 `∩[A040999(n+1), A329996(n+1)]`
@@ -2189,6 +2158,28 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A141831.P438337698852768978
+
+/-! ## A141831.P6661365281278512341
+
+`∩[A176180(n+1), A329996(n+1)]`
+-/
+
+namespace A141831.P6661365281278512341
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A176180 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A329996 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A141831.P6661365281278512341
 
 /-!
 # A141832: Integers n>1 such that A141822(n)=2.
@@ -2451,7 +2442,7 @@ end A141833.P8675761773185847603
 /-!
 # A141834: Sum of the lengths of the cycles at a vertex of the complete graph K_n.
 
-The programs for A141834, the canonical program `A141834.P9336316542663066839` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141834 has offset 3).
+The programs for A141834, the canonical program `A141834.P9336316542663066839` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141834 has offset 3).
 
 The definition of A141834 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2460,7 +2451,7 @@ The definition of A141834 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `floor((n+3)!*e)-floor((n+2)!*e)-2*(n+3)+1`
 
-The canonical program, it is in `Seq.B000.C024`.
+The canonical program, it is in `Seq.B000.C025`.
 -/
 
 namespace A141834
@@ -2585,6 +2576,29 @@ def P8628791091139426360.Spec : Prop :=
 
 end A141834
 
+/-! ## A141834.P16959366941633103111
+
+`(n+2)*A026243(n+2)`
+-/
+
+namespace A141834.P16959366941633103111
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (n + 2 : ℤ) * A026243 (n + 2)
+
+end
+
+end A141834.P16959366941633103111
+
+namespace A141834
+
+/-- `(n+2)*A026243(n+2)` -/
+def P16959366941633103111.Spec : Prop :=
+  ∀ n, P16959366941633103111.a n = A141834 (n + 3)
+
+end A141834
+
 /-!
 # A141838: a(n) = first term that can be reduced in n steps via repeated interpretation of a(n) as a base b+1 number where b is the largest digit of a(n), such that b is always 4 so that each interpretation is base 5. Terms already fully reduced (i.e., single digits) are excluded.
 
@@ -2624,7 +2638,7 @@ end A141838.P6935548804151565019
 /-!
 # A141844: Expansion of (1+x)*(1+x^2)/((1-x)^2*(1+x+x^2)*(1-4*x)).
 
-The programs for A141844, the canonical program `A141844.P514248244883112106` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141844 has offset 0).
+The programs for A141844, the canonical program `A141844.P514248244883112106` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141844 has offset 0).
 
 The definition of A141844 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ogf((1+x+x^2+x^3)/(1-5x+4x^2-x^3+5x^4-4x^5))` (program `A141844.P514248244883112106`, by `A141844.P514248244883112106.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -2633,7 +2647,7 @@ The definition of A141844 is `verified`: the Lean definition is proven equivalen
 
 `ogf((1+x+x^2+x^3)/(1-5x+4x^2-x^3+5x^4-4x^5))`
 
-The canonical program, it is in `Seq.B000.C024`.
+The canonical program, it is in `Seq.B000.C025`.
 -/
 
 namespace A141844
@@ -4197,7 +4211,7 @@ end A141849
 /-!
 # A141850: Primes congruent to 3 mod 11.
 
-The programs for A141850, the canonical program `A141850.P2965218855640811810` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141850 has offset 1).
+The programs for A141850, the canonical program `A141850.P2965218855640811810` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141850 has offset 1).
 
 The definition of A141850 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141850.anchor (n : ℕ) (hn : 1 ≤ n) : A141850 n = (Nat.nth (fun p => p.Prime ∧ p % 11 = 3) (n - 1) : ℤ)` in `Proof.A141.A141850`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -4236,7 +4250,7 @@ end A141850
 
 `p?[11*n+3]`
 
-The canonical program, it is in `Seq.B000.C024`.
+The canonical program, it is in `Seq.B000.C025`.
 -/
 
 namespace A141850
@@ -5249,6 +5263,36 @@ def P13672544780917610456.Spec : Prop :=
 
 end A141851
 
+/-! ## A141851.P18055953300619584846
+
+`∩[A017437(n), A119570(n+1)]`
+-/
+
+namespace A141851.P18055953300619584846
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A017437 n
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A119570 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A141851.P18055953300619584846
+
+namespace A141851
+
+/-- `∩[A017437(n), A119570(n+1)]` -/
+def P18055953300619584846.Spec : Prop :=
+  ∀ n, (P18055953300619584846.a n : ℤ) = A141851 (n + 1)
+
+end A141851
+
 /-! ## A141851.P10942662034571154605
 
 `∩[A017437(n), A137977(n+1)]`
@@ -5336,36 +5380,6 @@ namespace A141851
 /-- `∩[A017437(n), A163769(n+1)]` -/
 def P11291512381320736676.Spec : Prop :=
   ∀ n, (P11291512381320736676.a n : ℤ) = A141851 (n + 1)
-
-end A141851
-
-/-! ## A141851.P320436003381862763
-
-`∩[A017437(n), A167464(n+1)]`
--/
-
-namespace A141851.P320436003381862763
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A017437 n
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A167464 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A141851.P320436003381862763
-
-namespace A141851
-
-/-- `∩[A017437(n), A167464(n+1)]` -/
-def P320436003381862763.Spec : Prop :=
-  ∀ n, (P320436003381862763.a n : ℤ) = A141851 (n + 1)
 
 end A141851
 
@@ -6365,6 +6379,36 @@ def P17215474734406968696.Spec : Prop :=
 
 end A141853
 
+/-! ## A141853.P17643202669623117178
+
+`∩[A017461(n), A162237(n+1)]`
+-/
+
+namespace A141853.P17643202669623117178
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A017461 n
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A162237 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A141853.P17643202669623117178
+
+namespace A141853
+
+/-- `∩[A017461(n), A162237(n+1)]` -/
+def P17643202669623117178.Spec : Prop :=
+  ∀ n, (P17643202669623117178.a n : ℤ) = A141853 (n + 1)
+
+end A141853
+
 /-! ## A141853.P9741484041633814360
 
 `∩[A191060(n+1), A017461(n)]`
@@ -6482,36 +6526,6 @@ namespace A141853
 /-- `∩[A215318(n+1), A017461(n)]` -/
 def P8607155374347058259.Spec : Prop :=
   ∀ n, (P8607155374347058259.a n : ℤ) = A141853 (n + 1)
-
-end A141853
-
-/-! ## A141853.P14280448946062542170
-
-`∩[A215322(n+1), A017461(n)]`
--/
-
-namespace A141853.P14280448946062542170
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A215322 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A017461 n
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A141853.P14280448946062542170
-
-namespace A141853
-
-/-- `∩[A215322(n+1), A017461(n)]` -/
-def P14280448946062542170.Spec : Prop :=
-  ∀ n, (P14280448946062542170.a n : ℤ) = A141853 (n + 1)
 
 end A141853
 
@@ -6793,6 +6807,36 @@ def P12585395307449459617.Spec : Prop :=
 
 end A141854
 
+/-! ## A141854.P10184471952039085286
+
+`∩[A017473(n), A138646(n+1)]`
+-/
+
+namespace A141854.P10184471952039085286
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A017473 n
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A138646 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A141854.P10184471952039085286
+
+namespace A141854
+
+/-- `∩[A017473(n), A138646(n+1)]` -/
+def P10184471952039085286.Spec : Prop :=
+  ∀ n, (P10184471952039085286.a n : ℤ) = A141854 (n + 1)
+
+end A141854
+
 /-! ## A141854.P18124738721922562096
 
 `∩[A140562(n+1), A017473(n)]`
@@ -7060,36 +7104,6 @@ namespace A141854
 /-- `∩[A257974(n+1), A017473(n)]` -/
 def P17004198275710294211.Spec : Prop :=
   ∀ n, (P17004198275710294211.a n : ℤ) = A141854 (n + 1)
-
-end A141854
-
-/-! ## A141854.P2585996819160834685
-
-`∩[A017473(n), A070303(n+1)]`
--/
-
-namespace A141854.P2585996819160834685
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A017473 n
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A070303 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A141854.P2585996819160834685
-
-namespace A141854
-
-/-- `∩[A017473(n), A070303(n+1)]` -/
-def P2585996819160834685.Spec : Prop :=
-  ∀ n, (P2585996819160834685.a n : ℤ) = A141854 (n + 1)
 
 end A141854
 
@@ -7398,6 +7412,36 @@ def P2755396525438069633.Spec : Prop :=
 
 end A141855
 
+/-! ## A141855.P8885451614256539947
+
+`∩[A167462(n+1), A248339(n)]`
+-/
+
+namespace A141855.P8885451614256539947
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A167462 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A248339 n
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A141855.P8885451614256539947
+
+namespace A141855
+
+/-- `∩[A167462(n+1), A248339(n)]` -/
+def P8885451614256539947.Spec : Prop :=
+  ∀ n, (P8885451614256539947.a n : ℤ) = A141855 (n + 1)
+
+end A141855
+
 /-! ## A141855.P15609490910810323400
 
 `∩[A140557(n+1), A248339(n)]`
@@ -7425,6 +7469,36 @@ namespace A141855
 /-- `∩[A140557(n+1), A248339(n)]` -/
 def P15609490910810323400.Spec : Prop :=
   ∀ n, (P15609490910810323400.a n : ℤ) = A141855 (n + 1)
+
+end A141855
+
+/-! ## A141855.P14095680216310998398
+
+`∩[A119570(n+1), A248339(n)]`
+-/
+
+namespace A141855.P14095680216310998398
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A119570 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A248339 n
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A141855.P14095680216310998398
+
+namespace A141855
+
+/-- `∩[A119570(n+1), A248339(n)]` -/
+def P14095680216310998398.Spec : Prop :=
+  ∀ n, (P14095680216310998398.a n : ℤ) = A141855 (n + 1)
 
 end A141855
 
@@ -7478,6 +7552,36 @@ namespace A141855
 /-- `∩[A009087(n+1), A017485(n)]` -/
 def P6012184839551170520.Spec : Prop :=
   ∀ n, (P6012184839551170520.a n : ℤ) = A141855 (n + 1)
+
+end A141855
+
+/-! ## A141855.P18057767982284071142
+
+`∩[A017485(n), A119570(n+1)]`
+-/
+
+namespace A141855.P18057767982284071142
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A017485 n
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A119570 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A141855.P18057767982284071142
+
+namespace A141855
+
+/-- `∩[A017485(n), A119570(n+1)]` -/
+def P18057767982284071142.Spec : Prop :=
+  ∀ n, (P18057767982284071142.a n : ℤ) = A141855 (n + 1)
 
 end A141855
 
@@ -7568,96 +7672,6 @@ namespace A141855
 /-- `∩[A153261(n+1), A017485(n)]` -/
 def P17145854911696578413.Spec : Prop :=
   ∀ n, (P17145854911696578413.a n : ℤ) = A141855 (n + 1)
-
-end A141855
-
-/-! ## A141855.P11535084998095371206
-
-`∩[A191060(n+1), A017485(n)]`
--/
-
-namespace A141855.P11535084998095371206
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A191060 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A017485 n
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A141855.P11535084998095371206
-
-namespace A141855
-
-/-- `∩[A191060(n+1), A017485(n)]` -/
-def P11535084998095371206.Spec : Prop :=
-  ∀ n, (P11535084998095371206.a n : ℤ) = A141855 (n + 1)
-
-end A141855
-
-/-! ## A141855.P15734773954154604609
-
-`∩[A017485(n), A121658(n+1)]`
--/
-
-namespace A141855.P15734773954154604609
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A017485 n
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A121658 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A141855.P15734773954154604609
-
-namespace A141855
-
-/-- `∩[A017485(n), A121658(n+1)]` -/
-def P15734773954154604609.Spec : Prop :=
-  ∀ n, (P15734773954154604609.a n : ℤ) = A141855 (n + 1)
-
-end A141855
-
-/-! ## A141855.P7191394279940550904
-
-`∩[A121658(n+1), A248339(n)]`
--/
-
-namespace A141855.P7191394279940550904
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A121658 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A248339 n
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A141855.P7191394279940550904
-
-namespace A141855
-
-/-- `∩[A121658(n+1), A248339(n)]` -/
-def P7191394279940550904.Spec : Prop :=
-  ∀ n, (P7191394279940550904.a n : ℤ) = A141855 (n + 1)
 
 end A141855
 
@@ -8547,6 +8561,36 @@ def P9940296355838721277.Spec : Prop :=
 
 end A141857
 
+/-! ## A141857.P8868182378293094191
+
+`∩[A017509(n), A126961(n+1)]`
+-/
+
+namespace A141857.P8868182378293094191
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A017509 n
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A126961 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A141857.P8868182378293094191
+
+namespace A141857
+
+/-- `∩[A017509(n), A126961(n+1)]` -/
+def P8868182378293094191.Spec : Prop :=
+  ∀ n, (P8868182378293094191.a n : ℤ) = A141857 (n + 1)
+
+end A141857
+
 /-! ## A141857.P4621935200081740267
 
 `∩[A137977(n+1), A017509(n)]`
@@ -8787,40 +8831,10 @@ def P16455571229930224311.Spec : Prop :=
 
 end A141857
 
-/-! ## A141857.P3490862050425834044
-
-`∩[A017509(n), A178456(n+1)]`
--/
-
-namespace A141857.P3490862050425834044
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A017509 n
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A178456 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A141857.P3490862050425834044
-
-namespace A141857
-
-/-- `∩[A017509(n), A178456(n+1)]` -/
-def P3490862050425834044.Spec : Prop :=
-  ∀ n, (P3490862050425834044.a n : ℤ) = A141857 (n + 1)
-
-end A141857
-
 /-!
 # A141858: Primes congruent to 2 mod 13.
 
-The programs for A141858, the canonical program `A141858.P15257199900606846374` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141858 has offset 1).
+The programs for A141858, the canonical program `A141858.P15257199900606846374` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141858 has offset 1).
 
 The definition of A141858 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141858.anchor (n : ℕ) (hn : 1 ≤ n) : A141858 n = (Nat.nth (fun p => p.Prime ∧ p % 13 = 2) (n - 1) : ℤ)` in `Proof.A141.A141858`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -8829,7 +8843,7 @@ The definition of A141858 is `verified`: an anchor theorem with a hand-written p
 
 `p?[13*n+2]`
 
-The canonical program, it is in `Seq.B000.C024`.
+The canonical program, it is in `Seq.B000.C025`.
 -/
 
 namespace A141858
@@ -9996,7 +10010,7 @@ end A141859
 /-!
 # A141860: Primes congruent to 2 mod 15.
 
-The programs for A141860, the canonical program `A141860.P14984370412444025917` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141860 has offset 1).
+The programs for A141860, the canonical program `A141860.P14984370412444025917` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141860 has offset 1).
 
 The definition of A141860 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141860.anchor (n : ℕ) (hn : 1 ≤ n) : A141860 n = (Nat.nth (fun p => p.Prime ∧ p % 15 = 2) (n - 1) : ℤ)` in `Proof.A141.A141860`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -10065,7 +10079,7 @@ end A141860
 
 `p?[3*5*n+2]`
 
-The canonical program, it is in `Seq.B000.C024`.
+The canonical program, it is in `Seq.B000.C025`.
 -/
 
 namespace A141860
@@ -10320,6 +10334,36 @@ def P14425169779992210422.Spec : Prop :=
 
 end A141860
 
+/-! ## A141860.P16219615968152497899
+
+`∩[A140971(n+1), A267540(n+1)]`
+-/
+
+namespace A141860.P16219615968152497899
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A140971 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A267540 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A141860.P16219615968152497899
+
+namespace A141860
+
+/-- `∩[A140971(n+1), A267540(n+1)]` -/
+def P16219615968152497899.Spec : Prop :=
+  ∀ n, (P16219615968152497899.a n : ℤ) = A141860 (n + 1)
+
+end A141860
+
 /-! ## A141860.P8322972897432584138
 
 `∩[A003627(n+1), A063118(n+1)]`
@@ -10557,36 +10601,6 @@ namespace A141860
 /-- `∩[A045380(n+1), A063118(n+1)]` -/
 def P6130409884962038379.Spec : Prop :=
   ∀ n, (P6130409884962038379.a n : ℤ) = A141860 (n + 1)
-
-end A141860
-
-/-! ## A141860.P4948090445488210661
-
-`∩[A063118(n+1), A106859(n+1)]`
--/
-
-namespace A141860.P4948090445488210661
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A063118 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A106859 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A141860.P4948090445488210661
-
-namespace A141860
-
-/-- `∩[A063118(n+1), A106859(n+1)]` -/
-def P4948090445488210661.Spec : Prop :=
-  ∀ n, (P4948090445488210661.a n : ℤ) = A141860 (n + 1)
 
 end A141860
 
@@ -12509,7 +12523,7 @@ end A141868
 /-!
 # A141869: Primes congruent to 2 mod 19.
 
-The programs for A141869, the canonical program `A141869.P7786215418859443788` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141869 has offset 1).
+The programs for A141869, the canonical program `A141869.P7786215418859443788` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141869 has offset 1).
 
 The definition of A141869 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141869.anchor (n : ℕ) (hn : 1 ≤ n) : A141869 n = (Nat.nth (fun p => p.Prime ∧ p % 19 = 2) (n - 1) : ℤ)` in `Proof.A141.A141869`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -12638,7 +12652,7 @@ end A141869
 
 `p?[19*n+2]`
 
-The canonical program, it is in `Seq.B000.C024`.
+The canonical program, it is in `Seq.B000.C025`.
 -/
 
 namespace A141869
@@ -15027,6 +15041,36 @@ def P3848200071004888416.Spec : Prop :=
 
 end A141873
 
+/-! ## A141873.P9901870779784626917
+
+`∩[A138646(n+1), A144619(n)]`
+-/
+
+namespace A141873.P9901870779784626917
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A138646 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A144619 n
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A141873.P9901870779784626917
+
+namespace A141873
+
+/-- `∩[A138646(n+1), A144619(n)]` -/
+def P9901870779784626917.Spec : Prop :=
+  ∀ n, (P9901870779784626917.a n : ℤ) = A141873 (n + 1)
+
+end A141873
+
 /-! ## A141873.P7075657799088933507
 
 `∩[A049551(n+1), A144619(n)]`
@@ -15354,36 +15398,6 @@ namespace A141873
 /-- `∩[A033946(n+1), A144619(n)]` -/
 def P15194704680884071594.Spec : Prop :=
   ∀ n, (P15194704680884071594.a n : ℤ) = A141873 (n + 1)
-
-end A141873
-
-/-! ## A141873.P9303923880240304272
-
-`∩[A051948(n+1), A144619(n)]`
--/
-
-namespace A141873.P9303923880240304272
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A051948 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A144619 n
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A141873.P9303923880240304272
-
-namespace A141873
-
-/-- `∩[A051948(n+1), A144619(n)]` -/
-def P9303923880240304272.Spec : Prop :=
-  ∀ n, (P9303923880240304272.a n : ℤ) = A141873 (n + 1)
 
 end A141873
 
@@ -16867,6 +16881,36 @@ def P13269569273614976671.Spec : Prop :=
 
 end A141877
 
+/-! ## A141877.P336056071286357708
+
+`∩[A167462(n+1), A306331(n+1)]`
+-/
+
+namespace A141877.P336056071286357708
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A167462 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A306331 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A141877.P336056071286357708
+
+namespace A141877
+
+/-- `∩[A167462(n+1), A306331(n+1)]` -/
+def P336056071286357708.Spec : Prop :=
+  ∀ n, (P336056071286357708.a n : ℤ) = A141877 (n + 1)
+
+end A141877
+
 /-! ## A141877.P8686357903851371242
 
 `∩[A140562(n+1), A306331(n+1)]`
@@ -17254,36 +17298,6 @@ namespace A141877
 /-- `∩[A062972(n+1), A306331(n+1)]` -/
 def P3532800617438427484.Spec : Prop :=
   ∀ n, (P3532800617438427484.a n : ℤ) = A141877 (n + 1)
-
-end A141877
-
-/-! ## A141877.P8435693293773350728
-
-`∩[A065091(n+1), A306331(n+1)]`
--/
-
-namespace A141877.P8435693293773350728
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A065091 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A306331 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A141877.P8435693293773350728
-
-namespace A141877
-
-/-- `∩[A065091(n+1), A306331(n+1)]` -/
-def P8435693293773350728.Spec : Prop :=
-  ∀ n, (P8435693293773350728.a n : ℤ) = A141877 (n + 1)
 
 end A141877
 
@@ -18687,7 +18701,7 @@ end A141880
 /-!
 # A141881: Primes congruent to 1 mod 20.
 
-The programs for A141881, the canonical program `A141881.P3987547684413938372` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141881 has offset 1).
+The programs for A141881, the canonical program `A141881.P3987547684413938372` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141881 has offset 1).
 
 The definition of A141881 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141881.anchor (n : ℕ) (hn : 1 ≤ n) : A141881 n = (Nat.nth (fun p => p.Prime ∧ p % 20 = 1) (n - 1) : ℤ)` in `Proof.A141.A141881`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -18722,7 +18736,7 @@ end A141881
 
 `p?[20*n+1]`
 
-The canonical program, it is in `Seq.B000.C024`.
+The canonical program, it is in `Seq.B000.C025`.
 -/
 
 namespace A141881
@@ -19274,7 +19288,7 @@ end A141881
 /-!
 # A141882: Primes congruent to 7 mod 20.
 
-The programs for A141882, the canonical program `A141882.P11394083926865790889` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141882 has offset 1).
+The programs for A141882, the canonical program `A141882.P11394083926865790889` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141882 has offset 1).
 
 The definition of A141882 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141882.anchor (n : ℕ) (hn : 1 ≤ n) : A141882 n = (Nat.nth (fun p => p.Prime ∧ p % 20 = 7) (n - 1) : ℤ)` in `Proof.A141.A141882`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -19313,7 +19327,7 @@ end A141882
 
 `p?[4*5*n+7]`
 
-The canonical program, it is in `Seq.B000.C024`.
+The canonical program, it is in `Seq.B000.C025`.
 -/
 
 namespace A141882
@@ -19867,7 +19881,7 @@ end A141882
 /-!
 # A141883: Primes congruent to 9 mod 20.
 
-The programs for A141883, the canonical program `A141883.P15311569765601762904` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141883 has offset 1).
+The programs for A141883, the canonical program `A141883.P15311569765601762904` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141883 has offset 1).
 
 The definition of A141883 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141883.anchor (n : ℕ) (hn : 1 ≤ n) : A141883 n = (Nat.nth (fun p => p.Prime ∧ p % 20 = 9) (n - 1) : ℤ)` in `Proof.A141.A141883`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -19876,7 +19890,7 @@ The definition of A141883 is `verified`: an anchor theorem with a hand-written p
 
 `p?[4*5*n+9]`
 
-The canonical program, it is in `Seq.B000.C024`.
+The canonical program, it is in `Seq.B000.C025`.
 -/
 
 namespace A141883
@@ -20460,7 +20474,7 @@ end A141883
 /-!
 # A141884: Primes congruent to 11 mod 20.
 
-The programs for A141884, the canonical program `A141884.P14265556492563437523` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141884 has offset 1).
+The programs for A141884, the canonical program `A141884.P14265556492563437523` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141884 has offset 1).
 
 The definition of A141884 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141884.anchor (n : ℕ) (hn : 1 ≤ n) : A141884 n = (Nat.nth (fun p => p.Prime ∧ p % 20 = 11) (n - 1) : ℤ)` in `Proof.A141.A141884`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -20529,7 +20543,7 @@ end A141884
 
 `p?[4*5*n-9]`
 
-The canonical program, it is in `Seq.B000.C024`.
+The canonical program, it is in `Seq.B000.C025`.
 -/
 
 namespace A141884
@@ -21049,7 +21063,7 @@ end A141884
 /-!
 # A141885: Primes congruent to 13 mod 20.
 
-The programs for A141885, the canonical program `A141885.P15696442900697318190` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141885 has offset 1).
+The programs for A141885, the canonical program `A141885.P15696442900697318190` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141885 has offset 1).
 
 The definition of A141885 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141885.anchor (n : ℕ) (hn : 1 ≤ n) : A141885 n = (Nat.nth (fun p => p.Prime ∧ p % 20 = 13) (n - 1) : ℤ)` in `Proof.A141.A141885`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -21144,7 +21158,7 @@ end A141885
 
 `p?[4*5*n-7]`
 
-The canonical program, it is in `Seq.B000.C024`.
+The canonical program, it is in `Seq.B000.C025`.
 -/
 
 namespace A141885
@@ -21638,7 +21652,7 @@ end A141885
 /-!
 # A141886: Primes congruent to 17 mod 20.
 
-The programs for A141886, the canonical program `A141886.P7425287249095554016` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141886 has offset 1).
+The programs for A141886, the canonical program `A141886.P7425287249095554016` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141886 has offset 1).
 
 The definition of A141886 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141886.anchor (n : ℕ) (hn : 1 ≤ n) : A141886 n = (Nat.nth (fun p => p.Prime ∧ p % 20 = 17) (n - 1) : ℤ)` in `Proof.A141.A141886`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -21707,7 +21721,7 @@ end A141886
 
 `p?[4*5*n-3]`
 
-The canonical program, it is in `Seq.B000.C024`.
+The canonical program, it is in `Seq.B000.C025`.
 -/
 
 namespace A141886
@@ -22082,6 +22096,36 @@ def P4542969706420126590.Spec : Prop :=
 
 end A141886
 
+/-! ## A141886.P17483628358260637184
+
+`∩[A030432(n+1), A192592(n+1)]`
+-/
+
+namespace A141886.P17483628358260637184
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A030432 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A192592 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A141886.P17483628358260637184
+
+namespace A141886
+
+/-- `∩[A030432(n+1), A192592(n+1)]` -/
+def P17483628358260637184.Spec : Prop :=
+  ∀ n, (P17483628358260637184.a n : ℤ) = A141886 (n + 1)
+
+end A141886
+
 /-! ## A141886.P8775448372325355779
 
 `∩[A002313(n+1), A030432(n+1)]`
@@ -22202,40 +22246,10 @@ def P4531500925538947210.Spec : Prop :=
 
 end A141886
 
-/-! ## A141886.P17261102760446529356
-
-`∩[A003626(n+1), A045357(n+1)]`
--/
-
-namespace A141886.P17261102760446529356
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003626 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A045357 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A141886.P17261102760446529356
-
-namespace A141886
-
-/-- `∩[A003626(n+1), A045357(n+1)]` -/
-def P17261102760446529356.Spec : Prop :=
-  ∀ n, (P17261102760446529356.a n : ℤ) = A141886 (n + 1)
-
-end A141886
-
 /-!
 # A141887: Primes congruent to 19 mod 20.
 
-The programs for A141887, the canonical program `A141887.P17708859818427022684` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141887 has offset 1).
+The programs for A141887, the canonical program `A141887.P17708859818427022684` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141887 has offset 1).
 
 The definition of A141887 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141887.anchor (n : ℕ) (hn : 1 ≤ n) : A141887 n = (Nat.nth (fun p => p.Prime ∧ p % 20 = 19) (n - 1) : ℤ)` in `Proof.A141.A141887`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -22274,7 +22288,7 @@ end A141887
 
 `p?[20*n-1]`
 
-The canonical program, it is in `Seq.B000.C024`.
+The canonical program, it is in `Seq.B000.C025`.
 -/
 
 namespace A141887
@@ -22791,10 +22805,40 @@ def P17581517379631066255.Spec : Prop :=
 
 end A141887
 
+/-! ## A141887.P17323397863622397589
+
+`∩[A003626(n+1), A030433(n+1)]`
+-/
+
+namespace A141887.P17323397863622397589
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A003626 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A030433 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A141887.P17323397863622397589
+
+namespace A141887
+
+/-- `∩[A003626(n+1), A030433(n+1)]` -/
+def P17323397863622397589.Spec : Prop :=
+  ∀ n, (P17323397863622397589.a n : ℤ) = A141887 (n + 1)
+
+end A141887
+
 /-!
 # A141888: Primes congruent to 2 mod 21.
 
-The programs for A141888, the canonical program `A141888.P3817205861600530179` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141888 has offset 1).
+The programs for A141888, the canonical program `A141888.P3817205861600530179` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141888 has offset 1).
 
 The definition of A141888 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141888.anchor (n : ℕ) (hn : 1 ≤ n) : A141888 n = (Nat.nth (fun p => p.Prime ∧ p % 21 = 2) (n - 1) : ℤ)` in `Proof.A141.A141888`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -22923,7 +22967,7 @@ end A141888
 
 `p?[3*7*n+2]`
 
-The canonical program, it is in `Seq.B000.C024`.
+The canonical program, it is in `Seq.B000.C025`.
 -/
 
 namespace A141888
@@ -23391,7 +23435,7 @@ end A141888
 /-!
 # A141889: Primes congruent to 4 mod 21.
 
-The programs for A141889, the canonical program `A141889.P7602993043577355867` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141889 has offset 1).
+The programs for A141889, the canonical program `A141889.P7602993043577355867` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141889 has offset 1).
 
 The definition of A141889 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141889.anchor (n : ℕ) (hn : 1 ≤ n) : A141889 n = (Nat.nth (fun p => p.Prime ∧ p % 21 = 4) (n - 1) : ℤ)` in `Proof.A141.A141889`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -23400,7 +23444,7 @@ The definition of A141889 is `verified`: an anchor theorem with a hand-written p
 
 `p?[21*n+4]`
 
-The canonical program, it is in `Seq.B000.C024`.
+The canonical program, it is in `Seq.B000.C025`.
 -/
 
 namespace A141889
@@ -23984,7 +24028,7 @@ end A141889
 /-!
 # A141890: Primes congruent to 5 mod 21.
 
-The programs for A141890, the canonical program `A141890.P13150421018336180161` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141890 has offset 1).
+The programs for A141890, the canonical program `A141890.P13150421018336180161` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141890 has offset 1).
 
 The definition of A141890 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141890.anchor (n : ℕ) (hn : 1 ≤ n) : A141890 n = (Nat.nth (fun p => p.Prime ∧ p % 21 = 5) (n - 1) : ℤ)` in `Proof.A141.A141890`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -23993,7 +24037,7 @@ The definition of A141890 is `verified`: an anchor theorem with a hand-written p
 
 `p?[21*n+5]`
 
-The canonical program, it is in `Seq.B000.C024`.
+The canonical program, it is in `Seq.B000.C025`.
 -/
 
 namespace A141890
@@ -24581,7 +24625,7 @@ end A141890
 /-!
 # A141891: Primes congruent to 8 mod 21.
 
-The programs for A141891, the canonical program `A141891.P12868481659488375521` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141891 has offset 1).
+The programs for A141891, the canonical program `A141891.P12868481659488375521` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141891 has offset 1).
 
 The definition of A141891 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141891.anchor (n : ℕ) (hn : 1 ≤ n) : A141891 n = (Nat.nth (fun p => p.Prime ∧ p % 21 = 8) (n - 1) : ℤ)` in `Proof.A141.A141891`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -24590,7 +24634,7 @@ The definition of A141891 is `verified`: an anchor theorem with a hand-written p
 
 `p?[21*n+8]`
 
-The canonical program, it is in `Seq.B000.C024`.
+The canonical program, it is in `Seq.B000.C025`.
 -/
 
 namespace A141891
@@ -25173,7 +25217,7 @@ end A141891
 /-!
 # A141892: Primes congruent to 10 mod 21.
 
-The programs for A141892, the canonical program `A141892.P17103823867975322355` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141892 has offset 1).
+The programs for A141892, the canonical program `A141892.P17103823867975322355` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141892 has offset 1).
 
 The definition of A141892 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141892.anchor (n : ℕ) (hn : 1 ≤ n) : A141892 n = (Nat.nth (fun p => p.Prime ∧ p % 21 ∈ ({10} : Finset ℕ)) (n - 1) : ℤ)` in `Proof.A141.A141892`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -25182,7 +25226,7 @@ The definition of A141892 is `verified`: an anchor theorem with a hand-written p
 
 `p?[a(n-1)+21]` with `a(0)=10`
 
-The canonical program, it is in `Seq.B000.C024`.
+The canonical program, it is in `Seq.B000.C025`.
 -/
 
 namespace A141892
@@ -25758,7 +25802,7 @@ end A141892
 /-!
 # A141893: Primes congruent to 11 mod 21.
 
-The programs for A141893, the canonical program `A141893.P16231538642829132842` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141893 has offset 1).
+The programs for A141893, the canonical program `A141893.P16231538642829132842` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141893 has offset 1).
 
 The definition of A141893 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141893.anchor (n : ℕ) (hn : 1 ≤ n) : A141893 n = (Nat.nth (fun p => p.Prime ∧ p % 21 ∈ ({11} : Finset ℕ)) (n - 1) : ℤ)` in `Proof.A141.A141893`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -25767,7 +25811,7 @@ The definition of A141893 is `verified`: an anchor theorem with a hand-written p
 
 `p?[a(n-1)+21]` with `a(0)=11`
 
-The canonical program, it is in `Seq.B000.C024`.
+The canonical program, it is in `Seq.B000.C025`.
 -/
 
 namespace A141893
@@ -26351,7 +26395,7 @@ end A141893
 /-!
 # A141894: Primes congruent to 13 mod 21.
 
-The programs for A141894, the canonical program `A141894.P2299718702940400355` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141894 has offset 1).
+The programs for A141894, the canonical program `A141894.P2299718702940400355` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141894 has offset 1).
 
 The definition of A141894 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141894.anchor (n : ℕ) (hn : 1 ≤ n) : A141894 n = (Nat.nth (fun p => p.Prime ∧ p % 21 = 13) (n - 1) : ℤ)` in `Proof.A141.A141894`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -26360,7 +26404,7 @@ The definition of A141894 is `verified`: an anchor theorem with a hand-written p
 
 `p?[21*n-8]`
 
-The canonical program, it is in `Seq.B000.C024`.
+The canonical program, it is in `Seq.B000.C025`.
 -/
 
 namespace A141894
@@ -26948,7 +26992,7 @@ end A141894
 /-!
 # A141895: Primes congruent to 16 mod 21.
 
-The programs for A141895, the canonical program `A141895.P12734587034082310195` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141895 has offset 1).
+The programs for A141895, the canonical program `A141895.P12734587034082310195` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141895 has offset 1).
 
 The definition of A141895 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141895.anchor (n : ℕ) (hn : 1 ≤ n) : A141895 n = (Nat.nth (fun p => p.Prime ∧ p % 21 = 16) (n - 1) : ℤ)` in `Proof.A141.A141895`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -26957,7 +27001,7 @@ The definition of A141895 is `verified`: an anchor theorem with a hand-written p
 
 `p?[21*n-5]`
 
-The canonical program, it is in `Seq.B000.C024`.
+The canonical program, it is in `Seq.B000.C025`.
 -/
 
 namespace A141895
@@ -27545,7 +27589,7 @@ end A141895
 /-!
 # A141896: Primes congruent to 17 mod 21.
 
-The programs for A141896, the canonical program `A141896.P7026197359786006426` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141896 has offset 1).
+The programs for A141896, the canonical program `A141896.P7026197359786006426` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141896 has offset 1).
 
 The definition of A141896 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141896.anchor (n : ℕ) (hn : 1 ≤ n) : A141896 n = (Nat.nth (fun p => p.Prime ∧ p % 21 = 17) (n - 1) : ℤ)` in `Proof.A141.A141896`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -27554,7 +27598,7 @@ The definition of A141896 is `verified`: an anchor theorem with a hand-written p
 
 `p?[21*n-4]`
 
-The canonical program, it is in `Seq.B000.C024`.
+The canonical program, it is in `Seq.B000.C025`.
 -/
 
 namespace A141896
@@ -28138,7 +28182,7 @@ end A141896
 /-!
 # A141897: Primes congruent to 19 mod 21.
 
-The programs for A141897, the canonical program `A141897.P351366787263551140` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141897 has offset 1).
+The programs for A141897, the canonical program `A141897.P351366787263551140` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141897 has offset 1).
 
 The definition of A141897 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141897.anchor (n : ℕ) (hn : 1 ≤ n) : A141897 n = (Nat.nth (fun p => p.Prime ∧ p % 21 = 19) (n - 1) : ℤ)` in `Proof.A141.A141897`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -28147,7 +28191,7 @@ The definition of A141897 is `verified`: an anchor theorem with a hand-written p
 
 `p?[21*n-2]`
 
-The canonical program, it is in `Seq.B000.C024`.
+The canonical program, it is in `Seq.B000.C025`.
 -/
 
 namespace A141897
@@ -28731,7 +28775,7 @@ end A141897
 /-!
 # A141898: Primes congruent to 20 mod 21.
 
-The programs for A141898, the canonical program `A141898.P13901838028498291444` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141898 has offset 1).
+The programs for A141898, the canonical program `A141898.P13901838028498291444` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141898 has offset 1).
 
 The definition of A141898 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141898.anchor (n : ℕ) (hn : 1 ≤ n) : A141898 n = (Nat.nth (fun p => p.Prime ∧ p % 21 = 20) (n - 1) : ℤ)` in `Proof.A141.A141898`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -28740,7 +28784,7 @@ The definition of A141898 is `verified`: an anchor theorem with a hand-written p
 
 `p?[21*n-1]`
 
-The canonical program, it is in `Seq.B000.C024`.
+The canonical program, it is in `Seq.B000.C025`.
 -/
 
 namespace A141898

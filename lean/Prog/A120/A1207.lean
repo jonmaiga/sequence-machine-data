@@ -35,7 +35,7 @@ import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
-import Seq.B000.C038
+import Seq.B000.C039
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
@@ -62,6 +62,7 @@ import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B003.C000
+import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C004
@@ -87,11 +88,10 @@ import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
-import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
-import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
@@ -529,21 +529,6 @@ end
 
 end A120705.P6734702611171814628
 
-/-! ## A120705.P5249573833639005240
-
-`A122296(A055644(n))`
--/
-
-namespace A120705.P5249573833639005240
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A122296 (A055644 n).toNat
-
-end
-
-end A120705.P5249573833639005240
-
 /-!
 # A120706: Permutation of natural numbers induced by the Catalan bijection gma120706 acting on the binary trees encoded by A014486/A063171.
 
@@ -597,21 +582,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A120706.P17732806790056091806
-
-/-! ## A120706.P8744352288508514050
-
-`A122295(A055646(n))`
--/
-
-namespace A120706.P8744352288508514050
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A122295 (A055646 n).toNat
-
-end
-
-end A120706.P8744352288508514050
 
 /-!
 # A120707: Number of cycles in range [A014137(n-1)..A014138(n-1)] of permutation A120705/A120706.
@@ -679,20 +649,20 @@ end
 
 end A120707.P14120663125799669100
 
-/-! ## A120707.P8855181651487777833
+/-! ## A120707.P1193344795975754671
 
-`A256389(A345235(n+2))`
+`A381524(A272483(n+1))`
 -/
 
-namespace A120707.P8855181651487777833
+namespace A120707.P1193344795975754671
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A256389 (A345235 (n + 2)).toNat
+  A381524 (A272483 (n + 1)).toNat
 
 end
 
-end A120707.P8855181651487777833
+end A120707.P1193344795975754671
 
 /-!
 # A120709: Least common multiple of all cycle sizes in range [A014137(n-1)..A014138(n-1)] of permutation A120705/A120706.
@@ -892,6 +862,21 @@ end
 
 end A120713.P14661238066899230971
 
+/-! ## A120713.P14500239752606516938
+
+`A106708(A120712(2*n+1-n))`
+-/
+
+namespace A120713.P14500239752606516938
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A106708 (A120712 (2 * n + 1 - n)).toNat
+
+end
+
+end A120713.P14500239752606516938
+
 /-!
 # A120714: Expansion of 2*x^2*(7+14*x+4*x^2)/((1+x-x^2)*(1-2*x-10*x^2-6*x^3)).
 
@@ -1075,10 +1060,6 @@ namespace A120718
 def P4066955563723539969.Spec : Prop :=
   ∀ n, P4066955563723539969.a n = (A120718 n : ℚ)
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P4066955563723539969.correct : P4066955563723539969.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A120718] [A120718.P4066955563723539969.a, A120718.P8362234274176936085.a] [A000045, A000045.P11838749114346432762.a]
-
 end A120718
 
 /-! ## A120718.P15926256729708890508
@@ -1253,6 +1234,10 @@ namespace A120718
 def P360114438351597816.Spec : Prop :=
   ∀ n, P360114438351597816.a n = A120718 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P360114438351597816.correct : P360114438351597816.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A120718] [A120718.P360114438351597816.f1, A120718.P360114438351597816.a, A120718.P8362234274176936085.a] [A007598, A007598.P12226372241189459830.a, A000045, A000045.P1633355882836688186.a]
+
 end A120718
 
 /-! ## A120718.P17438513035660015627
@@ -1389,6 +1374,10 @@ namespace A120718
 /-- `3*∑[A000045(n)²]` -/
 def P5889067310668770408.Spec : Prop :=
   ∀ n, P5889067310668770408.a n = A120718 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P5889067310668770408.correct : P5889067310668770408.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A120718] [A120718.P5889067310668770408.f1, A120718.P5889067310668770408.a, A120718.P8362234274176936085.a] [A000045, A000045.P1633355882836688186.a]
 
 end A120718
 
@@ -2257,21 +2246,6 @@ end A120731.P9537575247955677939
 
 The programs for A120732, there is no canonical definition to state claims against.
 -/
-
-/-! ## A120732.P8629446840607000682
-
-`A213424(n*floor(2/acot(n))+5)`
--/
-
-namespace A120732.P8629446840607000682
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A213424 (((n : ℤ) * ⌊2 / SequenceMachineLib.acot (n : ℝ)⌋ + 5).toNat + 10)
-
-end
-
-end A120732.P8629446840607000682
 
 /-! ## A120732.P2129935291767525270
 
@@ -7936,20 +7910,20 @@ end A120758
 The programs for A120759, there is no canonical definition to state claims against.
 -/
 
-/-! ## A120759.P15396630318914695741
+/-! ## A120759.P4920993543597075905
 
-`A274652(a(n-1))-1` with `a(0)=1`
+`A332565(a(n-1)²)` with `a(0)=1, a(1)=2`
 -/
 
-namespace A120759.P15396630318914695741
+namespace A120759.P4920993543597075905
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A274652 (a (n - 1)).toNat - 1
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2] fun n a =>
+  A332565 (a (n - 1) ^ 2).toNat
 
 end
 
-end A120759.P15396630318914695741
+end A120759.P4920993543597075905
 
 /-!
 # A120760: a(1) = a(2) = 1. a(n) = a(n-1) + (largest nonprime {1 or composite} among the first n-2 terms of the sequence).
@@ -9329,10 +9303,6 @@ namespace A120775
 def P15491587526089927520.Spec : Prop :=
   ∀ n, P15491587526089927520.a n = A120775 (n + 1)
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P15491587526089927520.correct : P15491587526089927520.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A120775] [A120775.P15491587526089927520.a, A120775.P4245415932922959677.a] [A014445, A014445.P8589215430509792563.a, A102129, A102129.P6674455893361486640.a, A000045, A000045.P11838749114346432762.a]
-
 end A120775
 
 /-! ## A120775.P4958397437628492032
@@ -9405,10 +9375,6 @@ namespace A120775
 /-- `A014445(n+1)-A110679(n)` -/
 def P14332554573982095986.Spec : Prop :=
   ∀ n, P14332554573982095986.a n = A120775 (n + 1)
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P14332554573982095986.correct : P14332554573982095986.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A120775] [A120775.P14332554573982095986.a, A120775.P4245415932922959677.a] [A014445, A014445.P8589215430509792563.a, A110679, A110679.P9204336717483909715.a, A000045, A000045.P11838749114346432762.a]
 
 end A120775
 

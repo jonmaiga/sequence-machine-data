@@ -13,17 +13,17 @@ import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
+import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C021
+import Seq.B000.C022
 import Seq.B000.C024
 import Seq.B000.C027
 import Seq.B000.C028
-import Seq.B000.C029
 import Seq.B000.C031
 import Seq.B000.C033
-import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C037
 import Seq.B000.C042
@@ -31,8 +31,7 @@ import Seq.B000.C043
 import Seq.B000.C045
 import Seq.B000.C047
 import Seq.B000.C048
-import Seq.B000.C049
-import Seq.B000.C052
+import Seq.B000.C050
 import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
@@ -42,6 +41,7 @@ import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C012
 import Seq.B001.C013
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -59,10 +59,11 @@ import Seq.B003.C006
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C003
+import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C002
 import Seq.B006.C000
-import Seq.B006.C001
+import Seq.B006.C002
 import Seq.B007.C001
 import Seq.B009.C000
 import Seq.Opaque.C000
@@ -78,7 +79,6 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
-import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -2916,44 +2916,20 @@ end A197920.P6895605374020432063
 The programs for A197921, there is no canonical definition to state claims against.
 -/
 
-/-! ## A197921.P4677798195380271577
+/-! ## A197921.P7851269892845667136
 
-`A326841((n+1)!)-∑[n]`
+`A304090(A006189(n))`
 -/
 
-namespace A197921.P4677798195380271577
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A326841 (Nat.factorial (n + 1)) - ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ)
-
-end
-
-end A197921.P4677798195380271577
-
-/-!
-# A197922: Number of nXnXn 0..6 triangular arrays with each element x equal to the number its neighbors equal to 4,0,2,0,1,0,0 for x=0,1,2,3,4,5,6.
-
-The programs for A197922, there is no canonical definition to state claims against.
--/
-
-/-! ## A197922.P5233089296934313797
-
-`A355225(A212740(n))+A172061(n)`
--/
-
-namespace A197922.P5233089296934313797
+namespace A197921.P7851269892845667136
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A355225 (A212740 n).toNat + A172061 n
+  A304090 (A006189 n).toNat
 
 end
 
-end A197922.P5233089296934313797
+end A197921.P7851269892845667136
 
 /-!
 # A197923: Number of nXnXn 0..6 triangular arrays with each element x equal to the number its neighbors equal to 4,2,1,1,1,1,0 for x=0,1,2,3,4,5,6.
@@ -3027,21 +3003,6 @@ end A197925.P11570479511561123967
 The programs for A197926, there is no canonical definition to state claims against.
 -/
 
-/-! ## A197926.P3482582231275435740
-
-`A170905(A149042(n+1))`
--/
-
-namespace A197926.P3482582231275435740
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A170905 (A149042 (n + 1)).toNat
-
-end
-
-end A197926.P3482582231275435740
-
 /-! ## A197926.P7992273393332253805
 
 `A323587(A117913(n+1))`
@@ -3056,6 +3017,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A197926.P7992273393332253805
+
+/-! ## A197926.P5771940678887175882
+
+`A366063(A254441(n+2))`
+-/
+
+namespace A197926.P5771940678887175882
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A366063 (A254441 (n + 2)).toNat
+
+end
+
+end A197926.P5771940678887175882
 
 /-!
 # A197927: The number of isolated nodes in all labeled directed graphs (with self loops allowed) on n nodes.
@@ -4121,20 +4097,23 @@ end A197946.P17120703670621375632
 The programs for A197947, there is no canonical definition to state claims against.
 -/
 
-/-! ## A197947.P13407809996067655012
+/-! ## A197947.P12392386970870497367
 
-`A113095(ceil(exp(n)/3))`
+`filter[A071332(n+2), A085357(#)]`
 -/
 
-namespace A197947.P13407809996067655012
+namespace A197947.P12392386970870497367
 noncomputable section
 
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A071332 (n + 2)
+
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A113095 ⌈Real.exp (n : ℝ) / 3⌉.toNat
+  f1 (SequenceMachineLib.nth (fun j => A085357 (f1 j).toNat = 1) n)
 
 end
 
-end A197947.P13407809996067655012
+end A197947.P12392386970870497367
 
 /-!
 # A197949: Number of n X n X n 0..6 triangular arrays with each element x equal to the number its neighbors equal to 3,3,2,1,0,0,2 for x=0,1,2,3,4,5,6.
@@ -4163,26 +4142,23 @@ end A197949.P16982958883010118429
 The programs for A197950, there is no canonical definition to state claims against.
 -/
 
-/-! ## A197950.P15079193199131556507
+/-! ## A197950.P17452426452549072846
 
-`A145141(n!)+∑[∑[n]]`
+`filter[A390652(n+1), A130047(#)]`
 -/
 
-namespace A197950.P15079193199131556507
+namespace A197950.P17452426452549072846
 noncomputable section
 
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A390652 (n + 1)
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A145141 (Nat.factorial n) + ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ)
+  f1 (SequenceMachineLib.nth (fun j => A130047 (f1 j).toNat = 1) n)
 
 end
 
-end A197950.P15079193199131556507
+end A197950.P17452426452549072846
 
 /-!
 # A197951: Number of nXnXn 0..6 triangular arrays with each element x equal to the number its neighbors equal to 5,5,3,0,0,1,0 for x=0,1,2,3,4,5,6.
@@ -4306,42 +4282,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A197956.P2645986042929695036
-
-/-! ## A197956.P10741725165562205852
-
-`A292508(lt[A111540(n), A197419(3*n+2)])`
--/
-
-namespace A197956.P10741725165562205852
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A111540 n
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A197419 (3 * n + 2)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A292508 (SequenceMachineLib.nth (fun j => f1 j < f2 j) n)
-
-end
-
-end A197956.P10741725165562205852
-
-/-! ## A197956.P6889972099602989055
-
-`A166293(A325106(n)+A161951(n+1))`
--/
-
-namespace A197956.P6889972099602989055
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A166293 (A325106 n + A161951 (n + 1)).toNat
-
-end
-
-end A197956.P6889972099602989055
 
 /-!
 # A197957: Odd-index Fibonacci partition triangle read by rows.
@@ -4770,23 +4710,20 @@ end A197965.P5669261469749386674
 The programs for A197966, there is no canonical definition to state claims against.
 -/
 
-/-! ## A197966.P10586031095748662885
+/-! ## A197966.P8055016112162598969
 
-`∑[A370595(C(5*n, 2)/5)]`
+`A347186(A029759(n))`
 -/
 
-namespace A197966.P10586031095748662885
+namespace A197966.P8055016112162598969
 noncomputable section
 
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A370595 (SequenceMachineLib.roundAway ((Nat.choose (5 * n) 2 : ℚ) / 5)).toNat
-
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
+  A347186 (A029759 n).toNat
 
 end
 
-end A197966.P10586031095748662885
+end A197966.P8055016112162598969
 
 /-!
 # A197967: Number of nXnXn 0..6 triangular arrays with each element x equal to the number its neighbors equal to 5,3,1,1,0,1,0 for x=0,1,2,3,4,5,6.

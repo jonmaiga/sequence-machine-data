@@ -1,0 +1,19 @@
+{
+  "description": "a(0) = 0, a(1) = 1; for n >= 2, if n mod 4 = 0 then a(n) = a(n/4), and if n mod 4 != 0 then a(n) = a(floor(n/4)) + a(floor(n/4) + 1).",
+  "id": "A403250",
+  "mentions": [
+    "A002487",
+    "A117535",
+    "A403251"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 101,
+    "source": "oeis-bfile"
+  }
+}

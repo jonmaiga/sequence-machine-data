@@ -9,7 +9,7 @@ import Seq.B000.C008
 import Seq.B000.C009
 import Seq.B000.C011
 import Seq.B000.C019
-import Seq.B000.C021
+import Seq.B000.C022
 import Seq.B000.C024
 import Seq.B000.C031
 import Seq.B001.C000
@@ -42,14 +42,12 @@ import Seq.Opaque.C005
 import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
-import Seq.Opaque.C013
+import Seq.Opaque.C012
 import Seq.Opaque.C014
-import Seq.Opaque.C016
+import Seq.Opaque.C015
 import Seq.Opaque.C017
-import Seq.Opaque.C019
-import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C024
+import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind_references
@@ -2930,21 +2928,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A010575.P18065016647362262328
-
-/-! ## A010575.P11121525657353537383
-
-`A349061(A323423(2*n))+A010556(n)`
--/
-
-namespace A010575.P11121525657353537383
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A349061 (A323423 (2 * n)).toNat + A010556 n
-
-end
-
-end A010575.P11121525657353537383
 
 /-!
 # A010576: Number of n-step self-avoiding walks on 5-d cubic lattice.

@@ -9,6 +9,7 @@ import Seq.B000.C008
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
+import Seq.B000.C013
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
@@ -21,13 +22,14 @@ import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C031
 import Seq.B000.C033
-import Seq.B000.C036
+import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C043
 import Seq.B000.C045
 import Seq.B000.C047
 import Seq.B000.C049
 import Seq.B000.C051
+import Seq.B000.C052
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -38,7 +40,6 @@ import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C012
-import Seq.B001.C013
 import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
@@ -69,6 +70,7 @@ import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
+import Seq.B008.C001
 import Seq.B009.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
@@ -401,6 +403,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A379006.P17644676069664261165
+
+/-! ## A379006.P12039676241458920715
+
+`A049084(A008578(A141256(n+1)))`
+-/
+
+namespace A379006.P12039676241458920715
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A049084 (A008578 (A141256 (n + 1)).toNat).toNat
+
+end
+
+end A379006.P12039676241458920715
 
 /-! ## A379006.P7683761580595471331
 
@@ -1157,7 +1174,7 @@ end A379010
 
 The programs for A379011, the canonical program `A379011.P5118616404565365073` is in `Seq.B009.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A379011 has offset 1).
 
-The definition of A379011 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1275 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A379011 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A379011.P5118616404565365073
@@ -2117,21 +2134,6 @@ end
 
 end A379027.P15867559016612343909
 
-/-! ## A379027.P1789986820819364383
-
-`A027750(A129618(n+1)%A390580(n+1))`
--/
-
-namespace A379027.P1789986820819364383
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A027750 (Int.tmod (A129618 (n + 1)) (A390580 (n + 1))).toNat
-
-end
-
-end A379027.P1789986820819364383
-
 /-!
 # A379028: The number of modified exponential divisors of n.
 
@@ -2410,28 +2412,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A379029.P8990854949307080061
-
-/-! ## A379029.P4897997397019022023
-
-`∩[A129656(n+1), A384500(n+1)]`
--/
-
-namespace A379029.P4897997397019022023
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A129656 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A384500 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A379029.P4897997397019022023
 
 /-!
 # A379030: Nonsquarefree modified exponential abundant numbers: nonsquarefree numbers k such that A241405(k) > 2*k.
@@ -3597,27 +3577,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A379040.P5673243185080348509
-
-/-!
-# A379049: a(n) = prime(i)*dp(n,i) + prime(i)*dn(n,i) where dp(n,i) = 1 when the i-th trit of n is 1, dn(n,i) = 1 when the i-th trit of n is T, and dp(n,i) = dn(n,i) = 0 when the i-th trit of n is 0.
-
-The programs for A379049, there is no canonical definition to state claims against.
--/
-
-/-! ## A379049.P2226371646557900214
-
-`A097248(2^A343229(n))+A097247(A060840(n+1))`
--/
-
-namespace A379049.P2226371646557900214
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A097248 (SequenceMachineLib.roundAway ((2 : ℚ) ^ (A343229 n : ℤ))).toNat + A097247 (A060840 (n + 1)).toNat
-
-end
-
-end A379049.P2226371646557900214
 
 /-!
 # A379054: a(n) = composite(2*n+2) - composite(2*n).
@@ -6040,27 +5999,6 @@ end
 
 end A379069.P8353303623134422677
 
-/-! ## A379069.P2637500141539567945
-
-`lt[A377091(A379063(n)), A124010(2*n+3)]`
--/
-
-namespace A379069.P2637500141539567945
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A377091 (A379063 n).toNat
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A124010 (2 * n + 3)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
-
-end
-
-end A379069.P2637500141539567945
-
 /-! ## A379069.P17734148497877561731
 
 `lt[A377091(A379063(n)), A380417(n+1)]`
@@ -6081,6 +6019,27 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A379069.P17734148497877561731
+
+/-! ## A379069.P2637500141539567945
+
+`lt[A377091(A379063(n)), A124010(2*n+3)]`
+-/
+
+namespace A379069.P2637500141539567945
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A377091 (A379063 n).toNat
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A124010 (2 * n + 3)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
+
+end
+
+end A379069.P2637500141539567945
 
 /-!
 # A379070: a(n) = |A377091(n)|.
@@ -6685,7 +6644,7 @@ end
 end A379073.P5969523743150911672
 
 /-!
-# A379074: Record (positive) high points in A377091.
+# A379074: Record high values of A377091, beginning with 0.
 
 The programs for A379074, there is no canonical definition to state claims against.
 -/
@@ -7392,21 +7351,6 @@ end
 
 end A379082.P12773038346584923975
 
-/-! ## A379082.P13102980665942857430
-
-`A318612(A101399(n))`
--/
-
-namespace A379082.P13102980665942857430
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A318612 (A101399 n).toNat
-
-end
-
-end A379082.P13102980665942857430
-
 /-!
 # A379083: Expansion of (1/x) * Series_Reversion( x * (1/(1 + x) - x^3)^3 ).
 
@@ -7694,19 +7638,19 @@ end
 
 end A379094.P4944156542993406998
 
-/-! ## A379094.P15082903138430540084
+/-! ## A379094.P15706368772130806772
 
-`∩[A000977(n+1), A357863(n+1)]`
+`∩[A140831(n+1), A357874(n+1)]`
 -/
 
-namespace A379094.P15082903138430540084
+namespace A379094.P15706368772130806772
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000977 (n + 1)
+  A140831 (n + 1)
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A357863 (n + 1)
+  A357874 (n + 1)
 
 open Classical in
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
@@ -7714,21 +7658,21 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A379094.P15082903138430540084
+end A379094.P15706368772130806772
 
-/-! ## A379094.P17365230562130251624
+/-! ## A379094.P10089483827178640957
 
-`∩[A299991(n+1), A357863(n+1)]`
+`∩[A357863(n+1), A357874(n+1)]`
 -/
 
-namespace A379094.P17365230562130251624
+namespace A379094.P10089483827178640957
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A299991 (n + 1)
+  A357863 (n + 1)
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A357863 (n + 1)
+  A357874 (n + 1)
 
 open Classical in
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
@@ -7736,29 +7680,7 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A379094.P17365230562130251624
-
-/-! ## A379094.P15713252214212455936
-
-`∩[A357863(n+1), A375055(n+1)]`
--/
-
-namespace A379094.P15713252214212455936
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A357863 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A375055 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A379094.P15713252214212455936
+end A379094.P10089483827178640957
 
 /-!
 # A379095: The water sealings of numbers that are not waterproof (A379097).
@@ -8000,19 +7922,34 @@ end
 
 end A379097.P15604239387678227738
 
-/-! ## A379097.P5179611038069680235
+/-! ## A379097.P4810684010704064844
 
-`∩[A126855(n+1), A335377(n+1)]`
+`A182182(A379098(n+1))`
 -/
 
-namespace A379097.P5179611038069680235
+namespace A379097.P4810684010704064844
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A182182 (A379098 (n + 1)).toNat
+
+end
+
+end A379097.P4810684010704064844
+
+/-! ## A379097.P10145818681364990212
+
+`∩[A126855(n+1), A357874(n+1)]`
+-/
+
+namespace A379097.P10145818681364990212
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A126855 (n + 1)
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A335377 (n + 1)
+  A357874 (n + 1)
 
 open Classical in
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
@@ -8020,51 +7957,7 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A379097.P5179611038069680235
-
-/-! ## A379097.P6845057001291693808
-
-`∩[A126855(n+1), A383517(n+1)]`
--/
-
-namespace A379097.P6845057001291693808
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A126855 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A383517 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A379097.P6845057001291693808
-
-/-! ## A379097.P15150451349925408099
-
-`∩[A126855(n+1), A383531(n+1)]`
--/
-
-namespace A379097.P15150451349925408099
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A126855 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A383531 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A379097.P15150451349925408099
+end A379097.P10145818681364990212
 
 /-!
 # A379098: The waterproof hulls of numbers that are not waterproof (A379097).

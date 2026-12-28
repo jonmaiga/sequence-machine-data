@@ -1,5 +1,5 @@
 {
-  "description": "Maximal exponent in the prime factorization of the arithmetic derivative of n: a(n) = A051903(A003415(n)).",
+  "description": "Maximum exponent in the prime factorization of the arithmetic derivative of n: a(n) = A051903(A003415(n)).",
   "id": "A342003",
   "mentions": [
     "A000040",

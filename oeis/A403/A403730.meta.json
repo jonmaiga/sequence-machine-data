@@ -1,0 +1,19 @@
+{
+  "description": "Number of 3-abundant numbers (A068403) not exceeding 10^n.",
+  "id": "A403730",
+  "mentions": [
+    "A068403",
+    "A302992",
+    "A403731",
+    "A403732"
+  ],
+  "tags": [
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 3,
+    "size": 14,
+    "source": "oeis-entry"
+  }
+}

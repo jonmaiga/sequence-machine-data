@@ -13,16 +13,19 @@ import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C015
 import Seq.B000.C016
+import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
+import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C026
+import Seq.B000.C025
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
+import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C033
 import Seq.B000.C035
@@ -177,21 +180,6 @@ end A151400.P6454808359653865019
 
 The programs for A151401, there is no canonical definition to state claims against.
 -/
-
-/-! ## A151401.P10221338770220032407
-
-`A354994(A056363(n))`
--/
-
-namespace A151401.P10221338770220032407
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A354994 (A056363 n).toNat
-
-end
-
-end A151401.P10221338770220032407
 
 /-! ## A151401.P6951633226794904181
 
@@ -755,21 +743,6 @@ end
 
 end A151409.P16145818026954184208
 
-/-! ## A151409.P16395808709520475229
-
-`A091208(2^n-n)`
--/
-
-namespace A151409.P16395808709520475229
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A091208 (2 ^ n - n)
-
-end
-
-end A151409.P16395808709520475229
-
 /-! ## A151409.P303572652815733140
 
 `A023193(A047006(n))`
@@ -784,6 +757,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A151409.P303572652815733140
+
+/-! ## A151409.P12770961470931042164
+
+`A046108(A106228(n))`
+-/
+
+namespace A151409.P12770961470931042164
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A046108 (A106228 n).toNat
+
+end
+
+end A151409.P12770961470931042164
 
 /-!
 # A151410: Number of walks within N^2 (the first quadrant of Z^2) starting at (0,0), ending on the vertical axis and consisting of 2 n steps taken from {(-1, 0), (1, -1), (1, 0), (1, 1)}.
@@ -1440,33 +1428,6 @@ end
 end A151417.P1958109241014666780
 
 /-!
-# A151418: Number of walks within N^2 (the first quadrant of Z^2) starting at (0,0), ending on the vertical axis and consisting of 2 n steps taken from {(-1, 1), (1, -1), (1, 0), (1, 1)}.
-
-The programs for A151418, there is no canonical definition to state claims against.
--/
-
-/-! ## A151418.P11036099233003076514
-
-`A183081(∏[∑[(n+1)/2^val(n+1, 2)]])`
--/
-
-namespace A151418.P11036099233003076514
-noncomputable section
-
-def f2 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (n + 1 : ℚ) / (2 ^ SequenceMachineLib.valuation (n + 1) 2 : ℚ)
-
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A183081 (SequenceMachineLib.roundAway (∏ j ∈ Finset.range (n + 1), f1 j)).toNat
-
-end
-
-end A151418.P11036099233003076514
-
-/-!
 # A151420: Number of walks within N^2 (the first quadrant of Z^2) starting at (0,0), ending on the vertical axis and consisting of n steps taken from {(-1, -1), (-1, 0), (-1, 1), (0, 1), (1, -1)}.
 
 The programs for A151420, there is no canonical definition to state claims against.
@@ -1604,6 +1565,21 @@ end A151423.P15538705074752268928
 The programs for A151425, there is no canonical definition to state claims against.
 -/
 
+/-! ## A151425.P14978937010736227043
+
+`A139555(A148866(n))`
+-/
+
+namespace A151425.P14978937010736227043
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A139555 (A148866 n).toNat
+
+end
+
+end A151425.P14978937010736227043
+
 /-! ## A151425.P12938571440959679196
 
 `A245900(n+1)+A237113(n)`
@@ -1648,24 +1624,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A151425.P11484765776799205781
-
-/-! ## A151425.P8118078793096202547
-
-`A245900(n+1)+∑[A082023(n)]`
--/
-
-namespace A151425.P8118078793096202547
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A082023 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A245900 (n + 1) + ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A151425.P8118078793096202547
 
 /-!
 # A151426: Number of walks within N^2 (the first quadrant of Z^2) starting at (0,0), ending on the vertical axis and consisting of n steps taken from {(-1, -1), (-1, 0), (0, -1), (0, 1), (1, 0)}.
@@ -1814,21 +1772,6 @@ end
 
 end A151431.P2342076361000766702
 
-/-! ## A151431.P120536807998734408
-
-`A276212(A277222(n))`
--/
-
-namespace A151431.P120536807998734408
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A276212 (A277222 n).toNat
-
-end
-
-end A151431.P120536807998734408
-
 /-! ## A151431.P4535676102776828922
 
 `A195174(A149961(n+1))`
@@ -1843,6 +1786,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A151431.P4535676102776828922
+
+/-! ## A151431.P1607763403793576045
+
+`A165190(A189538(n+1))`
+-/
+
+namespace A151431.P1607763403793576045
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A165190 (A189538 (n + 1)).toNat
+
+end
+
+end A151431.P1607763403793576045
 
 /-!
 # A151432: Number of walks within N^2 (the first quadrant of Z^2) starting at (0,0), ending on the vertical axis and consisting of n steps taken from {(-1, -1), (-1, 0), (0, 1), (1, 0), (1, 1)}.
@@ -1997,20 +1955,20 @@ end
 
 end A151436.P16644112877126684134
 
-/-! ## A151436.P12611181889772391405
+/-! ## A151436.P4738934421595469884
 
-`A096457(A149202(n))+A002264(A003510(n))`
+`A401479(A149386(n))`
 -/
 
-namespace A151436.P12611181889772391405
+namespace A151436.P4738934421595469884
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A096457 (A149202 n).toNat + A002264 (A003510 n).toNat
+  A401479 (A149386 n).toNat
 
 end
 
-end A151436.P12611181889772391405
+end A151436.P4738934421595469884
 
 /-!
 # A151437: Number of walks within N^2 (the first quadrant of Z^2) starting at (0,0), ending on the vertical axis and consisting of n steps taken from {(-1, -1), (-1, 1), (0, -1), (1, -1), (1, 1)}.
@@ -2357,21 +2315,6 @@ end
 
 end A151445.P14735132787193371886
 
-/-! ## A151445.P16505230046120011529
-
-`A239499((n+2)²)+1`
--/
-
-namespace A151445.P16505230046120011529
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A239499 ((n + 2) ^ 2) + 1
-
-end
-
-end A151445.P16505230046120011529
-
 /-! ## A151445.P3498156782338790344
 
 `A309135(a(n-1))+n` with `a(0)=1`
@@ -2386,6 +2329,21 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A151445.P3498156782338790344
+
+/-! ## A151445.P9798197591825739126
+
+`A023193(A149663(n))`
+-/
+
+namespace A151445.P9798197591825739126
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A023193 (A149663 n).toNat
+
+end
+
+end A151445.P9798197591825739126
 
 /-!
 # A151446: Number of walks within N^2 (the first quadrant of Z^2) starting at (0,0), ending on the vertical axis and consisting of n steps taken from {(-1, 0), (-1, 1), (0, -1), (0, 1), (1, -1)}.
@@ -2459,20 +2417,20 @@ end
 
 end A151447.P391400899249275644
 
-/-! ## A151447.P1915717761508316832
+/-! ## A151447.P11520954068089911111
 
-`A096457(A149202(n))-A105517(A000108(n))`
+`A154099(A133343(n))`
 -/
 
-namespace A151447.P1915717761508316832
+namespace A151447.P11520954068089911111
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A096457 (A149202 n).toNat - A105517 (A000108 n).toNat
+  A154099 (A133343 n).toNat
 
 end
 
-end A151447.P1915717761508316832
+end A151447.P11520954068089911111
 
 /-!
 # A151448: Number of walks within N^2 (the first quadrant of Z^2) starting at (0,0), ending on the vertical axis and consisting of n steps taken from {(-1, 0), (-1, 1), (0, -1), (0, 1), (1, 1)}.
@@ -3193,21 +3151,6 @@ end A151465.P9707610660832785381
 The programs for A151467, there is no canonical definition to state claims against.
 -/
 
-/-! ## A151467.P2317066932594151563
-
-`A351978(A156787(n+1)-1)`
--/
-
-namespace A151467.P2317066932594151563
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A351978 (A156787 (n + 1) - 1).toNat
-
-end
-
-end A151467.P2317066932594151563
-
 /-! ## A151467.P18386404223212000583
 
 `A099056(A129598(n+1))%A099073(n+1)`
@@ -3243,21 +3186,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A151468.P2586580749270859767
-
-/-! ## A151468.P11129390166263231929
-
-`A270789(n)+A121554(A303022(n+1))`
--/
-
-namespace A151468.P11129390166263231929
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A270789 n + A121554 (A303022 (n + 1)).toNat
-
-end
-
-end A151468.P11129390166263231929
 
 /-! ## A151468.P5843553538732842638
 
@@ -4354,29 +4282,6 @@ def P8320420353659306815.Spec : Prop :=
 
 end A151483
 
-/-! ## A151483.P2432642732939413200
-
-`ceil(2^(n-1))*A331682(A316471(n+2))`
--/
-
-namespace A151483.P2432642732939413200
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈(2 : ℚ) ^ ((n : ℤ) - 1 : ℤ)⌉ * A331682 (A316471 (n + 2)).toNat
-
-end
-
-end A151483.P2432642732939413200
-
-namespace A151483
-
-/-- `ceil(2^(n-1))*A331682(A316471(n+2))` -/
-def P2432642732939413200.Spec : Prop :=
-  ∀ n, P2432642732939413200.a n = A151483 n
-
-end A151483
-
 /-!
 # A151484: Number of walks within N^2 (the first quadrant of Z^2) starting at (0,0), ending on the vertical axis and consisting of n steps taken from {(-1, 0), (-1, 1), (0, -1), (0, 1), (1, -1), (1, 1)}.
 
@@ -4456,27 +4361,6 @@ end
 end A151485.P14919060851170602203
 
 /-!
-# A151486: Number of walks within N^2 (the first quadrant of Z^2) starting at (0,0), ending on the vertical axis and consisting of n steps taken from {(-1, 0), (-1, 1), (0, -1), (1, -1), (1, 0), (1, 1)}.
-
-The programs for A151486, there is no canonical definition to state claims against.
--/
-
-/-! ## A151486.P5856138295642202656
-
-`A351982(A083209(n+1))-1`
--/
-
-namespace A151486.P5856138295642202656
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A351982 (A083209 (n + 1)).toNat - 1
-
-end
-
-end A151486.P5856138295642202656
-
-/-!
 # A151487: Number of walks within N^2 (the first quadrant of Z^2) starting at (0,0), ending on the vertical axis and consisting of n steps taken from {(-1, 0), (-1, 1), (0, 1), (1, -1), (1, 0), (1, 1)}.
 
 The programs for A151487, there is no canonical definition to state claims against.
@@ -4499,21 +4383,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A151487.P10772097889456563120
-
-/-! ## A151487.P2139418498796022634
-
-`A107821(A149720(n))`
--/
-
-namespace A151487.P2139418498796022634
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A107821 (A149720 n).toNat
-
-end
-
-end A151487.P2139418498796022634
 
 /-!
 # A151488: Number of walks within N^2 (the first quadrant of Z^2) starting at (0,0), ending on the vertical axis and consisting of n steps taken from {(-1, 1), (0, -1), (0, 1), (1, -1), (1, 0), (1, 1)}.
@@ -4707,21 +4576,6 @@ end A151493.P8447136278845498719
 The programs for A151494, there is no canonical definition to state claims against.
 -/
 
-/-! ## A151494.P14570775364615020537
-
-`A195185(A149796(n))`
--/
-
-namespace A151494.P14570775364615020537
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A195185 (A149796 n).toNat
-
-end
-
-end A151494.P14570775364615020537
-
 /-! ## A151494.P1088200592542660741
 
 `A314625(A089412(n)-1)`
@@ -4847,36 +4701,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A151497.P14368031680737809250
-
-/-! ## A151497.P17947458626449270835
-
-`A340572(n)+A122312(A010355(n+1))`
--/
-
-namespace A151497.P17947458626449270835
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A340572 n + A122312 (A010355 (n + 1)).toNat
-
-end
-
-end A151497.P17947458626449270835
-
-/-! ## A151497.P3881163084597769459
-
-`A304974(n)+A191607(A335019(n+1))`
--/
-
-namespace A151497.P3881163084597769459
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A304974 n + A191607 (A335019 (n + 1)).toNat
-
-end
-
-end A151497.P3881163084597769459
 
 /-!
 # A151498: Number of walks within N^2 (the first quadrant of Z^2) starting at (0,0), ending on the vertical axis and consisting of 2 n steps taken from {(-1, 1), (1, -1), (1, 0)}.

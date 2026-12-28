@@ -1,5 +1,5 @@
 {
-  "description": "n^6 mod 47.",
+  "description": "a(n) = n^6 mod 47.",
   "id": "A070687",
   "mentions": [],
   "tags": [

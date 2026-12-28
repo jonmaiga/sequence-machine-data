@@ -7,24 +7,21 @@ import Seq.B000.C003
 import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C008
-import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
+import Seq.B000.C012
 import Seq.B000.C014
 import Seq.B000.C016
 import Seq.B000.C017
-import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C022
-import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C040
-import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C050
 import Seq.B000.C053
@@ -75,7 +72,6 @@ import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
-import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
@@ -90,7 +86,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.unfold_grind_references
 import Tactics.generating_function
@@ -120,27 +115,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A283101.P4731523961639060374
-
-/-!
-# A283102: Number of A'Campo forests of degree n and co-dimension 4.
-
-The programs for A283102, there is no canonical definition to state claims against.
--/
-
-/-! ## A283102.P3813415125715818274
-
-`C(4*(n+1), 4)%A179837(C(n², 2)/3)`
--/
-
-namespace A283102.P3813415125715818274
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Nat.choose (4 * (n + 1)) 4 : ℤ) (A179837 (SequenceMachineLib.roundAway ((Nat.choose (n ^ 2) 2 : ℚ) / 3)).toNat)
-
-end
-
-end A283102.P3813415125715818274
 
 /-!
 # A283103: Number of A'Campo forests of degree n and co-dimension 5.
@@ -1564,21 +1538,6 @@ end
 
 end A283111.P9722894885365470451
 
-/-! ## A283111.P12988499676952161713
-
-`A239494(A133641(n+1))`
--/
-
-namespace A283111.P12988499676952161713
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A239494 (A133641 (n + 1)).toNat
-
-end
-
-end A283111.P12988499676952161713
-
 /-!
 # A283114: Number of nonequivalent ways (mod D_3) to place 3 points on an n X n X n triangular grid so that no two of them are on the same row, column or diagonal.
 
@@ -1641,21 +1600,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A283115.P17653995729995139473
-
-/-! ## A283115.P7435312384317258986
-
-`A165072(A112424(n+1)+3)`
--/
-
-namespace A283115.P7435312384317258986
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A165072 (A112424 (n + 1) + 3).toNat
-
-end
-
-end A283115.P7435312384317258986
 
 /-!
 # A283116: Number of nonequivalent ways (mod D_3) to place 5 points on an n X n X n triangular grid so that no two of them are on the same row, column or diagonal.
@@ -2948,6 +2892,21 @@ end
 
 end A283130.P14047884815774024434
 
+/-! ## A283130.P3228179064251623015
+
+`A115060(A295716(n+1))`
+-/
+
+namespace A283130.P3228179064251623015
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A115060 (A295716 (n + 1)).toNat
+
+end
+
+end A283130.P3228179064251623015
+
 /-!
 # A283131: A different representation (1 mapped to 1, 2 mapped to -1) of the Linus sequence (A006345): a(n) "breaks the pattern" by avoiding the longest doubled suffix.
 
@@ -3109,21 +3068,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A283132.P12545072326291574943
-
-/-! ## A283132.P1827421191501047168
-
-`xor(A278344(n), A333487(A024737(n+1)))`
--/
-
-namespace A283132.P1827421191501047168
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.xor (A278344 n) (A333487 (A024737 (n + 1)).toNat)
-
-end
-
-end A283132.P1827421191501047168
 
 /-!
 # A283133: Binary representation of the x-axis, from the origin to the right edge, of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 581", based on the 5-celled von Neumann neighborhood.
@@ -4126,6 +4070,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A283145.P170292725096443959
+
+/-! ## A283145.P17023890998012380276
+
+`A065070(A283159(n+1))`
+-/
+
+namespace A283145.P17023890998012380276
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A065070 (A283159 (n + 1)).toNat
+
+end
+
+end A283145.P17023890998012380276
 
 /-!
 # A283149: Largest k such that (p-1)! == -1 (mod p^k), where p = prime(n).

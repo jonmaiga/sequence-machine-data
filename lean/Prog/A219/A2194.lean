@@ -15,11 +15,10 @@ import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
-import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C020
-import Seq.B000.C022
-import Seq.B000.C028
+import Seq.B000.C023
+import Seq.B000.C024
 import Seq.B000.C029
 import Seq.B000.C032
 import Seq.B000.C033
@@ -30,11 +29,14 @@ import Seq.B000.C041
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C050
+import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
+import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
@@ -42,12 +44,14 @@ import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C012
 import Seq.B001.C013
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C002
 import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B002.C006
+import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
@@ -2201,21 +2205,6 @@ end
 
 end A219441.P10041838808173274634
 
-/-! ## A219441.P12126110620081436264
-
-`A219142(n+1)+A133573(A355527(3*n+5))`
--/
-
-namespace A219441.P12126110620081436264
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A219142 (n + 1) + A133573 (A355527 (3 * n + 5)).toNat
-
-end
-
-end A219441.P12126110620081436264
-
 /-! ## A219441.P13510525363132387804
 
 `A219142(n+1)-A240868(A014382(n))`
@@ -2537,21 +2526,6 @@ end
 
 end A219451.P10713266079317745890
 
-/-! ## A219451.P188804115699086666
-
-`A222248(A219403(n+1))%A359912(2*(n+2))`
--/
-
-namespace A219451.P188804115699086666
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A222248 (A219403 (n + 1)).toNat) (A359912 (2 * (n + 2)))
-
-end
-
-end A219451.P188804115699086666
-
 /-!
 # A219453: Number of n X n arrays of the minimum value of corresponding elements and their horizontal, vertical, diagonal or antidiagonal neighbors in a random, but sorted with lexicographically nondecreasing rows and columns, 0..3 n X n array.
 
@@ -2854,20 +2828,23 @@ end
 
 end A219461.P15112675217708211083
 
-/-! ## A219461.P8721754076229907097
+/-! ## A219461.P6412773674257699945
 
-`A322903(A292113(n+1))`
+`filter[A329999(n+1), A332219(#)]`
 -/
 
-namespace A219461.P8721754076229907097
+namespace A219461.P6412773674257699945
 noncomputable section
 
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A329999 (n + 1)
+
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A322903 (A292113 (n + 1)).toNat
+  f1 (SequenceMachineLib.nth (fun j => A332219 (f1 j).toNat = 1) n)
 
 end
 
-end A219461.P8721754076229907097
+end A219461.P6412773674257699945
 
 /-!
 # A219462: a(n) = Sum_{k = 1..2*n} binomial(2*n,k) * Fibonacci(2*k).
@@ -3411,6 +3388,29 @@ def P17553191882057711495.Spec : Prop :=
 
 end A219463
 
+/-! ## A219463.P5545086975396559998
+
+`A101164(n)%2`
+-/
+
+namespace A219463.P5545086975396559998
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A101164 n) 2
+
+end
+
+end A219463.P5545086975396559998
+
+namespace A219463
+
+/-- `A101164(n)%2` -/
+def P5545086975396559998.Spec : Prop :=
+  ∀ n, P5545086975396559998.a n = A219463 n
+
+end A219463
+
 /-! ## A219463.P16920775957242201315
 
 `val(A080396(n), 2)`
@@ -3596,29 +3596,6 @@ namespace A219463
 /-- `char[A268232(n+1)]` -/
 def P4154460862904100444.Spec : Prop :=
   ∀ n, (P4154460862904100444.a n : ℤ) = A219463 n
-
-end A219463
-
-/-! ## A219463.P7038151373915849145
-
-`val(A008459(n)+2, 2)`
--/
-
-namespace A219463.P7038151373915849145
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.valuation (A008459 n + 2).toNat 2
-
-end
-
-end A219463.P7038151373915849145
-
-namespace A219463
-
-/-- `val(A008459(n)+2, 2)` -/
-def P7038151373915849145.Spec : Prop :=
-  ∀ n, (P7038151373915849145.a n : ℤ) = A219463 n
 
 end A219463
 
@@ -4522,6 +4499,21 @@ end
 
 end A219479.P10217794455454723713
 
+/-! ## A219479.P10033588905984911782
+
+`A219481(A317551(n+1))`
+-/
+
+namespace A219479.P10033588905984911782
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A219481 (A317551 (n + 1)).toNat
+
+end
+
+end A219479.P10033588905984911782
+
 /-!
 # A219480: Number of representations of n as a sum of distinct elements of the generalized Fibonacci sequence beginning 1, 7, 8, 15, 23, 38, ....
 
@@ -4612,21 +4604,6 @@ end
 
 end A219483.P4038099695777350713
 
-/-! ## A219483.P11679542170533635860
-
-`A370813(2*A007095(2*(n+2)))`
--/
-
-namespace A219483.P11679542170533635860
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A370813 (2 * A007095 (2 * (n + 2))).toNat
-
-end
-
-end A219483.P11679542170533635860
-
 /-! ## A219483.P13591099048834433999
 
 `A263635(A313703(n))`
@@ -4656,6 +4633,36 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A219483.P13367370541341652397
+
+/-! ## A219483.P7328770970189920351
+
+`A033778(A393012(n+1))`
+-/
+
+namespace A219483.P7328770970189920351
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A033778 (A393012 (n + 1)).toNat
+
+end
+
+end A219483.P7328770970189920351
+
+/-! ## A219483.P8781837953955322972
+
+`A239434(A137741(n+2))`
+-/
+
+namespace A219483.P8781837953955322972
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A239434 (A137741 (n + 2)).toNat
+
+end
+
+end A219483.P8781837953955322972
 
 /-!
 # A219484: Number of representations of n as a sum of distinct elements of the generalized Fibonacci sequence beginning 2, 9, 11, 20, 31, 51, ....
@@ -4969,21 +4976,6 @@ end A219487.P15088624848683591628
 The programs for A219488, there is no canonical definition to state claims against.
 -/
 
-/-! ## A219488.P8668509751232238190
-
-`and(A302242(2*n+3), A327125(n+3))`
--/
-
-namespace A219488.P8668509751232238190
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.land (A302242 (2 * n + 3)) (A327125 (n + 3))
-
-end
-
-end A219488.P8668509751232238190
-
 /-! ## A219488.P14042735710480724921
 
 `and(A112607(A306600(n)), A235151(n+1))`
@@ -5014,21 +5006,6 @@ end
 
 end A219488.P5275398404606935819
 
-/-! ## A219488.P10381954668769669483
-
-`A193796(A246647(n+1))%3`
--/
-
-namespace A219488.P10381954668769669483
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A193796 (A246647 (n + 1)).toNat) 3
-
-end
-
-end A219488.P10381954668769669483
-
 /-! ## A219488.P11341573613991571390
 
 `val(A188434(A084920(n+1)), 5)`
@@ -5043,6 +5020,36 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A219488.P11341573613991571390
+
+/-! ## A219488.P17505863849800092295
+
+`A069849(A020318(n+2))`
+-/
+
+namespace A219488.P17505863849800092295
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A069849 (A020318 (n + 2)).toNat
+
+end
+
+end A219488.P17505863849800092295
+
+/-! ## A219488.P14188128802116439513
+
+`A328891(A315199(n))`
+-/
+
+namespace A219488.P14188128802116439513
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A328891 (A315199 n).toNat
+
+end
+
+end A219488.P14188128802116439513
 
 /-!
 # A219489: Number of representations of n as a sum of distinct elements of the generalized Fibonacci sequence beginning 5, 1, 6, 7, 13, 20, ....
@@ -5137,21 +5144,6 @@ end
 
 end A219490.P8452517599191473788
 
-/-! ## A219490.P18241562827807032311
-
-`A333627(A374700(n)*A375124(3*n+1))`
--/
-
-namespace A219490.P18241562827807032311
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A333627 (A374700 n * A375124 (3 * n + 1)).toNat
-
-end
-
-end A219490.P18241562827807032311
-
 /-! ## A219490.P14909866223461393399
 
 `A263635(A004474(n)+12)`
@@ -5181,6 +5173,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A219490.P9205878219533903564
+
+/-! ## A219490.P16775311105210604751
+
+`A004548(A393464(n+2))`
+-/
+
+namespace A219490.P16775311105210604751
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004548 (A393464 (n + 2)).toNat
+
+end
+
+end A219490.P16775311105210604751
 
 /-!
 # A219491: Number of representations of n as a sum of distinct elements of the generalized Fibonacci sequence beginning 5, 3, 8, 11, 19, 30, ....
@@ -5331,21 +5338,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A219492.P7620913275859638084
-
-/-! ## A219492.P683749538120239695
-
-`val(A316841(A068564(n+1)), 4)`
--/
-
-namespace A219492.P683749538120239695
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.valuation (A316841 (A068564 (n + 1)).toNat).toNat 4
-
-end
-
-end A219492.P683749538120239695
 
 /-!
 # A219493: Number of representations of n as a sum of distinct elements of the generalized Fibonacci sequence beginning 6, 1, 7, 8, 15, 23, ....

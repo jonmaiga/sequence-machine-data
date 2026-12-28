@@ -1,5 +1,5 @@
 {
-  "description": "a(n) = 1 if the maximal exponent in the prime factorization of A327860(n) is greater than or equal to the maximal exponent in the prime factorization of n, otherwise 0.",
+  "description": "a(n) = 1 if the maximum exponent in the prime factorization of A327860(n) is greater than or equal to the maximum exponent in the prime factorization of n, otherwise 0.",
   "id": "A351077",
   "mentions": [
     "A003415",

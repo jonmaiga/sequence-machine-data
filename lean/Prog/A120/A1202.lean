@@ -13,6 +13,7 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
+import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
@@ -31,15 +32,15 @@ import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C036
-import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
+import Seq.B000.C041
 import Seq.B000.C043
-import Seq.B000.C044
+import Seq.B000.C045
 import Seq.B000.C046
-import Seq.B000.C047
-import Seq.B000.C052
+import Seq.B000.C048
+import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -56,7 +57,6 @@ import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C003
-import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B002.C006
 import Seq.B002.C007
@@ -103,7 +103,6 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
-import Tactics.Generated.offset_window_closers_references
 import Tactics.Generated.unfold_grind_references
 import Tactics.unfold_references
 
@@ -3759,21 +3758,6 @@ end
 
 end A120242.P6512419760128712999
 
-/-! ## A120242.P9508775060602921685
-
-`A309079(A082662(n+1)%A367300(3*n+2))`
--/
-
-namespace A120242.P9508775060602921685
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A309079 (Int.tmod (A082662 (n + 1)) (A367300 (3 * n + 2))).toNat
-
-end
-
-end A120242.P9508775060602921685
-
 /-! ## A120242.P18413689237796728075
 
 `A372166(A242706(n+1))`
@@ -3803,6 +3787,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A120242.P3231603732890133003
+
+/-! ## A120242.P10175347524999739938
+
+`A322864(A043317(n+2))`
+-/
+
+namespace A120242.P10175347524999739938
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A322864 (A043317 (n + 2)).toNat
+
+end
+
+end A120242.P10175347524999739938
 
 /-!
 # A120243: Numbers k such that {k*sqrt(2)} < 1/2, where { } = fractional part.
@@ -5954,35 +5953,20 @@ end
 
 end A120258.P16065538339644083538
 
-/-! ## A120258.P7836828278297961995
+/-! ## A120258.P8520559224929295368
 
-`A265572(A201198(n))`
+`A331162(A349933(n))`
 -/
 
-namespace A120258.P7836828278297961995
+namespace A120258.P8520559224929295368
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A265572 (A201198 n).toNat
+  A331162 (A349933 n).toNat
 
 end
 
-end A120258.P7836828278297961995
-
-/-! ## A120258.P18065905674229221058
-
-`A265556(A349933(n))`
--/
-
-namespace A120258.P18065905674229221058
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A265556 (A349933 n).toNat
-
-end
-
-end A120258.P18065905674229221058
+end A120258.P8520559224929295368
 
 /-!
 # A120259: Row sums of number triangle A120258.
@@ -6916,21 +6900,6 @@ end
 
 end A120271.P7652912099747801780
 
-/-! ## A120271.P9496891028708710777
-
-`A078456(n+1)/gcd(A078456(n+1), A078456(n+2))`
--/
-
-namespace A120271.P9496891028708710777
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A078456 (n + 1) : ℚ) / (Int.gcd (A078456 (n + 1)) (A078456 (n + 2)) : ℚ)
-
-end
-
-end A120271.P9496891028708710777
-
 /-! ## A120271.P12587004395790562752
 
 `A078456(n+1)/(A006093(n+1)/A128646(n+1)*A005867(n))`
@@ -6945,6 +6914,21 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A120271.P12587004395790562752
+
+/-! ## A120271.P9496891028708710777
+
+`A078456(n+1)/gcd(A078456(n+1), A078456(n+2))`
+-/
+
+namespace A120271.P9496891028708710777
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A078456 (n + 1) : ℚ) / (Int.gcd (A078456 (n + 1)) (A078456 (n + 2)) : ℚ)
+
+end
+
+end A120271.P9496891028708710777
 
 /-!
 # A120272: Numerator of Sum_{k=1..n} k/prime(k).
@@ -8225,6 +8209,21 @@ end
 
 end A120283.P16802044273844071462
 
+/-! ## A120283.P7983725979119336766
+
+`A197419((n+1)*(2*n+3))`
+-/
+
+namespace A120283.P7983725979119336766
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A197419 ((n + 1) * (2 * n + 3))
+
+end
+
+end A120283.P7983725979119336766
+
 /-! ## A120283.P10461541147950217587
 
 `A120282(n+1)+A072230(A253145(2*n+1))`
@@ -8239,30 +8238,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A120283.P10461541147950217587
-
-/-!
-# A120284: Numerator of absolute value of Sum_{k=1..n} (-1)^(k+1)*(2*k+1)*(Sum_{i=1..k} 1/i).
-
-The programs for A120284, there is no canonical definition to state claims against.
--/
-
-/-! ## A120284.P1184396299215173749
-
-`record[gcd(A318978(n+1), A386762(n+1))]`
--/
-
-namespace A120284.P1184396299215173749
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (A318978 (n + 1)) (A386762 (n + 1))
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A120284.P1184396299215173749
 
 /-!
 # A120285: Numerator of harmonic number H(p-1) = Sum_{k=1..p-1} 1/k for prime p.
@@ -8813,10 +8788,6 @@ namespace A120297
 def P17062384510634119215.Spec : Prop :=
   ∀ n, P17062384510634119215.a n = A120297 (n + 1)
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P17062384510634119215.correct : P17062384510634119215.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A120297] [A120297.P17062384510634119215.a, A120297.P9281654738352181791.a] [A000045, A000045.P11838749114346432762.a, A001911, A001911.P2299546665043418976.a, A168193, A168193.P10033512296613066054.a]
-
 end A120297
 
 /-! ## A120297.P18306329366495587137
@@ -8986,10 +8957,6 @@ namespace A120297
 /-- `A000126(2*(n+1))-A192760(n+1)+n` -/
 def P543987870301264968.Spec : Prop :=
   ∀ n, P543987870301264968.a n = A120297 (n + 1)
-
-/-- Found by the tactic `offset_window_closers_references`. -/
-theorem P543987870301264968.correct : P543987870301264968.Spec := by
-  sequence_tactic Tactics.offset_window_closers_references [A120297] [A120297.P543987870301264968.a, A120297.P9281654738352181791.a] [A000045, A000045.P11838749114346432762.a, A000126, A000126.P17902304590121729003.a, A192760, A192760.P1234874715477310428.a]
 
 end A120297
 

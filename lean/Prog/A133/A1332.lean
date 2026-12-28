@@ -24,14 +24,15 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
+import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
-import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
+import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
@@ -42,6 +43,7 @@ import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
@@ -56,6 +58,7 @@ import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C012
 import Seq.B001.C013
+import Seq.B001.C014
 import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
@@ -100,7 +103,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C024
+import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -2004,6 +2007,33 @@ namespace A133209
 /-- `A016116(2*n)+2*A138232(2*n)` -/
 def P10625912289432776145.Spec : Prop :=
   ∀ n, P10625912289432776145.a n = A133209 n
+
+end A133209
+
+/-! ## A133209.P2689483133703852011
+
+`A146559(n+1)+A146559(n+1)+A000079(n)`
+-/
+
+namespace A133209.P2689483133703852011
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A146559 (n + 1) + A146559 (n + 1) + A000079 n
+
+end
+
+end A133209.P2689483133703852011
+
+namespace A133209
+
+/-- `A146559(n+1)+A146559(n+1)+A000079(n)` -/
+def P2689483133703852011.Spec : Prop :=
+  ∀ n, P2689483133703852011.a n = A133209 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P2689483133703852011.correct : P2689483133703852011.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A133209] [A133209.P2689483133703852011.a, A133209.P3128229133653818193.a] [A000079, A000079.P10855139691139572931.a, A146559, A146559.P10823798363315330489.a]
 
 end A133209
 
@@ -6890,51 +6920,6 @@ end A133254.P9730477026307913174
 The programs for A133255, there is no canonical definition to state claims against.
 -/
 
-/-! ## A133255.P5943342791947617420
-
-`gcd((1-C(∑[char[∑[n]]], 2)+n)*∑[char[∑[n+1]]]!, A191426((n-C(∑[char[∑[n]]], 2))!))`
--/
-
-namespace A133255.P5943342791947617420
-noncomputable section
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f3 j
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  if ∃ j, f2 j = n then 1 else 0
-
-def f6 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f5 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f6 j
-
-open Classical in
-def f4 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  if ∃ j, f5 j = n then 1 else 0
-
-def f9 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f8 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f9 j
-
-open Classical in
-def f7 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  if ∃ j, f8 j = n then 1 else 0
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd ((1 - (Nat.choose (∑ j ∈ Finset.range (n + 1), f1 j) 2 : ℤ) + (n : ℤ)) * (Nat.factorial (∑ j ∈ Finset.range (n + 1), f4 j) : ℤ)) (A191426 (Nat.factorial ((n : ℤ) - (Nat.choose (∑ j ∈ Finset.range (n + 1), f7 j) 2 : ℤ)).toNat))
-
-end
-
-end A133255.P5943342791947617420
-
 /-! ## A133255.P3273652902551992433
 
 `A140207(n)^A106594(A068045(n))`
@@ -11216,35 +11201,80 @@ end A133275
 The programs for A133277, there is no canonical definition to state claims against.
 -/
 
-/-! ## A133277.P1168200473826148329
+/-! ## A133277.P4381366005521571328
 
-`A262463(A113460(n+1))`
+`A037279(A133276(n+1))`
 -/
 
-namespace A133277.P1168200473826148329
+namespace A133277.P4381366005521571328
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A262463 (A113460 (n + 1)).toNat
+  A037279 (A133276 (n + 1)).toNat
 
 end
 
-end A133277.P1168200473826148329
+end A133277.P4381366005521571328
 
-/-! ## A133277.P9304068155407403639
+/-! ## A133277.P12747194977118633749
 
-`A262463(A086786(n+1))`
+`lcm(A123271(n+2), A133276(n+1))`
 -/
 
-namespace A133277.P9304068155407403639
+namespace A133277.P12747194977118633749
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm (A123271 (n + 2)) (A133276 (n + 1))
+
+end
+
+end A133277.P12747194977118633749
+
+/-! ## A133277.P2723216718927307967
+
+`min(A114670(n+1), A133276(n+1))`
+-/
+
+namespace A133277.P2723216718927307967
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A262463 (A086786 (n + 1)).toNat
+  min (A114670 (n + 1)) (A133276 (n + 1))
 
 end
 
-end A133277.P9304068155407403639
+end A133277.P2723216718927307967
+
+/-! ## A133277.P5564319793105036247
+
+`A133276(n+1)%A002762(n)`
+-/
+
+namespace A133277.P5564319793105036247
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A133276 (n + 1)) (A002762 n)
+
+end
+
+end A133277.P5564319793105036247
+
+/-! ## A133277.P14198895688378652355
+
+`and(A133276(n+1), A211997(n+1))`
+-/
+
+namespace A133277.P14198895688378652355
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A133276 (n + 1)) (A211997 (n + 1))
+
+end
+
+end A133277.P14198895688378652355
 
 /-!
 # A133278: Triangle read by rows, with n-th row the smallest non-constant n-term arithmetic progression of primes beginning with prime(n).
@@ -12840,6 +12870,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A133287.P15430600688846518139
+
+/-! ## A133287.P14314908721341168344
+
+`A303833(A000055(A304311(n)))+n`
+-/
+
+namespace A133287.P14314908721341168344
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A303833 (A000055 (A304311 n).toNat).toNat + (n : ℤ)
+
+end
+
+end A133287.P14314908721341168344
 
 /-!
 # A133289: Riordan matrix T from A084358 (lists of sets of lists) inverse to the Riordan matrix TI = 2I-A129652 formed from A000262 (number of sets of lists) and reciprocal under a partition transform.

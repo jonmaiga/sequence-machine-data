@@ -1,5 +1,5 @@
 {
-  "description": "Difference between the maximal exponent in the prime factorization of A327860(n) and the maximal exponent in the prime factorization of n.",
+  "description": "Difference between the maximum exponent in the prime factorization of A327860(n) and the maximum exponent in the prime factorization of n.",
   "id": "A351074",
   "mentions": [
     "A051903",

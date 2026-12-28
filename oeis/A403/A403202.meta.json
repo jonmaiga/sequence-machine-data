@@ -1,0 +1,25 @@
+{
+  "description": "Let k = A000396(n) be the n-th perfect number, a(n) is the least number m such that k * d * m - 1 is prime for all of the aliquot divisors d of k; a(n) = -1 if no such m exists.",
+  "id": "A403202",
+  "mentions": [
+    "A000396",
+    "A002997",
+    "A006972",
+    "A067256",
+    "A290810",
+    "A290811",
+    "A319008",
+    "A403198",
+    "A403200"
+  ],
+  "tags": [
+    "hard",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 4,
+    "source": "oeis-entry"
+  }
+}

@@ -1,11 +1,12 @@
 {
-  "description": "Nonsquarefree weak numbers k that are not products of primorials, whose squarefree kernel is a primorial.",
+  "description": "Weak numbers k that are not products of primorials, whose squarefree kernel is a primorial.",
   "id": "A386224",
   "mentions": [
     "A001694",
     "A002110",
     "A005117",
     "A007947",
+    "A013929",
     "A025487",
     "A052485",
     "A055932",

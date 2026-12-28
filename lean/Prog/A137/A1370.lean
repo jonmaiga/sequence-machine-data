@@ -4,7 +4,7 @@ import Seq.B000.C001
 import Seq.B000.C002
 import Seq.B000.C010
 import Seq.B000.C013
-import Seq.B000.C014
+import Seq.B000.C015
 import Seq.B000.C018
 import Seq.B000.C031
 import Seq.B000.C041
@@ -16,7 +16,6 @@ import Seq.B003.C001
 import Seq.B004.C000
 import Seq.B005.C000
 import Seq.B008.C000
-import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -36,7 +35,6 @@ import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 
 /-!
@@ -421,21 +419,6 @@ end A137013.P12826997489911368441
 
 The programs for A137015, there is no canonical definition to state claims against.
 -/
-
-/-! ## A137015.P418679426261997280
-
-`or(A000578(n), A347578(A007510(n+1)))`
--/
-
-namespace A137015.P418679426261997280
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (A000578 n) (A347578 (A007510 (n + 1)).toNat)
-
-end
-
-end A137015.P418679426261997280
 
 /-! ## A137015.P13642343920101117739
 

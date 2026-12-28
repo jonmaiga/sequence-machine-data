@@ -2,16 +2,19 @@
   "description": "Parity of pi(10^n).",
   "id": "A219071",
   "mentions": [
+    "A000035",
     "A006880",
     "A219097",
     "A219098"
   ],
   "tags": [
+    "formulas",
+    "more",
     "nonn"
   ],
   "terms": {
     "offset": 0,
-    "size": 29,
+    "size": 33,
     "source": "oeis-entry"
   }
 }

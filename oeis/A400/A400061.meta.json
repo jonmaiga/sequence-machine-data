@@ -1,0 +1,21 @@
+{
+  "description": "Number of binary words of length L = A020914(n) with n ones having no admissible cyclic rotation (A100982).",
+  "id": "A400061",
+  "mentions": [
+    "A020914",
+    "A056576",
+    "A100982",
+    "A122442",
+    "A402443"
+  ],
+  "tags": [
+    "base",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 30,
+    "source": "oeis-bfile"
+  }
+}

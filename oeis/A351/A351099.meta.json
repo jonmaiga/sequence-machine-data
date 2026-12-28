@@ -1,5 +1,5 @@
 {
-  "description": "Composite numbers k such that the maximal digit value in primorial base expansion of the arithmetic derivative of k is not larger than the maximal exponent in the prime factorization of k.",
+  "description": "Composite numbers k such that the maximum digit value in primorial base expansion of the arithmetic derivative of k is not larger than the maximum exponent in the prime factorization of k.",
   "id": "A351099",
   "mentions": [
     "A003415",
@@ -17,6 +17,6 @@
   "terms": {
     "offset": 1,
     "size": 71,
-    "source": "oeis-entry"
+    "source": "joeis"
   }
 }

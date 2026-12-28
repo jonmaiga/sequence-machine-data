@@ -13,6 +13,7 @@ import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
+import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
@@ -26,13 +27,12 @@ import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C026
-import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
-import Seq.B000.C032
 import Seq.B000.C033
+import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C040
 import Seq.B000.C041
@@ -40,7 +40,6 @@ import Seq.B000.C042
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
-import Seq.B000.C048
 import Seq.B000.C049
 import Seq.B001.C000
 import Seq.B001.C001
@@ -54,7 +53,6 @@ import Seq.B001.C008
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
-import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -76,8 +74,10 @@ import Seq.B004.C003
 import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
+import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B006.C001
+import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
@@ -106,7 +106,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -167,6 +166,21 @@ end A162501.P6371405148126037471
 The programs for A162502, there is no canonical definition to state claims against.
 -/
 
+/-! ## A162502.P9906424130415811877
+
+`A162504(A162501(n+1))`
+-/
+
+namespace A162502.P9906424130415811877
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A162504 (A162501 (n + 1)).toNat
+
+end
+
+end A162502.P9906424130415811877
+
 /-! ## A162502.P7188370231361166399
 
 `fo[A162501(n+1)-1]+1`
@@ -184,36 +198,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A162502.P7188370231361166399
-
-/-! ## A162502.P5934312663895322973
-
-`A162501(A162504(n+1))`
--/
-
-namespace A162502.P5934312663895322973
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A162501 (A162504 (n + 1)).toNat
-
-end
-
-end A162502.P5934312663895322973
-
-/-! ## A162502.P9906424130415811877
-
-`A162504(A162501(n+1))`
--/
-
-namespace A162502.P9906424130415811877
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A162504 (A162501 (n + 1)).toNat
-
-end
-
-end A162502.P9906424130415811877
 
 /-!
 # A162503: A162501(A162501(n)).
@@ -237,6 +221,24 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A162503.P14532386705534274522
+
+/-! ## A162503.P6710026778013021532
+
+`fo[A162504(n+1)-1]+1`
+-/
+
+namespace A162503.P6710026778013021532
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A162504 (n + 1) - 1
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = (n : ℤ)) 0 + 1
+
+end
+
+end A162503.P6710026778013021532
 
 /-!
 # A162504: A162502(A162502(n)).
@@ -1516,6 +1518,29 @@ def P9523702196815373263.Spec : Prop :=
 
 end A162511
 
+/-! ## A162511.P17133011598614274496
+
+`A355683(A350388(n+1))`
+-/
+
+namespace A162511.P17133011598614274496
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A355683 (A350388 (n + 1)).toNat
+
+end
+
+end A162511.P17133011598614274496
+
+namespace A162511
+
+/-- `A355683(A350388(n+1))` -/
+def P17133011598614274496.Spec : Prop :=
+  ∀ n, P17133011598614274496.a n = A162511 (n + 1)
+
+end A162511
+
 /-! ## A162511.P3590136971312425153
 
 `A011596(abs(A162512(n+1)))`
@@ -1663,32 +1688,6 @@ namespace A162511
 /-- `∑{d}[n+1, A023900(#)*A333569((n+1)/#)]` -/
 def P2799836606291565601.Spec : Prop :=
   ∀ n, P2799836606291565601.a n = A162511 (n + 1)
-
-end A162511
-
-/-! ## A162511.P16715092717866077531
-
-`∑{d}[n+1, A055615(#)*A327668((n+1)/#)]`
--/
-
-namespace A162511.P16715092717866077531
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f1 n), A055615 d * A327668 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (d : ℚ))).toNat
-
-end
-
-end A162511.P16715092717866077531
-
-namespace A162511
-
-/-- `∑{d}[n+1, A055615(#)*A327668((n+1)/#)]` -/
-def P16715092717866077531.Spec : Prop :=
-  ∀ n, P16715092717866077531.a n = A162511 (n + 1)
 
 end A162511
 
@@ -2233,9 +2232,9 @@ end A162514
 /-!
 # A162515: Triangle of coefficients of polynomials defined by Binet form: P(n,x) = (U^n - L^n)/d, where U = (x + d)/2, L = (x - d)/2, d = sqrt(x^2 + 4).
 
-The programs for A162515, the canonical program `A162515.P5058619030763213821` is in `Seq.B003.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A162515 has offset 0).
+The programs for A162515, the canonical program `A162515.P5058619030763213821` is in `Seq.B003.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A162515 has offset 0).
 
-The definition of A162515 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 5152 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A162515 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 9870 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A162515.P17615265387374152058
@@ -2275,7 +2274,7 @@ end A162515
 
 `abs(A049310(A038722(1+n)))`
 
-The canonical program, it is in `Seq.B003.C002`.
+The canonical program, it is in `Seq.B003.C003`.
 -/
 
 namespace A162515
@@ -4341,7 +4340,7 @@ end A162534
 
 The programs for A162535, the canonical program `A162535.P17899088752392247826` is in `Seq.B009.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A162535 has offset 1).
 
-The definition of A162535 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 3253 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A162535 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 3971 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A162535.P17899088752392247826
@@ -5329,7 +5328,7 @@ end A162547.P12001154757751064716
 /-!
 # A162548: A Chebyshev transform of the little Schroeder numbers A001003.
 
-The programs for A162548, the canonical program `A162548.P7231852609785431725` is in `Seq.B003.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A162548 has offset 0).
+The programs for A162548, the canonical program `A162548.P7231852609785431725` is in `Seq.B003.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A162548 has offset 0).
 
 The definition of A162548 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 138 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -5338,7 +5337,7 @@ The definition of A162548 is `conjectured`: the Lean definition is a formula tha
 
 `(A162543(n)+A056594(n))/2`
 
-The canonical program, it is in `Seq.B003.C002`.
+The canonical program, it is in `Seq.B003.C003`.
 -/
 
 namespace A162548
@@ -9423,7 +9422,7 @@ end A162567.P1995423715779705463
 /-!
 # A162568: Primes of the form prime(k)+prime(k+1)+3.
 
-The programs for A162568, the canonical program `A162568.P12841247606361069732` is in `Seq.B003.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A162568 has offset 1).
+The programs for A162568, the canonical program `A162568.P12841247606361069732` is in `Seq.B003.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A162568 has offset 1).
 
 The definition of A162568 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2340 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -9432,7 +9431,7 @@ The definition of A162568 is `conjectured`: the Lean definition is a formula tha
 
 `p?[A323139(n+1)+3]`
 
-The canonical program, it is in `Seq.B003.C002`.
+The canonical program, it is in `Seq.B003.C003`.
 -/
 
 namespace A162568
@@ -9980,7 +9979,7 @@ end A162568
 /-!
 # A162569: Primes of the form A001043(j)-3.
 
-The programs for A162569, the canonical program `A162569.P4146132423405660050` is in `Seq.B003.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A162569 has offset 1).
+The programs for A162569, the canonical program `A162569.P4146132423405660050` is in `Seq.B003.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A162569 has offset 1).
 
 The definition of A162569 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2370 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -9989,7 +9988,7 @@ The definition of A162569 is `conjectured`: the Lean definition is a formula tha
 
 `p?[A323139(n+1)-3]`
 
-The canonical program, it is in `Seq.B003.C002`.
+The canonical program, it is in `Seq.B003.C003`.
 -/
 
 namespace A162569
@@ -11469,27 +11468,6 @@ end
 
 end A162579.P14811271550559771276
 
-/-! ## A162579.P7101270232468631954
-
-`A191218(lt[A396998(3*n+4), A396999(2*(n+2))])`
--/
-
-namespace A162579.P7101270232468631954
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A396998 (3 * n + 4)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A396999 (2 * (n + 2))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A191218 (SequenceMachineLib.nth (fun j => f1 j < f2 j) n)
-
-end
-
-end A162579.P7101270232468631954
-
 /-!
 # A162580: G.f.: A(x) = exp( 2*Sum_{n>=1} 2^[A007814(n)^2] * x^n/n ), where A007814(n) = exponent of highest power of 2 dividing n.
 
@@ -12832,27 +12810,6 @@ end
 
 end A162597.P8039767934630559822
 
-/-! ## A162597.P7698534759310093258
-
-`A008846(lt[A048994(n), A267699(n)])`
--/
-
-namespace A162597.P7698534759310093258
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A048994 n
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A267699 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008846 (SequenceMachineLib.nth (fun j => f1 j < f2 j) n)
-
-end
-
-end A162597.P7698534759310093258
-
 /-! ## A162597.P15533668261314106818
 
 `∩[A008846(n+1), A359544(n+1)]`
@@ -12918,6 +12875,28 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A162597.P15114332613489563331
+
+/-! ## A162597.P7920900186477766644
+
+`∩[A339952(n+1), A359544(n+1)]`
+-/
+
+namespace A162597.P7920900186477766644
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A339952 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A359544 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A162597.P7920900186477766644
 
 /-!
 # A162598: Ordinal transform of A265332.

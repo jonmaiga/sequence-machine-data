@@ -1,0 +1,19 @@
+{
+  "description": "Maximum number of divisors of k for n^2 <= k < (n+1)^2.",
+  "id": "A403077",
+  "mentions": [
+    "A000005",
+    "A014085",
+    "A403078"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 66,
+    "source": "joeis"
+  }
+}

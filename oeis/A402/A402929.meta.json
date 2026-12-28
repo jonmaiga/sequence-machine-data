@@ -1,0 +1,29 @@
+{
+  "description": "a(n) = p(289*n + 277), where p(k) is the number of partitions of k.",
+  "id": "A402929",
+  "mentions": [
+    "A000041",
+    "A004009",
+    "A010829",
+    "A027364",
+    "A399794",
+    "A401612",
+    "A402796",
+    "A402824",
+    "A402826",
+    "A402827",
+    "A402828",
+    "A402831",
+    "A402927",
+    "A402928"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 7,
+    "source": "oeis-bfile"
+  }
+}

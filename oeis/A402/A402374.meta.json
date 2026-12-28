@@ -1,0 +1,21 @@
+{
+  "description": "Number of Frobenius pseudoprimes with respect to the Fibonacci polynomial x^2 - x - 1 (A212424) less than 10^n.",
+  "id": "A402374",
+  "mentions": [
+    "A000045",
+    "A055550",
+    "A081264",
+    "A212423",
+    "A212424",
+    "A319168"
+  ],
+  "tags": [
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 10,
+    "source": "oeis-entry"
+  }
+}

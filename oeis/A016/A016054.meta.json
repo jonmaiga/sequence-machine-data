@@ -1,10 +1,11 @@
 {
-  "description": "Numbers n such that (13^n - 1)/12 is prime.",
+  "description": "Numbers k such that (13^k - 1)/12 is prime.",
   "id": "A016054",
   "mentions": [
     "A028491"
   ],
   "tags": [
+    "more",
     "nonn"
   ],
   "terms": {

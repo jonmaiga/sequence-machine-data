@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of unmarked cells with at least 3 marked neighboring cells in the n X n kings' graph.",
+  "description": "Maximum number of unmarked cells with at least 3 marked neighboring cells in the n X n kings' graph.",
   "id": "A362016",
   "mentions": [
     "A075561"

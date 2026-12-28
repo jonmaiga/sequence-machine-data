@@ -1,5 +1,5 @@
 {
-  "description": "a(n) = maximal number of rational points on an elliptic curve over GF(q), where q = A246655(n) is the n-th prime power > 1.",
+  "description": "a(n) = maximum number of rational points on an elliptic curve over GF(q), where q = A246655(n) is the n-th prime power > 1.",
   "id": "A005523",
   "mentions": [
     "A000961",

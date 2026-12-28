@@ -1,0 +1,28 @@
+{
+  "oi": 111815,
+  "ps": [
+    {
+      "a": "Gottfried Helms and Paul D. Hanna",
+      "d": "2026-12-26",
+      "ix": "3^col(n)*A111816(row(n)-col(n))",
+      "mt": 253,
+      "px": [
+        "3",
+        "n",
+        "col",
+        "^",
+        "n",
+        "row",
+        "n",
+        "col",
+        "sub",
+        "A111816",
+        "*"
+      ],
+      "s": "oeis",
+      "tags": [
+        "proven"
+      ]
+    }
+  ]
+}

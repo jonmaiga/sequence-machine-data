@@ -1,0 +1,18 @@
+{
+  "description": "Number of compositions of n in which each part multiplied by its multiplicity is a perfect square.",
+  "id": "A403986",
+  "mentions": [
+    "A007913",
+    "A011782",
+    "A403985"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 46,
+    "source": "oeis-entry"
+  }
+}

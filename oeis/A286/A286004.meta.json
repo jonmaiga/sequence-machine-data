@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that 5^n is the highest power of 5 dividing A240751(n).",
+  "description": "Numbers n such that 5^n is the highest power of 5 dividing A240751(n)!.",
   "id": "A286004",
   "mentions": [
     "A005187",

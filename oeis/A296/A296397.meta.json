@@ -1,7 +1,9 @@
 {
   "description": "a(n) = a(n-1) * a(n-2) + a(n-3) * Product_{k=0..n-4} a(k)^2, with a(0) = a(1) = 1, a(2) = 2.",
   "id": "A296397",
-  "mentions": [],
+  "mentions": [
+    "A088717"
+  ],
   "tags": [
     "formulas",
     "nonn"

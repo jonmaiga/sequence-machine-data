@@ -1,0 +1,22 @@
+{
+  "description": "Lexicographically earliest sequence of positive integers in which every term after the first divides one more than the product of its two neighbors and no ordered pair of consecutive terms occurs twice.",
+  "id": "A402687",
+  "mentions": [
+    "A000010",
+    "A000045",
+    "A001906",
+    "A002487",
+    "A075075",
+    "A368147",
+    "A402688"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 92,
+    "source": "oeis-bfile"
+  }
+}

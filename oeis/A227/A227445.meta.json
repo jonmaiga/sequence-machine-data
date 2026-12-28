@@ -1,5 +1,5 @@
 {
-  "description": "Numbers n such that 7*3^(2*n)+5*3^n+1 is prime.",
+  "description": "Numbers k such that 7*3^(2*k) + 5*3^k+1 is prime.",
   "id": "A227445",
   "mentions": [
     "A058603"

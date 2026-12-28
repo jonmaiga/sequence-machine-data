@@ -1,5 +1,5 @@
 {
-  "description": "Maximal exponent in prime factorization of n-th cyclic number.",
+  "description": "Maximum exponent in the prime factorization of n-th cyclic number.",
   "id": "A087023",
   "mentions": [
     "A001913",

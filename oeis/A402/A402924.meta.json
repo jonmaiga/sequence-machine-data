@@ -1,0 +1,22 @@
+{
+  "description": "Hankel transform of the numbers of partitions into distinct parts (A000009).",
+  "id": "A402924",
+  "mentions": [
+    "A000009",
+    "A001906",
+    "A056223",
+    "A278839",
+    "A380412",
+    "A402949"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "sign"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 71,
+    "source": "oeis-bfile"
+  }
+}

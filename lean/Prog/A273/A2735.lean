@@ -34,20 +34,21 @@ import Seq.B000.C037
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
+import Seq.B000.C044
 import Seq.B000.C048
-import Seq.B000.C049
+import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C004
 import Seq.B001.C005
-import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C002
+import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B002.C006
@@ -68,11 +69,11 @@ import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
 import Seq.Opaque.C003
+import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
-import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
@@ -86,7 +87,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C024
+import Seq.Opaque.C023
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -988,6 +989,21 @@ end
 
 end A273505.P3534986385263427725
 
+/-! ## A273505.P10967657617663882748
+
+`A273609(A062399(n))`
+-/
+
+namespace A273505.P10967657617663882748
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A273609 (A062399 n).toNat
+
+end
+
+end A273505.P10967657617663882748
+
 /-!
 # A273511: Expansion of log(10) in base 2.
 
@@ -1159,20 +1175,20 @@ end A273512.P3723256275093432037
 The programs for A273513, there is no canonical definition to state claims against.
 -/
 
-/-! ## A273513.P6096259871020193308
+/-! ## A273513.P8843246628362476739
 
-`A262097(A157671(n+1)-(2*n+1))`
+`A262097(A338242(n))`
 -/
 
-namespace A273513.P6096259871020193308
+namespace A273513.P8843246628362476739
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A262097 (A157671 (n + 1) - (2 * n + 1 : ℤ)).toNat
+  A262097 (A338242 n).toNat
 
 end
 
-end A273513.P6096259871020193308
+end A273513.P8843246628362476739
 
 /-! ## A273513.P214837148093537447
 
@@ -1188,21 +1204,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A273513.P214837148093537447
-
-/-! ## A273513.P8843246628362476739
-
-`A262097(A338242(n))`
--/
-
-namespace A273513.P8843246628362476739
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A262097 (A338242 n).toNat
-
-end
-
-end A273513.P8843246628362476739
 
 /-!
 # A273514: a(n) is the number of arithmetic progressions m < n < p (three numbers in arithmetic progression) such that m and p contain no 2's in their ternary representation.
@@ -1710,7 +1711,7 @@ end
 end A273523.P9487415683297751835
 
 /-!
-# A273524: Numbers n such that 7^n-6^(n-1) is prime.
+# A273524: Numbers k such that 7^k - 6^(k-1) is prime.
 
 The programs for A273524, there is no canonical definition to state claims against.
 -/
@@ -2101,21 +2102,6 @@ end A273527.P7573044939847830721
 The programs for A273528, there is no canonical definition to state claims against.
 -/
 
-/-! ## A273528.P11844516686118242630
-
-`A325799(A008458(n))+A291680(n)`
--/
-
-namespace A273528.P11844516686118242630
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A325799 (A008458 n).toNat + A291680 n
-
-end
-
-end A273528.P11844516686118242630
-
 /-! ## A273528.P8447953120110963311
 
 `A286334(3*A143396(n))`
@@ -2178,6 +2164,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A273528.P10143147072881060073
+
+/-! ## A273528.P14782174378345864483
+
+`A102382(A087736(n))`
+-/
+
+namespace A273528.P14782174378345864483
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A102382 (A087736 n).toNat
+
+end
+
+end A273528.P14782174378345864483
 
 /-!
 # A273529: Primes p of the form x^2 + y^2 such that p+1 is the sum of the two nonzero squares in exactly 2 ways.
@@ -3790,27 +3791,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A273542.P6293466900244637200
-
-/-! ## A273542.P11780887425604573931
-
-`eq[A000010(A332741(2*(n+1))), A175327(n+3)]`
--/
-
-namespace A273542.P11780887425604573931
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000010 (A332741 (2 * (n + 1))).toNat
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A175327 (n + 3)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
-
-end
-
-end A273542.P11780887425604573931
 
 /-!
 # A273543: Numbers for which 9 is a nontrivial quadratic residue.
@@ -7718,24 +7698,6 @@ end A273589.P13301268839110644738
 The programs for A273590, there is no canonical definition to state claims against.
 -/
 
-/-! ## A273590.P10216518726149456673
-
-`record[A214753(A033443(n))]`
--/
-
-namespace A273590.P10216518726149456673
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A214753 (A033443 n).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A273590.P10216518726149456673
-
 /-! ## A273590.P17965776686038347667
 
 `A214753(eq[10, A002262(n)])`
@@ -7877,42 +7839,6 @@ end
 
 end A273592.P8246549747384811545
 
-/-! ## A273592.P9159018073302005912
-
-`∏{e}[A273555(1+n), A185204(#)]`
--/
-
-namespace A273592.P9159018073302005912
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A273555 (1 + n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∏ p ∈ Nat.primeFactors (f1 n).natAbs, A185204 (Nat.factorization (f1 n).natAbs p)
-
-end
-
-end A273592.P9159018073302005912
-
-/-! ## A273592.P18314032867856497394
-
-`∏{e}[A273555(1+n), A359910(#)]`
--/
-
-namespace A273592.P18314032867856497394
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A273555 (1 + n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∏ p ∈ Nat.primeFactors (f1 n).natAbs, A359910 (Nat.factorization (f1 n).natAbs p)
-
-end
-
-end A273592.P18314032867856497394
-
 /-! ## A273592.P12479464562657479475
 
 `A280618(2*A273555(n+1))`
@@ -7942,6 +7868,36 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A273592.P10278589061155389987
+
+/-! ## A273592.P3876189463053455448
+
+`A167850(A062101(n+1))`
+-/
+
+namespace A273592.P3876189463053455448
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A167850 (A062101 (n + 1)).toNat
+
+end
+
+end A273592.P3876189463053455448
+
+/-! ## A273592.P8598057651363677385
+
+`A167851(A330597(n+1))`
+-/
+
+namespace A273592.P8598057651363677385
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A167851 (A330597 (n + 1)).toNat
+
+end
+
+end A273592.P8598057651363677385
 
 /-!
 # A273595: Least q > 0 such that min { x >= 0 | q + prime(n)*x + x^2 is composite } is a (local) maximum, cf. A273756 & A273770.

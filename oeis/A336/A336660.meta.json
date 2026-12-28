@@ -1,5 +1,5 @@
 {
-  "description": "a(n) is the maximal number of 1 X 1 squares in an arrangement of n squares, from 1 X 1 to n X n.",
+  "description": "a(n) is the maximum number of 1 X 1 squares in an arrangement of n squares, from 1 X 1 to n X n.",
   "id": "A336660",
   "mentions": [
     "A336659",

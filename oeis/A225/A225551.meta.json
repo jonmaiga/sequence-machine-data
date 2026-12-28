@@ -11,12 +11,13 @@
     "A227437"
   ],
   "tags": [
+    "easy",
     "formulas",
     "nonn"
   ],
   "terms": {
     "offset": 3,
-    "size": 38,
+    "size": 67,
     "source": "joeis"
   }
 }

@@ -1,0 +1,19 @@
+{
+  "description": "Number of compositions of 4*n in which the parts of even multiplicity and the parts of odd multiplicity have equal sums.",
+  "id": "A401774",
+  "mentions": [
+    "A130495",
+    "A242391",
+    "A403115",
+    "A403166"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 21,
+    "source": "oeis-entry"
+  }
+}

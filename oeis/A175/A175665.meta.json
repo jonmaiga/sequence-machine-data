@@ -1,5 +1,5 @@
 {
-  "description": "The product of maximal run and minimal run lengths in the binary representation of n.",
+  "description": "a(n) is the product of the maximum run length and the minimum run length in the binary representation of n.",
   "id": "A175665",
   "mentions": [
     "A043276",
@@ -14,6 +14,6 @@
   "terms": {
     "offset": 1,
     "size": 104,
-    "source": "oeis-entry"
+    "source": "joeis"
   }
 }

@@ -1,0 +1,20 @@
+{
+  "description": "Intersection of A025487 and A060735.",
+  "id": "A402838",
+  "mentions": [
+    "A002110",
+    "A025487",
+    "A060735",
+    "A116998",
+    "A168264"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 42,
+    "source": "oeis-bfile"
+  }
+}

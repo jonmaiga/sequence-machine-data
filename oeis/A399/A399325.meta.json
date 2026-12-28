@@ -1,0 +1,19 @@
+{
+  "description": "Decimal expansion of the root in (0,1) of 7^(x-1) = 2^x - 1.",
+  "id": "A399325",
+  "mentions": [
+    "A020860",
+    "A267703",
+    "A396960"
+  ],
+  "tags": [
+    "cons",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 105,
+    "source": "joeis"
+  }
+}

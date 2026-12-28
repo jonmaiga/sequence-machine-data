@@ -17,7 +17,6 @@ import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
-import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
@@ -28,16 +27,15 @@ import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
-import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
-import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
+import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
@@ -55,10 +53,10 @@ import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
-import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B001.C014
+import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -73,8 +71,8 @@ import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C004
 import Seq.B003.C005
+import Seq.B003.C006
 import Seq.B004.C000
-import Seq.B004.C001
 import Seq.B004.C002
 import Seq.B004.C003
 import Seq.B004.C004
@@ -2518,21 +2516,6 @@ end
 
 end A374012.P14691038146060736296
 
-/-! ## A374012.P17047954001603929374
-
-`n%A000203(A220501(n+3))+1`
--/
-
-namespace A374012.P17047954001603929374
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (n : ℤ) (A000203 (A220501 (n + 3)).toNat) + 1
-
-end
-
-end A374012.P17047954001603929374
-
 /-! ## A374012.P1914405624733792606
 
 `A000007(ceil(A151934(n)/2))*n+1`
@@ -2617,7 +2600,7 @@ end A374014.P15317878890988308386
 /-!
 # A374015: Residue modulo 5 of n! divided by the highest power of 10 which divides n!.
 
-The programs for A374015, the canonical program `A374015.P15186651085114264246` is in `Seq.B003.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A374015 has offset 0).
+The programs for A374015, the canonical program `A374015.P15186651085114264246` is in `Seq.B003.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A374015 has offset 0).
 
 The definition of A374015 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2626,7 +2609,7 @@ The definition of A374015 is `conjectured`: the Lean definition is a formula tha
 
 `A008904(n)%5`
 
-The canonical program, it is in `Seq.B003.C005`.
+The canonical program, it is in `Seq.B003.C006`.
 -/
 
 namespace A374015
@@ -3300,21 +3283,6 @@ end
 
 end A374017.P275739796422425573
 
-/-! ## A374017.P8877077688255299268
-
-`A281538(n+1)%A316112(n+1)`
--/
-
-namespace A374017.P8877077688255299268
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A281538 (n + 1)) (A316112 (n + 1))
-
-end
-
-end A374017.P8877077688255299268
-
 /-! ## A374017.P13575303593453136690
 
 `and(A036578(n), A159456(n+1))`
@@ -3329,6 +3297,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A374017.P13575303593453136690
+
+/-! ## A374017.P18324917182222718896
+
+`and(A036579(n), A159456(n+1))`
+-/
+
+namespace A374017.P18324917182222718896
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A036579 n) (A159456 (n + 1))
+
+end
+
+end A374017.P18324917182222718896
 
 /-!
 # A374018: Expansion of Product_{k>=1} 1 / (1 - x^(3*k-1))^2.
@@ -3798,21 +3781,6 @@ end
 
 end A374033.P959183367767996413
 
-/-! ## A374033.P14136529542976925190
-
-`A333768(A048691(n+1)*A060594(n+1))`
--/
-
-namespace A374033.P14136529542976925190
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A333768 (A048691 (n + 1) * A060594 (n + 1)).toNat
-
-end
-
-end A374033.P14136529542976925190
-
 /-! ## A374033.P6748047396249321828
 
 `A300409(A001222(n+1)^A002375(2*(n+1)))`
@@ -3857,6 +3825,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A374033.P999254334167401287
+
+/-! ## A374033.P9514509648678010349
+
+`A126307(A373061(n+2))`
+-/
+
+namespace A374033.P9514509648678010349
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A126307 (A373061 (n + 2)).toNat
+
+end
+
+end A374033.P9514509648678010349
 
 /-!
 # A374034: a(n) = A276150(gcd(A276085(n), A328768(n))), where A276150 is the digit sum in primorial base, A276085 is the primorial base log-function, and A328768 is the first primorial based variant of arithmetic derivative.
@@ -7601,7 +7584,7 @@ end A374050.P18432759963129459985
 /-!
 # A374051: a(n) = 1 if A113177(n) is a multiple of 3, otherwise 0, where A113177 is fully additive with a(p) = Fibonacci(p).
 
-The programs for A374051, the canonical program `A374051.P9794685458256321051` is in `Seq.B003.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A374051 has offset 1).
+The programs for A374051, the canonical program `A374051.P9794685458256321051` is in `Seq.B003.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A374051 has offset 1).
 
 The definition of A374051 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -7639,7 +7622,7 @@ end A374051
 
 `floor((2+A374124(n+1))%3/2)`
 
-The canonical program, it is in `Seq.B003.C005`.
+The canonical program, it is in `Seq.B003.C006`.
 -/
 
 namespace A374051
@@ -8977,21 +8960,6 @@ end
 
 end A374066.P1090078499161814847
 
-/-! ## A374066.P13874341266207288403
-
-`A358372(A323505(n+1)+A193095(n))`
--/
-
-namespace A374066.P13874341266207288403
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A358372 (A323505 (n + 1) + A193095 n).toNat
-
-end
-
-end A374066.P13874341266207288403
-
 /-! ## A374066.P8840046596781015277
 
 `A084558(lcm(A141214(2*n), A347461(n)))`
@@ -9007,26 +8975,41 @@ end
 
 end A374066.P8840046596781015277
 
+/-! ## A374066.P15950136411510439202
+
+`A019569(A163141(n+1))`
+-/
+
+namespace A374066.P15950136411510439202
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A019569 (A163141 (n + 1)).toNat
+
+end
+
+end A374066.P15950136411510439202
+
 /-!
 # A374067: a(n) is the permanent of the symmetric Toeplitz matrix of order n whose element (i,j) equals the |i-j|-th prime or 1 if i = j.
 
 The programs for A374067, there is no canonical definition to state claims against.
 -/
 
-/-! ## A374067.P2276004759096783920
+/-! ## A374067.P15990972282461571963
 
-`A191795(A323723(n))`
+`A337585(A106199(n+1))`
 -/
 
-namespace A374067.P2276004759096783920
+namespace A374067.P15990972282461571963
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A191795 (A323723 n).toNat
+  A337585 (A106199 (n + 1)).toNat
 
 end
 
-end A374067.P2276004759096783920
+end A374067.P15990972282461571963
 
 /-!
 # A374068: a(n) is the permanent of the symmetric Toeplitz matrix of order n whose element (i,j) equals the |i-j|-th prime or 0 if i = j.
@@ -9259,21 +9242,6 @@ end A374074.P15563298980159951488
 The programs for A374076, there is no canonical definition to state claims against.
 -/
 
-/-! ## A374076.P10971594511043907269
-
-`A324672(A285340(n))`
--/
-
-namespace A374076.P10971594511043907269
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A324672 (A285340 n).toNat
-
-end
-
-end A374076.P10971594511043907269
-
 /-! ## A374076.P5381557657031166410
 
 `A033999(A001630(n))*A109700(n)`
@@ -9318,21 +9286,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A374076.P5975443974665032942
-
-/-! ## A374076.P10105517509542796124
-
-`A324672(A265831(n))`
--/
-
-namespace A374076.P10105517509542796124
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A324672 (A265831 n).toNat
-
-end
-
-end A374076.P10105517509542796124
 
 /-!
 # A374077: Expansion of Product_{k>=1} 1 / (1 + x^(5*k-2)).
@@ -10719,21 +10672,6 @@ end
 
 end A374088.P12835321070960338043
 
-/-! ## A374088.P13439677492547324157
-
-`A365143(gcd(A089300(n), A136277(n)))`
--/
-
-namespace A374088.P13439677492547324157
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A365143 (Int.gcd (A089300 n) (A136277 n))
-
-end
-
-end A374088.P13439677492547324157
-
 /-! ## A374088.P6870894596906429722
 
 `A348613(A272196(n+1)+A065359(n))`
@@ -10773,7 +10711,7 @@ end A374089.P9690453994825097938
 /-!
 # A374092: Number of solutions to n = x^2 + x*y + y^2 with 0 < x < y.
 
-The programs for A374092, the canonical program `A374092.P5550982574403605617` is in `Seq.B003.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A374092 has offset 0).
+The programs for A374092, the canonical program `A374092.P5550982574403605617` is in `Seq.B003.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A374092 has offset 0).
 
 The definition of A374092 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 113 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -11173,7 +11111,7 @@ end A374092
 
 `A088534(n)-A195198(n)`
 
-The canonical program, it is in `Seq.B003.C005`.
+The canonical program, it is in `Seq.B003.C006`.
 -/
 
 namespace A374092
@@ -11714,7 +11652,7 @@ def P6908816816400246028.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P6908816816400246028.correct : P6908816816400246028.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A374096] [A374096.P6908816816400246028.a, A374096.P7248213782110803812.a] [A000045, A000045.P11838749114346432762.a, A007483, A007483.P17623370902993254309.a]
+  sequence_tactic Tactics.keepers_merged_references [A374096] [A374096.P6908816816400246028.a, A374096.P7248213782110803812.a] [A000045, A000045.P1633355882836688186.a, A007483, A007483.P17623370902993254309.a]
 
 end A374096
 
@@ -11769,9 +11707,9 @@ namespace A374096
 def P2037665585106186657.Spec : Prop :=
   ∀ n, P2037665585106186657.a n = A374096 (n + 1)
 
-/-- Found by the tactic `window7_closers_references`. -/
+/-- Found by the tactic `keepers_merged_references`. -/
 theorem P2037665585106186657.correct : P2037665585106186657.Spec := by
-  sequence_tactic Tactics.window7_closers_references [A374096] [A374096.P2037665585106186657.f1, A374096.P2037665585106186657.a, A374096.P7248213782110803812.a] [A000071, A000071.P17543778731970887199.a, A007483, A007483.P17623370902993254309.a, A000045, A000045.P11838749114346432762.a]
+  sequence_tactic Tactics.keepers_merged_references [A374096] [A374096.P2037665585106186657.f1, A374096.P2037665585106186657.a, A374096.P7248213782110803812.a] [A000071, A000071.P17543778731970887199.a, A007483, A007483.P17623370902993254309.a, A000045, A000045.P1633355882836688186.a]
 
 end A374096
 
@@ -12025,26 +11963,26 @@ def P5727848204117911264.Spec : Prop :=
 
 end A374097
 
-/-! ## A374097.P7614740740039046728
+/-! ## A374097.P10043542680298557240
 
-`A088357(n)%A371384(n)`
+`A191825(n)%A371384(n)`
 -/
 
-namespace A374097.P7614740740039046728
+namespace A374097.P10043542680298557240
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A088357 n) (A371384 n)
+  Int.tmod (A191825 n) (A371384 n)
 
 end
 
-end A374097.P7614740740039046728
+end A374097.P10043542680298557240
 
 namespace A374097
 
-/-- `A088357(n)%A371384(n)` -/
-def P7614740740039046728.Spec : Prop :=
-  ∀ n, P7614740740039046728.a n = A374097 n
+/-- `A191825(n)%A371384(n)` -/
+def P10043542680298557240.Spec : Prop :=
+  ∀ n, P10043542680298557240.a n = A374097 n
 
 end A374097
 
@@ -12315,7 +12253,7 @@ end A374098
 /-!
 # A374099: Number of solutions to n^2 = x^2 + x*y + y^2 with 0 < x < y.
 
-The programs for A374099, the canonical program `A374099.P14562873253265136696` is in `Seq.B003.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A374099 has offset 0).
+The programs for A374099, the canonical program `A374099.P14562873253265136696` is in `Seq.B003.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A374099 has offset 0).
 
 The definition of A374099 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 101 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -12324,7 +12262,7 @@ The definition of A374099 is `conjectured`: the Lean definition is a formula tha
 
 `A088534(n²)-1`
 
-The canonical program, it is in `Seq.B003.C005`.
+The canonical program, it is in `Seq.B003.C006`.
 -/
 
 namespace A374099

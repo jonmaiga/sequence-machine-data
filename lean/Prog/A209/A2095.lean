@@ -15,15 +15,14 @@ import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
-import Seq.B000.C016
 import Seq.B000.C017
+import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
@@ -33,12 +32,12 @@ import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C037
 import Seq.B000.C038
-import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
+import Seq.B000.C046
 import Seq.B000.C048
 import Seq.B000.C050
 import Seq.B000.C051
@@ -66,7 +65,7 @@ import Seq.B003.C000
 import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C004
-import Seq.B003.C005
+import Seq.B003.C006
 import Seq.B004.C001
 import Seq.B004.C002
 import Seq.B005.C001
@@ -310,7 +309,7 @@ end A209504.P13450689341176691349
 /-!
 # A209505: Half the number of (n+1) X 3 0..2 arrays with every 2 X 2 subblock having two or four distinct clockwise edge differences.
 
-The programs for A209505, the canonical program `A209505.P9767395262311496271` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209505 has offset 1).
+The programs for A209505, the canonical program `A209505.P9767395262311496271` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209505 has offset 1).
 
 The definition of A209505 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 150 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -346,7 +345,7 @@ end A209505
 
 `5*a(n-1)-2*a(n-2)` with `a(0)=27, a(1)=123`
 
-The canonical program, it is in `Seq.B000.C034`.
+The canonical program, it is in `Seq.B000.C035`.
 -/
 
 namespace A209505
@@ -1222,21 +1221,6 @@ end
 
 end A209511.P11332513474633262711
 
-/-! ## A209511.P2321735742531147144
-
-`3*(A205318(1+n)/2-1)`
--/
-
-namespace A209511.P2321735742531147144
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  3 * ((A205318 (1 + n) : ℚ) / 2 - 1)
-
-end
-
-end A209511.P2321735742531147144
-
 /-! ## A209511.P6023197683330384117
 
 `3*(A205255(n+1)-4)/4`
@@ -1266,6 +1250,21 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A209511.P6065069168557882403
+
+/-! ## A209511.P2321735742531147144
+
+`3*(A205318(1+n)/2-1)`
+-/
+
+namespace A209511.P2321735742531147144
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  3 * ((A205318 (1 + n) : ℚ) / 2 - 1)
+
+end
+
+end A209511.P2321735742531147144
 
 /-! ## A209511.P16279146240790427707
 
@@ -2317,7 +2316,7 @@ end A209527.P2725844316763590866
 /-!
 # A209528: The number of length n ternary sequences in which no symbol appears exactly once.
 
-The programs for A209528, the canonical program `A209528.P17298624390290904815` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209528 has offset 0).
+The programs for A209528, the canonical program `A209528.P17298624390290904815` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209528 has offset 0).
 
 The definition of A209528 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2326,7 +2325,7 @@ The definition of A209528 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1-10x+43x^2-109x^3+202x^4-325x^5+492x^6-546x^7+312x^8-72x^9)/(1-10x+40x^2-82x^3+91x^4-52x^5+12x^6))`
 
-The canonical program, it is in `Seq.B000.C034`.
+The canonical program, it is in `Seq.B000.C035`.
 -/
 
 namespace A209528
@@ -2477,7 +2476,7 @@ end A209529.P16379635000963193312
 /-!
 # A209530: Half the number of (n+1) X 3 0..2 arrays with every 2 X 2 subblock having exactly two distinct clockwise edge differences.
 
-The programs for A209530, the canonical program `A209530.P9279751461220515330` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209530 has offset 1).
+The programs for A209530, the canonical program `A209530.P9279751461220515330` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209530 has offset 1).
 
 The definition of A209530 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 220 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2513,7 +2512,7 @@ end A209530
 
 `a(n-1)+8*a(n-2)-8*a(n-3)` with `a(0)=9, a(1)=25, a(2)=65`
 
-The canonical program, it is in `Seq.B000.C034`.
+The canonical program, it is in `Seq.B000.C035`.
 -/
 
 namespace A209530
@@ -4213,7 +4212,7 @@ end A209543.P3488051066649835013
 /-!
 # A209544: Primes not expressed in form n<+>2, where operation <+> defined in A206853.
 
-The programs for A209544, the canonical program `A209544.P1462047121807744531` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209544 has offset 1).
+The programs for A209544, the canonical program `A209544.P1462047121807744531` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209544 has offset 1).
 
 The definition of A209544 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -4248,7 +4247,7 @@ end A209544
 
 `p?[a(n-1)+8]` with `a(0)=3, a(1)=1`
 
-The canonical program, it is in `Seq.B000.C034`.
+The canonical program, it is in `Seq.B000.C035`.
 -/
 
 namespace A209544
@@ -4811,21 +4810,6 @@ end
 
 end A209545.P6628892844934129205
 
-/-! ## A209545.P7895523980791744357
-
-`A259516(n+1)/2+1`
--/
-
-namespace A209545.P7895523980791744357
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A259516 (n + 1) : ℚ) / 2 + 1
-
-end
-
-end A209545.P7895523980791744357
-
 /-! ## A209545.P16317723607763013582
 
 `A184197(∑[4*n]+1)+1`
@@ -4843,6 +4827,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A209545.P16317723607763013582
+
+/-! ## A209545.P7895523980791744357
+
+`A259516(n+1)/2+1`
+-/
+
+namespace A209545.P7895523980791744357
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A259516 (n + 1) : ℚ) / 2 + 1
+
+end
+
+end A209545.P7895523980791744357
 
 /-! ## A209545.P5764879206513210990
 
@@ -4862,7 +4861,7 @@ end A209545.P5764879206513210990
 /-!
 # A209546: 1/4 the number of (n+1) X 2 0..3 arrays with every 2 X 2 subblock having exactly two distinct clockwise edge differences.
 
-The programs for A209546, the canonical program `A209546.P9940212017476106576` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209546 has offset 1).
+The programs for A209546, the canonical program `A209546.P9940212017476106576` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209546 has offset 1).
 
 The definition of A209546 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 199 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -4871,7 +4870,7 @@ The definition of A209546 is `conjectured`: the Lean definition is a formula tha
 
 `ogf((7-15x+3x^2+6x^3)/(1-5x+6x^2-2x^4))`
 
-The canonical program, it is in `Seq.B000.C034`.
+The canonical program, it is in `Seq.B000.C035`.
 -/
 
 namespace A209546
@@ -5046,6 +5045,32 @@ def P1610037608870786664.Spec : Prop :=
 
 end A209547
 
+/-! ## A209547.P8195258775800632226
+
+`A209553(∑[n+1]+2)`
+-/
+
+namespace A209547.P8195258775800632226
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A209553 (∑ j ∈ Finset.range (n + 1), f1 j + 2)
+
+end
+
+end A209547.P8195258775800632226
+
+namespace A209547
+
+/-- `A209553(∑[n+1]+2)` -/
+def P8195258775800632226.Spec : Prop :=
+  ∀ n, P8195258775800632226.a n = A209547 (n + 1)
+
+end A209547
+
 /-! ## A209547.P6714007230412689393
 
 `A184197(A000096(n)+3)+1`
@@ -5095,32 +5120,6 @@ def P8140319038115165920.Spec : Prop :=
 
 end A209547
 
-/-! ## A209547.P8195258775800632226
-
-`A209553(∑[n+1]+2)`
--/
-
-namespace A209547.P8195258775800632226
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A209553 (∑ j ∈ Finset.range (n + 1), f1 j + 2)
-
-end
-
-end A209547.P8195258775800632226
-
-namespace A209547
-
-/-- `A209553(∑[n+1]+2)` -/
-def P8195258775800632226.Spec : Prop :=
-  ∀ n, P8195258775800632226.a n = A209547 (n + 1)
-
-end A209547
-
 /-!
 # A209548: 1/4 the number of (n+1)X4 0..3 arrays with every 2X2 subblock having exactly two distinct clockwise edge differences.
 
@@ -5157,6 +5156,24 @@ end
 
 end A209548.P17594692755202032260
 
+/-! ## A209548.P9530697659857058815
+
+`A209553(∑[n+2]+4)`
+-/
+
+namespace A209548.P9530697659857058815
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 2
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A209553 (∑ j ∈ Finset.range (n + 1), f1 j + 4)
+
+end
+
+end A209548.P9530697659857058815
+
 /-! ## A209548.P1886620222231346334
 
 `A184197(A167614(n+1))+1`
@@ -5186,24 +5203,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A209548.P13298463507394607047
-
-/-! ## A209548.P9530697659857058815
-
-`A209553(∑[n+2]+4)`
--/
-
-namespace A209548.P9530697659857058815
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A209553 (∑ j ∈ Finset.range (n + 1), f1 j + 4)
-
-end
-
-end A209548.P9530697659857058815
 
 /-!
 # A209549: 1/4 the number of (n+1)X5 0..3 arrays with every 2X2 subblock having exactly two distinct clockwise edge differences.
@@ -5241,21 +5240,6 @@ end
 
 end A209549.P8207333353640823175
 
-/-! ## A209549.P12079109895900295762
-
-`A184197(A167614(n+2)+1)+1`
--/
-
-namespace A209549.P12079109895900295762
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A184197 (A167614 (n + 2) + 1).toNat + 1
-
-end
-
-end A209549.P12079109895900295762
-
 /-! ## A209549.P6235320819534935588
 
 `A209553(A374004(n+1))`
@@ -5270,6 +5254,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A209549.P6235320819534935588
+
+/-! ## A209549.P12079109895900295762
+
+`A184197(A167614(n+2)+1)+1`
+-/
+
+namespace A209549.P12079109895900295762
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A184197 (A167614 (n + 2) + 1).toNat + 1
+
+end
+
+end A209549.P12079109895900295762
 
 /-! ## A209549.P12475206149158453356
 
@@ -5373,21 +5372,6 @@ end
 
 end A209551.P5500284394257390247
 
-/-! ## A209551.P16357195237629829458
-
-`A184197(A167499(n+4)+1)+1`
--/
-
-namespace A209551.P16357195237629829458
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A184197 (A167499 (n + 4) + 1).toNat + 1
-
-end
-
-end A209551.P16357195237629829458
-
 /-! ## A209551.P10296952397838295496
 
 `A209553(A374007(n+1))`
@@ -5402,6 +5386,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A209551.P10296952397838295496
+
+/-! ## A209551.P16357195237629829458
+
+`A184197(A167499(n+4)+1)+1`
+-/
+
+namespace A209551.P16357195237629829458
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A184197 (A167499 (n + 4) + 1).toNat + 1
+
+end
+
+end A209551.P16357195237629829458
 
 /-!
 # A209552: 1/4 the number of (n+1)X8 0..3 arrays with every 2X2 subblock having exactly two distinct clockwise edge differences.
@@ -6131,7 +6130,7 @@ def P3763118648491752032.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P3763118648491752032.correct : P3763118648491752032.Spec := by
-  sequence_tactic Tactics.unfold_references [A209560] [A209560.P3763118648491752032.a, A209560.P16347735957303814830.a] [A094441, A094441.P9029945833128706087.a, A171731, A171731.P1671979048661376226.a, A209559, A209559.P11958152344171540533.a, A210213, A210213.P10624536917212306160.a, A210214, A210214.P3507125888465225323.a, A000045, A000045.P11838749114346432762.a, A094442, A094442.P17028242751529884763.a] {features := ["choose"]}
+  sequence_tactic Tactics.unfold_references [A209560] [A209560.P3763118648491752032.a, A209560.P16347735957303814830.a] [A094441, A094441.P9029945833128706087.a, A171731, A171731.P1671979048661376226.a, A209559, A209559.P11958152344171540533.a, A210213, A210213.P10624536917212306160.a, A210214, A210214.P3507125888465225323.a, A000045, A000045.P1633355882836688186.a, A094442, A094442.P17028242751529884763.a] {features := ["choose"]}
 
 end A209560
 
@@ -6448,6 +6447,29 @@ def P12407641043972409782.Spec : Prop :=
 
 end A209561
 
+/-! ## A209561.P5403855133984726867
+
+`A322062(n)-A208891(n)`
+-/
+
+namespace A209561.P5403855133984726867
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A322062 n - A208891 n
+
+end
+
+end A209561.P5403855133984726867
+
+namespace A209561
+
+/-- `A322062(n)-A208891(n)` -/
+def P5403855133984726867.Spec : Prop :=
+  ∀ n, P5403855133984726867.a n = A209561 (n + 1)
+
+end A209561
+
 /-! ## A209561.P10580470688534710520
 
 `A115241(n+1)+A008482(n)`
@@ -6629,29 +6651,6 @@ namespace A209561
 /-- `A007318(n+1)+A135226(n)-A007318(n)` -/
 def P1953007737311060765.Spec : Prop :=
   ∀ n, P1953007737311060765.a n = A209561 (n + 1)
-
-end A209561
-
-/-! ## A209561.P13393961664994386489
-
-`A007318(n+1)+A007318(n)-A208891(n)`
--/
-
-namespace A209561.P13393961664994386489
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007318 (n + 1) + (A007318 n - A208891 n)
-
-end
-
-end A209561.P13393961664994386489
-
-namespace A209561
-
-/-- `A007318(n+1)+A007318(n)-A208891(n)` -/
-def P13393961664994386489.Spec : Prop :=
-  ∀ n, P13393961664994386489.a n = A209561 (n + 1)
 
 end A209561
 
@@ -7708,21 +7707,6 @@ end
 
 end A209572.P14812264220019225828
 
-/-! ## A209572.P3450034725612519409
-
-`A193404(A194540(n+1))`
--/
-
-namespace A209572.P3450034725612519409
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A193404 (A194540 (n + 1)).toNat
-
-end
-
-end A209572.P3450034725612519409
-
 /-!
 # A209573: Triangle of coefficients of polynomials u(n,x) jointly generated with A209574; see the Formula section.
 
@@ -8758,21 +8742,6 @@ end A209590.P2564195655182574810
 The programs for A209593, there is no canonical definition to state claims against.
 -/
 
-/-! ## A209593.P9046008615379357220
-
-`A344296(A282071(n)+A075122(n+1))`
--/
-
-namespace A209593.P9046008615379357220
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A344296 (A282071 n + A075122 (n + 1)).toNat
-
-end
-
-end A209593.P9046008615379357220
-
 /-! ## A209593.P4128399219014104887
 
 `A043276(A005329(n))*A195248(n+1)`
@@ -8791,7 +8760,7 @@ end A209593.P4128399219014104887
 /-!
 # A209594: Number of 3 X 3 0..n arrays with every element equal to a diagonal or antidiagonal reflection.
 
-The programs for A209594, the canonical program `A209594.P12479259556779563625` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209594 has offset 1).
+The programs for A209594, the canonical program `A209594.P12479259556779563625` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209594 has offset 1).
 
 The definition of A209594 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -8800,7 +8769,7 @@ The definition of A209594 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(2*(n+1)+1)*(n+2)^6`
 
-The canonical program, it is in `Seq.B000.C034`.
+The canonical program, it is in `Seq.B000.C035`.
 -/
 
 namespace A209594
@@ -8993,7 +8962,7 @@ end A209594
 /-!
 # A209595: Number of 4X4 0..n arrays with every element equal to a diagonal or antidiagonal reflection.
 
-The programs for A209595, the canonical program `A209595.P2384146450508934291` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209595 has offset 1).
+The programs for A209595, the canonical program `A209595.P2384146450508934291` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209595 has offset 1).
 
 The definition of A209595 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -9002,7 +8971,7 @@ The definition of A209595 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(n+2)^8*((n+2)*(2*(n+1)+1))²`
 
-The canonical program, it is in `Seq.B000.C034`.
+The canonical program, it is in `Seq.B000.C035`.
 -/
 
 namespace A209595
@@ -9120,7 +9089,7 @@ end A209595
 /-!
 # A209596: Number of 5X5 0..n arrays with every element equal to a diagonal or antidiagonal reflection.
 
-The programs for A209596, the canonical program `A209596.P524280004018710604` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209596 has offset 1).
+The programs for A209596, the canonical program `A209596.P524280004018710604` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209596 has offset 1).
 
 The definition of A209596 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -9129,7 +9098,7 @@ The definition of A209596 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(n+2)^9*((n+2)*(2*(n+1)+1))^4`
 
-The canonical program, it is in `Seq.B000.C034`.
+The canonical program, it is in `Seq.B000.C035`.
 -/
 
 namespace A209596
@@ -9195,7 +9164,7 @@ end A209598.P17090256213276508266
 /-!
 # A209599: Triangle T(n,k), read by rows, given by (2, -1/2, -1/2, 0, 0, 0, 0, 0, 0, 0, ...) DELTA (0, 1/2, -1/2, 0, 0, 0, 0, 0, 0, 0, ...) where DELTA is the operator defined in A084938.
 
-The programs for A209599, the canonical program `A209599.P17861906589659458596` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209599 has offset 0).
+The programs for A209599, the canonical program `A209599.P17861906589659458596` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209599 has offset 0).
 
 The definition of A209599 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -9204,7 +9173,7 @@ The definition of A209599 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `T(n-1,k)+T(n-2,k)+T(n-2,k-1)` with `a(0)=1, a(1)=2`
 
-The canonical program, it is in `Seq.B000.C034`.
+The canonical program, it is in `Seq.B000.C035`.
 -/
 
 namespace A209599

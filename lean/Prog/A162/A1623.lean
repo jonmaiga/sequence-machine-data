@@ -17,6 +17,7 @@ import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
+import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
@@ -30,7 +31,6 @@ import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C033
-import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
@@ -61,6 +61,7 @@ import Seq.B002.C002
 import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C005
+import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
@@ -81,6 +82,7 @@ import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B009.C000
 import Seq.B010.C000
+import Seq.B011.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -2336,6 +2338,29 @@ def P15786503567232611419.Spec : Prop :=
 
 end A162315
 
+/-! ## A162315.P951986147111179256
+
+`gcd(A131114(n), A341725(n))`
+-/
+
+namespace A162315.P951986147111179256
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A131114 n) (A341725 n)
+
+end
+
+end A162315.P951986147111179256
+
+namespace A162315
+
+/-- `gcd(A131114(n), A341725(n))` -/
+def P951986147111179256.Spec : Prop :=
+  ∀ n, (P951986147111179256.a n : ℤ) = A162315 n
+
+end A162315
+
 /-! ## A162315.P13065773213358241538
 
 `gcd(A013622(n), A162313(n))`
@@ -2952,7 +2977,7 @@ end A162317
 
 The programs for A162318, the canonical program `A162318.P14374044090284231223` is in `Seq.B005.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A162318 has offset 1).
 
-The definition of A162318 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 3997 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A162318 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A162318.P14374044090284231223
@@ -3744,6 +3769,21 @@ end
 
 end A162325.P10443284074163219176
 
+/-! ## A162325.P13520125562994280791
+
+`A020639(A292269((n+1)*A217579(n+1)))`
+-/
+
+namespace A162325.P13520125562994280791
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A020639 (A292269 ((n + 1 : ℤ) * A217579 (n + 1)).toNat).toNat
+
+end
+
+end A162325.P13520125562994280791
+
 /-! ## A162325.P7266694574449535572
 
 `A079879(A081437(n))`
@@ -4229,20 +4269,23 @@ end
 
 end A162329.P5191212193927725514
 
-/-! ## A162329.P2856078409746742829
+/-! ## A162329.P15035820616431311222
 
-`A066186(n+1)-A127571(A000217(n+1))`
+`A182702(∑[n]+1)-A000203(n+1)`
 -/
 
-namespace A162329.P2856078409746742829
+namespace A162329.P15035820616431311222
 noncomputable section
 
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A066186 (n + 1) - A127571 (A000217 (n + 1)).toNat
+  A182702 (∑ j ∈ Finset.range (n + 1), f1 j + 1) - A000203 (n + 1)
 
 end
 
-end A162329.P2856078409746742829
+end A162329.P15035820616431311222
 
 /-! ## A162329.P3867684201122233113
 
@@ -4262,23 +4305,20 @@ end
 
 end A162329.P3867684201122233113
 
-/-! ## A162329.P15035820616431311222
+/-! ## A162329.P2856078409746742829
 
-`A182702(∑[n]+1)-A000203(n+1)`
+`A066186(n+1)-A127571(A000217(n+1))`
 -/
 
-namespace A162329.P15035820616431311222
+namespace A162329.P2856078409746742829
 noncomputable section
 
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A182702 (∑ j ∈ Finset.range (n + 1), f1 j + 1) - A000203 (n + 1)
+  A066186 (n + 1) - A127571 (A000217 (n + 1)).toNat
 
 end
 
-end A162329.P15035820616431311222
+end A162329.P2856078409746742829
 
 /-!
 # A162330: Blocks of 4 numbers of the form 2k, 2k-1, 2k, 2k+1, k=1,2,3,4,...
@@ -6409,7 +6449,7 @@ end A162344.P18143712436408470015
 /-!
 # A162345: Length of n-th edge in the graph of the zig-zag function for prime numbers.
 
-The programs for A162345, the canonical program `A162345.P16599755805380939880` is in `Seq.B003.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A162345 has offset 1).
+The programs for A162345, the canonical program `A162345.P16599755805380939880` is in `Seq.B003.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A162345 has offset 1).
 
 The definition of A162345 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -6493,7 +6533,7 @@ end A162345
 
 `round(Δ[A011974(n+1)/2])`
 
-The canonical program, it is in `Seq.B003.C002`.
+The canonical program, it is in `Seq.B003.C003`.
 -/
 
 namespace A162345
@@ -6999,20 +7039,20 @@ end
 
 end A162348.P6001880755897899017
 
-/-! ## A162348.P3091028581951811873
+/-! ## A162348.P16601348032267895161
 
-`A339399(A072941(n+1))`
+`A262324(A262524(n+1))`
 -/
 
-namespace A162348.P3091028581951811873
+namespace A162348.P16601348032267895161
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A339399 (A072941 (n + 1)).toNat
+  A262324 (A262524 (n + 1)).toNat
 
 end
 
-end A162348.P3091028581951811873
+end A162348.P16601348032267895161
 
 /-!
 # A162349: First differences of A160412.
@@ -7540,6 +7580,36 @@ end
 
 end A162350.P11256210727510108627
 
+/-! ## A162350.P10701538043965396396
+
+`A194821(A374098(n))`
+-/
+
+namespace A162350.P10701538043965396396
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A194821 (A374098 n).toNat
+
+end
+
+end A162350.P10701538043965396396
+
+/-! ## A162350.P18286761605230278029
+
+`A334305(A077168(n+1))`
+-/
+
+namespace A162350.P18286761605230278029
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A334305 (A077168 (n + 1)).toNat
+
+end
+
+end A162350.P18286761605230278029
+
 /-!
 # A162351: Values x of pairs (x,y) that generate the graph of the "mountain path" function for prime numbers.
 
@@ -7629,24 +7699,6 @@ end A162352.P15935259994831413793
 
 The programs for A162354, there is no canonical definition to state claims against.
 -/
-
-/-! ## A162354.P7634898663454622849
-
-`A266646(p?[A007960(n+1)])`
--/
-
-namespace A162354.P7634898663454622849
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007960 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A266646 (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)).toNat
-
-end
-
-end A162354.P7634898663454622849
 
 /-! ## A162354.P13266501648619970266
 
@@ -9129,27 +9181,6 @@ end
 end A162367.P3058670874421049593
 
 /-!
-# A162368: Number of reduced words of length n in the Weyl group D_26.
-
-The programs for A162368, there is no canonical definition to state claims against.
--/
-
-/-! ## A162368.P9991542754973154025
-
-`A161933(n)-A357849(A185037(n))`
--/
-
-namespace A162368.P9991542754973154025
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A161933 n - A357849 (A185037 n).toNat
-
-end
-
-end A162368.P9991542754973154025
-
-/-!
 # A162369: Number of reduced words of length n in the Weyl group D_27.
 
 The programs for A162369, there is no canonical definition to state claims against.
@@ -9857,33 +9888,6 @@ end
 end A162391.P4379510313735035057
 
 /-!
-# A162393: Fibonacci numbers equal to a promic number or an anagram of a promic number.
-
-The programs for A162393, there is no canonical definition to state claims against.
--/
-
-/-! ## A162393.P4782343657717553161
-
-`A000045(eq[(gcd(4, n)+1)%4, A303138(2*n+5)])`
--/
-
-namespace A162393.P4782343657717553161
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (Nat.gcd 4 n + 1) % 4
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A303138 (2 * n + 5)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000045 (SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n)
-
-end
-
-end A162393.P4782343657717553161
-
-/-!
 # A162394: Fibonacci numbers (A000045) which are anagrams of Triangular numbers (A000217).
 
 The programs for A162394, there is no canonical definition to state claims against.
@@ -9907,23 +9911,20 @@ end
 
 end A162394.P11337031434399879349
 
-/-! ## A162394.P9653210918096165627
+/-! ## A162394.P16622507742405093204
 
-`A212804(∑{d}[A000079(n), A195073(#)])`
+`A304704(A148420(n+1))`
 -/
 
-namespace A162394.P9653210918096165627
+namespace A162394.P16622507742405093204
 noncomputable section
 
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000079 n
-
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A212804 (∑ d ∈ Nat.divisors (f1 n).natAbs, A195073 d).toNat
+  A304704 (A148420 (n + 1)).toNat
 
 end
 
-end A162394.P9653210918096165627
+end A162394.P16622507742405093204
 
 /-!
 # A162395: a(n) = -(-1)^n * n^2.

@@ -8,12 +8,11 @@
   "tags": [
     "formulas",
     "hard",
-    "more",
     "sign"
   ],
   "terms": {
     "offset": 2,
-    "size": 9,
+    "size": 15,
     "source": "oeis-entry"
   }
 }

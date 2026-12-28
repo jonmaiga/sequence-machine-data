@@ -1,8 +1,9 @@
 {
-  "description": "Numbers n such that 59^n + 2 is prime.",
+  "description": "Numbers k such that 59^k + 2 is prime.",
   "id": "A113481",
   "mentions": [],
   "tags": [
+    "more",
     "nonn"
   ],
   "terms": {

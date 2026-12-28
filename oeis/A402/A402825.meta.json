@@ -1,0 +1,22 @@
+{
+  "description": "Number of possible permutations of a Face-Turning Octahedron (FTO) of size n.",
+  "id": "A402825",
+  "mentions": [
+    "A075152",
+    "A309109",
+    "A309110",
+    "A309111",
+    "A309112",
+    "A309113",
+    "A330399"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 6,
+    "source": "oeis-bfile"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "description": "Sprague-Grundy value of a Pyranim game starting with a full pyramid on n tiers.",
+  "id": "A403522",
+  "mentions": [
+    "A002188",
+    "A400758"
+  ],
+  "tags": [
+    "formulas",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 21,
+    "source": "oeis-entry"
+  }
+}

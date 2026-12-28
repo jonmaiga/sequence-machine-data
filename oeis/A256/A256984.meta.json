@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of joints that can be formed by n lines in space.",
+  "description": "Maximum number of joints that can be formed by n lines in space.",
   "id": "A256984",
   "mentions": [],
   "tags": [

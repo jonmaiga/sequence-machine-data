@@ -1,5 +1,5 @@
 {
-  "description": "Minimal number of pieces of a cake such that they can be distributed equally among k guests for any k=1,2,...,n.",
+  "description": "Minimum number of pieces of a cake such that they can be distributed equally among k guests for any k=1,2,...,n.",
   "id": "A265286",
   "mentions": [
     "A002944",

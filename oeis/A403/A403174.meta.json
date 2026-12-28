@@ -1,0 +1,20 @@
+{
+  "description": "Number of partitions of n in which the sum of the parts having odd multiplicity equals the sum of the parts having even multiplicity, each part being counted only once.",
+  "id": "A403174",
+  "mentions": [
+    "A100847",
+    "A131942",
+    "A237258",
+    "A387388",
+    "A387389"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 64,
+    "source": "oeis-entry"
+  }
+}

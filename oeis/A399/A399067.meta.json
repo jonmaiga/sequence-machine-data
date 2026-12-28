@@ -1,0 +1,18 @@
+{
+  "description": "Number of labeled self-converse loopless digraphs on n vertices.",
+  "id": "A399067",
+  "mentions": [
+    "A002499",
+    "A008683"
+  ],
+  "tags": [
+    "formulas",
+    "hard",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 16,
+    "source": "oeis-entry"
+  }
+}

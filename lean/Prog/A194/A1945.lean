@@ -18,7 +18,6 @@ import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
-import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C023
 import Seq.B000.C024
@@ -37,6 +36,7 @@ import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C044
 import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
@@ -49,7 +49,7 @@ import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C011
-import Seq.B001.C012
+import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -98,7 +98,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.floor_residues_references
 import Tactics.generating_function
@@ -218,21 +217,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A194506.P6692631585317405581
-
-/-! ## A194506.P4077645241689864964
-
-`A000142(n+3)/A372471(A145271(3*(n+1)))`
--/
-
-namespace A194506.P4077645241689864964
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A000142 (n + 3) : ℚ) / (A372471 (A145271 (3 * (n + 1))).toNat : ℚ)
-
-end
-
-end A194506.P4077645241689864964
 
 /-!
 # A194507: a(n) = y is the unique solution to y*phi(y) = A082473(n).
@@ -5694,48 +5678,6 @@ end
 
 end A194546.P2481635157313462405
 
-/-! ## A194546.P4337976069251004546
-
-`A354582(lt[A261959(n), A354582(3*(n+1))])`
--/
-
-namespace A194546.P4337976069251004546
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A261959 n
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A354582 (3 * (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A354582 (SequenceMachineLib.nth (fun j => f1 j < f2 j) n)
-
-end
-
-end A194546.P4337976069251004546
-
-/-! ## A194546.P14265497328744909147
-
-`A000120(lt[A348736(n+1), A157394(2*n+1)])`
--/
-
-namespace A194546.P14265497328744909147
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A348736 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A157394 (2 * n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000120 (SequenceMachineLib.nth (fun j => f1 j < f2 j) n)
-
-end
-
-end A194546.P14265497328744909147
-
 /-! ## A194546.P14350307901922545394
 
 `A316556(A161146(n+1))`
@@ -5750,6 +5692,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A194546.P14350307901922545394
+
+/-! ## A194546.P8622722725249162882
+
+`A337474(A161147(n+1))`
+-/
+
+namespace A194546.P8622722725249162882
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A337474 (A161147 (n + 1)).toNat
+
+end
+
+end A194546.P8622722725249162882
 
 /-!
 # A194547: Triangle read by rows: T(n,k) = Dyson's rank of the k-th partition of n, with partitions in lexicographic order.
@@ -5771,6 +5728,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A194547.P10225701905347469169
+
+/-! ## A194547.P16094128088929468492
+
+`A244966(n+1)+A196931(n+1)-A193173(n+1)`
+-/
+
+namespace A194547.P16094128088929468492
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A244966 (n + 1) + A196931 (n + 1) - A193173 (n + 1)
+
+end
+
+end A194547.P16094128088929468492
 
 /-! ## A194547.P17839257146211043305
 
@@ -5820,41 +5792,11 @@ end
 
 end A194547.P6387007539056988206
 
-/-! ## A194547.P16094128088929468492
-
-`A244966(n+1)+A196931(n+1)-A193173(n+1)`
--/
-
-namespace A194547.P16094128088929468492
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A244966 (n + 1) + A196931 (n + 1) - A193173 (n + 1)
-
-end
-
-end A194547.P16094128088929468492
-
 /-!
 # A194548: Triangle read by rows: T(n,k) = number of parts in the k-th partition of n that does not contain 1 as a part, with partitions in lexicographic order.
 
 The programs for A194548, there is no canonical definition to state claims against.
 -/
-
-/-! ## A194548.P15521940466799375052
-
-`val(A194602(n)+1, 2)+1-A194549(n+1)`
--/
-
-namespace A194548.P15521940466799375052
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (SequenceMachineLib.valuation (A194602 n + 1).toNat 2 + 1 : ℤ) - A194549 (n + 1)
-
-end
-
-end A194548.P15521940466799375052
 
 /-! ## A194548.P8290774930433725515
 
@@ -5870,6 +5812,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A194548.P8290774930433725515
+
+/-! ## A194548.P15521940466799375052
+
+`val(A194602(n)+1, 2)+1-A194549(n+1)`
+-/
+
+namespace A194548.P15521940466799375052
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (SequenceMachineLib.valuation (A194602 n + 1).toNat 2 + 1 : ℤ) - A194549 (n + 1)
+
+end
+
+end A194548.P15521940466799375052
 
 /-! ## A194548.P11963849274688067624
 
@@ -5982,6 +5939,21 @@ end
 
 end A194548.P12394064082488816053
 
+/-! ## A194548.P3859737257590223795
+
+`A358553(A228354(n+1))`
+-/
+
+namespace A194548.P3859737257590223795
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A358553 (A228354 (n + 1)).toNat
+
+end
+
+end A194548.P3859737257590223795
+
 /-!
 # A194549: Triangle read by rows: T(n,k) = Dyson's rank of the k-th partition of n that does not contain 1 as a part, with partitions in lexicographic order.
 
@@ -6002,6 +5974,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A194549.P8393599848604175444
+
+/-! ## A194549.P16182255517238440955
+
+`A244967(n+1)+1-A194548(n+1)`
+-/
+
+namespace A194549.P16182255517238440955
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A244967 (n + 1) + (1 - A194548 (n + 1))
+
+end
+
+end A194549.P16182255517238440955
 
 /-! ## A194549.P7225915456563921713
 
@@ -6098,36 +6085,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A194549.P9194653413615745758
-
-/-! ## A194549.P16182255517238440955
-
-`A244967(n+1)+1-A194548(n+1)`
--/
-
-namespace A194549.P16182255517238440955
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A244967 (n + 1) + (1 - A194548 (n + 1))
-
-end
-
-end A194549.P16182255517238440955
-
-/-! ## A194549.P6603463060287186648
-
-`A005496(A244967(n+1))-A194548(n+1)`
--/
-
-namespace A194549.P6603463060287186648
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005496 (A244967 (n + 1)).toNat - A194548 (n + 1)
-
-end
-
-end A194549.P6603463060287186648
 
 /-! ## A194549.P13885150927926340910
 
@@ -6477,6 +6434,21 @@ end
 
 end A194552.P11150690399336888149
 
+/-! ## A194552.P2624427504418787150
+
+`A066186(n+1)-(A024786(n+2)+A024786(n+1))`
+-/
+
+namespace A194552.P2624427504418787150
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A066186 (n + 1) - (A024786 (n + 2) + A024786 (n + 1))
+
+end
+
+end A194552.P2624427504418787150
+
 /-! ## A194552.P4757699463218287937
 
 `A326982(n+1)+A073118(n+1)`
@@ -6551,21 +6523,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A194552.P13419356812051760005
-
-/-! ## A194552.P15131618587814877408
-
-`A182704(n+1)-(A182705(n+1)+A000070(n))`
--/
-
-namespace A194552.P15131618587814877408
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A182704 (n + 1) - (A182705 (n + 1) + A000070 n)
-
-end
-
-end A194552.P15131618587814877408
 
 /-!
 # A194553: Centered cube numbers: (n+1)^25 + n^25.
@@ -6825,27 +6782,6 @@ def P11063378404274088666.Spec : Prop :=
   ∀ n, P11063378404274088666.a n = A194561 n
 
 end A194561
-
-/-!
-# A194563: G.f. satisfies: A(x) = 1 + Sum_{n>=1} x^n*A_{n-1}(x)^n where A_{n}(x) = A_{n-1}(x) + x^n*A_{n-1}(x)^n for n>0 with A_0(x)=1.
-
-The programs for A194563, there is no canonical definition to state claims against.
--/
-
-/-! ## A194563.P13718445332579585455
-
-`A326534(A000213(n))-A237817(n+5)`
--/
-
-namespace A194563.P13718445332579585455
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A326534 (A000213 n).toNat - A237817 (n + 5)
-
-end
-
-end A194563.P13718445332579585455
 
 /-!
 # A194564: Triangle read by rows: number of reflection-invariant dissections of an n-gon with k noncrossing diagonals.
@@ -9335,6 +9271,21 @@ end
 
 end A194591.P365623388088743562
 
+/-! ## A194591.P11837176676735051928
+
+`A090267(n+1)%A125768(n+1)`
+-/
+
+namespace A194591.P11837176676735051928
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A090267 (n + 1)) (A125768 (n + 1))
+
+end
+
+end A194591.P11837176676735051928
+
 /-!
 # A194593: Semiprimes s such that phi(s)/2 is prime.
 
@@ -10047,7 +9998,7 @@ end A194594
 
 The programs for A194595, the canonical program `A194595.P5598326238077145847` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A194595 has offset 0).
 
-The definition of A194595 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2016 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A194595 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 6611 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A194595.P12871061130058507132

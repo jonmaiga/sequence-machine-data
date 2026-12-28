@@ -1,8 +1,8 @@
 {
-  "description": "Quadrisection of the fourth central column of triangle A122242, a(n) = A179830((4*n)+1).",
+  "description": "The (4*n+1)-st bit from the left in the binary expansion of A179757(4*n+1), i.e., a(n) = A179830(4*n+1).",
   "id": "A179831",
   "mentions": [
-    "A122242",
+    "A179757",
     "A179771",
     "A179776",
     "A179830",
@@ -10,12 +10,11 @@
     "A179834"
   ],
   "tags": [
-    "formulas",
     "nonn"
   ],
   "terms": {
     "offset": 1,
     "size": 102,
-    "source": "oeis-bfile"
+    "source": "joeis"
   }
 }

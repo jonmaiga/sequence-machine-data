@@ -1,5 +1,5 @@
 {
-  "description": "Minimal number of tetrahedral numbers (A000292(k) = k(k+1)(k+2)/6) needed to sum to n.",
+  "description": "Minimum number of tetrahedral numbers (A000292(k) = k(k+1)(k+2)/6) needed to sum to n.",
   "id": "A104246",
   "mentions": [
     "A000292",

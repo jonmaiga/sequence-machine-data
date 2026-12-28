@@ -14,16 +14,17 @@
     "A061954",
     "A061955",
     "A061966",
-    "A061978"
+    "A061978",
+    "A191817",
+    "A987654"
   ],
   "tags": [
     "base",
-    "more",
     "nonn"
   ],
   "terms": {
     "offset": 1,
-    "size": 24,
-    "source": "oeis-entry"
+    "size": 34,
+    "source": "oeis-bfile"
   }
 }

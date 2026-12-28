@@ -1,10 +1,11 @@
 {
-  "description": "Average theta series of odd unimodular lattices in dimension 12.",
+  "description": "Eight times the signed sum of fifth powers of the divisors d of n, with a positive sign when n/d is odd and a negative sign when n/d is even; a(0) = 1.",
   "id": "A029751",
   "mentions": [
     "A000145",
     "A000735",
-    "A284926"
+    "A284926",
+    "A403664"
   ],
   "tags": [
     "formulas",

@@ -1,0 +1,19 @@
+{
+  "description": "Decimal expansion of 27*A/38, where A is Artin's constant (A005596): the conjectured relative density of the primes having a Fibonacci primitive root.",
+  "id": "A402373",
+  "mentions": [
+    "A003147",
+    "A005596",
+    "A398918"
+  ],
+  "tags": [
+    "cons",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 87,
+    "source": "oeis-entry"
+  }
+}

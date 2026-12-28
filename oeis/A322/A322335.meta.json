@@ -17,12 +17,11 @@
     "A322338"
   ],
   "tags": [
-    "more",
     "nonn"
   ],
   "terms": {
     "offset": 1,
-    "size": 45,
-    "source": "oeis-entry"
+    "size": 58,
+    "source": "joeis"
   }
 }

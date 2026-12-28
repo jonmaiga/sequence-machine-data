@@ -1067,7 +1067,7 @@ theorem P15614710699275228568.correct : P15614710699275228568.Spec := by
 end A010695
 
 /-!
-# A010696: Periodic sequence: Repeat 2,6.
+# A010696: Periodic sequence: repeat (2,6).
 
 The programs for A010696, the canonical program `A010696.P9345305524405874204` is in `Seq.B000.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A010696 has offset 0).
 

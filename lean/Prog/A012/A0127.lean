@@ -5,6 +5,7 @@ import Seq.B000.C001
 import Seq.B000.C002
 import Seq.B000.C004
 import Seq.B000.C007
+import Seq.B000.C008
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C014
@@ -13,7 +14,7 @@ import Seq.B000.C018
 import Seq.B000.C020
 import Seq.B000.C022
 import Seq.B000.C023
-import Seq.B000.C025
+import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C031
@@ -24,7 +25,7 @@ import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
-import Seq.B001.C005
+import Seq.B001.C004
 import Seq.B001.C009
 import Seq.B001.C012
 import Seq.B002.C000
@@ -45,7 +46,6 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C015
@@ -54,7 +54,6 @@ import Seq.Opaque.C017
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.common_recurrence
@@ -268,20 +267,20 @@ end
 
 end A012711.P14120566689232391162
 
-/-! ## A012711.P14125335274742408853
+/-! ## A012711.P317221298348516874
 
-`A324839(n+2)*A324841(A324844(n+1))`
+`A195610(A041091(n))`
 -/
 
-namespace A012711.P14125335274742408853
+namespace A012711.P317221298348516874
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A324839 (n + 2) * A324841 (A324844 (n + 1)).toNat
+  A195610 (A041091 n).toNat
 
 end
 
-end A012711.P14125335274742408853
+end A012711.P317221298348516874
 
 /-!
 # A012713: E.g.f.: arctan(arctanh(x)*exp(x))=x+2/2!*x^2+3/3!*x^3-12/4!*x^4-147/5!*x^5...
@@ -405,45 +404,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A012716.P11562656960360570978
-
-/-!
-# A012717: arctanh(arctanh(x)*exp(x))=x+2/2!*x^2+7/3!*x^3+36/4!*x^4+293/5!*x^5...
-
-The programs for A012717, there is no canonical definition to state claims against.
--/
-
-/-! ## A012717.P12498411658555537118
-
-`∑[2+A330947(a(n-1))]` with `a(0)=0, a(1)=1, a(2)=1, a(3)=5`
--/
-
-namespace A012717.P12498411658555537118
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.rec [0, 1, 1, 5] fun n f1 =>
-  2 + A330947 (f1 (n - 1)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A012717.P12498411658555537118
-
-/-! ## A012717.P5634255758509511084
-
-`A192047(A372076(n+1))`
--/
-
-namespace A012717.P5634255758509511084
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A192047 (A372076 (n + 1)).toNat
-
-end
-
-end A012717.P5634255758509511084
 
 /-!
 # A012718: cosh(arctanh(x)*exp(x))=1+1/2!*x^2+6/3!*x^3+33/4!*x^4+180/5!*x^5...
@@ -1153,41 +1113,11 @@ end
 
 end A012758.P7548219665204448299
 
-/-! ## A012758.P16871367977517570448
-
-`A009580(n)-A137396(A000108(n))`
--/
-
-namespace A012758.P16871367977517570448
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A009580 n - A137396 (A000108 n).toNat
-
-end
-
-end A012758.P16871367977517570448
-
 /-!
 # A012761: Expansion of e.g.f. arctanh(cosh(x) * log(x+1)).
 
 The programs for A012761, there is no canonical definition to state claims against.
 -/
-
-/-! ## A012761.P13380748497594215491
-
-`A359675(C(ceil(3*n/2), n))-A205481(n+1)`
--/
-
-namespace A012761.P13380748497594215491
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A359675 (Nat.choose ⌈3 * ((n : ℚ) / 2)⌉.toNat n) - A205481 (n + 1)
-
-end
-
-end A012761.P13380748497594215491
 
 /-! ## A012761.P18259860187523801982
 

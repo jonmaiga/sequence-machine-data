@@ -1,5 +1,5 @@
 {
-  "description": "Minimal number of comparisons needed for n-element sorting network.",
+  "description": "Minimum number of comparisons needed for n-element sorting network.",
   "id": "A003075",
   "mentions": [
     "A000788",

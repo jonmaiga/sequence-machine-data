@@ -2,7 +2,10 @@
   "description": "Sequence related to the Taylor expansion of the Jacobi theta_3 constant.",
   "id": "A317651",
   "mentions": [
-    "A175573"
+    "A175573",
+    "A362713",
+    "A362714",
+    "A362715"
   ],
   "tags": [
     "sign"

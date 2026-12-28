@@ -1,0 +1,18 @@
+{
+  "description": "Number of partitions of n such that the sum of the distinct parts equals the sum of the distinct multiplicities.",
+  "id": "A403229",
+  "mentions": [
+    "A000009",
+    "A000041",
+    "A403226"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 65,
+    "source": "oeis-entry"
+  }
+}

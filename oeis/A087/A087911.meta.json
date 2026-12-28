@@ -1,5 +1,5 @@
 {
-  "description": "Smallest prime p that is a palindrome in n different bases < p.",
+  "description": "Smallest prime p that is a palindrome in exactly n different bases 1 <= b < p.",
   "id": "A087911",
   "mentions": [
     "A000040",

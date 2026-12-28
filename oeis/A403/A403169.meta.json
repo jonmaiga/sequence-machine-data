@@ -1,0 +1,18 @@
+{
+  "description": "Number of permutations of 4*n elements in which the cycle lengths of even multiplicity and the cycle lengths of odd multiplicity have equal sums.",
+  "id": "A403169",
+  "mentions": [
+    "A401774",
+    "A403115",
+    "A403166"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 12,
+    "source": "oeis-entry"
+  }
+}

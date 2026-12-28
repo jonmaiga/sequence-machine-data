@@ -18,13 +18,16 @@ import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
+import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C024
+import Seq.B000.C026
 import Seq.B000.C029
-import Seq.B000.C031
+import Seq.B000.C030
 import Seq.B000.C032
 import Seq.B000.C033
+import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C037
 import Seq.B000.C038
@@ -68,10 +71,10 @@ import Seq.B004.C002
 import Seq.B004.C003
 import Seq.B004.C004
 import Seq.B005.C000
-import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B005.C003
 import Seq.B006.C000
+import Seq.B006.C001
 import Seq.B007.C000
 import Seq.B008.C000
 import Seq.B010.C000
@@ -86,7 +89,6 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -131,6 +133,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A306401.P16398641304369536812
+
+/-!
+# A306402: Number of coalescent histories for a matching completely symmetric gene tree and completely symmetric species tree with 2^n leaves.
+
+The programs for A306402, there is no canonical definition to state claims against.
+-/
+
+/-! ## A306402.P8674564296263445729
+
+`A342524(n*a(n-1))²` with `a(0)=1`
+-/
+
+namespace A306402.P8674564296263445729
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
+  A342524 ((n : ℤ) * a (n - 1)).toNat ^ 2
+
+end
+
+end A306402.P8674564296263445729
 
 /-!
 # A306403: The number of distinct products that can be formed by multiplying the parts of a partition of n into 3 positive parts.
@@ -240,36 +263,6 @@ end A306404.P2121818036756432019
 The programs for A306405, there is no canonical definition to state claims against.
 -/
 
-/-! ## A306405.P14800916164112764161
-
-`A124761(A008290(n))+A007318(n)`
--/
-
-namespace A306405.P14800916164112764161
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A124761 (A008290 n).toNat + A007318 n
-
-end
-
-end A306405.P14800916164112764161
-
-/-! ## A306405.P2489446873212836796
-
-`A124761(A008290(n))+A034932(n)`
--/
-
-namespace A306405.P2489446873212836796
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A124761 (A008290 n).toNat + A034932 n
-
-end
-
-end A306405.P2489446873212836796
-
 /-! ## A306405.P9126418801697955700
 
 `A277145(A028303(n))+A051137(n)`
@@ -299,24 +292,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A306405.P16166132170629342117
-
-/-! ## A306405.P14974958039078843414
-
-`A124761(A008290(n))+Δ[A102363(n)]`
--/
-
-namespace A306405.P14974958039078843414
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A102363 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A124761 (A008290 n).toNat + (f1 (n + 1) - f1 n)
-
-end
-
-end A306405.P14974958039078843414
 
 /-!
 # A306408: a(n) = Sum_{d|n} (-1)^omega(n/d) * d.
@@ -2461,21 +2436,6 @@ end A306415.P14666357695463019822
 The programs for A306417, there is no canonical definition to state claims against.
 -/
 
-/-! ## A306417.P5201297074656211135
-
-`A273479(A273524(n+1)-A256450(n))`
--/
-
-namespace A306417.P5201297074656211135
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A273479 (A273524 (n + 1) - A256450 n).toNat
-
-end
-
-end A306417.P5201297074656211135
-
 /-! ## A306417.P10343396270694573994
 
 `A000110(n)%A156247(A146605(n+1))`
@@ -2650,38 +2610,8 @@ end
 
 end A306420.P18238409071378508618
 
-/-! ## A306420.P17421549595442733217
-
-`A298479(A054152(n))`
--/
-
-namespace A306420.P17421549595442733217
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A298479 (A054152 n).toNat
-
-end
-
-end A306420.P17421549595442733217
-
-/-! ## A306420.P15675663665030785597
-
-`A326645(A076739(n))-A131107(n+1)`
--/
-
-namespace A306420.P15675663665030785597
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A326645 (A076739 n).toNat - A131107 (n + 1)
-
-end
-
-end A306420.P15675663665030785597
-
 /-!
-# A306422: Maximal number of coalescent histories among matching pairs of binary, rooted leaf-labeled gene trees and species trees with n leaves.
+# A306422: Maximum number of coalescent histories among matching pairs of binary, rooted leaf-labeled gene trees and species trees with n leaves.
 
 The programs for A306422, there is no canonical definition to state claims against.
 -/
@@ -3266,27 +3196,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A306424.P16762049240816614865
-
-/-! ## A306424.P12551598570949013663
-
-`lt[A344660(A326029(3*(n+1))), A351368(n+1)]`
--/
-
-namespace A306424.P12551598570949013663
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A344660 (A326029 (3 * (n + 1))).toNat
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A351368 (n + 1)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
-
-end
-
-end A306424.P12551598570949013663
 
 /-! ## A306424.P12052418967819470365
 
@@ -4608,20 +4517,20 @@ end
 
 end A306446.P10368609153822832265
 
-/-! ## A306446.P10812574801431700088
+/-! ## A306446.P3643432036217164419
 
-`gcd(A325170(2*(n+1)), A336570(n+1))%(or(1, n)+n)`
+`gcd(A007812(n+1), A371883(n+1))`
 -/
 
-namespace A306446.P10812574801431700088
+namespace A306446.P3643432036217164419
 noncomputable section
 
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (A325170 (2 * (n + 1))) (A336570 (n + 1)) % (Nat.lor 1 n + n)
+  Int.gcd (A007812 (n + 1)) (A371883 (n + 1))
 
 end
 
-end A306446.P10812574801431700088
+end A306446.P3643432036217164419
 
 /-!
 # A306447: Number of (undirected) Hamiltonian cycles in the n-antiprism graph.
@@ -5849,6 +5758,21 @@ end
 
 end A306458.P8817962010255896539
 
+/-! ## A306458.P9516760923030563066
+
+`A001694(n+1)/(A001694(n+1)-A403862(n+1))`
+-/
+
+namespace A306458.P9516760923030563066
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A001694 (n + 1) : ℚ) / (A001694 (n + 1) - A403862 (n + 1) : ℚ)
+
+end
+
+end A306458.P9516760923030563066
+
 /-! ## A306458.P13752918414616862753
 
 `A001694(n+1)/A000026(∏{p}[A001694(n+1), #])`
@@ -6134,20 +6058,20 @@ end
 
 end A306460.P13916375171004507866
 
-/-! ## A306460.P17153141814953220902
+/-! ## A306460.P10258772321621390093
 
-`A374740(A171797(3*n+2)%A056874(n+1))`
+`A143786(A355482(n+1))`
 -/
 
-namespace A306460.P17153141814953220902
+namespace A306460.P10258772321621390093
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A374740 (Int.tmod (A171797 (3 * n + 2)) (A056874 (n + 1))).toNat
+  A143786 (A355482 (n + 1)).toNat
 
 end
 
-end A306460.P17153141814953220902
+end A306460.P10258772321621390093
 
 /-!
 # A306461: Number T(n,k) of occurrences of k in a (signed) displacement set of a permutation of [n]; triangle T(n,k), n>=1, 1-n<=k<=n-1, read by rows.
@@ -6308,21 +6232,6 @@ end A306466.P15746153722897759747
 The programs for A306467, there is no canonical definition to state claims against.
 -/
 
-/-! ## A306467.P16499035493310198039
-
-`A008612(A163407(n+1)%A061954(n+1))`
--/
-
-namespace A306467.P16499035493310198039
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008612 (Int.tmod (A163407 (n + 1)) (A061954 (n + 1))).toNat
-
-end
-
-end A306467.P16499035493310198039
-
 /-! ## A306467.P11537087722510077366
 
 `∑{digits}[A072194(n+1), #^A072189(n)]`
@@ -6377,20 +6286,35 @@ end
 
 end A306467.P7466905762180200747
 
-/-! ## A306467.P17652043740270598223
+/-! ## A306467.P17648848649402501353
 
-`A319269(ceil(A253249(n+1)/4)*A179314(n))`
+`A093429(A275870(n+1))`
 -/
 
-namespace A306467.P17652043740270598223
+namespace A306467.P17648848649402501353
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A319269 (⌈(A253249 (n + 1) : ℚ) / 4⌉ * A179314 n).toNat
+  A093429 (A275870 (n + 1)).toNat
 
 end
 
-end A306467.P17652043740270598223
+end A306467.P17648848649402501353
+
+/-! ## A306467.P5069626733021892921
+
+`A055642(A072194(n+1))`
+-/
+
+namespace A306467.P5069626733021892921
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A055642 (A072194 (n + 1)).toNat
+
+end
+
+end A306467.P5069626733021892921
 
 /-!
 # A306468: Number of ways to write n as floor(i^2/3) + floor(j^2/3) + floor(k^2/3) with 1 <= i <= j <= k.
@@ -6458,20 +6382,20 @@ end
 
 end A306468.P3382925781813799883
 
-/-! ## A306468.P4931077666687460545
+/-! ## A306468.P10075763797441919860
 
-`A212632(A302835(n))`
+`A249615(A265947(n))`
 -/
 
-namespace A306468.P4931077666687460545
+namespace A306468.P10075763797441919860
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A212632 (A302835 n).toNat
+  A249615 (A265947 n).toNat
 
 end
 
-end A306468.P4931077666687460545
+end A306468.P10075763797441919860
 
 /-!
 # A306472: a(n) = 37*27^n.
@@ -6960,21 +6884,6 @@ end A306486
 The programs for A306488, there is no canonical definition to state claims against.
 -/
 
-/-! ## A306488.P16381076326920850905
-
-`A318875(n+1)²%A146583(n+1)`
--/
-
-namespace A306488.P16381076326920850905
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A318875 (n + 1) ^ 2) (A146583 (n + 1))
-
-end
-
-end A306488.P16381076326920850905
-
 /-! ## A306488.P17608550642154488847
 
 `A114715(A215204(n))%A114717(n+1)`
@@ -7040,27 +6949,6 @@ end A306488.P601822480771937943
 
 The programs for A306489, there is no canonical definition to state claims against.
 -/
-
-/-! ## A306489.P6135878558726607196
-
-`A220122(lt[n, A111840(n)²])`
--/
-
-namespace A306489.P6135878558726607196
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A111840 n ^ 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A220122 (SequenceMachineLib.nth (fun j => (f1 j : ℤ) < f2 j) n)
-
-end
-
-end A306489.P6135878558726607196
 
 /-! ## A306489.P9426489414501005183
 
@@ -7152,48 +7040,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A306490.P13090933699840647286
-
-/-! ## A306490.P17824892649370570768
-
-`lt[A185905(A005940(n+1)), A182634(n)]`
--/
-
-namespace A306490.P17824892649370570768
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A185905 (A005940 (n + 1)).toNat
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A182634 n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
-
-end
-
-end A306490.P17824892649370570768
-
-/-! ## A306490.P2929922735829334538
-
-`lt[A202100(A005940(n+1)), A263227(n)]`
--/
-
-namespace A306490.P2929922735829334538
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A202100 (A005940 (n + 1)).toNat
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A263227 n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
-
-end
-
-end A306490.P2929922735829334538
 
 /-!
 # A306491: Numbers that set a record for the number of distinct prime signatures represented among their divisors (A085082).

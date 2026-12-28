@@ -1,0 +1,40 @@
+{
+  "description": "Positions of first appearances in A402147. Indices k such that A402147(k) is different from A402147(j) for all j < k, where A402147(n) counts non-1-based restricted growth permutations of prime indices of n.",
+  "id": "A402151",
+  "mentions": [
+    "A000065",
+    "A001227",
+    "A008277",
+    "A008480",
+    "A011782",
+    "A047967",
+    "A055932",
+    "A056239",
+    "A080259",
+    "A107429",
+    "A112798",
+    "A333217",
+    "A358526",
+    "A383253",
+    "A383713",
+    "A401975",
+    "A402138",
+    "A402139",
+    "A402140",
+    "A402141",
+    "A402142",
+    "A402146",
+    "A402147",
+    "A402149",
+    "A402150",
+    "A402152"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 51,
+    "source": "joeis"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "description": "Minimal number of subsets in a separating family for a set of n elements.",
+  "description": "Minimum number of subsets in a separating family for a set of n elements.",
   "id": "A007600",
   "mentions": [
     "A000792",

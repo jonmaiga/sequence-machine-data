@@ -1,9 +1,15 @@
 {
   "description": "Triangle whose (i,j)-th entry is binomial(i,j)*7^(i-j)*4^j.",
   "id": "A038270",
-  "mentions": [],
+  "mentions": [
+    "A000302",
+    "A000420",
+    "A001020",
+    "A007318"
+  ],
   "tags": [
     "easy",
+    "formulas",
     "nonn",
     "tabl"
   ],

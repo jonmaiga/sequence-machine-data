@@ -8,7 +8,6 @@ import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
-import Seq.B000.C013
 import Seq.B000.C015
 import Seq.B000.C023
 import Seq.B000.C024
@@ -23,7 +22,6 @@ import Seq.B001.C000
 import Seq.B001.C002
 import Seq.B001.C004
 import Seq.B001.C008
-import Seq.B001.C012
 import Seq.B002.C004
 import Seq.B003.C001
 import Seq.B005.C000
@@ -41,7 +39,6 @@ import Seq.Opaque.C007
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
-import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -764,24 +761,6 @@ end A013150.P220994324245593579
 The programs for A013153, there is no canonical definition to state claims against.
 -/
 
-/-! ## A013153.P4091976803555797269
-
-`∑[A094525(A068912(n))]`
--/
-
-namespace A013153.P4091976803555797269
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A094525 (A068912 n).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A013153.P4091976803555797269
-
 /-! ## A013153.P17358126788885200307
 
 `A000189(A203716(n))+n`
@@ -1040,21 +1019,6 @@ end A013157.P16661218479609566957
 
 The programs for A013158, there is no canonical definition to state claims against.
 -/
-
-/-! ## A013158.P3658480609733531538
-
-`or(A012927(n), A118230(A012924(n)))`
--/
-
-namespace A013158.P3658480609733531538
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (A012927 n) (A118230 (A012924 n).toNat)
-
-end
-
-end A013158.P3658480609733531538
 
 /-! ## A013158.P16689357723054280965
 
@@ -1537,27 +1501,6 @@ end
 end A013179.P14898794814140712971
 
 /-!
-# A013181: Expansion of e.g.f.: log(arctanh(x)+cos(x)) = x-2/2!*x^2+7/3!*x^3-28/4!*x^4+193/5!*x^5...
-
-The programs for A013181, there is no canonical definition to state claims against.
--/
-
-/-! ## A013181.P4945674688802099467
-
-`A326033(A319925(2*n+3))+A013011(n)`
--/
-
-namespace A013181.P4945674688802099467
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A326033 (A319925 (2 * n + 3)).toNat + A013011 n
-
-end
-
-end A013181.P4945674688802099467
-
-/-!
 # A013183: exp(arctanh(x)+arcsinh(x)) = 1+2*x+4/2!*x^2+9/3!*x^3+24/4!*x^4+105/5!*x^5...
 
 The programs for A013183, there is no canonical definition to state claims against.
@@ -1778,19 +1721,4 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A013197.P196759140190993432
-
-/-! ## A013197.P9129643978307993370
-
-`A293233(3*n+1)-A319191(A357182(n+4))`
--/
-
-namespace A013197.P9129643978307993370
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A293233 (3 * n + 1) - A319191 (A357182 (n + 4)).toNat
-
-end
-
-end A013197.P9129643978307993370
 

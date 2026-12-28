@@ -1,0 +1,17 @@
+{
+  "description": "Numbers k such that there is a unit group (Z[w]/I)* of order k in every quadratic integer ring Z[w], where I is a nonzero ideal which is not necessarily principal.",
+  "id": "A402702",
+  "mentions": [
+    "A002202",
+    "A008606",
+    "A394288"
+  ],
+  "tags": [
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 46,
+    "source": "oeis-bfile"
+  }
+}

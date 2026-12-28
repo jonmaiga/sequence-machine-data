@@ -1,0 +1,18 @@
+{
+  "description": "Number of sets of vertex-disjoint subgraphs of K_n, where each subgraph is connected and has one or two edges.",
+  "id": "A400084",
+  "mentions": [
+    "A000085",
+    "A373740"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 25,
+    "source": "oeis-bfile"
+  }
+}

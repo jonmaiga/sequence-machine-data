@@ -1,11 +1,16 @@
 {
-  "description": "Call two meanders from A005316 equivalent if they differ by a reflection in the Y axis (if n even) or by reflections in the X or Y axes (if n odd). Sequence gives number of inequivalent meanders with n crossings.",
+  "description": "Number of distinct meander shapes with n crossings of a line.",
   "id": "A077055",
   "mentions": [
+    "A005315",
     "A005316",
+    "A007822",
+    "A060206",
     "A077460",
+    "A078591",
     "A078592",
-    "A223096"
+    "A223096",
+    "A400429"
   ],
   "tags": [
     "formulas",
@@ -13,7 +18,7 @@
     "nonn"
   ],
   "terms": {
-    "offset": 0,
+    "offset": 1,
     "size": 31,
     "source": "oeis-bfile"
   }

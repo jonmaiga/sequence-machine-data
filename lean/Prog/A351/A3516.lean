@@ -14,22 +14,22 @@ import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C015
 import Seq.B000.C018
-import Seq.B000.C021
+import Seq.B000.C019
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
-import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
-import Seq.B000.C032
+import Seq.B000.C033
 import Seq.B000.C036
-import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C043
 import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B001.C000
 import Seq.B001.C001
@@ -54,7 +54,7 @@ import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C004
 import Seq.B003.C005
-import Seq.B004.C002
+import Seq.B003.C006
 import Seq.B004.C003
 import Seq.B004.C004
 import Seq.B005.C000
@@ -1425,7 +1425,7 @@ def P14271833104879614700.Spec : Prop :=
 end A351608
 
 /-!
-# A351609: Maximal absolute value of the determinant of an n X n symmetric matrix using the integers 1 to n*(n + 1)/2.
+# A351609: Maximum absolute value of the determinant of an n X n symmetric matrix using the integers 1 to n*(n + 1)/2.
 
 The programs for A351609, there is no canonical definition to state claims against.
 -/
@@ -1924,24 +1924,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A351616.P3348247044323912445
-
-/-! ## A351616.P3304600264424371038
-
-`Δ[A322531(A301700(n+1))]`
--/
-
-namespace A351616.P3304600264424371038
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A322531 (A301700 (n + 1)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A351616.P3304600264424371038
 
 /-! ## A351616.P2254483326745315500
 
@@ -3086,6 +3068,51 @@ end
 
 end A351625.P10892689439017900943
 
+/-! ## A351625.P13262250117276807425
+
+`gcd(A340506(n+1), A352976(n+1))`
+-/
+
+namespace A351625.P13262250117276807425
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A340506 (n + 1)) (A352976 (n + 1))
+
+end
+
+end A351625.P13262250117276807425
+
+/-! ## A351625.P1962349139353021501
+
+`and(A152388(n+1), A352976(n+1))`
+-/
+
+namespace A351625.P1962349139353021501
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A152388 (n + 1)) (A352976 (n + 1))
+
+end
+
+end A351625.P1962349139353021501
+
+/-! ## A351625.P4388843713246882848
+
+`and(A352976(n+1), A383046(n+3))`
+-/
+
+namespace A351625.P4388843713246882848
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A352976 (n + 1)) (A383046 (n + 3))
+
+end
+
+end A351625.P4388843713246882848
+
 /-!
 # A351627: a(n) = A133411(n+1)/A133411(n).
 
@@ -3993,21 +4020,6 @@ end
 
 end A351634.P3649118096549137631
 
-/-! ## A351634.P9133752317050000716
-
-`A307598(A307569(n))+A307488(n)`
--/
-
-namespace A351634.P9133752317050000716
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A307598 (A307569 n).toNat + A307488 n
-
-end
-
-end A351634.P9133752317050000716
-
 /-!
 # A351635: a(n) is the number of perfect matchings of an edge-labeled 2 X n Klein bottle grid graph, or equivalently the number of domino tilings of a 2 X n Klein bottle grid. (The twist is on the length-n side.)
 
@@ -4279,20 +4291,35 @@ end A351637.P13277191407376281745
 The programs for A351638, there is no canonical definition to state claims against.
 -/
 
-/-! ## A351638.P5816686259674736105
+/-! ## A351638.P2231464674187339906
 
-`A113308(A032043(n))`
+`A105658(A032043(n))`
 -/
 
-namespace A351638.P5816686259674736105
+namespace A351638.P2231464674187339906
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A113308 (A032043 n).toNat
+  A105658 (A032043 n).toNat
 
 end
 
-end A351638.P5816686259674736105
+end A351638.P2231464674187339906
+
+/-! ## A351638.P12280392346388231877
+
+`A003056(A000217(A351639(n)))`
+-/
+
+namespace A351638.P12280392346388231877
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A003056 (A000217 (A351639 n).toNat).toNat
+
+end
+
+end A351638.P12280392346388231877
 
 /-! ## A351638.P2538916158478005282
 
@@ -4345,6 +4372,21 @@ end A351638.P7083868554093495505
 The programs for A351639, there is no canonical definition to state claims against.
 -/
 
+/-! ## A351639.P964519099065905942
+
+`(A397660(n)+1)/2`
+-/
+
+namespace A351639.P964519099065905942
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A397660 n + 1 : ℚ) / 2
+
+end
+
+end A351639.P964519099065905942
+
 /-! ## A351639.P11613832963983604924
 
 `ceil(A032043(n)/2)`
@@ -4374,21 +4416,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A351639.P5015860185102603142
-
-/-! ## A351639.P964519099065905942
-
-`(A397660(n)+1)/2`
--/
-
-namespace A351639.P964519099065905942
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A397660 n + 1 : ℚ) / 2
-
-end
-
-end A351639.P964519099065905942
 
 /-! ## A351639.P76703098392995575
 
@@ -4890,36 +4917,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A351645.P13548609493582450898
-
-/-! ## A351645.P250249433989739355
-
-`A341975(2^A245120(n+1))`
--/
-
-namespace A351645.P250249433989739355
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A341975 ((SequenceMachineLib.roundAway ((2 : ℚ) ^ (A245120 (n + 1) : ℤ))).toNat + 11)
-
-end
-
-end A351645.P250249433989739355
-
-/-! ## A351645.P14271617834483594642
-
-`A326029(A245120(n+1)*A347649(n))`
--/
-
-namespace A351645.P14271617834483594642
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A326029 (A245120 (n + 1) * A347649 n).toNat
-
-end
-
-end A351645.P14271617834483594642
 
 /-!
 # A351646: a(n) = A097465(n) - n.
@@ -5436,21 +5433,6 @@ end
 
 end A351648.P10189688462918390759
 
-/-! ## A351648.P10630214312409243749
-
-`A319333(A005207(n))-A069010(3*(n+1))`
--/
-
-namespace A351648.P10630214312409243749
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A319333 (A005207 n).toNat - A069010 (3 * (n + 1))
-
-end
-
-end A351648.P10630214312409243749
-
 /-!
 # A351649: a(n) = minimal average of a pair of twin primes m, such that m * twin_prime(n) is the average of another pair of twin primes, or -1 if no m exists.
 
@@ -5950,32 +5932,6 @@ def P15982901944943465790.Spec : Prop :=
 
 end A351655
 
-/-! ## A351655.P11583445108920472372
-
-`A086445(∑{e}[n+1, #-1]%A338331(n+1))`
--/
-
-namespace A351655.P11583445108920472372
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A086445 (Int.tmod (∑ p ∈ Nat.primeFactors (f1 n), ((Nat.factorization (f1 n) p : ℤ) - 1)) (A338331 (n + 1))).toNat
-
-end
-
-end A351655.P11583445108920472372
-
-namespace A351655
-
-/-- `A086445(∑{e}[n+1, #-1]%A338331(n+1))` -/
-def P11583445108920472372.Spec : Prop :=
-  ∀ n, P11583445108920472372.a n = A351655 (n + 1)
-
-end A351655
-
 /-! ## A351655.P14287021978785362900
 
 `A112310(lcm(2, ∏{e}[n+1, #^#]))`
@@ -6095,32 +6051,6 @@ namespace A351656
 /-- `A374697(A375136(n+1)%A236403(n+1))` -/
 def P17370577315496034928.Spec : Prop :=
   ∀ n, P17370577315496034928.a n = A351656 (n + 1)
-
-end A351656
-
-/-! ## A351656.P14043639789729219931
-
-`A374743(∑{e}[A375400(1+n), #])`
--/
-
-namespace A351656.P14043639789729219931
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A375400 (1 + n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A374743 (∑ p ∈ Nat.primeFactors (f1 n).natAbs, Nat.factorization (f1 n).natAbs p)
-
-end
-
-end A351656.P14043639789729219931
-
-namespace A351656
-
-/-- `A374743(∑{e}[A375400(1+n), #])` -/
-def P14043639789729219931.Spec : Prop :=
-  ∀ n, P14043639789729219931.a n = A351656 (n + 1)
 
 end A351656
 
@@ -6300,21 +6230,6 @@ end A351657.P8412090015690816587
 
 The programs for A351660, there is no canonical definition to state claims against.
 -/
-
-/-! ## A351660.P4275041651522091648
-
-`or(1, A268273(A200542(n+1)))`
--/
-
-namespace A351660.P4275041651522091648
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor 1 (A268273 (A200542 (n + 1)).toNat)
-
-end
-
-end A351660.P4275041651522091648
 
 /-! ## A351660.P5530998496446742489
 
@@ -7042,50 +6957,6 @@ end
 
 end A351694.P3754451043417879918
 
-/-! ## A351694.P9337759500252586145
-
-`∩[A153769(n+1), A358101(n+1)]`
--/
-
-namespace A351694.P9337759500252586145
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A153769 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A358101 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A351694.P9337759500252586145
-
-/-! ## A351694.P14955913532426814103
-
-`∩[A299233(n+1), A358101(n+1)]`
--/
-
-namespace A351694.P14955913532426814103
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A299233 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A358101 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A351694.P14955913532426814103
-
 /-! ## A351694.P3773341762473856675
 
 `∩[A267415(n+1), A358101(n+1)]`
@@ -7108,27 +6979,20 @@ end
 
 end A351694.P3773341762473856675
 
-/-! ## A351694.P7798213739137754109
+/-! ## A351694.P16455709972599075895
 
-`∩[A356736(n+1), A358101(n+1)]`
+`A263098(A059480(n+1))`
 -/
 
-namespace A351694.P7798213739137754109
+namespace A351694.P16455709972599075895
 noncomputable section
 
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A356736 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A358101 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A263098 (A059480 (n + 1)).toNat
 
 end
 
-end A351694.P7798213739137754109
+end A351694.P16455709972599075895
 
 /-!
 # A351695: Records in A351532.

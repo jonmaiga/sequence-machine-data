@@ -1,5 +1,5 @@
 {
-  "description": "a(n) = maximal 2^k such that there exists a (2^k)-th root of unity modulo n.",
+  "description": "a(n) = maximal 2^k such that there exists a primitive (2^k)-th root of unity modulo n.",
   "id": "A356497",
   "mentions": [],
   "tags": [
@@ -8,6 +8,6 @@
   "terms": {
     "offset": 1,
     "size": 100,
-    "source": "oeis-entry"
+    "source": "oeis-bfile"
   }
 }

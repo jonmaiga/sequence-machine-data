@@ -1,0 +1,19 @@
+{
+  "description": "Indices k such that prime(k) + 2 is a square.",
+  "id": "A401413",
+  "mentions": [
+    "A000040",
+    "A000720",
+    "A028870",
+    "A028871"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 49,
+    "source": "oeis-bfile"
+  }
+}

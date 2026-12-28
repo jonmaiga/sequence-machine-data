@@ -1,0 +1,29 @@
+{
+  "description": "Sum of two squares obtained by one generalized Lucas recurrence step on Pythagorean legs: a(n) = (4*v^2 + 9*(u+v)^2)/gcd(3,v)^2, where u and v are the longer and shorter legs of the primitive Pythagorean triangle with hypotenuse A002144(n).",
+  "id": "A403223",
+  "mentions": [
+    "A002144",
+    "A002365",
+    "A002366",
+    "A083858",
+    "A400364",
+    "A401003",
+    "A401445",
+    "A401741",
+    "A402007",
+    "A402462",
+    "A402764",
+    "A403222",
+    "A403224"
+  ],
+  "tags": [
+    "easy",
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 34,
+    "source": "joeis"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "description": "Triangle read by rows, 1 <= k <= n: T(n,k) is the sum of the minimal number of coins needed for amounts 1..n with an optimal greedy k-coin system of denominations.",
+  "description": "Triangle read by rows, 1 <= k <= n: T(n,k) is the sum of the minimum number of coins needed for amounts 1..n with an optimal greedy k-coin system of denominations.",
   "id": "A339334",
   "mentions": [
     "A014616",

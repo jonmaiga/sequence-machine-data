@@ -1,0 +1,18 @@
+{
+  "description": "Weight of the wedge-restricted middle cell of Rule 30 at time n.",
+  "id": "A400898",
+  "mentions": [
+    "A051023",
+    "A110240",
+    "A269160"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 34,
+    "source": "oeis-entry"
+  }
+}

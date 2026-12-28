@@ -13,6 +13,7 @@ import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
+import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
@@ -30,8 +31,10 @@ import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C037
-import Seq.B000.C041
+import Seq.B000.C038
+import Seq.B000.C042
 import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
@@ -44,7 +47,7 @@ import Seq.B001.C007
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C013
-import Seq.B001.C014
+import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C003
@@ -69,7 +72,6 @@ import Seq.Opaque.C001
 import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
-import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C009
@@ -574,21 +576,6 @@ end
 
 end A204903.P5203694980921673308
 
-/-! ## A204903.P1699559715862195929
-
-`A204894(A109043(n+1))-A109043(n+1)`
--/
-
-namespace A204903.P1699559715862195929
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A204894 (A109043 (n + 1)).toNat - A109043 (n + 1)
-
-end
-
-end A204903.P1699559715862195929
-
 /-! ## A204903.P7345960262311355403
 
 `A204895(lcm(2, n+1))`
@@ -603,6 +590,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A204903.P7345960262311355403
+
+/-! ## A204903.P1699559715862195929
+
+`A204894(A109043(n+1))-A109043(n+1)`
+-/
+
+namespace A204903.P1699559715862195929
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A204894 (A109043 (n + 1)).toNat - A109043 (n + 1)
+
+end
+
+end A204903.P1699559715862195929
 
 /-! ## A204903.P16383787155433852542
 

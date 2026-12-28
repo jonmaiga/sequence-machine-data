@@ -15,16 +15,17 @@ import Seq.B000.C013
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
-import Seq.B000.C018
 import Seq.B000.C019
+import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
-import Seq.B000.C037
-import Seq.B000.C039
+import Seq.B000.C034
+import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C041
+import Seq.B000.C042
 import Seq.B000.C045
 import Seq.B000.C048
 import Seq.B000.C053
@@ -54,12 +55,12 @@ import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C004
 import Seq.B005.C000
-import Seq.B005.C001
 import Seq.B005.C003
 import Seq.B006.C001
 import Seq.B007.C000
-import Seq.B008.C000
+import Seq.B008.C001
 import Seq.B009.C000
+import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -808,21 +809,6 @@ end A395617.P14299910584482290163
 The programs for A395619, there is no canonical definition to state claims against.
 -/
 
-/-! ## A395619.P1944054243034645600
-
-`gcd(floor(4/A105626(2*n)), A071364(n+1))`
--/
-
-namespace A395619.P1944054243034645600
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd ⌊4 / (A105626 (2 * n) : ℚ)⌋ (A071364 (n + 1))
-
-end
-
-end A395619.P1944054243034645600
-
 /-! ## A395619.P17693177315684658602
 
 `gcd(A071364(n+1), A094348(A000203(n+1)))`
@@ -874,27 +860,6 @@ end A395619.P325921843484278357
 The programs for A395626, there is no canonical definition to state claims against.
 -/
 
-/-! ## A395626.P8785939319839297356
-
-`lt[A383980(A162232(n+1)), A004016(3*n+1)]`
--/
-
-namespace A395626.P8785939319839297356
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A383980 (A162232 (n + 1)).toNat
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A004016 (3 * n + 1)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
-
-end
-
-end A395626.P8785939319839297356
-
 /-! ## A395626.P15063860389948726276
 
 `eq[A195825(A292978(n)), A389452(n+1)]`
@@ -936,46 +901,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A395626.P14594423804424803459
-
-/-! ## A395626.P10782404443390342884
-
-`comp[A279354(3*n+5)+A007953(n)]`
--/
-
-namespace A395626.P10782404443390342884
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A279354 (3 * n + 5) + A007953 n
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n
-
-end
-
-end A395626.P10782404443390342884
-
-/-! ## A395626.P11325124777237210377
-
-`eq[A347456(n+1), A368183(A193823(n))]`
--/
-
-namespace A395626.P11325124777237210377
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A347456 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A368183 (A193823 n).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
-
-end
-
-end A395626.P11325124777237210377
 
 /-!
 # A395627: Infinite square array T(n,k) = (prime(n)-1)*prime(n)^k/2; n, k >= 1; read by falling antidiagonals.
@@ -1306,45 +1231,6 @@ end
 
 end A395630.P2846499176242709824
 
-/-! ## A395630.P14681441647535522331
-
-`lt[A193091(A007431(n)), A177916(n+1)]`
--/
-
-namespace A395630.P14681441647535522331
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A193091 (A007431 n).toNat
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A177916 (n + 1)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
-
-end
-
-end A395630.P14681441647535522331
-
-/-! ## A395630.P5033847371635627713
-
-`∑[A281082(A129492(n+3))!]`
--/
-
-namespace A395630.P5033847371635627713
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.factorial (A281082 (A129492 (n + 3)).toNat).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A395630.P5033847371635627713
-
 /-! ## A395630.P1424585805234072589
 
 `∪[A129618(n+1), A158333(n)]`
@@ -1366,6 +1252,50 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A395630.P1424585805234072589
+
+/-! ## A395630.P8798957722176718720
+
+`∪[A038032(n+1), A129618(n+1)]`
+-/
+
+namespace A395630.P8798957722176718720
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A038032 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A129618 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A395630.P8798957722176718720
+
+/-! ## A395630.P13709587383292938639
+
+`∪[A048737(n+1), A129618(n+1)]`
+-/
+
+namespace A395630.P13709587383292938639
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A048737 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A129618 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A395630.P13709587383292938639
 
 /-!
 # A395631: a(n) = number of real-rooted polynomials of the form 1 + n*x + O(x^2) with nonnegative integer coefficients.
@@ -1706,20 +1636,20 @@ end
 
 end A395636.P14570984467717244181
 
-/-! ## A395636.P3089371818826011630
+/-! ## A395636.P11328435243210416879
 
-`A125999(A343525(n+2))`
+`A380417(A152532(n+2))`
 -/
 
-namespace A395636.P3089371818826011630
+namespace A395636.P11328435243210416879
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A125999 (A343525 (n + 2)).toNat
+  A380417 (A152532 (n + 2)).toNat
 
 end
 
-end A395636.P3089371818826011630
+end A395636.P11328435243210416879
 
 /-! ## A395636.P8884021659296160500
 
@@ -1750,33 +1680,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A395636.P81193495219675872
-
-/-!
-# A395637: a(n) = number of triples (x, y, z) such that 2*x^2 + y*z = n, where x, y, z are primes, not necessarily distinct.
-
-The programs for A395637, there is no canonical definition to state claims against.
--/
-
-/-! ## A395637.P18186725558992006098
-
-`A260308(eq[1, A373428(n)])`
--/
-
-namespace A395637.P18186725558992006098
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A373428 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A260308 (SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n)
-
-end
-
-end A395637.P18186725558992006098
 
 /-!
 # A395643: Numbers k whose largest prime factor exceeds k^(2/3).
@@ -1995,6 +1898,27 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A395643.P12170801376900754335
+
+/-!
+# A395645: Maximum number of 1's that an n-state 2-symbol Turing machine started on a blank tape can leave on the tape when it halts, among machines that halt with all their 1's consecutive.
+
+The programs for A395645, there is no canonical definition to state claims against.
+-/
+
+/-! ## A395645.P1825385147166924565
+
+`(n+1)*xor(n+1, C(2*n+1, n+3))`
+-/
+
+namespace A395645.P1825385147166924565
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  (n + 1) * Nat.xor (n + 1) (Nat.choose (2 * n + 1) (n + 3))
+
+end
+
+end A395645.P1825385147166924565
 
 /-!
 # A395646: Consider the square spiral with its cells numbered starting at 0. Three players, Red, Green and Blue, take turns and place knights at the smallest unoccupied cell not attacked by an existing knight of a different color. Sequence lists squares occupied by a Green knight.
@@ -3507,6 +3431,50 @@ end
 
 end A395674.P3724489396365968286
 
+/-! ## A395674.P11297811610109101133
+
+`∩[A359280(n+1), A402669(n+1)]`
+-/
+
+namespace A395674.P11297811610109101133
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A359280 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A402669 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A395674.P11297811610109101133
+
+/-! ## A395674.P10659816076974809863
+
+`∩[A359280(n+1), A390569(n+1)]`
+-/
+
+namespace A395674.P10659816076974809863
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A359280 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A390569 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A395674.P10659816076974809863
+
 /-! ## A395674.P11710948184747300498
 
 `∩[A275250(n+1), A359280(n+1)]`
@@ -3568,42 +3536,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A395674.P15707124981899333074
-
-/-! ## A395674.P3070662094277115148
-
-`filter[A359280(n+1), A039982(#)]`
--/
-
-namespace A395674.P3070662094277115148
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A359280 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => A039982 (f1 j).toNat = 1) n)
-
-end
-
-end A395674.P3070662094277115148
-
-/-! ## A395674.P9624337128037094439
-
-`filter[A359280(n+1), A098725(#)]`
--/
-
-namespace A395674.P9624337128037094439
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A359280 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => A098725 (f1 j).toNat = 1) n)
-
-end
-
-end A395674.P9624337128037094439
 
 /-!
 # A395675: Expansion of g^3/(2-g)^4, where g = 1+x*g^2 is the g.f. of A000108.
@@ -4204,6 +4136,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A395685.P3887325845977880063
+
+/-! ## A395685.P9705480837006039107
+
+`A178305(A243770(n+2))`
+-/
+
+namespace A395685.P9705480837006039107
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A178305 (A243770 (n + 2)).toNat
+
+end
+
+end A395685.P9705480837006039107
 
 /-! ## A395685.P14999581420413258804
 

@@ -1,0 +1,21 @@
+{
+  "description": "Array read by falling antidiagonals: T(n,k) = [x^n] ((1 - x)^k - k^2*x)^(-1/k) for n >= 0, k >= 1.",
+  "id": "A403538",
+  "mentions": [
+    "A000027",
+    "A000079",
+    "A001850",
+    "A158842",
+    "A376802"
+  ],
+  "tags": [
+    "formulas",
+    "nonn",
+    "tabl"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 55,
+    "source": "joeis"
+  }
+}

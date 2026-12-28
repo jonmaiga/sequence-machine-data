@@ -8,7 +8,8 @@
     "A008443",
     "A010054",
     "A010815",
-    "A121373"
+    "A121373",
+    "A217514"
   ],
   "tags": [
     "formulas",
@@ -17,6 +18,6 @@
   "terms": {
     "offset": 0,
     "size": 97,
-    "source": "joeis"
+    "source": "oeis-bfile"
   }
 }

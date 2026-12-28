@@ -2,7 +2,11 @@
   "description": "Expansion of (1-sqrt(1-4*(x+x^2)^2))/(2*(x+x^2)^2).",
   "id": "A256169",
   "mentions": [
-    "A000108"
+    "A000045",
+    "A000108",
+    "A104545",
+    "A378151",
+    "A378152"
   ],
   "tags": [
     "formulas",

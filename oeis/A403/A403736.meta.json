@@ -1,0 +1,20 @@
+{
+  "description": "Number of nonisomorphic asymmetric loopless multigraphs with n edges and no isolated vertices.",
+  "id": "A403736",
+  "mentions": [
+    "A003400",
+    "A050535",
+    "A403735",
+    "A403737"
+  ],
+  "tags": [
+    "formulas",
+    "more",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 20,
+    "source": "oeis-entry"
+  }
+}

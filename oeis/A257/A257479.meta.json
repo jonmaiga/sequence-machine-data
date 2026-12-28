@@ -1,5 +1,5 @@
 {
-  "description": "Maximal kissing number in n dimensions: maximal number of unit spheres that can touch another unit sphere.",
+  "description": "Maximum kissing number in n dimensions: maximum number of unit spheres that can touch another unit sphere.",
   "id": "A257479",
   "mentions": [
     "A001116",

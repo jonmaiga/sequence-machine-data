@@ -19,16 +19,18 @@ import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C022
 import Seq.B000.C023
+import Seq.B000.C024
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
+import Seq.B000.C030
 import Seq.B000.C032
-import Seq.B000.C033
-import Seq.B000.C036
+import Seq.B000.C034
 import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B000.C039
-import Seq.B000.C040
 import Seq.B000.C041
+import Seq.B000.C042
 import Seq.B000.C046
 import Seq.B000.C050
 import Seq.B001.C000
@@ -49,6 +51,7 @@ import Seq.B002.C006
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
+import Seq.B003.C003
 import Seq.B003.C004
 import Seq.B004.C000
 import Seq.B006.C000
@@ -88,7 +91,7 @@ set_option linter.unreachableTactic false
 /-!
 # A264300: Number of (1+1) X (n+1) arrays of permutations of 0..n*2+1 with each element having directed index change 0,1 0,-2 1,0 or -1,0.
 
-The programs for A264300, the canonical program `A264300.P7742391177837665978` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A264300 has offset 1).
+The programs for A264300, the canonical program `A264300.P7742391177837665978` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A264300 has offset 1).
 
 The definition of A264300 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 359 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -97,7 +100,7 @@ The definition of A264300 is `conjectured`: the Lean definition is a formula tha
 
 `ogf((1+x+3x^2+2x^3-x^4-5x^5-2x^6+x^7+x^8)/(1-x-3x^3-x^4-x^5+3x^6+2x^7-x^9))`
 
-The canonical program, it is in `Seq.B000.C040`.
+The canonical program, it is in `Seq.B000.C041`.
 -/
 
 namespace A264300
@@ -363,7 +366,7 @@ end A264306.P19670535293124586
 /-!
 # A264307: Number of (n+1) X (2+1) arrays of permutations of 0..n*3+2 with each element having directed index change 0,0 0,1 1,0 -1,-2 or 0,2.
 
-The programs for A264307, the canonical program `A264307.P5558213828353768814` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A264307 has offset 1).
+The programs for A264307, the canonical program `A264307.P5558213828353768814` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A264307 has offset 1).
 
 The definition of A264307 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 184 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -399,7 +402,7 @@ end A264307
 
 `2*a(n-1)+4*a(n-2)+4*a(n-3)` with `a(0)=6, a(1)=20, a(2)=68`
 
-The canonical program, it is in `Seq.B000.C040`.
+The canonical program, it is in `Seq.B000.C041`.
 -/
 
 namespace A264307
@@ -1143,7 +1146,7 @@ end A264331.P17285549048357369477
 /-!
 # A264332: Number of (n+1) X (4+1) arrays of permutations of 0..n*5+4 with each element having directed index change -1,1 1,0 1,-1 or 0,-1.
 
-The programs for A264332, the canonical program `A264332.P16539963259537184391` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A264332 has offset 1).
+The programs for A264332, the canonical program `A264332.P16539963259537184391` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A264332 has offset 1).
 
 The definition of A264332 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 130 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1152,7 +1155,7 @@ The definition of A264332 is `conjectured`: the Lean definition is a formula tha
 
 `ogf((1+2x-3x^2+4x^3+72x^4+144x^5+171x^6)/(1-6x+5x^2-36x^3+72x^4+243x^6))`
 
-The canonical program, it is in `Seq.B000.C040`.
+The canonical program, it is in `Seq.B000.C041`.
 -/
 
 namespace A264332
@@ -2380,29 +2383,6 @@ def P13546338010925508898.Spec : Prop :=
 
 end A264357
 
-/-! ## A264357.P2442323278637285110
-
-`A249755(n+1)-A007318(n+1)`
--/
-
-namespace A264357.P2442323278637285110
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A249755 (n + 1) - A007318 (n + 1)
-
-end
-
-end A264357.P2442323278637285110
-
-namespace A264357
-
-/-- `A249755(n+1)-A007318(n+1)` -/
-def P2442323278637285110.Spec : Prop :=
-  ∀ n, P2442323278637285110.a n = A264357 (n + 1)
-
-end A264357
-
 /-! ## A264357.P17342963392299352008
 
 `A249756(n+1)%A249074(n)`
@@ -2423,6 +2403,29 @@ namespace A264357
 /-- `A249756(n+1)%A249074(n)` -/
 def P17342963392299352008.Spec : Prop :=
   ∀ n, P17342963392299352008.a n = A264357 (n + 1)
+
+end A264357
+
+/-! ## A264357.P2442323278637285110
+
+`A249755(n+1)-A007318(n+1)`
+-/
+
+namespace A264357.P2442323278637285110
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A249755 (n + 1) - A007318 (n + 1)
+
+end
+
+end A264357.P2442323278637285110
+
+namespace A264357
+
+/-- `A249755(n+1)-A007318(n+1)` -/
+def P2442323278637285110.Spec : Prop :=
+  ∀ n, P2442323278637285110.a n = A264357 (n + 1)
 
 end A264357
 
@@ -2530,7 +2533,7 @@ end A264358.P8904117979293741425
 /-!
 # A264359: Number of (n+1)X(3+1) arrays of permutations of 0..n*4+3 with each element having directed index change 0,0 0,2 1,0 or -1,-2.
 
-The programs for A264359, the canonical program `A264359.P12132129586003852317` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A264359 has offset 1).
+The programs for A264359, the canonical program `A264359.P12132129586003852317` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A264359 has offset 1).
 
 The definition of A264359 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 150 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2562,7 +2565,7 @@ end A264359
 
 `record[2*a(n-2)+a(n-1)+a(n-3)]²` with `a(0)=3, a(1)=1, a(2)=1, a(3)=3`
 
-The canonical program, it is in `Seq.B000.C040`.
+The canonical program, it is in `Seq.B000.C041`.
 -/
 
 namespace A264359
@@ -3642,7 +3645,7 @@ end A264365
 /-!
 # A264366: Number of (2+1) X (n+1) arrays of permutations of 0..n*3+2 with each element having directed index change 0,0 0,2 1,0 or -1,-2.
 
-The programs for A264366, the canonical program `A264366.P5188062550309133001` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A264366 has offset 1).
+The programs for A264366, the canonical program `A264366.P5188062550309133001` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A264366 has offset 1).
 
 The definition of A264366 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 181 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3678,7 +3681,7 @@ end A264366
 
 `3*a(n-1)+6*a(n-3)+4*a(n-4)` with `a(0)=1, a(1)=6, a(2)=36, a(3)=120`
 
-The canonical program, it is in `Seq.B000.C040`.
+The canonical program, it is in `Seq.B000.C041`.
 -/
 
 namespace A264366
@@ -4044,7 +4047,7 @@ end A264378.P16031626176088297380
 /-!
 # A264380: Number of (2+1) X (n+1) arrays of permutations of 0..n*3+2 with each element having directed index change 2,-2 -1,0 -1,2 1,0 or 0,-1.
 
-The programs for A264380, the canonical program `A264380.P4505264312517292105` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A264380 has offset 1).
+The programs for A264380, the canonical program `A264380.P4505264312517292105` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A264380 has offset 1).
 
 The definition of A264380 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 201 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -4053,7 +4056,7 @@ The definition of A264380 is `conjectured`: the Lean definition is a formula tha
 
 `ogf((x+4x^2-8x^3+19x^4-17x^5+13x^6-8x^7+2x^8-x^9)/(1-2x-5x^2+6x^3-7x^4+4x^5+x^6-5x^7+4x^8-2x^9+x^10))`
 
-The canonical program, it is in `Seq.B000.C040`.
+The canonical program, it is in `Seq.B000.C041`.
 -/
 
 namespace A264380
@@ -4091,32 +4094,6 @@ namespace A264380
 /-- `A264379(∑[n+1]+2)` -/
 def P17276728157195219734.Spec : Prop :=
   ∀ n, P17276728157195219734.a n = A264380 (n + 1)
-
-end A264380
-
-/-! ## A264380.P15186612580518373587
-
-`record[A264379(n+1)%A267338(n+1)]`
--/
-
-namespace A264380.P15186612580518373587
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A264379 (n + 1)) (A267338 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A264380.P15186612580518373587
-
-namespace A264380
-
-/-- `record[A264379(n+1)%A267338(n+1)]` -/
-def P15186612580518373587.Spec : Prop :=
-  ∀ n, P15186612580518373587.a n = A264380 (n + 1)
 
 end A264380
 
@@ -4278,6 +4255,35 @@ namespace A264387
 /-- `(A039956(n+1)-2)/4` -/
 def P2910925617492252044.Spec : Prop :=
   ∀ n, P2910925617492252044.a n = (A264387 (n + 1) : ℚ)
+
+end A264387
+
+/-! ## A264387.P6420936381421950680
+
+`eq[1, A101871(n)]`
+-/
+
+namespace A264387.P6420936381421950680
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  1
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A101871 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n
+
+end
+
+end A264387.P6420936381421950680
+
+namespace A264387
+
+/-- `eq[1, A101871(n)]` -/
+def P6420936381421950680.Spec : Prop :=
+  ∀ n, (P6420936381421950680.a n : ℤ) = A264387 (n + 1)
 
 end A264387
 
@@ -4773,35 +4779,6 @@ def P9759662203255663852.Spec : Prop :=
 
 end A264387
 
-/-! ## A264387.P6286700054131890594
-
-`eq[1, gcd(2, A008683(2*(2*n+1)))]`
--/
-
-namespace A264387.P6286700054131890594
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd 2 (A008683 (2 * (2 * n + 1)))
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
-
-end
-
-end A264387.P6286700054131890594
-
-namespace A264387
-
-/-- `eq[1, gcd(2, A008683(2*(2*n+1)))]` -/
-def P6286700054131890594.Spec : Prop :=
-  ∀ n, (P6286700054131890594.a n : ℤ) = A264387 (n + 1)
-
-end A264387
-
 /-! ## A264387.P317107252446931158
 
 `eq[1, ∏{e}[2*n+1, #]]`
@@ -5175,6 +5152,42 @@ end
 
 end A264390.P14092206613407572109
 
+/-! ## A264390.P6149850812650515464
+
+`∑[A097057(2*(n+1)²)]`
+-/
+
+namespace A264390.P6149850812650515464
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A097057 (2 * (n + 1) ^ 2)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A264390.P6149850812650515464
+
+/-! ## A264390.P12854953650063721705
+
+`∑[A133690(2*(n+1)²)]`
+-/
+
+namespace A264390.P12854953650063721705
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A133690 (2 * (n + 1) ^ 2)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A264390.P12854953650063721705
+
 /-!
 # A264391: Triangle read by rows: T(n,k) is the number of partitions of n having k perfect cube parts (0<=k<=n).
 
@@ -5223,21 +5236,6 @@ end A264391.P9329010468234633495
 
 The programs for A264392, there is no canonical definition to state claims against.
 -/
-
-/-! ## A264392.P14091626544978298633
-
-`A363947(3*n+1)-A261775(n)`
--/
-
-namespace A264392.P14091626544978298633
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A363947 (3 * n + 1) - A261775 n
-
-end
-
-end A264392.P14091626544978298633
 
 /-! ## A264392.P2940030767255112192
 
@@ -5310,6 +5308,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A264392.P3820301917673484242
+
+/-! ## A264392.P4199907683243156759
+
+`A363743(A253289(n+1))`
+-/
+
+namespace A264392.P4199907683243156759
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A363743 (A253289 (n + 1)).toNat
+
+end
+
+end A264392.P4199907683243156759
 
 /-!
 # A264393: Number of partitions of n having no perfect cube parts (n>=0).
@@ -5503,21 +5516,6 @@ end
 
 end A264396.P12803987806875504660
 
-/-! ## A264396.P12057384621797981831
-
-`A034296(n+1)-A035457(A163300(n+1))`
--/
-
-namespace A264396.P12057384621797981831
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A034296 (n + 1) - A035457 (A163300 (n + 1)).toNat
-
-end
-
-end A264396.P12057384621797981831
-
 /-! ## A264396.P6339091575363225326
 
 `A000005(n+1)+A237665(n+1)-A000009(n+1)`
@@ -5547,6 +5545,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A264396.P3051244319192343607
+
+/-! ## A264396.P12057384621797981831
+
+`A034296(n+1)-A035457(A163300(n+1))`
+-/
+
+namespace A264396.P12057384621797981831
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A034296 (n + 1) - A035457 (A163300 (n + 1)).toNat
+
+end
+
+end A264396.P12057384621797981831
 
 /-! ## A264396.P5203903021471049905
 
@@ -5631,21 +5644,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A264397.P9109072831714034357
-
-/-! ## A264397.P10088521016840413309
-
-`A325368(A285799(2*n+3))+lcm(2, n)/2`
--/
-
-namespace A264397.P10088521016840413309
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A325368 (A285799 (2 * n + 3)).toNat : ℚ) + (Nat.lcm 2 n : ℚ) / 2
-
-end
-
-end A264397.P10088521016840413309
 
 /-!
 # A264398: Triangle read by rows: T(n,k) is the number of partitions of n having k parts with odd multiplicities.

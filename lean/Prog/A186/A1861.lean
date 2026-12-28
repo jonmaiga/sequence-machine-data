@@ -15,10 +15,10 @@ import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
-import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
+import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C025
@@ -26,16 +26,17 @@ import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C031
-import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
+import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
-import Seq.B000.C046
+import Seq.B000.C044
+import Seq.B000.C047
 import Seq.B000.C049
 import Seq.B000.C050
 import Seq.B001.C000
@@ -79,7 +80,6 @@ import Seq.Opaque.C001
 import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
-import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
@@ -97,6 +97,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.window7_closers_references
@@ -1111,21 +1112,6 @@ end A186106.P18413019622981634112
 The programs for A186107, there is no canonical definition to state claims against.
 -/
 
-/-! ## A186107.P3225207273149776635
-
-`lcm(A016116(n), A186009(n+1))/A016116(n)`
--/
-
-namespace A186107.P3225207273149776635
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Int.lcm (A016116 n) (A186009 (n + 1)) : ℚ) / (A016116 n : ℚ)
-
-end
-
-end A186107.P3225207273149776635
-
 /-! ## A186107.P15349214898667157685
 
 `A186009(n+1)/gcd(A000079(n), A186009(n+1))`
@@ -1140,6 +1126,21 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A186107.P15349214898667157685
+
+/-! ## A186107.P3225207273149776635
+
+`lcm(A016116(n), A186009(n+1))/A016116(n)`
+-/
+
+namespace A186107.P3225207273149776635
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (Int.lcm (A016116 n) (A186009 (n + 1)) : ℚ) / (A016116 n : ℚ)
+
+end
+
+end A186107.P3225207273149776635
 
 /-! ## A186107.P9115832643918541146
 
@@ -1214,24 +1215,6 @@ end
 
 end A186108.P14628130310066295464
 
-/-! ## A186108.P17745256920972873257
-
-`A209636(∏[gcd(8, A243493(n))])`
--/
-
-namespace A186108.P17745256920972873257
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd 8 (A243493 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A209636 (∏ j ∈ Finset.range (n + 1), f1 j)
-
-end
-
-end A186108.P17745256920972873257
-
 /-! ## A186108.P12959738195096091681
 
 `A119318(A306912(n+1))`
@@ -1246,6 +1229,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A186108.P12959738195096091681
+
+/-! ## A186108.P17020189009659582691
+
+`A380008(A291778(n+1))`
+-/
+
+namespace A186108.P17020189009659582691
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A380008 (A291778 (n + 1)).toNat
+
+end
+
+end A186108.P17020189009659582691
 
 /-!
 # A186109: Numerator of the cumulative frequency of the dropping time in the Collatz iteration.
@@ -6493,26 +6491,26 @@ def P16551860832427240358.Spec : Prop :=
 
 end A186156
 
-/-! ## A186156.P10073656072424913184
+/-! ## A186156.P15297380231703484311
 
-`ceil(sqrt(floor((A333381(3*n+1)+(n+1)^3)/2))+n)`
+`A263846(A212766(n+1))`
 -/
 
-namespace A186156.P10073656072424913184
+namespace A186156.P15297380231703484311
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈Real.sqrt (⌊(A333381 (3 * n + 1) + ((n + 1) ^ 3 : ℤ) : ℚ) / 2⌋ : ℝ) + (n : ℝ)⌉
+  A263846 (A212766 (n + 1)).toNat
 
 end
 
-end A186156.P10073656072424913184
+end A186156.P15297380231703484311
 
 namespace A186156
 
-/-- `ceil(sqrt(floor((A333381(3*n+1)+(n+1)^3)/2))+n)` -/
-def P10073656072424913184.Spec : Prop :=
-  ∀ n, P10073656072424913184.a n = A186156 (n + 1)
+/-- `A263846(A212766(n+1))` -/
+def P15297380231703484311.Spec : Prop :=
+  ∀ n, P15297380231703484311.a n = A186156 (n + 1)
 
 end A186156
 
@@ -7051,32 +7049,6 @@ def P511659753012249277.Spec : Prop :=
 
 end A186161
 
-/-! ## A186161.P6296098829584293681
-
-`record[root(A186168(n+2), A156953(n+1))]`
--/
-
-namespace A186161.P6296098829584293681
-noncomputable section
-
-def f1 : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  (A186168 (n + 2) : ℝ) ^ (1 / (A156953 (n + 1) : ℝ))
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A186161.P6296098829584293681
-
-namespace A186161
-
-/-- `record[root(A186168(n+2), A156953(n+1))]` -/
-def P6296098829584293681.Spec : Prop :=
-  ∀ n, P6296098829584293681.a n = (A186161 (n + 1) : ℝ)
-
-end A186161
-
 /-! ## A186161.P11095296144331276631
 
 `record[root(A186168(n+2), A273891(n+1))]`
@@ -7100,6 +7072,32 @@ namespace A186161
 /-- `record[root(A186168(n+2), A273891(n+1))]` -/
 def P11095296144331276631.Spec : Prop :=
   ∀ n, P11095296144331276631.a n = (A186161 (n + 1) : ℝ)
+
+end A186161
+
+/-! ## A186161.P6296098829584293681
+
+`record[root(A186168(n+2), A156953(n+1))]`
+-/
+
+namespace A186161.P6296098829584293681
+noncomputable section
+
+def f1 : ℕ → ℝ := SequenceMachineLib.memo fun n =>
+  (A186168 (n + 2) : ℝ) ^ (1 / (A156953 (n + 1) : ℝ))
+
+def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+
+end
+
+end A186161.P6296098829584293681
+
+namespace A186161
+
+/-- `record[root(A186168(n+2), A156953(n+1))]` -/
+def P6296098829584293681.Spec : Prop :=
+  ∀ n, P6296098829584293681.a n = (A186161 (n + 1) : ℝ)
 
 end A186161
 
@@ -8096,21 +8094,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A186186.P5279951630852357165
-
-/-! ## A186186.P12074472743237434750
-
-`A133797(A048398(n+1))`
--/
-
-namespace A186186.P12074472743237434750
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A133797 (A048398 (n + 1)).toNat
-
-end
-
-end A186186.P12074472743237434750
 
 /-!
 # A186187: Period 8 sequence [ 2, 2, 1, 2, 4, 2, 1, 2, ...] except a(0) = 1.

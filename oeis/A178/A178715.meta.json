@@ -1,5 +1,5 @@
 {
-  "description": "a(n) = solution to the \"Select All, Copy, Paste\" problem: Given the ability to type a single letter, or to type individual \"Select All\", \"Copy\" or \"Paste\" command keystrokes, what is the maximal number of letters of text that can be obtained with n keystrokes?",
+  "description": "a(n) = solution to the \"Select All, Copy, Paste\" problem: Given the ability to type a single letter, or to type individual \"Select All\", \"Copy\" or \"Paste\" command keystrokes, what is the maximum number of letters of text that can be obtained with n keystrokes?",
   "id": "A178715",
   "mentions": [
     "A000792",

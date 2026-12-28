@@ -1,5 +1,5 @@
 {
-  "description": "Maximal number of 4-point circles passing through n points on a plane.",
+  "description": "Maximum number of 4-point circles passing through n points on a plane.",
   "id": "A337747",
   "mentions": [
     "A003035",

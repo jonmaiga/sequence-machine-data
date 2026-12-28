@@ -7,12 +7,12 @@ import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C011
-import Seq.B000.C012
+import Seq.B000.C013
 import Seq.B000.C016
 import Seq.B000.C020
 import Seq.B000.C022
 import Seq.B000.C023
-import Seq.B000.C027
+import Seq.B000.C028
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
@@ -23,7 +23,6 @@ import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C007
 import Seq.B001.C009
-import Seq.B001.C011
 import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C003
@@ -37,7 +36,6 @@ import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B007.C000
 import Seq.B008.C000
-import Seq.B009.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -48,11 +46,12 @@ import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C015
+import Seq.Opaque.C016
 import Seq.Opaque.C017
+import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
@@ -145,21 +144,6 @@ end A195733.P14121749648976617806
 
 The programs for A195734, there is no canonical definition to state claims against.
 -/
-
-/-! ## A195734.P1151908635947021343
-
-`A055244(n)-A321728(A321728(n))`
--/
-
-namespace A195734.P1151908635947021343
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A055244 n - A321728 (A321728 n).toNat
-
-end
-
-end A195734.P1151908635947021343
 
 /-! ## A195734.P4993373154578201019
 
@@ -562,6 +546,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A195738.P1706715064983174214
+
+/-! ## A195738.P15336032047888269384
+
+`A064874(A275251(n+2))`
+-/
+
+namespace A195738.P15336032047888269384
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A064874 (A275251 (n + 2)).toNat
+
+end
+
+end A195738.P15336032047888269384
 
 /-!
 # A195739: Triangle read by rows: DX(n,d) = number of properly d-dimensional polyominoes with n cells, modulo translations (n>=1, 0 <= d <= n-1).
@@ -1724,40 +1723,6 @@ end
 
 end A195770.P5371412889898830217
 
-/-! ## A195770.P8719061303343993189
-
-`A259361(n+1)+A198465(3*n+1)`
--/
-
-namespace A195770.P8719061303343993189
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A259361 (n + 1) + A198465 (3 * n + 1)
-
-end
-
-end A195770.P8719061303343993189
-
-/-! ## A195770.P15086831048451328152
-
-`A003057(A318978(3*n+1)-comp[2*(n+1)])`
--/
-
-namespace A195770.P15086831048451328152
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 * (n + 1)
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003057 (A318978 (3 * n + 1) - (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n : ℤ)).toNat
-
-end
-
-end A195770.P15086831048451328152
-
 /-! ## A195770.P9332289370481858269
 
 `A228720(A314665(n+1))`
@@ -1958,21 +1923,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A195793.P10617141773400050102
-
-/-! ## A195793.P6721741486170689765
-
-`A019669(n)-A350950(A027642(n))`
--/
-
-namespace A195793.P6721741486170689765
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A019669 (n + 1) - A350950 (A027642 n).toNat
-
-end
-
-end A195793.P6721741486170689765
 
 /-!
 # A195796: Positive integers a for which there is a primitive (-1)-Pythagorean triple (a,b,c) satisfying a<=b.

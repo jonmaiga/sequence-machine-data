@@ -1,0 +1,31 @@
+{
+  "description": "Square array read by rising antidiagonals: A(n,k) is the k-th partial quotient of the continued fraction for the imaginary part of the n-th nontrivial zero of the Riemann zeta function; n >= 1, k >= 0.",
+  "id": "A400030",
+  "mentions": [
+    "A002410",
+    "A013629",
+    "A051655",
+    "A058303",
+    "A065434",
+    "A065452",
+    "A065453",
+    "A092783",
+    "A192492",
+    "A305741",
+    "A305742",
+    "A305743",
+    "A305744",
+    "A306004"
+  ],
+  "tags": [
+    "cofr",
+    "formulas",
+    "nonn",
+    "tabl"
+  ],
+  "terms": {
+    "offset": 1,
+    "size": 78,
+    "source": "oeis-bfile"
+  }
+}

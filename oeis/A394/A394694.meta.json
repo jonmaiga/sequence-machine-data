@@ -1,11 +1,18 @@
 {
-  "description": "Number of occurrences of n in A081493.",
+  "description": "Number of occurrences of n in triangle A081493(i,j) = i + (i-1)*(j-1).",
   "id": "A394694",
   "mentions": [
     "A000005",
+    "A000290",
+    "A002182",
+    "A002378",
+    "A005369",
+    "A025487",
     "A033831",
     "A081493",
-    "A209297"
+    "A209297",
+    "A402592",
+    "A402593"
   ],
   "tags": [
     "easy",
@@ -13,7 +20,7 @@
   ],
   "terms": {
     "offset": 1,
-    "size": 89,
-    "source": "joeis"
+    "size": 105,
+    "source": "oeis-bfile"
   }
 }

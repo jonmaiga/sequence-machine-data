@@ -21,10 +21,9 @@ import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C021
-import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C025
+import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C030
 import Seq.B000.C031
@@ -49,7 +48,7 @@ import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C010
 import Seq.B001.C011
-import Seq.B001.C013
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -100,7 +99,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
+import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
@@ -181,6 +180,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A230000.P4160371667894744160
+
+/-! ## A230000.P16868383984076647417
+
+`A284490(A193197(n))`
+-/
+
+namespace A230000.P16868383984076647417
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A284490 (A193197 n).toNat
+
+end
+
+end A230000.P16868383984076647417
 
 /-!
 # A230001: Triangular array read by rows: row n shows the coefficients of the polynomial v(n) = d(0) + d(1)*x + ... + d(k)*x^k which is the denominator of the n-th convergent of the continued fraction [1, 1/x, 1/x^2, ... ,1/x^n].
@@ -572,24 +586,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A230016.P10321406536147401283
-
-/-! ## A230016.P10302450936174366764
-
-`∑[A104619(A107247(n)+1)]`
--/
-
-namespace A230016.P10302450936174366764
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A104619 (A107247 n + 1).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A230016.P10302450936174366764
 
 /-! ## A230016.P13070402880316991098
 
@@ -1678,27 +1674,6 @@ end
 
 end A230034.P18102205850718262037
 
-/-! ## A230034.P7151695749092747519
-
-`lt[A324750(A328672(n)), A328672(n+1)]`
--/
-
-namespace A230034.P7151695749092747519
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A324750 (A328672 n).toNat
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A328672 (n + 1)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
-
-end
-
-end A230034.P7151695749092747519
-
 /-! ## A230034.P4017202272656960264
 
 `lt[A051258(n), A033441(A033441(2*(n+1)))]`
@@ -1995,6 +1970,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A230037.P4868548258112246327
+
+/-! ## A230037.P4142587802060625974
+
+`A357905(A272934(n+2))`
+-/
+
+namespace A230037.P4142587802060625974
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A357905 (A272934 (n + 2)).toNat
+
+end
+
+end A230037.P4142587802060625974
 
 /-!
 # A230038: Distance between n^2 and the smallest triangular number >= n^2.
@@ -2916,6 +2906,36 @@ def P2270651189803456124.Spec : Prop :=
 
 end A230039
 
+/-! ## A230039.P5447925239615955103
+
+`∩[A023204(n+1), A138887(n)]`
+-/
+
+namespace A230039.P5447925239615955103
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A023204 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A138887 n
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A230039.P5447925239615955103
+
+namespace A230039
+
+/-- `∩[A023204(n+1), A138887(n)]` -/
+def P5447925239615955103.Spec : Prop :=
+  ∀ n, (P5447925239615955103.a n : ℤ) = A230039 (n + 1)
+
+end A230039
+
 /-! ## A230039.P16199222319862295832
 
 `eq[A053193(n+1), A339579(n+1)]`
@@ -3000,32 +3020,6 @@ namespace A230039
 /-- `eq[A073310(n+1), A339579(n+1)]` -/
 def P3583137248670400710.Spec : Prop :=
   ∀ n, (P3583137248670400710.a n : ℤ) = A230039 (n + 1)
-
-end A230039
-
-/-! ## A230039.P4002150383321921131
-
-`p?[(n+1)*A319395(A060266(n+1)²)]`
--/
-
-namespace A230039.P4002150383321921131
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n + 1 : ℤ) * A319395 (A060266 (n + 1) ^ 2).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
-
-end
-
-end A230039.P4002150383321921131
-
-namespace A230039
-
-/-- `p?[(n+1)*A319395(A060266(n+1)²)]` -/
-def P4002150383321921131.Spec : Prop :=
-  ∀ n, P4002150383321921131.a n = A230039 (n + 1)
 
 end A230039
 
@@ -4445,6 +4439,21 @@ end
 
 end A230049.P17979010393605079669
 
+/-! ## A230049.P15867149568023974756
+
+`A078090(A268439(n))`
+-/
+
+namespace A230049.P15867149568023974756
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A078090 (A268439 n).toNat
+
+end
+
+end A230049.P15867149568023974756
+
 /-!
 # A230050: G.f.: Sum_{n>=0} x^n / (1-x)^(n^3).
 
@@ -4489,21 +4498,6 @@ end A230050.P10804311295249966147
 
 The programs for A230051, there is no canonical definition to state claims against.
 -/
-
-/-! ## A230051.P9589162570089239105
-
-`n!-A364272(A228448(n))`
--/
-
-namespace A230051.P9589162570089239105
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (Nat.factorial n : ℤ) - A364272 (A228448 n).toNat
-
-end
-
-end A230051.P9589162570089239105
 
 /-! ## A230051.P1062485685841132438
 
@@ -6309,6 +6303,21 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A230068.P8426144520382699740
+
+/-! ## A230068.P7272153970483896383
+
+`A056897(A022182(n))`
+-/
+
+namespace A230068.P7272153970483896383
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A056897 (A022182 n).toNat
+
+end
+
+end A230068.P7272153970483896383
 
 /-!
 # A230069: Numerators of inverse of triangle A082985(n).
@@ -9050,6 +9059,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A230091.P7543761680474186573
+
+/-! ## A230091.P7030223192744976475
+
+`and(A152388(n+1), A230058(n+1))`
+-/
+
+namespace A230091.P7030223192744976475
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A152388 (n + 1)) (A230058 (n + 1))
+
+end
+
+end A230091.P7030223192744976475
 
 /-!
 # A230092: Numbers of the form k + wt(k) for exactly three distinct k, where wt(k) = A000120(k) is the binary weight of k.

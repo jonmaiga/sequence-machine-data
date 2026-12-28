@@ -27,12 +27,13 @@
     "A350304"
   ],
   "tags": [
+    "formulas",
     "more",
     "nonn"
   ],
   "terms": {
     "offset": 3,
-    "size": 9,
+    "size": 14,
     "source": "oeis-entry"
   }
 }

@@ -36,13 +36,13 @@ import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C038
-import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
@@ -52,6 +52,7 @@ import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
+import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
@@ -72,7 +73,7 @@ import Seq.B005.C000
 import Seq.B006.C000
 import Seq.B007.C000
 import Seq.B009.C000
-import Seq.B010.C000
+import Seq.B011.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -368,21 +369,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A005405.P6601197131065816338
-
-/-! ## A005405.P1698136010611661690
-
-`A000219(n+1)-A341027(A077374(n+1))`
--/
-
-namespace A005405.P1698136010611661690
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000219 (n + 1) - A341027 ((A077374 (n + 1)).toNat + 220)
-
-end
-
-end A005405.P1698136010611661690
 
 /-!
 # A005406: Number of protruded partitions of n with largest part at most 5.
@@ -5378,7 +5364,7 @@ def P13924108323365830586.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P13924108323365830586.correct : P13924108323365830586.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A005443] [A005443.P13924108323365830586.a, A005443.P2100049464656099245.a] [A000045, A000045.P11838749114346432762.a, A007598, A007598.P12226372241189459830.a]
+  sequence_tactic Tactics.keepers_merged_references [A005443] [A005443.P13924108323365830586.a, A005443.P2100049464656099245.a] [A000045, A000045.P1633355882836688186.a, A007598, A007598.P12226372241189459830.a]
 
 end A005443
 
@@ -5405,7 +5391,7 @@ def P18030161752120677665.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P18030161752120677665.correct : P18030161752120677665.Spec := by
-  sequence_tactic Tactics.unfold_references [A005443] [A005443.P18030161752120677665.a, A005443.P2100049464656099245.a] [A000045, A000045.P11838749114346432762.a, A157725, A157725.P13486500630838488650.a] {features := []}
+  sequence_tactic Tactics.unfold_references [A005443] [A005443.P18030161752120677665.a, A005443.P2100049464656099245.a] [A000045, A000045.P1633355882836688186.a, A157725, A157725.P13486500630838488650.a] {features := []}
 
 end A005443
 
@@ -8904,26 +8890,26 @@ def P1108643759497426630.Spec : Prop :=
 
 end A005468
 
-/-! ## A005468.P11797859369548403849
+/-! ## A005468.P1323013230388726303
 
-`A112232(A364755(n+1))`
+`A316842(A268100(n))`
 -/
 
-namespace A005468.P11797859369548403849
+namespace A005468.P1323013230388726303
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A112232 (A364755 (n + 1)).toNat
+  A316842 (A268100 n).toNat
 
 end
 
-end A005468.P11797859369548403849
+end A005468.P1323013230388726303
 
 namespace A005468
 
-/-- `A112232(A364755(n+1))` -/
-def P11797859369548403849.Spec : Prop :=
-  ∀ n, P11797859369548403849.a n = A005468 (n + 1)
+/-- `A316842(A268100(n))` -/
+def P1323013230388726303.Spec : Prop :=
+  ∀ n, P1323013230388726303.a n = A005468 (n + 1)
 
 end A005468
 
@@ -8974,29 +8960,6 @@ namespace A005469
 /-- `a(floor((n-1)/2))*a(floor(n/2))+1` -/
 def P6796879414018531619.Spec : Prop :=
   ∀ n, (P6796879414018531619.a n : ℤ) = A005469 (n + 1)
-
-end A005469
-
-/-! ## A005469.P3867084211746132562
-
-`A178748(n)+A153883(A096202(n+1))`
--/
-
-namespace A005469.P3867084211746132562
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A178748 n + A153883 (A096202 (n + 1)).toNat
-
-end
-
-end A005469.P3867084211746132562
-
-namespace A005469
-
-/-- `A178748(n)+A153883(A096202(n+1))` -/
-def P3867084211746132562.Spec : Prop :=
-  ∀ n, P3867084211746132562.a n = A005469 (n + 1)
 
 end A005469
 

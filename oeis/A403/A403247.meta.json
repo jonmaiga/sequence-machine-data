@@ -1,0 +1,19 @@
+{
+  "description": "Number of ways to express n as a sum of products of two sums of two positive integers each, with all the integers involved distinct.",
+  "id": "A403247",
+  "mentions": [
+    "A114640",
+    "A282249",
+    "A389443",
+    "A403246"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 94,
+    "source": "oeis-bfile"
+  }
+}

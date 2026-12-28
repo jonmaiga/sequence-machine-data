@@ -1,0 +1,23 @@
+{
+  "description": "Number of subsets of {0..n} that contain the bitwise AND of any two of their elements.",
+  "id": "A403076",
+  "mentions": [
+    "A102895",
+    "A102896",
+    "A102897",
+    "A326901",
+    "A359528",
+    "A402240",
+    "A402241",
+    "A402242"
+  ],
+  "tags": [
+    "formulas",
+    "nonn"
+  ],
+  "terms": {
+    "offset": 0,
+    "size": 41,
+    "source": "oeis-bfile"
+  }
+}

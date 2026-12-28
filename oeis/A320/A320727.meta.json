@@ -1,5 +1,5 @@
 {
-  "description": "a(n) is the minimal number of perfect matchings of a graph with 2n vertices that contains exactly three disjoint perfect matchings.",
+  "description": "a(n) is the minimum number of perfect matchings of a graph with 2n vertices that contains exactly three disjoint perfect matchings.",
   "id": "A320727",
   "mentions": [
     "A003436"

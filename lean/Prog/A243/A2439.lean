@@ -13,6 +13,7 @@ import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
+import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C016
 import Seq.B000.C017
@@ -29,12 +30,9 @@ import Seq.B000.C030
 import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C036
-import Seq.B000.C037
 import Seq.B000.C038
-import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C047
-import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -48,7 +46,7 @@ import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C012
 import Seq.B001.C013
-import Seq.B001.C014
+import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -524,7 +522,7 @@ end A243905.P12435218691087245502
 /-!
 # A243906: (Number of semiprimes <= n) - (number of primes <= n).
 
-The programs for A243906, the canonical program `A243906.P883148336844594842` is in `Seq.B003.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A243906 has offset 1).
+The programs for A243906, the canonical program `A243906.P883148336844594842` is in `Seq.B003.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A243906 has offset 1).
 
 The definition of A243906 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A072000, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -533,7 +531,7 @@ The definition of A243906 is `conditional`: the Lean definition is an OEIS formu
 
 `A072000(n+1)-A000720(n+1)`
 
-The canonical program, it is in `Seq.B003.C003`.
+The canonical program, it is in `Seq.B003.C004`.
 -/
 
 namespace A243906
@@ -1972,36 +1970,6 @@ end
 
 end A243924.P16705111068555120066
 
-/-! ## A243924.P9859478926017324131
-
-`A354582(A079170(n))`
--/
-
-namespace A243924.P9859478926017324131
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A354582 (A079170 n).toNat
-
-end
-
-end A243924.P9859478926017324131
-
-/-! ## A243924.P10338622319177442992
-
-`A354907(A048408(n))`
--/
-
-namespace A243924.P10338622319177442992
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A354907 (A048408 n).toNat
-
-end
-
-end A243924.P10338622319177442992
-
 /-! ## A243924.P18238819061484827137
 
 `A330957(A124108(n))`
@@ -2016,6 +1984,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A243924.P18238819061484827137
+
+/-! ## A243924.P8987976703665633968
+
+`A122922(A183170(n+1))`
+-/
+
+namespace A243924.P8987976703665633968
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A122922 (A183170 (n + 1)).toNat
+
+end
+
+end A243924.P8987976703665633968
 
 /-!
 # A243925: Irregular triangular array of denominators of the positive rational numbers ordered as in Comments.
@@ -2130,21 +2113,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A243930.P13449905584407910451
-
-/-! ## A243930.P505931090937348639
-
-`A000720(A293606(n)+A197280(n+1))`
--/
-
-namespace A243930.P505931090937348639
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000720 (A293606 n + A197280 (n + 1)).toNat
-
-end
-
-end A243930.P505931090937348639
 
 /-!
 # A243931: Number of isomorphism classes of 2-reductive involutory abelian/medial quandles.
@@ -3013,21 +2981,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A243939.P2187947742968399349
-
-/-! ## A243939.P7882310938410730206
-
-`A179229(A056273(n))+A010818(n)`
--/
-
-namespace A243939.P7882310938410730206
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A179229 (A056273 n).toNat + A010818 n
-
-end
-
-end A243939.P7882310938410730206
 
 /-!
 # A243940: Number of partitions of n^2 into exactly 4 prime numbers.
@@ -4023,6 +3976,32 @@ def P17273354488663977855.Spec : Prop :=
 
 end A243949
 
+/-! ## A243949.P11690026333399492530
+
+`A113139(∑[n])²`
+-/
+
+namespace A243949.P11690026333399492530
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A113139 (∑ j ∈ Finset.range (n + 1), f1 j) ^ 2
+
+end
+
+end A243949.P11690026333399492530
+
+namespace A243949
+
+/-- `A113139(∑[n])²` -/
+def P11690026333399492530.Spec : Prop :=
+  ∀ n, P11690026333399492530.a n = A243949 n
+
+end A243949
+
 /-! ## A243949.P2261238221719569039
 
 `A118384(∑[n])²`
@@ -4046,6 +4025,32 @@ namespace A243949
 /-- `A118384(∑[n])²` -/
 def P2261238221719569039.Spec : Prop :=
   ∀ n, P2261238221719569039.a n = A243949 n
+
+end A243949
+
+/-! ## A243949.P7589278877824864210
+
+`A297898(∑[n])²`
+-/
+
+namespace A243949.P7589278877824864210
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A297898 (∑ j ∈ Finset.range (n + 1), f1 j) ^ 2
+
+end
+
+end A243949.P7589278877824864210
+
+namespace A243949
+
+/-- `A297898(∑[n])²` -/
+def P7589278877824864210.Spec : Prop :=
+  ∀ n, P7589278877824864210.a n = A243949 n
 
 end A243949
 
@@ -4074,76 +4079,6 @@ def P18423929072529923850.Spec : Prop :=
   ∀ n, P18423929072529923850.a n = A243949 n
 
 end A243949
-
-/-! ## A243949.P7208838035355548321
-
-`record[A118384(n)²]`
--/
-
-namespace A243949.P7208838035355548321
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A118384 n ^ 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A243949.P7208838035355548321
-
-namespace A243949
-
-/-- `record[A118384(n)²]` -/
-def P7208838035355548321.Spec : Prop :=
-  ∀ n, P7208838035355548321.a n = A243949 n
-
-end A243949
-
-/-! ## A243949.P15067199922551808619
-
-`A026003(2*n)²`
--/
-
-namespace A243949.P15067199922551808619
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A026003 (2 * n) ^ 2
-
-end
-
-end A243949.P15067199922551808619
-
-namespace A243949
-
-/-- `A026003(2*n)²` -/
-def P15067199922551808619.Spec : Prop :=
-  ∀ n, P15067199922551808619.a n = A243949 n
-
-end A243949
-
-/-!
-# A243950: Sum of the squares of q-binomial coefficients for q=2 in row n of triangle A022166, for n >= 0.
-
-The programs for A243950, there is no canonical definition to state claims against.
--/
-
-/-! ## A243950.P12835012468159800950
-
-`A362559(A399764(n))`
--/
-
-namespace A243950.P12835012468159800950
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A362559 (A399764 n).toNat
-
-end
-
-end A243950.P12835012468159800950
 
 /-!
 # A243951: Self-convolution square-root of A243950, which is the sums of the squares of the q-binomial coefficients for q=2 in rows of triangle A022166.
@@ -4778,21 +4713,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A243965.P11366634637476515225
-
-/-! ## A243965.P16679587302306887390
-
-`A369808(n+1)+A326966(A382180(n))`
--/
-
-namespace A243965.P16679587302306887390
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A369808 (n + 1) + A326966 (A382180 n).toNat
-
-end
-
-end A243965.P16679587302306887390
 
 /-!
 # A243966: Number of Dyck paths of semilength n such that all five consecutive patterns of Dyck paths of semilength 3 occur at least once.
@@ -6553,21 +6473,6 @@ end
 
 end A243988.P15410708271545784333
 
-/-! ## A243988.P12431995858812947153
-
-`A280148(n)-A384395(A006721(n))`
--/
-
-namespace A243988.P12431995858812947153
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A280148 n - A384395 (A006721 n).toNat
-
-end
-
-end A243988.P12431995858812947153
-
 /-! ## A243988.P2469324637389551461
 
 `A038567(A000217(n)*A036765(n))`
@@ -6583,20 +6488,20 @@ end
 
 end A243988.P2469324637389551461
 
-/-! ## A243988.P7220698298236826130
+/-! ## A243988.P17057881128731798892
 
-`A120002(A062167(n+1))+A000975(n+1)`
+`A071860(A032443(n))`
 -/
 
-namespace A243988.P7220698298236826130
+namespace A243988.P17057881128731798892
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A120002 (A062167 (n + 1)).toNat + A000975 (n + 1)
+  A071860 (A032443 n).toNat
 
 end
 
-end A243988.P7220698298236826130
+end A243988.P17057881128731798892
 
 /-!
 # A243989: Rounded down ratio of a lune area and a unit circle one, the lune is bounded by two unit circles whose centers are separated by a distance 1/n.
@@ -6788,27 +6693,6 @@ def P16011388375091809172.Spec : Prop :=
 end A243989
 
 /-!
-# A243990: Primes which do not divide the numbers of the form A242720(n)-3.
-
-The programs for A243990, there is no canonical definition to state claims against.
--/
-
-/-! ## A243990.P12095335948570631124
-
-`A139254(A084278(n+1)-n)`
--/
-
-namespace A243990.P12095335948570631124
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A139254 (A084278 (n + 1) - (n : ℤ)).toNat
-
-end
-
-end A243990.P12095335948570631124
-
-/-!
 # A243994: Consider a decimal number of k>=2 digits x = d_(k)*10^(k-1) + d_(k-1)*10^(k-2) + … + d_(2)*10 + d_(1) and the transform T(x)-> (d_(k)+d_(k-1) mod 10)*10^(k-1) + (d_(k-1)+d_(k-2) mod 10)*10^(k-2) + … + (d_(2)+d_(1) mod 10)*10 + (d_(1)+d(k) mod 10). Sequence lists the numbers x such that T(x)=0.
 
 The programs for A243994, there is no canonical definition to state claims against.
@@ -6855,27 +6739,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A243995.P17802452342577677425
-
-/-!
-# A243996: Numbers n such that phi(sigma*(n)) = sigma*(phi(n)), where sigma*(n) is the sum of anti-divisors of n and phi(n) is the Euler totient function.
-
-The programs for A243996, there is no canonical definition to state claims against.
--/
-
-/-! ## A243996.P1992118657832146901
-
-`A339657(A235136(n))+A282864(n)`
--/
-
-namespace A243996.P1992118657832146901
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A339657 (A235136 n).toNat + A282864 n
-
-end
-
-end A243996.P1992118657832146901
 
 /-!
 # A243997: a(n) = phi(sigma(n) - phi(n) - d(n)), where phi(n) is the Euler totient function, sigma(n) the sum of divisors of n and d(n) the number of divisors of n.
