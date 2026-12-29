@@ -14,6 +14,9 @@ takes no other theorem with it, and two pull requests do not change the same fil
 holds facts, theorems about the sequence whose statements name no program: what other files use of it. Files depend
 on each other through anchors and facts only, the helpers of an anchor or a facts file are private.
 
+A refutation is lean/Refuted/Axxx/Axxxxxx/P<hash>.lean, with one theorem `Axxxxxx.P<hash>.incorrect`, the negation of
+the Spec of the program. It is checked once and the program is removed after that: the file is the record.
+
 A tactic is lean/Tactics/<name>.tactic, a script with slots that the release fills in for each claim it tries the
 tactic on, and lean/Tactics/tactics.tsv lists the tactics by number. A pull request appends tactics to the list, the
 script of a tactic is never changed: it is part of the keys of the proofs that the tactic found. A listed tactic
@@ -191,14 +194,21 @@ INVISIBLE = re.compile('[\x00-\x09\x0b\x0c\x0e-\x1f\x7f-\x9f\xa0\xad\u061c\u1680
 # A proof file: the anchor of a sequence, the proof of one of its programs (group 3, the hash), or its facts (group
 # 4). The folder is the start of the id of the sequence.
 PROOF_PATH = re.compile(r'lean/Proof/(A[0-9]{3})/(\1[0-9]{3})(?:/(?:P([0-9]+)|(Facts)))?\.lean$')
+# A refutation: the proof that a program (group 3, the hash) is wrong for its sequence. No file imports one.
+REFUTED_PATH = re.compile(r'lean/Refuted/(A[0-9]{3})/(\1[0-9]{3})/P([0-9]+)\.lean$')
 PROOF_PATHS = ('`lean/Proof/Axxx/Axxxxxx.lean` (the anchor of a sequence), `lean/Proof/Axxx/Axxxxxx/P<hash>.lean` '
-               '(the proof of a program) and `lean/Proof/Axxx/Axxxxxx/Facts.lean` (facts about a sequence)')
+               '(the proof of a program), `lean/Proof/Axxx/Axxxxxx/Facts.lean` (facts about a sequence) and '
+               '`lean/Refuted/Axxx/Axxxxxx/P<hash>.lean` (the proof that a program is wrong)')
 # The kinds of proof files that other files may import, for their anchor or their facts: all else in them is private.
 # Nothing imports the proof of a program, so that one that breaks blocks no other file.
 IMPORTABLE = ('anchor', 'facts')
 ONE_THEOREM = 'A proof file holds one theorem, the one of its path'
+# The theorem of a refutation as this script finds it, in the text without comments.
+REFUTED_THEOREM = re.compile(r'theorem\s+(A\d{6})\.P(\d+)\.incorrect\b', re.A)
+# A comment of a refutation: the n of the Spec where the program differs from the sequence, for the site.
+REFUTED_INDEX = re.compile(r'^-- n = ([0-9]+)[ \t]*$', re.M)
 # A line of lean/contributors.tsv: the file, in lean/, and the GitHub login.
-LEDGER_LINE = re.compile(r'((?:Proof|Tactics)/[^\t\n]+)\t([^\t\n]+)(?:\t|$)', re.M)
+LEDGER_LINE = re.compile(r'((?:Proof|Refuted|Tactics)/[^\t\n]+)\t([^\t\n]+)(?:\t|$)', re.M)
 # The theorems and programs as the release finds them, the theorems in the text without comments. re.ASCII:
 # std::regex reads bytes, its \d, \s and \b know ASCII only.
 RELEASE_THEOREM = re.compile(r'theorem\s+(A\d{6})\.(?:P(\d+)\.correct|anchor)\b', re.A)
@@ -415,7 +425,7 @@ class Theorem:
     path: str
     line: int
     name: str
-    kind: str  # 'spec' or 'anchor'
+    kind: str  # 'spec', 'anchor' or 'refuted'
     statement: str
     program: str = ''
     unusual: str = ''  # of an anchor: why its statement needs a closer look (anchor_form)
@@ -446,6 +456,9 @@ class Source:
             # The theorem that the path names, the only one of the file that the release may find. A facts file has
             # none.
             self.theorem = None if self.kind == 'facts' else theorem_of(self.sequence, m.group(3))
+        elif m := REFUTED_PATH.search(path):
+            self.sequence, self.kind = m.group(2), 'refuted'
+            self.theorem = refuted_theorem(self.sequence, m.group(3))
         # Whether a `correct` or `anchor` theorem that goes in another file was reported.
         self.misplaced = False
         # Of a facts file: its facts (position, name, statement), and the names of its private definitions.
@@ -613,6 +626,11 @@ class Repo:
         return [path for path in self.proofs.get(name, []) if path not in checked]
 
 
+def is_proof(path):
+    """Whether the path in the repository is one of a proof file or of a refutation."""
+    return bool(PROOF_PATH.fullmatch(path) or REFUTED_PATH.fullmatch(path))
+
+
 def kind_of(m):
     """The kind of the proof file of a match of PROOF_PATH."""
     return 'facts' if m.group(4) else 'program' if m.group(3) else 'anchor'
@@ -637,6 +655,16 @@ def theorem_name(m):
 def proof_path(seq, hash_):
     """The proof file of the `correct` theorem of a program, of the anchor of the sequence without a hash."""
     return f'lean/Proof/{seq[:4]}/{seq}' + (f'/P{hash_}.lean' if hash_ else '.lean')
+
+
+def refuted_theorem(seq, hash_):
+    """The name of the `incorrect` theorem of a program."""
+    return f'{seq}.P{hash_}.incorrect'
+
+
+def refuted_path(seq, hash_):
+    """The file of the `incorrect` theorem of a program."""
+    return f'lean/Refuted/{seq[:4]}/{seq}/P{hash_}.lean'
 
 
 # ---- The checks of a file
@@ -669,22 +697,30 @@ def check_file(repo, path, text, report):
     if src.kind == 'facts':
         check_facts(src, strings)
     release = list(RELEASE_THEOREM.finditer(kept))
+    refutations = list(REFUTED_THEOREM.finditer(kept))
+    names = [theorem_name(found) for found in release] + [refuted_theorem(*found.groups()) for found in refutations]
     # A file with another theorem is reported with the path where that one goes.
-    if src.theorem and not src.misplaced and src.theorem not in map(theorem_name, release):
+    if src.theorem and not src.misplaced and src.theorem not in names:
         src.error(0, 'The file does not have the theorem of its path', f'`theorem {src.theorem}`')
     for pos in margin:
         if not src.reported(pos):
             src.error(pos, 'Indent the lines of a command after its first', tick(src.rest_of_line(pos)))
 
     # What the release finds must be one of the theorems above. One that does not start its line is reported already.
-    for found in release:
+    for found in release + refutations:
         if found.start() not in declared and not src.reported(found.start(), NOT_ALLOWED):
-            src.error(found.start(), 'The release would take this for a `correct` or `anchor` theorem, write it at '
-                                     'the start of a line', tick(src.rest_of_line(found.start())))
+            src.error(found.start(), 'The release would take this for a `correct`, `incorrect` or `anchor` theorem, '
+                                     'write it at the start of a line', tick(src.rest_of_line(found.start())))
 
     if path in report.outdated:
         return
-    check_opened(src, code)
+    if src.kind == 'refuted':
+        if not REFUTED_INDEX.search(text):
+            src.notice(0, 'No comment line `-- n = <index>`, the n of the Spec where the program differs from the '
+                          'sequence: the site then cannot say where the program fails')
+    else:
+        # A refutation is checked once, it does not have to last.
+        check_opened(src, code)
 
     # Programs named in the file must exist, else it does not build. Also in a comment: the release keeps them.
     named = {}
@@ -760,19 +796,21 @@ def check_commands(repo, src, code, kept):
 
 
 def check_theorem(repo, src, kept, pos, m, namespaces):
-    """A `theorem` or `lemma` at the start of a line, in these namespaces: a helper, or a `correct` or `anchor`
-    theorem with the name, the statement and the program that the release needs. m is its COMMAND match, pos its
-    line."""
+    """A `theorem` or `lemma` at the start of a line, in these namespaces: a helper, or a `correct`, `incorrect` or
+    `anchor` theorem with the name, the statement and the program that the release needs. m is its COMMAND match, pos
+    its line."""
     words = m.group('head').split()
     private, keyword, name = words[0] == 'private', words[-1], m.group('declared')
     end = pos + m.end('declared')
     full = '.'.join(namespaces + [name])
-    intended = re.search(r'(?:^|\.)(?:(A[0-9]{6})\.)?(?:P([0-9]+)\.correct|anchor)$', full)
+    intended = re.search(r'(?:^|\.)(?:(A[0-9]{6})\.)?(?:P([0-9]+)\.(correct|incorrect)|anchor)$', full)
     if not intended:
         # The release finds `theorem A000045.anchor` also in `private theorem A000045.anchor'`.
-        if RELEASE_THEOREM.match(kept, pos + m.end('head') - len(keyword)):
+        start = pos + m.end('head') - len(keyword)
+        if RELEASE_THEOREM.match(kept, start) or REFUTED_THEOREM.match(kept, start):
             src.error(pos, 'Give the helper another name: the release takes a name that starts with '
-                           '`Axxxxxx.P<hash>.correct` or `Axxxxxx.anchor` for that theorem', f'`{name}`')
+                           '`Axxxxxx.P<hash>.correct`, `Axxxxxx.P<hash>.incorrect` or `Axxxxxx.anchor` for that theorem',
+                      f'`{name}`')
         elif src.kind == 'facts' and not private:
             check_fact(src, kept, pos, name, end, namespaces)
         elif src.kind in IMPORTABLE and not private:
@@ -780,15 +818,15 @@ def check_theorem(repo, src, kept, pos, m, namespaces):
         elif not private and not namespaces:
             src.warning(pos, 'Make helpers `private` or put them in a namespace of their own', f'`{name}`')
         return
-    seq, hash_ = intended.groups()
+    seq, hash_, word = intended.groups()
     if seq is None:
-        src.error(pos, 'Name the sequence in the theorem: `theorem Axxxxxx.P<hash>.correct` or '
-                       '`theorem Axxxxxx.anchor`', f'`{full}`')
+        src.error(pos, 'Name the sequence in the theorem: `theorem Axxxxxx.P<hash>.correct`, '
+                       '`theorem Axxxxxx.P<hash>.incorrect` or `theorem Axxxxxx.anchor`', f'`{full}`')
         return
-    expected = theorem_of(seq, hash_)
+    expected = refuted_theorem(seq, hash_) if word == 'incorrect' else theorem_of(seq, hash_)
     if namespaces or name != expected:
-        src.error(pos, 'Write `correct` and `anchor` theorems outside any namespace, with their full name: the '
-                       'release only finds that form. The short names of the namespace still work in the theorem.',
+        src.error(pos, 'Write `correct`, `incorrect` and `anchor` theorems outside any namespace, with their full name: '
+                       'the release only finds that form. The short names of the namespace still work in the theorem.',
                   f'write `theorem {expected}`' + (f' outside `namespace {".".join(namespaces)}`' if namespaces
                                                     else f', not `{name}`'))
         return
@@ -799,6 +837,9 @@ def check_theorem(repo, src, kept, pos, m, namespaces):
         src.error(pos, 'Write a space after the name of the theorem, it has no universe parameters', f'`{name}`')
         return
     statement = statement_of(kept, end)
+    if word == 'incorrect':
+        check_refutation(repo, src, pos, name, statement, seq, hash_)
+        return
     if src.kind == 'facts':
         src.error(pos, 'A facts file holds facts, no `correct` or `anchor` theorem',
                   f'`{name}` goes in {proof_path(seq, hash_)}')
@@ -841,6 +882,37 @@ def check_theorem(repo, src, kept, pos, m, namespaces):
         return
     formula = re.search(r'^`(.*)`$', block, re.M)
     src.report.theorems.append(Theorem(src.path, src.line(pos), name, 'spec', statement,
+                                       formula.group(1) if formula else ''))
+
+
+def check_refutation(repo, src, pos, name, statement, seq, hash_):
+    """An `incorrect` theorem with the name that the release finds: the refutation of the program, in the file of its
+    path in lean/Refuted, with the negation of the Spec as its statement, about a claim that is open."""
+    if src.kind != 'refuted':
+        src.error(pos, 'An `incorrect` theorem is a refutation, it goes in a file of lean/Refuted',
+                  f'`{name}` goes in {refuted_path(seq, hash_)}')
+        return
+    if name != src.theorem:
+        src.misplaced = True
+        src.error(pos, ONE_THEOREM, f'`{name}` goes in {refuted_path(seq, hash_)}, this is the file of `{src.theorem}`')
+        return
+    # Lean reads the statement of `theorem A.P.incorrect` in the namespaces `A.P` and `A`.
+    negated = statement[1:].strip() if statement.startswith(':') else ''
+    if not negated.startswith('¬') or negated[1:].strip() not in (f'{seq}.P{hash_}.Spec', f'P{hash_}.Spec', 'Spec'):
+        src.error(pos, 'The statement of an `incorrect` theorem is the negation of the `Spec` of its program',
+                  f'`{name}` states {tick(statement.lstrip(": "), 60)}, not `¬ {seq}.P{hash_}.Spec`')
+    block = repo.prog_block(seq, hash_) or ''
+    claim = f'`{seq}.P{hash_}.Spec` in {repo.prog_path(seq)}'
+    if f'def P{hash_}.Spec' not in block:
+        src.error(pos, 'The claim is not in Prog, a release may have replaced or removed the program: remove the file, '
+                       'or correct its hash', claim)
+        return
+    if re.search(rf'^theorem P{hash_}\.correct\b', block, re.M) or repo.exists(proof_path(seq, hash_)):
+        src.error(pos, 'The claim has a proof, so the file cannot build on the current main: remove it. A release may '
+                       'have changed the definition of the sequence', claim)
+        return
+    formula = re.search(r'^`(.*)`$', block, re.M)
+    src.report.theorems.append(Theorem(src.path, src.line(pos), name, 'refuted', statement,
                                        formula.group(1) if formula else ''))
 
 
@@ -1065,7 +1137,8 @@ def changed_files(repo, base, head, report, author=None):
     if r.returncode != 0:
         raise SystemExit(f'git diff {base} {head} failed: {r.stderr.decode("utf-8", "replace").strip()}')
     # The lines that the changed proof files lose: <added> <removed> <path>, with `-` for a file that is no text.
-    numstat = repo.git('diff', '--numstat', '--no-renames', '-z', base, head, '--', 'lean/Proof').stdout.decode('utf-8', 'replace')
+    numstat = repo.git('diff', '--numstat', '--no-renames', '-z', base, head, '--', 'lean/Proof',
+                       'lean/Refuted').stdout.decode('utf-8', 'replace')
     removed = {}
     for entry in numstat.split('\0'):
         fields = entry.split('\t', 2)
@@ -1074,13 +1147,13 @@ def changed_files(repo, base, head, report, author=None):
     files = []
     fields = r.stdout.decode('utf-8', 'replace').split('\0')
     tactic_paths = [path for path in fields[1::2] if TACTIC_PATH.fullmatch(path) or path == TACTIC_LIST]
-    blobs = repo.blobs(head, [path for path in fields[1::2] if PROOF_PATH.fullmatch(path)] + tactic_paths)
+    blobs = repo.blobs(head, [path for path in fields[1::2] if is_proof(path)] + tactic_paths)
     base_blobs = repo.blobs(base, tactic_paths)
     tactic_list = None
     # :<old mode> <new mode> <old id> <new id> <status>, then the path.
     for meta, path in zip(fields[0::2], fields[1::2]):
         mode, status = meta.split()[1], meta.split()[4]
-        kind = 'tactic' if path in tactic_paths else 'proof' if PROOF_PATH.fullmatch(path) else None
+        kind = 'tactic' if path in tactic_paths else 'proof' if is_proof(path) else None
         if kind is None:
             report.add('error', path, 1, 'Change only proof files and tactics, see CONTRIBUTING.md',
                        'they are ' + PROOF_PATHS + ', and ' + TACTIC_PATHS)
@@ -1124,7 +1197,8 @@ def named_files(repo, names, report):
     for name in names:
         # From any directory: lean/ is where one works with lake.
         full = os.path.abspath(name).replace(os.sep, '/')
-        m = PROOF_PATH.search(full) or TACTIC_PATH.search(full) or re.search(re.escape(TACTIC_LIST) + '$', full)
+        m = (PROOF_PATH.search(full) or REFUTED_PATH.search(full) or TACTIC_PATH.search(full)
+             or re.search(re.escape(TACTIC_LIST) + '$', full))
         if not m:
             # Only this, as on a pull request: the checks of a kind would follow from a path the file does not have.
             report.add('error', name, 1, 'Not a proof file or a tactic',
@@ -1152,7 +1226,7 @@ def check_files(repo, files, report):
     """The checks of the files by their kind (changed_files, named_files): proof files, tactics, and that a theorem is
     in one file only. The list of the tactics is checked already."""
     # The Prog modules of the programs that the files name: the checks read them.
-    repo.load({repo.prog_path(seq) for path, text in files if PROOF_PATH.fullmatch(path)
+    repo.load({repo.prog_path(seq) for path, text in files if is_proof(path)
                for seq, _ in RELEASE_PROGRAM.findall(text)})
     for path, text in files:
         if TACTIC_PATH.fullmatch(path):
@@ -1197,13 +1271,14 @@ def summarize(counts, findings, theorems, tactics=()):
         summary += capped([f'- {shown(f.path)}:{f.line}' + (f': {f.detail}' if f.detail else '') for f in of_rule],
                           100)
         summary.append('')
-    specs = [t for t in theorems if t.kind == 'spec']
-    if specs:
-        summary += ['### Spec proofs', '', '| Theorem | Program |', '|---|---|']
-        # A `|` in a formula would end the cell.
-        summary += capped(['| `{}` | {} |'.format(t.name, tick(t.program, 200).replace('|', '\\|')) for t in specs],
-                          500)
-        summary.append('')
+    for kind, title in (('spec', 'Spec proofs'), ('refuted', 'Refutations: proofs that a program is wrong')):
+        of_kind = [t for t in theorems if t.kind == kind]
+        if of_kind:
+            summary += [f'### {title}', '', '| Theorem | Program |', '|---|---|']
+            # A `|` in a formula would end the cell.
+            summary += capped(['| `{}` | {} |'.format(t.name, tick(t.program, 200).replace('|', '\\|')) for t in of_kind],
+                              500)
+            summary.append('')
     # The unusual ones first, they need it most.
     anchors = sorted((t for t in theorems if t.kind == 'anchor'), key=lambda t: not t.unusual)
     if anchors:
@@ -1242,6 +1317,7 @@ def main():
     counts = (f'{plural(len(files), "file")}. The release finds {plural(kinds.count("spec"), "Spec proof")} and '
               f'{plural(kinds.count("anchor"), "anchor")} in them'
               + (f', and they have {plural(len(report.facts), "fact")}' if report.facts else '')
+              + (f'. {plural(kinds.count("refuted"), "refutation")}' if 'refuted' in kinds else '')
               + (f'. {plural(len(report.tactics), "tactic")}' if report.tactics else '')
               + (f'. {plural(len(report.outdated), "file")} outdated' if report.outdated else '')
               + f'. {plural(len(errors), "error")}, {plural(len(warnings), "warning")}'
