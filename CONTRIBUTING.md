@@ -221,9 +221,11 @@ that a program is wrong:
   ```
 
   The comment line `-- n = <index>` names an `n` of the `Spec` where its two sides differ. We evaluate both sides
-  there, and the site shows the two values. The rules are those of a [proof file](#how-to-write-a-proof-file): the
-  theorem at the start of a line with its full name, the [allowed commands](#allowed-commands), the standard axioms
-  only (no `native_decide`). No lake target includes `Refuted/`, so build the file by its path, in `lean/`, once its
+  there, and the site shows the two values. The line is optional: any proof of the negation counts, e.g. that the
+  program is periodic and the sequence is not, but without an `n` the site cannot say where the program fails.
+
+  The rules are those of a [proof file](#how-to-write-a-proof-file): the theorem at the start of a line with its full
+  name, the [allowed commands](#allowed-commands), the standard axioms only (no `native_decide`). No lake target includes `Refuted/`, so build the file by its path, in `lean/`, once its
   `Prog` module is built:
 
   ```sh
