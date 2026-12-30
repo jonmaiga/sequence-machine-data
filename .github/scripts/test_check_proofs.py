@@ -19,6 +19,7 @@ import check_proofs  # noqa: E402
 PATH = 'lean/Proof/A000/A000045.lean'
 PROGRAM_PATH = 'lean/Proof/A000/A000045/P2.lean'
 FACTS_PATH = 'lean/Proof/A000/A000045/Facts.lean'
+REFUTED_PATH = 'lean/Refuted/A000/A000045/P2.lean'
 HEADER = 'import Prog.A000.A0000\nimport Mathlib.Tactic\n\n'
 # A file holds the theorem of its path: the cases that are about something else end with it.
 ANCHOR = 'theorem A000045.anchor (n : ℕ) : A000045 n = (Nat.fib n : ℤ) := by simp\n'
@@ -382,6 +383,62 @@ class CheckProofs(unittest.TestCase):
             self.assertEqual(rules(theorem.format('sorry'))[0], ['No `sorry` or `admit`'])
             self.assertIn(check_proofs.ONE_THEOREM, rules(theorem.format('simp'), PROGRAM_PATH)[0])
 
+    def test_refutations(self):
+        refutation = '-- n = 811\ntheorem A000045.P2.incorrect : {} := by\n  intro h\n  simpa [P2.a, A000001] using h 811\n'
+        errors, report = rules(refutation.format('¬ A000045.P2.Spec'), REFUTED_PATH)
+        self.assertEqual(errors, [])
+        self.assertEqual([(t.name, t.kind, t.program) for t in report.theorems],
+                         [('A000045.P2.incorrect', 'refuted', 'F(n-1)+F(n-2)')])
+        # No notice either: it is checked once, so it may open what it likes.
+        self.assertEqual(report.findings, {})
+        self.assertEqual(check_proofs.Source(REFUTED_PATH, '', report).theorem, 'A000045.P2.incorrect')
+        summary = check_proofs.summarize('', [], report.theorems)
+        self.assertIn('### Refutations: proofs that a program is wrong', summary)
+        self.assertIn('| `A000045.P2.incorrect` | `F(n-1)+F(n-2)` |', summary)
+        # The statement as Lean reads it in the namespaces of the theorem.
+        for statement in ('¬ P2.Spec', '¬Spec', '¬  A000045.P2.Spec'):
+            self.assertEqual(rules(refutation.format(statement), REFUTED_PATH)[0], [], statement)
+        # Where the program fails is for the site: a notice without it.
+        without = rules('theorem A000045.P2.incorrect : ¬ Spec := fun h => by simpa using h 1\n', REFUTED_PATH)[1]
+        self.assertEqual([(f.level, f.rule.split(',')[0]) for f in without.findings.values()],
+                         [('notice', 'No comment line `-- n = <index>`')])
+        self.assertEqual(len(without.theorems), 1)
+
+        # The Spec itself, an implication, a double negation, the Spec of another program, binders.
+        for statement in (': A000045.P2.Spec', ': A000045.P2.Spec → False', ': ¬ ¬ A000045.P2.Spec', ': ¬ A000045.P1.Spec',
+                          '(h : False) : ¬ A000045.P2.Spec'):
+            with self.subTest(statement):
+                found = rules(refutation.replace(': {}', statement), REFUTED_PATH)[0]
+                self.assertTrue(any('negation of the `Spec`' in rule for rule in found), found)
+        placed = {
+            'in a proof file': (refutation.format('¬ Spec'), ['goes in a file of lean/Refuted'], PROGRAM_PATH),
+            'of another program': (refutation.format('¬ Spec').replace('P2.incorrect', 'P1.incorrect'),
+                                   ['A proof file holds one theorem']),
+            'a correct theorem': ('theorem A000045.P2.correct : P2.Spec := fun n => by simp\n', ['holds one theorem']),
+            'no theorem': ('private theorem t : True := trivial\n', ['does not have the theorem']),
+            'lemma': (refutation.format('¬ Spec').replace('theorem', 'lemma'), ['Write `theorem`']),
+            'in a namespace': ('namespace A000045\ntheorem P2.incorrect : ¬ P2.Spec := fun h => by simpa using h 1\n'
+                               'end A000045\n', ['outside any namespace']),
+            'without its sequence': ('theorem P2.incorrect : ¬ A000045.P2.Spec := fun h => by simpa using h 1\n',
+                                     ['Name the sequence']),
+            'helper that the check takes for the theorem': (
+                "private theorem A000045.P2.incorrect' : True := trivial\n" + refutation.format('¬ Spec'),
+                ['Give the helper another name']),
+            'theorem in a string': ('local notation "theorem A000045.P2.incorrect" => 1\n' + refutation.format('¬ Spec'),
+                                    ['The release would']),
+            'sorry': ('theorem A000045.P2.incorrect : ¬ Spec := sorry\n', ['No `sorry` or `admit`']),
+            'program that is gone': (refutation.format('¬ Spec').replace('P2', 'P9'), ['The claim is not in Prog'],
+                                     'lean/Refuted/A000/A000045/P9.lean'),
+            'claim with a proof': (refutation.format('¬ Spec').replace('P2', 'P3'), ['The claim has a proof'],
+                                   'lean/Refuted/A000/A000045/P3.lean'),
+            'import of a refutation': ('import Refuted.A000.A000045.P3\n' + refutation.format('¬ Spec'), ['Import only']),
+        }
+        for name, (text, expected, *path) in placed.items():
+            with self.subTest(name):
+                found = rules(text, *(path or [REFUTED_PATH]))[0]
+                for part in expected:
+                    self.assertTrue(any(part in rule for rule in found), f'no rule with {part!r} in {found}')
+
     def test_names_as_lean_reads_them(self):
         names = [m.group(1) for m in check_proofs.LEXEME.finditer("x.sorry .sorry 0open 1e5end h.1.le ℝ≥0by_elab")
                  if m.group(1)]
@@ -458,6 +515,27 @@ class Git(unittest.TestCase):
             report = check_proofs.Report()
             check_proofs.changed_files(check_proofs.Repo(self.root, head), self.base, head, report, author)
             self.assertEqual(sorted(f.path for f in report.findings.values() if f.rule == changed), warned)
+
+    def test_changed_refutations(self):
+        """The rules of a proof file: none is deleted, and one that is not of the author gives a warning."""
+        for hash_ in ('P1', 'P2'):
+            self.write(f'lean/Refuted/A000/A000001/{hash_}.lean', f'theorem A000001.{hash_}.incorrect : ¬ Spec := id\n')
+        base = self.commit('refutations')
+        new = 'theorem A000001.P3.incorrect : ¬ Spec := id\n'
+        for path in ('A000/A000001/P3.lean', 'A000/A000001/P1.lean', 'A000/A000001.lean', 'A001/A000001/P3.lean'):
+            self.write('lean/Refuted/' + path, new)
+        os.remove(os.path.join(self.root, 'lean/Refuted/A000/A000001/P2.lean'))
+        head = self.commit('head')
+        self.git('checkout', '--quiet', base)
+        report = check_proofs.Report()
+        files = check_proofs.changed_files(check_proofs.Repo(self.root, head), base, head, report)
+        self.assertEqual(files, [('lean/Refuted/A000/A000001/P1.lean', new), ('lean/Refuted/A000/A000001/P3.lean', new)])
+        self.assertEqual(sorted((f.path, f.level, f.rule.split(',')[0]) for f in report.findings.values()), [
+            ('lean/Refuted/A000/A000001.lean', 'error', 'Change only proof files and tactics'),
+            ('lean/Refuted/A000/A000001/P1.lean', 'warning', 'Changes a proof file that is not one of the author of the '
+                                                             'pull request in lean/contributors.tsv'),
+            ('lean/Refuted/A000/A000001/P2.lean', 'error', 'Do not delete proof files'),
+            ('lean/Refuted/A001/A000001/P3.lean', 'error', 'Change only proof files and tactics')])
 
     def test_theorem_in_another_file(self):
         repo, path = check_proofs.Repo(self.root, self.base), 'lean/Proof/A000/A000001/P1.lean'
