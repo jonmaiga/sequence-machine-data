@@ -1,3 +1,4 @@
 import SequenceMachineLib.Basic
+import SequenceMachineLib.Bitwise
 import SequenceMachineLib.Ogf
 import SequenceMachineLib.Real
