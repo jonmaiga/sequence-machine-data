@@ -26,47 +26,6 @@ Read [`lean/README.md`](lean/README.md) first: it explains the definitions, the 
 The Lean page of a sequence, e.g. [A000217 in Lean](https://sequencedb.net/lean/A000217), shows its open `Spec`s. Most
 of them only match the known terms, so some are false: you can also [refute](#how-to-refute-a-program) one.
 
-## How to refute a program
-
-A program that is wrong is removed from the database, and the site lists it under
-[refuted formulas](https://sequencedb.net/refuted.html) with what shows it and your GitHub name. One of these shows
-that a program is wrong:
-
-- **A Lean proof, in a pull request**, when the definition of the sequence is verified or OEIS-proven. Add one file for
-  the program, `lean/Refuted/Axxx/Axxxxxx/P<hash>.lean`, with one theorem, the negation of its `Spec`:
-
-  ```lean
-  -- n = 10000
-  import Prog.A055.A0556
-  import Mathlib.Tactic
-
-  theorem A055642.P870755842402749994.incorrect : ¬ A055642.P870755842402749994.Spec := by
-    intro h
-    have h1 := h 10000
-    ...
-  ```
-
-  The comment line `-- n = <index>` names an `n` of the `Spec` where its two sides differ. We evaluate both sides
-  there, and the site shows the two values. The rules are those of a [proof file](#how-to-write-a-proof-file): the
-  theorem at the start of a line with its full name, the [allowed commands](#allowed-commands), the standard axioms
-  only (no `native_decide`). No lake target includes `Refuted/`, so build the file by its path, in `lean/`, once its
-  `Prog` module is built:
-
-  ```sh
-  lake env lean Refuted/A055/A055642/P870755842402749994.lean
-  ```
-
-  We check the proof once. Then the program is removed with its `Spec`, and the file stays as the record. You are
-  credited as for a proof.
-
-- **A term of the OEIS, in an issue.** `oeis/Axxx/Axxxxxx.terms.txt` often has more terms than a program matched. Give
-  the program `Axxxxxx.P<hash>`, the index of the term, from 0 as in the `Spec`, and the value of the program there. For
-  many programs, attach or link a tab separated file with these three columns.
-
-Against a conjectured or conditional definition, a Lean proof shows only that the program and the definition differ,
-not which of them is wrong, so such a file does not pass. Tell us in an issue what you computed the sequence from,
-e.g. the definition in its OEIS name.
-
 ## Setup
 
 You need Git 2.25 or later, Python 3.8 or later and [elan](https://github.com/leanprover/elan). Fork the repository on
@@ -240,6 +199,47 @@ python3 ../.github/scripts/try_tactic.py Tactics/<name>.tactic --sequences A0170
 ```
 
 It runs the tactic on their open claims as the release does, and says how many it proves.
+
+## How to refute a program
+
+A program that is wrong is removed from the database, and the site lists it under
+[refuted formulas](https://sequencedb.net/refuted.html) with what shows it and your GitHub name. One of these shows
+that a program is wrong:
+
+- **A Lean proof, in a pull request**, when the definition of the sequence is verified or OEIS-proven. Add one file for
+  the program, `lean/Refuted/Axxx/Axxxxxx/P<hash>.lean`, with one theorem, the negation of its `Spec`:
+
+  ```lean
+  -- n = 10000
+  import Prog.A055.A0556
+  import Mathlib.Tactic
+
+  theorem A055642.P870755842402749994.incorrect : ¬ A055642.P870755842402749994.Spec := by
+    intro h
+    have h1 := h 10000
+    ...
+  ```
+
+  The comment line `-- n = <index>` names an `n` of the `Spec` where its two sides differ. We evaluate both sides
+  there, and the site shows the two values. The rules are those of a [proof file](#how-to-write-a-proof-file): the
+  theorem at the start of a line with its full name, the [allowed commands](#allowed-commands), the standard axioms
+  only (no `native_decide`). No lake target includes `Refuted/`, so build the file by its path, in `lean/`, once its
+  `Prog` module is built:
+
+  ```sh
+  lake env lean Refuted/A055/A055642/P870755842402749994.lean
+  ```
+
+  We check the proof once. Then the program is removed with its `Spec`, and the file stays as the record. You are
+  credited as for a proof.
+
+- **A term of the OEIS, in an issue.** `oeis/Axxx/Axxxxxx.terms.txt` often has more terms than a program matched. Give
+  the program `Axxxxxx.P<hash>`, the index of the term, from 0 as in the `Spec`, and the value of the program there. For
+  many programs, attach or link a tab separated file with these three columns.
+
+Against a conjectured or conditional definition, a Lean proof shows only that the program and the definition differ,
+not which of them is wrong, so such a file does not pass. Tell us in an issue what you computed the sequence from,
+e.g. the definition in its OEIS name.
 
 ## Before you open a pull request
 
