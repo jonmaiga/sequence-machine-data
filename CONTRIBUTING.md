@@ -225,8 +225,8 @@ that a program is wrong:
   program is periodic and the sequence is not, but without an `n` the site cannot say where the program fails.
 
   The rules are those of a [proof file](#how-to-write-a-proof-file): the theorem at the start of a line with its full
-  name, the [allowed commands](#allowed-commands), the standard axioms only (no `native_decide`). No lake target includes `Refuted/`, so build the file by its path, in `lean/`, once its
-  `Prog` module is built:
+  name, the [allowed commands](#allowed-commands), the standard axioms only (no `native_decide`). No lake target
+  includes `Refuted/`, so build the file by its path, in `lean/`, once its `Prog` module is built:
 
   ```sh
   lake env lean Refuted/A055/A055642/P870755842402749994.lean
