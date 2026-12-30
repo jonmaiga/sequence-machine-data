@@ -8,6 +8,9 @@ Lean 4 definitions of OEIS sequences and proofs about them, generated from the f
 - Each formula is a **program** `Axxxxxx.P<hash>.a`, which counts from 0. Its **`Spec`** is the claim that it equals the
   definition at every index: `∀ n, P<hash>.a n = Axxxxxx (n + offset)`.
 - A proof of a `Spec` is the theorem `Axxxxxx.P<hash>.correct`. It is as trusted as the definition of the sequence.
+- A program that is shown to be wrong is **refuted**: it is removed from the database with its `Spec`, and
+  [listed](https://sequencedb.net/refuted.html) with what shows it, a term of the OEIS or a proof of
+  `¬ Axxxxxx.P<hash>.Spec`.
 
 Every sequence has a page that explains its code, e.g. [A000217 in Lean](https://sequencedb.net/lean/A000217).
 
@@ -39,10 +42,11 @@ Every sequence has a page that explains its code, e.g. [A000217 in Lean](https:/
 | `statistics.tsv` | the number of sequences, programs and proofs by kind |
 | `contributors.tsv` | who contributed which proofs and tactics |
 | `unused-theorems.tsv` | the hand-written theorems that the release does not use, and why |
-| `state/` | what one release keeps for the next, e.g. which proofs passed |
+| `Refuted/` | the proofs that programs are wrong, `theorem Axxxxxx.P<hash>.incorrect : ¬ Axxxxxx.P<hash>.Spec`. Each is checked once, against the commit that its line in `state/excluded.tsv` names, and its program is removed after that: no build includes these files, they are the record |
+| `state/` | what one release keeps for the next, e.g. which proofs passed. `state/excluded.tsv` lists the refuted programs: the formula, where it differs and the evidence |
 
-Contributions go in `Proof/` and `Tactics/`, see [`CONTRIBUTING.md`](../CONTRIBUTING.md). Everything else is overwritten
-at every release.
+Contributions go in `Proof/`, `Tactics/` and `Refuted/`, see [`CONTRIBUTING.md`](../CONTRIBUTING.md). Everything else is
+overwritten at every release.
 
 `Proof/`, `Tactics/` and `SequenceMachineLib/` are under Apache 2.0, the rest is under CC BY-SA 4.0, see
 [License](../README.md#license).
