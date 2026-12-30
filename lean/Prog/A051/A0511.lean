@@ -15130,29 +15130,6 @@ def P17906204446570892300.Spec : Prop :=
 
 end A051191
 
-/-! ## A051191.P17608971715102057403
-
-`4^2^dr(n)/4`
--/
-
-namespace A051191.P17608971715102057403
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (4 ^ 2 ^ SequenceMachineLib.digitalRoot (n : ℤ) : ℚ) / 4
-
-end
-
-end A051191.P17608971715102057403
-
-namespace A051191
-
-/-- `4^2^dr(n)/4` -/
-def P17608971715102057403.Spec : Prop :=
-  ∀ n, P17608971715102057403.a n = (A051191 (n + 1) : ℚ)
-
-end A051191
-
 /-! ## A051191.P465911101595374017
 
 `∏[a(n-1)²]` with `a(0)=1, a(1)=4`
