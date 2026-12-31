@@ -7,6 +7,34 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A159721.P1085248719356941629
+
+`8*a(n-1)-16*a(n-2)` with `a(0)=6, a(1)=36`
+-/
+
+namespace A159721.P1085248719356941629
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [6, 36] fun n a =>
+  8 * a (n - 1) - 16 * a (n - 2)
+
+end
+
+end A159721.P1085248719356941629
+
+noncomputable section
+
+/-- A159721: Number of permutations of 3 indistinguishable copies of 1..n arranged in a circle with exactly 1 local maximum.
+
+Offset 2, canonical program `A159721.P1085248719356941629`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A159721 (n : ℕ) : ℤ :=
+  A159721.P1085248719356941629.a (n - 2)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A159721.provenance : SequenceMachineLib.Provenance := .assumedProven
+
 /-! ## A159722.P15320583058747889478
 
 `3*(n+2)*(121*20^n+15*4^n-36*(n+2)*4^n)/32`
@@ -28816,32 +28844,4 @@ end
 
 /-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165734.anchor (n : ℕ) (hn : 1 ≤ n) : A165734 n = [6, 30].getD ((n - 1) % 2) 0` in `Proof.A165.A165734`. -/
 def A165734.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A165743.P13176155077439662060
-
-`gcd(n+1, 210)`
--/
-
-namespace A165743.P13176155077439662060
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.gcd (n + 1) 210
-
-end
-
-end A165743.P13176155077439662060
-
-noncomputable section
-
-/-- A165743: The greatest common divisor of n and 210.
-
-Offset 1, canonical program `A165743.P13176155077439662060`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A165743 (n : ℕ) : ℤ :=
-  (A165743.P13176155077439662060.a (n - 1) : ℤ)
-
-end
-
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A165743.provenance : SequenceMachineLib.Provenance := .assumedProven
 

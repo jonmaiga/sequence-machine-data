@@ -8963,7 +8963,7 @@ end A100688
 /-!
 # A100689: a(n) = prime(n) * 4^prime(n) - 1.
 
-The programs for A100689, the canonical program `A100689.P11979157989396738376` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A100689 has offset 1).
+The programs for A100689, the canonical program `A100689.P11979157989396738376` is in `Seq.B001.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A100689 has offset 1).
 
 The definition of A100689 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A100689.anchor (n : ℕ) : (A100689 (n + 1) : ℚ) = (A000040 (n + 1) : ℚ) * (4 : ℚ) ^ (A000040 (n + 1) : ℤ) - 1` in `Proof.A100.A100689`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -8995,7 +8995,7 @@ end A100689
 
 `A000040(n+1)*4^A000040(n+1)-1`
 
-The canonical program, it is in `Seq.B001.C005`.
+The canonical program, it is in `Seq.B001.C004`.
 -/
 
 namespace A100689

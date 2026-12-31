@@ -87,6 +87,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_ring
@@ -8075,6 +8076,10 @@ namespace A204558
 def P4200396695265723974.Spec : Prop :=
   ∀ n, (P4200396695265723974.a n : ℤ) = A204558 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P4200396695265723974.correct : P4200396695265723974.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A204558] [A204558.P4200396695265723974.f1, A204558.P4200396695265723974.a, A204558.P4912420277144461039.f1, A204558.P4912420277144461039.a] []
+
 end A204558
 
 /-! ## A204558.P13458913172055025299
@@ -8152,6 +8157,10 @@ namespace A204558
 /-- `C(∑[xor(1, n)+1+n], 2)` -/
 def P13837898107870747473.Spec : Prop :=
   ∀ n, (P13837898107870747473.a n : ℤ) = A204558 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P13837898107870747473.correct : P13837898107870747473.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A204558] [A204558.P13837898107870747473.f1, A204558.P13837898107870747473.a, A204558.P4912420277144461039.f1, A204558.P4912420277144461039.a] []
 
 end A204558
 

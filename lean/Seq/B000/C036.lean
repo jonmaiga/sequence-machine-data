@@ -7,6 +7,34 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A215543.P16323729799009610845
+
+`ogf((5x+28x^2-8x^3+2x^4)/(1-4x+6x^2-4x^3+x^4))`
+-/
+
+namespace A215543.P16323729799009610845
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [0, 5, 28, -8, 2] [1, -4, 6, -4, 1] n
+
+end
+
+end A215543.P16323729799009610845
+
+noncomputable section
+
+/-- A215543: Number of standard Young tableaux of shape [3n,3].
+
+Offset 0, canonical program `A215543.P16323729799009610845`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A215543 (n : ℕ) : ℤ :=
+  A215543.P16323729799009610845.a n
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A215543.provenance : SequenceMachineLib.Provenance := .assumedProven
+
 /-! ## A215544.P7127297412094704471
 
 `ogf((14x+205x^2+25x^3+15x^4-3x^5)/(1-5x+10x^2-10x^3+5x^4-x^5))`
@@ -28780,32 +28808,4 @@ end
 
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
 def A224160.provenance : SequenceMachineLib.Provenance := .conjectured
-
-/-! ## A224168.P1359167854052877993
-
-`ogf((50+184x+149x^2+378x^3-327x^4+412x^5-228x^6+107x^7-22x^8+3x^9)/(1-10x+45x^2-120x^3+210x^4-252x^5+210x^6-120x^7+45x^8-10x^9+x^10))`
--/
-
-namespace A224168.P1359167854052877993
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [50, 184, 149, 378, -327, 412, -228, 107, -22, 3] [1, -10, 45, -120, 210, -252, 210, -120, 45, -10, 1] n
-
-end
-
-end A224168.P1359167854052877993
-
-noncomputable section
-
-/-- A224168: Number of n X 3 0..3 arrays with rows, diagonals and antidiagonals unimodal and columns nondecreasing.
-
-Offset 1, canonical program `A224168.P1359167854052877993`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
-def A224168 (n : ℕ) : ℤ :=
-  A224168.P1359167854052877993.a (n - 1)
-
-end
-
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
-def A224168.provenance : SequenceMachineLib.Provenance := .conjectured
 

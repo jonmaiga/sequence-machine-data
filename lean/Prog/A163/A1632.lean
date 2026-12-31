@@ -224,6 +224,10 @@ namespace A163200
 def P6606021646191358226.Spec : Prop :=
   ∀ n, P6606021646191358226.a n = A163200 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P6606021646191358226.correct : P6606021646191358226.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A163200] [A163200.P6606021646191358226.f1, A163200.P6606021646191358226.a, A163200.P186008296313802485.a] [A001519, A001519.P3024448327137573148.a]
+
 end A163200
 
 /-! ## A163200.P4492532229466098808
@@ -16178,7 +16182,7 @@ end A163296
 /-!
 # A163297: a(n) = sum of divisors of n plus length of the binary expansion of n.
 
-The programs for A163297, the canonical program `A163297.P16490807897846172653` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A163297 has offset 1).
+The programs for A163297, the canonical program `A163297.P16490807897846172653` is in `Seq.B001.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A163297 has offset 1).
 
 The definition of A163297 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -16187,7 +16191,7 @@ The definition of A163297 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A000203(n+1)+ceil(log(n+1)/log(2))`
 
-The canonical program, it is in `Seq.B001.C008`.
+The canonical program, it is in `Seq.B001.C007`.
 -/
 
 namespace A163297

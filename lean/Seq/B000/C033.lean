@@ -7,6 +7,34 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A192905.P16332483063725436395
+
+`3*a(n-1)+a(n-3)+a(n-4)` with `a(0)=0, a(1)=1, a(2)=3, a(3)=8`
+-/
+
+namespace A192905.P16332483063725436395
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [0, 1, 3, 8] fun n a =>
+  3 * a (n - 1) + a (n - 3) + a (n - 4)
+
+end
+
+end A192905.P16332483063725436395
+
+noncomputable section
+
+/-- A192905: Coefficient of x in the reduction by (x^2 -> x + 1) of the polynomial p(n,x) defined below at Comments.
+
+Offset 0, canonical program `A192905.P16332483063725436395`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A192905 (n : ℕ) : ℤ :=
+  (A192905.P16332483063725436395.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A192905.provenance : SequenceMachineLib.Provenance := .assumedProven
+
 /-! ## A192906.P12940654415230282139
 
 `3*a(n-1)+a(n-3)+a(n-4)` with `a(0)=1, a(1)=1, a(2)=2, a(3)=7`
@@ -29024,32 +29052,4 @@ end
 
 /-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `2*11^n+1` (program `A199750.P11300349495876433357`, by `A199750.P11300349495876433357.correct`). Lean does not check the parsing of the name. -/
 def A199750.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A199751.P2969219495547039276
-
-`11*a(n-1)-5` with `a(0)=2`
--/
-
-namespace A199751.P2969219495547039276
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [2] fun n a =>
-  11 * a (n - 1) - 5
-
-end
-
-end A199751.P2969219495547039276
-
-noncomputable section
-
-/-- A199751: a(n) = (3*11^n+1)/2.
-
-Offset 0, canonical program `A199751.P2969219495547039276`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(3*11^n+1)/2` (program `A199751.P9270732228656867339`, by `A199751.P9270732228656867339.correct`). Lean does not check the parsing of the name. -/
-def A199751 (n : ℕ) : ℤ :=
-  A199751.P2969219495547039276.a n
-
-end
-
-/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(3*11^n+1)/2` (program `A199751.P9270732228656867339`, by `A199751.P9270732228656867339.correct`). Lean does not check the parsing of the name. -/
-def A199751.provenance : SequenceMachineLib.Provenance := .verified
 

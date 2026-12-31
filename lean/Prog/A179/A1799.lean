@@ -7175,7 +7175,7 @@ end A179961.P11221916778981735368
 /-!
 # A179962: Number of permutations p of [2*n+4] such that |p(i)-p(i-1)| > n for i>1.
 
-The programs for A179962, the canonical program `A179962.P6950034659087760882` is in `Seq.B000.C030`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A179962 has offset 0).
+The programs for A179962, the canonical program `A179962.P6950034659087760882` is in `Seq.B000.C031`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A179962 has offset 0).
 
 The definition of A179962 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -7184,7 +7184,7 @@ The definition of A179962 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((24-78x+26x^2)/(1-7x+12x^2))`
 
-The canonical program, it is in `Seq.B000.C030`.
+The canonical program, it is in `Seq.B000.C031`.
 -/
 
 namespace A179962

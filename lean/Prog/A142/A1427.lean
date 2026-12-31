@@ -96,6 +96,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold
@@ -2882,6 +2883,10 @@ namespace A142717
 def P7707329532917501997.Spec : Prop :=
   ∀ n, P7707329532917501997.a n = A142717 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P7707329532917501997.correct : P7707329532917501997.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A142717] [A142717.P7707329532917501997.a, A142717.P413200054908063630.a] []
+
 end A142717
 
 /-! ## A142717.P5567051506150699512
@@ -2927,6 +2932,10 @@ namespace A142717
 /-- `(n+2)²-C(4, and(1, n))` -/
 def P10985127162844522888.Spec : Prop :=
   ∀ n, P10985127162844522888.a n = A142717 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P10985127162844522888.correct : P10985127162844522888.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A142717] [A142717.P10985127162844522888.a, A142717.P413200054908063630.a] []
 
 end A142717
 

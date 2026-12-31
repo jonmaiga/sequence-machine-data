@@ -7,6 +7,34 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A199751.P2969219495547039276
+
+`11*a(n-1)-5` with `a(0)=2`
+-/
+
+namespace A199751.P2969219495547039276
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [2] fun n a =>
+  11 * a (n - 1) - 5
+
+end
+
+end A199751.P2969219495547039276
+
+noncomputable section
+
+/-- A199751: a(n) = (3*11^n+1)/2.
+
+Offset 0, canonical program `A199751.P2969219495547039276`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(3*11^n+1)/2` (program `A199751.P9270732228656867339`, by `A199751.P9270732228656867339.correct`). Lean does not check the parsing of the name. -/
+def A199751 (n : ℕ) : ℤ :=
+  A199751.P2969219495547039276.a n
+
+end
+
+/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(3*11^n+1)/2` (program `A199751.P9270732228656867339`, by `A199751.P9270732228656867339.correct`). Lean does not check the parsing of the name. -/
+def A199751.provenance : SequenceMachineLib.Provenance := .verified
+
 /-! ## A199752.P7341861829474905545
 
 `3*11^n+1`
@@ -28588,32 +28616,4 @@ end
 
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A208902.provenance : SequenceMachineLib.Provenance := .assumedProven
-
-/-! ## A208910.P2702586283547808006
-
-`T(n-1,k)+2*T(n-1,k-1)-2*T(n-2,k-1)+2*T(row(n)-2, col(n)-2)` with `a(0)=1, a(1)=1, a(2)=3`
--/
-
-namespace A208910.P2702586283547808006
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1, 3] fun n a =>
-  SequenceMachineLib.triUp a n + 2 * SequenceMachineLib.triUpLeft a n - 2 * SequenceMachineLib.triUp2Left a n + 2 * SequenceMachineLib.triAt a ((SequenceMachineLib.triRow n : ℤ) - 2) ((SequenceMachineLib.triCol n : ℤ) - 2)
-
-end
-
-end A208910.P2702586283547808006
-
-noncomputable section
-
-/-- A208910: Triangle of coefficients of polynomials v(n,x) jointly generated with A208755; see the Formula section.
-
-Offset 1, canonical program `A208910.P2702586283547808006`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A208910 (n : ℕ) : ℤ :=
-  A208910.P2702586283547808006.a (n - 1)
-
-end
-
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A208910.provenance : SequenceMachineLib.Provenance := .assumedProven
 

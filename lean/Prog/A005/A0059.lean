@@ -116,6 +116,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
@@ -5314,6 +5315,10 @@ namespace A005917
 def P9598874550340257142.Spec : Prop :=
   ∀ n, P9598874550340257142.a n = A005917 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P9598874550340257142.correct : P9598874550340257142.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A005917] [A005917.P9598874550340257142.f1, A005917.P9598874550340257142.a, A005917.P593194106963301078.a] []
+
 end A005917
 
 /-! ## A005917.P7076373933673133255
@@ -5366,6 +5371,10 @@ namespace A005917
 def P2025958961074589562.Spec : Prop :=
   ∀ n, P2025958961074589562.a n = A005917 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P2025958961074589562.correct : P2025958961074589562.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A005917] [A005917.P2025958961074589562.f1, A005917.P2025958961074589562.a, A005917.P593194106963301078.a] []
+
 end A005917
 
 /-! ## A005917.P9366414775137912342
@@ -5392,6 +5401,10 @@ namespace A005917
 def P9366414775137912342.Spec : Prop :=
   ∀ n, P9366414775137912342.a n = A005917 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P9366414775137912342.correct : P9366414775137912342.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A005917] [A005917.P9366414775137912342.f1, A005917.P9366414775137912342.a, A005917.P593194106963301078.a] []
+
 end A005917
 
 /-! ## A005917.P269414300553550490
@@ -5417,6 +5430,10 @@ namespace A005917
 /-- `-Δ[xor(-1, n²²)]` -/
 def P269414300553550490.Spec : Prop :=
   ∀ n, P269414300553550490.a n = A005917 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P269414300553550490.correct : P269414300553550490.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A005917] [A005917.P269414300553550490.f1, A005917.P269414300553550490.a, A005917.P593194106963301078.a] []
 
 end A005917
 

@@ -7,6 +7,36 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A123163.P3773986711139881988
+
+`C((row(n)-col(n))², col(n)²)`
+
+The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+-/
+
+namespace A123163.P3773986711139881988
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Nat.choose (((SequenceMachineLib.triRow n : ℤ) - (SequenceMachineLib.triCol n : ℤ)) ^ 2).toNat (SequenceMachineLib.triCol n ^ 2)
+
+end
+
+end A123163.P3773986711139881988
+
+noncomputable section
+
+/-- A123163: Triangle T(n, k) = binomial((n-k)^2, k^2) read by rows.
+
+Offset 0, canonical program `A123163.P3773986711139881988`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `C((row(n)-col(n))², col(n)²)` (program `A123163.P3773986711139881988`, by `A123163.P3773986711139881988.correct`). Lean does not check the parsing of the name. -/
+def A123163 (n : ℕ) : ℤ :=
+  (A123163.P3773986711139881988.a n : ℤ)
+
+end
+
+/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `C((row(n)-col(n))², col(n)²)` (program `A123163.P3773986711139881988`, by `A123163.P3773986711139881988.correct`). Lean does not check the parsing of the name. -/
+def A123163.provenance : SequenceMachineLib.Provenance := .verified
+
 /-! ## A123166.P5531209655061925962
 
 `ogf((1-3x-x^2)/(1-5x+4x^2))`
@@ -29016,32 +29046,4 @@ end
 
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
 def A129765.provenance : SequenceMachineLib.Provenance := .conjectured
-
-/-! ## A129776.P7601342111782885716
-
-`ogf((1-6x+10x^2-7x^3+3x^4+5x^5)/(1-7x+15x^2-14x^3+8x^4+4x^5-3x^6))`
--/
-
-namespace A129776.P7601342111782885716
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, -6, 10, -7, 3, 5] [1, -7, 15, -14, 8, 4, -3] n
-
-end
-
-end A129776.P7601342111782885716
-
-noncomputable section
-
-/-- A129776: Number of maximally-clustered hexagon-avoiding permutations in S_n; the maximally-clustered hexagon-avoiding permutations are those that avoid 3421, 4312, 4321, 46718235, 46781235, 56718234, 56781234.
-
-Offset 0, canonical program `A129776.P7601342111782885716`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A129776 (n : ℕ) : ℤ :=
-  A129776.P7601342111782885716.a n
-
-end
-
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A129776.provenance : SequenceMachineLib.Provenance := .assumedProven
 

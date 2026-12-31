@@ -7,6 +7,37 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A143271.P7454982716110152083
+
+`(col(n)+1)*∏{e}[row(n)+1, #+1]`
+-/
+
+namespace A143271.P7454982716110152083
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.triRow n + 1
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  (SequenceMachineLib.triCol n + 1) * (∏ p ∈ Nat.primeFactors (f1 n), (Nat.factorization (f1 n) p + 1))
+
+end
+
+end A143271.P7454982716110152083
+
+noncomputable section
+
+/-- A143271: Triangle read by rows: A130209 * A000012 * A127648.
+
+Offset 1, canonical program `A143271.P7454982716110152083`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+def A143271 (n : ℕ) : ℤ :=
+  (A143271.P7454982716110152083.a (n - 1) : ℤ)
+
+end
+
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+def A143271.provenance : SequenceMachineLib.Provenance := .conjectured
+
 /-! ## A143335.P7667389515780326742
 
 `ogf((1-2x^3-x^4-2x^5-x^6-x^7-x^8+2x^9)/(1+x-x^3-x^4-x^5-x^6-x^7+x^9+x^10))`
@@ -28996,32 +29027,4 @@ end
 
 /-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `250*(n+1)+10` (program `A154379.P12497934838793252394`, by `A154379.P12497934838793252394.correct`). Lean does not check the parsing of the name. -/
 def A154379.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A154383.P7046147364191783312
-
-`4*a(n-2)` with `a(0)=1, a(1)=0, a(2)=4, a(3)=2`
--/
-
-namespace A154383.P7046147364191783312
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [1, 0, 4, 2] fun n a =>
-  4 * a (n - 2)
-
-end
-
-end A154383.P7046147364191783312
-
-noncomputable section
-
-/-- A154383: Powers of 4 at even indices, two times powers of 4 at odd indices.
-
-Offset 0, canonical program `A154383.P7046147364191783312`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A154383 (n : ℕ) : ℤ :=
-  (A154383.P7046147364191783312.a n : ℤ)
-
-end
-
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A154383.provenance : SequenceMachineLib.Provenance := .assumedProven
 

@@ -2464,34 +2464,6 @@ end
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 7255 terms. -/
 def A083174.provenance : SequenceMachineLib.Provenance := .conjectured
 
-/-! ## A083176.P12552362125242154043
-
-`A083175(n+1)/(n+1)`
--/
-
-namespace A083176.P12552362125242154043
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A083175 (n + 1) : ℚ) / (n + 1 : ℚ)
-
-end
-
-end A083176.P12552362125242154043
-
-noncomputable section
-
-/-- A083176: Arithmetic means of rows of A083173.
-
-Offset 1, canonical program `A083176.P12552362125242154043`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A083175, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A083176 (n : ℕ) : ℤ :=
-  SequenceMachineLib.roundAway (A083176.P12552362125242154043.a (n - 1))
-
-end
-
-/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A083175, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A083176.provenance : SequenceMachineLib.Provenance := .conditional
-
 /-! ## A083198.P17915299577347371668
 
 `A061419(n+5)-A002379(n+5)`
@@ -29491,4 +29463,34 @@ end
 
 /-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A100688.anchor (n : ℕ) : (A100688 (n + 1) : ℚ) = (A000040 (n + 1) : ℚ) * (3 : ℚ) ^ (A000040 (n + 1) : ℤ) - 1` in `Proof.A100.A100688`. -/
 def A100688.provenance : SequenceMachineLib.Provenance := .verified
+
+/-! ## A100689.P11979157989396738376
+
+`A000040(n+1)*4^A000040(n+1)-1`
+
+The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+-/
+
+namespace A100689.P11979157989396738376
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A000040 (n + 1) : ℚ) * (4 : ℚ) ^ (A000040 (n + 1) : ℤ) - 1
+
+end
+
+end A100689.P11979157989396738376
+
+noncomputable section
+
+/-- A100689: a(n) = prime(n) * 4^prime(n) - 1.
+
+Offset 1, canonical program `A100689.P11979157989396738376`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A100689.anchor (n : ℕ) : (A100689 (n + 1) : ℚ) = (A000040 (n + 1) : ℚ) * (4 : ℚ) ^ (A000040 (n + 1) : ℤ) - 1` in `Proof.A100.A100689`. -/
+def A100689 (n : ℕ) : ℤ :=
+  SequenceMachineLib.roundAway (A100689.P11979157989396738376.a (n - 1))
+
+end
+
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A100689.anchor (n : ℕ) : (A100689 (n + 1) : ℚ) = (A000040 (n + 1) : ℚ) * (4 : ℚ) ^ (A000040 (n + 1) : ℤ) - 1` in `Proof.A100.A100689`. -/
+def A100689.provenance : SequenceMachineLib.Provenance := .verified
 

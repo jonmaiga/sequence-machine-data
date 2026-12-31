@@ -7,6 +7,37 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A141373.P17021326443408811388
+
+`p?[or(4, 12*n)-9]`
+-/
+
+namespace A141373.P17021326443408811388
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (Nat.lor 4 (12 * n) : ℤ) - 9
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
+
+end
+
+end A141373.P17021326443408811388
+
+noncomputable section
+
+/-- A141373: Primes of the form 3*x^2+16*y^2. Also primes of the form 4*x^2+4*x*y-5*y^2 (as well as primes the form 4*x^2+12*x*y+3*y^2).
+
+Offset 1, canonical program `A141373.P17021326443408811388`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 9844 terms. -/
+def A141373 (n : ℕ) : ℤ :=
+  A141373.P17021326443408811388.a (n - 1)
+
+end
+
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 9844 terms. -/
+def A141373.provenance : SequenceMachineLib.Provenance := .conjectured
+
 /-! ## A141384.P1352131853803050141
 
 `8*a(n-1)-16*a(n-2)+10*a(n-3)-a(n-4)` with `a(0)=8, a(1)=8, a(2)=32, a(3)=158, a(4)=828`
@@ -30668,35 +30699,4 @@ end
 
 /-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(4*(row(n)+1)-3)*(4*(col(n)+1)-3)` (program `A143254.P2396680240871345187`, by `A143254.P2396680240871345187.correct`). Lean does not check the parsing of the name. -/
 def A143254.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A143271.P7454982716110152083
-
-`(col(n)+1)*∏{e}[row(n)+1, #+1]`
--/
-
-namespace A143271.P7454982716110152083
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.triRow n + 1
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (SequenceMachineLib.triCol n + 1) * (∏ p ∈ Nat.primeFactors (f1 n), (Nat.factorization (f1 n) p + 1))
-
-end
-
-end A143271.P7454982716110152083
-
-noncomputable section
-
-/-- A143271: Triangle read by rows: A130209 * A000012 * A127648.
-
-Offset 1, canonical program `A143271.P7454982716110152083`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
-def A143271 (n : ℕ) : ℤ :=
-  (A143271.P7454982716110152083.a (n - 1) : ℤ)
-
-end
-
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
-def A143271.provenance : SequenceMachineLib.Provenance := .conjectured
 

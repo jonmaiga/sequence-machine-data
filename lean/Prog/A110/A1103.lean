@@ -104,6 +104,8 @@ import Seq.Opaque.C021
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -3925,6 +3927,10 @@ namespace A110325
 def P6164692830945259228.Spec : Prop :=
   ∀ n, P6164692830945259228.a n = A110325 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P6164692830945259228.correct : P6164692830945259228.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A110325] [A110325.P6164692830945259228.a, A110325.P3270408014375031893.a] []
+
 end A110325
 
 /-! ## A110325.P2531943207456201372
@@ -4004,6 +4010,10 @@ namespace A110325
 def P9537376532597365257.Spec : Prop :=
   ∀ n, P9537376532597365257.a n = A110325 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P9537376532597365257.correct : P9537376532597365257.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A110325] [A110325.P9537376532597365257.a, A110325.P3270408014375031893.a] []
+
 end A110325
 
 /-! ## A110325.P7787257523335340717
@@ -4026,6 +4036,10 @@ namespace A110325
 /-- `-xor(-1, -C(2*n, 2))` -/
 def P7787257523335340717.Spec : Prop :=
   ∀ n, P7787257523335340717.a n = A110325 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P7787257523335340717.correct : P7787257523335340717.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A110325] [A110325.P7787257523335340717.a, A110325.P3270408014375031893.a] []
 
 end A110325
 
@@ -9938,6 +9952,10 @@ namespace A110369
 /-- `∑[-xor(10^n, -1)]` -/
 def P12548644265720504066.Spec : Prop :=
   ∀ n, P12548644265720504066.a n = A110369 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P12548644265720504066.correct : P12548644265720504066.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A110369] [A110369.P12548644265720504066.f1, A110369.P12548644265720504066.a, A110369.P11489022571591877640.a] []
 
 end A110369
 

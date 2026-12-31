@@ -47,7 +47,6 @@ import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C012
 import Seq.B001.C014
-import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -5227,7 +5226,7 @@ end A387596
 /-!
 # A387597: Triangle read by rows: T(n,k) = Sum_{j=0..2k} (-1)^j * binomial(2k,j) * (k-j)^(2n).
 
-The programs for A387597, the canonical program `A387597.P18281802524161236142` is in `Seq.B001.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A387597 has offset 0).
+The programs for A387597, the canonical program `A387597.P18281802524161236142` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A387597 has offset 0).
 
 The definition of A387597 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -5236,7 +5235,7 @@ The definition of A387597 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(2*col(n))!*A269945(C(row(n)+1, 2)+col(n))`
 
-The canonical program, it is in `Seq.B001.C015`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A387597

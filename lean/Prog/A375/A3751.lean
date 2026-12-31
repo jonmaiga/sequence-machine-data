@@ -4046,7 +4046,7 @@ end A375162.P8527800358830417124
 /-!
 # A375163: Expansion of 1/((1 + x)^7 - 2*x^7).
 
-The programs for A375163, the canonical program `A375163.P15569553421236479719` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A375163 has offset 0).
+The programs for A375163, the canonical program `A375163.P15569553421236479719` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A375163 has offset 0).
 
 The definition of A375163 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ogf(1/(1+7x+21x^2+35x^3+35x^4+21x^5+7x^6-x^7))` (program `A375163.P15569553421236479719`, by `A375163.P15569553421236479719.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -4055,7 +4055,7 @@ The definition of A375163 is `verified`: the Lean definition is proven equivalen
 
 `ogf(1/(1+7x+21x^2+35x^3+35x^4+21x^5+7x^6-x^7))`
 
-The canonical program, it is in `Seq.B000.C050`.
+The canonical program, it is in `Seq.B000.C051`.
 -/
 
 namespace A375163

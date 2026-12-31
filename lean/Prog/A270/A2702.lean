@@ -98,6 +98,8 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C023
+import Tactics.Generated.bitwise_constants
+import Tactics.Generated.bitwise_constants_window_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_norm_num
@@ -2981,6 +2983,10 @@ namespace A270222
 /-- `Δ[(or(1, -2^n)+1)²+n]` -/
 def P11088521420765613037.Spec : Prop :=
   ∀ n, P11088521420765613037.a n = A270222 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P11088521420765613037.correct : P11088521420765613037.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A270222] [A270222.P11088521420765613037.f1, A270222.P11088521420765613037.a, A270222.P3717044423071578080.f1, A270222.P3717044423071578080.a] []
 
 end A270222
 
@@ -9801,6 +9807,10 @@ namespace A270296
 /-- `10+10*or(1, 3*n)` -/
 def P14126828289183374161.Spec : Prop :=
   ∀ n, (P14126828289183374161.a n : ℤ) = A270296 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P14126828289183374161.correct : P14126828289183374161.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A270296] [A270296.P14126828289183374161.a, A270296.P17548243857982245723.a] [A001651, A001651.P13723075172717705446.a]
 
 end A270296
 

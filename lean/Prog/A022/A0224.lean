@@ -95,6 +95,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -1878,6 +1879,10 @@ namespace A022403
 def P10171853411447134743.Spec : Prop :=
   ∀ n, P10171853411447134743.a n = A022403 n
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P10171853411447134743.correct : P10171853411447134743.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A022403] [A022403.P10171853411447134743.a, A022403.P9976567656786197575.a] []
+
 end A022403
 
 /-! ## A022403.P6133668973456805862
@@ -3002,6 +3007,10 @@ namespace A022407
 def P18074951694750855286.Spec : Prop :=
   ∀ n, P18074951694750855286.a n = A022407 n
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P18074951694750855286.correct : P18074951694750855286.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A022407] [A022407.P18074951694750855286.a, A022407.P866170686072896612.a] []
+
 end A022407
 
 /-! ## A022407.P14195486539482021279
@@ -3541,6 +3550,10 @@ namespace A022408
 def P12651704365805350085.Spec : Prop :=
   ∀ n, P12651704365805350085.a n = A022408 n
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P12651704365805350085.correct : P12651704365805350085.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A022408] [A022408.P12651704365805350085.a, A022408.P18395182556693668952.a] []
+
 end A022408
 
 /-! ## A022408.P8749285483676230464
@@ -4078,6 +4091,10 @@ namespace A022409
 /-- `a(n-1)-xor(-1, a(n-2))` -/
 def P16653938781216651425.Spec : Prop :=
   ∀ n, P16653938781216651425.a n = A022409 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P16653938781216651425.correct : P16653938781216651425.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A022409] [A022409.P16653938781216651425.a, A022409.P5224055492790679979.a] []
 
 end A022409
 

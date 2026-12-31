@@ -276,7 +276,7 @@ end A172500
 /-!
 # A172501: a(n) = binomial(n+8,8)*6^n.
 
-The programs for A172501, the canonical program `A172501.P6615484569348506602` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A172501 has offset 0).
+The programs for A172501, the canonical program `A172501.P6615484569348506602` is in `Seq.B000.C030`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A172501 has offset 0).
 
 The definition of A172501 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `C(n+8, 8)*6^n` (program `A172501.P6615484569348506602`, by `A172501.P6615484569348506602.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -312,7 +312,7 @@ end A172501
 
 `C(n+8, 8)*6^n`
 
-The canonical program, it is in `Seq.B000.C029`.
+The canonical program, it is in `Seq.B000.C030`.
 -/
 
 namespace A172501

@@ -105,6 +105,8 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -4977,6 +4979,10 @@ namespace A301647
 def P8264189594244069600.Spec : Prop :=
   ∀ n, P8264189594244069600.a n = A301647 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P8264189594244069600.correct : P8264189594244069600.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A301647] [A301647.P8264189594244069600.a, A301647.P13721159424983545998.a] []
+
 end A301647
 
 /-! ## A301647.P9793536633206206603
@@ -5022,6 +5028,10 @@ namespace A301647
 /-- `(n+1)^3-sqrt(and(1, n+1))` -/
 def P14346275213130741738.Spec : Prop :=
   ∀ n, P14346275213130741738.a n = (A301647 (n + 1) : ℝ)
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P14346275213130741738.correct : P14346275213130741738.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A301647] [A301647.P14346275213130741738.a, A301647.P13721159424983545998.a] []
 
 end A301647
 

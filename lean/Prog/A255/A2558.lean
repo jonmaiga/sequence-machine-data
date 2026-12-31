@@ -101,6 +101,8 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Tactics.Generated.bitwise_constants
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -3234,6 +3236,10 @@ namespace A255840
 /-- `and(1, n)²+(n-1)*2*n` -/
 def P6925791471898392807.Spec : Prop :=
   ∀ n, P6925791471898392807.a n = A255840 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P6925791471898392807.correct : P6925791471898392807.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A255840] [A255840.P6925791471898392807.a, A255840.P2570140526271724415.a] []
 
 end A255840
 
@@ -9085,6 +9091,10 @@ namespace A255877
 def P9250699678199800803.Spec : Prop :=
   ∀ n, P9250699678199800803.a n = A255877 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P9250699678199800803.correct : P9250699678199800803.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A255877] [A255877.P9250699678199800803.a, A255877.P4619512482949105729.a] []
+
 end A255877
 
 /-! ## A255877.P3227394061323423353
@@ -9111,6 +9121,10 @@ namespace A255877
 def P3227394061323423353.Spec : Prop :=
   ∀ n, P3227394061323423353.a n = A255877 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P3227394061323423353.correct : P3227394061323423353.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A255877] [A255877.P3227394061323423353.f1, A255877.P3227394061323423353.a, A255877.P4619512482949105729.a] []
+
 end A255877
 
 /-! ## A255877.P7000351049907450467
@@ -9133,6 +9147,10 @@ namespace A255877
 /-- `or(1, 2*n+(2*n)^3-1)` -/
 def P7000351049907450467.Spec : Prop :=
   ∀ n, P7000351049907450467.a n = A255877 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P7000351049907450467.correct : P7000351049907450467.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A255877] [A255877.P7000351049907450467.a, A255877.P4619512482949105729.a] []
 
 end A255877
 

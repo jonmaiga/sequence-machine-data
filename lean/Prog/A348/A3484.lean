@@ -108,6 +108,8 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.window7_closers_references
 import Tactics.common_recurrence
@@ -5786,6 +5788,10 @@ namespace A348471
 def P4564103364832122267.Spec : Prop :=
   ∀ n, P4564103364832122267.a n = (A348471 (n + 1) : ℚ)
 
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P4564103364832122267.correct : P4564103364832122267.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A348471] [A348471.P4564103364832122267.a, A348471.P4748451350327565976.f1, A348471.P4748451350327565976.f2, A348471.P4748451350327565976.a] [A319802, A319802.P14391175377016966646.a, A347950, A347950.P18371532176146364720.f1, A347950.P18371532176146364720.a, A100345, A100345.P12526129573146748191.a]
+
 end A348471
 
 /-! ## A348471.P15624620388627659226
@@ -6687,6 +6693,10 @@ namespace A348484
 def P606281768307720949.Spec : Prop :=
   ∀ n, P606281768307720949.a n = A348484 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P606281768307720949.correct : P606281768307720949.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A348484] [A348484.P606281768307720949.f1, A348484.P606281768307720949.a, A348484.P3059255139491393033.f1, A348484.P3059255139491393033.a] []
+
 end A348484
 
 /-! ## A348484.P6039626642563987935
@@ -6713,6 +6723,10 @@ namespace A348484
 def P6039626642563987935.Spec : Prop :=
   ∀ n, P6039626642563987935.a n = A348484 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P6039626642563987935.correct : P6039626642563987935.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A348484] [A348484.P6039626642563987935.f1, A348484.P6039626642563987935.a, A348484.P3059255139491393033.f1, A348484.P3059255139491393033.a] []
+
 end A348484
 
 /-! ## A348484.P5633031427732978996
@@ -6738,6 +6752,10 @@ namespace A348484
 /-- `∑[and(3, n+2)-1+n]` -/
 def P5633031427732978996.Spec : Prop :=
   ∀ n, P5633031427732978996.a n = A348484 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P5633031427732978996.correct : P5633031427732978996.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A348484] [A348484.P5633031427732978996.f1, A348484.P5633031427732978996.a, A348484.P3059255139491393033.f1, A348484.P3059255139491393033.a] []
 
 end A348484
 

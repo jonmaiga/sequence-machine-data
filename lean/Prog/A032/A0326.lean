@@ -86,6 +86,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C024
+import Tactics.Generated.bitwise_constants_references
 import Tactics.recursion_induction_references
 import Tactics.unfold_references
 
@@ -2515,6 +2516,10 @@ namespace A032616
 /-- `xor(1, xor(1, floor(n*n/π)))` -/
 def P6527655517085052956.Spec : Prop :=
   ∀ n, P6527655517085052956.a n = A032616 n
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P6527655517085052956.correct : P6527655517085052956.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A032616] [A032616.P6527655517085052956.a, A032616.P17004683288078199390.a] [A032615, A032615.P7004375319683963035.a]
 
 end A032616
 

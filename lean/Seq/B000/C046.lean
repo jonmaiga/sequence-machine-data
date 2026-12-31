@@ -7,6 +7,39 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A308755.P16397638420572035234
+
+`∑{d}[n+1, #^(#-2)]`
+
+The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+-/
+
+namespace A308755.P16397638420572035234
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  ∑ d ∈ Nat.divisors (f1 n), (d : ℚ) ^ ((d : ℤ) - 2 : ℤ)
+
+end
+
+end A308755.P16397638420572035234
+
+noncomputable section
+
+/-- A308755: a(n) = Sum_{d|n} d^(d-2).
+
+Offset 1, canonical program `A308755.P16397638420572035234`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A308755 (n : ℕ) : ℤ :=
+  SequenceMachineLib.roundAway (A308755.P16397638420572035234.a (n - 1))
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A308755.provenance : SequenceMachineLib.Provenance := .assumedProven
+
 /-! ## A308756.P15724671176677828893
 
 `∑{d}[n+1, #^(2*(#-2))]`
@@ -29187,32 +29220,4 @@ end
 
 /-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `a(n-1)-(n-2)*a(n-2)` (program `A328141.P9358867042792165201`, by `A328141.P9358867042792165201.correct`). Lean does not check the parsing of the name. -/
 def A328141.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A328148.P17271899571613122232
-
-`(n+1)^6*((n+1)*((n+1)*((n+1)*(n+6)+10)-30)+15)`
--/
-
-namespace A328148.P17271899571613122232
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((n + 1) ^ 6 : ℤ) * ((n + 1 : ℤ) * (((n + 1) * ((n + 1) * (n + 6) + 10) : ℤ) - 30) + 15)
-
-end
-
-end A328148.P17271899571613122232
-
-noncomputable section
-
-/-- A328148: The number of conics tangent to five non-singular curves of degree n in general position, in a projective plane defined over an algebraically closed field of characteristic zero.
-
-Offset 1, canonical program `A328148.P17271899571613122232`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A328148 (n : ℕ) : ℤ :=
-  A328148.P17271899571613122232.a (n - 1)
-
-end
-
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A328148.provenance : SequenceMachineLib.Provenance := .assumedProven
 

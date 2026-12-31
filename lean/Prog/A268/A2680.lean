@@ -20,6 +20,7 @@ import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C022
 import Seq.B000.C023
+import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C029
@@ -92,6 +93,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_ring
@@ -4028,6 +4030,10 @@ namespace A268044
 /-- `or(1, 3+5*n)` -/
 def P10564167243216905463.Spec : Prop :=
   ∀ n, (P10564167243216905463.a n : ℤ) = A268044 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P10564167243216905463.correct : P10564167243216905463.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A268044] [A268044.P10564167243216905463.a, A268044.P220033184078637914.a] []
 
 end A268044
 

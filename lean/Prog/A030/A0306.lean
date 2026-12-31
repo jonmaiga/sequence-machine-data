@@ -102,6 +102,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
@@ -7784,6 +7785,10 @@ namespace A030653
 /-- `(1-xor(n, -1))^3-4` -/
 def P12749753251980620976.Spec : Prop :=
   ∀ n, P12749753251980620976.a n = A030653 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P12749753251980620976.correct : P12749753251980620976.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A030653] [A030653.P12749753251980620976.a, A030653.P17752569690597270032.a] []
 
 end A030653
 

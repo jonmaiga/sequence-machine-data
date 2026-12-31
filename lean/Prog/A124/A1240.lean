@@ -98,6 +98,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -7489,6 +7490,10 @@ namespace A124090
 /-- `xor(-1, -C(n+7, 7))` -/
 def P77503174912122951.Spec : Prop :=
   ∀ n, P77503174912122951.a n = A124090 (n + 7)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P77503174912122951.correct : P77503174912122951.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A124090] [A124090.P77503174912122951.a, A124090.P5259538866810562984.a] []
 
 end A124090
 

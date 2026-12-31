@@ -4012,7 +4012,7 @@ end A224167.P3795736900462267899
 /-!
 # A224168: Number of n X 3 0..3 arrays with rows, diagonals and antidiagonals unimodal and columns nondecreasing.
 
-The programs for A224168, the canonical program `A224168.P1359167854052877993` is in `Seq.B000.C036`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A224168 has offset 1).
+The programs for A224168, the canonical program `A224168.P1359167854052877993` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A224168 has offset 1).
 
 The definition of A224168 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -4021,7 +4021,7 @@ The definition of A224168 is `conjectured`: the Lean definition is a formula tha
 
 `ogf((50+184x+149x^2+378x^3-327x^4+412x^5-228x^6+107x^7-22x^8+3x^9)/(1-10x+45x^2-120x^3+210x^4-252x^5+210x^6-120x^7+45x^8-10x^9+x^10))`
 
-The canonical program, it is in `Seq.B000.C036`.
+The canonical program, it is in `Seq.B000.C037`.
 -/
 
 namespace A224168

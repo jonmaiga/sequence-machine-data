@@ -114,6 +114,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -6006,6 +6007,10 @@ namespace A059029
 def P12429133857021269387.Spec : Prop :=
   ∀ n, (P12429133857021269387.a n : ℤ) = A059029 n
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P12429133857021269387.correct : P12429133857021269387.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A059029] [A059029.P12429133857021269387.a, A059029.P11031877132677094034.a] []
+
 end A059029
 
 /-! ## A059029.P8240336819962336954
@@ -6080,6 +6085,10 @@ namespace A059029
 /-- `xor(1, a(n-2)+3)` -/
 def P8169520878138438903.Spec : Prop :=
   ∀ n, (P8169520878138438903.a n : ℤ) = A059029 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P8169520878138438903.correct : P8169520878138438903.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A059029] [A059029.P8169520878138438903.a, A059029.P11031877132677094034.a] []
 
 end A059029
 
@@ -6252,6 +6261,10 @@ namespace A059029
 def P1864662320690754611.Spec : Prop :=
   ∀ n, P1864662320690754611.a n = A059029 n
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P1864662320690754611.correct : P1864662320690754611.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A059029] [A059029.P1864662320690754611.a, A059029.P11031877132677094034.a] []
+
 end A059029
 
 /-! ## A059029.P16348471597532745509
@@ -6297,6 +6310,10 @@ namespace A059029
 /-- `(n+2)^and(1, n)+n-1` -/
 def P6463401931743221169.Spec : Prop :=
   ∀ n, P6463401931743221169.a n = A059029 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P6463401931743221169.correct : P6463401931743221169.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A059029] [A059029.P6463401931743221169.a, A059029.P11031877132677094034.a] []
 
 end A059029
 

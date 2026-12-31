@@ -118,6 +118,8 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
+import Tactics.Generated.bitwise_constants_window_references
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -7668,6 +7670,10 @@ namespace A005056
 def P10102344362943249588.Spec : Prop :=
   ∀ n, P10102344362943249588.a n = A005056 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P10102344362943249588.correct : P10102344362943249588.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A005056] [A005056.P10102344362943249588.a, A005056.P15191753107222166333.a] []
+
 end A005056
 
 /-! ## A005056.P14101650280001649688
@@ -8664,6 +8670,10 @@ namespace A005058
 /-- `xor(1, A155610(n))` -/
 def P8252237257265869532.Spec : Prop :=
   ∀ n, P8252237257265869532.a n = A005058 n
+
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P8252237257265869532.correct : P8252237257265869532.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A005058] [A005058.P8252237257265869532.a, A005058.P12301898712341759211.a] [A155610, A155610.P9765612093744409874.a]
 
 end A005058
 
@@ -21606,6 +21616,10 @@ namespace A005095
 def P8087616136604611597.Spec : Prop :=
   ∀ n, P8087616136604611597.a n = A005095 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P8087616136604611597.correct : P8087616136604611597.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A005095] [A005095.P8087616136604611597.a, A005095.P54069348865504450.a] []
+
 end A005095
 
 /-! ## A005095.P16026124333693523568
@@ -21931,6 +21945,10 @@ namespace A005096
 /-- `xor(n, -1)+n!+1` -/
 def P540802133110430015.Spec : Prop :=
   ∀ n, P540802133110430015.a n = A005096 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P540802133110430015.correct : P540802133110430015.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A005096] [A005096.P540802133110430015.a, A005096.P5233922688840463728.a] []
 
 end A005096
 

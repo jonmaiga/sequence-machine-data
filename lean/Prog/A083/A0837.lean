@@ -108,6 +108,9 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
+import Tactics.Generated.bitwise_constants_references
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -470,6 +473,10 @@ namespace A083705
 /-- `-xor(9*2^n, -1)` -/
 def P11657211654416955671.Spec : Prop :=
   ∀ n, P11657211654416955671.a n = A083705 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P11657211654416955671.correct : P11657211654416955671.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A083705] [A083705.P11657211654416955671.a, A083705.P9593566167320411800.a] []
 
 end A083705
 
@@ -2301,6 +2308,10 @@ namespace A083713
 def P1446266673135263196.Spec : Prop :=
   ∀ n, (P1446266673135263196.a n : ℤ) = A083713 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P1446266673135263196.correct : P1446266673135263196.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A083713] [A083713.P1446266673135263196.a, A083713.P456893015698176146.a] []
+
 end A083713
 
 /-! ## A083713.P18190112287199970962
@@ -2323,6 +2334,10 @@ namespace A083713
 /-- `xor(3, 8*a(n-1))` -/
 def P18190112287199970962.Spec : Prop :=
   ∀ n, (P18190112287199970962.a n : ℤ) = A083713 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P18190112287199970962.correct : P18190112287199970962.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A083713] [A083713.P18190112287199970962.a, A083713.P456893015698176146.a] []
 
 end A083713
 
@@ -15203,6 +15218,10 @@ namespace A083793
 /-- `-xor(A052213(-xor(n, -1)), -1)` -/
 def P6332094478808651011.Spec : Prop :=
   ∀ n, P6332094478808651011.a n = A083793 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P6332094478808651011.correct : P6332094478808651011.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A083793] [A083793.P6332094478808651011.a, A083793.P14510621143350240951.a] [A052213, A052213.P7998642975196925189.f1, A052213.P7998642975196925189.f2, A052213.P7998642975196925189.a, A005237, A005237.P990567420915201369.a, A276553, A276553.P10579405636336948345.f1, A276553.P10579405636336948345.f2, A276553.P10579405636336948345.a, A083795, A083795.P15192930858831022182.f1, A083795.P15192930858831022182.f2, A083795.P15192930858831022182.a, A146564, A146564.P5455940889942169782.a, A000005, A000005.P16091521709108585461.a, A046079, A046079.P15449202977402527081.f1, A046079.P15449202977402527081.a]
 
 end A083793
 

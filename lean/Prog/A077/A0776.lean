@@ -102,6 +102,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.floor_residues
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged_references
@@ -772,6 +773,10 @@ namespace A077606
 /-- `Δ[or(floor(sqrt(2*n)), -2)]` -/
 def P1943236483716611216.Spec : Prop :=
   ∀ n, P1943236483716611216.a n = A077606 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P1943236483716611216.correct : P1943236483716611216.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A077606] [A077606.P1943236483716611216.f1, A077606.P1943236483716611216.a, A077606.P5269313461726877093.f1, A077606.P5269313461726877093.a] []
 
 end A077606
 

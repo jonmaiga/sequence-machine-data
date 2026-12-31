@@ -86,6 +86,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -3387,6 +3388,10 @@ namespace A287057
 def P4567450719997003585.Spec : Prop :=
   ∀ n, P4567450719997003585.a n = A287057 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P4567450719997003585.correct : P4567450719997003585.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A287057] [A287057.P4567450719997003585.f1, A287057.P4567450719997003585.a, A287057.P14987608874529752472.a] []
+
 end A287057
 
 /-! ## A287057.P11268256922615969547
@@ -3439,6 +3444,10 @@ namespace A287057
 /-- `or(1, n)+2*(n+1)²` -/
 def P15237084589616660862.Spec : Prop :=
   ∀ n, (P15237084589616660862.a n : ℤ) = A287057 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P15237084589616660862.correct : P15237084589616660862.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A287057] [A287057.P15237084589616660862.a, A287057.P14987608874529752472.a] []
 
 end A287057
 
@@ -3551,6 +3560,10 @@ namespace A287057
 def P6539291239635034896.Spec : Prop :=
   ∀ n, (P6539291239635034896.a n : ℤ) = A287057 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P6539291239635034896.correct : P6539291239635034896.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A287057] [A287057.P6539291239635034896.a, A287057.P14987608874529752472.a] []
+
 end A287057
 
 /-! ## A287057.P14871551942223377637
@@ -3629,6 +3642,10 @@ namespace A287057
 /-- `and(1, n+1)+(n+2)*Δ[n²]` -/
 def P14516998945649167213.Spec : Prop :=
   ∀ n, P14516998945649167213.a n = A287057 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P14516998945649167213.correct : P14516998945649167213.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A287057] [A287057.P14516998945649167213.f1, A287057.P14516998945649167213.a, A287057.P14987608874529752472.a] []
 
 end A287057
 

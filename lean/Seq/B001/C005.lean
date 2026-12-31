@@ -55,36 +55,6 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
-/-! ## A100689.P11979157989396738376
-
-`A000040(n+1)*4^A000040(n+1)-1`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A100689.P11979157989396738376
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A000040 (n + 1) : ℚ) * (4 : ℚ) ^ (A000040 (n + 1) : ℤ) - 1
-
-end
-
-end A100689.P11979157989396738376
-
-noncomputable section
-
-/-- A100689: a(n) = prime(n) * 4^prime(n) - 1.
-
-Offset 1, canonical program `A100689.P11979157989396738376`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A100689.anchor (n : ℕ) : (A100689 (n + 1) : ℚ) = (A000040 (n + 1) : ℚ) * (4 : ℚ) ^ (A000040 (n + 1) : ℤ) - 1` in `Proof.A100.A100689`. -/
-def A100689 (n : ℕ) : ℤ :=
-  SequenceMachineLib.roundAway (A100689.P11979157989396738376.a (n - 1))
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A100689.anchor (n : ℕ) : (A100689 (n + 1) : ℚ) = (A000040 (n + 1) : ℚ) * (4 : ℚ) ^ (A000040 (n + 1) : ℤ) - 1` in `Proof.A100.A100689`. -/
-def A100689.provenance : SequenceMachineLib.Provenance := .verified
-
 /-! ## A100690.P16361137644823079850
 
 `A064751(A000040(n+1))`
@@ -29570,4 +29540,34 @@ end
 
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A121290.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A121292.P11684611243156005255
+
+`A000110(3*n+1)`
+
+The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+-/
+
+namespace A121292.P11684611243156005255
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000110 (3 * n + 1)
+
+end
+
+end A121292.P11684611243156005255
+
+noncomputable section
+
+/-- A121292: a(n) = Bell(3*n+1).
+
+Offset 0, canonical program `A121292.P11684611243156005255`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A000110(3*n+1)` (program `A121292.P11684611243156005255`, by `A121292.P11684611243156005255.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. -/
+def A121292 (n : ℕ) : ℤ :=
+  A121292.P11684611243156005255.a n
+
+end
+
+/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A000110(3*n+1)` (program `A121292.P11684611243156005255`, by `A121292.P11684611243156005255.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. -/
+def A121292.provenance : SequenceMachineLib.Provenance := .verified
 

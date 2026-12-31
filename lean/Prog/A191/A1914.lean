@@ -110,6 +110,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window_references
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -6062,6 +6063,10 @@ namespace A191466
 /-- `xor(1, A155642(n))` -/
 def P7006574179157125763.Spec : Prop :=
   ∀ n, P7006574179157125763.a n = A191466 n
+
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P7006574179157125763.correct : P7006574179157125763.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A191466] [A191466.P7006574179157125763.a, A191466.P15497266519023705501.a] [A155642, A155642.P13388363139029635438.a]
 
 end A191466
 

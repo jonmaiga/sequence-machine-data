@@ -91,6 +91,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.generating_function
@@ -1759,6 +1760,10 @@ namespace A225126
 def P16758212332294878690.Spec : Prop :=
   ∀ n, P16758212332294878690.a n = A225126 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P16758212332294878690.correct : P16758212332294878690.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A225126] [A225126.P16758212332294878690.f1, A225126.P16758212332294878690.a, A225126.P2075000236211171073.a] []
+
 end A225126
 
 /-! ## A225126.P15046287241362971542
@@ -1781,6 +1786,10 @@ namespace A225126
 /-- `or(1, n)-a(n-1)+n` -/
 def P15046287241362971542.Spec : Prop :=
   ∀ n, P15046287241362971542.a n = A225126 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P15046287241362971542.correct : P15046287241362971542.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A225126] [A225126.P15046287241362971542.a, A225126.P2075000236211171073.a] []
 
 end A225126
 

@@ -103,6 +103,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers_references
@@ -1877,6 +1878,10 @@ namespace A321220
 def P6873367164745299815.Spec : Prop :=
   ∀ n, (P6873367164745299815.a n : ℤ) = A321220 n
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P6873367164745299815.correct : P6873367164745299815.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A321220] [A321220.P6873367164745299815.a, A321220.P7954500693836882055.a] []
+
 end A321220
 
 /-! ## A321220.P11516912376096395281
@@ -1922,6 +1927,10 @@ namespace A321220
 /-- `xor(1, a(n-2)+3)` -/
 def P4467027055169934172.Spec : Prop :=
   ∀ n, (P4467027055169934172.a n : ℤ) = A321220 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P4467027055169934172.correct : P4467027055169934172.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A321220] [A321220.P4467027055169934172.a, A321220.P7954500693836882055.a] []
 
 end A321220
 
@@ -1992,6 +2001,10 @@ namespace A321220
 def P312021062066631053.Spec : Prop :=
   ∀ n, P312021062066631053.a n = A321220 n
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P312021062066631053.correct : P312021062066631053.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A321220] [A321220.P312021062066631053.a, A321220.P7954500693836882055.a] []
+
 end A321220
 
 /-! ## A321220.P11218707571685323763
@@ -2014,6 +2027,10 @@ namespace A321220
 /-- `(n-1)*and(1, n)+2+n` -/
 def P11218707571685323763.Spec : Prop :=
   ∀ n, P11218707571685323763.a n = A321220 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P11218707571685323763.correct : P11218707571685323763.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A321220] [A321220.P11218707571685323763.a, A321220.P7954500693836882055.a] []
 
 end A321220
 

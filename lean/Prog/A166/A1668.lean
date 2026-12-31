@@ -89,6 +89,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -1142,6 +1143,10 @@ namespace A166808
 /-- `Δ[xor(2*n, -2)+C(n+6, 6)]` -/
 def P8808966757440518568.Spec : Prop :=
   ∀ n, P8808966757440518568.a n = A166808 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P8808966757440518568.correct : P8808966757440518568.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A166808] [A166808.P8808966757440518568.f1, A166808.P8808966757440518568.a, A166808.P9614524992927031431.a] []
 
 end A166808
 

@@ -100,6 +100,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.window7_closers_references
 import Tactics.common_recurrence
@@ -2303,6 +2304,10 @@ namespace A108413
 /-- `ogf((1+x+5x^2+2x^3)/(1+4x^2+x^4))` -/
 def P12643363239364244078.Spec : Prop :=
   ∀ n, P12643363239364244078.a n = A108413 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P12643363239364244078.correct : P12643363239364244078.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A108413] [A108413.P12643363239364244078.a, A108413.P5960869483060626997.a] []
 
 end A108413
 

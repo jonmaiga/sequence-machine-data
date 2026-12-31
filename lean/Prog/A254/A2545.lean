@@ -94,6 +94,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.common_recurrence
@@ -2264,6 +2265,10 @@ namespace A254527
 def P5674150372453413382.Spec : Prop :=
   ∀ n, (P5674150372453413382.a n : ℤ) = A254527 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P5674150372453413382.correct : P5674150372453413382.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A254527] [A254527.P5674150372453413382.a, A254527.P11343879924009743325.a] []
+
 end A254527
 
 /-! ## A254527.P10005334980911590914
@@ -2286,6 +2291,10 @@ namespace A254527
 /-- `xor(2, (n+1)*(8*n+4))` -/
 def P10005334980911590914.Spec : Prop :=
   ∀ n, (P10005334980911590914.a n : ℤ) = A254527 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P10005334980911590914.correct : P10005334980911590914.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A254527] [A254527.P10005334980911590914.a, A254527.P11343879924009743325.a] []
 
 end A254527
 

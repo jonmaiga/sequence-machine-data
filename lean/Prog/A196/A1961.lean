@@ -87,6 +87,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.keepers_merged_references
 import Tactics.unfold_references
 
@@ -4801,6 +4802,10 @@ namespace A196199
 /-- `(A255175(n)-A339265(n))*A339265(n)` -/
 def P87231940258415972.Spec : Prop :=
   ∀ n, P87231940258415972.a n = A196199 n
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P87231940258415972.correct : P87231940258415972.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A196199] [A196199.P87231940258415972.a, A196199.P3919230471390252242.a] [A255175, A255175.P5498492901961726310.a, A339265, A339265.P9331210432347120952.a]
 
 end A196199
 

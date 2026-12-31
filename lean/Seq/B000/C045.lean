@@ -7,6 +7,34 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A297591.P2715894768592421558
+
+`ogf((1+3x+3x^2+2x^3-16x^4-4x^6-4x^7-x^8)/(1-x-6x^2-10x^3-3x^4+13x^5-3x^6+3x^7+4x^8+x^9))`
+-/
+
+namespace A297591.P2715894768592421558
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 3, 3, 2, -16, 0, -4, -4, -1] [1, -1, -6, -10, -3, 13, -3, 3, 4, 1] n
+
+end
+
+end A297591.P2715894768592421558
+
+noncomputable section
+
+/-- A297591: Number of n X 4 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 1 or 5 neighboring 1s.
+
+Offset 0, canonical program `A297591.P2715894768592421558`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 184 terms. -/
+def A297591 (n : ℕ) : ℤ :=
+  A297591.P2715894768592421558.a n
+
+end
+
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 184 terms. -/
+def A297591.provenance : SequenceMachineLib.Provenance := .conjectured
+
 /-! ## A297596.P15619187806610532691
 
 `ogf((1+8x+15x^2+7x^3-8x^4-14x^5-6x^6)/(1-x-x^2-8x^3-7x^4+8x^6+6x^7))`
@@ -29022,37 +29050,4 @@ end
 
 /-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A308753.anchor (n : ℕ) : (A308753 (n + 1) : ℚ) = ∑ d ∈ Nat.divisors ((n + 1)), (d : ℚ) ^ (2 * ((d : ℤ) - 1) : ℤ)` in `Proof.A308.A308753`. -/
 def A308753.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A308755.P16397638420572035234
-
-`∑{d}[n+1, #^(#-2)]`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A308755.P16397638420572035234
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f1 n), (d : ℚ) ^ ((d : ℤ) - 2 : ℤ)
-
-end
-
-end A308755.P16397638420572035234
-
-noncomputable section
-
-/-- A308755: a(n) = Sum_{d|n} d^(d-2).
-
-Offset 1, canonical program `A308755.P16397638420572035234`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A308755 (n : ℕ) : ℤ :=
-  SequenceMachineLib.roundAway (A308755.P16397638420572035234.a (n - 1))
-
-end
-
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A308755.provenance : SequenceMachineLib.Provenance := .assumedProven
 

@@ -58,36 +58,6 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
-/-! ## A284575.P3758436185996907725
-
-`A048725(n)%3`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A284575.P3758436185996907725
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A048725 n) 3
-
-end
-
-end A284575.P3758436185996907725
-
-noncomputable section
-
-/-- A284575: a(n) = A048725(n) mod 3.
-
-Offset 0, canonical program `A284575.P3758436185996907725`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A284575 (n : ℕ) : ℤ :=
-  A284575.P3758436185996907725.a n
-
-end
-
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A284575.provenance : SequenceMachineLib.Provenance := .assumedProven
-
 /-! ## A284621.P14588018230324982726
 
 `abs(1-2*A004957(n))`
@@ -29316,4 +29286,37 @@ end
 
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
 def A318934.provenance : SequenceMachineLib.Provenance := .conjectured
+
+/-! ## A318952.P11663603652040292718
+
+`∑{d}[n+1, A000203(n+1)%A000203(#)]`
+
+The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+-/
+
+namespace A318952.P11663603652040292718
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ d ∈ Nat.divisors (f1 n), Int.tmod (A000203 (n + 1)) (A000203 d)
+
+end
+
+end A318952.P11663603652040292718
+
+noncomputable section
+
+/-- A318952: a(n) = Sum_{d|n} (sigma(n) mod sigma(d)).
+
+Offset 1, canonical program `A318952.P11663603652040292718`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `∑{d}[n+1, A000203(n+1)%A000203(#)]` (program `A318952.P11663603652040292718`, by `A318952.P11663603652040292718.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. -/
+def A318952 (n : ℕ) : ℤ :=
+  A318952.P11663603652040292718.a (n - 1)
+
+end
+
+/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `∑{d}[n+1, A000203(n+1)%A000203(#)]` (program `A318952.P11663603652040292718`, by `A318952.P11663603652040292718.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. -/
+def A318952.provenance : SequenceMachineLib.Provenance := .verified
 

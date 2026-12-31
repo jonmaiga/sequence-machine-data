@@ -112,6 +112,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -12304,6 +12305,10 @@ namespace A057555
 /-- `A181118(xor(1, n)+1)` -/
 def P1577471362345058000.Spec : Prop :=
   ∀ n, P1577471362345058000.a n = A057555 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P1577471362345058000.correct : P1577471362345058000.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A057555] [A057555.P1577471362345058000.a, A057555.P16292502493182197962.a] [A057554, A057554.P2016188426634242539.a, A181118, A181118.P18011051209125564509.a, A036561, A036561.P15934191307956815672.a]
 
 end A057555
 

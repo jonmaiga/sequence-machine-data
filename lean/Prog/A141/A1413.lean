@@ -114,6 +114,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -2504,6 +2505,10 @@ namespace A141310
 def P10024344862145780013.Spec : Prop :=
   ∀ n, (P10024344862145780013.a n : ℤ) = A141310 n
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P10024344862145780013.correct : P10024344862145780013.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A141310] [A141310.P10024344862145780013.a, A141310.P2179789103957121271.a] []
+
 end A141310
 
 /-! ## A141310.P4980430610955427463
@@ -2645,6 +2650,10 @@ namespace A141310
 def P15385553466066114922.Spec : Prop :=
   ∀ n, (P15385553466066114922.a n : ℤ) = A141310 n
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P15385553466066114922.correct : P15385553466066114922.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A141310] [A141310.P15385553466066114922.a, A141310.P2179789103957121271.a] []
+
 end A141310
 
 /-! ## A141310.P15588826442041158410
@@ -2765,6 +2774,10 @@ namespace A141310
 /-- `1-xor(1, -a(n-2))` -/
 def P15460620257098446322.Spec : Prop :=
   ∀ n, P15460620257098446322.a n = A141310 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P15460620257098446322.correct : P15460620257098446322.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A141310] [A141310.P15460620257098446322.a, A141310.P2179789103957121271.a] []
 
 end A141310
 
@@ -10901,7 +10914,7 @@ end A141372.P2190116744545616753
 /-!
 # A141373: Primes of the form 3*x^2+16*y^2. Also primes of the form 4*x^2+4*x*y-5*y^2 (as well as primes the form 4*x^2+12*x*y+3*y^2).
 
-The programs for A141373, the canonical program `A141373.P17021326443408811388` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141373 has offset 1).
+The programs for A141373, the canonical program `A141373.P17021326443408811388` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141373 has offset 1).
 
 The definition of A141373 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 9844 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -10910,7 +10923,7 @@ The definition of A141373 is `conjectured`: the Lean definition is a formula tha
 
 `p?[or(4, 12*n)-9]`
 
-The canonical program, it is in `Seq.B000.C024`.
+The canonical program, it is in `Seq.B000.C025`.
 -/
 
 namespace A141373

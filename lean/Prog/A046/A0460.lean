@@ -21,7 +21,6 @@ import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C022
-import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C026
@@ -108,6 +107,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -13952,6 +13952,10 @@ namespace A046092
 /-- `xor(1, Δ[n²]²)/2` -/
 def P589039831041951257.Spec : Prop :=
   ∀ n, P589039831041951257.a n = (A046092 n : ℚ)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P589039831041951257.correct : P589039831041951257.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A046092] [A046092.P589039831041951257.f1, A046092.P589039831041951257.a, A046092.P16411658895297056450.a] []
 
 end A046092
 

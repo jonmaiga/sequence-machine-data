@@ -88,6 +88,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window_references
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.window7_closers_references
 import Tactics.generating_function
@@ -7026,6 +7027,10 @@ namespace A289999
 /-- `or(1, 6*A123290(n+2))` -/
 def P4492158992071339490.Spec : Prop :=
   ∀ n, P4492158992071339490.a n = A289999 n
+
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P4492158992071339490.correct : P4492158992071339490.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A289999] [A289999.P4492158992071339490.a, A289999.P1119549586799168563.a] [A123290, A123290.P2603439160697055389.a]
 
 end A289999
 

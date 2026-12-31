@@ -5244,7 +5244,7 @@ end A308754
 /-!
 # A308755: a(n) = Sum_{d|n} d^(d-2).
 
-The programs for A308755, the canonical program `A308755.P16397638420572035234` is in `Seq.B000.C045`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A308755 has offset 1).
+The programs for A308755, the canonical program `A308755.P16397638420572035234` is in `Seq.B000.C046`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A308755 has offset 1).
 
 The definition of A308755 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -5253,7 +5253,7 @@ The definition of A308755 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{d}[n+1, #^(#-2)]`
 
-The canonical program, it is in `Seq.B000.C045`.
+The canonical program, it is in `Seq.B000.C046`.
 -/
 
 namespace A308755

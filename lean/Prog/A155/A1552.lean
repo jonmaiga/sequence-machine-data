@@ -75,6 +75,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.generating_function
 import Tactics.recursion_induction
@@ -610,6 +611,10 @@ namespace A155212
 def P6066284228789019173.Spec : Prop :=
   ∀ n, P6066284228789019173.a n = A155212 n
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P6066284228789019173.correct : P6066284228789019173.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A155212] [A155212.P6066284228789019173.f1, A155212.P6066284228789019173.a, A155212.P18289356943293586603.a] []
+
 end A155212
 
 /-! ## A155212.P6082993678012793891
@@ -748,6 +753,10 @@ namespace A155212
 /-- `-(∑[xor(n+3, -1)]+2)` -/
 def P6092757296957288495.Spec : Prop :=
   ∀ n, P6092757296957288495.a n = A155212 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P6092757296957288495.correct : P6092757296957288495.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A155212] [A155212.P6092757296957288495.f1, A155212.P6092757296957288495.a, A155212.P18289356943293586603.a] []
 
 end A155212
 

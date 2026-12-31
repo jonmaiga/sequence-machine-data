@@ -113,6 +113,8 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
+import Tactics.Generated.bitwise_constants_window_references
 import Tactics.Generated.floor_residues
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
@@ -5636,6 +5638,10 @@ namespace A306277
 def P14144944042555696802.Spec : Prop :=
   ∀ n, P14144944042555696802.a n = A306277 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P14144944042555696802.correct : P14144944042555696802.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A306277] [A306277.P14144944042555696802.a, A306277.P13848044577103196063.a] []
+
 end A306277
 
 /-! ## A306277.P1937475788311041796
@@ -5681,6 +5687,10 @@ namespace A306277
 /-- `xor(1, 5*n+1)+1` -/
 def P15639720657256711327.Spec : Prop :=
   ∀ n, (P15639720657256711327.a n : ℤ) = A306277 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P15639720657256711327.correct : P15639720657256711327.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A306277] [A306277.P15639720657256711327.a, A306277.P13848044577103196063.a] []
 
 end A306277
 
@@ -6120,6 +6130,10 @@ namespace A306278
 /-- `xor(1, 3+7*n)` -/
 def P15775599496265085814.Spec : Prop :=
   ∀ n, (P15775599496265085814.a n : ℤ) = A306278 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P15775599496265085814.correct : P15775599496265085814.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A306278] [A306278.P15775599496265085814.a, A306278.P15628367988812863921.a] []
 
 end A306278
 
@@ -7757,6 +7771,10 @@ namespace A306285
 /-- `4*or(1, A016777(n))+n` -/
 def P6919056651989180082.Spec : Prop :=
   ∀ n, P6919056651989180082.a n = A306285 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P6919056651989180082.correct : P6919056651989180082.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A306285] [A306285.P6919056651989180082.a, A306285.P1173840425612155152.a] [A016777, A016777.P9931792138852554157.a]
 
 end A306285
 

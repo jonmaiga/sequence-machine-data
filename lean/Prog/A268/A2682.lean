@@ -111,6 +111,8 @@ import Seq.Opaque.C020
 import Seq.Opaque.C022
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -323,6 +325,10 @@ namespace A268201
 def P1940668169359700519.Spec : Prop :=
   ∀ n, P1940668169359700519.a n = A268201 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P1940668169359700519.correct : P1940668169359700519.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A268201] [A268201.P1940668169359700519.f1, A268201.P1940668169359700519.a, A268201.P11308216973235781731.a] []
+
 end A268201
 
 /-! ## A268201.P16766817497822509463
@@ -348,6 +354,10 @@ namespace A268201
 /-- `Δ[n²²]+xor(n, -1)` -/
 def P16766817497822509463.Spec : Prop :=
   ∀ n, P16766817497822509463.a n = A268201 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P16766817497822509463.correct : P16766817497822509463.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A268201] [A268201.P16766817497822509463.f1, A268201.P16766817497822509463.a, A268201.P11308216973235781731.a] []
 
 end A268201
 
@@ -689,6 +699,10 @@ namespace A268201
 /-- `or(1, Δ[n²²])-(n+1)` -/
 def P5641717093909528918.Spec : Prop :=
   ∀ n, P5641717093909528918.a n = A268201 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P5641717093909528918.correct : P5641717093909528918.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A268201] [A268201.P5641717093909528918.f1, A268201.P5641717093909528918.a, A268201.P11308216973235781731.a] []
 
 end A268201
 
@@ -5876,6 +5890,10 @@ namespace A268234
 /-- `∑[and(1, T(n-1,k)+T(n-1,k-1))]` -/
 def P7800708099246623476.Spec : Prop :=
   ∀ n, (P7800708099246623476.a n : ℤ) = A268234 n
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P7800708099246623476.correct : P7800708099246623476.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A268234] [A268234.P7800708099246623476.f1, A268234.P7800708099246623476.a, A268234.P1711840315614425267.f1, A268234.P1711840315614425267.a] [A047999, A047999.P9599044945855648779.a]
 
 end A268234
 

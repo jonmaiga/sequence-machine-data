@@ -101,6 +101,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -2348,6 +2349,10 @@ namespace A103424
 def P16590057471027768616.Spec : Prop :=
   ∀ n, (P16590057471027768616.a n : ℤ) = A103424 n
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P16590057471027768616.correct : P16590057471027768616.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A103424] [A103424.P16590057471027768616.a, A103424.P6710536826264513291.a] []
+
 end A103424
 
 /-! ## A103424.P12766887046352910604
@@ -2370,6 +2375,10 @@ namespace A103424
 /-- `lcm(2, and(1, n))^n` -/
 def P12766887046352910604.Spec : Prop :=
   ∀ n, (P12766887046352910604.a n : ℤ) = A103424 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P12766887046352910604.correct : P12766887046352910604.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A103424] [A103424.P12766887046352910604.a, A103424.P6710536826264513291.a] []
 
 end A103424
 
@@ -9130,6 +9139,10 @@ namespace A103454
 def P5747391613257525212.Spec : Prop :=
   ∀ n, P5747391613257525212.a n = A103454 n
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P5747391613257525212.correct : P5747391613257525212.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A103454] [A103454.P5747391613257525212.a, A103454.P9944020970169822377.a] []
+
 end A103454
 
 /-! ## A103454.P1570434255863114526
@@ -10105,6 +10118,10 @@ namespace A103456
 /-- `or(1, 10^n-1)` -/
 def P13134415476728166895.Spec : Prop :=
   ∀ n, P13134415476728166895.a n = A103456 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P13134415476728166895.correct : P13134415476728166895.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A103456] [A103456.P13134415476728166895.a, A103456.P11252445265459271757.a] []
 
 end A103456
 
@@ -11350,6 +11367,10 @@ namespace A103459
 /-- `or(1, 8^n)` -/
 def P7799375069321422338.Spec : Prop :=
   ∀ n, (P7799375069321422338.a n : ℤ) = A103459 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P7799375069321422338.correct : P7799375069321422338.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A103459] [A103459.P7799375069321422338.a, A103459.P1140883576184880885.a] []
 
 end A103459
 

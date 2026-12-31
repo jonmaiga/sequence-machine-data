@@ -100,6 +100,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -1275,7 +1276,7 @@ end A159719.P15370837857131550740
 /-!
 # A159721: Number of permutations of 3 indistinguishable copies of 1..n arranged in a circle with exactly 1 local maximum.
 
-The programs for A159721, the canonical program `A159721.P1085248719356941629` is in `Seq.B000.C027`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A159721 has offset 2).
+The programs for A159721, the canonical program `A159721.P1085248719356941629` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A159721 has offset 2).
 
 The definition of A159721 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1338,7 +1339,7 @@ end A159721
 
 `8*a(n-1)-16*a(n-2)` with `a(0)=6, a(1)=36`
 
-The canonical program, it is in `Seq.B000.C027`.
+The canonical program, it is in `Seq.B000.C028`.
 -/
 
 namespace A159721
@@ -4155,6 +4156,10 @@ namespace A159741
 def P4206681162731698780.Spec : Prop :=
   ∀ n, P4206681162731698780.a n = A159741 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P4206681162731698780.correct : P4206681162731698780.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A159741] [A159741.P4206681162731698780.a, A159741.P12178551765370653186.a] []
+
 end A159741
 
 /-! ## A159741.P6680814046665487811
@@ -4177,6 +4182,10 @@ namespace A159741
 /-- `xor(8, 16*(2^n-1))` -/
 def P6680814046665487811.Spec : Prop :=
   ∀ n, P6680814046665487811.a n = A159741 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P6680814046665487811.correct : P6680814046665487811.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A159741] [A159741.P6680814046665487811.a, A159741.P12178551765370653186.a] []
 
 end A159741
 

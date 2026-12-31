@@ -3398,7 +3398,7 @@ end A232936
 /-!
 # A232937: Number of n X 4 0..2 arrays with no element x(i,j) adjacent to value 2-x(i,j) horizontally, vertically or antidiagonally.
 
-The programs for A232937, the canonical program `A232937.P13483125957646878008` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A232937 has offset 1).
+The programs for A232937, the canonical program `A232937.P13483125957646878008` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A232937 has offset 1).
 
 The definition of A232937 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 158 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3407,7 +3407,7 @@ The definition of A232937 is `conjectured`: the Lean definition is a formula tha
 
 `ogf((24+32x-44x^2-124x^3-46x^4+52x^5+12x^6-26x^7+8x^8)/(1-x-10x^2-15x^3-4x^4+6x^5+x^6-3x^7+x^8))`
 
-The canonical program, it is in `Seq.B000.C037`.
+The canonical program, it is in `Seq.B000.C038`.
 -/
 
 namespace A232937

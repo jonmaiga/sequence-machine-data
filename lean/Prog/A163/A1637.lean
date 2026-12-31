@@ -100,6 +100,8 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -4968,6 +4970,10 @@ namespace A163756
 def P4682615711753555031.Spec : Prop :=
   ∀ n, P4682615711753555031.a n = A163756 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P4682615711753555031.correct : P4682615711753555031.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A163756] [A163756.P4682615711753555031.a, A163756.P13614041795755210983.a] []
+
 end A163756
 
 /-! ## A163756.P12965007278854542669
@@ -6354,6 +6360,10 @@ namespace A163761
 def P3643578785957474926.Spec : Prop :=
   ∀ n, P3643578785957474926.a n = A163761 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P3643578785957474926.correct : P3643578785957474926.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A163761] [A163761.P3643578785957474926.a, A163761.P557953753826643866.a] []
+
 end A163761
 
 /-! ## A163761.P9224256162105001609
@@ -6376,6 +6386,10 @@ namespace A163761
 /-- `-(10*n*xor(n, -1))` -/
 def P9224256162105001609.Spec : Prop :=
   ∀ n, P9224256162105001609.a n = A163761 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P9224256162105001609.correct : P9224256162105001609.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A163761] [A163761.P9224256162105001609.a, A163761.P557953753826643866.a] []
 
 end A163761
 
@@ -7811,6 +7825,10 @@ namespace A163774
 /-- `A000079(n+1)+A000984(n+1)-A081669(n+1)` -/
 def P18178183928618434165.Spec : Prop :=
   ∀ n, P18178183928618434165.a n = A163774 n
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P18178183928618434165.correct : P18178183928618434165.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A163774] [A163774.P18178183928618434165.a, A163774.P14560123547039572726.a] [A000079, A000079.P10855139691139572931.a, A000984, A000984.P7946844122574426130.a, A002426, A002426.P18316219981098248731.a, A081669, A081669.P7664105217993223069.a]
 
 end A163774
 

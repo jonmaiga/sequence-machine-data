@@ -7,6 +7,34 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A264280.P11795748695988204255
+
+`3*a(n-1)+4*a(n-2)+4*a(n-3)` with `a(0)=8, a(1)=32, a(2)=132`
+-/
+
+namespace A264280.P11795748695988204255
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [8, 32, 132] fun n a =>
+  3 * a (n - 1) + 4 * a (n - 2) + 4 * a (n - 3)
+
+end
+
+end A264280.P11795748695988204255
+
+noncomputable section
+
+/-- A264280: Number of (n+1) X (3+1) arrays of permutations of 0..n*4+3 with each element having directed index change 0,0 0,1 1,0 or -1,-2.
+
+Offset 1, canonical program `A264280.P11795748695988204255`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 160 terms. -/
+def A264280 (n : ℕ) : ℤ :=
+  (A264280.P11795748695988204255.a (n - 1) : ℤ)
+
+end
+
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 160 terms. -/
+def A264280.provenance : SequenceMachineLib.Provenance := .conjectured
+
 /-! ## A264281.P606219976268360699
 
 `ogf((16-10x-7x^2-5x^3+4x^4+3x^5)/(1-7x+2x^2+2x^3+6x^4-x^5-3x^6))`
@@ -28789,34 +28817,4 @@ end
 
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 165 terms. -/
 def A271286.provenance : SequenceMachineLib.Provenance := .conjectured
-
-/-! ## A271324.P6633347137656778715
-
-`n+floor(n/4)+n%4`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A271324.P6633347137656778715
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n : ℤ) + ⌊(n : ℚ) / 4⌋ + ((n % 4 : ℕ) : ℤ)
-
-end
-
-end A271324.P6633347137656778715
-
-noncomputable section
-
-/-- A271324: a(n) = n + floor(n/4) + (n mod 4).
-
-Offset 0, canonical program `A271324.P6633347137656778715`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `n+floor(n/4)+n%4` (program `A271324.P6633347137656778715`, by `A271324.P6633347137656778715.correct`). Lean does not check the parsing of the name. -/
-def A271324 (n : ℕ) : ℤ :=
-  A271324.P6633347137656778715.a n
-
-end
-
-/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `n+floor(n/4)+n%4` (program `A271324.P6633347137656778715`, by `A271324.P6633347137656778715.correct`). Lean does not check the parsing of the name. -/
-def A271324.provenance : SequenceMachineLib.Provenance := .verified
 

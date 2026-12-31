@@ -100,6 +100,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.unfold_grind_references
@@ -579,6 +580,10 @@ namespace A308807
 def P4462213167822597142.Spec : Prop :=
   ∀ n, P4462213167822597142.a n = A308807 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P4462213167822597142.correct : P4462213167822597142.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A308807] [A308807.P4462213167822597142.f1, A308807.P4462213167822597142.a, A308807.P224880946425158223.a] []
+
 end A308807
 
 /-! ## A308807.P133065168726777527
@@ -634,6 +639,10 @@ namespace A308807
 /-- `abs(Δ[5^n]-xor(n, -1))` -/
 def P15161372935789366586.Spec : Prop :=
   ∀ n, P15161372935789366586.a n = A308807 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P15161372935789366586.correct : P15161372935789366586.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A308807] [A308807.P15161372935789366586.f1, A308807.P15161372935789366586.a, A308807.P224880946425158223.a] []
 
 end A308807
 

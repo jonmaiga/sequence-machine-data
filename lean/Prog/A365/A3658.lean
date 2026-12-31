@@ -4866,7 +4866,7 @@ end A365851.P14128239636012509913
 /-!
 # A365854: Expansion of (1/x) * Series_Reversion( x*(1+x)^2*(1-x)^3 ).
 
-The programs for A365854, the canonical program `A365854.P6877879869590308113` is in `Seq.B000.C049`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A365854 has offset 0).
+The programs for A365854, the canonical program `A365854.P6877879869590308113` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A365854 has offset 0).
 
 The definition of A365854 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4875,7 +4875,7 @@ The definition of A365854 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `1/(n+1)*∑{#}[floor(n/2), C(2*n+#+1, #)*C(2*n-2*#, n)]`
 
-The canonical program, it is in `Seq.B000.C049`.
+The canonical program, it is in `Seq.B000.C050`.
 -/
 
 namespace A365854

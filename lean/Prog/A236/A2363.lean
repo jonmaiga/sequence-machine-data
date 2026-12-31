@@ -103,6 +103,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -1140,6 +1141,10 @@ namespace A236312
 /-- `floor((n+e)^2)+and(2, char[1])` -/
 def P6677464797519474724.Spec : Prop :=
   ∀ n, P6677464797519474724.a n = A236312 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P6677464797519474724.correct : P6677464797519474724.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A236312] [A236312.P6677464797519474724.f1, A236312.P6677464797519474724.a, A236312.P13858987405833418281.a] []
 
 end A236312
 
@@ -2719,6 +2724,10 @@ namespace A236327
 /-- `∑[C(5, and(3, n))+1]` -/
 def P13857255122132791202.Spec : Prop :=
   ∀ n, (P13857255122132791202.a n : ℤ) = A236327 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P13857255122132791202.correct : P13857255122132791202.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A236327] [A236327.P13857255122132791202.f1, A236327.P13857255122132791202.a, A236327.P9168931377201241762.f1, A236327.P9168931377201241762.a] []
 
 end A236327
 

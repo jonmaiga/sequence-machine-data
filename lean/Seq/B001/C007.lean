@@ -56,34 +56,6 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
-/-! ## A139241.P6866391477972766217
-
-`2^A000040(n+3)-2^(A000040(n+2)+1)+2^A000040(n+1)`
--/
-
-namespace A139241.P6866391477972766217
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (2 : ℚ) ^ (A000040 (n + 3) : ℤ) - (2 : ℚ) ^ (A000040 (n + 2) + 1 : ℤ) + (2 : ℚ) ^ (A000040 (n + 1) : ℤ)
-
-end
-
-end A139241.P6866391477972766217
-
-noncomputable section
-
-/-- A139241: Second differences of Mersenne numbers A001348.
-
-Offset 1, canonical program `A139241.P6866391477972766217`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A139241 (n : ℕ) : ℤ :=
-  SequenceMachineLib.roundAway (A139241.P6866391477972766217.a (n - 1))
-
-end
-
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A139241.provenance : SequenceMachineLib.Provenance := .assumedProven
-
 /-! ## A139261.P3950349203648259578
 
 `A139260(n-C(∑[char[∑[n]]], 2))%10`
@@ -29865,4 +29837,32 @@ end
 
 /-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `2+∑{#}[A000040(n+1)-(n+1), -(#+n+1)*(-1)^(#+n+1)]` (program `A163294.P3559955480524635495`, by `A163294.P3559955480524635495.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. -/
 def A163294.provenance : SequenceMachineLib.Provenance := .verified
+
+/-! ## A163297.P16490807897846172653
+
+`A000203(n+1)+ceil(log(n+1)/log(2))`
+-/
+
+namespace A163297.P16490807897846172653
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000203 (n + 1) + ⌈Real.log (n + 1 : ℝ) / Real.log (2 : ℝ)⌉
+
+end
+
+end A163297.P16490807897846172653
+
+noncomputable section
+
+/-- A163297: a(n) = sum of divisors of n plus length of the binary expansion of n.
+
+Offset 1, canonical program `A163297.P16490807897846172653`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A163297 (n : ℕ) : ℤ :=
+  A163297.P16490807897846172653.a (n - 1)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A163297.provenance : SequenceMachineLib.Provenance := .assumedProven
 

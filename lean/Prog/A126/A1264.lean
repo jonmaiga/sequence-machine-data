@@ -64,6 +64,8 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -1599,6 +1601,10 @@ namespace A126420
 def P17047829806769400183.Spec : Prop :=
   ∀ n, P17047829806769400183.a n = A126420 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P17047829806769400183.correct : P17047829806769400183.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A126420] [A126420.P17047829806769400183.f2, A126420.P17047829806769400183.f1, A126420.P17047829806769400183.a, A126420.P400369601322111787.a] []
+
 end A126420
 
 /-! ## A126420.P3641629220970359334
@@ -2093,6 +2099,10 @@ namespace A126423
 def P2022935557174942127.Spec : Prop :=
   ∀ n, P2022935557174942127.a n = A126423 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P2022935557174942127.correct : P2022935557174942127.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A126423] [A126423.P2022935557174942127.a, A126423.P6165914424853561432.a] []
+
 end A126423
 
 /-! ## A126423.P4506947743973483619
@@ -2116,6 +2126,10 @@ namespace A126423
 def P4506947743973483619.Spec : Prop :=
   ∀ n, P4506947743973483619.a n = A126423 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P4506947743973483619.correct : P4506947743973483619.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A126423] [A126423.P4506947743973483619.a, A126423.P6165914424853561432.a] []
+
 end A126423
 
 /-! ## A126423.P71331475396182490
@@ -2138,6 +2152,10 @@ namespace A126423
 /-- `xor(n, -1)^4-2-n` -/
 def P71331475396182490.Spec : Prop :=
   ∀ n, P71331475396182490.a n = A126423 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P71331475396182490.correct : P71331475396182490.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A126423] [A126423.P71331475396182490.a, A126423.P6165914424853561432.a] []
 
 end A126423
 

@@ -9837,7 +9837,7 @@ end A186787.P13079612181881038331
 /-!
 # A186788: Half the number of (n+2) X 3 binary arrays with each 3 X 3 subblock having a sum in 2..7.
 
-The programs for A186788, the canonical program `A186788.P14557541970956665993` is in `Seq.B000.C031`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A186788 has offset 1).
+The programs for A186788, the canonical program `A186788.P14557541970956665993` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A186788 has offset 1).
 
 The definition of A186788 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 110 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -9846,7 +9846,7 @@ The definition of A186788 is `conjectured`: the Lean definition is a formula tha
 
 `ogf((246+188x+471x^2-36x^3-288x^4)/(1-7x-4x^2-15x^3+9x^5))`
 
-The canonical program, it is in `Seq.B000.C031`.
+The canonical program, it is in `Seq.B000.C032`.
 -/
 
 namespace A186788

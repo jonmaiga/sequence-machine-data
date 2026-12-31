@@ -24,6 +24,7 @@ import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
+import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
@@ -111,6 +112,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind_references
@@ -3266,6 +3268,10 @@ namespace A274535
 /-- `5*∑{d}[xor(n, -1), #]` -/
 def P17176814792499689517.Spec : Prop :=
   ∀ n, (P17176814792499689517.a n : ℤ) = A274535 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P17176814792499689517.correct : P17176814792499689517.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A274535] [A274535.P17176814792499689517.f1, A274535.P17176814792499689517.a, A274535.P4233430454223343819.a] [A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a]
 
 end A274535
 

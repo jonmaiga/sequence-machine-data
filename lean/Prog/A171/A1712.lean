@@ -97,6 +97,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_ring
@@ -2856,6 +2857,10 @@ namespace A171230
 def P14129851996968365601.Spec : Prop :=
   ∀ n, (P14129851996968365601.a n : ℤ) = A171230 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P14129851996968365601.correct : P14129851996968365601.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A171230] [A171230.P14129851996968365601.a, A171230.P1627261083926810539.a] []
+
 end A171230
 
 /-! ## A171230.P17729464436457129548
@@ -2878,6 +2883,10 @@ namespace A171230
 /-- `xor(1, 10*a(floor(n/2)))` -/
 def P17729464436457129548.Spec : Prop :=
   ∀ n, (P17729464436457129548.a n : ℤ) = A171230 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P17729464436457129548.correct : P17729464436457129548.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A171230] [A171230.P17729464436457129548.a, A171230.P1627261083926810539.a] []
 
 end A171230
 

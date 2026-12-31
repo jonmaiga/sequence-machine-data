@@ -67,6 +67,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Tactics.Generated.bitwise_constants_window_references
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -3536,6 +3537,10 @@ namespace A250653
 def P17593587361014239060.Spec : Prop :=
   ∀ n, P17593587361014239060.a n = A250653 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P17593587361014239060.correct : P17593587361014239060.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A250653] [A250653.P17593587361014239060.a, A250653.P15395283541703789085.a] [A182467, A182467.P17951284258517298808.a]
+
 end A250653
 
 /-! ## A250653.P9722887531878665600
@@ -3959,6 +3964,10 @@ namespace A250655
 def P12453731912795599122.Spec : Prop :=
   ∀ n, P12453731912795599122.a n = A250655 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P12453731912795599122.correct : P12453731912795599122.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A250655] [A250655.P12453731912795599122.a, A250655.P80028470227986854.a] [A086225, A086225.P10155150668756747458.a]
+
 end A250655
 
 /-! ## A250655.P1810211352287030602
@@ -3982,6 +3991,10 @@ namespace A250655
 def P1810211352287030602.Spec : Prop :=
   ∀ n, P1810211352287030602.a n = A250655 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P1810211352287030602.correct : P1810211352287030602.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A250655] [A250655.P1810211352287030602.a, A250655.P80028470227986854.a] [A139635, A139635.P9209159401882610777.a]
+
 end A250655
 
 /-! ## A250655.P3876425590704515833
@@ -4004,6 +4017,10 @@ namespace A250655
 /-- `or(1, A099944(n+3)+4)` -/
 def P3876425590704515833.Spec : Prop :=
   ∀ n, P3876425590704515833.a n = A250655 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P3876425590704515833.correct : P3876425590704515833.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A250655] [A250655.P3876425590704515833.a, A250655.P80028470227986854.a] [A099944, A099944.P13576811336414881424.a]
 
 end A250655
 

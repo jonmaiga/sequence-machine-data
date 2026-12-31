@@ -101,6 +101,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.common_recurrence
@@ -4203,6 +4204,10 @@ namespace A120740
 /-- `5-(and(1, n)-a(n-1))` -/
 def P17406884623859278603.Spec : Prop :=
   ∀ n, P17406884623859278603.a n = A120740 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P17406884623859278603.correct : P17406884623859278603.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A120740] [A120740.P17406884623859278603.a, A120740.P148010594773300489.a] []
 
 end A120740
 

@@ -105,6 +105,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.floor_residues
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
@@ -958,6 +959,10 @@ namespace A036405
 /-- `xor(1, xor(1, ceil(n*n/7)))` -/
 def P4924661323070423553.Spec : Prop :=
   ∀ n, P4924661323070423553.a n = A036405 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P4924661323070423553.correct : P4924661323070423553.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A036405] [A036405.P4924661323070423553.a, A036405.P15568888695052556824.a] []
 
 end A036405
 
@@ -1981,6 +1986,10 @@ namespace A036407
 /-- `xor(1, xor(1, ceil((n/3)^2)))` -/
 def P8950122449420176490.Spec : Prop :=
   ∀ n, P8950122449420176490.a n = A036407 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P8950122449420176490.correct : P8950122449420176490.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A036407] [A036407.P8950122449420176490.a, A036407.P12987039987567592911.a] []
 
 end A036407
 
