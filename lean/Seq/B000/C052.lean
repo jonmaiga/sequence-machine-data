@@ -7,6 +7,34 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A385029.P11815485071007218665
+
+`ogf((18+142x+142x^2+18x^3)/(1-6x+15x^2-20x^3+15x^4-6x^5+x^6))`
+-/
+
+namespace A385029.P11815485071007218665
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [18, 142, 142, 18] [1, -6, 15, -20, 15, -6, 1] n
+
+end
+
+end A385029.P11815485071007218665
+
+noncomputable section
+
+/-- A385029: a(n) = Sum_{-n <= a, b, c <= n} (b^2 - 4*a*c).
+
+Offset 1, canonical program `A385029.P11815485071007218665`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A385029 (n : ℕ) : ℤ :=
+  A385029.P11815485071007218665.a (n - 1)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A385029.provenance : SequenceMachineLib.Provenance := .assumedProven
+
 /-! ## A385071.P11375740735286655530
 
 `1+row(∑[∑[n]])`
@@ -30966,37 +30994,4 @@ end
 
 /-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `∑{#}[floor(3*n/8), C(3*n-7*#, #)]` (program `A392349.P4367967415769594739`, by `A392349.P4367967415769594739.correct`). Lean does not check the parsing of the name. -/
 def A392349.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A392350.P3364913799169666414
-
-`∑{#}[floor(3*n/11), C(3*n-10*#, #)]`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A392350.P3364913799169666414
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(3 * n : ℚ) / 11⌋
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1).toNat, Nat.choose ((3 * n : ℤ) - (10 * k : ℤ)).toNat k
-
-end
-
-end A392350.P3364913799169666414
-
-noncomputable section
-
-/-- A392350: a(n) = Sum_{k=0..floor(3*n/11)} binomial(3*n-10*k,k).
-
-Offset 0, canonical program `A392350.P3364913799169666414`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `∑{#}[floor(3*n/11), C(3*n-10*#, #)]` (program `A392350.P3364913799169666414`, by `A392350.P3364913799169666414.correct`). Lean does not check the parsing of the name. -/
-def A392350 (n : ℕ) : ℤ :=
-  (A392350.P3364913799169666414.a n : ℤ)
-
-end
-
-/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `∑{#}[floor(3*n/11), C(3*n-10*#, #)]` (program `A392350.P3364913799169666414`, by `A392350.P3364913799169666414.correct`). Lean does not check the parsing of the name. -/
-def A392350.provenance : SequenceMachineLib.Provenance := .verified
 

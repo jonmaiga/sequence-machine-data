@@ -61,7 +61,6 @@ import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B001.C014
-import Seq.B001.C015
 import SequenceMachineLib.Triangle
 
 /-!

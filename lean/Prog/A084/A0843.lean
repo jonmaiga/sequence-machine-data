@@ -104,6 +104,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -10280,6 +10281,10 @@ namespace A084367
 def P8069655335328146567.Spec : Prop :=
   ∀ n, P8069655335328146567.a n = (A084367 n : ℚ)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P8069655335328146567.correct : P8069655335328146567.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A084367] [A084367.P8069655335328146567.a, A084367.P17760541641912809913.a] []
+
 end A084367
 
 /-! ## A084367.P6000978743650794501
@@ -10302,6 +10307,10 @@ namespace A084367
 /-- `n/(1/xor(1, 2*n))²` -/
 def P6000978743650794501.Spec : Prop :=
   ∀ n, P6000978743650794501.a n = (A084367 n : ℚ)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P6000978743650794501.correct : P6000978743650794501.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A084367] [A084367.P6000978743650794501.a, A084367.P17760541641912809913.a] []
 
 end A084367
 
@@ -10326,6 +10335,10 @@ namespace A084367
 def P7014498771449527940.Spec : Prop :=
   ∀ n, P7014498771449527940.a n = (A084367 n : ℚ)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P7014498771449527940.correct : P7014498771449527940.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A084367] [A084367.P7014498771449527940.a, A084367.P17760541641912809913.a] []
+
 end A084367
 
 /-! ## A084367.P3626506784997198696
@@ -10348,6 +10361,10 @@ namespace A084367
 /-- `n/xor(1, 2*n)^-2` -/
 def P3626506784997198696.Spec : Prop :=
   ∀ n, P3626506784997198696.a n = (A084367 n : ℚ)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P3626506784997198696.correct : P3626506784997198696.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A084367] [A084367.P3626506784997198696.a, A084367.P17760541641912809913.a] []
 
 end A084367
 

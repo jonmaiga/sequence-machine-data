@@ -102,6 +102,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_ring
@@ -9208,6 +9209,10 @@ namespace A103889
 def P6938903179825333607.Spec : Prop :=
   ∀ n, P6938903179825333607.a n = A103889 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P6938903179825333607.correct : P6938903179825333607.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A103889] [A103889.P6938903179825333607.a, A103889.P18284747642469909281.a] []
+
 end A103889
 
 /-! ## A103889.P7182909656381093470
@@ -9230,6 +9235,10 @@ namespace A103889
 /-- `xor(1, n)+1` -/
 def P7182909656381093470.Spec : Prop :=
   ∀ n, (P7182909656381093470.a n : ℤ) = A103889 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P7182909656381093470.correct : P7182909656381093470.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A103889] [A103889.P7182909656381093470.a, A103889.P18284747642469909281.a] []
 
 end A103889
 
@@ -9280,6 +9289,10 @@ namespace A103889
 def P7379248576721462804.Spec : Prop :=
   ∀ n, P7379248576721462804.a n = A103889 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P7379248576721462804.correct : P7379248576721462804.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A103889] [A103889.P7379248576721462804.a, A103889.P18284747642469909281.a] []
+
 end A103889
 
 /-! ## A103889.P15722613309052184806
@@ -9302,6 +9315,10 @@ namespace A103889
 /-- `2*or(1, n)-n` -/
 def P15722613309052184806.Spec : Prop :=
   ∀ n, P15722613309052184806.a n = A103889 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P15722613309052184806.correct : P15722613309052184806.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A103889] [A103889.P15722613309052184806.a, A103889.P18284747642469909281.a] []
 
 end A103889
 

@@ -100,6 +100,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.floor_residues
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged_references
@@ -5839,6 +5840,10 @@ namespace A187329
 def P8223283290826804731.Spec : Prop :=
   ∀ n, P8223283290826804731.a n = A187329 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P8223283290826804731.correct : P8223283290826804731.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A187329] [A187329.P8223283290826804731.a, A187329.P18279977767124603142.a] []
+
 end A187329
 
 /-! ## A187329.P3883710021141992372
@@ -5934,6 +5939,10 @@ namespace A187329
 /-- `floor(2*n/ϕ²)+and(1, 2*n)` -/
 def P14339231717464969735.Spec : Prop :=
   ∀ n, P14339231717464969735.a n = A187329 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P14339231717464969735.correct : P14339231717464969735.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A187329] [A187329.P14339231717464969735.a, A187329.P18279977767124603142.a] []
 
 end A187329
 
@@ -15970,7 +15979,7 @@ end A187387
 /-!
 # A187388: Floor(s*n), where s=1+sqrt(6)-sqrt(5); complement of A187387.
 
-The programs for A187388, the canonical program `A187388.P12675393244022700110` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A187388 has offset 1).
+The programs for A187388, the canonical program `A187388.P12675393244022700110` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A187388 has offset 1).
 
 The definition of A187388 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -15979,7 +15988,7 @@ The definition of A187388 is `conjectured`: the Lean definition is a formula tha
 
 `comp[A228177(n)+n]`
 
-The canonical program, it is in `Seq.B001.C009`.
+The canonical program, it is in `Seq.B001.C008`.
 -/
 
 namespace A187388

@@ -1795,7 +1795,7 @@ end A102515
 /-!
 # A102516: Sum C(n-3k,3k+1), k=0..floor(n/6).
 
-The programs for A102516, the canonical program `A102516.P6892957859011433415` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102516 has offset 0).
+The programs for A102516, the canonical program `A102516.P6892957859011433415` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102516 has offset 0).
 
 The definition of A102516 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1804,7 +1804,7 @@ The definition of A102516 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((x-x^2)/(1-3x+3x^2-x^3-x^6))`
 
-The canonical program, it is in `Seq.B000.C018`.
+The canonical program, it is in `Seq.B000.C019`.
 -/
 
 namespace A102516

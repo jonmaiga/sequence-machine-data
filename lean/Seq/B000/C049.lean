@@ -7,6 +7,36 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A356012.P15264921267965854585
+
+`(n+3)!/(6*floor((n+3)/3))`
+
+The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+-/
+
+namespace A356012.P15264921267965854585
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (Nat.factorial (n + 3) : ℚ) / (6 * ⌊(n + 3 : ℚ) / 3⌋ : ℚ)
+
+end
+
+end A356012.P15264921267965854585
+
+noncomputable section
+
+/-- A356012: a(n) = n! / (6 * floor(n/3)).
+
+Offset 3, canonical program `A356012.P15264921267965854585`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A356012 (n : ℕ) : ℤ :=
+  SequenceMachineLib.roundAway (A356012.P15264921267965854585.a (n - 3))
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A356012.provenance : SequenceMachineLib.Provenance := .assumedProven
+
 /-! ## A356013.P6642385329933546937
 
 `(row(n)+1)!/((col(n)+1)!*floor((row(n)+1)/(col(n)+1)))`
@@ -30490,35 +30520,4 @@ end
 
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A365848.provenance : SequenceMachineLib.Provenance := .assumedProven
-
-/-! ## A365854.P6877879869590308113
-
-`1/(n+1)*∑{#}[floor(n/2), C(2*n+#+1, #)*C(2*n-2*#, n)]`
--/
-
-namespace A365854.P6877879869590308113
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℚ) / 2⌋
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  1 / (n + 1 : ℚ) * ((∑ k ∈ Finset.range (f1 n + 1).toNat, Nat.choose (2 * n + k + 1) k * Nat.choose ((2 * n : ℤ) - (2 * k : ℤ)).toNat n : ℕ) : ℚ)
-
-end
-
-end A365854.P6877879869590308113
-
-noncomputable section
-
-/-- A365854: Expansion of (1/x) * Series_Reversion( x*(1+x)^2*(1-x)^3 ).
-
-Offset 0, canonical program `A365854.P6877879869590308113`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A365854 (n : ℕ) : ℤ :=
-  SequenceMachineLib.roundAway (A365854.P6877879869590308113.a n)
-
-end
-
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A365854.provenance : SequenceMachineLib.Provenance := .assumedProven
 

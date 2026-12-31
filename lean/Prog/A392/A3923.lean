@@ -2675,7 +2675,7 @@ end A392349
 /-!
 # A392350: a(n) = Sum_{k=0..floor(3*n/11)} binomial(3*n-10*k,k).
 
-The programs for A392350, the canonical program `A392350.P3364913799169666414` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A392350 has offset 0).
+The programs for A392350, the canonical program `A392350.P3364913799169666414` is in `Seq.B000.C053`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A392350 has offset 0).
 
 The definition of A392350 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `∑{#}[floor(3*n/11), C(3*n-10*#, #)]` (program `A392350.P3364913799169666414`, by `A392350.P3364913799169666414.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -2707,7 +2707,7 @@ end A392350
 
 `∑{#}[floor(3*n/11), C(3*n-10*#, #)]`
 
-The canonical program, it is in `Seq.B000.C052`.
+The canonical program, it is in `Seq.B000.C053`.
 -/
 
 namespace A392350

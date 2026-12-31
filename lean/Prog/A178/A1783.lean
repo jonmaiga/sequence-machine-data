@@ -110,6 +110,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -10568,6 +10569,10 @@ namespace A178390
 def P7816036599632155985.Spec : Prop :=
   ∀ n, P7816036599632155985.a n = A178390 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P7816036599632155985.correct : P7816036599632155985.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A178390] [A178390.P7816036599632155985.a, A178390.P15794302857108467485.a] []
+
 end A178390
 
 /-! ## A178390.P9768887319764865770
@@ -10591,6 +10596,10 @@ namespace A178390
 def P9768887319764865770.Spec : Prop :=
   ∀ n, P9768887319764865770.a n = A178390 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P9768887319764865770.correct : P9768887319764865770.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A178390] [A178390.P9768887319764865770.a, A178390.P15794302857108467485.a] []
+
 end A178390
 
 /-! ## A178390.P3555157885191546726
@@ -10613,6 +10622,10 @@ namespace A178390
 /-- `-xor((n*n+1)^2, -1)` -/
 def P3555157885191546726.Spec : Prop :=
   ∀ n, P3555157885191546726.a n = A178390 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P3555157885191546726.correct : P3555157885191546726.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A178390] [A178390.P3555157885191546726.a, A178390.P15794302857108467485.a] []
 
 end A178390
 
@@ -11074,6 +11087,10 @@ namespace A178392
 /-- `xor(-xor(-n², -1)², -1)` -/
 def P17134426717591480675.Spec : Prop :=
   ∀ n, P17134426717591480675.a n = A178392 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P17134426717591480675.correct : P17134426717591480675.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A178392] [A178392.P17134426717591480675.a, A178392.P3657060759824072604.a] []
 
 end A178392
 
@@ -11546,6 +11563,10 @@ namespace A178393
 /-- `xor(-1, ((-n)^3+1)^3)` -/
 def P2082825558763783211.Spec : Prop :=
   ∀ n, P2082825558763783211.a n = A178393 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P2082825558763783211.correct : P2082825558763783211.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A178393] [A178393.P2082825558763783211.a, A178393.P16791006920887011293.a] []
 
 end A178393
 

@@ -107,6 +107,8 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
+import Tactics.Generated.bitwise_constants_window_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_ring
@@ -2149,6 +2151,10 @@ namespace A290111
 def P7872925552026163964.Spec : Prop :=
   ∀ n, P7872925552026163964.a n = A290111 n
 
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P7872925552026163964.correct : P7872925552026163964.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A290111] [A290111.P7872925552026163964.a, A290111.P6308211452929282687.a] [A290070, A290070.P6745444455141305829.a]
+
 end A290111
 
 /-! ## A290111.P15692342552659227291
@@ -3460,6 +3466,10 @@ namespace A290114
 def P6670112824408957660.Spec : Prop :=
   ∀ n, (P6670112824408957660.a n : ℤ) = A290114 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P6670112824408957660.correct : P6670112824408957660.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A290114] [A290114.P6670112824408957660.a, A290114.P18261043994628863072.a] []
+
 end A290114
 
 /-! ## A290114.P17037991958422496825
@@ -3482,6 +3492,10 @@ namespace A290114
 /-- `xor(1, 2*a(n-1))` -/
 def P17037991958422496825.Spec : Prop :=
   ∀ n, (P17037991958422496825.a n : ℤ) = A290114 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P17037991958422496825.correct : P17037991958422496825.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A290114] [A290114.P17037991958422496825.a, A290114.P18261043994628863072.a] []
 
 end A290114
 
@@ -3613,6 +3627,10 @@ namespace A290114
 def P3685571736576000923.Spec : Prop :=
   ∀ n, P3685571736576000923.a n = A290114 n
 
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P3685571736576000923.correct : P3685571736576000923.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A290114] [A290114.P3685571736576000923.a, A290114.P18261043994628863072.a] [A055010, A055010.P5809687151668349460.a]
+
 end A290114
 
 /-! ## A290114.P4393334346867835912
@@ -3636,6 +3654,10 @@ namespace A290114
 def P4393334346867835912.Spec : Prop :=
   ∀ n, P4393334346867835912.a n = A290114 n
 
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P4393334346867835912.correct : P4393334346867835912.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A290114] [A290114.P4393334346867835912.a, A290114.P18261043994628863072.a] [A083329, A083329.P4694049377414067129.a]
+
 end A290114
 
 /-! ## A290114.P3397959114085789062
@@ -3658,6 +3680,10 @@ namespace A290114
 /-- `or(1, A369491(n))` -/
 def P3397959114085789062.Spec : Prop :=
   ∀ n, P3397959114085789062.a n = A290114 n
+
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P3397959114085789062.correct : P3397959114085789062.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A290114] [A290114.P3397959114085789062.a, A290114.P18261043994628863072.a] [A369491, A369491.P5983696684221611342.a]
 
 end A290114
 
@@ -3705,6 +3731,10 @@ namespace A290114
 def P12766856645370840169.Spec : Prop :=
   ∀ n, P12766856645370840169.a n = A290114 n
 
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P12766856645370840169.correct : P12766856645370840169.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A290114] [A290114.P12766856645370840169.a, A290114.P18261043994628863072.a] [A003945, A003945.P12788170286662564492.a]
+
 end A290114
 
 /-! ## A290114.P4076323289545836565
@@ -3727,6 +3757,10 @@ namespace A290114
 /-- `or(1, A042950(n)-1)` -/
 def P4076323289545836565.Spec : Prop :=
   ∀ n, P4076323289545836565.a n = A290114 n
+
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P4076323289545836565.correct : P4076323289545836565.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A290114] [A290114.P4076323289545836565.a, A290114.P18261043994628863072.a] [A042950, A042950.P4347672096873643109.a]
 
 end A290114
 
@@ -3773,6 +3807,10 @@ namespace A290114
 /-- `xor(1, A058764(n)-2)` -/
 def P7237805276662789297.Spec : Prop :=
   ∀ n, P7237805276662789297.a n = A290114 n
+
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P7237805276662789297.correct : P7237805276662789297.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A290114] [A290114.P7237805276662789297.a, A290114.P18261043994628863072.a] [A058764, A058764.P7242570610008364563.a]
 
 end A290114
 
@@ -3822,6 +3860,10 @@ namespace A290114
 /-- `or(1, A103204(n+1)-2)` -/
 def P10333149049551477056.Spec : Prop :=
   ∀ n, P10333149049551477056.a n = A290114 n
+
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P10333149049551477056.correct : P10333149049551477056.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A290114] [A290114.P10333149049551477056.a, A290114.P18261043994628863072.a] [A103204, A103204.P2797031779180736580.a]
 
 end A290114
 
@@ -5206,7 +5248,7 @@ end A290138.P6744186156927590331
 /-!
 # A290140: The number of maximal subsemigroups of the Jones monoid on the set [1..n].
 
-The programs for A290140, the canonical program `A290140.P17750765533903182694` is in `Seq.B000.C043`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A290140 has offset 1).
+The programs for A290140, the canonical program `A290140.P17750765533903182694` is in `Seq.B000.C044`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A290140 has offset 1).
 
 The definition of A290140 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -5242,7 +5284,7 @@ end A290140
 
 `3*a(n-1)-2*a(n-2)-a(n-3)+a(n-4)` with `a(0)=1, a(1)=2, a(2)=5, a(3)=9, a(4)=13, a(5)=19`
 
-The canonical program, it is in `Seq.B000.C043`.
+The canonical program, it is in `Seq.B000.C044`.
 -/
 
 namespace A290140
@@ -7690,6 +7732,10 @@ namespace A290191
 /-- `or(1, n)-∑[1-10^n]` -/
 def P3701560313739952084.Spec : Prop :=
   ∀ n, P3701560313739952084.a n = A290191 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P3701560313739952084.correct : P3701560313739952084.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A290191] [A290191.P3701560313739952084.f1, A290191.P3701560313739952084.a, A290191.P8570507958163931517.f1, A290191.P8570507958163931517.a] []
 
 end A290191
 

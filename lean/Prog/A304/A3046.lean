@@ -93,6 +93,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -408,6 +409,10 @@ namespace A304605
 def P13362332145693148012.Spec : Prop :=
   ∀ n, P13362332145693148012.a n = A304605 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P13362332145693148012.correct : P13362332145693148012.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A304605] [A304605.P13362332145693148012.a, A304605.P6033134809895808055.a] [A007283, A007283.P7218590649391847614.a]
+
 end A304605
 
 /-! ## A304605.P10851990306529518206
@@ -430,6 +435,10 @@ namespace A304605
 /-- `or(26, 32*A007283(n))` -/
 def P10851990306529518206.Spec : Prop :=
   ∀ n, P10851990306529518206.a n = A304605 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P10851990306529518206.correct : P10851990306529518206.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A304605] [A304605.P10851990306529518206.a, A304605.P6033134809895808055.a] [A007283, A007283.P7218590649391847614.a]
 
 end A304605
 
@@ -476,6 +485,10 @@ namespace A304605
 /-- `xor(25, A048488(n+4)+8)` -/
 def P4204916632320393573.Spec : Prop :=
   ∀ n, P4204916632320393573.a n = A304605 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P4204916632320393573.correct : P4204916632320393573.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A304605] [A304605.P4204916632320393573.a, A304605.P6033134809895808055.a] [A048488, A048488.P11176368568571230835.a]
 
 end A304605
 

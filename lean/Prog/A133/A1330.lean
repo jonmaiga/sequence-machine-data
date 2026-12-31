@@ -98,6 +98,8 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -7984,6 +7986,10 @@ namespace A133070
 def P16569728367651974617.Spec : Prop :=
   ∀ n, P16569728367651974617.a n = A133070 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P16569728367651974617.correct : P16569728367651974617.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A133070] [A133070.P16569728367651974617.a, A133070.P9643557693333248287.a] []
+
 end A133070
 
 /-! ## A133070.P16505088101669074046
@@ -12597,6 +12603,10 @@ namespace A133090
 def P10543868017555785745.Spec : Prop :=
   ∀ n, P10543868017555785745.a n = A133090 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P10543868017555785745.correct : P10543868017555785745.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A133090] [A133090.P10543868017555785745.a, A133090.P2256212901454570226.a] []
+
 end A133090
 
 /-! ## A133090.P14235291816381041728
@@ -12619,6 +12629,10 @@ namespace A133090
 /-- `(n+2)^and(1, n+1)+n-1` -/
 def P14235291816381041728.Spec : Prop :=
   ∀ n, P14235291816381041728.a n = A133090 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P14235291816381041728.correct : P14235291816381041728.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A133090] [A133090.P14235291816381041728.a, A133090.P2256212901454570226.a] []
 
 end A133090
 
@@ -13582,6 +13596,10 @@ namespace A133095
 /-- `or(1, 3*2^n-2)-n` -/
 def P2602954401535405121.Spec : Prop :=
   ∀ n, P2602954401535405121.a n = A133095 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P2602954401535405121.correct : P2602954401535405121.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A133095] [A133095.P2602954401535405121.a, A133095.P8965919824065541320.a] []
 
 end A133095
 

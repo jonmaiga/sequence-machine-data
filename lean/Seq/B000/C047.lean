@@ -7,6 +7,34 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A328148.P17271899571613122232
+
+`(n+1)^6*((n+1)*((n+1)*((n+1)*(n+6)+10)-30)+15)`
+-/
+
+namespace A328148.P17271899571613122232
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ((n + 1) ^ 6 : ℤ) * ((n + 1 : ℤ) * (((n + 1) * ((n + 1) * (n + 6) + 10) : ℤ) - 30) + 15)
+
+end
+
+end A328148.P17271899571613122232
+
+noncomputable section
+
+/-- A328148: The number of conics tangent to five non-singular curves of degree n in general position, in a projective plane defined over an algebraically closed field of characteristic zero.
+
+Offset 1, canonical program `A328148.P17271899571613122232`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A328148 (n : ℕ) : ℤ :=
+  A328148.P17271899571613122232.a (n - 1)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A328148.provenance : SequenceMachineLib.Provenance := .assumedProven
+
 /-! ## A328152.P17055601029923378644
 
 `ogf((2x^2+x^3-x^4)/(1-5x+10x^2-10x^3+5x^4-x^5))`
@@ -29708,37 +29736,4 @@ end
 
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A342422.provenance : SequenceMachineLib.Provenance := .assumedProven
-
-/-! ## A342424.P8767699544817319728
-
-`∑{#}[n, gcd(#+1, n+1)^((n+1)/gcd(#+1, n+1))]`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A342424.P8767699544817319728
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1), (Nat.gcd (k + 1) (n + 1) : ℝ) ^ ((n + 1 : ℚ) / (Nat.gcd (k + 1) (n + 1) : ℚ) : ℝ)
-
-end
-
-end A342424.P8767699544817319728
-
-noncomputable section
-
-/-- A342424: a(n) = Sum_{k=1..n} gcd(k,n)^(n/gcd(k,n)).
-
-Offset 1, canonical program `A342424.P8767699544817319728`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A342424 (n : ℕ) : ℤ :=
-  SequenceMachineLib.roundAway (A342424.P8767699544817319728.a (n - 1))
-
-end
-
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A342424.provenance : SequenceMachineLib.Provenance := .assumedProven
 

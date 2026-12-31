@@ -51,7 +51,6 @@ import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C012
 import Seq.B001.C013
-import Seq.B001.C014
 import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
@@ -6216,7 +6215,7 @@ end A352691.P17859630063512579539
 /-!
 # A352692: a(n) + a(n+1) = 2^n for n >= 0 with a(0) = 4.
 
-The programs for A352692, the canonical program `A352692.P8551391395470935622` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A352692 has offset 0).
+The programs for A352692, the canonical program `A352692.P8551391395470935622` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A352692 has offset 0).
 
 The definition of A352692 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -6275,7 +6274,7 @@ end A352692
 
 `A001045(n)+4*(-1)^n`
 
-The canonical program, it is in `Seq.B001.C014`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A352692

@@ -105,6 +105,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind_references
@@ -1265,6 +1266,10 @@ namespace A066503
 /-- `xor(-1, ∏{p}[n+1, #])+n+2` -/
 def P7602977190447215477.Spec : Prop :=
   ∀ n, P7602977190447215477.a n = A066503 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P7602977190447215477.correct : P7602977190447215477.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A066503] [A066503.P7602977190447215477.f1, A066503.P7602977190447215477.a, A066503.P17588364347287804265.a] [A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a]
 
 end A066503
 
@@ -10470,6 +10475,10 @@ namespace A066568
 /-- `xor(-1, ∑{digits}[n, #])+n+1` -/
 def P10268125187874881620.Spec : Prop :=
   ∀ n, P10268125187874881620.a n = A066568 n
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P10268125187874881620.correct : P10268125187874881620.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A066568] [A066568.P10268125187874881620.f1, A066568.P10268125187874881620.a, A066568.P9469533663660008085.a] [A007953, A007953.P17470406891730602483.f1, A007953.P17470406891730602483.a]
 
 end A066568
 

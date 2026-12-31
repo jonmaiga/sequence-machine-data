@@ -103,6 +103,8 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_references
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -2459,6 +2461,10 @@ namespace A154323
 /-- `-xor(-1, ∑[n]²)` -/
 def P6231911823047991314.Spec : Prop :=
   ∀ n, P6231911823047991314.a n = A154323 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P6231911823047991314.correct : P6231911823047991314.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A154323] [A154323.P6231911823047991314.f1, A154323.P6231911823047991314.a, A154323.P11433666102161681324.a] []
 
 end A154323
 
@@ -8316,6 +8322,10 @@ namespace A154374
 def P2617669100467417667.Spec : Prop :=
   ∀ n, P2617669100467417667.a n = A154374 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P2617669100467417667.correct : P2617669100467417667.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A154374] [A154374.P2617669100467417667.a, A154374.P15307449778477284844.a] [A154376, A154376.P8612552982906614003.a]
+
 end A154374
 
 /-! ## A154374.P3798818385966119907
@@ -9831,7 +9841,7 @@ end A154381.P2549122461974820149
 /-!
 # A154383: Powers of 4 at even indices, two times powers of 4 at odd indices.
 
-The programs for A154383, the canonical program `A154383.P7046147364191783312` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A154383 has offset 0).
+The programs for A154383, the canonical program `A154383.P7046147364191783312` is in `Seq.B000.C027`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A154383 has offset 0).
 
 The definition of A154383 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -9867,7 +9877,7 @@ end A154383
 
 `4*a(n-2)` with `a(0)=1, a(1)=0, a(2)=4, a(3)=2`
 
-The canonical program, it is in `Seq.B000.C026`.
+The canonical program, it is in `Seq.B000.C027`.
 -/
 
 namespace A154383

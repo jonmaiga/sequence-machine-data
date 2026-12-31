@@ -106,6 +106,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.floor_residues
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
@@ -4011,6 +4012,10 @@ namespace A212739
 def P11940980104615386554.Spec : Prop :=
   ∀ n, P11940980104615386554.a n = A212739 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P11940980104615386554.correct : P11940980104615386554.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A212739] [A212739.P11940980104615386554.a, A212739.P7412624870381027946.a] []
+
 end A212739
 
 /-! ## A212739.P6826510734788872198
@@ -4056,6 +4061,10 @@ namespace A212739
 /-- `and(-1, (2^n)^n-1)` -/
 def P10847697119180663968.Spec : Prop :=
   ∀ n, P10847697119180663968.a n = A212739 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P10847697119180663968.correct : P10847697119180663968.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A212739] [A212739.P10847697119180663968.a, A212739.P7412624870381027946.a] []
 
 end A212739
 
@@ -15564,7 +15573,7 @@ end A212796.P8183501944535380598
 /-!
 # A212797: Number of spanning trees in C_2 X C_n.
 
-The programs for A212797, the canonical program `A212797.P397483104070687871` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A212797 has offset 1).
+The programs for A212797, the canonical program `A212797.P397483104070687871` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A212797 has offset 1).
 
 The definition of A212797 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -15573,7 +15582,7 @@ The definition of A212797 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `2*(n+1)*A001108(n+1)`
 
-The canonical program, it is in `Seq.B001.C010`.
+The canonical program, it is in `Seq.B001.C009`.
 -/
 
 namespace A212797

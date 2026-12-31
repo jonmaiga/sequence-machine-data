@@ -106,6 +106,8 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -5643,6 +5645,10 @@ namespace A152947
 def P9758267748019787680.Spec : Prop :=
   ∀ n, P9758267748019787680.a n = A152947 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P9758267748019787680.correct : P9758267748019787680.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A152947] [A152947.P9758267748019787680.a, A152947.P16367813442806996368.a] []
+
 end A152947
 
 /-! ## A152947.P15134382422357080450
@@ -5665,6 +5671,10 @@ namespace A152947
 /-- `-xor(C(n, 2), -1)` -/
 def P15134382422357080450.Spec : Prop :=
   ∀ n, P15134382422357080450.a n = A152947 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P15134382422357080450.correct : P15134382422357080450.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A152947] [A152947.P15134382422357080450.a, A152947.P16367813442806996368.a] []
 
 end A152947
 
@@ -6529,6 +6539,10 @@ namespace A152948
 /-- `xor(∑[1-n]-4, -1)` -/
 def P14609641718999982499.Spec : Prop :=
   ∀ n, P14609641718999982499.a n = A152948 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P14609641718999982499.correct : P14609641718999982499.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A152948] [A152948.P14609641718999982499.f1, A152948.P14609641718999982499.a, A152948.P6305161244529730027.a] []
 
 end A152948
 

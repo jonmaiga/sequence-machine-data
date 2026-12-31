@@ -83,6 +83,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.generating_function
 import Tactics.recursion_induction
@@ -3733,6 +3734,10 @@ namespace A306771
 /-- `3*or(1, 3*n+1)` -/
 def P15631998168735181613.Spec : Prop :=
   ∀ n, (P15631998168735181613.a n : ℤ) = A306771 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P15631998168735181613.correct : P15631998168735181613.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A306771] [A306771.P15631998168735181613.a, A306771.P35156319757117047.a] []
 
 end A306771
 

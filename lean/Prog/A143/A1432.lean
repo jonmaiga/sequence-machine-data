@@ -15250,7 +15250,7 @@ end A143270
 /-!
 # A143271: Triangle read by rows: A130209 * A000012 * A127648.
 
-The programs for A143271, the canonical program `A143271.P7454982716110152083` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A143271 has offset 1).
+The programs for A143271, the canonical program `A143271.P7454982716110152083` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A143271 has offset 1).
 
 The definition of A143271 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -15259,7 +15259,7 @@ The definition of A143271 is `conjectured`: the Lean definition is a formula tha
 
 `(col(n)+1)*∏{e}[row(n)+1, #+1]`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C026`.
 -/
 
 namespace A143271

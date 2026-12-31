@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -98,6 +99,11 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A035900: Coordination sequence for diamond structure D^+_48. (Edges defined by l_1 norm = 1.).
@@ -1819,6 +1825,10 @@ namespace A035927
 /-- `or(n, -1)+C(n+9, 9)` -/
 def P12516516057627013034.Spec : Prop :=
   ∀ n, P12516516057627013034.a n = A035927 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P12516516057627013034.correct : P12516516057627013034.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A035927] [A035927.P12516516057627013034.a, A035927.P5963660235913258710.a] []
 
 end A035927
 

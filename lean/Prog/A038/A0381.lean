@@ -39,6 +39,7 @@ import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C045
+import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C050
@@ -112,6 +113,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind
@@ -4812,6 +4814,10 @@ namespace A038129
 /-- `floor(n*root(2, 3))+and(2, char[1])` -/
 def P17809835752384371639.Spec : Prop :=
   ∀ n, P17809835752384371639.a n = A038129 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P17809835752384371639.correct : P17809835752384371639.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A038129] [A038129.P17809835752384371639.f1, A038129.P17809835752384371639.a, A038129.P8954428659597837511.a] []
 
 end A038129
 

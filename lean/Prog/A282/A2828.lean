@@ -96,6 +96,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.floor_residues
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -4472,6 +4473,10 @@ namespace A282848
 def P11008849213359529797.Spec : Prop :=
   ∀ n, (P11008849213359529797.a n : ℤ) = A282848 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P11008849213359529797.correct : P11008849213359529797.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A282848] [A282848.P11008849213359529797.a, A282848.P13763061232083351135.a] []
+
 end A282848
 
 /-! ## A282848.P6749779767024170587
@@ -4518,6 +4523,10 @@ namespace A282848
 def P4805534327225255032.Spec : Prop :=
   ∀ n, P4805534327225255032.a n = A282848 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P4805534327225255032.correct : P4805534327225255032.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A282848] [A282848.P4805534327225255032.a, A282848.P13763061232083351135.a] []
+
 end A282848
 
 /-! ## A282848.P12926204542321946523
@@ -4540,6 +4549,10 @@ namespace A282848
 /-- `3*n-and(n-3, -4)` -/
 def P12926204542321946523.Spec : Prop :=
   ∀ n, P12926204542321946523.a n = A282848 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P12926204542321946523.correct : P12926204542321946523.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A282848] [A282848.P12926204542321946523.a, A282848.P13763061232083351135.a] []
 
 end A282848
 
@@ -4646,6 +4659,10 @@ namespace A282848
 def P10188325144115219861.Spec : Prop :=
   ∀ n, (P10188325144115219861.a n : ℤ) = A282848 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P10188325144115219861.correct : P10188325144115219861.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A282848] [A282848.P10188325144115219861.a, A282848.P13763061232083351135.a] []
+
 end A282848
 
 /-! ## A282848.P13782609314287373621
@@ -4668,6 +4685,10 @@ namespace A282848
 /-- `and(3, n+1)+n+3+n` -/
 def P13782609314287373621.Spec : Prop :=
   ∀ n, (P13782609314287373621.a n : ℤ) = A282848 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P13782609314287373621.correct : P13782609314287373621.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A282848] [A282848.P13782609314287373621.a, A282848.P13763061232083351135.a] []
 
 end A282848
 

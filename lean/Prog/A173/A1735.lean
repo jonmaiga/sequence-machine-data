@@ -105,6 +105,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.floor_residues
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
@@ -3991,6 +3992,10 @@ namespace A173524
 /-- `a(floor(n/4))+and(3, n)` -/
 def P4853917848569825488.Spec : Prop :=
   ∀ n, (P4853917848569825488.a n : ℤ) = A173524 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P4853917848569825488.correct : P4853917848569825488.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A173524] [A173524.P4853917848569825488.a, A173524.P13458821933964064182.a] []
 
 end A173524
 

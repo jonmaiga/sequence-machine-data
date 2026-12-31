@@ -92,6 +92,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind_references
@@ -6324,7 +6325,7 @@ end A083175
 /-!
 # A083176: Arithmetic means of rows of A083173.
 
-The programs for A083176, the canonical program `A083176.P12552362125242154043` is in `Seq.B001.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A083176 has offset 1).
+The programs for A083176, the canonical program `A083176.P7745116735618264883` is in `Seq.B000.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A083176 has offset 1).
 
 The definition of A083176 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A083175, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -6332,9 +6333,17 @@ The definition of A083176 is `conditional`: the Lean definition is an OEIS formu
 /-! ## A083176.P12552362125242154043
 
 `A083175(n+1)/(n+1)`
-
-The canonical program, it is in `Seq.B001.C004`.
 -/
+
+namespace A083176.P12552362125242154043
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A083175 (n + 1) : ℚ) / (n + 1 : ℚ)
+
+end
+
+end A083176.P12552362125242154043
 
 namespace A083176
 
@@ -6342,31 +6351,28 @@ namespace A083176
 def P12552362125242154043.Spec : Prop :=
   ∀ n, P12552362125242154043.a n = (A083176 (n + 1) : ℚ)
 
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P12552362125242154043.correct : P12552362125242154043.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A083176] [A083176.P12552362125242154043.a, A083176.P7745116735618264883.f1, A083176.P7745116735618264883.a] [A083175, A083175.P13449966882912245673.f1, A083175.P13449966882912245673.a]
+
 end A083176
 
 /-! ## A083176.P7745116735618264883
 
 `(ceil(n/2)+1)*p?[abs(xor(n, -2))]`
+
+The canonical program, it is in `Seq.B000.C015`.
 -/
-
-namespace A083176.P7745116735618264883
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |Int.xor (n : ℤ) (-2)|
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (⌈(n : ℚ) / 2⌉ + 1) * f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
-
-end
-
-end A083176.P7745116735618264883
 
 namespace A083176
 
 /-- `(ceil(n/2)+1)*p?[abs(xor(n, -2))]` -/
 def P7745116735618264883.Spec : Prop :=
   ∀ n, P7745116735618264883.a n = A083176 (n + 1)
+
+theorem P7745116735618264883.correct : P7745116735618264883.Spec := by
+  intro n
+  simp only [A083176, Nat.add_sub_cancel]
 
 end A083176
 

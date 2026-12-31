@@ -104,6 +104,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind
@@ -3868,6 +3869,10 @@ namespace A160538
 /-- `Δ[(xor(n, -1)*n)²]*n` -/
 def P16939869874935193716.Spec : Prop :=
   ∀ n, P16939869874935193716.a n = A160538 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P16939869874935193716.correct : P16939869874935193716.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A160538] [A160538.P16939869874935193716.f1, A160538.P16939869874935193716.a, A160538.P2096202092056556085.a] []
 
 end A160538
 

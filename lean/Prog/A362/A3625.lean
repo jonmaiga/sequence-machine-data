@@ -100,6 +100,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -2735,6 +2736,10 @@ namespace A362555
 /-- `abs(xor(5^n, -1)-n)` -/
 def P9248266181311329718.Spec : Prop :=
   ∀ n, P9248266181311329718.a n = A362555 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P9248266181311329718.correct : P9248266181311329718.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A362555] [A362555.P9248266181311329718.a, A362555.P8565414055957789994.a] []
 
 end A362555
 

@@ -45,6 +45,7 @@ import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C005
+import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
@@ -104,6 +105,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.unfold_grind_references
@@ -3143,6 +3145,10 @@ namespace A120849
 /-- `xor(xor(5*n, -1)-A001047(n), -1)` -/
 def P13813440117284319253.Spec : Prop :=
   ∀ n, P13813440117284319253.a n = A120849 n
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P13813440117284319253.correct : P13813440117284319253.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A120849] [A120849.P13813440117284319253.a, A120849.P12240104246286886661.a] [A001047, A001047.P13659031121335709313.a]
 
 end A120849
 

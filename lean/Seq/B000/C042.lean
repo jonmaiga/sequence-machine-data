@@ -7,6 +7,36 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A271324.P6633347137656778715
+
+`n+floor(n/4)+n%4`
+
+The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+-/
+
+namespace A271324.P6633347137656778715
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (n : ℤ) + ⌊(n : ℚ) / 4⌋ + ((n % 4 : ℕ) : ℤ)
+
+end
+
+end A271324.P6633347137656778715
+
+noncomputable section
+
+/-- A271324: a(n) = n + floor(n/4) + (n mod 4).
+
+Offset 0, canonical program `A271324.P6633347137656778715`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `n+floor(n/4)+n%4` (program `A271324.P6633347137656778715`, by `A271324.P6633347137656778715.correct`). Lean does not check the parsing of the name. -/
+def A271324 (n : ℕ) : ℤ :=
+  A271324.P6633347137656778715.a n
+
+end
+
+/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `n+floor(n/4)+n%4` (program `A271324.P6633347137656778715`, by `A271324.P6633347137656778715.correct`). Lean does not check the parsing of the name. -/
+def A271324.provenance : SequenceMachineLib.Provenance := .verified
+
 /-! ## A271330.P5042407682188181510
 
 `(1+a(n-1)^3)/a(n-2)` with `a(0)=2, a(1)=3`
@@ -29028,32 +29058,4 @@ end
 
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A280059.provenance : SequenceMachineLib.Provenance := .assumedProven
-
-/-! ## A280064.P8100231062646994837
-
-`ogf((1-x-2x^2+4x^3-4x^4-6x^5+x^6-2x^7-x^8)/(1-3x-x^2+6x^3-5x^4+2x^5+2x^6+x^7))`
--/
-
-namespace A280064.P8100231062646994837
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, -1, -2, 4, -4, -6, 1, -2, -1] [1, -3, -1, 6, -5, 2, 2, 1] n
-
-end
-
-end A280064.P8100231062646994837
-
-noncomputable section
-
-/-- A280064: Number of n X 3 0..1 arrays with no element unequal to a strict majority of its horizontal, vertical and antidiagonal neighbors and with new values introduced in order 0 sequentially upwards.
-
-Offset 1, canonical program `A280064.P8100231062646994837`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 227 terms. -/
-def A280064 (n : ℕ) : ℤ :=
-  A280064.P8100231062646994837.a (n - 1)
-
-end
-
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 227 terms. -/
-def A280064.provenance : SequenceMachineLib.Provenance := .conjectured
 

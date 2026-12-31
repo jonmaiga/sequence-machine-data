@@ -107,6 +107,8 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
@@ -4085,7 +4087,7 @@ end A139240
 /-!
 # A139241: Second differences of Mersenne numbers A001348.
 
-The programs for A139241, the canonical program `A139241.P6866391477972766217` is in `Seq.B001.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139241 has offset 1).
+The programs for A139241, the canonical program `A139241.P6866391477972766217` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139241 has offset 1).
 
 The definition of A139241 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4094,7 +4096,7 @@ The definition of A139241 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `2^A000040(n+3)-2^(A000040(n+2)+1)+2^A000040(n+1)`
 
-The canonical program, it is in `Seq.B001.C007`.
+The canonical program, it is in `Seq.B001.C006`.
 -/
 
 namespace A139241
@@ -10036,6 +10038,10 @@ namespace A139271
 def P15898141513927047145.Spec : Prop :=
   ∀ n, P15898141513927047145.a n = A139271 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P15898141513927047145.correct : P15898141513927047145.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A139271] [A139271.P15898141513927047145.a, A139271.P9268409364969855600.a] []
+
 end A139271
 
 /-! ## A139271.P5918366377084042702
@@ -10144,6 +10150,10 @@ namespace A139271
 /-- `xor(1, A033567(n))` -/
 def P18327227256395783557.Spec : Prop :=
   ∀ n, P18327227256395783557.a n = A139271 n
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P18327227256395783557.correct : P18327227256395783557.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A139271] [A139271.P18327227256395783557.a, A139271.P9268409364969855600.a] [A033567, A033567.P4876348831150855649.a]
 
 end A139271
 
@@ -12678,6 +12688,10 @@ namespace A139276
 def P18377200927971994422.Spec : Prop :=
   ∀ n, P18377200927971994422.a n = A139276 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P18377200927971994422.correct : P18377200927971994422.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A139276] [A139276.P18377200927971994422.a, A139276.P12504943694030977300.a] []
+
 end A139276
 
 /-! ## A139276.P12893795919024887242
@@ -13202,6 +13216,10 @@ namespace A139277
 def P14231001419766006277.Spec : Prop :=
   ∀ n, P14231001419766006277.a n = A139277 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P14231001419766006277.correct : P14231001419766006277.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A139277] [A139277.P14231001419766006277.a, A139277.P7712727305449482595.a] []
+
 end A139277
 
 /-! ## A139277.P1286484858044707921
@@ -13224,6 +13242,10 @@ namespace A139277
 /-- `n*xor(6, 8*n)-n` -/
 def P1286484858044707921.Spec : Prop :=
   ∀ n, P1286484858044707921.a n = A139277 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P1286484858044707921.correct : P1286484858044707921.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A139277] [A139277.P1286484858044707921.a, A139277.P7712727305449482595.a] []
 
 end A139277
 

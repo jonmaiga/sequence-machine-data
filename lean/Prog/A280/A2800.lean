@@ -109,6 +109,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -5498,6 +5499,10 @@ namespace A280059
 def P8360657659777661505.Spec : Prop :=
   ∀ n, (P8360657659777661505.a n : ℤ) = A280059 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P8360657659777661505.correct : P8360657659777661505.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A280059] [A280059.P8360657659777661505.a, A280059.P842335069521915048.a] []
+
 end A280059
 
 /-! ## A280059.P10596249845316243299
@@ -5520,6 +5525,10 @@ namespace A280059
 /-- `(2*n+1)²*xor(1, 4*n)` -/
 def P10596249845316243299.Spec : Prop :=
   ∀ n, (P10596249845316243299.a n : ℤ) = A280059 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P10596249845316243299.correct : P10596249845316243299.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A280059] [A280059.P10596249845316243299.a, A280059.P842335069521915048.a] []
 
 end A280059
 
@@ -5896,7 +5905,7 @@ end A280063.P8707541460675282390
 /-!
 # A280064: Number of n X 3 0..1 arrays with no element unequal to a strict majority of its horizontal, vertical and antidiagonal neighbors and with new values introduced in order 0 sequentially upwards.
 
-The programs for A280064, the canonical program `A280064.P8100231062646994837` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A280064 has offset 1).
+The programs for A280064, the canonical program `A280064.P8100231062646994837` is in `Seq.B000.C043`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A280064 has offset 1).
 
 The definition of A280064 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 227 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -5905,7 +5914,7 @@ The definition of A280064 is `conjectured`: the Lean definition is a formula tha
 
 `ogf((1-x-2x^2+4x^3-4x^4-6x^5+x^6-2x^7-x^8)/(1-3x-x^2+6x^3-5x^4+2x^5+2x^6+x^7))`
 
-The canonical program, it is in `Seq.B000.C042`.
+The canonical program, it is in `Seq.B000.C043`.
 -/
 
 namespace A280064

@@ -25285,6 +25285,37 @@ end
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 7490 terms. -/
 def A083175.provenance : SequenceMachineLib.Provenance := .conjectured
 
+/-! ## A083176.P7745116735618264883
+
+`(ceil(n/2)+1)*p?[abs(xor(n, -2))]`
+-/
+
+namespace A083176.P7745116735618264883
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  |Int.xor (n : ℤ) (-2)|
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (⌈(n : ℚ) / 2⌉ + 1) * f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
+
+end
+
+end A083176.P7745116735618264883
+
+noncomputable section
+
+/-- A083176: Arithmetic means of rows of A083173.
+
+Offset 1, canonical program `A083176.P7745116735618264883`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A083175, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A083176 (n : ℕ) : ℤ :=
+  A083176.P7745116735618264883.a (n - 1)
+
+end
+
+/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A083175, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A083176.provenance : SequenceMachineLib.Provenance := .conditional
+
 /-! ## A083178.P18214434896536918023
 
 `11*a(n-3)-10*a(n-6)` with `a(0)=1, a(1)=2, a(2)=3, a(3)=22, a(4)=32, a(5)=33, a(6)=322`
@@ -29013,34 +29044,4 @@ end
 
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A083811.provenance : SequenceMachineLib.Provenance := .assumedProven
-
-/-! ## A083813.P14654733700154790409
-
-`3*(10^(n+1)-1)`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A083813.P14654733700154790409
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  3 * ((10 ^ (n + 1) : ℤ) - 1)
-
-end
-
-end A083813.P14654733700154790409
-
-noncomputable section
-
-/-- A083813: a(n) = 3*(10^n - 1).
-
-Offset 1, canonical program `A083813.P14654733700154790409`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `3*(10^(n+1)-1)` (program `A083813.P14654733700154790409`, by `A083813.P14654733700154790409.correct`). Lean does not check the parsing of the name. -/
-def A083813 (n : ℕ) : ℤ :=
-  A083813.P14654733700154790409.a (n - 1)
-
-end
-
-/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `3*(10^(n+1)-1)` (program `A083813.P14654733700154790409`, by `A083813.P14654733700154790409.correct`). Lean does not check the parsing of the name. -/
-def A083813.provenance : SequenceMachineLib.Provenance := .verified
 

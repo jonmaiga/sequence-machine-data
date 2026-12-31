@@ -101,6 +101,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_references
 import Tactics.common_recurrence
 import Tactics.unfold_references
 
@@ -2803,6 +2804,10 @@ namespace A381232
 /-- `(A339265(n)-A255175(n))*A339265(n)` -/
 def P11475041991435356523.Spec : Prop :=
   ∀ n, P11475041991435356523.a n = A381232 n
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P11475041991435356523.correct : P11475041991435356523.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A381232] [A381232.P11475041991435356523.a, A381232.P8771641921475039308.a] [A255175, A255175.P5498492901961726310.a, A339265, A339265.P9331210432347120952.a, A196199, A196199.P3919230471390252242.a]
 
 end A381232
 

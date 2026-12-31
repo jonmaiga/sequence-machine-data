@@ -116,6 +116,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.floor_residues
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.induction_first_order
@@ -15149,6 +15150,10 @@ namespace A139579
 def P16595901013187879357.Spec : Prop :=
   ∀ n, (P16595901013187879357.a n : ℤ) = A139579 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P16595901013187879357.correct : P16595901013187879357.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A139579] [A139579.P16595901013187879357.a, A139579.P16497202285890633283.a] []
+
 end A139579
 
 /-! ## A139579.P11201460582589840098
@@ -15225,6 +15230,10 @@ namespace A139579
 /-- `and(n*(2*n+15), -1)` -/
 def P116202166437036202.Spec : Prop :=
   ∀ n, P116202166437036202.a n = A139579 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P116202166437036202.correct : P116202166437036202.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A139579] [A139579.P116202166437036202.a, A139579.P16497202285890633283.a] []
 
 end A139579
 

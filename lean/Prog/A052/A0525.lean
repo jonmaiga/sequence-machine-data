@@ -101,6 +101,8 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -11792,6 +11794,10 @@ namespace A052549
 def P606962949634374277.Spec : Prop :=
   ∀ n, (P606962949634374277.a n : ℤ) = A052549 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P606962949634374277.correct : P606962949634374277.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A052549] [A052549.P606962949634374277.a, A052549.P17972618579142578720.a] []
+
 end A052549
 
 /-! ## A052549.P2764289321589108772
@@ -11814,6 +11820,10 @@ namespace A052549
 /-- `xor(1, 2*a(n-1))` -/
 def P2764289321589108772.Spec : Prop :=
   ∀ n, (P2764289321589108772.a n : ℤ) = A052549 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P2764289321589108772.correct : P2764289321589108772.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A052549] [A052549.P2764289321589108772.a, A052549.P17972618579142578720.a] []
 
 end A052549
 
@@ -12709,6 +12719,10 @@ namespace A052551
 def P16707046023538801469.Spec : Prop :=
   ∀ n, (P16707046023538801469.a n : ℤ) = A052551 n
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P16707046023538801469.correct : P16707046023538801469.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A052551] [A052551.P16707046023538801469.a, A052551.P12451787209951696191.a] []
+
 end A052551
 
 /-! ## A052551.P17924115213856473060
@@ -12731,6 +12745,10 @@ namespace A052551
 /-- `xor(1, 2*a(n-2))` -/
 def P17924115213856473060.Spec : Prop :=
   ∀ n, (P17924115213856473060.a n : ℤ) = A052551 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P17924115213856473060.correct : P17924115213856473060.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A052551] [A052551.P17924115213856473060.a, A052551.P12451787209951696191.a] []
 
 end A052551
 

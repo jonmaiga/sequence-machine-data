@@ -109,6 +109,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged_references
 import Tactics.generating_function
@@ -284,6 +285,10 @@ namespace A293502
 /-- `and(floor(n*n*sqrt(2)), -1)` -/
 def P11339817789417338871.Spec : Prop :=
   ∀ n, P11339817789417338871.a n = A293502 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P11339817789417338871.correct : P11339817789417338871.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A293502] [A293502.P11339817789417338871.a, A293502.P3839236656667818.a] []
 
 end A293502
 

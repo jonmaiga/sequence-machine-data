@@ -94,6 +94,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C023
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -4383,6 +4384,10 @@ namespace A272850
 /-- `or(1, (2*n+1)*Δ[n^4])` -/
 def P4074725981948242272.Spec : Prop :=
   ∀ n, P4074725981948242272.a n = A272850 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P4074725981948242272.correct : P4074725981948242272.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A272850] [A272850.P4074725981948242272.f1, A272850.P4074725981948242272.a, A272850.P3692482739853026065.a] []
 
 end A272850
 

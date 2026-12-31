@@ -7,6 +7,36 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A172501.P6615484569348506602
+
+`C(n+8, 8)*6^n`
+
+The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+-/
+
+namespace A172501.P6615484569348506602
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Nat.choose (n + 8) 8 * 6 ^ n
+
+end
+
+end A172501.P6615484569348506602
+
+noncomputable section
+
+/-- A172501: a(n) = binomial(n+8,8)*6^n.
+
+Offset 0, canonical program `A172501.P6615484569348506602`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `C(n+8, 8)*6^n` (program `A172501.P6615484569348506602`, by `A172501.P6615484569348506602.correct`). Lean does not check the parsing of the name. -/
+def A172501 (n : ℕ) : ℤ :=
+  (A172501.P6615484569348506602.a n : ℤ)
+
+end
+
+/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `C(n+8, 8)*6^n` (program `A172501.P6615484569348506602`, by `A172501.P6615484569348506602.correct`). Lean does not check the parsing of the name. -/
+def A172501.provenance : SequenceMachineLib.Provenance := .verified
+
 /-! ## A172510.P345942601950560389
 
 `C(n+4, 4)*8^n`
@@ -29106,32 +29136,4 @@ end
 
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A179956.provenance : SequenceMachineLib.Provenance := .assumedProven
-
-/-! ## A179962.P6950034659087760882
-
-`ogf((24-78x+26x^2)/(1-7x+12x^2))`
--/
-
-namespace A179962.P6950034659087760882
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [24, -78, 26] [1, -7, 12] n
-
-end
-
-end A179962.P6950034659087760882
-
-noncomputable section
-
-/-- A179962: Number of permutations p of [2*n+4] such that |p(i)-p(i-1)| > n for i>1.
-
-Offset 0, canonical program `A179962.P6950034659087760882`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A179962 (n : ℕ) : ℤ :=
-  A179962.P6950034659087760882.a n
-
-end
-
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A179962.provenance : SequenceMachineLib.Provenance := .assumedProven
 

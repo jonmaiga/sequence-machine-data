@@ -109,6 +109,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C023
 import Seq.Opaque.C024
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold
@@ -1648,6 +1649,10 @@ namespace A258016
 def P4050380149140554372.Spec : Prop :=
   ∀ n, (P4050380149140554372.a n : ℤ) = A258016 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P4050380149140554372.correct : P4050380149140554372.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A258016] [A258016.P4050380149140554372.a, A258016.P13445430890878285822.a] []
+
 end A258016
 
 /-! ## A258016.P17475573678113217494
@@ -1700,6 +1705,10 @@ namespace A258016
 /-- `21*(n+1)-(and(1, n)+2)` -/
 def P15233065895199296484.Spec : Prop :=
   ∀ n, P15233065895199296484.a n = A258016 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P15233065895199296484.correct : P15233065895199296484.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A258016] [A258016.P15233065895199296484.a, A258016.P13445430890878285822.a] []
 
 end A258016
 

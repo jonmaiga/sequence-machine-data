@@ -59,34 +59,6 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
-/-! ## A250131.P14556995475224648874
-
-`A065330(A004166(1+n))`
--/
-
-namespace A250131.P14556995475224648874
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A065330 (A004166 (1 + n)).toNat
-
-end
-
-end A250131.P14556995475224648874
-
-noncomputable section
-
-/-- A250131: a(n) is the odd part of the digital sum of 3^n divided by the maximal possible power of 3.
-
-Offset 1, canonical program `A250131.P14556995475224648874`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 4561 terms. -/
-def A250131 (n : ℕ) : ℤ :=
-  A250131.P14556995475224648874.a (n - 1)
-
-end
-
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 4561 terms. -/
-def A250131.provenance : SequenceMachineLib.Provenance := .conjectured
-
 /-! ## A250426.P3029081105641093597
 
 `A008805(n+2)*A008805(n+3)*A002620(n+4)`
@@ -29473,4 +29445,34 @@ end
 
 /-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A048724(n)%3` (program `A284574.P4446651939462515154`, by `A284574.P4446651939462515154.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. -/
 def A284574.provenance : SequenceMachineLib.Provenance := .verified
+
+/-! ## A284575.P3758436185996907725
+
+`A048725(n)%3`
+
+The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+-/
+
+namespace A284575.P3758436185996907725
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A048725 n) 3
+
+end
+
+end A284575.P3758436185996907725
+
+noncomputable section
+
+/-- A284575: a(n) = A048725(n) mod 3.
+
+Offset 0, canonical program `A284575.P3758436185996907725`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A284575 (n : ℕ) : ℤ :=
+  A284575.P3758436185996907725.a n
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A284575.provenance : SequenceMachineLib.Provenance := .assumedProven
 

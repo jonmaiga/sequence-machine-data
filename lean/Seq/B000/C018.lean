@@ -7,6 +7,34 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A097738.P13531765774211978018
+
+`326*a(n-1)-a(n-2)` with `a(0)=1, a(1)=327`
+-/
+
+namespace A097738.P13531765774211978018
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 327] fun n a =>
+  326 * a (n - 1) - a (n - 2)
+
+end
+
+end A097738.P13531765774211978018
+
+noncomputable section
+
+/-- A097738: Pell equation solutions (9*a(n))^2 - 82*b(n)^2 = -1 with b(n):=A097739(n), n >= 0.
+
+Offset 0, canonical program `A097738.P13531765774211978018`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A097738 (n : ℕ) : ℤ :=
+  A097738.P13531765774211978018.a n
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A097738.provenance : SequenceMachineLib.Provenance := .assumedProven
+
 /-! ## A097739.P15598569974325785591
 
 `326*a(n-1)-a(n-2)` with `a(0)=1, a(1)=325`
@@ -29139,32 +29167,4 @@ end
 
 /-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `floor(1+sqrt(2*n+1))` (program `A102515.P16770355387636139013`, by `A102515.P16770355387636139013.correct`). Lean does not check the parsing of the name. -/
 def A102515.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A102516.P6892957859011433415
-
-`ogf((x-x^2)/(1-3x+3x^2-x^3-x^6))`
--/
-
-namespace A102516.P6892957859011433415
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 1, -1] [1, -3, 3, -1, 0, 0, -1] n
-
-end
-
-end A102516.P6892957859011433415
-
-noncomputable section
-
-/-- A102516: Sum C(n-3k,3k+1), k=0..floor(n/6).
-
-Offset 0, canonical program `A102516.P6892957859011433415`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A102516 (n : ℕ) : ℤ :=
-  A102516.P6892957859011433415.a n
-
-end
-
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A102516.provenance : SequenceMachineLib.Provenance := .assumedProven
 

@@ -97,6 +97,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.floor_residues
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
@@ -3382,6 +3383,10 @@ namespace A291938
 /-- `2^n*(and(1, n)+n)` -/
 def P130622138290751996.Spec : Prop :=
   ∀ n, (P130622138290751996.a n : ℤ) = A291938 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P130622138290751996.correct : P130622138290751996.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A291938] [A291938.P130622138290751996.a, A291938.P4025716546915177949.a] []
 
 end A291938
 

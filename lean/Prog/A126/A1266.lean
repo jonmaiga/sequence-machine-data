@@ -98,6 +98,8 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -4201,6 +4203,10 @@ namespace A126645
 def P2647700159570364845.Spec : Prop :=
   ∀ n, P2647700159570364845.a n = A126645 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P2647700159570364845.correct : P2647700159570364845.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A126645] [A126645.P2647700159570364845.f1, A126645.P2647700159570364845.a, A126645.P7976440698526259015.a] [A255459, A255459.P9954296886225926394.a]
+
 end A126645
 
 /-! ## A126645.P13409719770186787984
@@ -4519,6 +4525,10 @@ namespace A126646
 def P6746750561918945536.Spec : Prop :=
   ∀ n, P6746750561918945536.a n = A126646 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P6746750561918945536.correct : P6746750561918945536.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A126646] [A126646.P6746750561918945536.a, A126646.P3746310572697910447.a] []
+
 end A126646
 
 /-! ## A126646.P15677564456858708960
@@ -4588,6 +4598,10 @@ namespace A126646
 def P7723161115669728357.Spec : Prop :=
   ∀ n, P7723161115669728357.a n = A126646 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P7723161115669728357.correct : P7723161115669728357.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A126646] [A126646.P7723161115669728357.a, A126646.P3746310572697910447.a] []
+
 end A126646
 
 /-! ## A126646.P3233948754068966014
@@ -4633,6 +4647,10 @@ namespace A126646
 /-- `-xor(1, -2^(n+1))` -/
 def P11725514923091610518.Spec : Prop :=
   ∀ n, P11725514923091610518.a n = A126646 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P11725514923091610518.correct : P11725514923091610518.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A126646] [A126646.P11725514923091610518.a, A126646.P3746310572697910447.a] []
 
 end A126646
 

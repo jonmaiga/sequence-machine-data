@@ -104,6 +104,8 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -8746,7 +8748,7 @@ end A123162
 /-!
 # A123163: Triangle T(n, k) = binomial((n-k)^2, k^2) read by rows.
 
-The programs for A123163, the canonical program `A123163.P3773986711139881988` is in `Seq.B000.C021`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A123163 has offset 0).
+The programs for A123163, the canonical program `A123163.P3773986711139881988` is in `Seq.B000.C022`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A123163 has offset 0).
 
 The definition of A123163 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `C((row(n)-col(n))², col(n)²)` (program `A123163.P3773986711139881988`, by `A123163.P3773986711139881988.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -8755,7 +8757,7 @@ The definition of A123163 is `verified`: the Lean definition is proven equivalen
 
 `C((row(n)-col(n))², col(n)²)`
 
-The canonical program, it is in `Seq.B000.C021`.
+The canonical program, it is in `Seq.B000.C022`.
 -/
 
 namespace A123163
@@ -10383,6 +10385,10 @@ namespace A123167
 def P5337758425364055413.Spec : Prop :=
   ∀ n, P5337758425364055413.a n = A123167 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P5337758425364055413.correct : P5337758425364055413.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A123167] [A123167.P5337758425364055413.a, A123167.P5272996995479382944.a] []
+
 end A123167
 
 /-! ## A123167.P17574720343512401444
@@ -11175,6 +11181,10 @@ namespace A123169
 /-- `xor(4, a(n-2)+6)+6` -/
 def P7634182287347133997.Spec : Prop :=
   ∀ n, (P7634182287347133997.a n : ℤ) = A123169 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P7634182287347133997.correct : P7634182287347133997.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A123169] [A123169.P7634182287347133997.a, A123169.P15423371991629806374.a] []
 
 end A123169
 
@@ -14152,6 +14162,10 @@ namespace A123197
 def P6555359395345154281.Spec : Prop :=
   ∀ n, P6555359395345154281.a n = A123197 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P6555359395345154281.correct : P6555359395345154281.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A123197] [A123197.P6555359395345154281.a, A123197.P10100107807936969848.a] []
+
 end A123197
 
 /-! ## A123197.P4946588169547451758
@@ -14835,6 +14849,10 @@ namespace A123198
 def P11709943646205262804.Spec : Prop :=
   ∀ n, P11709943646205262804.a n = A123198 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P11709943646205262804.correct : P11709943646205262804.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A123198] [A123198.P11709943646205262804.a, A123198.P11688853995310839355.a] []
+
 end A123198
 
 /-! ## A123198.P8482333935931841322
@@ -14857,6 +14875,10 @@ namespace A123198
 /-- `xor(1, -(2*n))²*(n+1)²` -/
 def P8482333935931841322.Spec : Prop :=
   ∀ n, P8482333935931841322.a n = A123198 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P8482333935931841322.correct : P8482333935931841322.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A123198] [A123198.P8482333935931841322.a, A123198.P11688853995310839355.a] []
 
 end A123198
 

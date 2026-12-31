@@ -103,6 +103,8 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -6899,6 +6901,10 @@ namespace A118057
 def P13314192944214886444.Spec : Prop :=
   ∀ n, (P13314192944214886444.a n : ℤ) = A118057 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P13314192944214886444.correct : P13314192944214886444.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A118057] [A118057.P13314192944214886444.a, A118057.P16718058190534757251.a] []
+
 end A118057
 
 /-! ## A118057.P13922786898014665830
@@ -7346,6 +7352,10 @@ namespace A118059
 /-- `or(1, n*Δ[A017654(n)])` -/
 def P15723346534644704190.Spec : Prop :=
   ∀ n, P15723346534644704190.a n = A118059 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P15723346534644704190.correct : P15723346534644704190.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A118059] [A118059.P15723346534644704190.f1, A118059.P15723346534644704190.a, A118059.P8966734553838584985.a] [A017654, A017654.P15848109358674397371.a]
 
 end A118059
 

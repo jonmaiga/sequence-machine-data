@@ -111,6 +111,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.unfold_references
@@ -1171,6 +1172,10 @@ namespace A071317
 /-- `and(∑[∑{digits}[n*n, #]], -1)` -/
 def P9175801285331094098.Spec : Prop :=
   ∀ n, P9175801285331094098.a n = A071317 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P9175801285331094098.correct : P9175801285331094098.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A071317] [A071317.P9175801285331094098.f2, A071317.P9175801285331094098.f1, A071317.P9175801285331094098.a, A071317.P5540191964969439295.f2, A071317.P5540191964969439295.f1, A071317.P5540191964969439295.a] []
 
 end A071317
 

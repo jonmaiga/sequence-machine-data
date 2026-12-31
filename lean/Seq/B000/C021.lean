@@ -7,6 +7,34 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A116761.P2614707305124889836
+
+`ogf((1-7x+21x^2-30x^3+20x^4-8x^5+2x^6)/(1-9x+33x^2-63x^3+66x^4-36x^5+8x^6))`
+-/
+
+namespace A116761.P2614707305124889836
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, -7, 21, -30, 20, -8, 2] [1, -9, 33, -63, 66, -36, 8] n
+
+end
+
+end A116761.P2614707305124889836
+
+noncomputable section
+
+/-- A116761: Number of permutations of length n which avoid the patterns 2143, 3124, 3421.
+
+Offset 1, canonical program `A116761.P2614707305124889836`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A116761 (n : ℕ) : ℤ :=
+  A116761.P2614707305124889836.a (n - 1)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A116761.provenance : SequenceMachineLib.Provenance := .assumedProven
+
 /-! ## A116762.P3261417708279722493
 
 `ogf((1-5x+13x^2-14x^3+17x^4-8x^5-x^6-3x^7+4x^8-x^9)/(1-7x+21x^2-35x^3+35x^4-21x^5+7x^6-x^7))`
@@ -29315,34 +29343,4 @@ end
 
 /-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(n^5-n^4-n^3+n²-1)*a(n-5)` (program `A123150.P6190787364319059893`, by `A123150.P6190787364319059893.correct`). Lean does not check the parsing of the name. -/
 def A123150.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A123163.P3773986711139881988
-
-`C((row(n)-col(n))², col(n)²)`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A123163.P3773986711139881988
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.choose (((SequenceMachineLib.triRow n : ℤ) - (SequenceMachineLib.triCol n : ℤ)) ^ 2).toNat (SequenceMachineLib.triCol n ^ 2)
-
-end
-
-end A123163.P3773986711139881988
-
-noncomputable section
-
-/-- A123163: Triangle T(n, k) = binomial((n-k)^2, k^2) read by rows.
-
-Offset 0, canonical program `A123163.P3773986711139881988`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `C((row(n)-col(n))², col(n)²)` (program `A123163.P3773986711139881988`, by `A123163.P3773986711139881988.correct`). Lean does not check the parsing of the name. -/
-def A123163 (n : ℕ) : ℤ :=
-  (A123163.P3773986711139881988.a n : ℤ)
-
-end
-
-/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `C((row(n)-col(n))², col(n)²)` (program `A123163.P3773986711139881988`, by `A123163.P3773986711139881988.correct`). Lean does not check the parsing of the name. -/
-def A123163.provenance : SequenceMachineLib.Provenance := .verified
 

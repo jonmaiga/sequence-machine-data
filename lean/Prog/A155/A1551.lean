@@ -111,6 +111,8 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.floor_residues
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
@@ -3809,6 +3811,10 @@ namespace A155120
 def P12304646546908219354.Spec : Prop :=
   ∀ n, P12304646546908219354.a n = A155120 n
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P12304646546908219354.correct : P12304646546908219354.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A155120] [A155120.P12304646546908219354.f1, A155120.P12304646546908219354.a, A155120.P9013044835970434456.a] []
+
 end A155120
 
 /-! ## A155120.P8807214158941338050
@@ -4268,6 +4274,10 @@ namespace A155121
 /-- `or(1, 2*(n+1)*(n^3+n)-3)` -/
 def P16743246388712653194.Spec : Prop :=
   ∀ n, P16743246388712653194.a n = A155121 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P16743246388712653194.correct : P16743246388712653194.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A155121] [A155121.P16743246388712653194.a, A155121.P2507026567840269680.a] []
 
 end A155121
 
@@ -9030,6 +9040,10 @@ namespace A155159
 def P5880653680565497148.Spec : Prop :=
   ∀ n, (P5880653680565497148.a n : ℤ) = A155159 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P5880653680565497148.correct : P5880653680565497148.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A155159] [A155159.P5880653680565497148.a, A155159.P3966028063574812807.a] []
+
 end A155159
 
 /-! ## A155159.P8097724439583454502
@@ -9052,6 +9066,10 @@ namespace A155159
 /-- `xor(1, 2*n*n!)` -/
 def P8097724439583454502.Spec : Prop :=
   ∀ n, (P8097724439583454502.a n : ℤ) = A155159 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P8097724439583454502.correct : P8097724439583454502.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A155159] [A155159.P8097724439583454502.a, A155159.P3966028063574812807.a] []
 
 end A155159
 

@@ -100,6 +100,8 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.unfold_ring
@@ -3298,6 +3300,10 @@ namespace A177228
 def P683877517266526100.Spec : Prop :=
   ∀ n, P683877517266526100.a n = A177228 n
 
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P683877517266526100.correct : P683877517266526100.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A177228] [A177228.P683877517266526100.a, A177228.P5726255244693317150.a] [A146880, A146880.P13675301368691987639.a, A173741, A173741.P1763302246306661919.a, A007318, A007318.P11755526479805562006.a, A132044, A132044.P802330241500599615.a, A103451, A103451.P17979688990469160940.f1, A103451.P17979688990469160940.a]
+
 end A177228
 
 /-! ## A177228.P12564240555237938043
@@ -4079,6 +4085,10 @@ namespace A177235
 /-- `n+1-∏{e}[n+1, #+1]-(∑[1-∑{d}[n, -(-1)^#]]-∑{d}[n+1, or(#, -2)+2])` -/
 def P12250849020193658378.Spec : Prop :=
   ∀ n, P12250849020193658378.a n = A177235 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P12250849020193658378.correct : P12250849020193658378.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A177235] [A177235.P12250849020193658378.f1, A177235.P12250849020193658378.f3, A177235.P12250849020193658378.f2, A177235.P12250849020193658378.f4, A177235.P12250849020193658378.a, A177235.P10496529845098141210.f1, A177235.P10496529845098141210.f3, A177235.P10496529845098141210.f2, A177235.P10496529845098141210.f4, A177235.P10496529845098141210.a] []
 
 end A177235
 

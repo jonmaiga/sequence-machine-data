@@ -7,6 +7,39 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A342424.P8767699544817319728
+
+`∑{#}[n, gcd(#+1, n+1)^((n+1)/gcd(#+1, n+1))]`
+
+The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+-/
+
+namespace A342424.P8767699544817319728
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
+  ∑ k ∈ Finset.range (f1 n + 1), (Nat.gcd (k + 1) (n + 1) : ℝ) ^ ((n + 1 : ℚ) / (Nat.gcd (k + 1) (n + 1) : ℚ) : ℝ)
+
+end
+
+end A342424.P8767699544817319728
+
+noncomputable section
+
+/-- A342424: a(n) = Sum_{k=1..n} gcd(k,n)^(n/gcd(k,n)).
+
+Offset 1, canonical program `A342424.P8767699544817319728`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A342424 (n : ℕ) : ℤ :=
+  SequenceMachineLib.roundAway (A342424.P8767699544817319728.a (n - 1))
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A342424.provenance : SequenceMachineLib.Provenance := .assumedProven
+
 /-! ## A342432.P13102184525081734136
 
 `∑{#}[n, gcd(#+1, n+1)^(n-1)]`
@@ -30309,34 +30342,4 @@ end
 
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A356011.provenance : SequenceMachineLib.Provenance := .assumedProven
-
-/-! ## A356012.P15264921267965854585
-
-`(n+3)!/(6*floor((n+3)/3))`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A356012.P15264921267965854585
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Nat.factorial (n + 3) : ℚ) / (6 * ⌊(n + 3 : ℚ) / 3⌋ : ℚ)
-
-end
-
-end A356012.P15264921267965854585
-
-noncomputable section
-
-/-- A356012: a(n) = n! / (6 * floor(n/3)).
-
-Offset 3, canonical program `A356012.P15264921267965854585`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A356012 (n : ℕ) : ℤ :=
-  SequenceMachineLib.roundAway (A356012.P15264921267965854585.a (n - 3))
-
-end
-
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A356012.provenance : SequenceMachineLib.Provenance := .assumedProven
 

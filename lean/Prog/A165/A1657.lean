@@ -104,6 +104,9 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
+import Tactics.Generated.bitwise_constants_window
+import Tactics.Generated.bitwise_constants_window_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -4703,7 +4706,7 @@ end A165742.P6494496270657516603
 /-!
 # A165743: The greatest common divisor of n and 210.
 
-The programs for A165743, the canonical program `A165743.P13176155077439662060` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A165743 has offset 1).
+The programs for A165743, the canonical program `A165743.P13176155077439662060` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A165743 has offset 1).
 
 The definition of A165743 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4712,7 +4715,7 @@ The definition of A165743 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `gcd(n+1, 210)`
 
-The canonical program, it is in `Seq.B000.C028`.
+The canonical program, it is in `Seq.B000.C029`.
 -/
 
 namespace A165743
@@ -4934,6 +4937,10 @@ namespace A165746
 def P13057375291376235927.Spec : Prop :=
   ∀ n, P13057375291376235927.a n = A165746 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P13057375291376235927.correct : P13057375291376235927.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A165746] [A165746.P13057375291376235927.f1, A165746.P13057375291376235927.a, A165746.P9992936474950471143.a] []
+
 end A165746
 
 /-! ## A165746.P6996096176858328090
@@ -4959,6 +4966,10 @@ namespace A165746
 /-- `xor(1, 2-Δ[3^n])` -/
 def P6996096176858328090.Spec : Prop :=
   ∀ n, P6996096176858328090.a n = A165746 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P6996096176858328090.correct : P6996096176858328090.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A165746] [A165746.P6996096176858328090.f1, A165746.P6996096176858328090.a, A165746.P9992936474950471143.a] []
 
 end A165746
 
@@ -6672,6 +6683,10 @@ namespace A165751
 def P12240597008395321875.Spec : Prop :=
   ∀ n, P12240597008395321875.a n = A165751 n
 
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P12240597008395321875.correct : P12240597008395321875.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A165751] [A165751.P12240597008395321875.a, A165751.P9848275255671097216.a] [A131128, A131128.P16377922990764128353.a]
+
 end A165751
 
 /-! ## A165751.P9301781981353044287
@@ -7619,6 +7634,10 @@ namespace A165754
 def P18330983279926472836.Spec : Prop :=
   ∀ n, P18330983279926472836.a n = A165754 n
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P18330983279926472836.correct : P18330983279926472836.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A165754] [A165754.P18330983279926472836.a, A165754.P17957295106225998984.a] []
+
 end A165754
 
 /-! ## A165754.P4942249851406445696
@@ -7641,6 +7660,10 @@ namespace A165754
 /-- `n+3-lcm(4, and(1, n))` -/
 def P4942249851406445696.Spec : Prop :=
   ∀ n, P4942249851406445696.a n = A165754 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P4942249851406445696.correct : P4942249851406445696.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A165754] [A165754.P4942249851406445696.a, A165754.P17957295106225998984.a] []
 
 end A165754
 
@@ -12020,6 +12043,10 @@ namespace A165792
 /-- `(a(xor(-1, -n))+2)*n` -/
 def P11481941103201912484.Spec : Prop :=
   ∀ n, (P11481941103201912484.a n : ℤ) = A165792 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P11481941103201912484.correct : P11481941103201912484.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A165792] [A165792.P11481941103201912484.a, A165792.P1156472048909709794.a] []
 
 end A165792
 

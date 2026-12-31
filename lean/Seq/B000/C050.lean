@@ -7,6 +7,37 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A365854.P6877879869590308113
+
+`1/(n+1)*∑{#}[floor(n/2), C(2*n+#+1, #)*C(2*n-2*#, n)]`
+-/
+
+namespace A365854.P6877879869590308113
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ⌊(n : ℚ) / 2⌋
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  1 / (n + 1 : ℚ) * ((∑ k ∈ Finset.range (f1 n + 1).toNat, Nat.choose (2 * n + k + 1) k * Nat.choose ((2 * n : ℤ) - (2 * k : ℤ)).toNat n : ℕ) : ℚ)
+
+end
+
+end A365854.P6877879869590308113
+
+noncomputable section
+
+/-- A365854: Expansion of (1/x) * Series_Reversion( x*(1+x)^2*(1-x)^3 ).
+
+Offset 0, canonical program `A365854.P6877879869590308113`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A365854 (n : ℕ) : ℤ :=
+  SequenceMachineLib.roundAway (A365854.P6877879869590308113.a n)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A365854.provenance : SequenceMachineLib.Provenance := .assumedProven
+
 /-! ## A365878.P11218412592747433437
 
 `1/(n+1)*∑{#}[floor(n/2), C(3*n+#+2, #)*C(2*n-2*#, n)]`
@@ -30228,34 +30259,4 @@ end
 
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 325 terms. -/
 def A375155.provenance : SequenceMachineLib.Provenance := .conjectured
-
-/-! ## A375163.P15569553421236479719
-
-`ogf(1/(1+7x+21x^2+35x^3+35x^4+21x^5+7x^6-x^7))`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A375163.P15569553421236479719
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1] [1, 7, 21, 35, 35, 21, 7, -1] n
-
-end
-
-end A375163.P15569553421236479719
-
-noncomputable section
-
-/-- A375163: Expansion of 1/((1 + x)^7 - 2*x^7).
-
-Offset 0, canonical program `A375163.P15569553421236479719`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ogf(1/(1+7x+21x^2+35x^3+35x^4+21x^5+7x^6-x^7))` (program `A375163.P15569553421236479719`, by `A375163.P15569553421236479719.correct`). Lean does not check the parsing of the name. -/
-def A375163 (n : ℕ) : ℤ :=
-  A375163.P15569553421236479719.a n
-
-end
-
-/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ogf(1/(1+7x+21x^2+35x^3+35x^4+21x^5+7x^6-x^7))` (program `A375163.P15569553421236479719`, by `A375163.P15569553421236479719.correct`). Lean does not check the parsing of the name. -/
-def A375163.provenance : SequenceMachineLib.Provenance := .verified
 

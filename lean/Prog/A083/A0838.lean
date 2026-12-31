@@ -99,6 +99,8 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -1000,7 +1002,7 @@ end A083811
 /-!
 # A083813: a(n) = 3*(10^n - 1).
 
-The programs for A083813, the canonical program `A083813.P14654733700154790409` is in `Seq.B000.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A083813 has offset 1).
+The programs for A083813, the canonical program `A083813.P14654733700154790409` is in `Seq.B000.C016`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A083813 has offset 1).
 
 The definition of A083813 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `3*(10^(n+1)-1)` (program `A083813.P14654733700154790409`, by `A083813.P14654733700154790409.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -1036,7 +1038,7 @@ end A083813
 
 `3*(10^(n+1)-1)`
 
-The canonical program, it is in `Seq.B000.C015`.
+The canonical program, it is in `Seq.B000.C016`.
 -/
 
 namespace A083813
@@ -1157,6 +1159,10 @@ namespace A083813
 /-- `or(1, 30*10^n-3)` -/
 def P1473696892596938040.Spec : Prop :=
   ∀ n, P1473696892596938040.a n = A083813 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P1473696892596938040.correct : P1473696892596938040.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A083813] [A083813.P1473696892596938040.a, A083813.P14654733700154790409.a] []
 
 end A083813
 
@@ -5873,6 +5879,10 @@ namespace A083858
 /-- `3*(2*a(n-2)-xor(-2, a(n-1)))` -/
 def P7770652683996104713.Spec : Prop :=
   ∀ n, P7770652683996104713.a n = A083858 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P7770652683996104713.correct : P7770652683996104713.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A083858] [A083858.P7770652683996104713.a, A083858.P7938592878406307187.a] []
 
 end A083858
 

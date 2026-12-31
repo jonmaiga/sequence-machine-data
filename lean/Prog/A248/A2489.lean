@@ -90,6 +90,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C024
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind_references
@@ -1672,6 +1673,10 @@ namespace A248917
 /-- `-xor(2^n*n*n, -1)` -/
 def P10727295302038247981.Spec : Prop :=
   ∀ n, P10727295302038247981.a n = A248917 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P10727295302038247981.correct : P10727295302038247981.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A248917] [A248917.P10727295302038247981.a, A248917.P11121051063052159615.a] []
 
 end A248917
 
@@ -4664,6 +4669,10 @@ namespace A248974
 /-- `or(1, 60*(n+1)²²-1)` -/
 def P17061250284919024320.Spec : Prop :=
   ∀ n, P17061250284919024320.a n = A248974 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P17061250284919024320.correct : P17061250284919024320.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A248974] [A248974.P17061250284919024320.a, A248974.P1695471185607134810.a] []
 
 end A248974
 

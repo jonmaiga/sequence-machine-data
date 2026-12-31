@@ -91,6 +91,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind_references
@@ -2020,6 +2021,10 @@ namespace A273220
 /-- `xor(1, (n+2)*(8*n+4))` -/
 def P1552569568519179056.Spec : Prop :=
   ∀ n, (P1552569568519179056.a n : ℤ) = A273220 (n + 2)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P1552569568519179056.correct : P1552569568519179056.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A273220] [A273220.P1552569568519179056.a, A273220.P22215574643113122.a] []
 
 end A273220
 

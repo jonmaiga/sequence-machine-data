@@ -7,6 +7,36 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A083813.P14654733700154790409
+
+`3*(10^(n+1)-1)`
+
+The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+-/
+
+namespace A083813.P14654733700154790409
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  3 * ((10 ^ (n + 1) : ℤ) - 1)
+
+end
+
+end A083813.P14654733700154790409
+
+noncomputable section
+
+/-- A083813: a(n) = 3*(10^n - 1).
+
+Offset 1, canonical program `A083813.P14654733700154790409`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `3*(10^(n+1)-1)` (program `A083813.P14654733700154790409`, by `A083813.P14654733700154790409.correct`). Lean does not check the parsing of the name. -/
+def A083813 (n : ℕ) : ℤ :=
+  A083813.P14654733700154790409.a (n - 1)
+
+end
+
+/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `3*(10^(n+1)-1)` (program `A083813.P14654733700154790409`, by `A083813.P14654733700154790409.correct`). Lean does not check the parsing of the name. -/
+def A083813.provenance : SequenceMachineLib.Provenance := .verified
+
 /-! ## A083817.P367204429648566192
 
 `ogf((1+2x-x^3-4x^4+x^5+2x^7)/(1-3x^3+3x^6-x^9))`
@@ -29313,32 +29343,4 @@ end
 
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A090792.provenance : SequenceMachineLib.Provenance := .assumedProven
-
-/-! ## A090802.P12854444307252788888
-
-`col(n)!*C(row(n), col(n))*2^(row(n)-col(n))`
--/
-
-namespace A090802.P12854444307252788888
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Nat.factorial (SequenceMachineLib.triCol n) * Nat.choose (SequenceMachineLib.triRow n) (SequenceMachineLib.triCol n) : ℚ) * (2 : ℚ) ^ ((SequenceMachineLib.triRow n : ℤ) - (SequenceMachineLib.triCol n : ℤ) : ℤ)
-
-end
-
-end A090802.P12854444307252788888
-
-noncomputable section
-
-/-- A090802: Triangle read by rows: a(n,k) = number of k-length walks in the Hasse diagram of a Boolean algebra of order n.
-
-Offset 0, canonical program `A090802.P12854444307252788888`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A090802 (n : ℕ) : ℤ :=
-  SequenceMachineLib.roundAway (A090802.P12854444307252788888.a n)
-
-end
-
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A090802.provenance : SequenceMachineLib.Provenance := .assumedProven
 

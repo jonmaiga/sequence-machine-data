@@ -114,6 +114,8 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
@@ -13379,6 +13381,10 @@ namespace A081272
 def P3138129311556304848.Spec : Prop :=
   ∀ n, P3138129311556304848.a n = (A081272 n : ℚ)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P3138129311556304848.correct : P3138129311556304848.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A081272] [A081272.P3138129311556304848.a, A081272.P2942107853835122224.a] []
+
 end A081272
 
 /-! ## A081272.P11581035205136208217
@@ -13538,6 +13544,10 @@ namespace A081272
 /-- `xor(1, 6*A049451(n))` -/
 def P5743875216654763754.Spec : Prop :=
   ∀ n, P5743875216654763754.a n = A081272 n
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P5743875216654763754.correct : P5743875216654763754.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A081272] [A081272.P5743875216654763754.a, A081272.P2942107853835122224.a] [A049451, A049451.P10593396330720355076.a]
 
 end A081272
 
@@ -13813,6 +13823,10 @@ namespace A081275
 def P3395180823907364911.Spec : Prop :=
   ∀ n, (P3395180823907364911.a n : ℤ) = A081275 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P3395180823907364911.correct : P3395180823907364911.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A081275] [A081275.P3395180823907364911.a, A081275.P11714172675934927490.a] []
+
 end A081275
 
 /-! ## A081275.P4855978885055011855
@@ -13892,6 +13906,10 @@ namespace A081275
 /-- `or(1, 6*A045944(n))` -/
 def P2328042454624820081.Spec : Prop :=
   ∀ n, P2328042454624820081.a n = A081275 n
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P2328042454624820081.correct : P2328042454624820081.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A081275] [A081275.P2328042454624820081.a, A081275.P11714172675934927490.a] [A045944, A045944.P1947840734344051753.a]
 
 end A081275
 

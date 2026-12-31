@@ -109,6 +109,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -8497,6 +8498,10 @@ namespace A143855
 def P560782976121816212.Spec : Prop :=
   ∀ n, P560782976121816212.a n = A143855 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P560782976121816212.correct : P560782976121816212.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A143855] [A143855.P560782976121816212.a, A143855.P18120457436481557026.a] []
+
 end A143855
 
 /-! ## A143855.P14779971761816456512
@@ -9062,6 +9067,10 @@ namespace A143856
 /-- `n*(16*n-6)-xor(n, -1)` -/
 def P15691836297791217094.Spec : Prop :=
   ∀ n, P15691836297791217094.a n = A143856 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P15691836297791217094.correct : P15691836297791217094.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A143856] [A143856.P15691836297791217094.a, A143856.P2675302589117971578.a] []
 
 end A143856
 
@@ -10116,6 +10125,10 @@ namespace A143859
 /-- `(4*n)²-xor(n, -1)` -/
 def P617549204000582436.Spec : Prop :=
   ∀ n, P617549204000582436.a n = A143859 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P617549204000582436.correct : P617549204000582436.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A143859] [A143859.P617549204000582436.a, A143859.P17999720371320463927.a] []
 
 end A143859
 
@@ -11207,6 +11220,10 @@ namespace A143861
 /-- `4*n*(4*n-1)-xor(n, -1)` -/
 def P17122896331410482282.Spec : Prop :=
   ∀ n, P17122896331410482282.a n = A143861 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P17122896331410482282.correct : P17122896331410482282.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A143861] [A143861.P17122896331410482282.a, A143861.P3188683080349466410.a] []
 
 end A143861
 

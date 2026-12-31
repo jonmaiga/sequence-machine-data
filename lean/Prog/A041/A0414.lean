@@ -53,6 +53,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Tactics.Generated.bitwise_constants_window_references
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers_references
 import Tactics.Generated.window7_closers_references
@@ -3700,6 +3701,10 @@ namespace A041449
 /-- `(or(1, n+1)-n)*A042859(n)` -/
 def P9092356146518973897.Spec : Prop :=
   ∀ n, P9092356146518973897.a n = A041449 n
+
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P9092356146518973897.correct : P9092356146518973897.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A041449] [A041449.P9092356146518973897.a, A041449.P12210422637638911024.a] [A042859, A042859.P17928880354735713203.a]
 
 end A041449
 

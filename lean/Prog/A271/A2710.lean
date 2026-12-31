@@ -98,6 +98,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -8757,6 +8758,10 @@ namespace A271064
 /-- `Δ[gcd((n+1)*4*n, and(1, n+1))]` -/
 def P11009283598172774471.Spec : Prop :=
   ∀ n, P11009283598172774471.a n = A271064 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P11009283598172774471.correct : P11009283598172774471.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A271064] [A271064.P11009283598172774471.f1, A271064.P11009283598172774471.a, A271064.P11231385559315550021.f1, A271064.P11231385559315550021.a] []
 
 end A271064
 

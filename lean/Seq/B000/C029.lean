@@ -7,6 +7,34 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A165743.P13176155077439662060
+
+`gcd(n+1, 210)`
+-/
+
+namespace A165743.P13176155077439662060
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Nat.gcd (n + 1) 210
+
+end
+
+end A165743.P13176155077439662060
+
+noncomputable section
+
+/-- A165743: The greatest common divisor of n and 210.
+
+Offset 1, canonical program `A165743.P13176155077439662060`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A165743 (n : ℕ) : ℤ :=
+  (A165743.P13176155077439662060.a (n - 1) : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A165743.provenance : SequenceMachineLib.Provenance := .assumedProven
+
 /-! ## A165746.P9992936474950471143
 
 `3-2*3^n`
@@ -29197,34 +29225,4 @@ end
 
 /-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `n!²*(n+1)!` (program `A172492.P16611603071618886498`, by `A172492.P16611603071618886498.correct`). Lean does not check the parsing of the name. -/
 def A172492.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A172501.P6615484569348506602
-
-`C(n+8, 8)*6^n`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A172501.P6615484569348506602
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.choose (n + 8) 8 * 6 ^ n
-
-end
-
-end A172501.P6615484569348506602
-
-noncomputable section
-
-/-- A172501: a(n) = binomial(n+8,8)*6^n.
-
-Offset 0, canonical program `A172501.P6615484569348506602`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `C(n+8, 8)*6^n` (program `A172501.P6615484569348506602`, by `A172501.P6615484569348506602.correct`). Lean does not check the parsing of the name. -/
-def A172501 (n : ℕ) : ℤ :=
-  (A172501.P6615484569348506602.a n : ℤ)
-
-end
-
-/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `C(n+8, 8)*6^n` (program `A172501.P6615484569348506602`, by `A172501.P6615484569348506602.correct`). Lean does not check the parsing of the name. -/
-def A172501.provenance : SequenceMachineLib.Provenance := .verified
 

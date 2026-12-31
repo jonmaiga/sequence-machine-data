@@ -99,6 +99,8 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
@@ -3620,6 +3622,10 @@ namespace A167541
 def P17454466902271082301.Spec : Prop :=
   ∀ n, P17454466902271082301.a n = A167541 (n + 6)
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P17454466902271082301.correct : P17454466902271082301.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A167541] [A167541.P17454466902271082301.f2, A167541.P17454466902271082301.f1, A167541.P17454466902271082301.a, A167541.P4716564935759560404.a] []
+
 end A167541
 
 /-! ## A167541.P15232401848181551873
@@ -3648,6 +3654,10 @@ namespace A167541
 /-- `∑[∑[xor(n-3, -1)]]` -/
 def P15232401848181551873.Spec : Prop :=
   ∀ n, P15232401848181551873.a n = A167541 (n + 6)
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P15232401848181551873.correct : P15232401848181551873.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A167541] [A167541.P15232401848181551873.f2, A167541.P15232401848181551873.f1, A167541.P15232401848181551873.a, A167541.P4716564935759560404.a] []
 
 end A167541
 
@@ -4819,6 +4829,10 @@ namespace A167544
 def P10521070527751102251.Spec : Prop :=
   ∀ n, P10521070527751102251.a n = A167544 (n + 4)
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P10521070527751102251.correct : P10521070527751102251.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A167544] [A167544.P10521070527751102251.f1, A167544.P10521070527751102251.a, A167544.P5457980980008866061.a] []
+
 end A167544
 
 /-! ## A167544.P8444523565614978184
@@ -4925,6 +4939,10 @@ namespace A167544
 /-- `xor(n+1, -1)+C(n, 2)` -/
 def P17522913276388003461.Spec : Prop :=
   ∀ n, P17522913276388003461.a n = A167544 (n + 4)
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P17522913276388003461.correct : P17522913276388003461.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A167544] [A167544.P17522913276388003461.a, A167544.P5457980980008866061.a] []
 
 end A167544
 
@@ -5599,6 +5617,10 @@ namespace A167554
 /-- `∑[xor(-n, -1)²-3]` -/
 def P12756568194903890855.Spec : Prop :=
   ∀ n, P12756568194903890855.a n = A167554 (n + 2)
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P12756568194903890855.correct : P12756568194903890855.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A167554] [A167554.P12756568194903890855.f1, A167554.P12756568194903890855.a, A167554.P13353759563094023688.a] []
 
 end A167554
 
@@ -8497,6 +8519,10 @@ namespace A167573
 def P10955405193227444766.Spec : Prop :=
   ∀ n, (P10955405193227444766.a n : ℤ) = A167573 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P10955405193227444766.correct : P10955405193227444766.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A167573] [A167573.P10955405193227444766.a, A167573.P7492904095347879007.a] []
+
 end A167573
 
 /-! ## A167573.P4323046045918412563
@@ -8519,6 +8545,10 @@ namespace A167573
 /-- `or(3, 4*5*(n+1)*(n+1)+3)` -/
 def P4323046045918412563.Spec : Prop :=
   ∀ n, (P4323046045918412563.a n : ℤ) = A167573 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P4323046045918412563.correct : P4323046045918412563.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A167573] [A167573.P4323046045918412563.a, A167573.P7492904095347879007.a] []
 
 end A167573
 
@@ -10249,6 +10279,10 @@ namespace A167592
 /-- `(xor(n, -1)+C(n+1, 3))*2^(n+1)` -/
 def P6487007012938263998.Spec : Prop :=
   ∀ n, P6487007012938263998.a n = A167592 (n + 2)
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P6487007012938263998.correct : P6487007012938263998.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A167592] [A167592.P6487007012938263998.a, A167592.P12783354575125703729.a] []
 
 end A167592
 

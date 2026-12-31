@@ -83,6 +83,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind_references
 import Tactics.common_recurrence
@@ -9842,6 +9843,10 @@ namespace A022786
 def P10618066080721864676.Spec : Prop :=
   ∀ n, P10618066080721864676.a n = A022786 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P10618066080721864676.correct : P10618066080721864676.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A022786] [A022786.P10618066080721864676.f1, A022786.P10618066080721864676.a, A022786.P7179101593516911482.f1, A022786.P7179101593516911482.a] [A032634, A032634.P6588867285997603959.a]
+
 end A022786
 
 /-! ## A022786.P1416779242780076260
@@ -10824,6 +10829,10 @@ namespace A022790
 /-- `∑[floor(n/sqrt(6))]-xor(n, -1)` -/
 def P1416394231439724893.Spec : Prop :=
   ∀ n, P1416394231439724893.a n = A022790 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P1416394231439724893.correct : P1416394231439724893.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A022790] [A022790.P1416394231439724893.f1, A022790.P1416394231439724893.a, A022790.P11652664730684360316.f1, A022790.P11652664730684360316.a] [A172476, A172476.P6456394534622672845.a]
 
 end A022790
 

@@ -63,6 +63,7 @@ import Seq.Opaque.C015
 import Seq.Opaque.C017
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_norm_num
 import Tactics.common_recurrence
@@ -2821,6 +2822,10 @@ namespace A033312
 def P1881613413644414243.Spec : Prop :=
   ∀ n, P1881613413644414243.a n = A033312 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P1881613413644414243.correct : P1881613413644414243.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A033312] [A033312.P1881613413644414243.a, A033312.P12652974073192440444.a] []
+
 end A033312
 
 /-! ## A033312.P7908643065043224662
@@ -2870,6 +2875,10 @@ namespace A033312
 /-- `or(n, -1)+n!` -/
 def P924158116181507834.Spec : Prop :=
   ∀ n, P924158116181507834.a n = A033312 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P924158116181507834.correct : P924158116181507834.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A033312] [A033312.P924158116181507834.a, A033312.P12652974073192440444.a] []
 
 end A033312
 

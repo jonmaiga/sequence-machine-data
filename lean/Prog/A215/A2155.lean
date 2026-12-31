@@ -4736,7 +4736,7 @@ end A215542
 /-!
 # A215543: Number of standard Young tableaux of shape [3n,3].
 
-The programs for A215543, the canonical program `A215543.P16323729799009610845` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A215543 has offset 0).
+The programs for A215543, the canonical program `A215543.P16323729799009610845` is in `Seq.B000.C036`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A215543 has offset 0).
 
 The definition of A215543 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4745,7 +4745,7 @@ The definition of A215543 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((5x+28x^2-8x^3+2x^4)/(1-4x+6x^2-4x^3+x^4))`
 
-The canonical program, it is in `Seq.B000.C035`.
+The canonical program, it is in `Seq.B000.C036`.
 -/
 
 namespace A215543

@@ -99,6 +99,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -1335,6 +1336,10 @@ namespace A108019
 def P16095545689324837819.Spec : Prop :=
   ∀ n, (P16095545689324837819.a n : ℤ) = A108019 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P16095545689324837819.correct : P16095545689324837819.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A108019] [A108019.P16095545689324837819.a, A108019.P2847691314268216021.a] []
+
 end A108019
 
 /-! ## A108019.P10641333628506541426
@@ -1357,6 +1362,10 @@ namespace A108019
 /-- `xor(4, 8*a(n-1))` -/
 def P10641333628506541426.Spec : Prop :=
   ∀ n, (P10641333628506541426.a n : ℤ) = A108019 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P10641333628506541426.correct : P10641333628506541426.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A108019] [A108019.P10641333628506541426.a, A108019.P2847691314268216021.a] []
 
 end A108019
 
@@ -9544,6 +9553,10 @@ namespace A108099
 def P3395053309538069717.Spec : Prop :=
   ∀ n, P3395053309538069717.a n = (A108099 n : ℚ)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P3395053309538069717.correct : P3395053309538069717.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A108099] [A108099.P3395053309538069717.f1, A108099.P3395053309538069717.a, A108099.P5915517825114269260.a] []
+
 end A108099
 
 /-! ## A108099.P7679795698346387958
@@ -9569,6 +9582,10 @@ namespace A108099
 /-- `xor(4, Δ[(2*n)^3])/3` -/
 def P7679795698346387958.Spec : Prop :=
   ∀ n, P7679795698346387958.a n = (A108099 n : ℚ)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P7679795698346387958.correct : P7679795698346387958.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A108099] [A108099.P7679795698346387958.f1, A108099.P7679795698346387958.a, A108099.P5915517825114269260.a] []
 
 end A108099
 

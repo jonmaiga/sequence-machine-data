@@ -115,6 +115,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.floor_residues
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
@@ -4045,6 +4046,10 @@ namespace A083220
 def P6526315999455463559.Spec : Prop :=
   ∀ n, (P6526315999455463559.a n : ℤ) = A083220 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P6526315999455463559.correct : P6526315999455463559.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A083220] [A083220.P6526315999455463559.a, A083220.P10569293965257025227.a] []
+
 end A083220
 
 /-! ## A083220.P17741093197235183257
@@ -4068,6 +4073,10 @@ namespace A083220
 def P17741093197235183257.Spec : Prop :=
   ∀ n, P17741093197235183257.a n = A083220 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P17741093197235183257.correct : P17741093197235183257.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A083220] [A083220.P17741093197235183257.a, A083220.P10569293965257025227.a] []
+
 end A083220
 
 /-! ## A083220.P6192240671750957112
@@ -4090,6 +4099,10 @@ namespace A083220
 /-- `or(n, -4)+4+n` -/
 def P6192240671750957112.Spec : Prop :=
   ∀ n, P6192240671750957112.a n = A083220 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P6192240671750957112.correct : P6192240671750957112.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A083220] [A083220.P6192240671750957112.a, A083220.P10569293965257025227.a] []
 
 end A083220
 
@@ -4141,6 +4154,10 @@ namespace A083220
 def P4138646825021480810.Spec : Prop :=
   ∀ n, P4138646825021480810.a n = A083220 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P4138646825021480810.correct : P4138646825021480810.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A083220] [A083220.P4138646825021480810.a, A083220.P10569293965257025227.a] []
+
 end A083220
 
 /-! ## A083220.P2141938322301377583
@@ -4164,6 +4181,10 @@ namespace A083220
 def P2141938322301377583.Spec : Prop :=
   ∀ n, P2141938322301377583.a n = A083220 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P2141938322301377583.correct : P2141938322301377583.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A083220] [A083220.P2141938322301377583.a, A083220.P10569293965257025227.a] []
+
 end A083220
 
 /-! ## A083220.P2858469520995603660
@@ -4186,6 +4207,10 @@ namespace A083220
 /-- `2*n-(or(3, n)-3)` -/
 def P2858469520995603660.Spec : Prop :=
   ∀ n, P2858469520995603660.a n = A083220 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P2858469520995603660.correct : P2858469520995603660.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A083220] [A083220.P2858469520995603660.a, A083220.P10569293965257025227.a] []
 
 end A083220
 
@@ -4233,6 +4258,10 @@ namespace A083220
 def P8646570915752556697.Spec : Prop :=
   ∀ n, P8646570915752556697.a n = A083220 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P8646570915752556697.correct : P8646570915752556697.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A083220] [A083220.P8646570915752556697.a, A083220.P10569293965257025227.a] []
+
 end A083220
 
 /-! ## A083220.P17173909063584929607
@@ -4256,6 +4285,10 @@ namespace A083220
 def P17173909063584929607.Spec : Prop :=
   ∀ n, P17173909063584929607.a n = A083220 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P17173909063584929607.correct : P17173909063584929607.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A083220] [A083220.P17173909063584929607.a, A083220.P10569293965257025227.a] []
+
 end A083220
 
 /-! ## A083220.P2179608958662638700
@@ -4278,6 +4311,10 @@ namespace A083220
 /-- `n-1-or(3-n, -4)` -/
 def P2179608958662638700.Spec : Prop :=
   ∀ n, P2179608958662638700.a n = A083220 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P2179608958662638700.correct : P2179608958662638700.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A083220] [A083220.P2179608958662638700.a, A083220.P10569293965257025227.a] []
 
 end A083220
 

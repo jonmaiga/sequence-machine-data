@@ -109,6 +109,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
@@ -5499,6 +5500,10 @@ namespace A193448
 /-- `and(5*(2*n+1)², -2)` -/
 def P7056939397879036587.Spec : Prop :=
   ∀ n, P7056939397879036587.a n = A193448 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P7056939397879036587.correct : P7056939397879036587.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A193448] [A193448.P7056939397879036587.a, A193448.P11663024226554784206.a] []
 
 end A193448
 

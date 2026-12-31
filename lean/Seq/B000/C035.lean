@@ -7,6 +7,34 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A208910.P2702586283547808006
+
+`T(n-1,k)+2*T(n-1,k-1)-2*T(n-2,k-1)+2*T(row(n)-2, col(n)-2)` with `a(0)=1, a(1)=1, a(2)=3`
+-/
+
+namespace A208910.P2702586283547808006
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1, 3] fun n a =>
+  SequenceMachineLib.triUp a n + 2 * SequenceMachineLib.triUpLeft a n - 2 * SequenceMachineLib.triUp2Left a n + 2 * SequenceMachineLib.triAt a ((SequenceMachineLib.triRow n : ℤ) - 2) ((SequenceMachineLib.triCol n : ℤ) - 2)
+
+end
+
+end A208910.P2702586283547808006
+
+noncomputable section
+
+/-- A208910: Triangle of coefficients of polynomials v(n,x) jointly generated with A208755; see the Formula section.
+
+Offset 1, canonical program `A208910.P2702586283547808006`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A208910 (n : ℕ) : ℤ :=
+  A208910.P2702586283547808006.a (n - 1)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A208910.provenance : SequenceMachineLib.Provenance := .assumedProven
+
 /-! ## A208912.P9879563230519030362
 
 `2*T(n-1,k)+T(n-1,k-1)-T(n-2,k)-T(n-2,k-1)+2*T(row(n)-2, col(n)-2)` with `a(0)=1, a(1)=2, a(2)=2`
@@ -28744,32 +28772,4 @@ end
 
 /-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A215542.anchor (n : ℕ) : (A215542 n : ℚ) = (Nat.choose (6 * n) n * (4 * n + 1) : ℚ) / (5 * n + 1 : ℚ)` in `Proof.A215.A215542`. -/
 def A215542.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A215543.P16323729799009610845
-
-`ogf((5x+28x^2-8x^3+2x^4)/(1-4x+6x^2-4x^3+x^4))`
--/
-
-namespace A215543.P16323729799009610845
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 5, 28, -8, 2] [1, -4, 6, -4, 1] n
-
-end
-
-end A215543.P16323729799009610845
-
-noncomputable section
-
-/-- A215543: Number of standard Young tableaux of shape [3n,3].
-
-Offset 0, canonical program `A215543.P16323729799009610845`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A215543 (n : ℕ) : ℤ :=
-  A215543.P16323729799009610845.a n
-
-end
-
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A215543.provenance : SequenceMachineLib.Provenance := .assumedProven
 

@@ -72,6 +72,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.generating_function
 import Tactics.generating_function_floor
@@ -3137,6 +3138,10 @@ namespace A222655
 def P11551809427006117409.Spec : Prop :=
   ∀ n, (P11551809427006117409.a n : ℤ) = A222655 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P11551809427006117409.correct : P11551809427006117409.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A222655] [A222655.P11551809427006117409.a, A222655.P14478892799853313748.a] []
+
 end A222655
 
 /-! ## A222655.P3260786453018085689
@@ -3159,6 +3164,10 @@ namespace A222655
 /-- `xor(4, (2*n)^4)` -/
 def P3260786453018085689.Spec : Prop :=
   ∀ n, (P3260786453018085689.a n : ℤ) = A222655 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P3260786453018085689.correct : P3260786453018085689.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A222655] [A222655.P3260786453018085689.a, A222655.P14478892799853313748.a] []
 
 end A222655
 
@@ -3206,6 +3215,10 @@ namespace A222655
 def P7874163414207270716.Spec : Prop :=
   ∀ n, (P7874163414207270716.a n : ℤ) = A222655 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P7874163414207270716.correct : P7874163414207270716.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A222655] [A222655.P7874163414207270716.a, A222655.P14478892799853313748.a] []
+
 end A222655
 
 /-! ## A222655.P16399376073677450716
@@ -3229,6 +3242,10 @@ namespace A222655
 def P16399376073677450716.Spec : Prop :=
   ∀ n, (P16399376073677450716.a n : ℤ) = A222655 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P16399376073677450716.correct : P16399376073677450716.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A222655] [A222655.P16399376073677450716.a, A222655.P14478892799853313748.a] []
+
 end A222655
 
 /-! ## A222655.P17549436335426050690
@@ -3251,6 +3268,10 @@ namespace A222655
 /-- `and((2*n)²²+4, -2)` -/
 def P17549436335426050690.Spec : Prop :=
   ∀ n, P17549436335426050690.a n = A222655 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P17549436335426050690.correct : P17549436335426050690.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A222655] [A222655.P17549436335426050690.a, A222655.P14478892799853313748.a] []
 
 end A222655
 

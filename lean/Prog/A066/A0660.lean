@@ -109,6 +109,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -9190,6 +9191,10 @@ namespace A066070
 def P3394512602687209084.Spec : Prop :=
   ∀ n, (P3394512602687209084.a n : ℤ) = A066070 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P3394512602687209084.correct : P3394512602687209084.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A066070] [A066070.P3394512602687209084.a, A066070.P577212344033438367.a] []
+
 end A066070
 
 /-! ## A066070.P2733795847332368448
@@ -9262,6 +9267,10 @@ namespace A066070
 def P11304104804995225762.Spec : Prop :=
   ∀ n, (P11304104804995225762.a n : ℤ) = A066070 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P11304104804995225762.correct : P11304104804995225762.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A066070] [A066070.P11304104804995225762.a, A066070.P577212344033438367.a] []
+
 end A066070
 
 /-! ## A066070.P4080262391406622932
@@ -9311,6 +9320,10 @@ namespace A066070
 def P10941152238143987319.Spec : Prop :=
   ∀ n, P10941152238143987319.a n = A066070 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P10941152238143987319.correct : P10941152238143987319.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A066070] [A066070.P10941152238143987319.a, A066070.P577212344033438367.a] []
+
 end A066070
 
 /-! ## A066070.P17624322326870518888
@@ -9356,6 +9369,10 @@ namespace A066070
 /-- `(n+3)*and(1, n)+1+n` -/
 def P1133963615345790844.Spec : Prop :=
   ∀ n, (P1133963615345790844.a n : ℤ) = A066070 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P1133963615345790844.correct : P1133963615345790844.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A066070] [A066070.P1133963615345790844.a, A066070.P577212344033438367.a] []
 
 end A066070
 

@@ -56,6 +56,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C024
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.unfold_ring
@@ -820,6 +821,10 @@ namespace A195744
 def P8879572638536559601.Spec : Prop :=
   ∀ n, (P8879572638536559601.a n : ℤ) = A195744 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P8879572638536559601.correct : P8879572638536559601.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A195744] [A195744.P8879572638536559601.a, A195744.P16037549295852236584.a] []
+
 end A195744
 
 /-! ## A195744.P17564757071964058435
@@ -842,6 +847,10 @@ namespace A195744
 /-- `xor(1, 30*2^n)` -/
 def P17564757071964058435.Spec : Prop :=
   ∀ n, (P17564757071964058435.a n : ℤ) = A195744 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P17564757071964058435.correct : P17564757071964058435.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A195744] [A195744.P17564757071964058435.a, A195744.P16037549295852236584.a] []
 
 end A195744
 

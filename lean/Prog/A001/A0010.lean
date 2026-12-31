@@ -113,6 +113,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.floor_residues
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
@@ -7592,6 +7593,10 @@ namespace A001047
 /-- `-(xor(-2, 3^n)+2^n)` -/
 def P4006312647933047298.Spec : Prop :=
   ∀ n, P4006312647933047298.a n = A001047 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P4006312647933047298.correct : P4006312647933047298.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A001047] [A001047.P4006312647933047298.a, A001047.P13659031121335709313.a] []
 
 end A001047
 

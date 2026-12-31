@@ -87,6 +87,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
@@ -1019,6 +1020,10 @@ namespace A231712
 def P17941199555010368302.Spec : Prop :=
   ∀ n, P17941199555010368302.a n = A231712 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P17941199555010368302.correct : P17941199555010368302.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A231712] [A231712.P17941199555010368302.a, A231712.P13940399897364563779.a] []
+
 end A231712
 
 /-! ## A231712.P6928737452560460241
@@ -1121,6 +1126,10 @@ namespace A231712
 /-- `abs(2+xor(n^n+n, -1))` -/
 def P8463941209548576158.Spec : Prop :=
   ∀ n, P8463941209548576158.a n = A231712 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P8463941209548576158.correct : P8463941209548576158.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A231712] [A231712.P8463941209548576158.a, A231712.P13940399897364563779.a] []
 
 end A231712
 

@@ -108,6 +108,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.unfold_ring
 import Tactics.generating_function
 import Tactics.recursion_induction
@@ -168,6 +169,10 @@ namespace A091400
 def P4738792012398892410.Spec : Prop :=
   ∀ n, (P4738792012398892410.a n : ℤ) = A091400 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P4738792012398892410.correct : P4738792012398892410.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A091400] [A091400.P4738792012398892410.f1, A091400.P4738792012398892410.a, A091400.P16416560500438088350.f1, A091400.P16416560500438088350.a] []
+
 end A091400
 
 /-! ## A091400.P5823853915576214510
@@ -193,6 +198,10 @@ namespace A091400
 /-- `∏{p}[n+1, or(3, #)-#]` -/
 def P5823853915576214510.Spec : Prop :=
   ∀ n, P5823853915576214510.a n = A091400 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P5823853915576214510.correct : P5823853915576214510.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A091400] [A091400.P5823853915576214510.f1, A091400.P5823853915576214510.a, A091400.P16416560500438088350.f1, A091400.P16416560500438088350.a] []
 
 end A091400
 
@@ -245,6 +254,10 @@ namespace A091400
 /-- `∏{p}[n+1, and(3, -(#+1))]` -/
 def P5722794992667705440.Spec : Prop :=
   ∀ n, P5722794992667705440.a n = A091400 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P5722794992667705440.correct : P5722794992667705440.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A091400] [A091400.P5722794992667705440.f1, A091400.P5722794992667705440.a, A091400.P16416560500438088350.f1, A091400.P16416560500438088350.a] []
 
 end A091400
 
