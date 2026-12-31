@@ -1,0 +1,1121 @@
+-- Check a claim at finitely many places. A linear recurrence with integer coefficients, an expansion of P(x)/Q(x), a
+-- polynomial, a power b^n, a binomial with a fixed lower index, and their sums, products and partial sums lie in a
+-- finitely generated group of functions that the shift n -> n + 1 maps to itself. By Cayley-Hamilton two such functions
+-- are equal when they agree at as many places as there are generators. The same with values modulo 1 gives floors,
+-- ceilings and roundings, and with values modulo m remainders, gcd, lcm and bitwise operations with a constant or a
+-- periodic function. The index may be another such function when it grows by a constant over each period.
+-- The script applies the closure lemmas to the unfolded claim, which gives the number of places, and checks these with
+-- `decide +kernel`. Only when that works does it prove the lemmas, and only those that the claim needs.
+-- The definitions of the references are unfolded.
+intro n
+simp only [{sequence}, {definitions}, {references}, SequenceMachineLib.memo_apply, Nat.add_sub_cancel]
+fail_if_success (first | unfold SequenceMachineLib.nth | unfold Nat.primeFactors | unfold Nat.divisors | unfold Nat.factorization | unfold Nat.factorial | unfold Real.sqrt | unfold SequenceMachineLib.valuation | unfold SequenceMachineLib.triCol | unfold SequenceMachineLib.triRow | unfold SequenceMachineLib.triAt | unfold SequenceMachineLib.digits | unfold SequenceMachineLib.digitalRoot | unfold Int.sqrt | unfold Nat.sqrt | unfold Nat.log | unfold Real.logb | unfold Real.log | unfold Real.goldenRatio)
+revert n
+apply (show ∀ (uiz uiN uil usuq uqe uqp unz utox upos usuN : Prop) {G : Prop}, ((∀ (S : Prop) {G : Prop}, ((uiz → S) → G) → (uiz → S) → G) → (∀ (S : Prop) {G : Prop}, ((uiN → S) → G) → (uiN → S) → G) → (∀ (S : Prop) {G : Prop}, ((uil → S) → G) → (uil → S) → G) → (∀ (S : Prop) {G : Prop}, ((usuq → S) → G) → (usuq → S) → G) → (∀ (S : Prop) {G : Prop}, ((uqe → S) → G) → (uqe → S) → G) → (∀ (S : Prop) {G : Prop}, ((uqp → S) → G) → (uqp → S) → G) → (∀ (S : Prop) {G : Prop}, ((unz → S) → G) → (unz → S) → G) → (∀ (S : Prop) {G : Prop}, ((utox → S) → G) → (utox → S) → G) → (∀ (S : Prop) {G : Prop}, ((upos → S) → G) → (upos → S) → G) → (∀ (S : Prop) {G : Prop}, ((usuN → S) → G) → (usuN → S) → G) → G) → G from fun _ _ _ _ _ _ _ _ _ _ _ k => k (fun _ _ h => h) (fun _ _ h => h) (fun _ _ h => h) (fun _ _ h => h) (fun _ _ h => h) (fun _ _ h => h) (fun _ _ h => h) (fun _ _ h => h) (fun _ _ h => h) (fun _ _ h => h) )
+intro U_iz U_iN U_il U_suq U_qe U_qp U_nz U_tox U_pos U_suN
+obtain ⟨P, hP⟩ : ∃ X : ∀ (D : ℕ) (f : ℕ → ℚ), Prop, @X = @fun (D : ℕ) (f : ℕ → ℚ) => ∃ s : Set (ℕ → ℚ), s.encard ≤ D ∧ (∀ g ∈ s, (fun n => g (n + 1)) ∈ Submodule.span ℤ s) ∧ f ∈ Submodule.span ℤ s := exists_eq
+have c_sh : ∀ {s : Set (ℕ → ℚ)} {f : ℕ → ℚ}, (∀ g ∈ s, (fun n => g (n + 1)) ∈ Submodule.span ℤ s) → f ∈ Submodule.span ℤ s → ∀ k, (fun n => f (n + k)) ∈ Submodule.span ℤ s := ?c_sh
+have c_all : ∀ {D : ℕ} {f : ℕ → ℚ}, P D f → ∀ A : AddSubgroup ℚ, (∀ i < D, f i ∈ A) → ∀ n, f n ∈ A := ?c_all
+have c_eq : ∀ {D : ℕ} {f g : ℕ → ℚ}, P D (fun n => f n - g n) → (∀ i < D, f i = g i) → ∀ n, f n = g n := ?c_eq
+have c_eqz : ∀ {D} {F G : ℕ → ℤ}, P D (fun n => (F n : ℚ) - (G n : ℚ)) → (∀ i < D, F i = G i) → ∀ n, F n = G n := ?c_eqz
+have c_cap : ∀ {D : ℕ} {p : ℕ → Prop}, (D ≤ 1500 ∧ ∀ i < D, p i) → ∀ i < D, p i := ?c_cap
+have c_const : ∀ c : ℚ, P 1 (fun _ => c) := ?c_const
+have c_add : ∀ {a b f g}, P a f → P b g → P (a + b) (fun n => f n + g n) := ?c_add
+have c_neg : ∀ {a f}, P a f → P a (fun n => -f n) := ?c_neg
+have c_sub : ∀ {a b f g}, P a f → P b g → P (a + b) (fun n => f n - g n) := ?c_sub
+have c_mul : ∀ {a b f g}, P a f → P b g → P (a * b) (fun n => f n * g n) := ?c_mul
+have c_mulc : ∀ {D f} (c : ℚ), P D f → P D (fun n => f n * c) := ?c_mulc
+have c_cmul : ∀ {D f} (c : ℚ), P D f → P D (fun n => c * f n) := ?c_cmul
+have c_div : ∀ {D f} (c : ℚ), P D f → P D (fun n => f n / c) := ?c_div
+have c_tail : ∀ {f : _} (k D : ℕ), P D (fun n => f (n + k)) → P (D + k) f := ?c_tail
+have c_affine : ∀ {D f}, P D f → ∀ k c : ℕ, P D (fun n => f (k * n + c)) := ?c_affine
+have c_df : ∀ {D f}, P D (fun n => f (n + 1) - f n) → P (D + 1) f := ?c_df
+have c_zero : P 0 (fun _ => 0) := ?c_zero
+have c_lags : ∀ {D g} (r : ℕ) (c : ℕ → ℤ) (a : ℕ → ℚ), P D g → (∀ n, a (n + r) = ∑ j ∈ Finset.range r, c j * a (n + r - (j + 1)) + g (n + r)) → P (D + r) a := ?c_lags
+have c_shd : ∀ {D f}, P D f → ∀ a b : ℕ, P D (fun n => f (n + a) - f (n + b)) := ?c_shd
+let st : ∀ (i : ℕ → ℕ), ℕ := fun (i : ℕ → ℕ) => ([0, 1, 2, 3, 8].find? fun s => (List.range 10).all fun n => i (n + s) = (i 41 - i 40) * n + i s).getD 9
+obtain ⟨Ix, hIx⟩ : ∃ X : ∀ (e : ℕ → ℕ) (i : ℕ → ℕ), Prop, @X = @fun (e : ℕ → ℕ) (i : ℕ → ℕ) => ∀ D f, P D f → P (e D) (fun n => f (i n)) := exists_eq
+have c_lm : ∀ (s : ℕ) {i : ℕ → ℕ}, st i = s → (∀ n, i (n + s) = (i 41 - i 40) * n + i s) → Ix (fun D => D + st i) i := ?c_lm
+have c_idx : Ix (fun D => D) (fun n => n) := ?c_idx
+have c_pw : ∀ b : ℤ, P 1 (fun n => (b : ℚ) ^ n) := ?c_pw
+have c_qi : ∀ (q : ℚ) (i : ℕ → ℕ) {e : ℕ → ℕ}, q.den = 1 → Ix e i → P (e 1) (fun n => q ^ i n) := ?c_qi
+have c_ci : ∀ (i : ℕ → ℕ) {e : ℕ → ℕ}, Ix e i → P (e (1 + 1)) (fun n => ((i n : ℕ) : ℚ)) := ?c_ci
+have c_oi : ∀ {b : Bool}, b = true → b = true := ?c_oi
+have c_sq : ∀ {D f}, P D f → P (D * D) (fun n => f n ^ 2) := ?c_sq
+first
+| ((fail_if_success rw [show Int.toNat = id Int.toNat from rfl]); (fail_if_success rw [show (abs : ℚ → ℚ) = id (abs : ℚ → ℚ) from rfl]); (fail_if_success rw [show Nat.land = id Nat.land from rfl]); (fail_if_success rw [show Nat.lor = id Nat.lor from rfl]); (fail_if_success rw [show Nat.xor = id Nat.xor from rfl]); (fail_if_success rw [show Int.lcm = id Int.lcm from rfl]); (fail_if_success rw [show (abs : ℤ → ℤ) = id (abs : ℤ → ℤ) from rfl]))
+| (let qk : ∀ {α : Type} [Sub α] [DecidableEq α] (D : ℕ) (x : ℕ → α) (q : ℕ × ℕ), Bool := fun {α : Type} [Sub α] [DecidableEq α] (D : ℕ) (x : ℕ → α) (q : ℕ × ℕ) => decide (0 < q.2 ∧ q.1 + q.2 ≤ 72 ∧ q.1 ≤ 8) && (List.zipWith (fun a b => decide (x a - x b = x (q.1 + q.2) - x q.1)) (((List.range (D + 73)).drop (q.1 + q.2)).take (D + 1)) ((List.range (D + 73)).drop q.1)).all id
+   let qs : ∀ {α : Type} [Sub α] [DecidableEq α] (D : ℕ) (x : ℕ → α), ℕ × ℕ := fun {α : Type} [Sub α] [DecidableEq α] (D : ℕ) (x : ℕ → α) => if D ≤ 1500 then (([0, 1, 3, 8].flatMap fun s => (List.range 64).map fun p => (s, p + 1)).find? (qk D x)).getD (0, 0) else (0, 0)
+   let qn : ∀ {α : Type} [Sub α] [DecidableEq α] [Zero α] [LE α] [DecidableLE α] (D : ℕ) (x : ℕ → α) (q : ℕ × ℕ), Bool := fun {α : Type} [Sub α] [DecidableEq α] [Zero α] [LE α] [DecidableLE α] (D : ℕ) (x : ℕ → α) (q : ℕ × ℕ) => qk D x q && decide (x q.1 ≤ x (q.1 + q.2)) && ((List.range 72).drop q.1).all fun i => decide (0 ≤ x i)
+   apply U_qe (∀ {α : Type} [Sub α] [DecidableEq α] {D : ℕ} {x : ℕ → α} {q : ℕ × ℕ} (φ : α → ℚ), (∀ a b, φ (a - b) = φ a - φ b) → P D (fun n => φ (x n)) → qk D x q = true → (0 < q.2 ∧ q.1 + q.2 ≤ 72 ∧ q.1 ≤ 8) ∧ ∀ k r, φ (x (k * q.2 + r + q.1)) = k * (φ (x (q.1 + q.2)) - φ (x q.1)) + φ (x (r + q.1))) ?_ ?c_qe; intro c_qe
+   apply U_qp (∀ {α : Type} [Sub α] [DecidableEq α] [Zero α] [LE α] [DecidableLE α] {D : ℕ} {x : ℕ → α} {q : ℕ × ℕ} (φ : α → ℚ), (∀ a b, φ (a - b) = φ a - φ b) → P D (fun n => φ (x n)) → qn D x q = true → 0 < q.2 ∧ q.1 ≤ 8 ∧ (∀ k r, φ (x (k * q.2 + r + q.1)) = k * (φ (x (q.1 + q.2)) - φ (x q.1)) + φ (x (r + q.1))) ∧ x q.1 ≤ x (q.1 + q.2) ∧ ∀ t < q.2, 0 ≤ x (t + q.1)) ?_ ?c_qp; intro c_qp
+   apply U_nz (∀ {α : Type} [Sub α] [DecidableEq α] [Zero α] [LE α] [DecidableLE α] {D : ℕ} {x : ℕ → α} (φ : α → ℚ), (∀ a b, φ (a - b) = φ a - φ b) → (∀ a b, a ≤ b → φ a ≤ φ b) → φ 0 = 0 → P D (fun n => φ (x n)) → qn D x (qs D x) = true → ∀ n, 0 ≤ φ (x (n + 8))) ?_ ?c_nz; intro c_nz)
+first
+| ((fail_if_success rw [show Int.toNat = id Int.toNat from rfl]); (fail_if_success rw [show Nat.land = id Nat.land from rfl]); (fail_if_success rw [show Nat.lor = id Nat.lor from rfl]); (fail_if_success rw [show Nat.xor = id Nat.xor from rfl]))
+| (apply U_il (∀ (i c : ℕ → ℕ) (p q : ℕ), 0 < p → (∀ m t, t < p → i (p * m + t) = q * m + c t) → Ix (fun D => D * p) i) ?_ ?c_il; intro c_il
+   apply U_iz (∀ {D} (x : ℕ → ℤ), P D (fun n => (x n : ℚ)) → qn D x (qs D x) = true → Ix (fun E => E * (qs D x).2 + (qs D x).1) (fun n => (x n).toNat)) ?_ ?c_iz; intro c_iz
+   apply U_iN (∀ {D} (i : ℕ → ℕ), P D (fun n => (i n : ℚ)) → qn D (fun n => (i n : ℤ)) (qs D (fun n => (i n : ℤ))) = true → Ix (fun E => E * (qs D (fun n => (i n : ℤ))).2 + (qs D (fun n => (i n : ℤ))).1) i) ?_ ?c_iN; intro c_iN
+   try simp only [← Int.pred_toNat])
+first
+| ((fail_if_success rw [show (abs : ℚ → ℚ) = id (abs : ℚ → ℚ) from rfl]); (fail_if_success rw [show Int.lcm = id Int.lcm from rfl]); (fail_if_success rw [show (abs : ℤ → ℤ) = id (abs : ℤ → ℤ) from rfl]))
+| (have c_abx : ∀ {D} {f : ℕ → ℚ}, P D f → ((qn D f (qs D f) || qn D (fun n => -f n) (qs D fun n => -f n)) = true ∨ (∀ n : ℕ, 0 ≤ f (n + 8)) ∨ ∀ n : ℕ, 0 ≤ -f (n + 8)) → P (D + 8) (fun n => |f n|) := ?c_abx)
+first
+| ((fail_if_success rw [show Int.toNat = id Int.toNat from rfl]); (fail_if_success rw [show Nat.land = id Nat.land from rfl]); (fail_if_success rw [show Nat.lor = id Nat.lor from rfl]); (fail_if_success rw [show Nat.xor = id Nat.xor from rfl]))
+| (apply U_suq (∀ {a b} {x y : ℕ → ℕ}, P a (fun n => (x n : ℚ)) → P b (fun n => (y n : ℚ)) → qn (a + b) (fun n => (x n : ℤ) - y n) (qs (a + b) fun n => (x n : ℤ) - y n) = true → P (a + b + 8) (fun n => ((x n - y n : ℕ) : ℚ))) ?_ ?c_suq; intro c_suq)
+first
+| ((fail_if_success rw [show (HPow.hPow : ℚ → ℕ → ℚ) = id (HPow.hPow : ℚ → ℕ → ℚ) from rfl]); (fail_if_success rw [show (HDiv.hDiv : ℚ → ℚ → ℚ) = id (HDiv.hDiv : ℚ → ℚ → ℚ) from rfl]); (fail_if_success rw [show (HPow.hPow : ℤ → ℕ → ℤ) = id (HPow.hPow : ℤ → ℕ → ℤ) from rfl]); (fail_if_success rw [show (HPow.hPow : ℕ → ℕ → ℕ) = id (HPow.hPow : ℕ → ℕ → ℕ) from rfl]))
+| (obtain ⟨Pol, hPol⟩ : ∃ X : ∀ (d : ℕ) (f : ℕ → ℚ), Prop, @X = @fun (d : ℕ) (f : ℕ → ℚ) => ∃ p : Polynomial ℚ, p.natDegree ≤ d ∧ ∀ n : ℕ, f n = p.eval (n : ℚ) := exists_eq
+   have c_pc : ∀ c : ℚ, Pol 0 (fun _ => c) := ?c_pc
+   have c_pid : Pol 1 (fun n => (n : ℚ)) := ?c_pid
+   have c_padd : ∀ {a b f g}, Pol a f → Pol b g → Pol (max a b) (fun n => f n + g n) := ?c_padd
+   have c_psub : ∀ {a b f g}, Pol a f → Pol b g → Pol (max a b) (fun n => f n - g n) := ?c_psub
+   have c_pmul : ∀ {a b f g}, Pol a f → Pol b g → Pol (a + b) (fun n => f n * g n) := ?c_pmul
+   have c_ppow : ∀ {a f} (k : ℕ), Pol a f → Pol (k * a) (fun n => f n ^ k) := ?c_ppow
+   have c_pdiv : ∀ {a f} (c : ℚ), Pol a f → Pol (a + 0) (fun n => f n / c) := ?c_pdiv
+   have c_pneg : ∀ {a f}, Pol a f → Pol a (fun n => -f n) := ?c_pneg
+   have c_pch2 : ∀ {a : ℕ} (x : ℕ → ℕ), Pol a (fun n => (x n : ℚ)) → Pol (a + max a 0 + 0) (fun n => ((x n).choose 2 : ℚ)) := ?c_pch2
+   have c_ofPol : ∀ {d f}, Pol d f → P (d + 1) f := ?c_ofPol)
+first
+| ((fail_if_success rw [show SequenceMachineLib.ogf = id SequenceMachineLib.ogf from rfl]))
+| (have c_ol : ∀ (num den : List ℤ) (n : ℕ), SequenceMachineLib.ogf num den n = num.getD n 0 - ∑ j ∈ Finset.range (den.length - 1), den.getD (j + 1) 0 * if j < n then SequenceMachineLib.ogf num den (n - (j + 1)) else 0 := ?c_ol
+   have c_zs : ∀ a b : List ℤ, ∑ j ∈ Finset.range a.length, a.getD j 0 * b.getD j 0 = (List.zipWith (· * ·) a b).sum := ?c_zs
+   let eo : ∀ (num : List ℤ) (den : List ℤ) (n : ℕ), ℤ := fun (num : List ℤ) (den : List ℤ) (n : ℕ) => (Nat.rec (motive := fun _ => List ℤ) [] (fun k l => (num.getD k 0 - (List.zipWith (· * ·) (den.drop 1) l).sum) :: l) (n + 1)).headD 0
+   have c_ov : ∀ num den : List ℤ, SequenceMachineLib.ogf num den = eo num den := ?c_ov
+   have c_gf : ∀ num den : List ℤ, P (0 + max num.length (den.length - 1)) (fun n => ((SequenceMachineLib.ogf num den n : ℤ) : ℚ)) := ?c_gf
+   have c_gi : ∀ (num den : List ℤ) (i : ℕ → ℕ) {e : ℕ → ℕ}, Ix e i → P (e (0 + max num.length (den.length - 1))) (fun n => ((SequenceMachineLib.ogf num den (i n) : ℤ) : ℚ)) := ?c_gi)
+first
+| ((fail_if_success rw [show (SequenceMachineLib.rec : List ℤ → _) = id (SequenceMachineLib.rec : List ℤ → _) from rfl]); (fail_if_success rw [show (SequenceMachineLib.rec : List ℕ → _) = id (SequenceMachineLib.rec : List ℕ → _) from rfl]); (fail_if_success rw [show (SequenceMachineLib.rec : List ℚ → _) = id (SequenceMachineLib.rec : List ℚ → _) from rfl]))
+| (let er : ∀ {α : Type} [Zero α] (seeds : List α) (step : ℕ → (ℕ → α) → α) (n : ℕ), α := fun {α : Type} [Zero α] (seeds : List α) (step : ℕ → (ℕ → α) → α) (n : ℕ) => (Nat.rec (motive := fun _ => List α) [] (fun k l => (if h : k < seeds.length then seeds[k] else step k fun i => if i < k then l.getD (k - 1 - i) 0 else 0) :: l) (n + 1)).headD 0
+   have c_rv : ∀ {α : Type} [Zero α] (seeds : List α) (step : ℕ → (ℕ → α) → α), SequenceMachineLib.rec seeds step = er seeds step := ?c_rv
+   obtain ⟨B, hB⟩ : ∃ X : ∀ {α : Type} (φ : α → ℚ) (r D : ℕ) (F : ℕ → (ℕ → α) → ℚ), Prop, @X = @fun {α : Type} (φ : α → ℚ) (r D : ℕ) (F : ℕ → (ℕ → α) → ℚ) => ∃ (c : ℕ → ℤ) (g : ℕ → ℚ), P D g ∧ ∀ n f, F n f = ∑ j ∈ Finset.range r, c j * φ (f (n - (j + 1))) + g n := exists_eq
+   have c_bpure : ∀ {α : Type} {φ : α → ℚ} {r D : ℕ} {g : _}, P D g → B φ r D (fun n _ => g n) := ?c_bpure
+   have c_blag : ∀ {α : Type} {φ : α → ℚ} {r : ℕ} (k : ℕ), 0 < k ∧ k ≤ r → B φ r 0 (fun n f => φ (f (n - k))) := ?c_blag
+   have c_badd : ∀ {α : Type} {φ : α → ℚ} {r a b : ℕ} {F G}, B φ r a F → B φ r b G → B φ r (a + b) (fun n f => F n f + G n f) := ?c_badd
+   have c_bcmul : ∀ {α : Type} {φ : α → ℚ} {r a : ℕ} {F} (q : ℚ), q.den = 1 → B φ r a F → B φ r a (fun n f => q * F n f) := ?c_bcmul
+   have c_bneg : ∀ {α : Type} {φ : α → ℚ} {r a : ℕ} {F}, B φ r a F → B φ r a (fun n f => -F n f) := ?c_bneg
+   have c_bsub : ∀ {α : Type} {φ : α → ℚ} {r a b : ℕ} {F G}, B φ r a F → B φ r b G → B φ r (a + b) (fun n f => F n f - G n f) := ?c_bsub
+   have c_bmulc : ∀ {α : Type} {φ : α → ℚ} {r a : ℕ} {F} (q : ℚ), q.den = 1 → B φ r a F → B φ r a (fun n f => F n f * q) := ?c_bmulc
+   have c_rc : ∀ {α : Type} [Zero α] (φ : α → ℚ) (seeds : List α) (step : ℕ → (ℕ → α) → α) (i : ℕ → ℕ) {D : ℕ} {e : ℕ → ℕ}, Ix e i → B φ seeds.length D (fun n f => φ (step n f)) → P (e (D + max seeds.length 1)) (fun n => φ (SequenceMachineLib.rec seeds step (i n))) := ?c_rc
+   have c_rN : ∀ (s : List ℕ) (t : ℕ → (ℕ → ℕ) → ℕ) (i : ℕ → ℕ) {D : ℕ} {e : ℕ → ℕ}, Ix e i → B (fun x : ℕ => (x : ℚ)) s.length D (fun n f => ((t n f : ℕ) : ℚ)) → P (e (D + max s.length 1)) (fun n => ((SequenceMachineLib.rec s t (i n) : ℕ) : ℚ)) := ?c_rN
+   have c_rZ : ∀ (s : List ℤ) (t : ℕ → (ℕ → ℤ) → ℤ) (i : ℕ → ℕ) {D : ℕ} {e : ℕ → ℕ}, Ix e i → B (fun x : ℤ => (x : ℚ)) s.length D (fun n f => ((t n f : ℤ) : ℚ)) → P (e (D + max s.length 1)) (fun n => ((SequenceMachineLib.rec s t (i n) : ℤ) : ℚ)) := ?c_rZ
+   have c_rQ : ∀ (s : List ℚ) (t : ℕ → (ℕ → ℚ) → ℚ) (i : ℕ → ℕ) {D : ℕ} {e : ℕ → ℕ}, Ix e i → B (fun x : ℚ => x) s.length D (fun n f => t n f) → P (e (D + max s.length 1)) (fun n => SequenceMachineLib.rec s t (i n)) := ?c_rQ)
+first
+| ((fail_if_success rw [show (Finset.sum : Finset ℕ → (ℕ → ℚ) → ℚ) = id (Finset.sum : Finset ℕ → (ℕ → ℚ) → ℚ) from rfl]); (fail_if_success rw [show (Finset.sum : Finset ℕ → (ℕ → ℤ) → ℤ) = id (Finset.sum : Finset ℕ → (ℕ → ℤ) → ℤ) from rfl]); (fail_if_success rw [show (Finset.sum : Finset ℕ → (ℕ → ℕ) → ℕ) = id (Finset.sum : Finset ℕ → (ℕ → ℕ) → ℕ) from rfl]))
+| (let es : ∀ {α : Type} [AddCommMonoid α] (f : ℕ → α) (n : ℕ), α := fun {α : Type} [AddCommMonoid α] (f : ℕ → α) (n : ℕ) => Nat.rec (motive := fun _ => α) (f 0) (fun k s => s + f (k + 1)) n
+   have c_sv : ∀ {α : Type} [AddCommMonoid α] (f : ℕ → α) (n : ℕ), ∑ i ∈ Finset.range (n + 1), f i = es f n := ?c_sv
+   have c_sumq : ∀ {D f}, P D f → P (D + 1) (fun n => ∑ i ∈ Finset.range (n + 1), f i) := ?c_sumq
+   have c_si : ∀ (i : ℕ → ℕ) {D f} {e : ℕ → ℕ}, Ix e i → P D f → P (e (D + 1)) (fun n => ∑ j ∈ Finset.range (i n + 1), f j) := ?c_si)
+first
+| ((fail_if_success rw [show Nat.choose = id Nat.choose from rfl]))
+| (have c_choose : ∀ k : ℕ, P (k + 1) (fun n => (n.choose k : ℚ)) := ?c_choose
+   have c_cho : ∀ (i : ℕ → ℕ) (k : ℕ) {e : ℕ → ℕ}, Ix e i → P (e (k + 1)) (fun n => ((i n).choose k : ℚ)) := ?c_cho
+   have c_ch2 : ∀ {D} (x : ℕ → ℕ), P D (fun n => (x n : ℚ)) → P (D * (D + 1)) (fun n => ((x n).choose 2 : ℚ)) := ?c_ch2)
+first
+| ((fail_if_success rw [show (HPow.hPow : ℚ → ℤ → ℚ) = id (HPow.hPow : ℚ → ℤ → ℚ) from rfl]))
+| (have c_zp : ∀ (q : ℚ) (i : ℕ → ℤ), q ≠ 0 ∧ (q ^ (i 1 - i 0)).den = 1 → (∀ n : ℕ, i n = i 0 + (i 1 - i 0) * n) → P 1 (fun n => q ^ i n) := ?c_zp)
+first
+| ((fail_if_success rw [show (Int.floor : ℚ → ℤ) = id (Int.floor : ℚ → ℤ) from rfl]); (fail_if_success rw [show (Int.ceil : ℚ → ℤ) = id (Int.ceil : ℚ → ℤ) from rfl]); (fail_if_success rw [show (SequenceMachineLib.roundAway : ℚ → ℤ) = id (SequenceMachineLib.roundAway : ℚ → ℤ) from rfl]); (fail_if_success rw [show Nat.land = id Nat.land from rfl]); (fail_if_success rw [show Int.land = id Int.land from rfl]); (fail_if_success rw [show Nat.lor = id Nat.lor from rfl]); (fail_if_success rw [show Int.lor = id Int.lor from rfl]); (fail_if_success rw [show Nat.xor = id Nat.xor from rfl]); (fail_if_success rw [show Int.xor = id Int.xor from rfl]); (fail_if_success rw [show (HMod.hMod : ℕ → ℕ → ℕ) = id (HMod.hMod : ℕ → ℕ → ℕ) from rfl]); (fail_if_success rw [show (HMod.hMod : ℤ → ℤ → ℤ) = id (HMod.hMod : ℤ → ℤ → ℤ) from rfl]); (fail_if_success rw [show Int.tmod = id Int.tmod from rfl]); (fail_if_success rw [show Nat.gcd = id Nat.gcd from rfl]); (fail_if_success rw [show Int.gcd = id Int.gcd from rfl]); (fail_if_success rw [show Nat.lcm = id Nat.lcm from rfl]); (fail_if_success rw [show Int.lcm = id Int.lcm from rfl]); (fail_if_success rw [show (HPow.hPow (-1 : ℚ) : ℕ → ℚ) = id (HPow.hPow (-1 : ℚ) : ℕ → ℚ) from rfl]); (fail_if_success rw [show (HPow.hPow (-1 : ℚ) : ℤ → ℚ) = id (HPow.hPow (-1 : ℚ) : ℤ → ℚ) from rfl]); (fail_if_success rw [show (HPow.hPow (-1 : ℤ) : ℕ → ℤ) = id (HPow.hPow (-1 : ℤ) : ℕ → ℤ) from rfl]))
+| (let ok : ∀ (D : ℕ) (t : ℕ → ℕ → Bool) (q : ℕ × ℕ), Bool := fun (D : ℕ) (t : ℕ → ℕ → Bool) (q : ℕ × ℕ) => decide (0 < q.2 ∧ q.1 + q.2 ≤ 72) && (List.zipWith t (((List.range (D + 72)).drop (q.1 + q.2)).take D) ((List.range (D + 72)).drop q.1)).all id
+   let per : ∀ (D : ℕ) (t : ℕ → ℕ → Bool), ℕ × ℕ := fun (D : ℕ) (t : ℕ → ℕ → Bool) => if D ≤ 1500 then (([0, 1, 3, 8].flatMap fun s => (List.range 64).map fun p => (s, p + 1)).find? (ok D t)).getD (0, 0) else (0, 0)
+   let ex : ∀ (D : ℕ) (t : ℕ → ℕ → Bool), ℕ := fun (D : ℕ) (t : ℕ → ℕ → Bool) => 0 + (per D t).2 + (per D t).1
+   have c_per0 : ∀ {f : ℕ → ℚ} (p : ℕ), 0 < p → (∀ n, f (n + p) = f n) → P (0 + p) f := ?c_per0
+   have c_pe : ∀ {D f g} (m : ℚ) (t : ℕ → ℕ → Bool), P D f → (∀ a b, t a b = true → ∃ z : ℤ, z • m = f a - f b) → (∀ a b (z : ℤ), z • m = f a - f b → g a = g b) → ok D t (per D t) = true → P (ex D t) g := ?c_pe)
+first
+| ((fail_if_success rw [show (Int.floor : ℚ → ℤ) = id (Int.floor : ℚ → ℤ) from rfl]); (fail_if_success rw [show (Int.ceil : ℚ → ℤ) = id (Int.ceil : ℚ → ℤ) from rfl]); (fail_if_success rw [show (SequenceMachineLib.roundAway : ℚ → ℤ) = id (SequenceMachineLib.roundAway : ℚ → ℤ) from rfl]))
+| (let tq : ∀ (f : ℕ → ℚ) (a b : ℕ), Bool := fun (f : ℕ → ℚ) (a b : ℕ) => decide ((f a - f b).den = 1)
+   have c_int : ∀ {D f}, P D f → (∀ i < D, (f i).den = 1) → ∀ n, ∃ z : ℤ, (z : ℚ) = f n := ?c_int
+   have c_mod1 : ∀ {D f} (h : ℚ → ℚ), P D f → (∀ (x : ℚ) (z : ℤ), h (x + z) = h x) → ok D (tq f) (per D (tq f)) = true → P (ex D (tq f)) (fun n => h (f n)) := ?c_mod1)
+first
+| ((fail_if_success rw [show (Int.floor : ℚ → ℤ) = id (Int.floor : ℚ → ℤ) from rfl]); (fail_if_success rw [show (Int.ceil : ℚ → ℤ) = id (Int.ceil : ℚ → ℤ) from rfl]); (fail_if_success rw [show (SequenceMachineLib.roundAway : ℚ → ℤ) = id (SequenceMachineLib.roundAway : ℚ → ℤ) from rfl]))
+| (have c_gen : ∀ {D f} (G : ℚ → ℤ), (∀ (x : ℚ) (z : ℤ), G (x + z) = G x + z) → P D f → ok D (tq f) (per D (tq f)) = true → P (D + ex D (tq f)) (fun n => ((G (f n) : ℤ) : ℚ)) := ?c_gen)
+first
+| ((fail_if_success rw [show (Int.floor : ℚ → ℤ) = id (Int.floor : ℚ → ℤ) from rfl]))
+| (have c_flr : ∀ {D f}, P D f → ok D (tq f) (per D (tq f)) = true → P (D + ex D (tq f)) (fun n => ((⌊f n⌋ : ℤ) : ℚ)) := ?c_flr)
+first
+| ((fail_if_success rw [show (Int.ceil : ℚ → ℤ) = id (Int.ceil : ℚ → ℤ) from rfl]))
+| (have c_cl : ∀ {D f}, P D f → ok D (tq f) (per D (tq f)) = true → P (D + ex D (tq f)) (fun n => ((⌈f n⌉ : ℤ) : ℚ)) := ?c_cl)
+first
+| ((fail_if_success rw [show (SequenceMachineLib.roundAway : ℚ → ℤ) = id (SequenceMachineLib.roundAway : ℚ → ℤ) from rfl]))
+| (have c_req : ∀ x : ℚ, (x + 1 / 2).den ≠ 1 ∨ 0 ≤ x → SequenceMachineLib.roundAway x = ⌊x + 1 / 2⌋ := ?c_req
+   let rb : ∀ (D : ℕ) (f : ℕ → ℚ), ℕ := fun (D : ℕ) (f : ℕ → ℚ) => if (List.range D).all fun i => decide ((f i).den = 1) then D else D + ex D (tq f)
+   let rh : ∀ (D : ℕ) (f : ℕ → ℚ), Bool := fun (D : ℕ) (f : ℕ → ℚ) => decide (D ≤ 1500) && ((List.range D).all (fun i => decide ((f i).den = 1)) || (ok D (tq f) (per D (tq f)) && (List.range (ex D (tq f) + 1)).all fun i => decide ((f i + 1 / 2).den ≠ 1)))
+   have c_rnd : ∀ {D f}, P D f → rh D f = true ∨ (ok D (tq f) (per D (tq f)) = true ∧ ∀ n, 0 ≤ f n) → P (rb D f) (fun n => ((SequenceMachineLib.roundAway (f n) : ℤ) : ℚ)) := ?c_rnd)
+first
+| ((fail_if_success rw [show Nat.land = id Nat.land from rfl]); (fail_if_success rw [show Int.land = id Int.land from rfl]); (fail_if_success rw [show Nat.lor = id Nat.lor from rfl]); (fail_if_success rw [show Int.lor = id Int.lor from rfl]); (fail_if_success rw [show Nat.xor = id Nat.xor from rfl]); (fail_if_success rw [show Int.xor = id Int.xor from rfl]); (fail_if_success rw [show (HMod.hMod : ℕ → ℕ → ℕ) = id (HMod.hMod : ℕ → ℕ → ℕ) from rfl]); (fail_if_success rw [show (HMod.hMod : ℤ → ℤ → ℤ) = id (HMod.hMod : ℤ → ℤ → ℤ) from rfl]); (fail_if_success rw [show Int.tmod = id Int.tmod from rfl]); (fail_if_success rw [show Nat.gcd = id Nat.gcd from rfl]); (fail_if_success rw [show Int.gcd = id Int.gcd from rfl]); (fail_if_success rw [show Nat.lcm = id Nat.lcm from rfl]); (fail_if_success rw [show Int.lcm = id Int.lcm from rfl]); (fail_if_success rw [show (HPow.hPow (-1 : ℚ) : ℕ → ℚ) = id (HPow.hPow (-1 : ℚ) : ℕ → ℚ) from rfl]); (fail_if_success rw [show (HPow.hPow (-1 : ℚ) : ℤ → ℚ) = id (HPow.hPow (-1 : ℚ) : ℤ → ℚ) from rfl]); (fail_if_success rw [show (HPow.hPow (-1 : ℤ) : ℕ → ℤ) = id (HPow.hPow (-1 : ℤ) : ℕ → ℤ) from rfl]))
+| (let tz : ∀ (m : ℕ) (x : ℕ → ℤ) (a b : ℕ), Bool := fun (m : ℕ) (x : ℕ → ℤ) (a b : ℕ) => decide ((x a - x b) % m = 0)
+   have c_res : ∀ {D} (m : ℕ) (h : ℤ → ℚ) (x : ℕ → ℤ), (∀ a z, h (a + m * z) = h a) → P D (fun n => (x n : ℚ)) → ok D (tz m x) (per D (tz m x)) = true → P (ex D (tz m x)) (fun n => h (x n)) := ?c_res)
+first
+| ((fail_if_success rw [show Nat.land = id Nat.land from rfl]); (fail_if_success rw [show Int.land = id Int.land from rfl]); (fail_if_success rw [show Nat.lor = id Nat.lor from rfl]); (fail_if_success rw [show Int.lor = id Int.lor from rfl]); (fail_if_success rw [show Nat.xor = id Nat.xor from rfl]); (fail_if_success rw [show Int.xor = id Int.xor from rfl]))
+| (have c_ld : ∀ a, Nat.ldiff a 0 = a ∧ Nat.ldiff 0 a = 0 := ?c_ld
+   have c_bitz : ∀ (g : ℤ → ℤ → ℤ) (o : Bool → Bool → Bool) (e e' : ℤ), (∀ a m b n, g (Int.bit a m) (Int.bit b n) = Int.bit (o a b) (g m n)) → (∀ a, g 0 a = e * a) → (∀ a, g (-1) a = e' * a + g (-1) 0) → ∀ (k : ℕ) (c a z : ℤ), -2 ^ k ≤ c → c < 2 ^ k → g c (a + 2 ^ k * z) = g c a + (if c < 0 then e' else e) * (2 ^ k * z) := ?c_bitz
+   let bm : ∀ (x : ℕ → ℤ), ℕ := fun (x : ℕ → ℤ) => 2 ^ (((List.range 72).foldl (fun m i => max m (x i).natAbs) 0).log2 + 1)
+   let bt : ∀ (x y : ℕ → ℤ) (a b : ℕ), Bool := fun (x y : ℕ → ℤ) (a b : ℕ) => decide (x a = x b) && decide ((y a - y b) % bm x = 0)
+   let bk : ∀ (W : ℕ) (x y : ℕ → ℤ), Bool := fun (W : ℕ) (x y : ℕ → ℤ) => ok W (bt x y) (per W (bt x y))
+   let bd : ∀ (W D : ℕ) (x y : ℕ → ℤ), ℕ := fun (W D : ℕ) (x y : ℕ → ℤ) => (if ((List.range 72).all fun i => decide (0 ≤ x i)) || ((List.range 72).all fun i => decide (x i < 0)) then D else ex W (bt x y) * D) + ex W (bt x y)
+   have c_pb : ∀ (g : ℤ → ℤ → ℤ) (o : Bool → Bool → Bool) (e e' : ℤ), (∀ a m b n, g (Int.bit a m) (Int.bit b n) = Int.bit (o a b) (g m n)) → (∀ a, g 0 a = e * a) → (∀ a, g (-1) a = e' * a + g (-1) 0) → ∀ {a b : ℕ} (x y : ℕ → ℤ), P a (fun n => (x n : ℚ)) → P b (fun n => (y n : ℚ)) → bk (max a b) x y = true → P (bd (max a b) b x y) (fun n => ((g (x n) (y n) : ℤ) : ℚ)) := ?c_pb
+   let bb : ∀ (a b : ℕ) (x y : ℕ → ℤ), ℕ := fun (a b : ℕ) (x y : ℕ → ℤ) => if bk (max a b) x y then bd (max a b) b x y else bd (max b a) a y x
+   have c_pbs : ∀ (g : ℤ → ℤ → ℤ) (o : Bool → Bool → Bool) (e e' : ℤ), (∀ a m b n, g (Int.bit a m) (Int.bit b n) = Int.bit (o a b) (g m n)) → (∀ a, g 0 a = e * a) → (∀ a, g (-1) a = e' * a + g (-1) 0) → (∀ a b, g a b = g b a) → ∀ {a b : ℕ} (x y : ℕ → ℤ), P a (fun n => (x n : ℚ)) → P b (fun n => (y n : ℚ)) → (bk (max a b) x y || bk (max b a) y x) = true → P (bb a b x y) (fun n => ((g (x n) (y n) : ℤ) : ℚ)) := ?c_pbs)
+first
+| ((fail_if_success rw [show Nat.land = id Nat.land from rfl]); (fail_if_success rw [show Int.land = id Int.land from rfl]))
+| (have c_an2 : ∀ {a b : ℕ} (x y : ℕ → ℤ), P a (fun n => (x n : ℚ)) → P b (fun n => (y n : ℚ)) → (bk (max a b) x y || bk (max b a) y x) = true → P (bb a b x y) (fun n => ((Int.land (x n) (y n) : ℤ) : ℚ)) := ?c_an2
+   have c_anN : ∀ {a b : ℕ} (x y : ℕ → ℕ), P a (fun n => (x n : ℚ)) → P b (fun n => (y n : ℚ)) → (bk (max a b) (fun n => (x n : ℤ)) (fun n => (y n : ℤ)) || bk (max b a) (fun n => (y n : ℤ)) (fun n => (x n : ℤ))) = true → P (bb a b (fun n => (x n : ℤ)) (fun n => (y n : ℤ))) (fun n => ((Nat.land (x n) (y n) : ℕ) : ℚ)) := ?c_anN)
+first
+| ((fail_if_success rw [show Nat.lor = id Nat.lor from rfl]); (fail_if_success rw [show Int.lor = id Int.lor from rfl]))
+| (have c_or2 : ∀ {a b : ℕ} (x y : ℕ → ℤ), P a (fun n => (x n : ℚ)) → P b (fun n => (y n : ℚ)) → (bk (max a b) x y || bk (max b a) y x) = true → P (bb a b x y) (fun n => ((Int.lor (x n) (y n) : ℤ) : ℚ)) := ?c_or2
+   have c_orN : ∀ {a b : ℕ} (x y : ℕ → ℕ), P a (fun n => (x n : ℚ)) → P b (fun n => (y n : ℚ)) → (bk (max a b) (fun n => (x n : ℤ)) (fun n => (y n : ℤ)) || bk (max b a) (fun n => (y n : ℤ)) (fun n => (x n : ℤ))) = true → P (bb a b (fun n => (x n : ℤ)) (fun n => (y n : ℤ))) (fun n => ((Nat.lor (x n) (y n) : ℕ) : ℚ)) := ?c_orN)
+first
+| ((fail_if_success rw [show Nat.xor = id Nat.xor from rfl]); (fail_if_success rw [show Int.xor = id Int.xor from rfl]))
+| (have c_xo2 : ∀ {a b : ℕ} (x y : ℕ → ℤ), P a (fun n => (x n : ℚ)) → P b (fun n => (y n : ℚ)) → (bk (max a b) x y || bk (max b a) y x) = true → P (bb a b x y) (fun n => ((Int.xor (x n) (y n) : ℤ) : ℚ)) := ?c_xo2
+   have c_xoN : ∀ {a b : ℕ} (x y : ℕ → ℕ), P a (fun n => (x n : ℚ)) → P b (fun n => (y n : ℚ)) → (bk (max a b) (fun n => (x n : ℤ)) (fun n => (y n : ℤ)) || bk (max b a) (fun n => (y n : ℤ)) (fun n => (x n : ℤ))) = true → P (bb a b (fun n => (x n : ℤ)) (fun n => (y n : ℤ))) (fun n => ((Nat.xor (x n) (y n) : ℕ) : ℚ)) := ?c_xoN)
+first
+| ((fail_if_success rw [show (HMod.hMod : ℕ → ℕ → ℕ) = id (HMod.hMod : ℕ → ℕ → ℕ) from rfl]); (fail_if_success rw [show (HMod.hMod : ℤ → ℤ → ℤ) = id (HMod.hMod : ℤ → ℤ → ℤ) from rfl]); (fail_if_success rw [show Int.tmod = id Int.tmod from rfl]))
+| (have c_modZ : ∀ {D} (c : ℤ) (x : ℕ → ℤ), 0 < c → P D (fun n => (x n : ℚ)) → ok D (tz c.toNat x) (per D (tz c.toNat x)) = true → P (ex D (tz c.toNat x)) (fun n => ((x n % c : ℤ) : ℚ)) := ?c_modZ
+   have c_modN : ∀ {D} (c : ℕ) (x : ℕ → ℕ), 0 < c → P D (fun n => (x n : ℚ)) → ok D (tz c (fun n => x n)) (per D (tz c (fun n => x n))) = true → P (ex D (tz c (fun n => x n))) (fun n => ((x n % c : ℕ) : ℚ)) := ?c_modN)
+first
+| ((fail_if_success rw [show Nat.gcd = id Nat.gcd from rfl]); (fail_if_success rw [show Int.gcd = id Int.gcd from rfl]))
+| (have c_gcdZ : ∀ {D} (c : ℤ) (x : ℕ → ℤ), 0 < c → P D (fun n => (x n : ℚ)) → ok D (tz c.toNat x) (per D (tz c.toNat x)) = true → P (ex D (tz c.toNat x)) (fun n => ((Int.gcd c (x n) : ℕ) : ℚ)) := ?c_gcdZ
+   have c_gcdN : ∀ {D} (c : ℕ) (x : ℕ → ℕ), 0 < c → P D (fun n => (x n : ℚ)) → ok D (tz c (fun n => x n)) (per D (tz c (fun n => x n))) = true → P (ex D (tz c (fun n => x n))) (fun n => ((Nat.gcd c (x n) : ℕ) : ℚ)) := ?c_gcdN
+   try simp only [(show ∀ a b, Nat.gcd a b = Nat.gcd b a from fun a b => Nat.gcd_comm a b) _ (OfNat.ofNat _)])
+first
+| ((fail_if_success rw [show Nat.lcm = id Nat.lcm from rfl]); (fail_if_success rw [show Int.lcm = id Int.lcm from rfl]))
+| (have c_lcmZ : ∀ {D E} (c : ℤ) (x : ℕ → ℤ), 0 < c → P D (fun n => (x n : ℚ)) → ok D (tz c.toNat x) (per D (tz c.toNat x)) = true → P E (fun n => |(x n : ℚ)|) → P (E * ex D (tz c.toNat x)) (fun n => ((Int.lcm c (x n) : ℕ) : ℚ)) := ?c_lcmZ
+   have c_lcmN : ∀ {D} (c : ℕ) (x : ℕ → ℕ), 0 < c → P D (fun n => (x n : ℚ)) → ok D (tz c (fun n => x n)) (per D (tz c (fun n => x n))) = true → P (D * ex D (tz c (fun n => x n))) (fun n => ((Nat.lcm c (x n) : ℕ) : ℚ)) := ?c_lcmN
+   try simp only [(show ∀ a b, Nat.lcm a b = Nat.lcm b a from fun a b => Nat.lcm_comm a b) _ (OfNat.ofNat _)])
+first
+| ((fail_if_success rw [show (HPow.hPow (-1 : ℚ) : ℕ → ℚ) = id (HPow.hPow (-1 : ℚ) : ℕ → ℚ) from rfl]); (fail_if_success rw [show (HPow.hPow (-1 : ℚ) : ℤ → ℚ) = id (HPow.hPow (-1 : ℚ) : ℤ → ℚ) from rfl]); (fail_if_success rw [show (HPow.hPow (-1 : ℤ) : ℕ → ℤ) = id (HPow.hPow (-1 : ℤ) : ℕ → ℤ) from rfl]))
+| (have c_sgZ : ∀ {D} (x : ℕ → ℤ), P D (fun n => (x n : ℚ)) → ok D (tz 2 x) (per D (tz 2 x)) = true → P (ex D (tz 2 x)) (fun n => (-1 : ℚ) ^ x n) := ?c_sgZ
+   have c_sgN : ∀ {D} (x : ℕ → ℕ), P D (fun n => (x n : ℚ)) → ok D (tz 2 (fun n => x n)) (per D (tz 2 (fun n => x n))) = true → P (ex D (tz 2 (fun n => x n))) (fun n => (-1 : ℚ) ^ x n) := ?c_sgN)
+first
+| ((fail_if_success rw [show Int.tmod = id Int.tmod from rfl]); (fail_if_success rw [show (HSub.hSub : ℕ → ℕ → ℕ) = id (HSub.hSub : ℕ → ℕ → ℕ) from rfl]))
+| (apply U_pos (∀ {D} {f g : ℕ → ℚ}, P D f → (∀ n, f (n + 8) = g (n + 8)) → P (D + 8) g) ?_ ?c_pos; intro c_pos)
+first
+| ((fail_if_success rw [show Int.toNat = id Int.toNat from rfl]))
+| (have c_tnz : ∀ z : ℤ, 0 ≤ z → ((z.toNat : ℕ) : ℤ) = z := ?c_tnz
+   have c_tnq : ∀ z : ℤ, 0 ≤ z → ((z.toNat : ℕ) : ℚ) = z := ?c_tnq
+   apply U_tox (∀ {D} {x : ℕ → ℤ}, P D (fun n => (x n : ℚ)) → (qn D x (qs D x) = true ∨ ∀ n : ℕ, (0 : ℚ) ≤ x (n + 8)) → P (D + 8) (fun n => (((x n).toNat : ℕ) : ℚ))) ?_ ?c_tox; intro c_tox
+   try push_cast
+   try simp (disch := (first | positivity | (ring_nf; positivity))) only [c_tnz, c_tnq])
+first
+| ((fail_if_success rw [show Int.tmod = id Int.tmod from rfl]))
+| (have c_tmZ : ∀ {D} (c : ℤ) (x : ℕ → ℤ), 0 < c → (∀ n : ℕ, (0 : ℚ) ≤ x (n + 8)) → P D (fun n => (x n : ℚ)) → ok D (tz c.toNat x) (per D (tz c.toNat x)) = true → P (ex D (tz c.toNat x) + 8) (fun n => ((Int.tmod (x n) c : ℤ) : ℚ)) := ?c_tmZ)
+first
+| ((fail_if_success rw [show (HSub.hSub : ℕ → ℕ → ℕ) = id (HSub.hSub : ℕ → ℕ → ℕ) from rfl]))
+| (apply U_suN (∀ {a b} {x y : ℕ → ℕ}, (∀ n : ℕ, (0 : ℚ) ≤ x (n + 8) - y (n + 8)) → P a (fun n => (x n : ℚ)) → P b (fun n => (y n : ℚ)) → P (a + b + 8) (fun n => ((x n - y n : ℕ) : ℚ))) ?_ ?c_suN; intro c_suN)
+first
+| (first
+   | apply c_eqz
+   | apply c_eq
+   · try push_cast
+     repeat' first
+      | with_reducible exact c_const _
+      | ((with_reducible apply c_oi); (try simp only [c_sv]); (try simp only [c_rv]); (try simp only [c_ov]); (try simp only [Nat.choose_eq_descFactorial_div_factorial]); decide +kernel)
+      | ((with_reducible apply c_ofPol); (repeat' first | with_reducible exact c_pc _ | with_reducible exact c_pid | (with_reducible apply c_padd) | (with_reducible apply c_psub) | (with_reducible apply c_pmul) | (with_reducible apply c_ppow) | (with_reducible apply c_pdiv) | (with_reducible apply c_pneg) | ((with_reducible apply c_pch2); push_cast)); done)
+      | (with_reducible apply c_add)
+      | (with_reducible apply c_sub)
+      | (with_reducible apply c_neg)
+      | (with_reducible apply c_cmul)
+      | (with_reducible apply c_mulc)
+      | (with_reducible apply c_div)
+      | (with_reducible apply c_mul)
+      | (with_reducible apply c_sq)
+      | ((with_reducible apply c_qi); (· decide); (· (first | (with_reducible exact c_idx) | ((with_reducible refine c_lm 0 ?_ ?_); (· (try simp only [c_sv]); (try simp only [c_rv]); (try simp only [c_ov]); (try simp only [Nat.choose_eq_descFactorial_div_factorial]); decide +kernel); (intro n; beta_reduce; omega)) | ((with_reducible refine c_lm 1 ?_ ?_); (· (try simp only [c_sv]); (try simp only [c_rv]); (try simp only [c_ov]); (try simp only [Nat.choose_eq_descFactorial_div_factorial]); decide +kernel); (intro n; beta_reduce; omega)) | ((with_reducible refine c_lm 2 ?_ ?_); (· (try simp only [c_sv]); (try simp only [c_rv]); (try simp only [c_ov]); (try simp only [Nat.choose_eq_descFactorial_div_factorial]); decide +kernel); (intro n; beta_reduce; omega)) | ((with_reducible refine c_lm 3 ?_ ?_); (· (try simp only [c_sv]); (try simp only [c_rv]); (try simp only [c_ov]); (try simp only [Nat.choose_eq_descFactorial_div_factorial]); decide +kernel); (intro n; beta_reduce; omega)) | ((with_reducible refine c_lm 8 ?_ ?_); (· (try simp only [c_sv]); (try simp only [c_rv]); (try simp only [c_ov]); (try simp only [Nat.choose_eq_descFactorial_div_factorial]); decide +kernel); (intro n; beta_reduce; omega)) | ((with_reducible refine c_lm 0 ?_ ?_); (· (try simp only [c_sv]); (try simp only [c_rv]); (try simp only [c_ov]); (try simp only [Nat.choose_eq_descFactorial_div_factorial]); decide +kernel); (intro n; first | (norm_num [abs_eq_max_neg] <;> omega) | (push_cast <;> ring_nf <;> (try norm_num) <;> omega))) | ((with_reducible refine c_lm 1 ?_ ?_); (· (try simp only [c_sv]); (try simp only [c_rv]); (try simp only [c_ov]); (try simp only [Nat.choose_eq_descFactorial_div_factorial]); decide +kernel); (intro n; first | (norm_num [abs_eq_max_neg] <;> omega) | (push_cast <;> ring_nf <;> (try norm_num) <;> omega))))))
+      | ((with_reducible apply c_cho); (· (first | (with_reducible exact c_idx) | ((with_reducible refine c_lm 0 ?_ ?_); (· (try simp only [c_sv]); (try simp only [c_rv]); (try simp only [c_ov]); (try simp only [Nat.choose_eq_descFactorial_div_factorial]); decide +kernel); (intro n; beta_reduce; omega)) | ((with_reducible refine c_lm 1 ?_ ?_); (· (try simp only [c_sv]); (try simp only [c_rv]); (try simp only [c_ov]); (try simp only [Nat.choose_eq_descFactorial_div_factorial]); decide +kernel); (intro n; beta_reduce; omega)) | ((with_reducible refine c_lm 2 ?_ ?_); (· (try simp only [c_sv]); (try simp only [c_rv]); (try simp only [c_ov]); (try simp only [Nat.choose_eq_descFactorial_div_factorial]); decide +kernel); (intro n; beta_reduce; omega)) | ((with_reducible refine c_lm 3 ?_ ?_); (· (try simp only [c_sv]); (try simp only [c_rv]); (try simp only [c_ov]); (try simp only [Nat.choose_eq_descFactorial_div_factorial]); decide +kernel); (intro n; beta_reduce; omega)) | ((with_reducible refine c_lm 8 ?_ ?_); (· (try simp only [c_sv]); (try simp only [c_rv]); (try simp only [c_ov]); (try simp only [Nat.choose_eq_descFactorial_div_factorial]); decide +kernel); (intro n; beta_reduce; omega)) | ((with_reducible refine c_lm 0 ?_ ?_); (· (try simp only [c_sv]); (try simp only [c_rv]); (try simp only [c_ov]); (try simp only [Nat.choose_eq_descFactorial_div_factorial]); decide +kernel); (intro n; first | (norm_num [abs_eq_max_neg] <;> omega) | (push_cast <;> ring_nf <;> (try norm_num) <;> omega))) | ((with_reducible refine c_lm 1 ?_ ?_); (· (try simp only [c_sv]); (try simp only [c_rv]); (try simp only [c_ov]); (try simp only [Nat.choose_eq_descFactorial_div_factorial]); decide +kernel); (intro n; first | (norm_num [abs_eq_max_neg] <;> omega) | (push_cast <;> ring_nf <;> (try norm_num) <;> omega))))))
+      | (with_reducible apply c_gi)
+      | (with_reducible apply c_si)
+      | ((with_reducible apply c_rN); on_goal 2 => push_cast)
+      | ((with_reducible apply c_rZ); on_goal 2 => push_cast)
+      | ((with_reducible apply c_rQ); on_goal 2 => push_cast)
+      | (with_reducible exact c_idx)
+      | ((with_reducible refine c_lm 0 ?_ ?_); (· (try simp only [c_sv]); (try simp only [c_rv]); (try simp only [c_ov]); (try simp only [Nat.choose_eq_descFactorial_div_factorial]); decide +kernel); (intro n; beta_reduce; omega))
+      | ((with_reducible refine c_lm 1 ?_ ?_); (· (try simp only [c_sv]); (try simp only [c_rv]); (try simp only [c_ov]); (try simp only [Nat.choose_eq_descFactorial_div_factorial]); decide +kernel); (intro n; beta_reduce; omega))
+      | ((with_reducible refine c_lm 2 ?_ ?_); (· (try simp only [c_sv]); (try simp only [c_rv]); (try simp only [c_ov]); (try simp only [Nat.choose_eq_descFactorial_div_factorial]); decide +kernel); (intro n; beta_reduce; omega))
+      | ((with_reducible refine c_lm 3 ?_ ?_); (· (try simp only [c_sv]); (try simp only [c_rv]); (try simp only [c_ov]); (try simp only [Nat.choose_eq_descFactorial_div_factorial]); decide +kernel); (intro n; beta_reduce; omega))
+      | ((with_reducible refine c_lm 8 ?_ ?_); (· (try simp only [c_sv]); (try simp only [c_rv]); (try simp only [c_ov]); (try simp only [Nat.choose_eq_descFactorial_div_factorial]); decide +kernel); (intro n; beta_reduce; omega))
+      | ((with_reducible refine c_lm 0 ?_ ?_); (· (try simp only [c_sv]); (try simp only [c_rv]); (try simp only [c_ov]); (try simp only [Nat.choose_eq_descFactorial_div_factorial]); decide +kernel); (intro n; first | (norm_num [abs_eq_max_neg] <;> omega) | (push_cast <;> ring_nf <;> (try norm_num) <;> omega)))
+      | ((with_reducible refine c_lm 1 ?_ ?_); (· (try simp only [c_sv]); (try simp only [c_rv]); (try simp only [c_ov]); (try simp only [Nat.choose_eq_descFactorial_div_factorial]); decide +kernel); (intro n; first | (norm_num [abs_eq_max_neg] <;> omega) | (push_cast <;> ring_nf <;> (try norm_num) <;> omega)))
+      | ((with_reducible apply (c_iz trivial)); push_cast)
+      | ((with_reducible apply (c_iN trivial)); push_cast)
+      | ((with_reducible apply c_zp); (· decide +kernel); (· (intro n; first | (norm_num; done) | (norm_num; omega) | (push_cast; ring))))
+      | (with_reducible apply c_flr)
+      | (with_reducible apply c_cl)
+      | (with_reducible apply c_rnd)
+      | (left; (try simp only [c_sv]); (try simp only [c_rv]); (try simp only [c_ov]); (try simp only [Nat.choose_eq_descFactorial_div_factorial]); decide +kernel)
+      | (right; constructor; ((try simp only [c_sv]); (try simp only [c_rv]); (try simp only [c_ov]); (try simp only [Nat.choose_eq_descFactorial_div_factorial]); decide +kernel); (intro n; push_cast; first | positivity | (ring_nf; positivity)))
+      | ((with_reducible apply c_an2); push_cast; on_goal 2 => push_cast)
+      | ((with_reducible apply c_or2); push_cast; on_goal 2 => push_cast)
+      | ((with_reducible apply c_xo2); push_cast; on_goal 2 => push_cast)
+      | ((with_reducible apply c_anN); push_cast; on_goal 2 => push_cast)
+      | ((with_reducible apply c_orN); push_cast; on_goal 2 => push_cast)
+      | ((with_reducible apply c_xoN); push_cast; on_goal 2 => push_cast)
+      | ((with_reducible apply c_modN); (· decide); push_cast)
+      | ((with_reducible apply c_modZ); (· decide); push_cast)
+      | ((with_reducible apply c_gcdN); (· decide); push_cast)
+      | ((with_reducible apply c_gcdZ); (· decide); push_cast)
+      | ((with_reducible apply c_lcmN); (· decide); push_cast)
+      | ((with_reducible apply c_lcmZ); (· decide); push_cast)
+      | ((with_reducible apply c_tmZ); (· decide); (· (intro n; push_cast; first | positivity | (ring_nf; positivity))); push_cast)
+      | ((with_reducible apply c_sgZ); push_cast)
+      | ((with_reducible apply c_sgN); push_cast)
+      | (with_reducible apply c_abx)
+      | (right; left; (intro n; push_cast; first | positivity | (ring_nf; positivity)))
+      | (right; right; (intro n; push_cast; first | positivity | (ring_nf; positivity)))
+      | (right; (intro n; push_cast; first | positivity | (ring_nf; positivity)))
+      | ((with_reducible apply (c_tox trivial)); push_cast)
+      | ((with_reducible apply c_ch2); push_cast)
+      | ((with_reducible apply c_ci); (· (first | (with_reducible exact c_idx) | ((with_reducible refine c_lm 0 ?_ ?_); (· (try simp only [c_sv]); (try simp only [c_rv]); (try simp only [c_ov]); (try simp only [Nat.choose_eq_descFactorial_div_factorial]); decide +kernel); (intro n; beta_reduce; omega)) | ((with_reducible refine c_lm 1 ?_ ?_); (· (try simp only [c_sv]); (try simp only [c_rv]); (try simp only [c_ov]); (try simp only [Nat.choose_eq_descFactorial_div_factorial]); decide +kernel); (intro n; beta_reduce; omega)) | ((with_reducible refine c_lm 2 ?_ ?_); (· (try simp only [c_sv]); (try simp only [c_rv]); (try simp only [c_ov]); (try simp only [Nat.choose_eq_descFactorial_div_factorial]); decide +kernel); (intro n; beta_reduce; omega)) | ((with_reducible refine c_lm 3 ?_ ?_); (· (try simp only [c_sv]); (try simp only [c_rv]); (try simp only [c_ov]); (try simp only [Nat.choose_eq_descFactorial_div_factorial]); decide +kernel); (intro n; beta_reduce; omega)) | ((with_reducible refine c_lm 8 ?_ ?_); (· (try simp only [c_sv]); (try simp only [c_rv]); (try simp only [c_ov]); (try simp only [Nat.choose_eq_descFactorial_div_factorial]); decide +kernel); (intro n; beta_reduce; omega)) | ((with_reducible refine c_lm 0 ?_ ?_); (· (try simp only [c_sv]); (try simp only [c_rv]); (try simp only [c_ov]); (try simp only [Nat.choose_eq_descFactorial_div_factorial]); decide +kernel); (intro n; first | (norm_num [abs_eq_max_neg] <;> omega) | (push_cast <;> ring_nf <;> (try norm_num) <;> omega))) | ((with_reducible refine c_lm 1 ?_ ?_); (· (try simp only [c_sv]); (try simp only [c_rv]); (try simp only [c_ov]); (try simp only [Nat.choose_eq_descFactorial_div_factorial]); decide +kernel); (intro n; first | (norm_num [abs_eq_max_neg] <;> omega) | (push_cast <;> ring_nf <;> (try norm_num) <;> omega))))))
+      | (with_reducible apply c_cho)
+      | ((with_reducible apply c_qi); (· decide))
+      | ((with_reducible apply (c_suN trivial)); (· (intro n; push_cast; first | positivity | (ring_nf; positivity))); push_cast)
+      | ((with_reducible apply (c_suq trivial)); push_cast; on_goal 2 => push_cast)
+      | (with_reducible apply c_bpure)
+      | ((with_reducible apply c_blag); (· decide))
+      | (with_reducible apply c_badd)
+      | (with_reducible apply c_bsub)
+      | (with_reducible apply c_bneg)
+      | ((with_reducible apply c_bcmul); (· decide))
+      | ((with_reducible apply c_bmulc); (· decide))
+      | fail
+   · with_reducible refine c_cap ?_; (try simp only [c_sv]); (try simp only [c_rv]); (try simp only [c_ov]); (try simp only [Nat.choose_eq_descFactorial_div_factorial]); decide +kernel)
+| fail
+try
+  open Submodule SequenceMachineLib in case c_suN =>
+    first
+    | exact fun h => False.elim h
+    | intro _
+      clear * - c_sub c_pos
+      exact fun h hf hg =>
+        (c_pos trivial) (c_sub hf hg) fun n => (Nat.cast_sub (by exact_mod_cast sub_nonneg.1 (h n))).symm
+try
+  open Submodule SequenceMachineLib in case c_tmZ =>
+    clear * - c_modZ c_pos
+    exact fun c x hc h hf h0 =>
+      (c_pos trivial) (c_modZ c x hc hf h0) fun n => by rw [Int.tmod_eq_emod_of_nonneg (by exact_mod_cast h n)]
+try
+  open Submodule SequenceMachineLib in case c_tox =>
+    first
+    | exact fun h => False.elim h
+    | intro _
+      clear * - c_tail c_affine c_nz P
+      intro D x hf h
+      have h0 := h.elim ((c_nz trivial) (fun z : ℤ => (z : ℚ)) Int.cast_sub (fun _ _ => Int.cast_le.2) Int.cast_zero hf) id
+      refine c_tail _ _ (cast (congrArg (P D) (funext fun n => ?_)) (c_affine hf 1 8))
+      rw [← Int.cast_natCast, Nat.one_mul, Int.toNat_of_nonneg (Int.cast_nonneg_iff.1 (h0 n))]
+  open Submodule SequenceMachineLib in case c_tnq =>
+    clear * -
+    exact fun z h => by rw [← Int.cast_natCast, Int.toNat_of_nonneg h]
+  open Submodule SequenceMachineLib in case c_tnz =>
+    clear * -
+    exact fun z h => Int.toNat_of_nonneg h
+try
+  open Submodule SequenceMachineLib in case c_pos =>
+    first
+    | exact fun h => False.elim h
+    | intro _
+      clear * - c_tail c_affine
+      exact fun {D f g} hf h =>
+        c_tail _ _ (by simpa only [h, Nat.one_mul] using c_affine hf 1 8)
+try
+  open Submodule SequenceMachineLib in case c_sgN =>
+    clear * - c_sgZ
+    exact fun x hf h => by
+      simpa only [zpow_natCast] using c_sgZ (fun n => (x n : ℤ)) hf h
+  open Submodule SequenceMachineLib in case c_sgZ =>
+    clear * - c_res
+    exact fun x =>
+      c_res 2 (fun a => (-1 : ℚ) ^ a) x fun a z => by rw [zpow_add₀ (by norm_num), zpow_mul]; norm_num
+try
+  open Submodule SequenceMachineLib in case c_lcmN =>
+    clear * - c_lcmZ
+    exact fun c x hc hf h =>
+      c_lcmZ c (fun n => x n) (by omega) hf h (by simpa only [Int.cast_natCast, Nat.abs_cast] using hf)
+  open Submodule SequenceMachineLib in case c_lcmZ =>
+    clear * - c_mul c_res
+    intro D E c x hc hf h0 ha
+    obtain ⟨c, rfl⟩ := Int.eq_ofNat_of_zero_le hc.le
+    refine cast ?_ (c_mul ha (c_res c (fun a => (c : ℚ) / ((Int.gcd c a : ℕ) : ℚ)) x (fun a z => by rw [Int.gcd_add_mul_left_right]) hf h0))
+    congr 1; ext n
+    rw [← mul_div_assoc, div_eq_iff (Nat.cast_ne_zero.2 (Int.gcd_pos_of_ne_zero_left _ hc.ne').ne'), ← Nat.cast_mul, mul_comm (Int.lcm _ _), Int.gcd_mul_lcm, Int.natAbs_natCast, Nat.cast_mul,
+      mul_comm, Nat.cast_natAbs, Int.cast_abs]
+try
+  open Submodule SequenceMachineLib in case c_gcdN =>
+    clear * - c_gcdZ
+    exact fun c x hc => c_gcdZ c (fun n => x n) (by omega)
+  open Submodule SequenceMachineLib in case c_gcdZ =>
+    clear * - c_res
+    intro D c x hc
+    obtain ⟨c, rfl⟩ := Int.eq_ofNat_of_zero_le hc.le
+    exact c_res c (fun a => ((Int.gcd c a : ℕ) : ℚ)) x fun a z => by rw [Int.gcd_add_mul_left_right]
+try
+  open Submodule SequenceMachineLib in case c_modN =>
+    clear * - c_modZ
+    exact fun c x hc => c_modZ c (fun n => x n) (by omega)
+  open Submodule SequenceMachineLib in case c_modZ =>
+    clear * - c_res
+    intro D c x hc
+    obtain ⟨c, rfl⟩ := Int.eq_ofNat_of_zero_le hc.le
+    exact c_res c (fun a => ((a % c : ℤ) : ℚ)) x fun a z => by rw [Int.add_mul_emod_self_left]
+try
+  open Submodule SequenceMachineLib in case c_xoN =>
+    clear * - c_xo2
+    exact fun x y hx hy h => c_xo2 (fun n => (x n : ℤ)) (fun n => (y n : ℤ)) hx hy h
+  open Submodule SequenceMachineLib in case c_xo2 =>
+    clear * - c_ld c_pbs
+    exact c_pbs Int.xor _ 1 (-1) Int.lxor_bit (fun a => by cases a <;> simp [Int.xor, c_ld]) (fun a => by
+        rcases a with a | a <;> simp only [show (-1 : ℤ) = Int.negSucc 0 from rfl, show (0 : ℤ) = Int.ofNat 0 from rfl] <;> simp [Int.xor, c_ld, Int.negSucc_eq] <;> omega)
+        fun a b => by rcases a with a | a <;> rcases b with b | b <;> simp [Int.xor, Nat.land_comm, Nat.lor_comm, Nat.xor_comm]
+try
+  open Submodule SequenceMachineLib in case c_orN =>
+    clear * - c_or2
+    exact fun x y hx hy h => c_or2 (fun n => (x n : ℤ)) (fun n => (y n : ℤ)) hx hy h
+  open Submodule SequenceMachineLib in case c_or2 =>
+    clear * - c_ld c_pbs
+    exact c_pbs Int.lor _ 1 (0) Int.lor_bit (fun a => by cases a <;> simp [Int.lor, c_ld]) (fun a => by
+        rcases a with a | a <;> simp only [show (-1 : ℤ) = Int.negSucc 0 from rfl, show (0 : ℤ) = Int.ofNat 0 from rfl] <;> simp [Int.lor, c_ld, Int.negSucc_eq] <;> omega)
+        fun a b => by rcases a with a | a <;> rcases b with b | b <;> simp [Int.lor, Nat.land_comm, Nat.lor_comm, Nat.xor_comm]
+try
+  open Submodule SequenceMachineLib in case c_anN =>
+    clear * - c_an2
+    exact fun x y hx hy h => c_an2 (fun n => (x n : ℤ)) (fun n => (y n : ℤ)) hx hy h
+  open Submodule SequenceMachineLib in case c_an2 =>
+    clear * - c_ld c_pbs
+    exact c_pbs Int.land _ 0 (1) Int.land_bit (fun a => by cases a <;> simp [Int.land, c_ld]) (fun a => by
+        rcases a with a | a <;> simp only [show (-1 : ℤ) = Int.negSucc 0 from rfl, show (0 : ℤ) = Int.ofNat 0 from rfl] <;> simp [Int.land, c_ld, Int.negSucc_eq] <;> omega)
+        fun a b => by rcases a with a | a <;> rcases b with b | b <;> simp [Int.land, Nat.land_comm, Nat.lor_comm, Nat.xor_comm]
+try
+  open Submodule SequenceMachineLib in case c_pbs =>
+    clear * - c_pb bb
+    intro g o e e' hg h0 h1 hc a b x y hx hy h
+    simp only [bb]
+    split
+    · exact c_pb g o e e' hg h0 h1 x y hx hy (by assumption)
+    · rename_i hn
+      simpa only [hc] using c_pb g o e e' hg h0 h1 y x hy hx (by simpa only [hn, Bool.false_or] using h)
+  open Submodule SequenceMachineLib in case c_pb =>
+    clear * - c_all c_eq c_add c_mul c_cmul c_tail c_shd c_per0 c_bitz P ok per ex bm bt bk bd
+    intro g o e e' hg h0 h1 a b x y hx hy h
+    simp only [bk] at h
+    simp only [ok, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true] at h
+    simp only [bd, ex]
+    generalize hq : per (max a b) (bt x y) = q at *
+    obtain ⟨⟨hp, hq72⟩, h⟩ := h
+    replace h : ∀ i < max a b, bt x y (i + (q.1 + q.2)) (i + q.1) = true := fun i hl => by
+      have := h _ (List.getElem_mem (n := i) (by simp only [List.length_zipWith, List.length_take, List.length_drop, List.length_range]; omega))
+      simpa only [List.getElem_zipWith, List.getElem_take, List.getElem_drop, List.getElem_range, id, Nat.add_comm _ i] using this
+    simp only [bt, Bool.and_eq_true, decide_eq_true_eq] at h
+    have h2 : ∀ n, x (n + (q.1 + q.2)) = x (n + q.1) := by
+      intro n
+      have := c_eq (c_shd hx (q.1 + q.2) q.1) (fun i hl => congrArg _ (h i (lt_max_of_lt_left hl)).1) n
+      exact Int.cast_injective this
+    have h3 : ∀ n, ∃ z : ℤ, y (n + (q.1 + q.2)) = y (n + q.1) + bm x * z := by
+      intro n
+      obtain ⟨z, hz⟩ := AddSubgroup.mem_zmultiples_iff.1 (c_all (c_shd hy (q.1 + q.2) q.1) (AddSubgroup.zmultiples (bm x : ℚ)) (fun i hl => by
+        obtain ⟨z, hz⟩ := Int.dvd_of_emod_eq_zero (h i (lt_max_of_lt_right hl)).2
+        exact AddSubgroup.mem_zmultiples_iff.2 ⟨z, by rw [← Int.cast_sub, hz, zsmul_eq_mul]; push_cast; ring⟩) n)
+      refine ⟨z, Int.cast_injective (α := ℚ) ?_⟩
+      rw [zsmul_eq_mul] at hz
+      push_cast; linear_combination -hz
+    have h4 : ∀ n, ∃ j < 72, x n = x j := by
+      intro n
+      induction n using Nat.strong_induction_on with
+      | _ n ih =>
+        rcases Nat.lt_or_ge n 72 with hn | hn
+        · exact ⟨n, hn, rfl⟩
+        · obtain ⟨j, hj, h⟩ := ih (n - q.2) (by omega)
+          have := h2 (n - (q.1 + q.2))
+          rw [Nat.sub_add_cancel (by omega), show n - (q.1 + q.2) + q.1 = n - q.2 by omega] at this
+          exact ⟨j, hj, this.trans h⟩
+    have h5 : ∀ (l : List ℕ) (m : ℕ), m ≤ l.foldl (fun m i => max m (x i).natAbs) m ∧ ∀ i ∈ l, (x i).natAbs ≤ l.foldl (fun m i => max m (x i).natAbs) m := by
+      intro l
+      induction l with
+      | nil => exact fun m => ⟨le_rfl, fun i hl => by cases hl⟩
+      | cons j l ih =>
+        intro m
+        refine ⟨(le_max_left _ _).trans (ih _).1, fun i hl => ?_⟩
+        rcases List.mem_cons.1 hl with rfl | hl
+        · exact (le_max_right _ _).trans (ih _).1
+        · exact (ih _).2 i hl
+    have h6 : ∀ n, -(2 : ℤ) ^ (((List.range 72).foldl (fun m i => max m (x i).natAbs) 0).log2 + 1) ≤ x n ∧ x n < 2 ^ (((List.range 72).foldl (fun m i => max m (x i).natAbs) 0).log2 + 1) := by
+      intro n
+      obtain ⟨j, hj, hn⟩ := h4 n
+      have := ((h5 (List.range 72) 0).2 j (List.mem_range.2 hj)).trans_lt Nat.lt_log2_self
+      rw [hn]; zify at this
+      exact abs_le.1 this.le |>.imp_right fun _ => (abs_lt.1 this).2
+    have h7 : ∀ u : ℕ → ℚ, (∀ n, u (n + (q.1 + q.2)) = u (n + q.1)) → P (0 + q.2 + q.1) u := fun u hu =>
+      c_tail _ _ (c_per0 _ hp fun n => by rw [add_right_comm, add_assoc]; exact hu n)
+    have h8 := h7 (fun n => ((g (x n) (y n) - (if x n < 0 then e' else e) * y n : ℤ) : ℚ)) fun n => by
+      obtain ⟨z, hz⟩ := h3 n
+      have := h6 (n + q.1)
+      simp only [bm] at hz
+      rw [h2, hz, Nat.cast_pow, Nat.cast_ofNat, c_bitz g o e e' hg h0 h1 _ _ _ _ this.1 this.2, mul_add, add_sub_add_right_eq_sub]
+    have h9 : P ((if ((List.range 72).all fun i => decide (0 ≤ x i)) || ((List.range 72).all fun i => decide (x i < 0)) then b else (0 + q.2 + q.1) * b))
+        (fun n => (((if x n < 0 then e' else e) * y n : ℤ) : ℚ)) := by
+      split
+      · rename_i hs
+        simp only [Bool.or_eq_true, List.all_eq_true, decide_eq_true_eq, List.mem_range] at hs
+        rcases hs with hs | hs
+        · refine cast ?_ (c_cmul (e : ℚ) hy); congr 1; ext n
+          obtain ⟨j, hj, hn⟩ := h4 n
+          rw [ite_eq_right (by rw [hn]; exact not_lt.2 (hs j hj)), Int.cast_mul]
+        · refine cast ?_ (c_cmul (e' : ℚ) hy); congr 1; ext n
+          obtain ⟨j, hj, hn⟩ := h4 n
+          rw [ite_eq_left (by rw [hn]; exact hs j hj), Int.cast_mul]
+      · simpa only [Int.cast_mul] using c_mul (h7 (fun n => ((if x n < 0 then e' else e : ℤ) : ℚ)) fun n => by rw [h2]) hy
+    refine cast ?_ (c_add h9 h8)
+    congr 1; ext n; rw [← Int.cast_add, add_sub_cancel]
+  open Submodule SequenceMachineLib in case c_bitz =>
+    clear * -
+    intro g o e e' hg h0 h1 k
+    induction k with
+    | zero =>
+      intro c a z h h'
+      rw [pow_zero] at h h'
+      rcases (by omega : c = 0 ∨ c = -1) with rfl | rfl
+      · rw [pow_zero, one_mul, h0, h0, mul_add]; rfl
+      · rw [pow_zero, one_mul, h1, h1 a, mul_add, add_right_comm]; rfl
+    | succ k ih =>
+      intro c a z h h'
+      obtain ⟨b, a, rfl⟩ : ∃ b a', a = Int.bit b a' := ⟨_, _, (Int.bit_decomp a).symm⟩
+      obtain ⟨d, c, rfl⟩ : ∃ b a', c = Int.bit b a' := ⟨_, _, (Int.bit_decomp c).symm⟩
+      rw [Int.bit_val, pow_succ] at h h'
+      have hc : Int.bit d c < 0 ↔ c < 0 := by rw [Int.bit_val]; cases d <;> simp only [cond] <;> omega
+      rw [pow_succ, show Int.bit b a + 2 ^ k * 2 * z = Int.bit b (a + 2 ^ k * z) by rw [Int.bit_val, Int.bit_val]; ring, hg, hg,
+        ih _ _ _ (by cases d <;> simp only [cond] at h <;> omega) (by cases d <;> simp only [cond] at h' <;> omega), Int.bit_val, Int.bit_val]
+      simp only [hc]; ring
+  open Submodule SequenceMachineLib in case c_ld =>
+    clear * -
+    exact fun a => by simp [Nat.ldiff]
+try
+  open Submodule SequenceMachineLib in case c_res =>
+    clear * - c_pe tz
+    intro D m h x hh hf
+    refine c_pe m (tz m x) hf (fun a b h => ?_) fun a b z hz => ?_
+    · obtain ⟨z, hz⟩ := Int.dvd_of_emod_eq_zero (of_decide_eq_true h)
+      exact ⟨z, by rw [← Int.cast_sub, hz, Int.cast_mul, zsmul_eq_mul, mul_comm, Int.cast_natCast]⟩
+    · rw [← hh (x b) z, show x a = x b + m * z by rw [zsmul_eq_mul] at hz; have := (sub_eq_iff_eq_add'.1 hz.symm); rw [mul_comm] at this; exact_mod_cast this]
+try
+  open Submodule SequenceMachineLib in case c_rnd =>
+    clear * - c_eq c_const c_sub c_int c_mod1 c_gen c_req ok per tq rb rh
+    intro D f hf h
+    simp only [rb]
+    split
+    · rename_i h1
+      simp only [List.all_eq_true, List.mem_range, decide_eq_true_eq] at h1
+      refine cast ?_ hf
+      congr 1; ext n
+      obtain ⟨z, hz⟩ := c_int hf h1 n
+      rw [← hz, c_req _ (Or.inl (by rw [add_comm, Rat.add_intCast_den]; decide +kernel)), Int.floor_intCast_add]; norm_num
+    · rename_i h1
+      obtain ⟨h0, h2⟩ : ok D (tq f) (per D (tq f)) = true ∧ ∀ n, (f n + 1 / 2).den ≠ 1 ∨ 0 ≤ f n := by
+        simp only [rh] at h
+        replace h := h.imp_left fun h => (Bool.and_eq_true _ _ ▸ h : _ ∧ _).2
+        simp only [h1, Bool.false_or, Bool.and_eq_true, List.all_eq_true, List.mem_range, decide_eq_true_eq] at h
+        refine h.elim (fun h => ⟨h.1, fun n => .inl fun e => ?_⟩) fun h => ⟨h.1, fun n => .inr (h.2 n)⟩
+        have := c_eq (c_sub (c_mod1 (fun x => if (x + 1 / 2).den = 1 then 0 else 1) hf (fun x z => by rw [add_right_comm, Rat.add_intCast_den]) h.1) (c_const 1))
+          (fun i hi => ite_eq_right (h.2 i hi)) n
+        rw [ite_eq_left e] at this; exact zero_ne_one this
+      simpa only [← c_req _ (h2 _)] using c_gen (fun x => ⌊x + 1 / 2⌋) (fun x z => by rw [add_right_comm, Int.floor_add_intCast]) hf h0
+  open Submodule SequenceMachineLib in case c_req =>
+    clear * -
+    intro x h
+    unfold roundAway
+    split
+    · rfl
+    · have h := h.resolve_right (by assumption)
+      rw [← Int.ceil_neg, show -(-x + 1 / 2) = x + 1 / 2 - 1 by ring, Int.ceil_sub_one, (Int.ceil_eq_floor_add_one_iff_notMem _).2, add_sub_cancel_right]
+      rintro ⟨z, hz⟩; exact h (by rw [← hz]; exact Rat.den_intCast _)
+try
+  open Submodule SequenceMachineLib in case c_cl =>
+    clear * - c_gen
+    exact c_gen _ Int.ceil_add_intCast
+try
+  open Submodule SequenceMachineLib in case c_flr =>
+    clear * - c_gen
+    exact c_gen _ Int.floor_add_intCast
+try
+  open Submodule SequenceMachineLib in case c_gen =>
+    clear * - c_sub c_mod1
+    intro D f G hG hf h0
+    simpa only [sub_sub_cancel] using c_sub hf (c_mod1 (fun x => x - G x) hf (fun x z => by rw [hG, Int.cast_add, add_sub_add_right_eq_sub]) h0)
+try
+  open Submodule SequenceMachineLib in case c_mod1 =>
+    clear * - c_pe tq
+    intro D f h hf hh
+    refine c_pe 1 (tq f) hf (fun a b h => ⟨_, (zsmul_one _).trans (Rat.coe_int_num_of_den_eq_one (of_decide_eq_true h))⟩) fun a b z hz => ?_
+    rw [← hh (f b) z, ← zsmul_one, hz, add_sub_cancel]
+  open Submodule SequenceMachineLib in case c_int =>
+    clear * - c_all
+    exact fun h h0 =>
+      c_all h (Int.castAddHom ℚ).range fun i hi => ⟨_, Rat.coe_int_num_of_den_eq_one (h0 i hi)⟩
+try
+  open Submodule SequenceMachineLib in case c_pe =>
+    clear * - c_sh c_all c_tail c_per0 ok per ex hP
+    subst hP
+    intro D f g m t hf ht hg h0
+    simp only [ok, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true] at h0
+    simp only [ex]
+    generalize per D t = q at *
+    replace h0 : 0 < q.2 ∧ ∀ i < D, t (i + (q.1 + q.2)) (i + q.1) = true := ⟨h0.1.1, fun i hl => by
+      have h1 := h0.1.2
+      refine h0.2 _ (List.mem_iff_getElem.2 ⟨i, ?_, ?_⟩)
+      · simp only [List.length_zipWith, List.length_take, List.length_drop, List.length_range]; omega
+      · simp only [List.getElem_zipWith, List.getElem_take, List.getElem_drop, List.getElem_range, Nat.add_comm i]⟩
+    obtain ⟨s, hs, hE, hs'⟩ := hf
+    refine c_tail _ _ (c_per0 _ h0.1 fun n => ?_)
+    obtain ⟨z, hz⟩ := AddSubgroup.mem_zmultiples_iff.1 (c_all ⟨s, hs, hE, sub_mem (c_sh hE hs' (q.1 + q.2)) (c_sh hE hs' q.1)⟩ (AddSubgroup.zmultiples m)
+      (fun i hi => AddSubgroup.mem_zmultiples_iff.2 (ht _ _ (h0.2 i hi))) n)
+    rw [add_right_comm, add_assoc]
+    exact hg _ _ z hz
+  open Submodule SequenceMachineLib in case c_per0 =>
+    clear * - c_lags c_zero
+    intro f p hp h
+    refine c_lags p (fun j => if j = p - 1 then 1 else 0) f c_zero fun n => ?_
+    rw [Finset.sum_eq_single_of_mem (p - 1) (Finset.mem_range.2 (by omega)) fun b _ hb => by beta_reduce; rw [ite_eq_right hb, Int.cast_zero, zero_mul],
+      ite_eq_left rfl, Int.cast_one, one_mul, add_zero, Nat.sub_add_cancel hp, Nat.add_sub_cancel, h]
+try
+  open Submodule SequenceMachineLib in case c_zp =>
+    clear * - c_cmul c_pw
+    intro q i hq hi
+    refine cast ?_ (c_cmul (q ^ i 0) (c_pw (q ^ (i 1 - i 0)).num))
+    congr 1; ext n
+    rw [Rat.coe_int_num_of_den_eq_one hq.2, hi n, zpow_add₀ hq.1, zpow_mul, zpow_natCast]
+try
+  open Submodule SequenceMachineLib in case c_ch2 =>
+    clear * - c_const c_sub c_mul c_div
+    exact fun x hf => by
+      have : ∀ m : ℕ, ((m.choose 2 : ℕ) : ℚ) = m * (m - 1) / 2 := fun m => by
+        induction m with
+        | zero => simp
+        | succ m ih => rw [Nat.choose_succ_succ', Nat.cast_add, ih, Nat.choose_one_right, Nat.cast_succ]; ring
+      simpa only [this] using c_div 2 (c_mul hf (c_sub hf (c_const 1)))
+  open Submodule SequenceMachineLib in case c_cho =>
+    clear * - c_choose hIx
+    subst hIx
+    exact fun i k _ hi => hi _ _ (c_choose k)
+  open Submodule SequenceMachineLib in case c_choose =>
+    clear * - c_const c_df
+    intro k
+    induction k with
+    | zero => simpa only [Nat.choose_zero_right] using c_const _
+    | succ k ih => exact c_df (by simpa only [Nat.choose_succ_succ', Nat.cast_add, add_sub_cancel_right] using ih)
+try
+  open Submodule SequenceMachineLib in case c_si =>
+    clear * - c_sumq hIx
+    subst hIx
+    exact fun i _ _ _ hi h => hi _ _ (c_sumq h)
+  open Submodule SequenceMachineLib in case c_sumq =>
+    clear * - c_sh c_df hP
+    subst hP
+    rintro D f ⟨s, hs, hE, hf⟩
+    exact c_df (by simpa only [Finset.sum_range_succ _ (_ + 1), add_sub_cancel_left] using ⟨s, hs, hE, c_sh hE hf 1⟩)
+  open Submodule SequenceMachineLib in case c_sv =>
+    clear * -
+    intro α _ f n
+    change _ = Nat.rec (motive := fun _ => α) (f 0) (fun k s => s + f (k + 1)) n
+    induction n with
+    | zero => exact Finset.sum_range_one f
+    | succ n ih => rw [Finset.sum_range_succ, ih]
+try
+  open Submodule SequenceMachineLib in case c_rQ =>
+    clear * - c_rc
+    exact fun s t i _ _ => c_rc (fun x : ℚ => x) s t i
+  open Submodule SequenceMachineLib in case c_rZ =>
+    clear * - c_rc
+    exact fun s t i _ _ => c_rc (fun x : ℤ => (x : ℚ)) s t i
+  open Submodule SequenceMachineLib in case c_rN =>
+    clear * - c_rc
+    exact fun s t i _ _ => c_rc (fun x : ℕ => (x : ℚ)) s t i
+  open Submodule SequenceMachineLib in case c_rc =>
+    clear * - c_lags hIx hB
+    subst hIx
+    subst hB
+    rintro α _ φ seeds step i D e hi ⟨c, g, hg, h⟩
+    refine hi _ _ (c_lags _ (fun j => if j < seeds.length then c j else 0) (fun n => φ (SequenceMachineLib.rec seeds step n)) hg fun n => ?_)
+    beta_reduce at h ⊢
+    rw [rec_of_le _ _ (by omega), h, ← Finset.sum_subset (Finset.range_subset_range.2 (le_max_left seeds.length 1))
+      fun j _ hj => by rw [ite_eq_right (mt Finset.mem_range.2 hj), Int.cast_zero, zero_mul]]
+    refine congrArg (· + _) (Finset.sum_congr rfl fun j hj => ?_)
+    rw [ite_eq_left (Finset.mem_range.1 hj), ite_eq_left (by omega)]
+  open Submodule SequenceMachineLib in case c_bmulc =>
+    clear * - c_bcmul
+    intro α φ r a F q hq h; simpa only [mul_comm] using c_bcmul q hq h
+  open Submodule SequenceMachineLib in case c_bsub =>
+    clear * - c_badd c_bneg
+    intro α φ r a b F G h h'; simpa only [sub_eq_add_neg] using c_badd h (c_bneg h')
+  open Submodule SequenceMachineLib in case c_bneg =>
+    clear * - c_bcmul
+    intro α φ r a F h; simpa only [neg_one_mul] using c_bcmul (-1) rfl h
+  open Submodule SequenceMachineLib in case c_bcmul =>
+    clear * - c_cmul hB
+    subst hB
+    rintro α φ r a F q hq ⟨c, g, hg, h⟩
+    exact ⟨fun j => q.num * c j, _, c_cmul q hg, fun n f => by
+      beta_reduce; rw [h, mul_add, Finset.mul_sum]; simp only [Int.cast_mul, mul_assoc, Rat.coe_int_num_of_den_eq_one hq]⟩
+  open Submodule SequenceMachineLib in case c_badd =>
+    clear * - c_add hB
+    subst hB
+    rintro α φ r a b F G ⟨c, g, hg, h⟩ ⟨c', g', hg', h'⟩
+    exact ⟨c + c', _, c_add hg hg', fun n f => by
+      beta_reduce; rw [h, h', add_add_add_comm, ← Finset.sum_add_distrib]; simp only [Pi.add_apply, Int.cast_add, add_mul]⟩
+  open Submodule SequenceMachineLib in case c_blag =>
+    clear * - c_zero hB
+    subst hB
+    rintro α φ r k ⟨h1, h2⟩
+    refine ⟨fun j => if j = k - 1 then 1 else 0, _, c_zero, fun n f => ?_⟩
+    beta_reduce
+    rw [Finset.sum_eq_single_of_mem (k - 1) (Finset.mem_range.2 (by omega)) fun b _ hb => by beta_reduce; rw [ite_eq_right hb, Int.cast_zero, zero_mul],
+      ite_eq_left rfl, Int.cast_one, one_mul, add_zero, Nat.sub_add_cancel h1]
+  open Submodule SequenceMachineLib in case c_bpure =>
+    clear * - hB
+    subst hB
+    exact fun h => ⟨0, _, h, by simp⟩
+  open Submodule SequenceMachineLib in case c_rv =>
+    clear * -
+    intro α _ seeds step; funext n
+    induction n using Nat.strong_induction_on with
+    | _ n ih =>
+      change _ = if h : n < seeds.length then seeds[n] else _
+      split
+      · exact rec_of_lt _ _ _
+      · rw [rec_of_le _ _ (by omega)]
+        congr 1; ext j
+        split
+        · rename_i h
+          rw [ih j h]
+          obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_lt h
+          rw [show j + d + 1 - 1 - j = d by omega]
+          clear ih h
+          rename_i hn; clear hn
+          induction d with
+          | zero => rfl
+          | succ d ih => exact ih
+        · rfl
+try
+  open Submodule SequenceMachineLib in case c_gi =>
+    clear * - c_gf hIx
+    subst hIx
+    exact fun num den i _ hi => hi _ _ (c_gf num den)
+  open Submodule SequenceMachineLib in case c_gf =>
+    clear * - c_lags c_zero c_ol
+    intro num den
+    refine c_lags _ (fun j => -den.getD (j + 1) 0) _ c_zero fun n => ?_
+    rw [c_ol, List.getD_eq_default _ _ (by omega), Finset.sum_subset (Finset.range_subset_range.2 (le_max_right num.length _))
+      fun j _ hj => by rw [List.getD_eq_default _ _ (by have := mt Finset.mem_range.2 hj; omega), zero_mul]]
+    push_cast
+    rw [add_zero, zero_sub, ← Finset.sum_neg_distrib]
+    exact Finset.sum_congr rfl fun j hj => by rw [ite_eq_left (by have := Finset.mem_range.1 hj; omega), neg_mul]
+  open Submodule SequenceMachineLib in case c_ov =>
+    clear * - c_ol c_zs
+    intro num den; funext n; change _ = (Nat.rec (motive := fun _ => List ℤ) []
+        (fun k l => (num.getD k 0 - (List.zipWith (· * ·) (den.drop 1) l).sum) :: l) (n + 1)).headD 0
+    have h : ∀ n j, (Nat.rec (motive := fun _ => List ℤ) []
+        (fun k l => (num.getD k 0 - (List.zipWith (· * ·) (den.drop 1) l).sum) :: l) n).getD j 0 = if j < n then ogf num den (n - (j + 1)) else 0 := by
+      intro n
+      induction n with
+      | zero => intro j; rfl
+      | succ n ih =>
+        rintro (- | j)
+        · change num.getD n 0 - _ = _
+          rw [ite_eq_left n.succ_pos, Nat.add_sub_cancel, c_ol num den n, ← c_zs, List.length_drop]
+          exact congrArg _ (Finset.sum_congr rfl fun j _ => by rw [ih, List.getD_eq_getElem?_getD, List.getElem?_drop, ← List.getD_eq_getElem?_getD, add_comm 1])
+        · refine (ih j).trans ?_
+          rw [Nat.add_sub_add_right]; simp only [Nat.add_lt_add_iff_right]
+    have := h (n + 1) 0
+    rwa [ite_eq_left (by omega), ← List.headD_eq_getD, eq_comm] at this
+  open Submodule SequenceMachineLib in case c_zs =>
+    clear * -
+    intro a
+    induction a with
+    | nil => exact fun b => rfl
+    | cons x a ih =>
+      rintro (- | ⟨y, b⟩)
+      · exact Finset.sum_eq_zero fun j _ => mul_zero _
+      · rw [List.length_cons, Finset.sum_range_succ', List.zipWith_cons_cons, List.sum_cons, add_comm, ← ih]; rfl
+  open Submodule SequenceMachineLib in case c_ol =>
+    clear * -
+    intro num den n
+    rw [ogf_apply, ← Finset.sum_range_reflect (fun i => den.getD (n - i) 0 * ogf num den i) n]
+    refine congrArg _ ((Finset.sum_subset (Finset.range_subset_range.2 (le_max_left _ n)) fun j _ hj => ?_).trans
+      (Finset.sum_subset (Finset.range_subset_range.2 (le_max_right (den.length - 1) n)) fun j _ hj => ?_).symm |>.trans (Finset.sum_congr rfl fun j hj => ?_)).symm
+    · rw [List.getD_eq_default _ _ (by have := mt Finset.mem_range.2 hj; omega), zero_mul]
+    · rw [ite_eq_right (mt Finset.mem_range.2 hj), mul_zero]
+    · have := Finset.mem_range.1 hj
+      rw [ite_eq_left this, show n - (n - 1 - j) = j + 1 by omega, show n - 1 - j = n - (j + 1) by omega]
+try
+  open Submodule Polynomial in case c_ofPol =>
+    clear * - c_const c_df hPol
+    subst hPol
+    intro d
+    induction d with
+    | zero =>
+      rintro f ⟨p, h, e⟩
+      rw [eq_C_of_natDegree_le_zero h] at e
+      simpa only [funext e, eval_C] using c_const _
+    | succ d ih =>
+      rintro f ⟨p, h, e⟩
+      refine c_df (ih ⟨p.comp (X + C 1) - p, ?_, fun n => by simp only [e, eval_sub, eval_comp, eval_add, eval_X, eval_C, Nat.cast_succ]⟩)
+      have hc : (p.comp (X + C 1)).natDegree = p.natDegree := by rw [natDegree_comp, natDegree_X_add_C, mul_one]
+      by_cases h0 : p.natDegree = 0
+      · rw [eq_C_of_natDegree_eq_zero h0, C_comp, sub_self, natDegree_zero]; exact d.zero_le
+      · have hp : p ≠ 0 := fun h => h0 (by rw [h, natDegree_zero])
+        have hq : p.comp (X + C 1) ≠ 0 := fun h => h0 (by rw [← hc, h, natDegree_zero])
+        have := degree_sub_lt_left (by rw [degree_eq_natDegree hp, degree_eq_natDegree hq, hc]) hq (q := p) (by rw [leadingCoeff_comp (by rw [natDegree_X_add_C]; exact one_ne_zero), leadingCoeff_X_add_C, one_pow, mul_one])
+        by_cases h1 : p.comp (X + C 1) - p = 0
+        · rw [h1, natDegree_zero]; exact d.zero_le
+        · have := natDegree_lt_natDegree h1 this; omega
+  open Submodule SequenceMachineLib in case c_pch2 =>
+    clear * - c_pc c_psub c_pmul c_pdiv
+    exact fun x h => by
+      simpa only [Nat.cast_choose_two] using c_pdiv 2 (c_pmul h (c_psub h (c_pc 1)))
+  open Submodule Polynomial in case c_pneg =>
+    clear * - hPol
+    subst hPol
+    exact fun ⟨p, h, e⟩ => ⟨-p, (natDegree_neg p).trans_le h, fun n => by rw [eval_neg, ← e]⟩
+  open Submodule Polynomial in case c_pdiv =>
+    clear * - c_pc c_pmul hPol
+    subst hPol
+    exact fun c h => by simpa only [div_eq_mul_inv] using c_pmul h (c_pc c⁻¹)
+  open Submodule Polynomial in case c_ppow =>
+    clear * - hPol
+    subst hPol
+    exact fun k ⟨p, h, e⟩ => ⟨p ^ k, natDegree_pow_le_of_le k h, fun n => by rw [eval_pow, ← e]⟩
+  open Submodule Polynomial in case c_pmul =>
+    clear * - hPol
+    subst hPol
+    exact fun ⟨p, h, e⟩ ⟨q, h', e'⟩ => ⟨p * q, natDegree_mul_le_of_le h h', fun n => by rw [eval_mul, ← e, ← e']⟩
+  open Submodule Polynomial in case c_psub =>
+    clear * - hPol
+    subst hPol
+    exact fun ⟨p, h, e⟩ ⟨q, h', e'⟩ => ⟨p - q, natDegree_sub_le_of_le h h', fun n => by rw [eval_sub, ← e, ← e']⟩
+  open Submodule Polynomial in case c_padd =>
+    clear * - hPol
+    subst hPol
+    exact fun ⟨p, h, e⟩ ⟨q, h', e'⟩ => ⟨p + q, natDegree_add_le_of_le h h', fun n => by rw [eval_add, ← e, ← e']⟩
+  open Submodule Polynomial in case c_pid =>
+    clear * - hPol
+    subst hPol
+    exact ⟨X, natDegree_X_le, fun _ => eval_X.symm⟩
+  open Submodule Polynomial in case c_pc =>
+    clear * - hPol
+    subst hPol
+    exact fun c => ⟨C c, natDegree_C c |>.le, fun _ => eval_C.symm⟩
+try
+  open Submodule SequenceMachineLib in case c_suq =>
+    first
+    | exact fun h => False.elim h
+    | intro _
+      clear * - c_sub c_tail c_affine c_nz P
+      intro a b x y hf hg h
+      have hd : P (a + b) (fun n => (((x n : ℤ) - y n : ℤ) : ℚ)) := by simpa only [Int.cast_sub, Int.cast_natCast] using c_sub hf hg
+      have h0 := fun n => Int.cast_nonneg_iff.1 ((c_nz trivial) (fun z : ℤ => (z : ℚ)) Int.cast_sub (fun _ _ => Int.cast_le.2) Int.cast_zero hd h n)
+      refine c_tail _ _ (cast (congrArg (P (a + b)) (funext fun n => ?_)) (c_affine hd 1 8))
+      rw [Nat.one_mul, Nat.cast_sub (Int.ofNat_le.1 (Int.sub_nonneg.1 (h0 n))), Int.cast_sub, Int.cast_natCast, Int.cast_natCast]
+try
+  open Submodule SequenceMachineLib in case c_abx =>
+    clear * - c_neg c_tail c_affine c_nz P
+    intro D f hf h
+    rw [Bool.or_eq_true] at h
+    have h1 : (∀ n : ℕ, 0 ≤ f (n + 8)) ∨ ∀ n : ℕ, 0 ≤ -f (n + 8) := by
+      rcases h with (h | h) | h
+      · exact .inl ((c_nz trivial) (fun z : ℚ => z) (fun _ _ => rfl) (fun _ _ h => h) rfl hf h)
+      · exact .inr (c_nz trivial (x := fun n => -f n) (fun z : ℚ => z) (fun _ _ => rfl) (fun _ _ h => h) rfl (c_neg hf) h)
+      · exact h
+    clear h
+    refine c_tail _ _ ?_
+    rcases h1 with h | h
+    · refine cast (congrArg (P D) (funext fun n => ?_)) (c_affine hf 1 8)
+      rw [Nat.one_mul, abs_of_nonneg (h n)]
+    · refine cast (congrArg (P D) (funext fun n => ?_)) (c_affine (c_neg hf) 1 8)
+      rw [Nat.one_mul, ← abs_neg, abs_of_nonneg (h n)]
+try
+  open Submodule SequenceMachineLib in case c_iN =>
+    first
+    | exact fun h => False.elim h
+    | intro _
+      clear * - c_iz
+      exact fun i hf h => (c_iz trivial) (fun n => (i n : ℤ)) hf h
+  open Submodule SequenceMachineLib in case c_iz =>
+    first
+    | exact fun h => False.elim h
+    | intro _
+      clear * - c_tail c_il c_qp qs hIx
+      subst hIx
+      intro D x hf h
+      generalize qs D x = q at *
+      obtain ⟨h3, h4, h5, h1, h2⟩ := (c_qp trivial) (fun z : ℤ => (z : ℚ)) Int.cast_sub hf h
+      intro E f hE
+      refine c_tail _ _ ((c_il trivial) (fun n => (x (n + q.1)).toNat) (fun r => (x (r + q.1)).toNat) q.2 (x (q.1 + q.2) - x q.1).toNat h3 (fun m t ht => ?_) E f hE)
+      have h7 : x (q.2 * m + t + q.1) = m * (x (q.1 + q.2) - x q.1) + x (t + q.1) :=
+        Int.cast_injective (α := ℚ) (by rw [Nat.mul_comm, h5, Int.cast_add, Int.cast_mul, Int.cast_natCast, Int.cast_sub])
+      have h9 := Int.mul_nonneg (Int.natCast_nonneg m) (Int.sub_nonneg_of_le h1)
+      apply Int.ofNat_inj.1
+      rw [Int.natCast_add, Int.natCast_mul, Int.toNat_of_nonneg (Int.sub_nonneg_of_le h1), Int.toNat_of_nonneg (h2 t ht), Int.toNat_of_nonneg (h7 ▸ Int.add_nonneg h9 (h2 t ht)), h7, mul_comm]
+  open Submodule SequenceMachineLib in case c_il =>
+    first
+    | exact fun h => False.elim h
+    | intro _
+      clear * - c_sh hIx hP
+      subst hIx
+      subst hP
+      rintro i c (- | p) q hp hi D f ⟨s, hs, hE, hf⟩
+      · cases hp
+      let L : ℕ → (ℕ → ℚ) →ₗ[ℤ] (ℕ → ℚ) := fun r => LinearMap.pi fun n => if n % (p + 1) = r then LinearMap.proj (q * (n / (p + 1))) else 0
+      have hv : ∀ r g m t, t < p + 1 → L r g ((p + 1) * m + t) = if t = r then g (q * m) else 0 := by
+        intro r g m t ht
+        change (if ((p + 1) * m + t) % (p + 1) = r then (LinearMap.proj (q * (((p + 1) * m + t) / (p + 1))) : (ℕ → ℚ) →ₗ[ℤ] ℚ) else 0) g = _
+        rw [Nat.mul_add_mod, Nat.mod_eq_of_lt ht, Nat.mul_add_div hp, Nat.div_eq_of_lt ht]
+        split <;> rfl
+      have hn : ∀ n, ∃ m t, t < p + 1 ∧ (p + 1) * m + t = n := fun n => ⟨_, _, Nat.mod_lt n hp, Nat.div_add_mod n _⟩
+      let T := Set.image2 (fun g r => L r g) s (Set.Iio (p + 1))
+      have hL : ∀ r < p + 1, ∀ {x : _}, x ∈ span ℤ s → L r x ∈ span ℤ T := fun r hr x hx =>
+        (span_le.2 (fun g hg => subset_span ⟨g, hg, r, hr, rfl⟩) : span ℤ s ≤ (span ℤ T).comap (L r)) hx
+      refine ⟨T, ?_, ?_, ?_⟩
+      · change (Set.image2 (fun g r => L r g) s (Set.Iio (p + 1))).encard ≤ ((D * (p + 1) : ℕ) : ℕ∞)
+        rw [← Set.image_uncurry_prod, Nat.cast_mul]
+        exact (Set.encard_image_le _ _).trans (Set.encard_prod.trans_le (mul_le_mul' hs
+          (by rw [← Finset.coe_range, Set.encard_coe_eq_coe_finsetCard, Finset.card_range])))
+      · rintro _ ⟨g, hg, r, hr, rfl⟩
+        rcases r with - | r
+        · refine cast (congrArg (· ∈ span ℤ T) (funext fun n => ?_)) (hL p p.lt_succ_self (c_sh hE (subset_span hg) q))
+          obtain ⟨m, t, ht, rfl⟩ := hn n
+          rw [hv _ _ _ _ ht]
+          rcases Nat.lt_or_eq_of_le (Nat.le_of_lt_succ ht) with h | rfl
+          · rw [ite_eq_right h.ne]; exact (hv 0 g m (t + 1) (Nat.succ_lt_succ h)).symm
+          · rw [ite_eq_left rfl]; exact (hv 0 g (m + 1) 0 hp).symm
+        · refine cast (congrArg (· ∈ span ℤ T) (funext fun n => ?_)) (hL r (Nat.lt_of_succ_lt hr) (subset_span hg))
+          obtain ⟨m, t, ht, rfl⟩ := hn n
+          rw [hv _ _ _ _ ht]
+          rcases Nat.lt_or_eq_of_le (Nat.le_of_lt_succ ht) with h | rfl
+          · refine Eq.trans ?_ (hv (r + 1) g m (t + 1) (Nat.succ_lt_succ h)).symm
+            simp only [Nat.add_right_cancel_iff]
+          · rw [ite_eq_right (Nat.lt_of_succ_lt_succ hr).ne']; exact (hv (r + 1) g (m + 1) 0 hp).symm
+      · refine cast (congrArg (· ∈ span ℤ T) (funext fun n => ?_)) (sum_mem (t := Finset.range (p + 1)) fun r hr => hL r (Finset.mem_range.1 hr) (c_sh hE hf (c r)))
+        obtain ⟨m, t, ht, rfl⟩ := hn n
+        rw [Finset.sum_apply]
+        refine (Finset.sum_eq_single_of_mem t (Finset.mem_range.2 ht) fun r _ h => (hv _ _ _ _ ht).trans (ite_eq_right h.symm)).trans ?_
+        rw [hv _ _ _ _ ht, ite_eq_left rfl, hi m t ht]
+try
+  open Submodule SequenceMachineLib in case c_nz =>
+    first
+    | exact fun h => False.elim h
+    | intro _
+      clear * - c_qp qs
+      intro α _ _ _ _ _ D x φ hφ hm h0 hf h n
+      generalize qs D x = q at *
+      obtain ⟨h3, h4, h5, h1, h2⟩ := (c_qp trivial) φ hφ hf h
+      have := h5 ((n + 8 - q.1) / q.2) ((n + 8 - q.1) % q.2)
+      rw [Nat.mul_comm, Nat.div_add_mod, Nat.sub_add_cancel (h4.trans (Nat.le_add_left 8 n))] at this
+      rw [this]
+      exact add_nonneg (mul_nonneg (Nat.cast_nonneg _) (sub_nonneg.2 (hm _ _ h1))) (h0 ▸ hm _ _ (h2 _ (Nat.mod_lt _ h3)))
+  open Submodule SequenceMachineLib in case c_qp =>
+    first
+    | exact fun h => False.elim h
+    | intro _
+      clear * - c_qe qn
+      intro α _ _ _ _ _ D x q φ hφ hf h
+      simp only [qn, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true] at h
+      obtain ⟨⟨h, h1⟩, h2⟩ := h
+      obtain ⟨⟨h3, h4, h6⟩, h5⟩ := (c_qe trivial) φ hφ hf h
+      exact ⟨h3, h6, h5, h1, fun t ht => h2 _ (List.mem_iff_getElem.2 ⟨t, by rw [List.length_drop, List.length_range]; omega, by rw [List.getElem_drop, List.getElem_range, Nat.add_comm]⟩)⟩
+  open Submodule SequenceMachineLib in case c_qe =>
+    first
+    | exact fun h => False.elim h
+    | intro _
+      clear * - c_eq c_const c_sub c_shd qk
+      rintro α _ _ D x ⟨s, p⟩ φ hφ hf h
+      simp only [qk, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true] at h
+      have h1 : ∀ i < D + 1, φ (x (i + (s + p))) - φ (x (i + s)) = φ (x (s + p)) - φ (x s) := fun i hl => by
+        have := h.2 _ (List.getElem_mem (n := i) (by simp only [List.length_zipWith, List.length_take, List.length_drop, List.length_range]; omega))
+        simp only [List.getElem_zipWith, List.getElem_take, List.getElem_drop, List.getElem_range, id, decide_eq_true_eq, Nat.add_comm _ i] at this
+        have := congrArg φ this
+        simpa only [hφ] using this
+      have h2 := c_eq (c_sub (c_shd hf (s + p) s) (c_const _)) h1
+      refine ⟨h.1, fun k r => ?_⟩
+      change φ (x (k * p + r + s)) = k * (φ (x (s + p)) - φ (x s)) + φ (x (r + s))
+      induction k with
+      | zero => simp only [Nat.cast_zero, zero_mul, zero_add]
+      | succ k ih =>
+        have := h2 (k * p + r)
+        rw [show (k + 1) * p + r + s = k * p + r + (s + p) by ring, sub_eq_iff_eq_add.1 this, ih, Nat.cast_succ]; ring
+open Submodule SequenceMachineLib in case c_sq =>
+  clear * - c_mul
+  exact fun h => by simpa only [pow_two] using c_mul h h
+open Submodule SequenceMachineLib in case c_oi =>
+  clear * -
+  exact id
+open Submodule SequenceMachineLib in case c_ci =>
+  clear * - c_const c_df hIx
+  subst hIx
+  exact fun i _ hi => hi _ (fun n => (n : ℚ)) (c_df (by simpa only [Nat.cast_succ, add_sub_cancel_left] using c_const 1))
+open Submodule SequenceMachineLib in case c_qi =>
+  clear * - c_pw hIx
+  subst hIx
+  intro q i e hq hi; have := hi _ _ (c_pw q.num); rwa [Rat.coe_int_num_of_den_eq_one hq] at this
+open Submodule SequenceMachineLib in case c_pw =>
+  clear * - hP
+  subst hP
+  exact fun b =>
+    ⟨{fun n => (b : ℚ) ^ n}, (Set.encard_singleton _).le, fun g hg => by
+      cases hg; refine cast ?_ (zsmul_mem (subset_span (R := ℤ) (s := {fun n : ℕ => (b : ℚ) ^ n}) rfl) b); congr 1; ext n; exact (zsmul_eq_mul _ _).trans (pow_succ' _ n).symm, subset_span rfl⟩
+open Submodule SequenceMachineLib in case c_idx =>
+  clear * - hIx
+  subst hIx
+  exact fun _ _ h => h
+open Submodule SequenceMachineLib in case c_lm =>
+  clear * - c_tail c_affine st hIx
+  subst hIx
+  rintro _ i rfl hi D f h
+  refine c_tail _ _ (cast ?_ (c_affine h (i 41 - i 40) (i (st i))))
+  congr 1; ext n; exact congrArg f (hi n).symm
+open Submodule SequenceMachineLib in case c_shd =>
+  clear * - c_sh hP
+  subst hP
+  exact fun ⟨s, hs, hE, hf⟩ a b => ⟨s, hs, hE, sub_mem (c_sh hE hf a) (c_sh hE hf b)⟩
+open Submodule SequenceMachineLib in case c_lags =>
+  clear * - c_sh hP
+  subst hP
+  rintro D g r c a ⟨s, hs, hE, hg⟩ ha
+  let T := (fun i n => a (n + i)) '' (Set.Iio r)
+  have h1 := span_mono (R := ℤ) (Set.subset_union_left (s := s) (t := T))
+  have hT : ∀ i < r, (fun n => a (n + i)) ∈ span ℤ (s ∪ T) := fun i hi => subset_span (Or.inr ⟨i, hi, rfl⟩)
+  have hr : (fun n => a (n + r)) ∈ span ℤ (s ∪ T) := by
+    refine cast ?_ (add_mem (sum_mem (t := Finset.range r) fun j hj => zsmul_mem (hT (r - (j + 1)) (by have := Finset.mem_range.1 hj; omega)) (c j)) (h1 (c_sh hE hg r)))
+    congr 1; ext n
+    rw [ha, Pi.add_apply, Finset.sum_apply]
+    refine congrArg (· + _) (Finset.sum_congr rfl fun j hj => ?_)
+    have := Finset.mem_range.1 hj
+    rw [Pi.smul_apply, zsmul_eq_mul, show n + r - (j + 1) = n + (r - (j + 1)) by omega]
+  refine ⟨s ∪ T, (Set.encard_union_le s T).trans ?_, ?_, ?_⟩
+  · rw [Nat.cast_add]
+    exact add_le_add hs ((Set.encard_image_le _ _).trans (by rw [← Finset.coe_range, Set.encard_coe_eq_coe_finsetCard, Finset.card_range]))
+  · rintro x (h | ⟨i, hi, rfl⟩)
+    · exact h1 (hE x h)
+    · have hi : i < r := hi
+      refine cast ?_ (if h : i + 1 = r then h ▸ hr else hT (i + 1) (by omega))
+      congr 1; ext n; exact congrArg a (by omega)
+  · rcases r with - | r
+    · exact hr
+    · exact hT 0 (by omega)
+open Submodule SequenceMachineLib in case c_zero =>
+  clear * - hP
+  subst hP
+  exact ⟨∅, by simp, by simp, zero_mem _⟩
+open Submodule SequenceMachineLib in case c_df =>
+  clear * - hP
+  subst hP
+  rintro D f ⟨s, hs, hE, hf⟩
+  have hm := span_mono (R := ℤ) (Set.subset_insert f s)
+  have h1 : f ∈ span ℤ (insert f s) := subset_span (Set.mem_insert _ _)
+  refine ⟨_, (Set.encard_insert_le s _).trans (by rw [Nat.cast_succ]; gcongr), ?_, h1⟩
+  rintro g (rfl | h)
+  · refine cast ?_ (add_mem h1 (hm hf))
+    congr 1; ext n; exact add_sub_cancel _ _
+  · exact hm (hE g h)
+open Submodule SequenceMachineLib in case c_affine =>
+  clear * - c_sh hP
+  subst hP
+  rintro D f ⟨s, hs, hE, hf⟩ k c
+  let L : (ℕ → ℚ) →ₗ[ℤ] (ℕ → ℚ) := LinearMap.funLeft ℤ ℚ (fun n => k * n + c)
+  have hL : ∀ {x : _}, x ∈ span ℤ s → L x ∈ span ℤ (L '' s) := fun hx => span_image L (s := s) ▸ mem_map_of_mem hx
+  refine ⟨L '' s, (Set.encard_image_le _ _).trans hs, ?_, hL hf⟩
+  rintro _ ⟨x, hx, rfl⟩
+  refine cast ?_ (hL (c_sh hE (subset_span hx) k))
+  congr 1; ext n; exact congrArg x (by ring)
+open Submodule SequenceMachineLib in case c_tail =>
+  clear * - hP
+  subst hP
+  intro f k
+  induction k with
+  | zero => exact fun D h => h
+  | succ k ih =>
+    rintro D ⟨s, hs, hE, hf⟩
+    have hm := span_mono (R := ℤ) (Set.subset_insert (fun n => f (n + k)) s)
+    refine Nat.succ_add_eq_add_succ D k ▸ ih (D + 1) ⟨insert (fun n => f (n + k)) s,
+      (Set.encard_insert_le s _).trans (by rw [Nat.cast_succ]; gcongr), ?_, subset_span (Set.mem_insert _ _)⟩
+    rintro g (rfl | h)
+    exacts [hm (cast (by congr 1; ext n; exact congrArg f (by omega)) hf), hm (hE g h)]
+open Submodule SequenceMachineLib in case c_div =>
+  clear * - c_mulc
+  exact fun {D f} c h => by simpa only [div_eq_mul_inv] using c_mulc c⁻¹ h
+open Submodule SequenceMachineLib in case c_cmul =>
+  clear * - c_mulc
+  exact fun {D f} c h => by simpa only [mul_comm c] using c_mulc c h
+open Submodule SequenceMachineLib in case c_mulc =>
+  clear * - c_const c_mul
+  exact fun {D f} c h => by simpa only [Nat.mul_one] using c_mul h (c_const c)
+open scoped Pointwise in open Submodule SequenceMachineLib in case c_mul =>
+  clear * - hP
+  subst hP
+  rintro a b f g ⟨s, hs, hE, hf⟩ ⟨t, ht, hE', hg⟩
+  have hm : ∀ {x y : ℕ → ℚ}, x ∈ span ℤ s → y ∈ span ℤ t → x * y ∈ span ℤ (Set.image2 (· * ·) s t) := fun hx hy =>
+    (map₂_span_span ℤ (LinearMap.mul ℤ (ℕ → ℚ)) s t).le (apply_mem_map₂ _ hx hy)
+  refine ⟨_, ?_, ?_, hm hf hg⟩
+  · rw [← Set.image_uncurry_prod, Nat.cast_mul]
+    exact (Set.encard_image_le _ _).trans (Set.encard_prod.trans_le (mul_le_mul' hs ht))
+  · rintro _ ⟨x, hx, y, hy, rfl⟩
+    exact hm (hE x hx) (hE' y hy)
+open Submodule SequenceMachineLib in case c_sub =>
+  clear * - c_add c_neg
+  intro a b f g hf hg; simpa only [sub_eq_add_neg] using c_add hf (c_neg hg)
+open Submodule SequenceMachineLib in case c_neg =>
+  clear * - hP
+  subst hP
+  exact fun ⟨s, hs, hE, hf⟩ => ⟨s, hs, hE, neg_mem hf⟩
+open Submodule SequenceMachineLib in case c_add =>
+  clear * - hP
+  subst hP
+  rintro a b f g ⟨s, hs, hE, hf⟩ ⟨t, ht, hE', hg⟩
+  have h1 := span_mono (R := ℤ) (Set.subset_union_left (s := s) (t := t))
+  have h2 := span_mono (R := ℤ) (Set.subset_union_right (s := s) (t := t))
+  exact ⟨s ∪ t, (Set.encard_union_le s t).trans (by rw [Nat.cast_add]; exact add_le_add hs ht),
+    fun g h => h.elim (fun h => h1 (hE g h)) fun h => h2 (hE' g h), add_mem (h1 hf) (h2 hg)⟩
+open Submodule SequenceMachineLib in case c_const =>
+  clear * - hP
+  subst hP
+  exact fun c =>
+    ⟨{fun _ => c}, (Set.encard_singleton _).le, fun g hg => by cases hg; exact subset_span rfl, subset_span rfl⟩
+open Submodule SequenceMachineLib in case c_cap =>
+  clear * -
+  exact And.right
+open Submodule SequenceMachineLib in case c_eqz =>
+  clear * - c_eq
+  exact fun h h0 n =>
+    Int.cast_injective (α := ℚ) (c_eq (f := fun n => (_ : ℚ)) (g := fun n => (_ : ℚ)) h (fun i hi => congrArg _ (h0 i hi)) n)
+open Submodule SequenceMachineLib in case c_eq =>
+  clear * - c_all
+  exact fun h h0 n => sub_eq_zero.1 ((AddSubgroup.mem_bot).1 (c_all h ⊥ (fun i hi => (AddSubgroup.mem_bot).2 (sub_eq_zero.2 (h0 i hi))) n))
+open Submodule SequenceMachineLib in case c_all =>
+  clear * - c_sh hP
+  subst hP
+  rintro D f ⟨s, hs, hE, hf⟩ A h n
+  have := Module.Finite.span_of_finite ℤ (Set.finite_of_encard_le_coe hs)
+  let E : span ℤ s →ₗ[ℤ] span ℤ s := (LinearMap.funLeft ℤ ℚ (· + 1)).restrict fun g hg => c_sh hE hg 1
+  obtain ⟨p, hp, hd, hz⟩ := LinearMap.exists_monic_and_natDegree_eq_and_aeval_eq_zero ℤ E
+  have hd : p.natDegree ≤ D := by
+    rw [hd, spanFinrank_top]; exact_mod_cast (spanFinrank_span_le_encard s).trans hs
+  have hk : ∀ k, ((E ^ k) ⟨f, hf⟩).1 0 = f k := by
+    have : ∀ k n, ((E ^ k) ⟨f, hf⟩).1 n = f (n + k) := by
+      intro k
+      induction k with
+      | zero => exact fun n => rfl
+      | succ k ih => exact fun n => (congrArg (fun T : Module.End ℤ (span ℤ s) => (T ⟨f, hf⟩).1 n) (pow_succ' E k)).trans ((ih (n + 1)).trans (congrArg f (Nat.succ_add n k)))
+    exact fun k => (this k 0).trans (congrArg f (Nat.zero_add k))
+  have key : ∀ {R : Type} [Ring R] [Algebra ℤ R] (E : R) (φ : R →+ ℚ), Polynomial.aeval E p = 0 → (∀ i < D, φ (E ^ i) ∈ A) → φ (E ^ n) ∈ A := by
+    intro R _ _ E φ hz h
+    rw [← Polynomial.aeval_X (R := ℤ) E, ← map_pow, ← Polynomial.aeval_modByMonic_eq_self_of_root hz, Polynomial.aeval_eq_sum_range, map_sum]
+    refine A.sum_mem fun i hi => ?_
+    rw [Algebra.smul_def, eq_intCast, ← zsmul_eq_mul, map_zsmul]
+    by_cases hD : i < D
+    · exact A.zsmul_mem (h i hD) _
+    · rw [Polynomial.coeff_eq_zero_of_degree_lt ((Polynomial.degree_modByMonic_lt _ hp).trans_le (Polynomial.degree_le_of_natDegree_le (hd.trans (not_lt.1 hD)))), zero_smul]; exact A.zero_mem
+  have := key E (AddMonoidHom.mk' (fun T => (T ⟨f, hf⟩).1 0) fun _ _ => rfl) hz fun i hi => cast (congrArg (· ∈ A) (hk i).symm) (h i hi)
+  exact cast (congrArg (· ∈ A) (hk n)) this
+open Submodule SequenceMachineLib in case c_sh =>
+  clear * - hP
+  subst hP
+  intro s f h hf k
+  induction k with
+  | zero => exact hf
+  | succ k ih =>
+    refine cast ?_ ((span_le.2 h : span ℤ s ≤ (span ℤ s).comap (LinearMap.funLeft ℤ ℚ (· + 1))) ih)
+    refine congrArg (· ∈ span ℤ s) (funext fun n => congrArg f (Nat.add_right_comm n 1 k))
+all_goals exact True
