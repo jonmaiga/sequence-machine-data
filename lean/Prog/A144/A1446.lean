@@ -105,7 +105,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
@@ -5277,28 +5276,6 @@ end A144641.P4075732577253936489
 The programs for A144642, there is no canonical definition to state claims against.
 -/
 
-/-! ## A144642.P1257024642112107491
-
-`A115171(3%comp[∑[n]]+n)%A273936(n+1)`
--/
-
-namespace A144642.P1257024642112107491
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A115171 (3 % SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n + n)) (A273936 (n + 1))
-
-end
-
-end A144642.P1257024642112107491
-
 /-! ## A144642.P6050576439683362552
 
 `A115171(gcd(A000142(2*(n+1)), A033014(n+3)))`
@@ -10463,51 +10440,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A144688.P3991903350542370711
-
-/-! ## A144688.P17842351284674580298
-
-`A088235(n)%A003064(n)`
--/
-
-namespace A144688.P17842351284674580298
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A088235 n) (A003064 n)
-
-end
-
-end A144688.P17842351284674580298
-
-/-! ## A144688.P12032460464108954214
-
-`A098952(n+1)%A003064(n)`
--/
-
-namespace A144688.P12032460464108954214
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A098952 (n + 1)) (A003064 n)
-
-end
-
-end A144688.P12032460464108954214
-
-/-! ## A144688.P11110520827155906440
-
-`A164836(n+1)%A003064(n)`
--/
-
-namespace A144688.P11110520827155906440
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A164836 (n + 1)) (A003064 n)
-
-end
-
-end A144688.P11110520827155906440
 
 /-!
 # A144690: Limit of the coefficient of x^(2^m+n) in B(x)^(n+1) as m grows, where B(x) = Sum_{k>=0} x^(2^k).

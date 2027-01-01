@@ -193,24 +193,6 @@ end A012220.P320200154266853500
 The programs for A012222, there is no canonical definition to state claims against.
 -/
 
-/-! ## A012222.P6004475707160606889
-
-`A012256(n)%p?[2^n-1]`
--/
-
-namespace A012222.P6004475707160606889
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (2 ^ n : ℤ) - 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A012256 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
-
-end
-
-end A012222.P6004475707160606889
-
 /-! ## A012222.P13149832716960140394
 
 `A012256(A008435(n)+n)`
@@ -1346,24 +1328,6 @@ end
 
 end A012247.P4297186085307907131
 
-/-! ## A012247.P15944209172344076507
-
-`A012255(n)%p?[A000045(n)]`
--/
-
-namespace A012247.P15944209172344076507
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000045 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A012255 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
-
-end
-
-end A012247.P15944209172344076507
-
 /-!
 # A012248: Expansion of e.g.f. exp(arcsinh(arcsin(x))).
 
@@ -1607,21 +1571,6 @@ end
 
 end A012251.P3693385875556778559
 
-/-! ## A012251.P804957737934255297
-
-`A012213(n)%(A330625(n)+3)`
--/
-
-namespace A012251.P804957737934255297
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A012213 n) (A330625 n + 3)
-
-end
-
-end A012251.P804957737934255297
-
 /-! ## A012251.P16030624920002540973
 
 `A046660(A033887(n))+A012213(n)`
@@ -1741,21 +1690,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A012253.P2535530670563748052
-
-/-! ## A012253.P11403968635611632376
-
-`A012185(n)%A259934(A001700(n))`
--/
-
-namespace A012253.P11403968635611632376
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A012185 n) (A259934 (A001700 n).toNat)
-
-end
-
-end A012253.P11403968635611632376
 
 /-! ## A012253.P3452934254840742385
 

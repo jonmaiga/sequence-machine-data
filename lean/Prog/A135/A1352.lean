@@ -6626,34 +6626,6 @@ end
 end A135250.P1166700106570576725
 
 /-!
-# A135251: Maximum number of zero digits in a square of number with n digits that is not divisible by 10.
-
-The programs for A135251, there is no canonical definition to state claims against.
--/
-
-/-! ## A135251.P1448803009317782819
-
-`comp[record[xor(1, n+3)]]%144`
--/
-
-namespace A135251.P1448803009317782819
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.xor 1 (n + 3)
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  f2 (SequenceMachineLib.nth (fun j => ∀ l < j, f2 l < f2 j) n)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n % 144
-
-end
-
-end A135251.P1448803009317782819
-
-/-!
 # A135254: Binomial transform of A131666.
 
 The programs for A135254, the canonical program `A135254.P13627004134358169083` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A135254 has offset 0).
@@ -11171,29 +11143,6 @@ namespace A135268
 /-- `n-(n/lcm(n, a(n-1))-1)*a(n-1)` -/
 def P8009240451611708730.Spec : Prop :=
   ∀ n, P8009240451611708730.a n = (A135268 n : ℚ)
-
-end A135268
-
-/-! ## A135268.P15069477351682374110
-
-`a(n-1)-(gcd(-a(n-1), n%a(n-1))-n)` with `a(0)=1`
--/
-
-namespace A135268.P15069477351682374110
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) - ((Int.gcd (-a (n - 1)) (Int.tmod (n : ℤ) (a (n - 1))) : ℤ) - (n : ℤ))
-
-end
-
-end A135268.P15069477351682374110
-
-namespace A135268
-
-/-- `a(n-1)-(gcd(-a(n-1), n%a(n-1))-n)` -/
-def P15069477351682374110.Spec : Prop :=
-  ∀ n, P15069477351682374110.a n = A135268 n
 
 end A135268
 
@@ -17256,24 +17205,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A135297.P2254829318511428047
-
-/-! ## A135297.P17969368790263172940
-
-`∑[A234323(A065033(2*n))%4]`
--/
-
-namespace A135297.P17969368790263172940
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A234323 (A065033 (2 * n)).toNat) 4
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A135297.P17969368790263172940
 
 /-! ## A135297.P4714769546510466025
 

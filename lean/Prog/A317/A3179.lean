@@ -37,7 +37,6 @@ import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
-import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C046
 import Seq.B000.C049
@@ -2683,24 +2682,6 @@ end
 
 end A317926.P9866765253327008085
 
-/-! ## A317926.P12737144659325112089
-
-`A318318(n+1)%Δ[A041378(n)]`
--/
-
-namespace A317926.P12737144659325112089
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A041378 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A318318 (n + 1)) (f1 (n + 1) - f1 n)
-
-end
-
-end A317926.P12737144659325112089
-
 /-! ## A317926.P3534801016002812452
 
 `A058281(A000096(n))*A318318(n+1)`
@@ -2824,21 +2805,6 @@ end
 
 end A317926.P11437052726349121392
 
-/-! ## A317926.P18187188952131932379
-
-`A318318(n+1)%A006497(n)`
--/
-
-namespace A317926.P18187188952131932379
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A318318 (n + 1)) (A006497 n)
-
-end
-
-end A317926.P18187188952131932379
-
 /-! ## A317926.P17516598084946810630
 
 `A295657(A086006(n+1))*A318318(n+1)`
@@ -2898,36 +2864,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A317926.P9010411817988238615
-
-/-! ## A317926.P4176750031588616959
-
-`A318318(n+1)%A002317(n)`
--/
-
-namespace A317926.P4176750031588616959
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A318318 (n + 1)) (A002317 n)
-
-end
-
-end A317926.P4176750031588616959
-
-/-! ## A317926.P13491498043096807975
-
-`A318318(n+1)%A000980(n)`
--/
-
-namespace A317926.P13491498043096807975
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A318318 (n + 1)) (A000980 n)
-
-end
-
-end A317926.P13491498043096807975
 
 /-! ## A317926.P10413110180221422291
 
@@ -4354,45 +4290,6 @@ def P15093449444019879625.Spec : Prop :=
   ∀ n, (P15093449444019879625.a n : ℤ) = A317934 (n + 1)
 
 end A317934
-
-/-!
-# A317935: Numerators of rational valued sequence whose Dirichlet convolution with itself yields A003557, n divided by largest squarefree divisor of n.
-
-The programs for A317935, there is no canonical definition to state claims against.
--/
-
-/-! ## A317935.P2297302811658099036
-
-`A340144(A057521(n+1)%A141214(n))`
--/
-
-namespace A317935.P2297302811658099036
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A340144 (Int.tmod (A057521 (n + 1)) (A141214 n)).toNat
-
-end
-
-end A317935.P2297302811658099036
-
-/-! ## A317935.P1926283483858098548
-
-`A340141(gcd(n+1, ∑{p}[n+1, ((n+1)/#)²])%A290394(2*n+3))`
--/
-
-namespace A317935.P1926283483858098548
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A340141 (Int.tmod (Int.gcd (n + 1 : ℤ) (SequenceMachineLib.roundAway (∑ p ∈ Nat.primeFactors (f1 n), ((n + 1 : ℚ) / (p : ℚ)) ^ 2)) : ℤ) (A290394 (2 * n + 3))).toNat
-
-end
-
-end A317935.P1926283483858098548
 
 /-!
 # A317937: Numerators of sequence whose Dirichlet convolution with itself yields sequence A001221 (omega n) + A063524 (1, 0, 0, 0, ...).
@@ -7107,24 +7004,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A317964.P13330787536133062335
-
-/-! ## A317964.P17321276191342484172
-
-`record[A020639(A304360(n+1)%A272100(n+1))]`
--/
-
-namespace A317964.P17321276191342484172
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A020639 (Int.tmod (A304360 (n + 1)) (A272100 (n + 1))).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A317964.P17321276191342484172
 
 /-! ## A317964.P17532152094681176840
 

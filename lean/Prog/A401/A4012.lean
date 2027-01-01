@@ -12,7 +12,6 @@ import Seq.B000.C018
 import Seq.B000.C020
 import Seq.B000.C031
 import Seq.B000.C032
-import Seq.B000.C035
 import Seq.B000.C037
 import Seq.B000.C042
 import Seq.B000.C045
@@ -68,7 +67,6 @@ import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
-import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
@@ -1954,29 +1952,6 @@ def P12734762111037351500.Spec : Prop :=
 
 end A401240
 
-/-! ## A401240.P4986524783087605179
-
-`A342001(A342007(n+1)%A065853(n+2))`
--/
-
-namespace A401240.P4986524783087605179
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A342001 (Int.tmod (A342007 (n + 1)) (A065853 (n + 2))).toNat
-
-end
-
-end A401240.P4986524783087605179
-
-namespace A401240
-
-/-- `A342001(A342007(n+1)%A065853(n+2))` -/
-def P4986524783087605179.Spec : Prop :=
-  ∀ n, P4986524783087605179.a n = A401240 (n + 1)
-
-end A401240
-
 /-! ## A401240.P18190959422730510275
 
 `A144293(n)%A365632(n+1)`
@@ -2715,27 +2690,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A401283.P17912529797142563378
-
-/-!
-# A401284: Triangle read by rows: T(n,k) is the number of nonisomorphic n X k binary matrices with all column sums 2 and row sums at most 2, under row and column permutations.
-
-The programs for A401284, there is no canonical definition to state claims against.
--/
-
-/-! ## A401284.P10955753101068157263
-
-`A212831(A292745(n))%A112633(n+1)`
--/
-
-namespace A401284.P10955753101068157263
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A212831 (A292745 n).toNat) (A112633 (n + 1))
-
-end
-
-end A401284.P10955753101068157263
 
 /-!
 # A401285: Number of nonempty convex vertex sets in the n X n black bishop graph.

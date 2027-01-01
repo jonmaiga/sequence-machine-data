@@ -78,7 +78,6 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
-import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -2138,14 +2137,12 @@ def P12786219059215276918.Spec : Prop :=
 
 end A112032
 
-/-! ## A112032.P14643132922426083867
+/-! ## A112032.P13248693956799127497
 
-`1-floor(1-a(n-2)-a(n-2))` with `a(0)=4, a(1)=1`
-
-`floor` is left out, it is the identity on integers.
+`1-(1-a(n-2)-a(n-2))` with `a(0)=4, a(1)=1`
 -/
 
-namespace A112032.P14643132922426083867
+namespace A112032.P13248693956799127497
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.rec [4, 1] fun n a =>
@@ -2153,59 +2150,13 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [4, 1] fun n a =>
 
 end
 
-end A112032.P14643132922426083867
+end A112032.P13248693956799127497
 
 namespace A112032
 
-/-- `1-floor(1-a(n-2)-a(n-2))` -/
-def P14643132922426083867.Spec : Prop :=
-  ∀ n, P14643132922426083867.a n = A112032 n
-
-end A112032
-
-/-! ## A112032.P4362582585325744127
-
-`1-((1-a(n-2))%a(n-2)-a(n-2))` with `a(0)=4, a(1)=1`
--/
-
-namespace A112032.P4362582585325744127
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [4, 1] fun n a =>
-  1 - (Int.tmod (1 - a (n - 2)) (a (n - 2)) - a (n - 2))
-
-end
-
-end A112032.P4362582585325744127
-
-namespace A112032
-
-/-- `1-((1-a(n-2))%a(n-2)-a(n-2))` -/
-def P4362582585325744127.Spec : Prop :=
-  ∀ n, P4362582585325744127.a n = A112032 n
-
-end A112032
-
-/-! ## A112032.P2638026319066221355
-
-`1-(gcd(3, a(n-1))-a(n-2)-a(n-2))` with `a(0)=4, a(1)=1`
--/
-
-namespace A112032.P2638026319066221355
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [4, 1] fun n a =>
-  1 - ((Int.gcd 3 (a (n - 1)) : ℤ) - a (n - 2) - a (n - 2))
-
-end
-
-end A112032.P2638026319066221355
-
-namespace A112032
-
-/-- `1-(gcd(3, a(n-1))-a(n-2)-a(n-2))` -/
-def P2638026319066221355.Spec : Prop :=
-  ∀ n, P2638026319066221355.a n = A112032 n
+/-- `1-(1-a(n-2)-a(n-2))` -/
+def P13248693956799127497.Spec : Prop :=
+  ∀ n, P13248693956799127497.a n = A112032 n
 
 end A112032
 

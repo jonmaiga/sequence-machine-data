@@ -93,6 +93,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.bitwise_constants_references
@@ -5603,21 +5604,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A198384.P5226480563937990724
-
-/-! ## A198384.P6012259781740516159
-
-`A198388(n+1)^(2%A103517(n))`
--/
-
-namespace A198384.P6012259781740516159
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A198388 (n + 1) : ℚ) ^ (Int.tmod 2 (A103517 n) : ℤ)
-
-end
-
-end A198384.P6012259781740516159
 
 /-! ## A198384.P1921699551389580402
 

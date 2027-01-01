@@ -576,21 +576,6 @@ end
 
 end A323303.P9425690538022672019
 
-/-! ## A323303.P1880070357962679398
-
-`A181312(A305149(n+1)%A181310(n+1))`
--/
-
-namespace A323303.P1880070357962679398
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A181312 (Int.tmod (A305149 (n + 1)) (A181310 (n + 1))).toNat
-
-end
-
-end A323303.P1880070357962679398
-
 /-! ## A323303.P2363094457900155705
 
 `A038548(n+1)+A010894(A331745(3*n))`
@@ -6122,41 +6107,11 @@ end
 
 end A323368.P13469532714574800284
 
-/-! ## A323368.P8871507306320193407
-
-`A296089(n+1)%A002189(n)`
--/
-
-namespace A323368.P8871507306320193407
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A296089 (n + 1)) (A002189 n)
-
-end
-
-end A323368.P8871507306320193407
-
 /-!
 # A323369: Lexicographically earliest such sequence a that for all i, j, a(i) = a(j) => f(i) = f(j), where f(n) = 0 for odd primes, and f(n) = A323368(n) for any other number.
 
 The programs for A323369, there is no canonical definition to state claims against.
 -/
-
-/-! ## A323369.P8093081385131631436
-
-`A323400(n+1)%A110798(n)`
--/
-
-namespace A323369.P8093081385131631436
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A323400 (n + 1)) (A110798 n)
-
-end
-
-end A323369.P8093081385131631436
 
 /-! ## A323369.P18142798810353044165
 
@@ -6298,21 +6253,6 @@ end A323373.P3075914428766939447
 
 The programs for A323374, there is no canonical definition to state claims against.
 -/
-
-/-! ## A323374.P17375564761413515608
-
-`A305900(A324197(n+1)%A082716(n+1))`
--/
-
-namespace A323374.P17375564761413515608
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A305900 (Int.tmod (A324197 (n + 1)) (A082716 (n + 1))).toNat
-
-end
-
-end A323374.P17375564761413515608
 
 /-! ## A323374.P8486751925621470025
 

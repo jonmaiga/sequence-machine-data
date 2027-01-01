@@ -42,7 +42,6 @@ import Seq.B000.C049
 import Seq.B000.C050
 import Seq.B000.C052
 import Seq.B001.C000
-import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
@@ -56,7 +55,6 @@ import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C004
-import Seq.B002.C005
 import Seq.B002.C007
 import Seq.B002.C008
 import Seq.B003.C000
@@ -1010,21 +1008,6 @@ end
 
 end A386214.P6964295813803740714
 
-/-! ## A386214.P17419304575022656352
-
-`A029931(A388718(n+1)%A081713(n+3))`
--/
-
-namespace A386214.P17419304575022656352
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A029931 (Int.tmod (A388718 (n + 1)) (A081713 (n + 3))).toNat
-
-end
-
-end A386214.P17419304575022656352
-
 /-! ## A386214.P13163050756296735665
 
 `A357299(A038303(n))`
@@ -1271,52 +1254,6 @@ def P16185799717948611188.Spec : Prop :=
 theorem P16185799717948611188.correct : P16185799717948611188.Spec := by
   intro n
   simp only [A386218, Nat.add_sub_cancel]
-
-end A386218
-
-/-! ## A386218.P6421149991854125142
-
-`A385182(n+1)+A385183(n+1)%A383925(2*n+1)`
--/
-
-namespace A386218.P6421149991854125142
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A385182 (n + 1) + Int.tmod (A385183 (n + 1)) (A383925 (2 * n + 1))
-
-end
-
-end A386218.P6421149991854125142
-
-namespace A386218
-
-/-- `A385182(n+1)+A385183(n+1)%A383925(2*n+1)` -/
-def P6421149991854125142.Spec : Prop :=
-  ∀ n, P6421149991854125142.a n = A386218 (n + 1)
-
-end A386218
-
-/-! ## A386218.P17982235409580179954
-
-`A385182(n+1)+A385183(n+1)%A075214(n+3)`
--/
-
-namespace A386218.P17982235409580179954
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A385182 (n + 1) + Int.tmod (A385183 (n + 1)) (A075214 (n + 3))
-
-end
-
-end A386218.P17982235409580179954
-
-namespace A386218
-
-/-- `A385182(n+1)+A385183(n+1)%A075214(n+3)` -/
-def P17982235409580179954.Spec : Prop :=
-  ∀ n, P17982235409580179954.a n = A386218 (n + 1)
 
 end A386218
 
@@ -7453,21 +7390,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A386296.P15034651542271550577
-
-/-! ## A386296.P2943487533696116248
-
-`A245092(A387121(n+1)%A355159(2*n+3))`
--/
-
-namespace A386296.P2943487533696116248
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A245092 (Int.tmod (A387121 (n + 1)) (A355159 (2 * n + 3))).toNat
-
-end
-
-end A386296.P2943487533696116248
 
 /-!
 # A386298: a(n) = 1 + Sum_{k=0..n-1} 2^k * binomial(n-1,k) * a(k) * a(n-1-k).

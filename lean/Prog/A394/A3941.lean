@@ -2780,21 +2780,6 @@ end
 
 end A394166.P3513765110503113102
 
-/-! ## A394166.P5043784117692499854
-
-`A126684(A080542(n+1)%A180346(3*n+1))`
--/
-
-namespace A394166.P5043784117692499854
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A126684 (Int.tmod (A080542 (n + 1)) (A180346 (3 * n + 1))).toNat
-
-end
-
-end A394166.P5043784117692499854
-
 /-!
 # A394167: a(n) = 1/Product_{i = 1..floor(n/2)} W_i, where W_i is the i-th normalized weight factor for Hermite-Gauss quadrature of degree n, corresponding to the i-th positive abscissa.
 

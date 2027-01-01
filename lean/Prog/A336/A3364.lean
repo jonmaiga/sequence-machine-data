@@ -7590,21 +7590,6 @@ end A336470.P8328701426527747558
 The programs for A336471, there is no canonical definition to state claims against.
 -/
 
-/-! ## A336471.P12069931132684373273
-
-`A377671(A336470(n+1)%A377669(n))`
--/
-
-namespace A336471.P12069931132684373273
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A377671 (Int.tmod (A336470 (n + 1)) (A377669 n)).toNat
-
-end
-
-end A336471.P12069931132684373273
-
 /-! ## A336471.P12794215189913259374
 
 `∑{d}[A064989(n+1), A257024(A175789(#))]`

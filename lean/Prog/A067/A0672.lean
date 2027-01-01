@@ -8288,27 +8288,6 @@ end
 end A067285.P5755297978702343120
 
 /-!
-# A067286: a(n) = largest integer k such that k is not of the form m + reverse(m) for any m (cf. A067031) and A067030(n) occurs in the 'Reverse and Add' trajectory of k.
-
-The programs for A067286, there is no canonical definition to state claims against.
--/
-
-/-! ## A067286.P18334662356243908321
-
-`A244568(A067034(n)%A078845(n))`
--/
-
-namespace A067286.P18334662356243908321
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A244568 (Int.tmod (A067034 n) (A078845 n)).toNat
-
-end
-
-end A067286.P18334662356243908321
-
-/-!
 # A067287: n sets a new record for the number of integers k such that k is not of the form m + reverse(m) for any m and n occurs in the 'Reverse and Add' trajectory of k (cf. A067284).
 
 The programs for A067287, there is no canonical definition to state claims against.

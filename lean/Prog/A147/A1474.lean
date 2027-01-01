@@ -5,7 +5,6 @@ import Seq.B000.C002
 import Seq.B000.C005
 import Seq.B000.C007
 import Seq.B000.C008
-import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
@@ -28,7 +27,6 @@ import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C049
 import Seq.B000.C050
-import Seq.B000.C051
 import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C002
@@ -2886,36 +2884,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A147474.P16627085852328001980
-
-/-! ## A147474.P12432733420199118357
-
-`A049811(A049864(n)%A062516(n+1))`
--/
-
-namespace A147474.P12432733420199118357
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A049811 (Int.tmod (A049864 n) (A062516 (n + 1))).toNat
-
-end
-
-end A147474.P12432733420199118357
-
-/-! ## A147474.P15384855773081902707
-
-`A384673(A398231(n)%A400404(n+1))`
--/
-
-namespace A147474.P15384855773081902707
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A384673 (Int.tmod (A398231 n) (A400404 (n + 1))).toNat
-
-end
-
-end A147474.P15384855773081902707
 
 /-!
 # A147476: Number of n X n binary arrays symmetric under horizontal reflection with all ones connected only in a 1100-1111-1100 pattern in any orientation.

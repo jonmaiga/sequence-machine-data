@@ -110,8 +110,8 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -6268,36 +6268,6 @@ end
 
 end A175652.P18429225693887959475
 
-/-! ## A175652.P15506623814336578339
-
-`A175653(n+1)*A175653((n+1)%A001043(n+1))`
--/
-
-namespace A175652.P15506623814336578339
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A175653 (n + 1) * A175653 (Int.tmod (n + 1 : ℤ) (A001043 (n + 1))).toNat
-
-end
-
-end A175652.P15506623814336578339
-
-/-! ## A175652.P14817105887369094470
-
-`A175653(n+1)%A175651(n+1)*A175653(n+1)`
--/
-
-namespace A175652.P14817105887369094470
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A175653 (n + 1)) (A175651 (n + 1)) * A175653 (n + 1)
-
-end
-
-end A175652.P14817105887369094470
-
 /-! ## A175652.P14685546469861329604
 
 `filter[A175649(n+1), A010052(#)]`
@@ -6353,21 +6323,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A175653.P16469786847575926862
-
-/-! ## A175653.P11641825342187034461
-
-`A329888(A175652(n+1)%A147573(n+1))`
--/
-
-namespace A175653.P11641825342187034461
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A329888 (Int.tmod (A175652 (n + 1)) (A147573 (n + 1))).toNat
-
-end
-
-end A175653.P11641825342187034461
 
 /-! ## A175653.P9801072537370795224
 
@@ -13994,21 +13949,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A175684.P5518737988148222916
-
-/-! ## A175684.P17015240146978928754
-
-`A381130(n+1)%A074978(n+5)`
--/
-
-namespace A175684.P17015240146978928754
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A381130 (n + 1)) (A074978 (n + 5))
-
-end
-
-end A175684.P17015240146978928754
 
 /-!
 # A175685: Array a(n,m) = Sum_{j=floor((n-1)/2)-m..floor(n-1)/2} binomial(n-j-1,j) read by antidiagonals.

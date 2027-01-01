@@ -3,7 +3,6 @@ import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
-import Seq.B000.C003
 import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
@@ -213,29 +212,6 @@ namespace A319700
 /-- `A252463(ϕ²-(ϕ-n))-A000010(A252463(n+1))` -/
 def P13928934535486899118.Spec : Prop :=
   ∀ n, P13928934535486899118.a n = A319700 (n + 1)
-
-end A319700
-
-/-! ## A319700.P1993954254572494523
-
-`A252463(n+1)-A000010(A252463(n+1)%A048058(n))`
--/
-
-namespace A319700.P1993954254572494523
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A252463 (n + 1) - A000010 (Int.tmod (A252463 (n + 1)) (A048058 n)).toNat
-
-end
-
-end A319700.P1993954254572494523
-
-namespace A319700
-
-/-- `A252463(n+1)-A000010(A252463(n+1)%A048058(n))` -/
-def P1993954254572494523.Spec : Prop :=
-  ∀ n, P1993954254572494523.a n = A319700 (n + 1)
 
 end A319700
 
@@ -2477,21 +2453,6 @@ end
 
 end A319717.P2325855300103163963
 
-/-! ## A319717.P6968469281066817767
-
-`A319707(1+n)%A016899(A000217(n))`
--/
-
-namespace A319717.P6968469281066817767
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A319707 (1 + n)) (A016899 (A000217 n).toNat)
-
-end
-
-end A319717.P6968469281066817767
-
 /-! ## A319717.P1397566326044662281
 
 `A319707(n+1)+A000007(A080827(n+1))`
@@ -2704,21 +2665,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A319717.P17850676478582880806
-
-/-! ## A319717.P5464403434326450209
-
-`A319716(n+1)%A106108(A223541(n))`
--/
-
-namespace A319717.P5464403434326450209
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A319716 (n + 1)) (A106108 (A223541 n).toNat)
-
-end
-
-end A319717.P5464403434326450209
 
 /-! ## A319717.P1601743240749275745
 
@@ -4094,21 +4040,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A319734.P6399467870773503764
-
-/-! ## A319734.P1170443565763737485
-
-`A241091(A321445(n)%A141214(n))`
--/
-
-namespace A319734.P1170443565763737485
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A241091 (Int.tmod (A321445 n) (A141214 n)).toNat
-
-end
-
-end A319734.P1170443565763737485
 
 /-! ## A319734.P9892966481059927386
 
@@ -7188,21 +7119,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A319788.P6058041095492443363
-
-/-! ## A319788.P14866917694036122229
-
-`A358927(A028374(n+1)%A049292(n+1))`
--/
-
-namespace A319788.P14866917694036122229
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A358927 (Int.tmod (A028374 (n + 1)) (A049292 (n + 1))).toNat
-
-end
-
-end A319788.P14866917694036122229
 
 /-!
 # A319789: Number of intersecting multiset partitions of strongly normal multisets of size n.

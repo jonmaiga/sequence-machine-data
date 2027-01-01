@@ -35,7 +35,6 @@ import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C037
-import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
@@ -6513,24 +6512,6 @@ end
 
 end A122062.P15339336569699226675
 
-/-! ## A122062.P890179572161645486
-
-`sqrt(p?[A241751(n)]%A237730(n+1)-16)`
--/
-
-namespace A122062.P890179572161645486
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A241751 n
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  Real.sqrt (Int.tmod (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)) (A237730 (n + 1)) - 16 : ℝ)
-
-end
-
-end A122062.P890179572161645486
-
 /-!
 # A122063: a(1) = 17, a(n) = sum of digits of all previous terms.
 
@@ -10454,23 +10435,23 @@ end
 
 end A122091.P13610898646039784102
 
-/-! ## A122091.P4819797240432149610
+/-! ## A122091.P9112979672529008566
 
-`record[A151799(A118118(n+and(6, n+1)%6+2))]`
+`record[A151799(A118118(n+and(6, n+1)+2))]`
 -/
 
-namespace A122091.P4819797240432149610
+namespace A122091.P9112979672529008566
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A151799 (A118118 (n + (Nat.land 6 (n + 1) % 6 + 2))).toNat
+  A151799 (A118118 (n + (Nat.land 6 (n + 1) + 2))).toNat
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
 
 end
 
-end A122091.P4819797240432149610
+end A122091.P9112979672529008566
 
 /-! ## A122091.P17459325143324928142
 

@@ -30,7 +30,7 @@ import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
-import Seq.B000.C031
+import Seq.B000.C032
 import Seq.B000.C036
 import Seq.B000.C038
 import Seq.B000.C039
@@ -4774,21 +4774,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A076029.P12346312081572759880
-
-/-! ## A076029.P14010461945189370815
-
-`A076030(n+1)^(2%A027379(n))`
--/
-
-namespace A076029.P14010461945189370815
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A076030 (n + 1) : ℚ) ^ (Int.tmod 2 (A027379 n) : ℤ)
-
-end
-
-end A076029.P14010461945189370815
 
 /-!
 # A076030: Square roots of products of members of groups in A076031.
@@ -11577,21 +11562,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A076093.P5719648401861764728
-
-/-! ## A076093.P15410883699765465921
-
-`A077396(n+1)*A077396((n+1)%A065091(n+1))`
--/
-
-namespace A076093.P15410883699765465921
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A077396 (n + 1) * A077396 (Int.tmod (n + 1 : ℤ) (A065091 (n + 1))).toNat
-
-end
-
-end A076093.P15410883699765465921
 
 /-!
 # A076095: Initial terms of rows in A076099.

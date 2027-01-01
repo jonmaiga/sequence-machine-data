@@ -2274,21 +2274,6 @@ end
 
 end A061205.P10358452914772539296
 
-/-! ## A061205.P15033492947586886362
-
-`A004185(n)%A065641(n+1)*A004186(n)`
--/
-
-namespace A061205.P15033492947586886362
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A004185 n) (A065641 (n + 1)) * A004186 n
-
-end
-
-end A061205.P15033492947586886362
-
 /-!
 # A061206: a(n) = total number of occurrences of the consecutive pattern 1324 in all permutations of [n+3].
 
@@ -3662,32 +3647,6 @@ def P7109565523423900769.Spec : Prop :=
 
 end A061217
 
-/-! ## A061217.P1007870561108378977
-
-`∑[val(n+1, 10)%A188278(2*(n+1))]`
--/
-
-namespace A061217.P1007870561108378977
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.valuation (n + 1) 10 : ℤ) (A188278 (2 * (n + 1)))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A061217.P1007870561108378977
-
-namespace A061217
-
-/-- `∑[val(n+1, 10)%A188278(2*(n+1))]` -/
-def P1007870561108378977.Spec : Prop :=
-  ∀ n, P1007870561108378977.a n = A061217 (n + 1)
-
-end A061217
-
 /-! ## A061217.P176115469251932963
 
 `A054899(Δ[A008619(n²)])`
@@ -4392,20 +4351,20 @@ end
 
 end A061226.P10786128988931764377
 
-/-! ## A061226.P3426411027852672566
+/-! ## A061226.P820039115297002182
 
-`lcm(C(2, n+2)-1, A056964(n^(2%(n+1))))`
+`lcm(C(2, n+2)-1, A056964(n^2))`
 -/
 
-namespace A061226.P3426411027852672566
+namespace A061226.P820039115297002182
 noncomputable section
 
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.lcm ((Nat.choose 2 (n + 2) : ℤ) - 1) (A056964 (n ^ (2 % (n + 1))))
+  Int.lcm ((Nat.choose 2 (n + 2) : ℤ) - 1) (A056964 (n ^ 2))
 
 end
 
-end A061226.P3426411027852672566
+end A061226.P820039115297002182
 
 /-!
 # A061227: a(n) = p + R(p) where R(p) is the digit reversal of n-th prime p.

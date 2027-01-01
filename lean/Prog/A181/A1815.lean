@@ -4932,29 +4932,6 @@ def P5177250567782023629.Spec : Prop :=
 
 end A181534
 
-/-! ## A181534.P6693623030457319099
-
-`round(sqrt(((n+2)²-n)/2))%A035336(n+1)`
--/
-
-namespace A181534.P6693623030457319099
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway (Real.sqrt ((((n + 2) ^ 2 : ℤ) - (n : ℤ) : ℚ) / 2 : ℝ))) (A035336 (n + 1))
-
-end
-
-end A181534.P6693623030457319099
-
-namespace A181534
-
-/-- `round(sqrt(((n+2)²-n)/2))%A035336(n+1)` -/
-def P6693623030457319099.Spec : Prop :=
-  ∀ n, P6693623030457319099.a n = A181534 (n + 1)
-
-end A181534
-
 /-! ## A181534.P6465701493684644829
 
 `A097432(n+1)-A061288(n+1)`
@@ -7907,64 +7884,12 @@ theorem P13865922138015045660.correct : P13865922138015045660.Spec := by
 
 end A181565
 
-/-! ## A181565.P5454509647043676440
+/-! ## A181565.P8767777855959577765
 
-`a(n-1)/(1-1/2)-1` with `a(0)=4`
+`a(n-1)-(1-a(n-1))` with `a(0)=4`
 -/
 
-namespace A181565.P5454509647043676440
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.rec [4] fun n a =>
-  a (n - 1) / (1 - (1 : ℚ) / 2) - 1
-
-end
-
-end A181565.P5454509647043676440
-
-namespace A181565
-
-/-- `a(n-1)/(1-1/2)-1` -/
-def P5454509647043676440.Spec : Prop :=
-  ∀ n, P5454509647043676440.a n = (A181565 n : ℚ)
-
-/-- Found by the tactic `recursion_induction`. -/
-theorem P5454509647043676440.correct : P5454509647043676440.Spec := by
-  sequence_tactic Tactics.recursion_induction [A181565] [A181565.P5454509647043676440.a, A181565.P8755880695475505405.a] [] {seeds := 1, shifts := [1], recursive := "program"}
-
-end A181565
-
-/-! ## A181565.P6337616006305404246
-
-`abs(1-a(n-1)-a(n-1))` with `a(0)=4`
--/
-
-namespace A181565.P6337616006305404246
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [4] fun n a =>
-  |1 - a (n - 1) - a (n - 1)|
-
-end
-
-end A181565.P6337616006305404246
-
-namespace A181565
-
-/-- `abs(1-a(n-1)-a(n-1))` -/
-def P6337616006305404246.Spec : Prop :=
-  ∀ n, P6337616006305404246.a n = A181565 n
-
-end A181565
-
-/-! ## A181565.P4883260514386855093
-
-`floor(a(n-1)-(1-a(n-1)))` with `a(0)=4`
-
-`floor` is left out, it is the identity on integers.
--/
-
-namespace A181565.P4883260514386855093
+namespace A181565.P8767777855959577765
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.rec [4] fun n a =>
@@ -7972,40 +7897,17 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [4] fun n a =>
 
 end
 
-end A181565.P4883260514386855093
+end A181565.P8767777855959577765
 
 namespace A181565
 
-/-- `floor(a(n-1)-(1-a(n-1)))` -/
-def P4883260514386855093.Spec : Prop :=
-  ∀ n, P4883260514386855093.a n = A181565 n
+/-- `a(n-1)-(1-a(n-1))` -/
+def P8767777855959577765.Spec : Prop :=
+  ∀ n, P8767777855959577765.a n = A181565 n
 
 /-- Found by the tactic `recursion_induction`. -/
-theorem P4883260514386855093.correct : P4883260514386855093.Spec := by
-  sequence_tactic Tactics.recursion_induction [A181565] [A181565.P4883260514386855093.a, A181565.P8755880695475505405.a] [] {seeds := 1, shifts := [1], recursive := "program"}
-
-end A181565
-
-/-! ## A181565.P8353952142558138503
-
-`a(n-1)-(1-a(n-1))%a(n-1)` with `a(0)=4`
--/
-
-namespace A181565.P8353952142558138503
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [4] fun n a =>
-  a (n - 1) - Int.tmod (1 - a (n - 1)) (a (n - 1))
-
-end
-
-end A181565.P8353952142558138503
-
-namespace A181565
-
-/-- `a(n-1)-(1-a(n-1))%a(n-1)` -/
-def P8353952142558138503.Spec : Prop :=
-  ∀ n, P8353952142558138503.a n = A181565 n
+theorem P8767777855959577765.correct : P8767777855959577765.Spec := by
+  sequence_tactic Tactics.recursion_induction [A181565] [A181565.P8767777855959577765.a, A181565.P8755880695475505405.a] [] {seeds := 1, shifts := [1], recursive := "program"}
 
 end A181565
 
@@ -11734,21 +11636,6 @@ end A181588.P5920850748101848030
 
 The programs for A181590, there is no canonical definition to state claims against.
 -/
-
-/-! ## A181590.P3078406305000434485
-
-`A243293(n+1)%61`
--/
-
-namespace A181590.P3078406305000434485
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A243293 (n + 1)) 61
-
-end
-
-end A181590.P3078406305000434485
 
 /-! ## A181590.P11506945061528034233
 

@@ -99,6 +99,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -406,21 +407,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A228103.P2866976380836190578
-
-/-! ## A228103.P13987168486374222164
-
-`A228381(n+1)%A238237(n+1)*A228381(n+1)`
--/
-
-namespace A228103.P13987168486374222164
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A228381 (n + 1)) (A238237 (n + 1)) * A228381 (n + 1)
-
-end
-
-end A228103.P13987168486374222164
 
 /-!
 # A228104: Numbers of form 2^(2i-1)*3^j, with i,j > 0.

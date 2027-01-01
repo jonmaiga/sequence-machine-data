@@ -34,7 +34,6 @@ import Seq.B000.C033
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
-import Seq.B000.C041
 import Seq.B000.C043
 import Seq.B000.C046
 import Seq.B001.C000
@@ -5607,39 +5606,6 @@ namespace A165453
 /-- `∑[comp[A007318(n+1)²]]-∑[n]` -/
 def P10906719021818281848.Spec : Prop :=
   ∀ n, P10906719021818281848.a n = A165453 n
-
-end A165453
-
-/-! ## A165453.P17391012692055812783
-
-`∑[∑[char[n²+1+n]]]%A270710(n)`
--/
-
-namespace A165453.P17391012692055812783
-noncomputable section
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n ^ 2 + 1 + n
-
-open Classical in
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  if ∃ j, f3 j = n then 1 else 0
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ) (A270710 n)
-
-end
-
-end A165453.P17391012692055812783
-
-namespace A165453
-
-/-- `∑[∑[char[n²+1+n]]]%A270710(n)` -/
-def P17391012692055812783.Spec : Prop :=
-  ∀ n, P17391012692055812783.a n = A165453 n
 
 end A165453
 

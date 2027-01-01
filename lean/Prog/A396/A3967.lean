@@ -75,7 +75,6 @@ import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B006.C002
 import Seq.B009.C000
-import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -881,29 +880,6 @@ def P14424498464024421066.Spec : Prop :=
 
 end A396710
 
-/-! ## A396710.P3961400309916755278
-
-`A050320(A050320(n+1)%A186509(2*(n+1)))`
--/
-
-namespace A396710.P3961400309916755278
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A050320 (Int.tmod (A050320 (n + 1)) (A186509 (2 * (n + 1)))).toNat
-
-end
-
-end A396710.P3961400309916755278
-
-namespace A396710
-
-/-- `A050320(A050320(n+1)%A186509(2*(n+1)))` -/
-def P3961400309916755278.Spec : Prop :=
-  ∀ n, P3961400309916755278.a n = A396710 (n + 1)
-
-end A396710
-
 /-! ## A396710.P11646893559246613381
 
 `ceil(A033715((A050320(n+1)-1)!+1)/4)`
@@ -1612,21 +1588,6 @@ end
 
 end A396721.P13549399458307761749
 
-/-! ## A396721.P17545233732654446980
-
-`A031218(A000001(n+1)%A378372(3*(n+1)))`
--/
-
-namespace A396721.P17545233732654446980
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A031218 (Int.tmod (A000001 (n + 1)) (A378372 (3 * (n + 1)))).toNat
-
-end
-
-end A396721.P17545233732654446980
-
 /-!
 # A396722: a(n) = (4^n/2) * p(n, 5/2), where p(n,x) is the Lagrange interpolating polynomial through (1,0) and (k,1) for k=2..n+1.
 
@@ -1979,21 +1940,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A396729.P17999392304504499962
-
-/-! ## A396729.P10837254157932841904
-
-`A250470(A334437(n)%A256377(n+1))`
--/
-
-namespace A396729.P10837254157932841904
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A250470 (Int.tmod (A334437 n) (A256377 (n + 1))).toNat
-
-end
-
-end A396729.P10837254157932841904
 
 /-!
 # A396730: Triangle read by rows: T(n,k) = A058399(n,k) + A066633(n,k), 1 <= k <= n.
@@ -2620,32 +2566,6 @@ namespace A396752
 /-- `n*fp[∑[a(n-1)+2]]` -/
 def P9626097359147174477.Spec : Prop :=
   ∀ n, (P9626097359147174477.a n : ℤ) = A396752 n
-
-end A396752
-
-/-! ## A396752.P3280444243383639240
-
-`(n*fp[(n+1)²])%(n+1)²`
--/
-
-namespace A396752.P3280444243383639240
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (n + 1) ^ 2
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n * SequenceMachineLib.nth (fun j => n < f1 j) 0 % (n + 1) ^ 2
-
-end
-
-end A396752.P3280444243383639240
-
-namespace A396752
-
-/-- `(n*fp[(n+1)²])%(n+1)²` -/
-def P3280444243383639240.Spec : Prop :=
-  ∀ n, (P3280444243383639240.a n : ℤ) = A396752 n
 
 end A396752
 

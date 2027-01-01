@@ -40,7 +40,7 @@ import Seq.B000.C048
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
-import Seq.B001.C004
+import Seq.B001.C003
 import Seq.B001.C005
 import Seq.B001.C007
 import Seq.B001.C011
@@ -92,7 +92,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind_references
@@ -414,56 +413,11 @@ end
 
 end A015604.P8837068841653043886
 
-/-! ## A015604.P4468885451146698467
-
-`A015714(n)%A139092(n+4)`
--/
-
-namespace A015604.P4468885451146698467
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A015714 n) (A139092 (n + 4))
-
-end
-
-end A015604.P4468885451146698467
-
-/-! ## A015604.P15749118145001407112
-
-`A016044(n)%A139092(n+4)`
--/
-
-namespace A015604.P15749118145001407112
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A016044 n) (A139092 (n + 4))
-
-end
-
-end A015604.P15749118145001407112
-
 /-!
 # A015605: Inverse of 1596th cyclotomic polynomial.
 
 The programs for A015605, there is no canonical definition to state claims against.
 -/
-
-/-! ## A015605.P14692490506090275642
-
-`A015941(n)%A260651(n+2)`
--/
-
-namespace A015605.P14692490506090275642
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A015941 n) (A260651 (n + 2))
-
-end
-
-end A015605.P14692490506090275642
 
 /-! ## A015605.P6269230640085060144
 
@@ -650,66 +604,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A015608.P3811605478302130563
-
-/-! ## A015608.P3743958946457092969
-
-`A015686(n)%A282535(n+4)`
--/
-
-namespace A015608.P3743958946457092969
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A015686 n) (A282535 (n + 4))
-
-end
-
-end A015608.P3743958946457092969
-
-/-! ## A015608.P721838645724735560
-
-`A015842(n)%A282535(n+4)`
--/
-
-namespace A015608.P721838645724735560
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A015842 n) (A282535 (n + 4))
-
-end
-
-end A015608.P721838645724735560
-
-/-! ## A015608.P1784680731366920504
-
-`A016076(n)%A282535(n+4)`
--/
-
-namespace A015608.P1784680731366920504
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A016076 n) (A282535 (n + 4))
-
-end
-
-end A015608.P1784680731366920504
-
-/-! ## A015608.P3207955442539889893
-
-`A016310(n)%A282535(n+4)`
--/
-
-namespace A015608.P3207955442539889893
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A016310 n) (A282535 (n + 4))
-
-end
-
-end A015608.P3207955442539889893
 
 /-!
 # A015609: a(n) = 11*a(n-1) + 12*a(n-2).
@@ -3380,21 +3274,6 @@ end A015624.P16571481066776815779
 The programs for A015626, there is no canonical definition to state claims against.
 -/
 
-/-! ## A015626.P3438600307684136016
-
-`A015920(n)%A157439(n)`
--/
-
-namespace A015626.P3438600307684136016
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A015920 n) (A157439 n)
-
-end
-
-end A015626.P3438600307684136016
-
 /-! ## A015626.P9106417922443858204
 
 `A015920(n)*A103754(n+1)`
@@ -3424,21 +3303,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A015626.P15955633435906597148
-
-/-! ## A015626.P13980973426525634016
-
-`A015920(n)%A073261(n)`
--/
-
-namespace A015626.P13980973426525634016
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A015920 n) (A073261 n)
-
-end
-
-end A015626.P13980973426525634016
 
 /-! ## A015626.P13459251788689678716
 
@@ -6732,51 +6596,6 @@ end
 
 end A015654.P10011777755071846983
 
-/-! ## A015654.P3634923656428607211
-
-`A015864(n)%A138125(n+1)`
--/
-
-namespace A015654.P3634923656428607211
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A015864 n) (A138125 (n + 1))
-
-end
-
-end A015654.P3634923656428607211
-
-/-! ## A015654.P12170642949198366743
-
-`A016074(n)%A138125(n+1)`
--/
-
-namespace A015654.P12170642949198366743
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A016074 n) (A138125 (n + 1))
-
-end
-
-end A015654.P12170642949198366743
-
-/-! ## A015654.P4686961128780148368
-
-`A016144(n)%A138125(n+1)`
--/
-
-namespace A015654.P4686961128780148368
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A016144 n) (A138125 (n + 1))
-
-end
-
-end A015654.P4686961128780148368
-
 /-!
 # A015655: Number of ordered 5-tuples of integers from [ 2,n ] with no common factors among quadruples.
 
@@ -7174,12 +6993,12 @@ The programs for A015660, the canonical program `A015660.P2856631818475825652` i
 The definition of A015660 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 127 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A015660.P1103141273506023297
+/-! ## A015660.P10875060335491752512
 
-`1-∑[char[A129227(A205714(3+4^n))]]%3`
+`1-∑[char[A129227(A205714(3+4^n))]]`
 -/
 
-namespace A015660.P1103141273506023297
+namespace A015660.P10875060335491752512
 noncomputable section
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
@@ -7190,17 +7009,17 @@ def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   if ∃ j, f2 j = (n : ℤ) then 1 else 0
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  1 - (((∑ j ∈ Finset.range (n + 1), f1 j) % 3 : ℕ) : ℤ)
+  1 - ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ)
 
 end
 
-end A015660.P1103141273506023297
+end A015660.P10875060335491752512
 
 namespace A015660
 
-/-- `1-∑[char[A129227(A205714(3+4^n))]]%3` -/
-def P1103141273506023297.Spec : Prop :=
-  ∀ n, P1103141273506023297.a n = A015660 n
+/-- `1-∑[char[A129227(A205714(3+4^n))]]` -/
+def P10875060335491752512.Spec : Prop :=
+  ∀ n, P10875060335491752512.a n = A015660 n
 
 end A015660
 
@@ -8733,51 +8552,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A015686.P3903604524573151536
-
-/-! ## A015686.P10876567296335831880
-
-`A015842(n)%A235923(n+1)`
--/
-
-namespace A015686.P10876567296335831880
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A015842 n) (A235923 (n + 1))
-
-end
-
-end A015686.P10876567296335831880
-
-/-! ## A015686.P5307841251434212214
-
-`A016076(n)%A235923(n+1)`
--/
-
-namespace A015686.P5307841251434212214
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A016076 n) (A235923 (n + 1))
-
-end
-
-end A015686.P5307841251434212214
-
-/-! ## A015686.P13297641765349956977
-
-`A016310(n)%A235923(n+1)`
--/
-
-namespace A015686.P13297641765349956977
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A016310 n) (A235923 (n + 1))
-
-end
-
-end A015686.P13297641765349956977
 
 /-!
 # A015688: Inverse of 1679th cyclotomic polynomial.

@@ -99,7 +99,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.common_recurrence
 import Tactics.unfold_references
@@ -4512,27 +4511,6 @@ end
 end A331563.P2771960739164404537
 
 /-!
-# A331566: Smallest prime p such that p*A014574(n) is adjacent to a prime.
-
-The programs for A331566, there is no canonical definition to state claims against.
--/
-
-/-! ## A331566.P10641735505255627095
-
-`A246795(A307833(2*n+1-n)%A196188(n+1)+2)`
--/
-
-namespace A331566.P10641735505255627095
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A246795 (Int.tmod (A307833 (2 * n + 1 - n)) (A196188 (n + 1)) + 2).toNat
-
-end
-
-end A331566.P10641735505255627095
-
-/-!
 # A331568: Array read by antidiagonals: A(n,k) is the number of nonnegative integer matrices with k columns and any number of distinct nonzero rows with column sums n.
 
 The programs for A331568, there is no canonical definition to state claims against.
@@ -5839,21 +5817,6 @@ end
 
 end A331587.P18137089725006374497
 
-/-! ## A331587.P18297692838495454365
-
-`A057889(A331589(n+1)%A001513(n))*A331589(n+1)`
--/
-
-namespace A331587.P18297692838495454365
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A057889 (Int.tmod (A331589 (n + 1)) (A001513 n)).toNat * A331589 (n + 1)
-
-end
-
-end A331587.P18297692838495454365
-
 /-! ## A331587.P1193619953026777557
 
 `A056539(or(1, A331588(n+1)))*A331588(n+1)`
@@ -6009,21 +5972,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A331588.P11619430207734120866
-
-/-! ## A331588.P6410495529175316134
-
-`A057889(A331589(n+1)%A001513(n))`
--/
-
-namespace A331588.P6410495529175316134
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A057889 (Int.tmod (A331589 (n + 1)) (A001513 n)).toNat
-
-end
-
-end A331588.P6410495529175316134
 
 /-! ## A331588.P2905724188420986997
 

@@ -98,7 +98,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged_references
@@ -2889,29 +2888,6 @@ namespace A343337
 /-- `lcm(A123271(n+2), A343343(n+1))` -/
 def P5148436048230712476.Spec : Prop :=
   ∀ n, (P5148436048230712476.a n : ℤ) = A343337 (n + 1)
-
-end A343337
-
-/-! ## A343337.P4212452298469902481
-
-`A343343(n+1)%A002764(n)`
--/
-
-namespace A343337.P4212452298469902481
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A343343 (n + 1)) (A002764 n)
-
-end
-
-end A343337.P4212452298469902481
-
-namespace A343337
-
-/-- `A343343(n+1)%A002764(n)` -/
-def P4212452298469902481.Spec : Prop :=
-  ∀ n, P4212452298469902481.a n = A343337 (n + 1)
 
 end A343337
 

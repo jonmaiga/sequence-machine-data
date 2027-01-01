@@ -4757,36 +4757,6 @@ end A347370.P7836151736889511309
 The programs for A347374, there is no canonical definition to state claims against.
 -/
 
-/-! ## A347374.P1214528263442358032
-
-`A351035(1+n)%A002148(n²)`
--/
-
-namespace A347374.P1214528263442358032
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A351035 (1 + n)) (A002148 (n ^ 2))
-
-end
-
-end A347374.P1214528263442358032
-
-/-! ## A347374.P6533190324356481026
-
-`A351036(1+n)%A340096(n+1)`
--/
-
-namespace A347374.P6533190324356481026
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A351036 (1 + n)) (A340096 (n + 1))
-
-end
-
-end A347374.P6533190324356481026
-
 /-! ## A347374.P13250346925520477996
 
 `A351035(n+1)-C(4, A340096(n+1))`
@@ -4945,21 +4915,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A347374.P7861861486317977265
-
-/-! ## A347374.P11123428047785917272
-
-`A351040(n+1)%A212888(n)`
--/
-
-namespace A347374.P11123428047785917272
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A351040 (n + 1)) (A212888 n)
-
-end
-
-end A347374.P11123428047785917272
 
 /-! ## A347374.P17836377249988063178
 

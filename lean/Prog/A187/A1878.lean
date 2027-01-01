@@ -16,6 +16,7 @@ import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C017
 import Seq.B000.C018
+import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
@@ -28,11 +29,10 @@ import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
-import Seq.B000.C038
+import Seq.B000.C039
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C046
-import Seq.B000.C047
 import Seq.B001.C000
 import Seq.B001.C002
 import Seq.B001.C003
@@ -1902,36 +1902,6 @@ end
 
 end A187821.P14231969534616652636
 
-/-! ## A187821.P8124885026663181792
-
-`A112193(A285869(n))%A000010(4*A000032(n+1))`
--/
-
-namespace A187821.P8124885026663181792
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A112193 (A285869 n).toNat) (A000010 (4 * A000032 (n + 1)).toNat)
-
-end
-
-end A187821.P8124885026663181792
-
-/-! ## A187821.P11598593538305609765
-
-`A112193(A285869(n))%A006530(A022117(n))`
--/
-
-namespace A187821.P11598593538305609765
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A112193 (A285869 n).toNat) (A006530 (A022117 n).toNat)
-
-end
-
-end A187821.P11598593538305609765
-
 /-!
 # A187822: Smallest k such that the partial sums of the divisors of k (taken in increasing order) contain exactly n primes.
 
@@ -3426,21 +3396,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A187838.P1724001445182832715
-
-/-! ## A187838.P18196221463722672293
-
-`A329791(n+1)-n%A293949(2*n)`
--/
-
-namespace A187838.P18196221463722672293
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A329791 (n + 1) - Int.tmod (n : ℤ) (A293949 (2 * n))
-
-end
-
-end A187838.P18196221463722672293
 
 /-! ## A187838.P5128985478680669674
 
@@ -8353,64 +8308,12 @@ def P590570571647631689.Spec : Prop :=
 
 end A187893
 
-/-! ## A187893.P2366593308557713056
+/-! ## A187893.P10496736505627579250
 
-`2*a(n-1)-a(n-3)` with `a(0)=1, a(1)=4, a(2)=4`
+`a(n-1)-(1-a(n-2))` with `a(0)=1, a(1)=4`
 -/
 
-namespace A187893.P2366593308557713056
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 4, 4] fun n a =>
-  2 * a (n - 1) - a (n - 3)
-
-end
-
-end A187893.P2366593308557713056
-
-namespace A187893
-
-/-- `2*a(n-1)-a(n-3)` -/
-def P2366593308557713056.Spec : Prop :=
-  ∀ n, P2366593308557713056.a n = A187893 n
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P2366593308557713056.correct : P2366593308557713056.Spec := by
-  sequence_tactic Tactics.keepers_merged [A187893] [A187893.P2366593308557713056.a, A187893.P11336405958645449488.a] []
-
-end A187893
-
-/-! ## A187893.P17903595044355671817
-
-`abs(a(n-1)-(1-a(n-2)))` with `a(0)=1, a(1)=4`
--/
-
-namespace A187893.P17903595044355671817
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 4] fun n a =>
-  |a (n - 1) - (1 - a (n - 2))|
-
-end
-
-end A187893.P17903595044355671817
-
-namespace A187893
-
-/-- `abs(a(n-1)-(1-a(n-2)))` -/
-def P17903595044355671817.Spec : Prop :=
-  ∀ n, P17903595044355671817.a n = A187893 n
-
-end A187893
-
-/-! ## A187893.P5748477545280923481
-
-`floor(a(n-1)-(1-a(n-2)))` with `a(0)=1, a(1)=4`
-
-`floor` is left out, it is the identity on integers.
--/
-
-namespace A187893.P5748477545280923481
+namespace A187893.P10496736505627579250
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.rec [1, 4] fun n a =>
@@ -8418,63 +8321,17 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1, 4] fun n a =>
 
 end
 
-end A187893.P5748477545280923481
+end A187893.P10496736505627579250
 
 namespace A187893
 
-/-- `floor(a(n-1)-(1-a(n-2)))` -/
-def P5748477545280923481.Spec : Prop :=
-  ∀ n, P5748477545280923481.a n = A187893 n
+/-- `a(n-1)-(1-a(n-2))` -/
+def P10496736505627579250.Spec : Prop :=
+  ∀ n, P10496736505627579250.a n = A187893 n
 
 /-- Found by the tactic `unfold_ring`. -/
-theorem P5748477545280923481.correct : P5748477545280923481.Spec := by
-  sequence_tactic Tactics.unfold_ring [A187893] [A187893.P5748477545280923481.a, A187893.P11336405958645449488.a] []
-
-end A187893
-
-/-! ## A187893.P2911271706683660712
-
-`a(n-1)-(1-a(n-2))%a(n-1)` with `a(0)=1, a(1)=4`
--/
-
-namespace A187893.P2911271706683660712
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 4] fun n a =>
-  a (n - 1) - Int.tmod (1 - a (n - 2)) (a (n - 1))
-
-end
-
-end A187893.P2911271706683660712
-
-namespace A187893
-
-/-- `a(n-1)-(1-a(n-2))%a(n-1)` -/
-def P2911271706683660712.Spec : Prop :=
-  ∀ n, P2911271706683660712.a n = A187893 n
-
-end A187893
-
-/-! ## A187893.P6282086261662145370
-
-`a(n-1)-(1-a(n-2))/gcd(3, a(n-1))` with `a(0)=1, a(1)=4`
--/
-
-namespace A187893.P6282086261662145370
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.rec [1, 4] fun n a =>
-  a (n - 1) - (1 - a (n - 2)) / (Int.gcd 3 (SequenceMachineLib.roundAway (a (n - 1))) : ℚ)
-
-end
-
-end A187893.P6282086261662145370
-
-namespace A187893
-
-/-- `a(n-1)-(1-a(n-2))/gcd(3, a(n-1))` -/
-def P6282086261662145370.Spec : Prop :=
-  ∀ n, P6282086261662145370.a n = (A187893 n : ℚ)
+theorem P10496736505627579250.correct : P10496736505627579250.Spec := by
+  sequence_tactic Tactics.unfold_ring [A187893] [A187893.P10496736505627579250.a, A187893.P11336405958645449488.a] []
 
 end A187893
 

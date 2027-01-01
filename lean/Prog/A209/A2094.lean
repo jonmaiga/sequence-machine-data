@@ -6965,27 +6965,6 @@ end
 end A209475.P10737398784538982526
 
 /-!
-# A209476: T(n,k)=Number of nXk 0..2 arrays with every element value z a city block distance of exactly z from another element value z.
-
-The programs for A209476, there is no canonical definition to state claims against.
--/
-
-/-! ## A209476.P13740881800281193272
-
-`A071542(A221165(n+1)%A122528(2*n+3))`
--/
-
-namespace A209476.P13740881800281193272
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A071542 (Int.tmod (A221165 (n + 1)) (A122528 (2 * n + 3))).toNat
-
-end
-
-end A209476.P13740881800281193272
-
-/-!
 # A209477: Number of n-bead necklaces labeled with numbers -n..n allowing reversal, with sum zero and avoiding the patterns z z+1 z+2 and z z-1 z-2.
 
 The programs for A209477, there is no canonical definition to state claims against.

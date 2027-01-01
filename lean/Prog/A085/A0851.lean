@@ -82,7 +82,6 @@ import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
-import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
@@ -8013,24 +8012,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A085162.P15785678721441081903
-
-/-! ## A085162.P2754205412647883998
-
-`A125976(A125985(n)%p?[3*n^3+5])`
--/
-
-namespace A085162.P2754205412647883998
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  3 * n ^ 3 + 5
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A125976 (Int.tmod (A125985 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).Prime) n) : ℤ)).toNat
-
-end
-
-end A085162.P2754205412647883998
 
 /-!
 # A085163: Permutation of natural numbers induced by the Catalan bijection gma085163 acting on symbolless S-expressions encoded by A014486/A063171.

@@ -6019,36 +6019,6 @@ end
 
 end A271772.P275938272638572760
 
-/-! ## A271772.P9797162403211882926
-
-`A271885(n%A056109(n))+a(n-1)` with `a(0)=1`
--/
-
-namespace A271772.P9797162403211882926
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A271885 (Int.tmod (n : ℤ) (A056109 n)).toNat + a (n - 1)
-
-end
-
-end A271772.P9797162403211882926
-
-/-! ## A271772.P897905475164857022
-
-`a(n-1)+A271885(n)%A006221(n+1)` with `a(0)=1`
--/
-
-namespace A271772.P897905475164857022
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A271885 n) (A006221 (n + 1))
-
-end
-
-end A271772.P897905475164857022
-
 /-! ## A271772.P13758483206602814051
 
 `∑[A016754(n)-A272330(n)]+1`

@@ -90,6 +90,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -98,6 +99,7 @@ import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
+import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
@@ -2111,33 +2113,6 @@ namespace A152619
 /-- `lcm(n+1, (n+1)²+n)-1` -/
 def P1505582667652686096.Spec : Prop :=
   ∀ n, P1505582667652686096.a n = A152619 n
-
-end A152619
-
-/-! ## A152619.P9353442092794724087
-
-`n%(n+1)/(1/(n+2))²`
--/
-
-namespace A152619.P9353442092794724087
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ((n % (n + 1) : ℕ) : ℚ) / (1 / (n + 2 : ℚ)) ^ 2
-
-end
-
-end A152619.P9353442092794724087
-
-namespace A152619
-
-/-- `n%(n+1)/(1/(n+2))²` -/
-def P9353442092794724087.Spec : Prop :=
-  ∀ n, P9353442092794724087.a n = (A152619 n : ℚ)
-
-/-- Found by the tactic `unfold_simp`. -/
-theorem P9353442092794724087.correct : P9353442092794724087.Spec := by
-  sequence_tactic Tactics.unfold_simp [A152619] [A152619.P9353442092794724087.a, A152619.P2662992481695215872.a] []
 
 end A152619
 
@@ -9001,21 +8976,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A152685.P2763121853182595108
-
-/-! ## A152685.P329245500015031681
-
-`ceil(A059344(n)%A103405(n+1)/2)`
--/
-
-namespace A152685.P329245500015031681
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈(Int.tmod (A059344 n) (A103405 (n + 1)) : ℚ) / 2⌉
-
-end
-
-end A152685.P329245500015031681
 
 /-!
 # A152686: Partial products of the partial products of the nonzero Fibonacci numbers.

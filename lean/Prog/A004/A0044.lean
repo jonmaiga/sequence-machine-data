@@ -8,7 +8,6 @@ import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C007
-import Seq.B000.C008
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
@@ -79,7 +78,6 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C010
 import Seq.Opaque.C011
-import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -2509,29 +2507,6 @@ def P11810127236053750403.Spec : Prop :=
 theorem P11810127236053750403.correct : P11810127236053750403.Spec := by
   intro n
   simp only [A004430]
-
-end A004430
-
-/-! ## A004430.P1903606449596609636
-
-`ceil((A111707(n)%A331767(n+1))^(1/A040000(n)))`
--/
-
-namespace A004430.P1903606449596609636
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈(Int.tmod (A111707 n) (A331767 (n + 1)) : ℝ) ^ (1 / (A040000 n : ℚ) : ℝ)⌉
-
-end
-
-end A004430.P1903606449596609636
-
-namespace A004430
-
-/-- `ceil((A111707(n)%A331767(n+1))^(1/A040000(n)))` -/
-def P1903606449596609636.Spec : Prop :=
-  ∀ n, P1903606449596609636.a n = A004430 n
 
 end A004430
 
@@ -22374,24 +22349,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A004490.P10459011095039607925
-
-/-! ## A004490.P10235569707173734096
-
-`∏[A073751(A008619(2*n))%A017113(n)]`
--/
-
-namespace A004490.P10235569707173734096
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A073751 (A008619 (2 * n)).toNat) (A017113 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∏ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A004490.P10235569707173734096
 
 /-!
 # A004492: Tersum n + 3.

@@ -109,7 +109,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import Tactics.Generated.floor_residues
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -1477,21 +1476,6 @@ end
 
 end A291720.P13153020556036873138
 
-/-! ## A291720.P3212353981358571313
-
-`A316108(A070939(n)%A128158(n+5))`
--/
-
-namespace A291720.P3212353981358571313
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A316108 (Int.tmod (A070939 n) (A128158 (n + 5))).toNat
-
-end
-
-end A291720.P3212353981358571313
-
 /-!
 # A291721: Expansion of Product_{k>=1} ((1 + x^(k^3))/(1 - x^(k^3)))^(k^3).
 
@@ -2409,29 +2393,6 @@ def P7638861756698426982.Spec : Prop :=
 
 end A291730
 
-/-! ## A291730.P1689666337635445380
-
-`A291731(n)+A291731(n)%A291382(n)`
--/
-
-namespace A291730.P1689666337635445380
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A291731 n + Int.tmod (A291731 n) (A291382 n)
-
-end
-
-end A291730.P1689666337635445380
-
-namespace A291730
-
-/-- `A291731(n)+A291731(n)%A291382(n)` -/
-def P1689666337635445380.Spec : Prop :=
-  ∀ n, P1689666337635445380.a n = A291730 n
-
-end A291730
-
 /-!
 # A291731: a(n) = (1/2)*A291730(n).
 
@@ -2670,26 +2631,26 @@ def P857897582170128998.Spec : Prop :=
 
 end A291732
 
-/-! ## A291732.P7318008587305314150
+/-! ## A291732.P13576107537492682090
 
-`A008586(or(C(2, n)%2, A291733(n)))`
+`A008586(or(C(2, n), A291733(n)))`
 -/
 
-namespace A291732.P7318008587305314150
+namespace A291732.P13576107537492682090
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008586 (Int.lor ((Nat.choose 2 n % 2 : ℕ) : ℤ) (A291733 n)).toNat
+  A008586 (Int.lor (Nat.choose 2 n : ℤ) (A291733 n)).toNat
 
 end
 
-end A291732.P7318008587305314150
+end A291732.P13576107537492682090
 
 namespace A291732
 
-/-- `A008586(or(C(2, n)%2, A291733(n)))` -/
-def P7318008587305314150.Spec : Prop :=
-  ∀ n, P7318008587305314150.a n = A291732 n
+/-- `A008586(or(C(2, n), A291733(n)))` -/
+def P13576107537492682090.Spec : Prop :=
+  ∀ n, P13576107537492682090.a n = A291732 n
 
 end A291732
 
@@ -5356,36 +5317,6 @@ end A291760.P16175570452181936203
 
 The programs for A291761, there is no canonical definition to state claims against.
 -/
-
-/-! ## A291761.P15848292906720320739
-
-`A305891(A089247(n+1)%A319323(n+1))`
--/
-
-namespace A291761.P15848292906720320739
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A305891 (Int.tmod (A089247 (n + 1)) (A319323 (n + 1))).toNat
-
-end
-
-end A291761.P15848292906720320739
-
-/-! ## A291761.P11031105790973130458
-
-`A373250(A097272(n+1)%A279102(3*n+2))`
--/
-
-namespace A291761.P11031105790973130458
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A373250 (Int.tmod (A097272 (n + 1)) (A279102 (3 * n + 2))).toNat
-
-end
-
-end A291761.P11031105790973130458
 
 /-! ## A291761.P9295721835830563775
 
@@ -8512,21 +8443,6 @@ end A291784
 The programs for A291785, there is no canonical definition to state claims against.
 -/
 
-/-! ## A291785.P12882288671816825809
-
-`A000015(A306369(n+1))%A102454(3*n+5)`
--/
-
-namespace A291785.P12882288671816825809
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A000015 (A306369 (n + 1)).toNat) (A102454 (3 * n + 5))
-
-end
-
-end A291785.P12882288671816825809
-
 /-! ## A291785.P10846175376701120991
 
 `A000015(A291786(A000961(n+9))+A291784(n+1))`
@@ -8542,21 +8458,6 @@ end
 
 end A291785.P10846175376701120991
 
-/-! ## A291785.P10993368564962661398
-
-`A291934(A291784(n+1))%A290447(A291787(n))`
--/
-
-namespace A291785.P10993368564962661398
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A291934 (A291784 (n + 1)).toNat) (A290447 (A291787 n).toNat)
-
-end
-
-end A291785.P10993368564962661398
-
 /-! ## A291785.P14394785473946478646
 
 `A291934(A000005(2^n))`
@@ -8571,21 +8472,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A291785.P14394785473946478646
-
-/-! ## A291785.P15329757897414173047
-
-`A291934(n+1)%A128344(n+1)`
--/
-
-namespace A291785.P15329757897414173047
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A291934 (n + 1)) (A128344 (n + 1))
-
-end
-
-end A291785.P15329757897414173047
 
 /-!
 # A291786: a(n) = number of iterations of k -> (psi(k)+phi(k))/2 (A291784) needed to reach a prime or a power of a prime or 1, or -1 if that doesn't happen.
@@ -9500,40 +9386,4 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A291796.P3116164639196387669
-
-/-!
-# A291799: Take n-th word over {1,2} listed in A291797 and apply the Post tag system described in A284116 (but adapted to the alphabet {1,2}); a(n) = period of orbit of that word, or 0 if the orbit ends at the empty word.
-
-The programs for A291799, there is no canonical definition to state claims against.
--/
-
-/-! ## A291799.P5292136174790186256
-
-`A057354(A291800(n+1))%A290441(n+1)`
--/
-
-namespace A291799.P5292136174790186256
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A057354 (A291800 (n + 1)).toNat) (A290441 (n + 1))
-
-end
-
-end A291799.P5292136174790186256
-
-/-! ## A291799.P3772929999204947386
-
-`A057354(A291800(n+1)%A290439(n+2))`
--/
-
-namespace A291799.P3772929999204947386
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A057354 (Int.tmod (A291800 (n + 1)) (A290439 (n + 2))).toNat
-
-end
-
-end A291799.P3772929999204947386
 

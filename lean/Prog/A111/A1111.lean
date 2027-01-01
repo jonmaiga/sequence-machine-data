@@ -217,7 +217,7 @@ end A111101.P12520329844076393386
 /-!
 # A111102: Cumulative sum of squares of Kolakoski sequence (A000002).
 
-The programs for A111102, the canonical program `A111102.P6713048132463305834` is in `Seq.B002.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A111102 has offset 1).
+The programs for A111102, the canonical program `A111102.P6713048132463305834` is in `Seq.B002.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A111102 has offset 1).
 
 The definition of A111102 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -226,7 +226,7 @@ The definition of A111102 is `conjectured`: the Lean definition is a formula tha
 
 `∑[A000002(1+n)²]`
 
-The canonical program, it is in `Seq.B002.C002`.
+The canonical program, it is in `Seq.B002.C003`.
 -/
 
 namespace A111102
@@ -1634,36 +1634,6 @@ namespace A111113
 /-- `Δ[char[∑[2^n]+2]]` -/
 def P2001449976741776674.Spec : Prop :=
   ∀ n, P2001449976741776674.a n = A111113 n
-
-end A111113
-
-/-! ## A111113.P8427249135900038007
-
-`Δ[char[1+2^(n+1)]]%12`
--/
-
-namespace A111113.P8427249135900038007
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1 + 2 ^ (n + 1)
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  if ∃ j, f2 j = n then 1 else 0
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ((f1 (n + 1) : ℤ) - (f1 n : ℤ)) 12
-
-end
-
-end A111113.P8427249135900038007
-
-namespace A111113
-
-/-- `Δ[char[1+2^(n+1)]]%12` -/
-def P8427249135900038007.Spec : Prop :=
-  ∀ n, P8427249135900038007.a n = A111113 n
 
 end A111113
 
@@ -3258,36 +3228,6 @@ namespace A111132
 /-- `A267809(2*(1+n))` -/
 def P11494545275372600908.Spec : Prop :=
   ∀ n, P11494545275372600908.a n = A111132 n
-
-end A111132
-
-/-! ## A111132.P136597784338608813
-
-`∑[A003893(1+2*n)%10]`
--/
-
-namespace A111132.P136597784338608813
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A003893 (1 + 2 * n)) 10
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A111132.P136597784338608813
-
-namespace A111132
-
-/-- `∑[A003893(1+2*n)%10]` -/
-def P136597784338608813.Spec : Prop :=
-  ∀ n, P136597784338608813.a n = A111132 n
-
-/-- Found by the tactic `unfold_grind_references`. -/
-theorem P136597784338608813.correct : P136597784338608813.Spec := by
-  sequence_tactic Tactics.unfold_grind_references [A111132] [A111132.P136597784338608813.f1, A111132.P136597784338608813.a, A111132.P3156700422900394139.f2, A111132.P3156700422900394139.f1, A111132.P3156700422900394139.a] [A003893, A003893.P16417815883843293476.a, A000045, A000045.P1633355882836688186.a]
 
 end A111132
 
@@ -8457,21 +8397,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A111167.P6223353900595015228
-
-/-! ## A111167.P381997900924784590
-
-`A043675(n+5)+A043663(n+5)%A337856(n+3)`
--/
-
-namespace A111167.P381997900924784590
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A043675 (n + 5) + Int.tmod (A043663 (n + 5)) (A337856 (n + 3))
-
-end
-
-end A111167.P381997900924784590
 
 /-!
 # A111168: Semiprimes n such that 2*n - 1 is also a semiprime.

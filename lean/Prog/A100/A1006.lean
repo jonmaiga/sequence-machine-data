@@ -112,7 +112,6 @@ import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
-import Tactics.Generated.unfold_norm_num
 import Tactics.Generated.unfold_ring
 import Tactics.generating_function
 import Tactics.recursion_induction
@@ -466,33 +465,6 @@ def P13506293793692207722.Spec : Prop :=
 /-- Found by the tactic `keepers_merged`. -/
 theorem P13506293793692207722.correct : P13506293793692207722.Spec := by
   sequence_tactic Tactics.keepers_merged [A100606] [A100606.P13506293793692207722.f1, A100606.P13506293793692207722.a, A100606.P3720319704037152132.a] []
-
-end A100606
-
-/-! ## A100606.P10449795432720290434
-
-`((n+1)*n²+1)*n%(n+1)`
--/
-
-namespace A100606.P10449795432720290434
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ((n + 1) * n ^ 2 + 1) * (n % (n + 1))
-
-end
-
-end A100606.P10449795432720290434
-
-namespace A100606
-
-/-- `((n+1)*n²+1)*n%(n+1)` -/
-def P10449795432720290434.Spec : Prop :=
-  ∀ n, (P10449795432720290434.a n : ℤ) = A100606 n
-
-/-- Found by the tactic `unfold_norm_num`. -/
-theorem P10449795432720290434.correct : P10449795432720290434.Spec := by
-  sequence_tactic Tactics.unfold_norm_num [A100606] [A100606.P10449795432720290434.a, A100606.P3720319704037152132.a] []
 
 end A100606
 
@@ -8592,39 +8564,6 @@ end A100683
 The programs for A100684, there is no canonical definition to state claims against.
 -/
 
-/-! ## A100684.P6124818088010125018
-
-`A118246(2*n+1)%A118213(n+1)`
--/
-
-namespace A100684.P6124818088010125018
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A118246 (2 * n + 1)) (A118213 (n + 1))
-
-end
-
-end A100684.P6124818088010125018
-
-/-! ## A100684.P17814954080741460999
-
-`A118246(A005408(n))%p?[A015745(n)]`
--/
-
-namespace A100684.P17814954080741460999
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A015745 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A118246 (A005408 n).toNat) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
-
-end
-
-end A100684.P17814954080741460999
-
 /-! ## A100684.P1572386121090803474
 
 `A118246(A005408(n))*A247073(∑[n+1])`
@@ -9085,7 +9024,7 @@ end A100689
 /-!
 # A100690: a(n) = p * 5^p - 1 where p=prime(n).
 
-The programs for A100690, the canonical program `A100690.P16361137644823079850` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A100690 has offset 1).
+The programs for A100690, the canonical program `A100690.P16361137644823079850` is in `Seq.B001.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A100690 has offset 1).
 
 The definition of A100690 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -9094,7 +9033,7 @@ The definition of A100690 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A064751(A000040(n+1))`
 
-The canonical program, it is in `Seq.B001.C005`.
+The canonical program, it is in `Seq.B001.C004`.
 -/
 
 namespace A100690

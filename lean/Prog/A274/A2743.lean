@@ -104,7 +104,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.floor_residues
 import Tactics.Generated.floor_residues_references
@@ -3483,24 +3482,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A274332.P5587251626285221775
-
-/-! ## A274332.P2883188179672481733
-
-`floor(p?[2*n+1]/2)%35`
--/
-
-namespace A274332.P2883188179672481733
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 * n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊(f1 (SequenceMachineLib.nth (fun j => (f1 j).Prime) n) : ℚ) / 2⌋ 35
-
-end
-
-end A274332.P2883188179672481733
 
 /-! ## A274332.P13853935650224318843
 
@@ -7741,33 +7722,6 @@ namespace A274399
 /-- `∑[runs[ceil(3*n/π)]]-1` -/
 def P6196261781985249173.Spec : Prop :=
   ∀ n, P6196261781985249173.a n = A274399 n
-
-end A274399
-
-/-! ## A274399.P927358578781865273
-
-`comp[floor((n+1)/(1-3/π))]%floor((n+1)/(1-3/π))`
--/
-
-namespace A274399.P927358578781865273
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n + 1 : ℝ) / (1 - 3 / Real.pi)⌋
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n : ℤ) ⌊(n + 1 : ℝ) / (1 - 3 / Real.pi)⌋
-
-end
-
-end A274399.P927358578781865273
-
-namespace A274399
-
-/-- `comp[floor((n+1)/(1-3/π))]%floor((n+1)/(1-3/π))` -/
-def P927358578781865273.Spec : Prop :=
-  ∀ n, P927358578781865273.a n = A274399 n
 
 end A274399
 

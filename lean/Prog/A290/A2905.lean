@@ -10,7 +10,6 @@ import Seq.B000.C008
 import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
-import Seq.B000.C013
 import Seq.B000.C015
 import Seq.B000.C017
 import Seq.B000.C019
@@ -86,7 +85,6 @@ import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
-import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
@@ -3760,21 +3758,6 @@ end A290536.P5348388365048954262
 The programs for A290537, there is no canonical definition to state claims against.
 -/
 
-/-! ## A290537.P1502679400312228787
-
-`A335881(A163511(2*n)%A336132(2*(n+2)))`
--/
-
-namespace A290537.P1502679400312228787
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A335881 (Int.tmod (A163511 (2 * n)) (A336132 (2 * (n + 2)))).toNat
-
-end
-
-end A290537.P1502679400312228787
-
 /-! ## A290537.P4596592309374620100
 
 `A257994(A329887(n))`
@@ -3825,36 +3808,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A290538.P10931269518641653713
-
-/-! ## A290538.P15105964046280872464
-
-`A290536(n+1)²+(A335884(A163511(n))%A141045(n))²`
--/
-
-namespace A290538.P15105964046280872464
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A290536 (n + 1) ^ 2 + Int.tmod (A335884 (A163511 n).toNat) (A141045 n) ^ 2
-
-end
-
-end A290538.P15105964046280872464
-
-/-! ## A290538.P17011828611038570996
-
-`A290536(n+1)²+(A335884(A332817(n))%A141045(n))²`
--/
-
-namespace A290538.P17011828611038570996
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A290536 (n + 1) ^ 2 + Int.tmod (A335884 (A332817 n).toNat) (A141045 n) ^ 2
-
-end
-
-end A290538.P17011828611038570996
 
 /-! ## A290538.P11604859125538123028
 
@@ -4024,21 +3977,6 @@ end
 
 end A290544.P11292099238926600167
 
-/-! ## A290544.P13079081000614954732
-
-`A265526(A290546(n)%A197952(n+1))`
--/
-
-namespace A290544.P13079081000614954732
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A265526 (Int.tmod (A290546 n) (A197952 (n + 1))).toNat
-
-end
-
-end A290544.P13079081000614954732
-
 /-!
 # A290545: Binary representation of the diagonal from the origin to the corner of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 838", based on the 5-celled von Neumann neighborhood.
 
@@ -4146,21 +4084,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A290546.P1079722024297269811
-
-/-! ## A290546.P4344475955036514163
-
-`A147147(A070939(n)%A197952(n+1))`
--/
-
-namespace A290546.P4344475955036514163
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A147147 (Int.tmod (A070939 n) (A197952 (n + 1))).toNat
-
-end
-
-end A290546.P4344475955036514163
 
 /-! ## A290546.P2103359174388090378
 

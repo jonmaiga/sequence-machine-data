@@ -93,7 +93,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import Tactics.Generated.keepers_merged_references
 import Tactics.unfold_references
 
@@ -5021,21 +5020,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A300983.P14053373882364401010
-
-/-! ## A300983.P2887593800471819741
-
-`round(sqrt(A389899(n)%A080558(n)))`
--/
-
-namespace A300983.P2887593800471819741
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway (Real.sqrt (Int.tmod (A389899 n) (A080558 n) : ℝ))
-
-end
-
-end A300983.P2887593800471819741
 
 /-!
 # A300985: Number of isomorphism classes of n-elementary gammoids of rank 3.

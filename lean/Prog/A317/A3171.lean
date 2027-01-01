@@ -360,21 +360,6 @@ end
 
 end A317101.P9990353208700453895
 
-/-! ## A317101.P1032053049088937814
-
-`A393924(n+1)%A002189(n)`
--/
-
-namespace A317101.P1032053049088937814
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A393924 (n + 1)) (A002189 n)
-
-end
-
-end A317101.P1032053049088937814
-
 /-!
 # A317102: Powerful numbers whose distinct prime multiplicities are pairwise indivisible.
 
@@ -4815,21 +4800,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A317176.P6616463674309270735
-
-/-! ## A317176.P6642851885012497604
-
-`A085169(A318812(n+1)%A161190(n+1))`
--/
-
-namespace A317176.P6642851885012497604
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A085169 (Int.tmod (A318812 (n + 1)) (A161190 (n + 1))).toNat
-
-end
-
-end A317176.P6642851885012497604
 
 /-!
 # A317177: Number of distinct circular critical exponents possible, over all binary strings of length n.

@@ -80,6 +80,7 @@ import Seq.Opaque.C017
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
@@ -5112,29 +5113,6 @@ def P7146857887289405595.Spec : Prop :=
 
 end A211534
 
-/-! ## A211534.P15862768582069991894
-
-`C(ceil((n-2)/3), 2)%A006094(n+1)`
--/
-
-namespace A211534.P15862768582069991894
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Nat.choose ⌈((n : ℤ) - 2 : ℚ) / 3⌉.toNat 2 : ℤ) (A006094 (n + 1))
-
-end
-
-end A211534.P15862768582069991894
-
-namespace A211534
-
-/-- `C(ceil((n-2)/3), 2)%A006094(n+1)` -/
-def P15862768582069991894.Spec : Prop :=
-  ∀ n, P15862768582069991894.a n = A211534 n
-
-end A211534
-
 /-! ## A211534.P6411622276855345619
 
 `A152947(A008620(n))-1`
@@ -9743,29 +9721,6 @@ namespace A211547
 /-- `floor(xor(1, 2*n)/6)^2` -/
 def P13271638537969891278.Spec : Prop :=
   ∀ n, P13271638537969891278.a n = A211547 n
-
-end A211547
-
-/-! ## A211547.P4821833834374545093
-
-`(floor(n/3)%(n+2))^2`
--/
-
-namespace A211547.P4821833834374545093
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊(n : ℚ) / 3⌋ (n + 2 : ℤ) ^ 2
-
-end
-
-end A211547.P4821833834374545093
-
-namespace A211547
-
-/-- `(floor(n/3)%(n+2))^2` -/
-def P4821833834374545093.Spec : Prop :=
-  ∀ n, P4821833834374545093.a n = A211547 n
 
 end A211547
 

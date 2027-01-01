@@ -35,7 +35,7 @@ import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
-import Seq.B000.C038
+import Seq.B000.C039
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
@@ -627,42 +627,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A268609.P7115233989129035333
-
-/-!
-# A268610: Indices of records in A004290.
-
-The programs for A268610, there is no canonical definition to state claims against.
--/
-
-/-! ## A268610.P18429696710022472335
-
-`A280342(A280341(n)%A373106(n+2))`
--/
-
-namespace A268610.P18429696710022472335
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A280342 (Int.tmod (A280341 n) (A373106 (n + 2))).toNat
-
-end
-
-end A268610.P18429696710022472335
-
-/-! ## A268610.P8147948196895312781
-
-`A280342(A280341(n))%A280341(3*(n+1))`
--/
-
-namespace A268610.P8147948196895312781
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A280342 (A280341 n).toNat) (A280341 (3 * (n + 1)))
-
-end
-
-end A268610.P8147948196895312781
 
 /-!
 # A268611: a(n) = A256417(n) - n.
@@ -10942,24 +10906,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A268686.P32703759633369757
-
-/-! ## A268686.P1921981974922698772
-
-`Δ[A125505(n-log2(1/2))%A000032(n)]`
--/
-
-namespace A268686.P1921981974922698772
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A125505 (SequenceMachineLib.roundAway ((n : ℝ) - Real.logb 2 ((1 : ℚ) / 2 : ℝ))).toNat) (A000032 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A268686.P1921981974922698772
 
 /-!
 # A268687: a(n) = MAX(g_k(n)) where g_k(n) is the function defined in A266202.

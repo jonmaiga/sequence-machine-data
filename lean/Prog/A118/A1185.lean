@@ -49,6 +49,7 @@ import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C003
 import Seq.B002.C004
+import Seq.B002.C005
 import Seq.B002.C007
 import Seq.B002.C008
 import Seq.B003.C000
@@ -3450,29 +3451,6 @@ def P12486528475996808580.Spec : Prop :=
 
 end A118541
 
-/-! ## A118541.P2210452602490735864
-
-`abs(A187844(A049201(n))%A000051(n))`
--/
-
-namespace A118541.P2210452602490735864
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |Int.tmod (A187844 (A049201 n).toNat) (A000051 n)|
-
-end
-
-end A118541.P2210452602490735864
-
-namespace A118541
-
-/-- `abs(A187844(A049201(n))%A000051(n))` -/
-def P2210452602490735864.Spec : Prop :=
-  ∀ n, P2210452602490735864.a n = A118541 n
-
-end A118541
-
 /-!
 # A118542: Number of nonisomorphic groupoids with <= n elements.
 
@@ -5370,21 +5348,6 @@ end
 
 end A118566.P13270026179132760895
 
-/-! ## A118566.P15897326043844068079
-
-`A031900(A064364(n+3)%A162525(n+2))`
--/
-
-namespace A118566.P15897326043844068079
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A031900 (Int.tmod (A064364 (n + 3)) (A162525 (n + 2))).toNat
-
-end
-
-end A118566.P15897326043844068079
-
 /-!
 # A118567: Lucky numbers with only odd digits.
 
@@ -5696,36 +5659,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A118570.P12795959915776247307
-
-/-! ## A118570.P15708006324926088572
-
-`A000959(A007951(n+1)%A179107(n+3))`
--/
-
-namespace A118570.P15708006324926088572
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000959 (Int.tmod (A007951 (n + 1)) (A179107 (n + 3))).toNat
-
-end
-
-end A118570.P15708006324926088572
-
-/-! ## A118570.P3664842032580064112
-
-`A000959(A007951(n+1))%A000040(A138900(n+1))`
--/
-
-namespace A118570.P3664842032580064112
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A000959 (A007951 (n + 1)).toNat) (A000040 (A138900 (n + 1)).toNat)
-
-end
-
-end A118570.P3664842032580064112
 
 /-!
 # A118571: Sophie Germain primes whose sum of digits is a prime.

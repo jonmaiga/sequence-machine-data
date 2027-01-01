@@ -82,7 +82,6 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C015
@@ -5468,29 +5467,6 @@ namespace A295560
 /-- `a(n-1)+A295559(A000007(n)+n)` -/
 def P18407187049337792385.Spec : Prop :=
   ∀ n, P18407187049337792385.a n = A295560 n
-
-end A295560
-
-/-! ## A295560.P6123403549457694668
-
-`a(n-1)+A295559(n)%A000124(n)` with `a(0)=0`
--/
-
-namespace A295560.P6123403549457694668
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
-  a (n - 1) + Int.tmod (A295559 n) (A000124 n)
-
-end
-
-end A295560.P6123403549457694668
-
-namespace A295560
-
-/-- `a(n-1)+A295559(n)%A000124(n)` -/
-def P6123403549457694668.Spec : Prop :=
-  ∀ n, P6123403549457694668.a n = A295560 n
 
 end A295560
 

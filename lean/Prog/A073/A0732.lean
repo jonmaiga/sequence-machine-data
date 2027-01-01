@@ -93,11 +93,13 @@ import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
+import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
+import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C019
 import Seq.Opaque.C020
@@ -178,21 +180,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A073200.P8963801090572849535
-
-/-! ## A073200.P9945273387066827395
-
-`A069767(A122202(n)%A006074(n+1))`
--/
-
-namespace A073200.P9945273387066827395
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A069767 (Int.tmod (A122202 n) (A006074 (n + 1))).toNat
-
-end
-
-end A073200.P9945273387066827395
 
 /-!
 # A073202: Array of fix-count sequences for the table A073200.
@@ -5922,21 +5909,6 @@ end A073252.P17472567318129106102
 
 The programs for A073253, there is no canonical definition to state claims against.
 -/
-
-/-! ## A073253.P14078030802428703712
-
-`A000196(A125226(n+1)%A125249(n+1))`
--/
-
-namespace A073253.P14078030802428703712
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000196 (Int.tmod (A125226 (n + 1)) (A125249 (n + 1))).toNat
-
-end
-
-end A073253.P14078030802428703712
 
 /-! ## A073253.P6980039837291726253
 
@@ -12315,21 +12287,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A073284.P7391638113828446322
-
-/-! ## A073284.P1580727694784659770
-
-`A131163(A082347(n)%A118142(n+2))`
--/
-
-namespace A073284.P1580727694784659770
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A131163 (Int.tmod (A082347 n) (A118142 (n + 2))).toNat
-
-end
-
-end A073284.P1580727694784659770
 
 /-! ## A073284.P8413427505658419855
 

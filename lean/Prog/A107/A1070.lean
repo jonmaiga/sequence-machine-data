@@ -86,7 +86,6 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
-import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
@@ -798,21 +797,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A107005.P17044596877358538636
-
-/-! ## A107005.P6367347680893601206
-
-`A107006(A000961(n+1)%A361005(n+2))`
--/
-
-namespace A107005.P6367347680893601206
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A107006 (Int.tmod (A000961 (n + 1)) (A361005 (n + 2))).toNat
-
-end
-
-end A107005.P6367347680893601206
 
 /-! ## A107005.P3576131783154150220
 
@@ -3092,21 +3076,6 @@ end A107011.P2954773478125228774
 
 The programs for A107012, there is no canonical definition to state claims against.
 -/
-
-/-! ## A107012.P662005027421105745
-
-`A107013(A254329(n+1)%A254329(n+5))`
--/
-
-namespace A107012.P662005027421105745
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A107013 (Int.tmod (A254329 (n + 1)) (A254329 (n + 5))).toNat
-
-end
-
-end A107012.P662005027421105745
 
 /-! ## A107012.P5886035958453349947
 

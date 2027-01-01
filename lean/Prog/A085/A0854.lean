@@ -16182,68 +16182,26 @@ end
 
 end A085493.P3090855571797286429
 
-/-! ## A085493.P6438775148913348251
+/-! ## A085493.P11497011732094990929
 
-`∑[abs(Δ[A125225(n+1)])]`
+`∑[Δ[A125225(n+1)]]`
 -/
 
-namespace A085493.P6438775148913348251
+namespace A085493.P11497011732094990929
 noncomputable section
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A125225 (n + 1)
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |f2 (n + 1) - f2 n|
+  f2 (n + 1) - f2 n
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   ∑ j ∈ Finset.range (n + 1), f1 j
 
 end
 
-end A085493.P6438775148913348251
-
-/-! ## A085493.P17532144083160710743
-
-`∑[A000027(Δ[A125225(n+1)])]`
--/
-
-namespace A085493.P17532144083160710743
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A125225 (n + 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000027 (f2 (n + 1) - f2 n).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A085493.P17532144083160710743
-
-/-! ## A085493.P12295121965406854984
-
-`∑[Δ[A125225(n+1)]%A000040(n+1)]`
--/
-
-namespace A085493.P12295121965406854984
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A125225 (n + 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) (A000040 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A085493.P12295121965406854984
+end A085493.P11497011732094990929
 
 /-!
 # A085494: Numbers k having exactly one partition into distinct divisors of k+1.

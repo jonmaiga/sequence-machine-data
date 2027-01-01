@@ -91,7 +91,6 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
-import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -2121,23 +2120,23 @@ end
 
 end A360535.P3604706003131172392
 
-/-! ## A360535.P13940835065786283142
+/-! ## A360535.P8926339524016671617
 
-`∑[(-1)^(A059009(or(2*n+1, n+1))%2)]`
+`∑[(-1)^A059009(or(2*n+1, n+1))]`
 -/
 
-namespace A360535.P13940835065786283142
+namespace A360535.P8926339524016671617
 noncomputable section
 
 def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (-1 : ℚ) ^ (Int.tmod (A059009 (Nat.lor (2 * n + 1) (n + 1))) 2 : ℤ)
+  (-1 : ℚ) ^ (A059009 (Nat.lor (2 * n + 1) (n + 1)) : ℤ)
 
 def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
   ∑ j ∈ Finset.range (n + 1), f1 j
 
 end
 
-end A360535.P13940835065786283142
+end A360535.P8926339524016671617
 
 /-! ## A360535.P12479343580724930829
 
@@ -5871,40 +5870,6 @@ end A360564.P3526467465849768138
 
 The programs for A360565, there is no canonical definition to state claims against.
 -/
-
-/-! ## A360565.P16163056112749834682
-
-`A182973(A138302(n+1)%A054260(n+1))`
--/
-
-namespace A360565.P16163056112749834682
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A182973 (Int.tmod (A138302 (n + 1)) (A054260 (n + 1))).toNat
-
-end
-
-end A360565.P16163056112749834682
-
-/-! ## A360565.P13407585110629671772
-
-`A182973(comp[A229729(n)]%A067191(n+1))`
--/
-
-namespace A360565.P13407585110629671772
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A229729 n
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A182973 (Int.tmod (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n : ℤ) (A067191 (n + 1))).toNat
-
-end
-
-end A360565.P13407585110629671772
 
 /-! ## A360565.P7905486374007161562
 

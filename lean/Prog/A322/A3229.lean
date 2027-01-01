@@ -73,6 +73,7 @@ import Seq.B003.C004
 import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C001
+import Seq.B004.C002
 import Seq.B004.C003
 import Seq.B004.C004
 import Seq.B005.C000
@@ -99,7 +100,6 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
-import Seq.Opaque.C013
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -1105,36 +1105,6 @@ end
 
 end A322912.P14553798768796156134
 
-/-! ## A322912.P5682428639040133726
-
-`A322968(n%A006093(n+1))+a(n-1)` with `a(0)=1`
--/
-
-namespace A322912.P5682428639040133726
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A322968 (Int.tmod (n : ℤ) (A006093 (n + 1))).toNat + a (n - 1)
-
-end
-
-end A322912.P5682428639040133726
-
-/-! ## A322912.P7114695772618781473
-
-`A322968(n)+a(n-1)%A303438(n)` with `a(0)=1`
--/
-
-namespace A322912.P7114695772618781473
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A322968 n + Int.tmod (a (n - 1)) (A303438 n)
-
-end
-
-end A322912.P7114695772618781473
-
 /-! ## A322912.P3752354899479694962
 
 `A322968(A000196(n²))+a(n-1)` with `a(0)=1`
@@ -1149,21 +1119,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A322912.P3752354899479694962
-
-/-! ## A322912.P917987426590703976
-
-`a(n-1)+A322968(n)%A125767(n+1)` with `a(0)=1`
--/
-
-namespace A322912.P917987426590703976
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A322968 n) (A125767 (n + 1))
-
-end
-
-end A322912.P917987426590703976
 
 /-!
 # A322913: Inverse Moebius transform of the sequence (n*A032173(n+2): n >= 1).

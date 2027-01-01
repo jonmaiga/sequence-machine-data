@@ -5508,21 +5508,6 @@ end
 
 end A387271.P10889093733704812922
 
-/-! ## A387271.P10507182592330170803
-
-`A039001(n+2)%A065118(n)`
--/
-
-namespace A387271.P10507182592330170803
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A039001 (n + 2)) (A065118 n)
-
-end
-
-end A387271.P10507182592330170803
-
 /-!
 # A387272: a(n) = Sum_{k=0..n} 2^(n-k) * binomial(n+2,k+2) * binomial(2*k+4,k+4).
 

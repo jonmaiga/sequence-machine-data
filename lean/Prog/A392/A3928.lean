@@ -36,6 +36,7 @@ import Seq.B000.C041
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C050
+import Seq.B000.C051
 import Seq.B000.C052
 import Seq.B000.C053
 import Seq.B001.C000
@@ -55,7 +56,6 @@ import Seq.B002.C002
 import Seq.B002.C004
 import Seq.B002.C008
 import Seq.B003.C000
-import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C004
@@ -96,7 +96,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers_references
@@ -871,45 +870,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A392816.P8512849323713927525
-
-/-! ## A392816.P4542208059211911427
-
-`∑[A011972(n)%A400883(n+1)]`
--/
-
-namespace A392816.P4542208059211911427
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A011972 n) (A400883 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A392816.P4542208059211911427
-
-/-! ## A392816.P3220412534991035138
-
-`∑[record[A106436(n)%A140525(2*n+5)]]`
--/
-
-namespace A392816.P3220412534991035138
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A106436 n) (A140525 (2 * n + 5))
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (SequenceMachineLib.nth (fun j => ∀ l < j, f2 l < f2 j) n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A392816.P3220412534991035138
 
 /-!
 # A392817: Square array A(n,k), n>=0, k>=0, read by antidiagonals downwards, where column k is the expansion of e.g.f. 1/(1 - x*(exp(x) - 1)^k).
@@ -2649,42 +2609,6 @@ def P10256045217928817516.Spec : Prop :=
   ∀ n, P10256045217928817516.a n = A392842 (n + 1)
 
 end A392842
-
-/-!
-# A392843: a(n) is the least divisor d of n such that n is the product of distinct elements of 1..d.
-
-The programs for A392843, there is no canonical definition to state claims against.
--/
-
-/-! ## A392843.P16721446481926325032
-
-`A140271(A353897(n+1)%A114612(2*n+1))`
--/
-
-namespace A392843.P16721446481926325032
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A140271 (Int.tmod (A353897 (n + 1)) (A114612 (2 * n + 1))).toNat
-
-end
-
-end A392843.P16721446481926325032
-
-/-! ## A392843.P15185540615939838592
-
-`A140271(A353897(n+1))%A329395(2*n+3)`
--/
-
-namespace A392843.P15185540615939838592
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A140271 (A353897 (n + 1)).toNat) (A329395 (2 * n + 3))
-
-end
-
-end A392843.P15185540615939838592
 
 /-!
 # A392844: Stellated octahemioctahedral numbers.
@@ -5374,21 +5298,6 @@ end
 
 end A392878.P11091897342821017978
 
-/-! ## A392878.P3398138830816591055
-
-`A392877(n+1)%A004733(n)`
--/
-
-namespace A392878.P3398138830816591055
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A392877 (n + 1)) (A004733 n)
-
-end
-
-end A392878.P3398138830816591055
-
 /-! ## A392878.P13278743838419096866
 
 `and(A003261(n+1), A392877(n+1))`
@@ -5569,21 +5478,6 @@ end
 
 end A392878.P4969544116876263528
 
-/-! ## A392878.P9916674750128685036
-
-`A392877(n+1)%A001550(n)`
--/
-
-namespace A392878.P9916674750128685036
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A392877 (n + 1)) (A001550 n)
-
-end
-
-end A392878.P9916674750128685036
-
 /-! ## A392878.P12281677292153069476
 
 `and(A018886(n+1), A392877(n+1))`
@@ -5649,21 +5543,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A392880.P1182466969293213142
-
-/-! ## A392880.P6688353576691584606
-
-`A063962(A085731(n+1)%A358507(n+4))`
--/
-
-namespace A392880.P6688353576691584606
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A063962 (Int.tmod (A085731 (n + 1)) (A358507 (n + 4))).toNat
-
-end
-
-end A392880.P6688353576691584606
 
 /-! ## A392880.P10463694215537439261
 

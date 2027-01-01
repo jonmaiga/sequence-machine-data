@@ -48,7 +48,6 @@ import Seq.B000.C046
 import Seq.B000.C049
 import Seq.B000.C051
 import Seq.B001.C000
-import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
@@ -14218,29 +14217,6 @@ def P13586835824773221139.Spec : Prop :=
 
 end A195172
 
-/-! ## A195172.P6641725546462478943
-
-`ceil(2*n/ϕ²)%(n+1)`
--/
-
-namespace A195172.P6641725546462478943
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌈2 * ((n : ℝ) / Real.goldenRatio ^ 2)⌉ (n + 1 : ℤ)
-
-end
-
-end A195172.P6641725546462478943
-
-namespace A195172
-
-/-- `ceil(2*n/ϕ²)%(n+1)` -/
-def P6641725546462478943.Spec : Prop :=
-  ∀ n, P6641725546462478943.a n = A195172 n
-
-end A195172
-
 /-! ## A195172.P7921637804782074877
 
 `fp[fp[2*n-2*n/ϕ]]`
@@ -17463,21 +17439,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A195199.P9272532631478804070
-
-/-! ## A195199.P4669951346528719796
-
-`(n+1)*A031131(A060395(n)%A136175(3*n+5))`
--/
-
-namespace A195199.P4669951346528719796
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n + 1 : ℤ) * A031131 (Int.tmod (A060395 n) (A136175 (3 * n + 5))).toNat
-
-end
-
-end A195199.P4669951346528719796
 
 /-! ## A195199.P1791419204536126909
 

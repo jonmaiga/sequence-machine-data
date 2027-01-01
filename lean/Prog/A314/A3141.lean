@@ -3989,29 +3989,6 @@ def P11863886749130342898.Spec : Prop :=
 
 end A314116
 
-/-! ## A314116.P3818007238940394813
-
-`A314090(n)+A314161(n)%(A314111(n)%A016791(n))`
--/
-
-namespace A314116.P3818007238940394813
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A314090 n + Int.tmod (A314161 n) (Int.tmod (A314111 n) (A016791 n))
-
-end
-
-end A314116.P3818007238940394813
-
-namespace A314116
-
-/-- `A314090(n)+A314161(n)%(A314111(n)%A016791(n))` -/
-def P3818007238940394813.Spec : Prop :=
-  ∀ n, P3818007238940394813.a n = A314116 n
-
-end A314116
-
 /-! ## A314116.P7556721881020787125
 
 `A310370(n)-(A008574(n)-A315547(n)+n)`
@@ -8279,21 +8256,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A314138.P14681063385348445750
-
-/-! ## A314138.P11560959917390642984
-
-`A312909(n)+n%A293062(n)`
--/
-
-namespace A314138.P11560959917390642984
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A312909 n + Int.tmod (n : ℤ) (A293062 n)
-
-end
-
-end A314138.P11560959917390642984
 
 /-!
 # A314140: Coordination sequence Gal.6.633.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.

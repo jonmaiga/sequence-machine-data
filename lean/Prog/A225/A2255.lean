@@ -1462,27 +1462,6 @@ end
 end A225517.P8352848923448986786
 
 /-!
-# A225519: Primes of the form p + sum of squares of digits of p, where p is prime.
-
-The programs for A225519, there is no canonical definition to state claims against.
--/
-
-/-! ## A225519.P10939267726376419697
-
-`A076503(A081606(n+3)%A220578(n+1))`
--/
-
-namespace A225519.P10939267726376419697
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A076503 (Int.tmod (A081606 (n + 3)) (A220578 (n + 1))).toNat
-
-end
-
-end A225519.P10939267726376419697
-
-/-!
 # A225520: The number of subsets of the set of divisors of n in which elements are pairwise coprime.
 
 The programs for A225520, the canonical program `A225520.P4599500837776378997` is in `Seq.B002.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A225520 has offset 1).
@@ -2127,21 +2106,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A225527.P17779172899204362614
-
-/-! ## A225527.P5403875623249693434
-
-`(A225523(n)%A228210(n+1)+1)/2`
--/
-
-namespace A225527.P5403875623249693434
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Int.tmod (A225523 n) (A228210 (n + 1)) + 1 : ℚ) / 2
-
-end
-
-end A225527.P5403875623249693434
 
 /-! ## A225527.P18412057107922904757
 
@@ -8546,24 +8510,6 @@ end
 
 end A225574.P3449333911179136983
 
-/-! ## A225574.P5228419374989054325
-
-`record[A225561(A002192(n+1))%A102431(n+2)]`
--/
-
-namespace A225574.P5228419374989054325
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A225561 (A002192 (n + 1)).toNat) (A102431 (n + 2))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A225574.P5228419374989054325
-
 /-! ## A225574.P12830191528292703495
 
 `A030058(n+1)-1`
@@ -9940,36 +9886,6 @@ end
 
 end A225589.P10674937460007737380
 
-/-! ## A225589.P7495378847004022356
-
-`A242706(A242704(n+1)%A097486(n))`
--/
-
-namespace A225589.P7495378847004022356
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A242706 (Int.tmod (A242704 (n + 1)) (A097486 n)).toNat
-
-end
-
-end A225589.P7495378847004022356
-
-/-! ## A225589.P15244625151267041715
-
-`A005940(A245603(n+1)%A265653(2*n+5))`
--/
-
-namespace A225589.P15244625151267041715
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005940 (Int.tmod (A245603 (n + 1)) (A265653 (2 * n + 5))).toNat
-
-end
-
-end A225589.P15244625151267041715
-
 /-!
 # A225591: a(n) = B(n+3) - 6*B(n+2) + 8*B(n+1)*B(n+1) - B(n), where the B(i) are Bell numbers (A000110).
 
@@ -10050,35 +9966,6 @@ namespace A225593
 /-- `∑[dr(Δ[round(n/e)])]` -/
 def P17206266160449170683.Spec : Prop :=
   ∀ n, (P17206266160449170683.a n : ℤ) = A225593 (n + 1)
-
-end A225593
-
-/-! ## A225593.P9418206309753536591
-
-`∑[Δ[round(n/e)]%2]`
--/
-
-namespace A225593.P9418206309753536591
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway ((n : ℝ) / Real.exp 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A225593.P9418206309753536591
-
-namespace A225593
-
-/-- `∑[Δ[round(n/e)]%2]` -/
-def P9418206309753536591.Spec : Prop :=
-  ∀ n, P9418206309753536591.a n = A225593 (n + 1)
 
 end A225593
 
@@ -11013,21 +10900,6 @@ end A225597.P682297980149346236
 
 The programs for A225598, there is no canonical definition to state claims against.
 -/
-
-/-! ## A225598.P17412795981020497007
-
-`A343114(A225597(n+1)%A101043(3*(n+1)))`
--/
-
-namespace A225598.P17412795981020497007
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A343114 (Int.tmod (A225597 (n + 1)) (A101043 (3 * (n + 1)))).toNat
-
-end
-
-end A225598.P17412795981020497007
 
 /-! ## A225598.P13084736475923517867
 

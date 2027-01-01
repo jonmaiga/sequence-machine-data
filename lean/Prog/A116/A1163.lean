@@ -33,7 +33,6 @@ import Seq.B000.C036
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
-import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
@@ -90,6 +89,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged_references
 import Tactics.generating_function
@@ -4370,21 +4370,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A116371.P2535570107705200043
-
-/-! ## A116371.P15843128080499572580
-
-`A109703(A195181(n)%A332071(2*n+1))`
--/
-
-namespace A116371.P15843128080499572580
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A109703 (Int.tmod (A195181 n) (A332071 (2 * n + 1))).toNat
-
-end
-
-end A116371.P15843128080499572580
 
 /-!
 # A116372: Number of partitions of n into parts with digital root = 2.

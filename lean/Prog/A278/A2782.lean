@@ -3353,29 +3353,6 @@ def P13794995334345730486.Spec : Prop :=
 
 end A278231
 
-/-! ## A278231.P6691894601329580468
-
-`A071364(A193231(n+1)%A326908(n))`
--/
-
-namespace A278231.P6691894601329580468
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A071364 (Int.tmod (A193231 (n + 1)) (A326908 n)).toNat
-
-end
-
-end A278231.P6691894601329580468
-
-namespace A278231
-
-/-- `A071364(A193231(n+1)%A326908(n))` -/
-def P6691894601329580468.Spec : Prop :=
-  ∀ n, P6691894601329580468.a n = A278231 (n + 1)
-
-end A278231
-
 /-!
 # A278232: a(n) = Least number with the prime signature of A259934(n).
 
@@ -8169,21 +8146,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A278266.P3107345663227791224
-
-/-! ## A278266.P7161488819373615854
-
-`A071364(A026477(n+1)%A298687(n+1))`
--/
-
-namespace A278266.P7161488819373615854
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A071364 (Int.tmod (A026477 (n + 1)) (A298687 (n + 1))).toNat
-
-end
-
-end A278266.P7161488819373615854
 
 /-! ## A278266.P17082854209961120684
 

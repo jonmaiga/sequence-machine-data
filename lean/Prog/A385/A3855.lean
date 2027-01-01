@@ -6905,18 +6905,3 @@ end
 
 end A385593.P236334033137658724
 
-/-! ## A385593.P4528165543423749003
-
-`A097033(A327476(n+3)%A050285(n+5))`
--/
-
-namespace A385593.P4528165543423749003
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A097033 (Int.tmod (A327476 (n + 3)) (A050285 (n + 5))).toNat
-
-end
-
-end A385593.P4528165543423749003
-

@@ -3718,65 +3718,20 @@ end
 
 end A128378.P1611102626033795072
 
-/-! ## A128378.P9302718567817198054
+/-! ## A128378.P5342940208685509840
 
-`A128379(n+1)+a(A028310(n)-1)` with `a(0)=1`
+`a(n-1)+A128379(n+1)` with `a(0)=1`
 -/
 
-namespace A128378.P9302718567817198054
+namespace A128378.P5342940208685509840
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A128379 (n + 1) + a (A028310 n - 1).toNat
+  a (n - 1) + A128379 (n + 1)
 
 end
 
-end A128378.P9302718567817198054
-
-/-! ## A128378.P6593111067478588364
-
-`A128379(A087156(n+1))+a(n-1)` with `a(0)=1`
--/
-
-namespace A128378.P6593111067478588364
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A128379 (A087156 (n + 1)).toNat + a (n - 1)
-
-end
-
-end A128378.P6593111067478588364
-
-/-! ## A128378.P12014092711138732745
-
-`a(n-1)+A128379(n+1)+A000007(n)` with `a(0)=1`
--/
-
-namespace A128378.P12014092711138732745
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + (A128379 (n + 1) + A000007 n)
-
-end
-
-end A128378.P12014092711138732745
-
-/-! ## A128378.P17287375801389705505
-
-`a(n-1)+A128379(n+1)%A128376(n+1)` with `a(0)=1`
--/
-
-namespace A128378.P17287375801389705505
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A128379 (n + 1)) (A128376 (n + 1))
-
-end
-
-end A128378.P17287375801389705505
+end A128378.P5342940208685509840
 
 /-!
 # A128379: A000012^23 * A000594.

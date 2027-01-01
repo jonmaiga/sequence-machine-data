@@ -7595,21 +7595,6 @@ end
 
 end A389982.P9051690805302615974
 
-/-! ## A389982.P16493976968989883324
-
-`A194899(A278581(n+1)%A236411(n+2))`
--/
-
-namespace A389982.P16493976968989883324
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A194899 (Int.tmod (A278581 (n + 1)) (A236411 (n + 2))).toNat
-
-end
-
-end A389982.P16493976968989883324
-
 /-! ## A389982.P12233588372351382192
 
 `or(A086013(A022861(n+1)), A194832(n+1))`
@@ -7775,21 +7760,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A389987.P6774568377230205217
-
-/-! ## A389987.P8653742116139889569
-
-`A390184(n)%A390200(n+2)`
--/
-
-namespace A389987.P8653742116139889569
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A390184 n) (A390200 (n + 2))
-
-end
-
-end A389987.P8653742116139889569
 
 /-!
 # A389988: E.g.f. A(x) satisfies A(x) = exp(x * (1+x^3)^3 * A(x)).

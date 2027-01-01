@@ -5976,36 +5976,6 @@ end
 
 end A050246.P13764339607525402344
 
-/-! ## A050246.P12712956247473363187
-
-`A229106(n+1)%A028493(n)`
--/
-
-namespace A050246.P12712956247473363187
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A229106 (n + 1)) (A028493 n)
-
-end
-
-end A050246.P12712956247473363187
-
-/-! ## A050246.P9141133976532297513
-
-`A229106(n+1)%A001550(n)`
--/
-
-namespace A050246.P9141133976532297513
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A229106 (n + 1)) (A001550 n)
-
-end
-
-end A050246.P9141133976532297513
-
 /-! ## A050246.P11203688767354016384
 
 `A048986(A229106(n+1))`
@@ -6126,21 +6096,6 @@ end
 
 end A050246.P8753956404700972478
 
-/-! ## A050246.P8333773905511683534
-
-`A229106(n+1)%A000917(n)`
--/
-
-namespace A050246.P8333773905511683534
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A229106 (n + 1)) (A000917 n)
-
-end
-
-end A050246.P8333773905511683534
-
 /-!
 # A050247: a(n) is the sum of the first A045345(n) primes.
 
@@ -6212,21 +6167,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A050248.P4741196507991325044
-
-/-! ## A050248.P14830102145338645387
-
-`A050247(n+1)/A111452(A338924(n+1)%A262339(n+1))`
--/
-
-namespace A050248.P14830102145338645387
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A050247 (n + 1) : ℚ) / (A111452 (Int.tmod (A338924 (n + 1)) (A262339 (n + 1))).toNat : ℚ)
-
-end
-
-end A050248.P14830102145338645387
 
 /-!
 # A050249: Weakly prime numbers (changing any one decimal digit always produces a composite number). Also called digitally delicate primes.

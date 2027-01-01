@@ -36,7 +36,7 @@ import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
-import Seq.B000.C045
+import Seq.B000.C046
 import Seq.B000.C049
 import Seq.B001.C000
 import Seq.B001.C001
@@ -4629,29 +4629,6 @@ def P16067952119366300523.Spec : Prop :=
 
 end A270131
 
-/-! ## A270131.P6730054010376754441
-
-`A270129(n%A048645(n+1))+a(n-1)` with `a(0)=1`
--/
-
-namespace A270131.P6730054010376754441
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A270129 (Int.tmod (n : ℤ) (A048645 (n + 1))).toNat + a (n - 1)
-
-end
-
-end A270131.P6730054010376754441
-
-namespace A270131
-
-/-- `A270129(n%A048645(n+1))+a(n-1)` -/
-def P6730054010376754441.Spec : Prop :=
-  ∀ n, P6730054010376754441.a n = A270131 n
-
-end A270131
-
 /-! ## A270131.P7805529311978475454
 
 `A270129(n+1)+a(n-1)-A270132(n)` with `a(0)=1`
@@ -6423,21 +6400,6 @@ end
 
 end A270158.P866391292889811055
 
-/-! ## A270158.P16265998019163687018
-
-`A270156(n%A270156(n))+a(n-1)` with `a(0)=1`
--/
-
-namespace A270158.P16265998019163687018
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A270156 (Int.tmod (n : ℤ) (A270156 n)).toNat + a (n - 1)
-
-end
-
-end A270158.P16265998019163687018
-
 /-! ## A270158.P16872890373587342831
 
 `A270156(gcd(n, A059672(n)))+a(n-1)` with `a(0)=1`
@@ -7213,29 +7175,6 @@ def P4601096727995925425.Spec : Prop :=
 
 end A270166
 
-/-! ## A270166.P11258376396483137347
-
-`a(n-1)+A270164(n)%A112524(n+1)` with `a(0)=1`
--/
-
-namespace A270166.P11258376396483137347
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A270164 n) (A112524 (n + 1))
-
-end
-
-end A270166.P11258376396483137347
-
-namespace A270166
-
-/-- `a(n-1)+A270164(n)%A112524(n+1)` -/
-def P11258376396483137347.Spec : Prop :=
-  ∀ n, P11258376396483137347.a n = A270166 n
-
-end A270166
-
 /-! ## A270166.P3744075290209087138
 
 `a(n-1)-A081729(A079780(n+1))*A270164(n)` with `a(0)=1`
@@ -7976,21 +7915,6 @@ end
 
 end A270177.P8067634356181679203
 
-/-! ## A270177.P2302549862151896744
-
-`A270180(n-1)--a(n-1)%A000244(n)` with `a(0)=1`
--/
-
-namespace A270177.P2302549862151896744
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A270180 (n - 1) - Int.tmod (-a (n - 1)) (A000244 n)
-
-end
-
-end A270177.P2302549862151896744
-
 /-!
 # A270178: Number of active (ON, black) cells at stage 2^n-1 of the two-dimensional cellular automaton defined by "Rule 113", based on the 5-celled von Neumann neighborhood.
 
@@ -8176,21 +8100,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A270179.P5784155298490671465
-
-/-! ## A270179.P5416474411124176520
-
-`a(n-1)+A270177(n)%A028402(n+2)` with `a(0)=1`
--/
-
-namespace A270179.P5416474411124176520
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A270177 n) (A028402 (n + 2))
-
-end
-
-end A270179.P5416474411124176520
 
 /-!
 # A270180: First differences of number of active (ON, black) cells in n-th stage of growth of two-dimensional cellular automaton defined by "Rule 113", based on the 5-celled von Neumann neighborhood.
@@ -8512,21 +8421,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A270183.P14207306435000792072
-
-/-! ## A270183.P3762592106182771794
-
-`a(n-1)+A270181(n)%A041045(n+2)` with `a(0)=1`
--/
-
-namespace A270183.P3762592106182771794
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A270181 n) (A041045 (n + 2))
-
-end
-
-end A270183.P3762592106182771794
 
 /-!
 # A270184: First differences of number of active (ON, black) cells in n-th stage of growth of two-dimensional cellular automaton defined by "Rule 115", based on the 5-celled von Neumann neighborhood.
@@ -8875,21 +8769,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A270187.P2038060707604073374
-
-/-! ## A270187.P18073735786645465779
-
-`A270185(n%A270185(n))+a(n-1)` with `a(0)=1`
--/
-
-namespace A270187.P18073735786645465779
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A270185 (Int.tmod (n : ℤ) (A270185 n)).toNat + a (n - 1)
-
-end
-
-end A270187.P18073735786645465779
 
 /-! ## A270187.P6713133118535844971
 

@@ -56,7 +56,6 @@ import Seq.B003.C002
 import Seq.B003.C004
 import Seq.B003.C005
 import Seq.B004.C000
-import Seq.B004.C003
 import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
@@ -897,28 +896,6 @@ end A376825.P4522065604603708683
 The programs for A376826, there is no canonical definition to state claims against.
 -/
 
-/-! ## A376826.P1662899767573216155
-
-`A116925(comp[∑[n-1]]%A128460(n+2))`
--/
-
-namespace A376826.P1662899767573216155
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n : ℤ) - 1
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A116925 (Int.tmod (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n : ℤ) (A128460 (n + 2))).toNat
-
-end
-
-end A376826.P1662899767573216155
-
 /-! ## A376826.P13981786685776702957
 
 `A203647(n+1)+A078926(A156950(n))`
@@ -1603,20 +1580,20 @@ end A376837
 The programs for A376838, there is no canonical definition to state claims against.
 -/
 
-/-! ## A376838.P6694123351389552807
+/-! ## A376838.P15845925795164047471
 
-`((((n+1)/10^val(n+1, 10))^(n%8+1))%10)²%10`
+`(((n+1)/10^val(n+1, 10))^(n%8+1))²%10`
 -/
 
-namespace A376838.P6694123351389552807
+namespace A376838.P15845925795164047471
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Int.tmod (SequenceMachineLib.roundAway (((n + 1 : ℚ) / (10 ^ SequenceMachineLib.valuation (n + 1) 10 : ℚ)) ^ (n % 8 + 1))) 10 ^ 2) 10
+  Int.tmod (SequenceMachineLib.roundAway ((((n + 1 : ℚ) / (10 ^ SequenceMachineLib.valuation (n + 1) 10 : ℚ)) ^ (n % 8 + 1)) ^ 2)) 10
 
 end
 
-end A376838.P6694123351389552807
+end A376838.P15845925795164047471
 
 /-! ## A376838.P16275131586436225665
 
@@ -4625,29 +4602,6 @@ namespace A376885
 /-- `A257991(A124859(n+1))` -/
 def P13672490663030386105.Spec : Prop :=
   ∀ n, P13672490663030386105.a n = A376885 (n + 1)
-
-end A376885
-
-/-! ## A376885.P8860173140671624575
-
-`A071330(A286324(n+1)%A195928(n+1))`
--/
-
-namespace A376885.P8860173140671624575
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A071330 (Int.tmod (A286324 (n + 1)) (A195928 (n + 1))).toNat
-
-end
-
-end A376885.P8860173140671624575
-
-namespace A376885
-
-/-- `A071330(A286324(n+1)%A195928(n+1))` -/
-def P8860173140671624575.Spec : Prop :=
-  ∀ n, P8860173140671624575.a n = A376885 (n + 1)
 
 end A376885
 

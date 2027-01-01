@@ -665,21 +665,6 @@ end A255003.P13950271494638459253
 The programs for A255004, there is no canonical definition to state claims against.
 -/
 
-/-! ## A255004.P10295508180945263579
-
-`A394857(n+1)%A061955(n+3)`
--/
-
-namespace A255004.P10295508180945263579
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A394857 (n + 1)) (A061955 (n + 3))
-
-end
-
-end A255004.P10295508180945263579
-
 /-! ## A255004.P11384217809092618110
 
 `A394857(n+1)+A000007(A000383(n))`
@@ -709,21 +694,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A255004.P15823275974262630252
-
-/-! ## A255004.P389149459538988532
-
-`A394857(n+1)%A022843(A160786(n))`
--/
-
-namespace A255004.P389149459538988532
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A394857 (n + 1)) (A022843 (A160786 n).toNat)
-
-end
-
-end A255004.P389149459538988532
 
 /-! ## A255004.P7624845781283046380
 
@@ -4518,21 +4488,6 @@ end
 
 end A255048.P4227507619272909235
 
-/-! ## A255048.P3139125111797917079
-
-`a(n-1)+A253088(n)%A087348(n+1)` with `a(0)=1`
--/
-
-namespace A255048.P3139125111797917079
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A253088 n) (A087348 (n + 1))
-
-end
-
-end A255048.P3139125111797917079
-
 /-!
 # A255049: a(n) = 2*A160552(n).
 
@@ -7379,21 +7334,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A255066.P14233830110667264145
-
-/-! ## A255066.P14577928715374161801
-
-`A255067(n)+A255067(n%(n+1))`
--/
-
-namespace A255066.P14577928715374161801
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A255067 n + A255067 (n % (n + 1))
-
-end
-
-end A255066.P14577928715374161801
 
 /-! ## A255066.P17951646232945115025
 

@@ -102,6 +102,7 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
+import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -3940,21 +3941,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A091020.P6759179606705342411
-
-/-! ## A091020.P5445367544227106192
-
-`A003963(A091021(n+1)%A109030(n+1))`
--/
-
-namespace A091020.P5445367544227106192
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003963 (Int.tmod (A091021 (n + 1)) (A109030 (n + 1))).toNat
-
-end
-
-end A091020.P5445367544227106192
 
 /-!
 # A091021: Primes p=prime(k) such that in binary representation k is a substring of p.

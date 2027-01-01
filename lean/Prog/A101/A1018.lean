@@ -107,7 +107,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -229,29 +228,6 @@ namespace A101803
 /-- `or(round(n/ϕ), char[2])` -/
 def P17024105891105987569.Spec : Prop :=
   ∀ n, P17024105891105987569.a n = A101803 n
-
-end A101803
-
-/-! ## A101803.P15969982528874046954
-
-`round(n/ϕ)%(n+1)`
--/
-
-namespace A101803.P15969982528874046954
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway ((n : ℝ) / Real.goldenRatio)) (n + 1 : ℤ)
-
-end
-
-end A101803.P15969982528874046954
-
-namespace A101803
-
-/-- `round(n/ϕ)%(n+1)` -/
-def P15969982528874046954.Spec : Prop :=
-  ∀ n, P15969982528874046954.a n = A101803 n
 
 end A101803
 
@@ -2982,50 +2958,6 @@ end A101820.P14536054592753770239
 The programs for A101821, there is no canonical definition to state claims against.
 -/
 
-/-! ## A101821.P15928516465770724052
-
-`A101819(comp[∑[n-1]]%A101819(3*n+2))`
--/
-
-namespace A101821.P15928516465770724052
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n : ℤ) - 1
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A101819 (Int.tmod (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n : ℤ) (A101819 (3 * n + 2))).toNat
-
-end
-
-end A101821.P15928516465770724052
-
-/-! ## A101821.P6987353783231909532
-
-`A101819(comp[∑[n-1]]%A101799(n))`
--/
-
-namespace A101821.P6987353783231909532
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n : ℤ) - 1
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A101819 (Int.tmod (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n : ℤ) (A101799 n)).toNat
-
-end
-
-end A101821.P6987353783231909532
-
 /-! ## A101821.P16328525881144016316
 
 `A101819(∑[A101873(2*n)!])`
@@ -3980,21 +3912,6 @@ end
 
 end A101836.P16947471476196486253
 
-/-! ## A101836.P15305998277500331442
-
-`(2^n)%A143658(n%(n+1))`
--/
-
-namespace A101836.P15305998277500331442
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (2 ^ n : ℤ) (A143658 (n % (n + 1)))
-
-end
-
-end A101836.P15305998277500331442
-
 /-! ## A101836.P16497714947719013634
 
 `A000079(n)%A143658(n)`
@@ -4511,24 +4428,20 @@ end
 
 end A101841.P15117753271753225376
 
-/-! ## A101841.P2921517590653678181
+/-! ## A101841.P9331653649709551621
 
-`A115638((n²+1+n)%(comp[C(n, 2)]+1))+A102976(n+1)`
+`A115638(n²+1+n)+A102976(n+1)`
 -/
 
-namespace A101841.P2921517590653678181
+namespace A101841.P9331653649709551621
 noncomputable section
 
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.choose n 2
-
-open Classical in
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A115638 ((n ^ 2 + 1 + n) % (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n + 1)) + A102976 (n + 1)
+  A115638 (n ^ 2 + 1 + n) + A102976 (n + 1)
 
 end
 
-end A101841.P2921517590653678181
+end A101841.P9331653649709551621
 
 /-!
 # A101843: Indices of primes in sequence defined by A(0) = 39, A(n) = 10*A(n-1) - 11 for n > 0.
@@ -8111,29 +8024,6 @@ namespace A101864
 /-- `comp[∪[2*floor(ϕ*(n+1))+n, floor(ϕ*n)]]` -/
 def P8249332111941942973.Spec : Prop :=
   ∀ n, (P8249332111941942973.a n : ℤ) = A101864 (n + 1)
-
-end A101864
-
-/-! ## A101864.P11253524841567892916
-
-`floor(floor((n%(n+1)+1)*(ϕ+1))*(ϕ+1))`
--/
-
-namespace A101864.P11253524841567892916
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(⌊((n % (n + 1) + 1 : ℕ) : ℝ) * (Real.goldenRatio + 1)⌋ : ℝ) * (Real.goldenRatio + 1)⌋
-
-end
-
-end A101864.P11253524841567892916
-
-namespace A101864
-
-/-- `floor(floor((n%(n+1)+1)*(ϕ+1))*(ϕ+1))` -/
-def P11253524841567892916.Spec : Prop :=
-  ∀ n, P11253524841567892916.a n = A101864 (n + 1)
 
 end A101864
 

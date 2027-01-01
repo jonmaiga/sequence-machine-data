@@ -20,6 +20,7 @@ import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B000.C033
 import Seq.B000.C038
+import Seq.B000.C039
 import Seq.B000.C042
 import Seq.B000.C044
 import Seq.B000.C045
@@ -2194,24 +2195,6 @@ end A310159.P10367256524039506219
 The programs for A310161, there is no canonical definition to state claims against.
 -/
 
-/-! ## A310161.P832632847746997316
-
-`∑[A242767(A000203(n+1)%A211988(2*(n+1))+2)]`
--/
-
-namespace A310161.P832632847746997316
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A242767 (Int.tmod (A000203 (n + 1)) (A211988 (2 * (n + 1))) + 2).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A310161.P832632847746997316
-
 /-! ## A310161.P2231897510146023030
 
 `∑[∑[A093829(A162162(n))]]`
@@ -2328,21 +2311,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A310166.P7741021029018746235
-
-/-! ## A310166.P3573234607076232801
-
-`A310167(n)%A246120(n)`
--/
-
-namespace A310166.P3573234607076232801
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A310167 n) (A246120 n)
-
-end
-
-end A310166.P3573234607076232801
 
 /-!
 # A310167: Coordination sequence Gal.6.38.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.

@@ -13009,35 +13009,20 @@ end
 
 end A082572.P14182943827562484766
 
-/-! ## A082572.P16393469750364239228
+/-! ## A082572.P12524147596263174916
 
-`A266618(n+2)%A002762(n)`
+`A266618(n+2)+A063524(A134331(2*n+1))`
 -/
 
-namespace A082572.P16393469750364239228
+namespace A082572.P12524147596263174916
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A266618 (n + 2)) (A002762 n)
+  A266618 (n + 2) + A063524 (A134331 (2 * n + 1)).toNat
 
 end
 
-end A082572.P16393469750364239228
-
-/-! ## A082572.P14857719011158243509
-
-`A266618(n+2)+A063524(A134331(2*n+1)%A209209(n+1))`
--/
-
-namespace A082572.P14857719011158243509
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A266618 (n + 2) + A063524 (Int.tmod (A134331 (2 * n + 1)) (A209209 (n + 1))).toNat
-
-end
-
-end A082572.P14857719011158243509
+end A082572.P12524147596263174916
 
 /-!
 # A082573: a(1)=1, a(n)=ceiling(n*(a(n-1)+3/a(n-1))).
@@ -16008,21 +15993,6 @@ end
 
 end A082588.P14962702445289987630
 
-/-! ## A082588.P12613123345057300843
-
-`A325681(A046523(n+1)%A256473(2*n+1))`
--/
-
-namespace A082588.P12613123345057300843
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A325681 (Int.tmod (A046523 (n + 1)) (A256473 (2 * n + 1))).toNat
-
-end
-
-end A082588.P12613123345057300843
-
 /-! ## A082588.P13105613216868495939
 
 `A194057(A006241(n+1))`
@@ -17312,25 +17282,4 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A082598.P10494579193698835172
-
-/-!
-# A082599: Palindromic prime units W appearing four times in second-order fractal palindromic primes WxWmWxW, where part WxW is also a palindromic prime.
-
-The programs for A082599, there is no canonical definition to state claims against.
--/
-
-/-! ## A082599.P15691952530498071494
-
-`A082598(A051772(n+1)%A082618(n+1))`
--/
-
-namespace A082599.P15691952530498071494
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A082598 (Int.tmod (A051772 (n + 1)) (A082618 (n + 1))).toNat
-
-end
-
-end A082599.P15691952530498071494
 

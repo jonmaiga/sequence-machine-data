@@ -100,7 +100,6 @@ import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
-import Seq.Opaque.C021
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.bitwise_constants_window
@@ -19178,32 +19177,6 @@ def P7378514744952116202.Spec : Prop :=
 theorem P7378514744952116202.correct : P7378514744952116202.Spec := by
   intro n
   simp only [A142938, Nat.add_sub_cancel]
-
-end A142938
-
-/-! ## A142938.P8238167071186878808
-
-`p?[a(n-1)+64]%A345507(n+1)` with `a(0)=29`
--/
-
-namespace A142938.P8238167071186878808
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [29] fun n f1 =>
-  f1 (n - 1) + 64
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f1 (SequenceMachineLib.nth (fun j => (f1 j).Prime) n) : ℤ) (A345507 (n + 1))
-
-end
-
-end A142938.P8238167071186878808
-
-namespace A142938
-
-/-- `p?[a(n-1)+64]%A345507(n+1)` -/
-def P8238167071186878808.Spec : Prop :=
-  ∀ n, P8238167071186878808.a n = A142938 (n + 1)
 
 end A142938
 

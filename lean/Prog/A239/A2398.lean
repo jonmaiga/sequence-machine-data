@@ -1134,21 +1134,6 @@ end
 
 end A239828.P12088205536608541235
 
-/-! ## A239828.P16579938839591468791
-
-`A239827(n+1)%A017478(n)*A239827(n+1)`
--/
-
-namespace A239828.P16579938839591468791
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A239827 (n + 1)) (A017478 n) * A239827 (n + 1)
-
-end
-
-end A239828.P16579938839591468791
-
 /-! ## A239828.P14030771065157120975
 
 `A239827(A052938(2*n))*A239827(n+1)`
@@ -6452,21 +6437,6 @@ end A239895.P17501974153225703063
 
 The programs for A239896, there is no canonical definition to state claims against.
 -/
-
-/-! ## A239896.P8418327848368579080
-
-`A004092(A000523(1+n)%A102821(n))`
--/
-
-namespace A239896.P8418327848368579080
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A004092 (Int.tmod (A000523 (1 + n)) (A102821 n)).toNat
-
-end
-
-end A239896.P8418327848368579080
 
 /-! ## A239896.P7866049815448050201
 

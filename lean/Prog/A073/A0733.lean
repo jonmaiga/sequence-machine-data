@@ -3639,21 +3639,6 @@ end
 
 end A073335.P7511545684091627678
 
-/-! ## A073335.P9230837367379917527
-
-`A281611(n+1)+A006128(n+1)%A144119((n+1)%A000070(n+1))`
--/
-
-namespace A073335.P9230837367379917527
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A281611 (n + 1) + Int.tmod (A006128 (n + 1)) (A144119 (Int.tmod (n + 1 : ℤ) (A000070 (n + 1))).toNat)
-
-end
-
-end A073335.P9230837367379917527
-
 /-!
 # A073336: Total number of square parts in all partitions of n.
 

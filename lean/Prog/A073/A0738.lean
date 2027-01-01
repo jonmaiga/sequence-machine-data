@@ -604,16 +604,16 @@ def P12718952704324664613.Spec : Prop :=
 
 end A073803
 
-/-! ## A073803.P5820307973368399791
+/-! ## A073803.P10612217747437272307
 
-`lt[(1-A295306(n+1))%3, 1]+1`
+`lt[1-A295306(n+1), 1]+1`
 -/
 
-namespace A073803.P5820307973368399791
+namespace A073803.P10612217747437272307
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (1 - A295306 (n + 1)) 3
+  1 - A295306 (n + 1)
 
 def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   1
@@ -623,13 +623,13 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A073803.P5820307973368399791
+end A073803.P10612217747437272307
 
 namespace A073803
 
-/-- `lt[(1-A295306(n+1))%3, 1]+1` -/
-def P5820307973368399791.Spec : Prop :=
-  ∀ n, (P5820307973368399791.a n : ℤ) = A073803 (n + 1)
+/-- `lt[1-A295306(n+1), 1]+1` -/
+def P10612217747437272307.Spec : Prop :=
+  ∀ n, (P10612217747437272307.a n : ℤ) = A073803 (n + 1)
 
 end A073803
 

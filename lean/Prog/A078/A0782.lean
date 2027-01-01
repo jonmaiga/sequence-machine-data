@@ -70,7 +70,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.generating_function
 
@@ -4399,21 +4398,6 @@ end
 
 end A078284.P6418358860808797921
 
-/-! ## A078284.P18318830671960054873
-
-`((n+1)%A004771(n))^-1*A078283(n+1)`
--/
-
-namespace A078284.P18318830671960054873
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Int.tmod (n + 1 : ℤ) (A004771 n) : ℚ) ^ (-1 : ℤ) * (A078283 (n + 1) : ℚ)
-
-end
-
-end A078284.P18318830671960054873
-
 /-!
 # A078285: Least nontrivial multiple of the n-th prime beginning with 1.
 
@@ -4727,24 +4711,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A078292.P15129994863650659335
-
-/-! ## A078292.P2558229169140925499
-
-`A082798(Δ[A007504(n)])%A352225(n+1)`
--/
-
-namespace A078292.P2558229169140925499
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007504 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A082798 (f1 (n + 1) - f1 n).toNat) (A352225 (n + 1))
-
-end
-
-end A078292.P2558229169140925499
 
 /-!
 # A078293: Least nontrivial multiple of the n-th prime beginning with 9.

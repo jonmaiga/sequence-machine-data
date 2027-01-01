@@ -14,7 +14,6 @@ import Seq.B000.C011
 import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
-import Seq.B000.C017
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
@@ -94,7 +93,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.floor_residues
 import Tactics.Generated.floor_residues_references
@@ -3979,21 +3977,6 @@ end A390757.P2745097537095541046
 
 The programs for A390758, there is no canonical definition to state claims against.
 -/
-
-/-! ## A390758.P10804537454623968260
-
-`A094407(floor((4*n+3)/3)%A274560(2*n+1))`
--/
-
-namespace A390758.P10804537454623968260
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A094407 (Int.tmod ⌊(4 * n + 3 : ℚ) / 3⌋ (A274560 (2 * n + 1))).toNat
-
-end
-
-end A390758.P10804537454623968260
 
 /-! ## A390758.P8863259937828510235
 

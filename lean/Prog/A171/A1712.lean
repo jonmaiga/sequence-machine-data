@@ -1636,26 +1636,26 @@ def P9217980023835707766.Spec : Prop :=
 
 end A171220
 
-/-! ## A171220.P4917495679042475801
+/-! ## A171220.P1168608726329591285
 
-`lcm(5^n, 2%(n+2))+lcm(5, 1-a(n-1))+5` with `a(0)=1`
+`lcm(5^n, 2)+lcm(5, 1-a(n-1))+5` with `a(0)=1`
 -/
 
-namespace A171220.P4917495679042475801
+namespace A171220.P1168608726329591285
 noncomputable section
 
 def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
-  Nat.lcm (5 ^ n) (2 % (n + 2)) + (Int.lcm 5 (1 - (a (n - 1) : ℤ)) + 5)
+  Nat.lcm (5 ^ n) 2 + (Int.lcm 5 (1 - (a (n - 1) : ℤ)) + 5)
 
 end
 
-end A171220.P4917495679042475801
+end A171220.P1168608726329591285
 
 namespace A171220
 
-/-- `lcm(5^n, 2%(n+2))+lcm(5, 1-a(n-1))+5` -/
-def P4917495679042475801.Spec : Prop :=
-  ∀ n, (P4917495679042475801.a n : ℤ) = A171220 n
+/-- `lcm(5^n, 2)+lcm(5, 1-a(n-1))+5` -/
+def P1168608726329591285.Spec : Prop :=
+  ∀ n, (P1168608726329591285.a n : ℤ) = A171220 n
 
 end A171220
 
@@ -4902,14 +4902,12 @@ theorem P8017897643765022337.correct : P8017897643765022337.Spec := by
 
 end A171237
 
-/-! ## A171237.P10683446162110265488
+/-! ## A171237.P8747422964358844755
 
-`4-floor(1-a(n-1)-a(n-2))` with `a(0)=2, a(1)=3`
-
-`floor` is left out, it is the identity on integers.
+`4-(1-a(n-1)-a(n-2))` with `a(0)=2, a(1)=3`
 -/
 
-namespace A171237.P10683446162110265488
+namespace A171237.P8747422964358844755
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.rec [2, 3] fun n a =>
@@ -4917,40 +4915,17 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [2, 3] fun n a =>
 
 end
 
-end A171237.P10683446162110265488
+end A171237.P8747422964358844755
 
 namespace A171237
 
-/-- `4-floor(1-a(n-1)-a(n-2))` -/
-def P10683446162110265488.Spec : Prop :=
-  ∀ n, P10683446162110265488.a n = A171237 n
+/-- `4-(1-a(n-1)-a(n-2))` -/
+def P8747422964358844755.Spec : Prop :=
+  ∀ n, P8747422964358844755.a n = A171237 n
 
 /-- Found by the tactic `keepers_merged`. -/
-theorem P10683446162110265488.correct : P10683446162110265488.Spec := by
-  sequence_tactic Tactics.keepers_merged [A171237] [A171237.P10683446162110265488.a, A171237.P626281817406296960.a] []
-
-end A171237
-
-/-! ## A171237.P12946211745926943506
-
-`4-((1-a(n-1))%a(n-1)-a(n-2))` with `a(0)=2, a(1)=3`
--/
-
-namespace A171237.P12946211745926943506
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [2, 3] fun n a =>
-  4 - (Int.tmod (1 - a (n - 1)) (a (n - 1)) - a (n - 2))
-
-end
-
-end A171237.P12946211745926943506
-
-namespace A171237
-
-/-- `4-((1-a(n-1))%a(n-1)-a(n-2))` -/
-def P12946211745926943506.Spec : Prop :=
-  ∀ n, P12946211745926943506.a n = A171237 n
+theorem P8747422964358844755.correct : P8747422964358844755.Spec := by
+  sequence_tactic Tactics.keepers_merged [A171237] [A171237.P8747422964358844755.a, A171237.P626281817406296960.a] []
 
 end A171237
 
@@ -5828,21 +5803,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A171242.P16004750893214872715
-
-/-! ## A171242.P1763012528780479975
-
-`A259092(n)%252`
--/
-
-namespace A171242.P1763012528780479975
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A259092 n) 252
-
-end
-
-end A171242.P1763012528780479975
 
 /-! ## A171242.P15429994199624336089
 

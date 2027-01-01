@@ -1091,27 +1091,6 @@ end
 end A144303.P5023536880782039561
 
 /-!
-# A144304: Square array A(n,m), n>=0, m>=0, read by antidiagonals: A(n,m) = n-th number of the m-th iteration of the hyperbinomial transform on sequence A001858.
-
-The programs for A144304, there is no canonical definition to state claims against.
--/
-
-/-! ## A144304.P15757635235446455374
-
-`A305924(A009766(n)%A292309(3*n+1))`
--/
-
-namespace A144304.P15757635235446455374
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A305924 (Int.tmod (A009766 n) (A292309 (3 * n + 1))).toNat
-
-end
-
-end A144304.P15757635235446455374
-
-/-!
 # A144305: Triangle read by rows: prime numbers p(n) along left edge (n, 1) and totient phi(n) along right edge (n, n), with (n, k) = (n - 1, k - 1) + (n - 1, k) for 1 < k < n when n > 2.
 
 The programs for A144305, there is no canonical definition to state claims against.
@@ -1131,21 +1110,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A144305.P16109985019029436016
-
-/-! ## A144305.P2677615253815291388
-
-`A002024(A209170(n+1)%A290183(n))`
--/
-
-namespace A144305.P2677615253815291388
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A002024 (Int.tmod (A209170 (n + 1)) (A290183 n)).toNat
-
-end
-
-end A144305.P2677615253815291388
 
 /-! ## A144305.P8529292712385682122
 
@@ -9156,21 +9120,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A144382.P8544597222164104740
-
-/-! ## A144382.P7597581679013328504
-
-`A105368(A275069(n)%A104309(3*n+2))`
--/
-
-namespace A144382.P7597581679013328504
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A105368 (Int.tmod (A275069 n) (A104309 (3 * n + 2))).toNat
-
-end
-
-end A144382.P7597581679013328504
 
 /-! ## A144382.P12735568814295539096
 

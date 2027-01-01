@@ -7275,21 +7275,6 @@ end
 
 end A174670.P15551892262787009072
 
-/-! ## A174670.P8955445558293675259
-
-`A212554(n+1)%A002189(n)`
--/
-
-namespace A174670.P8955445558293675259
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A212554 (n + 1)) (A002189 n)
-
-end
-
-end A174670.P8955445558293675259
-
 /-! ## A174670.P9829334544892001579
 
 `∪[A129618(n+1), A396183(n)]`
@@ -8559,21 +8544,6 @@ end A174682.P11251235686722725536
 
 The programs for A174683, there is no canonical definition to state claims against.
 -/
-
-/-! ## A174683.P13144204835900262204
-
-`lcm(16, n²%A319324(n+1))`
--/
-
-namespace A174683.P13144204835900262204
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.lcm 16 (Int.tmod (n ^ 2 : ℤ) (A319324 (n + 1)))
-
-end
-
-end A174683.P13144204835900262204
 
 /-! ## A174683.P8830394968207425865
 

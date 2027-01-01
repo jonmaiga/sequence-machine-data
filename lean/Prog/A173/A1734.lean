@@ -939,24 +939,6 @@ end
 
 end A173404.P17951049583927906972
 
-/-! ## A173404.P5730982361289524504
-
-`∑[A294775(A034856(n+1))%A267947(n+1)]`
--/
-
-namespace A173404.P5730982361289524504
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A294775 (A034856 (n + 1)).toNat) (A267947 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A173404.P5730982361289524504
-
 /-!
 # A173406: This sequence starts with any odd, composite number, like 15. There exists a power of two such that every 2^n + s_i is composite, where s_i is a term in the sequence less than 2^n. For example, 128+15=143, 512+15=527, 512+143=655, etc.
 
@@ -1056,6 +1038,21 @@ end
 
 end A173407.P18057399345229254178
 
+/-! ## A173407.P5775006756251823062
+
+`a(n-1)+A002106(n+1)` with `a(0)=1`
+-/
+
+namespace A173407.P5775006756251823062
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
+  a (n - 1) + A002106 (n + 1)
+
+end
+
+end A173407.P5775006756251823062
+
 /-! ## A173407.P12987076002188007231
 
 `A002106(n+1)+a(A023443(n))` with `a(0)=1`
@@ -1106,21 +1103,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A173407.P6625309212822513434
-
-/-! ## A173407.P540574849489615736
-
-`a(n-1)+A002106(n+1)%A270866(n+1)` with `a(0)=1`
--/
-
-namespace A173407.P540574849489615736
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A002106 (n + 1)) (A270866 (n + 1))
-
-end
-
-end A173407.P540574849489615736
 
 /-!
 # A173409: The number of imperfect staircase polygons counted by diagonal length (also the distance of the terminal vertex from the origin).
@@ -1704,6 +1686,21 @@ end
 
 end A173420.P14656663139247827243
 
+/-! ## A173420.P11849141393369675217
+
+`A116996(A226151(n+1))`
+-/
+
+namespace A173420.P11849141393369675217
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A116996 (A226151 (n + 1)).toNat
+
+end
+
+end A173420.P11849141393369675217
+
 /-! ## A173420.P15147582260281838137
 
 `A161680(A226151(1+n)+1)`
@@ -1766,21 +1763,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A173420.P7684510646633376931
-
-/-! ## A173420.P12243398271519219433
-
-`A116996(A226151(n+1)%(63*(n+1)))`
--/
-
-namespace A173420.P12243398271519219433
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A116996 (Int.tmod (A226151 (n + 1)) (63 * (n + 1) : ℤ)).toNat
-
-end
-
-end A173420.P12243398271519219433
 
 /-! ## A173420.P11974993415215429082
 

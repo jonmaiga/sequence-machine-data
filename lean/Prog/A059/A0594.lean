@@ -3893,21 +3893,6 @@ end
 
 end A059424.P3967233508326241974
 
-/-! ## A059424.P5812581451095231849
-
-`A260338(A000217(n))%A066166(n+2)-A059423(n)`
--/
-
-namespace A059424.P5812581451095231849
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A260338 (A000217 n).toNat) (A066166 (n + 2)) - A059423 n
-
-end
-
-end A059424.P5812581451095231849
-
 /-!
 # A059425: Primes of form n^2 + 19n + 17.
 
@@ -4178,32 +4163,6 @@ namespace A059426
 /-- `dr(Δ[ceil(ϕ*(n+2))])` -/
 def P4124429241805302455.Spec : Prop :=
   ∀ n, (P4124429241805302455.a n : ℤ) = A059426 n
-
-end A059426
-
-/-! ## A059426.P4121421316848346457
-
-`Δ[ceil(ϕ*(n+2))]%3`
--/
-
-namespace A059426.P4121421316848346457
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈Real.goldenRatio * (n + 2 : ℝ)⌉
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f1 (n + 1) - f1 n) 3
-
-end
-
-end A059426.P4121421316848346457
-
-namespace A059426
-
-/-- `Δ[ceil(ϕ*(n+2))]%3` -/
-def P4121421316848346457.Spec : Prop :=
-  ∀ n, P4121421316848346457.a n = A059426 n
 
 end A059426
 
@@ -4627,21 +4586,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A059427.P4299135024889406644
-
-/-! ## A059427.P15340348944575701238
-
-`A008970(n+2)+A008970(n+2)%A305581(n+1)`
--/
-
-namespace A059427.P15340348944575701238
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008970 (n + 2) + Int.tmod (A008970 (n + 2)) (A305581 (n + 1))
-
-end
-
-end A059427.P15340348944575701238
 
 /-! ## A059427.P4532077399201689377
 
@@ -9392,21 +9336,6 @@ end A059470.P8481924388040444276
 
 The programs for A059471, there is no canonical definition to state claims against.
 -/
-
-/-! ## A059471.P16899897163681093316
-
-`A059496(n+1)%A128941(n)`
--/
-
-namespace A059471.P16899897163681093316
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A059496 (n + 1)) (A128941 n)
-
-end
-
-end A059471.P16899897163681093316
 
 /-! ## A059471.P17635610083620083184
 

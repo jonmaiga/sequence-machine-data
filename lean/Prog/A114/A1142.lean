@@ -98,7 +98,6 @@ import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
-import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
@@ -11590,21 +11589,6 @@ end A114279.P3471833411989509727
 
 The programs for A114282, there is no canonical definition to state claims against.
 -/
-
-/-! ## A114282.P5262751579841330129
-
-`A034888(A114278(n)%A001153(n+1))`
--/
-
-namespace A114282.P5262751579841330129
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A034888 (Int.tmod (A114278 n) (A001153 (n + 1))).toNat
-
-end
-
-end A114282.P5262751579841330129
 
 /-! ## A114282.P10633955359693004804
 

@@ -29,7 +29,7 @@ import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
-import Seq.B000.C031
+import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C036
 import Seq.B000.C037
@@ -6361,30 +6361,6 @@ end
 
 end A162342.P2663063781211670433
 
-/-! ## A162342.P11061389024077107030
-
-`∑[∑[A162201(A193739(∑[n]))%13]]`
--/
-
-namespace A162342.P11061389024077107030
-noncomputable section
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A162201 (A193739 (∑ j ∈ Finset.range (n + 1), f3 j)).toNat) 13
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A162342.P11061389024077107030
-
 /-! ## A162342.P2895204620090612873
 
 `∑[abs(∑[A162201(A000007(n)+n)])]`
@@ -9184,27 +9160,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A162367.P3058670874421049593
-
-/-!
-# A162369: Number of reduced words of length n in the Weyl group D_27.
-
-The programs for A162369, there is no canonical definition to state claims against.
--/
-
-/-! ## A162369.P4206640380441805926
-
-`A161954(n%A103032(n+1))`
--/
-
-namespace A162369.P4206640380441805926
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A161954 (Int.tmod (n : ℤ) (A103032 (n + 1))).toNat
-
-end
-
-end A162369.P4206640380441805926
 
 /-!
 # A162370: Number of reduced words of length n in the Weyl group D_28.

@@ -13349,21 +13349,6 @@ end A046679.P1701508739678689700
 The programs for A046680, there is no canonical definition to state claims against.
 -/
 
-/-! ## A046680.P1696674772330673378
-
-`A046678(A031980(n+1)%A094144(n+1))`
--/
-
-namespace A046680.P1696674772330673378
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A046678 (Int.tmod (A031980 (n + 1)) (A094144 (n + 1))).toNat
-
-end
-
-end A046680.P1696674772330673378
-
 /-! ## A046680.P5465178221759956515
 
 `record[A046678(n+1)%A179386(n+1)]`

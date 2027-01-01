@@ -90,6 +90,7 @@ import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -13398,21 +13399,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A073495.P15074569456036794777
-
-/-! ## A073495.P10766165325528370874
-
-`A073489(n+1)%A073519(n+2)`
--/
-
-namespace A073495.P10766165325528370874
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A073489 (n + 1)) (A073519 (n + 2))
-
-end
-
-end A073495.P10766165325528370874
 
 /-!
 # A073496: Expansion of (3 + 2*x + 3*x^2)/(1 + x + 3*x^2 - x^3).

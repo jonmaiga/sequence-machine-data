@@ -41,7 +41,6 @@ import Seq.B000.C043
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
-import Seq.B000.C050
 import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
@@ -105,7 +104,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C024
+import Seq.Opaque.C023
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -1531,21 +1530,6 @@ end
 
 end A212110.P16305079044628807198
 
-/-! ## A212110.P12612360922352914362
-
-`(n²²-A212136(n))%A131509(n)-A212111(n)`
--/
-
-namespace A212110.P12612360922352914362
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (((n ^ 2) ^ 2 : ℤ) - A212136 n) (A131509 n) - A212111 n
-
-end
-
-end A212110.P12612360922352914362
-
 /-! ## A212110.P11442017693570706972
 
 `(n²²-A212136(n))*A000040(n+1)%2-A212111(n)`
@@ -1731,21 +1715,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A212111.P5461360622075962107
-
-/-! ## A212111.P12072241129887576772
-
-`(n²²-A212136(n))%A131509(n)-A212110(n)`
--/
-
-namespace A212111.P12072241129887576772
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (((n ^ 2) ^ 2 : ℤ) - A212136 n) (A131509 n) - A212110 n
-
-end
-
-end A212111.P12072241129887576772
 
 /-! ## A212111.P12719502873636177890
 
@@ -2351,51 +2320,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A212124.P12134517488736147724
-
-/-!
-# A212125: Largest part of n-th partition of the table of partitions of A211999.
-
-The programs for A212125, there is no canonical definition to state claims against.
--/
-
-/-! ## A212125.P4840228827868918085
-
-`Δ[A331827(n+1)]%p?[A007318(n)]`
--/
-
-namespace A212125.P4840228827868918085
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A331827 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007318 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f1 (n + 1) - f1 n) (f2 (SequenceMachineLib.nth (fun j => (f2 j).toNat.Prime) n))
-
-end
-
-end A212125.P4840228827868918085
-
-/-! ## A212125.P12980392509443450259
-
-`Δ[A331827(n+1)%A083636(n+1)]`
--/
-
-namespace A212125.P12980392509443450259
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A331827 (n + 1)) (A083636 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A212125.P12980392509443450259
 
 /-!
 # A212126: Period 13: repeat (0,0,1,0,0,1,0,1,0,0,1,0,1).
@@ -8552,24 +8476,6 @@ end A212161
 The programs for A212162, there is no canonical definition to state claims against.
 -/
 
-/-! ## A212162.P14305699059168907617
-
-`A212194(n+1)%Δ[A006851(n)]`
--/
-
-namespace A212162.P14305699059168907617
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A006851 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A212194 (n + 1)) (f1 (n + 1) - f1 n)
-
-end
-
-end A212162.P14305699059168907617
-
 /-! ## A212162.P13418036261749805419
 
 `A212194(n+1)*A322026((6*n+1)²)`
@@ -8614,21 +8520,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A212162.P18201069177775142506
-
-/-! ## A212162.P17939115941809285665
-
-`A212194(n+1)%A002907(n)`
--/
-
-namespace A212162.P17939115941809285665
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A212194 (n + 1)) (A002907 n)
-
-end
-
-end A212162.P17939115941809285665
 
 /-!
 # A212163: Square array A(n,k), n>=1, k>=1, read by antidiagonals: A(n,k) is the number of n-colorings of the rhombic hexagonal square grid graph RH_(k,k).
@@ -8680,24 +8571,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A212163.P16158248130508236316
-
-/-! ## A212163.P2824824812191196097
-
-`A212195(n+1)%record[A213300(n)]`
--/
-
-namespace A212163.P2824824812191196097
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A213300 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A212195 (n + 1)) (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n))
-
-end
-
-end A212163.P2824824812191196097
 
 /-! ## A212163.P11380513157542267976
 
@@ -9662,29 +9535,6 @@ def P6308069659923934601.Spec : Prop :=
 
 end A212166
 
-/-! ## A212166.P9356777315100866574
-
-`A384084(n+1)%A004733(n)`
--/
-
-namespace A212166.P9356777315100866574
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A384084 (n + 1)) (A004733 n)
-
-end
-
-end A212166.P9356777315100866574
-
-namespace A212166
-
-/-- `A384084(n+1)%A004733(n)` -/
-def P9356777315100866574.Spec : Prop :=
-  ∀ n, P9356777315100866574.a n = A212166 (n + 1)
-
-end A212166
-
 /-! ## A212166.P4516771597892138345
 
 `and(A003261(n+1), A384084(n+1))`
@@ -10198,29 +10048,6 @@ namespace A212168
 /-- `A113484(lt[A238745(n+1), A181819(n+1)])` -/
 def P16669492438073242586.Spec : Prop :=
   ∀ n, P16669492438073242586.a n = A212168 (n + 1)
-
-end A212168
-
-/-! ## A212168.P11805469237437858373
-
-`A344585(n+1)%A002189(n)`
--/
-
-namespace A212168.P11805469237437858373
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A344585 (n + 1)) (A002189 n)
-
-end
-
-end A212168.P11805469237437858373
-
-namespace A212168
-
-/-- `A344585(n+1)%A002189(n)` -/
-def P11805469237437858373.Spec : Prop :=
-  ∀ n, P11805469237437858373.a n = A212168 (n + 1)
 
 end A212168
 
@@ -10822,21 +10649,6 @@ end A212174.P8801137828832976352
 
 The programs for A212176, there is no canonical definition to state claims against.
 -/
-
-/-! ## A212176.P14818678767809462083
-
-`(A176210(n+3)-1)%A212010(3*n+5)`
--/
-
-namespace A212176.P14818678767809462083
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A176210 (n + 3) - 1) (A212010 (3 * n + 5))
-
-end
-
-end A212176.P14818678767809462083
 
 /-! ## A212176.P16505825224729080985
 
@@ -13150,21 +12962,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A212187.P15181858848387958498
-
-/-! ## A212187.P6886440227064992770
-
-`A332280(n)-A168014(A246720(n+1)%A164862(3*n+2))`
--/
-
-namespace A212187.P6886440227064992770
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A332280 n - A168014 (Int.tmod (A246720 (n + 1)) (A164862 (3 * n + 2))).toNat
-
-end
-
-end A212187.P6886440227064992770
 
 /-!
 # A212190: Squares that are the sum of exactly three distinct powers of 2.

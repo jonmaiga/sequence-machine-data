@@ -62,7 +62,6 @@ import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
-import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
@@ -326,21 +325,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A399607.P3335763418656608910
-
-/-! ## A399607.P4168747543054363249
-
-`A060741(A033676(n+1)%A391638(n+3))`
--/
-
-namespace A399607.P4168747543054363249
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A060741 (Int.tmod (A033676 (n + 1)) (A391638 (n + 3))).toNat
-
-end
-
-end A399607.P4168747543054363249
 
 /-!
 # A399608: Primes p such that A161351(p) is a prime.

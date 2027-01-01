@@ -116,7 +116,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
@@ -618,24 +617,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A172406.P8571527483675412105
-
-/-! ## A172406.P15663715708447043577
-
-`Δ[A059582(A017281(n))%A000032(n+9)]`
--/
-
-namespace A172406.P15663715708447043577
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A059582 (A017281 n).toNat) (A000032 (n + 9))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A172406.P15663715708447043577
 
 /-!
 # A172407: Positive numbers n such that n+10 is a prime.
@@ -5179,21 +5160,6 @@ end A172452.P3714493292225292299
 The programs for A172453, there is no canonical definition to state claims against.
 -/
 
-/-! ## A172453.P6575275860034612466
-
-`A172479(n)%A002907(n)`
--/
-
-namespace A172453.P6575275860034612466
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A172479 n) (A002907 n)
-
-end
-
-end A172453.P6575275860034612466
-
 /-! ## A172453.P14056956543868256487
 
 `and(A172479(n), A359085(n+1))`
@@ -8979,29 +8945,6 @@ def P3436408659839187895.Spec : Prop :=
 
 end A172473
 
-/-! ## A172473.P6537046026344030960
-
-`floor(n²*sqrt(2*n))%A055796(n+1)`
--/
-
-namespace A172473.P6537046026344030960
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊(n ^ 2 : ℝ) * Real.sqrt (2 * n : ℝ)⌋ (A055796 (n + 1))
-
-end
-
-end A172473.P6537046026344030960
-
-namespace A172473
-
-/-- `floor(n²*sqrt(2*n))%A055796(n+1)` -/
-def P6537046026344030960.Spec : Prop :=
-  ∀ n, P6537046026344030960.a n = A172473 n
-
-end A172473
-
 /-! ## A172473.P10544719454097746050
 
 `record[floor(sqrt(n)*A115881(n+1))]`
@@ -9025,29 +8968,6 @@ namespace A172473
 /-- `record[floor(sqrt(n)*A115881(n+1))]` -/
 def P10544719454097746050.Spec : Prop :=
   ∀ n, P10544719454097746050.a n = A172473 n
-
-end A172473
-
-/-! ## A172473.P7222205507451362742
-
-`floor(n²*sqrt(2*n))%A081568(n)`
--/
-
-namespace A172473.P7222205507451362742
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊(n ^ 2 : ℝ) * Real.sqrt (2 * n : ℝ)⌋ (A081568 n)
-
-end
-
-end A172473.P7222205507451362742
-
-namespace A172473
-
-/-- `floor(n²*sqrt(2*n))%A081568(n)` -/
-def P7222205507451362742.Spec : Prop :=
-  ∀ n, P7222205507451362742.a n = A172473 n
 
 end A172473
 
@@ -9075,29 +8995,6 @@ def P12160927268933061603.Spec : Prop :=
 theorem P12160927268933061603.correct : P12160927268933061603.Spec := by
   intro n
   simp only [A172474]
-
-end A172474
-
-/-! ## A172474.P12319650995787029624
-
-`floor(n/sqrt(8))%(n+1)`
--/
-
-namespace A172474.P12319650995787029624
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊(n : ℝ) / Real.sqrt (8 : ℝ)⌋ (n + 1 : ℤ)
-
-end
-
-end A172474.P12319650995787029624
-
-namespace A172474
-
-/-- `floor(n/sqrt(8))%(n+1)` -/
-def P12319650995787029624.Spec : Prop :=
-  ∀ n, P12319650995787029624.a n = A172474 n
 
 end A172474
 
@@ -9547,29 +9444,6 @@ def P1801869792581245901.Spec : Prop :=
 theorem P1801869792581245901.correct : P1801869792581245901.Spec := by
   intro n
   simp only [A172475]
-
-end A172475
-
-/-! ## A172475.P4086140334426156361
-
-`floor(n*root(3, 2)/2)%((n+1)^3)`
--/
-
-namespace A172475.P4086140334426156361
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊(n : ℝ) * (3 : ℝ) ^ (1 / (2 : ℝ)) / 2⌋ ((n + 1) ^ 3 : ℤ)
-
-end
-
-end A172475.P4086140334426156361
-
-namespace A172475
-
-/-- `floor(n*root(3, 2)/2)%((n+1)^3)` -/
-def P4086140334426156361.Spec : Prop :=
-  ∀ n, P4086140334426156361.a n = A172475 n
 
 end A172475
 
@@ -10038,29 +9912,6 @@ def P6456394534622672845.Spec : Prop :=
 theorem P6456394534622672845.correct : P6456394534622672845.Spec := by
   intro n
   simp only [A172476]
-
-end A172476
-
-/-! ## A172476.P1680767497549787507
-
-`floor(n/root(6, 2))%(n+1)`
--/
-
-namespace A172476.P1680767497549787507
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊(n : ℝ) / (6 : ℝ) ^ (1 / (2 : ℝ))⌋ (n + 1 : ℤ)
-
-end
-
-end A172476.P1680767497549787507
-
-namespace A172476
-
-/-- `floor(n/root(6, 2))%(n+1)` -/
-def P1680767497549787507.Spec : Prop :=
-  ∀ n, P1680767497549787507.a n = A172476 n
 
 end A172476
 
@@ -11046,7 +10897,7 @@ end A172481
 /-!
 # A172482: a(n) = (1+n)*(9 + 11*n + 4*n^2)/3.
 
-The programs for A172482, the canonical program `A172482.P10586702625877607531` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A172482 has offset 0).
+The programs for A172482, the canonical program `A172482.P10586702625877607531` is in `Seq.B000.C030`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A172482 has offset 0).
 
 The definition of A172482 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A172482.anchor (n : ℕ) : (A172482 n : ℚ) = ((1 + n) * (9 + 11 * n + 4 * n ^ 2) : ℚ) / 3` in `Proof.A172.A172482`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -11078,7 +10929,7 @@ end A172482
 
 `(1+n)*(9+11*n+4*n²)/3`
 
-The canonical program, it is in `Seq.B000.C029`.
+The canonical program, it is in `Seq.B000.C030`.
 -/
 
 namespace A172482
@@ -11708,7 +11559,7 @@ end A172484.P181959074242404296
 /-!
 # A172485: The case S(-1,-2,3) of the family of self-convolutive recurrences studied by Martin and Kearney.
 
-The programs for A172485, the canonical program `A172485.P17419333862786437171` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A172485 has offset 1).
+The programs for A172485, the canonical program `A172485.P17419333862786437171` is in `Seq.B000.C030`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A172485 has offset 1).
 
 The definition of A172485 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -11717,7 +11568,7 @@ The definition of A172485 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+2x+2x^2)/(1+3x+6x^2+6x^3))`
 
-The canonical program, it is in `Seq.B000.C029`.
+The canonical program, it is in `Seq.B000.C030`.
 -/
 
 namespace A172485
@@ -12414,7 +12265,7 @@ end A172491.P180513780451268576
 /-!
 # A172492: a(n) = (n!)^2*(n+1)!.
 
-The programs for A172492, the canonical program `A172492.P16611603071618886498` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A172492 has offset 0).
+The programs for A172492, the canonical program `A172492.P16611603071618886498` is in `Seq.B000.C030`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A172492 has offset 0).
 
 The definition of A172492 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `n!²*(n+1)!` (program `A172492.P16611603071618886498`, by `A172492.P16611603071618886498.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -12423,7 +12274,7 @@ The definition of A172492 is `verified`: the Lean definition is proven equivalen
 
 `n!²*(n+1)!`
 
-The canonical program, it is in `Seq.B000.C029`.
+The canonical program, it is in `Seq.B000.C030`.
 -/
 
 namespace A172492

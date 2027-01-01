@@ -81,6 +81,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -1712,21 +1713,6 @@ end A235120.P17783060687070154724
 The programs for A235123, there is no canonical definition to state claims against.
 -/
 
-/-! ## A235123.P12258522468462639391
-
-`floor(log(A271227(n+1)%A141214(n)))`
--/
-
-namespace A235123.P12258522468462639391
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊Real.log (Int.tmod (A271227 (n + 1)) (A141214 n) : ℝ)⌋
-
-end
-
-end A235123.P12258522468462639391
-
 /-! ## A235123.P8674761961710854382
 
 `A004218(A102363(n)*A337880(n+1))`
@@ -1777,21 +1763,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A235124.P15600665363371380129
-
-/-! ## A235124.P12955593403385337096
-
-`A235125(n+2)%A073261(n)`
--/
-
-namespace A235124.P12955593403385337096
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A235125 (n + 2)) (A073261 n)
-
-end
-
-end A235124.P12955593403385337096
 
 /-! ## A235124.P12974730894829870491
 

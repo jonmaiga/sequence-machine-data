@@ -444,21 +444,6 @@ end A371107.P7207065958083064555
 The programs for A371108, there is no canonical definition to state claims against.
 -/
 
-/-! ## A371108.P4775861038539491148
-
-`A371050(n+1)%A125063(n+3)`
--/
-
-namespace A371108.P4775861038539491148
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A371050 (n + 1)) (A125063 (n + 3))
-
-end
-
-end A371108.P4775861038539491148
-
 /-! ## A371108.P13513302129577136992
 
 `A371084(A000079(n))+A371050(n+1)`
@@ -473,21 +458,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A371108.P13513302129577136992
-
-/-! ## A371108.P10594208971994243846
-
-`A371050(n+1)%A094377(A240078(n))`
--/
-
-namespace A371108.P10594208971994243846
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A371050 (n + 1)) (A094377 (A240078 n).toNat)
-
-end
-
-end A371108.P10594208971994243846
 
 /-! ## A371108.P12697328190846032241
 
@@ -621,21 +591,6 @@ end
 
 end A371110.P9052287675331237153
 
-/-! ## A371110.P13022090378851120573
-
-`A371056(n+1)%A020231(A274861(n))`
--/
-
-namespace A371110.P13022090378851120573
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A371056 (n + 1)) (A020231 (A274861 n).toNat)
-
-end
-
-end A371110.P13022090378851120573
-
 /-!
 # A371111: Ternary numbers that are concatenated runs C(1)A(1)B(1)C(2)A(2)B(2)...C(k)A(k)B(k), where A(i) is a run of 1's, B(i) a run of 0's, and C(i) a run of 2's, for i = 1..k.
 
@@ -722,21 +677,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A371112.P2929404694595845989
-
-/-! ## A371112.P10380220275667406195
-
-`A371052(n+1)%A326183(2*n+3)`
--/
-
-namespace A371112.P10380220275667406195
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A371052 (n + 1)) (A326183 (2 * n + 3))
-
-end
-
-end A371112.P10380220275667406195
 
 /-! ## A371112.P5991442836417788121
 
@@ -2795,21 +2735,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A371152.P16666443229055447334
-
-/-! ## A371152.P1609217827442563253
-
-`A362814(n+1)%A059802(n+5)`
--/
-
-namespace A371152.P1609217827442563253
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A362814 (n + 1)) (A059802 (n + 5))
-
-end
-
-end A371152.P1609217827442563253
 
 /-! ## A371152.P13472914302352464701
 
@@ -5808,27 +5733,6 @@ def P1507764999903343722.Spec : Prop :=
   ∀ n, P1507764999903343722.a n = A371188 (n + 1)
 
 end A371188
-
-/-!
-# A371189: The smaller of a pair of successive cubefull numbers without a powerful number between them.
-
-The programs for A371189, there is no canonical definition to state claims against.
--/
-
-/-! ## A371189.P7006977946302474773
-
-`A036966(A218444(3*n+4)%A115763(n+1))`
--/
-
-namespace A371189.P7006977946302474773
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A036966 (Int.tmod (A218444 (3 * n + 4)) (A115763 (n + 1))).toNat
-
-end
-
-end A371189.P7006977946302474773
 
 /-!
 # A371190: The smaller of a pair of successive powerful numbers without a nonsquarefree number between them.

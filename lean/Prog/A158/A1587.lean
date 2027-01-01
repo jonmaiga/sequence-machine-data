@@ -107,7 +107,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.bitwise_constants
@@ -10861,29 +10860,6 @@ theorem P4718208357807946509.correct : P4718208357807946509.Spec := by
 
 end A158767
 
-/-! ## A158767.P4309164992395802881
-
-`(19*n*4*n+1)%A002309(n+4)`
--/
-
-namespace A158767.P4309164992395802881
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (19 * n * (4 * n) + 1 : ℤ) (A002309 (n + 4))
-
-end
-
-end A158767.P4309164992395802881
-
-namespace A158767
-
-/-- `(19*n*4*n+1)%A002309(n+4)` -/
-def P4309164992395802881.Spec : Prop :=
-  ∀ n, P4309164992395802881.a n = A158767 n
-
-end A158767
-
 /-! ## A158767.P343916460865058940
 
 `ceil(A158593(2*n)/2)`
@@ -13254,39 +13230,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A158777.P1506936260072262936
-
-/-! ## A158777.P8950551134234561662
-
-`A138108(n)%A244018(A286603(3*n+1))`
--/
-
-namespace A158777.P8950551134234561662
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A138108 n) (A244018 (A286603 (3 * n + 1)).toNat)
-
-end
-
-end A158777.P8950551134234561662
-
-/-! ## A158777.P14664455443866599973
-
-`A138108(n)%record[A025419(n+1)]`
--/
-
-namespace A158777.P14664455443866599973
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A025419 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A138108 n) (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n))
-
-end
-
-end A158777.P14664455443866599973
 
 /-!
 # A158778: G.f.: (1+3*x+12*x^2+48*x^3)/(1-x-256*x^4).

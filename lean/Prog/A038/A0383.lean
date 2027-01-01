@@ -41,6 +41,7 @@ import Seq.B000.C043
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
+import Seq.B000.C048
 import Seq.B000.C049
 import Seq.B000.C050
 import Seq.B000.C053
@@ -16833,21 +16834,6 @@ end A038354.P9784364202844072178
 
 The programs for A038355, there is no canonical definition to state claims against.
 -/
-
-/-! ## A038355.P13498721539566091661
-
-`A037465(A039292(n+1)%A035125(3*n+1))`
--/
-
-namespace A038355.P13498721539566091661
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A037465 (Int.tmod (A039292 (n + 1)) (A035125 (3 * n + 1))).toNat
-
-end
-
-end A038355.P13498721539566091661
 
 /-! ## A038355.P2072350371061230352
 

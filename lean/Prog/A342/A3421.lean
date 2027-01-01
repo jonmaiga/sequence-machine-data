@@ -6371,89 +6371,26 @@ end
 
 end A342163.P17175509778626064231
 
-/-! ## A342163.P12449882404397891902
+/-! ## A342163.P15664505964278436876
 
-`∑[abs(Δ[A184677(n)])]`
+`∑[Δ[A184677(n)]]`
 -/
 
-namespace A342163.P12449882404397891902
+namespace A342163.P15664505964278436876
 noncomputable section
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A184677 n
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |f2 (n + 1) - f2 n|
+  f2 (n + 1) - f2 n
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   ∑ j ∈ Finset.range (n + 1), f1 j
 
 end
 
-end A342163.P12449882404397891902
-
-/-! ## A342163.P15623704387647190307
-
-`∑[A000027(Δ[A184677(n)])]`
--/
-
-namespace A342163.P15623704387647190307
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A184677 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000027 (f2 (n + 1) - f2 n).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A342163.P15623704387647190307
-
-/-! ## A342163.P10297177805363287287
-
-`∑[Δ[A184677(n)]%A039833(n+1)]`
--/
-
-namespace A342163.P10297177805363287287
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A184677 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) (A039833 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A342163.P10297177805363287287
-
-/-! ## A342163.P9781520654944209766
-
-`∑[A028310(Δ[A184677(n)])]`
--/
-
-namespace A342163.P9781520654944209766
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A184677 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A028310 (f2 (n + 1) - f2 n).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A342163.P9781520654944209766
+end A342163.P15664505964278436876
 
 /-!
 # A342165: A fractal-like sequence: erase the terms that have a prime index, the non-erased terms rebuild the original sequence.
@@ -9576,21 +9513,6 @@ end A342188
 
 The programs for A342189, there is no canonical definition to state claims against.
 -/
-
-/-! ## A342189.P14366243190788365872
-
-`A068140(A074946(n+1)%A109317(3*(n+1)))`
--/
-
-namespace A342189.P14366243190788365872
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A068140 (Int.tmod (A074946 (n + 1)) (A109317 (3 * (n + 1)))).toNat
-
-end
-
-end A342189.P14366243190788365872
 
 /-! ## A342189.P18291074581288806898
 

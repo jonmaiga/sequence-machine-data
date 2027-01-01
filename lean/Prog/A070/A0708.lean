@@ -83,7 +83,6 @@ import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B006.C002
-import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B009.C000
@@ -1945,21 +1944,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A070807.P9496970426575034666
-
-/-! ## A070807.P9687848212386012428
-
-`A018252(A138389(n+2)%A138391(n+2))`
--/
-
-namespace A070807.P9687848212386012428
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A018252 (Int.tmod (A138389 (n + 2)) (A138391 (n + 2))).toNat
-
-end
-
-end A070807.P9687848212386012428
 
 /-! ## A070807.P5509105114568499473
 
@@ -8593,21 +8577,6 @@ end
 
 end A070869.P8925181570084163410
 
-/-! ## A070869.P6727802630016095582
-
-`A055944(a(A023443(n)))%A058042(n)` with `a(0)=16`
--/
-
-namespace A070869.P6727802630016095582
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [16] fun n a =>
-  Int.tmod (A055944 (a (A023443 n).toNat).toNat) (A058042 n)
-
-end
-
-end A070869.P6727802630016095582
-
 /-!
 # A070870: a(1) = 6; a(n+1) = (a(n)+1)/2 if a(n) odd, or 5*a(n)/2 if a(n) even.
 
@@ -14373,21 +14342,6 @@ end A070894.P6971201316879114010
 
 The programs for A070895, there is no canonical definition to state claims against.
 -/
-
-/-! ## A070895.P15634229620797538271
-
-`A093641(A204849(n)%A260016(n+2))`
--/
-
-namespace A070895.P15634229620797538271
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A093641 (Int.tmod (A204849 n) (A260016 (n + 2))).toNat
-
-end
-
-end A070895.P15634229620797538271
 
 /-! ## A070895.P7038834260109401790
 

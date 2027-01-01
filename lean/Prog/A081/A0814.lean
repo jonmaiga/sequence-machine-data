@@ -6374,32 +6374,6 @@ theorem P11624906606990113985.correct : P11624906606990113985.Spec := by
 
 end A081436
 
-/-! ## A081436.P4760995622533691338
-
-`(n+1)^3-∑[n%(n+1)]`
--/
-
-namespace A081436.P4760995622533691338
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n % (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((n + 1) ^ 3 : ℤ) - ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ)
-
-end
-
-end A081436.P4760995622533691338
-
-namespace A081436
-
-/-- `(n+1)^3-∑[n%(n+1)]` -/
-def P4760995622533691338.Spec : Prop :=
-  ∀ n, P4760995622533691338.a n = A081436 n
-
-end A081436
-
 /-! ## A081436.P12019514093407066177
 
 `(n+1)^3-∑[gcd(n, 2*n)]`

@@ -3563,21 +3563,6 @@ end A069669.P15389043335613225692
 The programs for A069671, there is no canonical definition to state claims against.
 -/
 
-/-! ## A069671.P2287655917678481099
-
-`A119033(floor(5*n/3)+1)%A206856(n+1)`
--/
-
-namespace A069671.P2287655917678481099
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A119033 (⌊5 * ((n : ℚ) / 3)⌋ + 1).toNat) (A206856 (n + 1))
-
-end
-
-end A069671.P2287655917678481099
-
 /-! ## A069671.P13492926367233487214
 
 `A119033(lt[A002866(n), A281519(n)])`

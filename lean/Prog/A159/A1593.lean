@@ -463,21 +463,6 @@ end A159313.P10463131128275492758
 The programs for A159314, there is no canonical definition to state claims against.
 -/
 
-/-! ## A159314.P2728959722738624353
-
-`A077337(A111528(n)%A141214(2*n+1))`
--/
-
-namespace A159314.P2728959722738624353
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A077337 (Int.tmod (A111528 n) (A141214 (2 * n + 1))).toNat
-
-end
-
-end A159314.P2728959722738624353
-
 /-! ## A159314.P3713211869443687679
 
 `A185255(2*(n+1))+A084937(A111528(n))`

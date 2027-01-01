@@ -1613,29 +1613,6 @@ def P10505926017623411554.Spec : Prop :=
 
 end A176313
 
-/-! ## A176313.P8842593834338890512
-
-`A399087(n+1)%A213301(n)`
--/
-
-namespace A176313.P8842593834338890512
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A399087 (n + 1)) (A213301 n)
-
-end
-
-end A176313.P8842593834338890512
-
-namespace A176313
-
-/-- `A399087(n+1)%A213301(n)` -/
-def P8842593834338890512.Spec : Prop :=
-  ∀ n, P8842593834338890512.a n = A176313 (n + 1)
-
-end A176313
-
 /-! ## A176313.P10893312536528415716
 
 `A399087(A187829(n+1))`
@@ -3657,21 +3634,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A176334.P11011207851945355778
-
-/-! ## A176334.P5179401283608135056
-
-`A036618(n+1)+A036636(n)%A139491(2*n+1)`
--/
-
-namespace A176334.P5179401283608135056
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A036618 (n + 1) + Int.tmod (A036636 n) (A139491 (2 * n + 1))
-
-end
-
-end A176334.P5179401283608135056
 
 /-!
 # A176335: Central coefficients T(2n,n) of number triangle A176331.
@@ -7151,29 +7113,29 @@ theorem P7823443138610727659.correct : P7823443138610727659.Spec := by
 
 end A176360
 
-/-! ## A176360.P14254555744911554562
+/-! ## A176360.P18057482888508925217
 
-`∑{#}[1, C(floor(n*2/π)%4, #)%7]`
+`∑{#}[1, C(floor(n*2/π)%4, #)]`
 -/
 
-namespace A176360.P14254555744911554562
+namespace A176360.P18057482888508925217
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   1
 
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1), Nat.choose (Int.tmod ⌊(n * 2 : ℝ) / Real.pi⌋ 4).toNat k % 7
+  ∑ k ∈ Finset.range (f1 n + 1), Nat.choose (Int.tmod ⌊(n * 2 : ℝ) / Real.pi⌋ 4).toNat k
 
 end
 
-end A176360.P14254555744911554562
+end A176360.P18057482888508925217
 
 namespace A176360
 
-/-- `∑{#}[1, C(floor(n*2/π)%4, #)%7]` -/
-def P14254555744911554562.Spec : Prop :=
-  ∀ n, (P14254555744911554562.a n : ℤ) = A176360 n
+/-- `∑{#}[1, C(floor(n*2/π)%4, #)]` -/
+def P18057482888508925217.Spec : Prop :=
+  ∀ n, (P18057482888508925217.a n : ℤ) = A176360 n
 
 end A176360
 
@@ -8919,21 +8881,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A176390.P14508302069979986402
-
-/-! ## A176390.P8213718444044812008
-
-`abs(A015141(n)%A057629(n+1))`
--/
-
-namespace A176390.P8213718444044812008
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |Int.tmod (A015141 n) (A057629 (n + 1))|
-
-end
-
-end A176390.P8213718444044812008
 
 /-! ## A176390.P15049962120948210559
 

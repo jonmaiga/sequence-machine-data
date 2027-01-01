@@ -28,7 +28,6 @@ import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C034
-import Seq.B000.C035
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C040
@@ -882,24 +881,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A032720.P538887912761825188
-
-/-! ## A032720.P15385840004735146178
-
-`∑[A213088(n+1)%A077622(n+1)]`
--/
-
-namespace A032720.P15385840004735146178
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A213088 (n + 1)) (A077622 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A032720.P15385840004735146178
 
 /-!
 # A032721: Numbers k such that k prefixed by '4' and followed by '7' is prime.
@@ -2837,27 +2818,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A032762.P2777523381124920361
-
-/-!
-# A032763: Take list of even numbers, move left digit of each term to end of previous term.
-
-The programs for A032763, there is no canonical definition to state claims against.
--/
-
-/-! ## A032763.P11125813546640764177
-
-`A032762(A214671(n)%A005006(n+1))`
--/
-
-namespace A032763.P11125813546640764177
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A032762 (Int.tmod (A214671 n) (A005006 (n + 1))).toNat
-
-end
-
-end A032763.P11125813546640764177
 
 /-!
 # A032764: Take list of odd numbers, move left digit of each term to end of previous term.

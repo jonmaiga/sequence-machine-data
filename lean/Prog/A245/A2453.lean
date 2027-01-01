@@ -6298,29 +6298,6 @@ def P9906585733871995377.Spec : Prop :=
 
 end A245342
 
-/-! ## A245342.P7145489695617664249
-
-`A326746(A024639(n)%A173547(n))`
--/
-
-namespace A245342.P7145489695617664249
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A326746 (Int.tmod (A024639 n) (A173547 (n + 15))).toNat
-
-end
-
-end A245342.P7145489695617664249
-
-namespace A245342
-
-/-- `A326746(A024639(n)%A173547(n))` -/
-def P7145489695617664249.Spec : Prop :=
-  ∀ n, P7145489695617664249.a n = A245342 n
-
-end A245342
-
 /-! ## A245342.P15719637588302256369
 
 `A004092(5*A024639(n))`
@@ -7074,29 +7051,6 @@ def P11356846354475153447.Spec : Prop :=
 
 end A245349
 
-/-! ## A245349.P16313942452369638130
-
-`A326746(A024641(n)%(2^n))`
--/
-
-namespace A245349.P16313942452369638130
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A326746 (Int.tmod (A024641 n) (2 ^ n : ℤ)).toNat
-
-end
-
-end A245349.P16313942452369638130
-
-namespace A245349
-
-/-- `A326746(A024641(n)%(2^n))` -/
-def P16313942452369638130.Spec : Prop :=
-  ∀ n, P16313942452369638130.a n = A245349 n
-
-end A245349
-
 /-!
 # A245350: Sum of digits of n written in fractional base 9/4.
 
@@ -7170,29 +7124,6 @@ namespace A245350
 /-- `∑{digits}[A024652(n), #]` -/
 def P1894926942260108380.Spec : Prop :=
   ∀ n, (P1894926942260108380.a n : ℤ) = A245350 n
-
-end A245350
-
-/-! ## A245350.P15914684999262551413
-
-`A326746(A024652(n)%A000079(n))`
--/
-
-namespace A245350.P15914684999262551413
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A326746 (Int.tmod (A024652 n) (A000079 n)).toNat
-
-end
-
-end A245350.P15914684999262551413
-
-namespace A245350
-
-/-- `A326746(A024652(n)%A000079(n))` -/
-def P15914684999262551413.Spec : Prop :=
-  ∀ n, P15914684999262551413.a n = A245350 n
 
 end A245350
 
@@ -9065,24 +8996,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A245371.P15778424329948617571
-
-/-! ## A245371.P6073435800266880723
-
-`∑[A000292(A010109(n)%A028788(3*(n+1))+1)]²`
--/
-
-namespace A245371.P6073435800266880723
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000292 (Int.tmod (A010109 n) (A028788 (3 * (n + 1))) + 1).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (∑ j ∈ Finset.range (n + 1), f1 j) ^ 2
-
-end
-
-end A245371.P6073435800266880723
 
 /-!
 # A245373: G.f.: Sum_{n>=0} x^n / ( (1+x)^(n+1) * (1 - 2*(n+1)*x) ).

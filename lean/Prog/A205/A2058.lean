@@ -87,7 +87,6 @@ import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
-import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
@@ -6640,21 +6639,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A205869.P15029184328937664210
-
-/-! ## A205869.P633522289974512678
-
-`A022144(A205870(n+1)%A016971(n))`
--/
-
-namespace A205869.P633522289974512678
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A022144 (Int.tmod (A205870 (n + 1)) (A016971 n)).toNat
-
-end
-
-end A205869.P633522289974512678
 
 /-!
 # A205870: [s(k)-s(j)]/8, where the pairs (k,j) are given by A205867 and A205868, and s(k) denotes the (k+1)-st Fibonacci number.

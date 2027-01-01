@@ -78,7 +78,6 @@ import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B006.C002
 import Seq.B007.C000
-import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B009.C000
 import Seq.B010.C000
@@ -2267,29 +2266,6 @@ def P3839409065096954664.Spec : Prop :=
 
 end A385827
 
-/-! ## A385827.P4758295624916114426
-
-`A247832((2*(n+1))%A357060(n))-2`
--/
-
-namespace A385827.P4758295624916114426
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A247832 (Int.tmod (2 * (n + 1) : ℤ) (A357060 n)).toNat - 2
-
-end
-
-end A385827.P4758295624916114426
-
-namespace A385827
-
-/-- `A247832((2*(n+1))%A357060(n))-2` -/
-def P4758295624916114426.Spec : Prop :=
-  ∀ n, P4758295624916114426.a n = A385827 n
-
-end A385827
-
 /-!
 # A385828: a(n) = Sum_{k=0..n} (binomial(n, k) mod 11).
 
@@ -2574,24 +2550,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A385845.P14778248293253657039
-
-/-! ## A385845.P15934588478716814902
-
-`∏[A098538(n)%A061967(2*n+3)]`
--/
-
-namespace A385845.P15934588478716814902
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A098538 n) (A061967 (2 * n + 3))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∏ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A385845.P15934588478716814902
 
 /-!
 # A385846: G.f. A(x) satisfies A(x) = 1/((1 - x) * (1 - x^5*A''''(x))).
@@ -3577,29 +3535,6 @@ namespace A385866
 /-- `A403678(A339635(n+1))` -/
 def P3354635909360520271.Spec : Prop :=
   ∀ n, P3354635909360520271.a n = A385866 (n + 2)
-
-end A385866
-
-/-! ## A385866.P1741862080271025648
-
-`A000196(A339635(n+1)%A089392(3*n+4))`
--/
-
-namespace A385866.P1741862080271025648
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000196 (Int.tmod (A339635 (n + 1)) (A089392 (3 * n + 4))).toNat
-
-end
-
-end A385866.P1741862080271025648
-
-namespace A385866
-
-/-- `A000196(A339635(n+1)%A089392(3*n+4))` -/
-def P1741862080271025648.Spec : Prop :=
-  ∀ n, P1741862080271025648.a n = A385866 (n + 2)
 
 end A385866
 
@@ -4769,27 +4704,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A385882.P7566969405100898029
-
-/-!
-# A385883: Values of v in the quartets (1, u, v, w) of type 2; i.e., values of v for solutions to (1 + u) = v(v - w), in positive integers, with v > 1, sorted by nondecreasing values of u; see A386218.
-
-The programs for A385883, there is no canonical definition to state claims against.
--/
-
-/-! ## A385883.P17405291712458055369
-
-`(A386218(n+1)+1)/(A386218(n+1)-A385182(n+1))%A383925(2*n+1)`
--/
-
-namespace A385883.P17405291712458055369
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A386218 (n + 1) + 1 : ℚ) / (Int.tmod (A386218 (n + 1) - A385182 (n + 1)) (A383925 (2 * n + 1)) : ℚ)
-
-end
-
-end A385883.P17405291712458055369
 
 /-!
 # A385884: Values of u in the quartets (2, u, v, w) of type 2; i.e., values of u for solutions to 2*(2 + u) = v*(v - w), in positive integers, with v > 1, sorted by nondecreasing values of u; see Comments.
@@ -6601,21 +6515,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A385895.P11300430307167323011
-
-/-! ## A385895.P1289044168613365781
-
-`A006046(A008281(n)%A065374(n+1))`
--/
-
-namespace A385895.P1289044168613365781
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A006046 (Int.tmod (A008281 n) (A065374 (n + 1))).toNat
-
-end
-
-end A385895.P1289044168613365781
 
 /-! ## A385895.P11998571614779504606
 

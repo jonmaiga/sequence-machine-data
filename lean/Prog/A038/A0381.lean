@@ -2658,21 +2658,6 @@ end A038114.P7729786790521481083
 The programs for A038115, there is no canonical definition to state claims against.
 -/
 
-/-! ## A038115.P17130668122039054689
-
-`A038116(A038128(2*n)%A038120(n))`
--/
-
-namespace A038115.P17130668122039054689
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A038116 (Int.tmod (A038128 (2 * n)) (A038120 n)).toNat
-
-end
-
-end A038115.P17130668122039054689
-
 /-! ## A038115.P10113499528339935455
 
 `filter[A037089(n), A130630(#)]`
@@ -2772,21 +2757,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A038116.P5520867424609461036
-
-/-! ## A038116.P14394928736882441687
-
-`A038118(A007094(n)%A038120(n))`
--/
-
-namespace A038116.P14394928736882441687
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A038118 (Int.tmod (A007094 n) (A038120 n)).toNat
-
-end
-
-end A038116.P14394928736882441687
 
 /-! ## A038116.P12461423323475353162
 
@@ -5544,21 +5514,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A038134.P15259917670741867773
-
-/-! ## A038134.P8593298752691904362
-
-`A389713(n+1)%A034820(n)`
--/
-
-namespace A038134.P8593298752691904362
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A389713 (n + 1)) (A034820 n)
-
-end
-
-end A038134.P8593298752691904362
 
 /-! ## A038134.P12313250082568963615
 

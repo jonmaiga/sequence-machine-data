@@ -25,7 +25,6 @@ import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
-import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
@@ -784,21 +783,6 @@ end A393136.P6778443799080089074
 
 The programs for A393137, there is no canonical definition to state claims against.
 -/
-
-/-! ## A393137.P7684150606749045821
-
-`A172266(A032741(n)%A179406(n+1))`
--/
-
-namespace A393137.P7684150606749045821
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A172266 (Int.tmod (A032741 n) (A179406 (n + 1))).toNat
-
-end
-
-end A393137.P7684150606749045821
 
 /-! ## A393137.P7331336240493239781
 

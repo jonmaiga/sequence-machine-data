@@ -85,6 +85,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold
@@ -2747,21 +2748,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A305347.P6948460610959995614
-
-/-! ## A305347.P12844180421805252195
-
-`A316615(n+1)%A002762(n)`
--/
-
-namespace A305347.P12844180421805252195
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A316615 (n + 1)) (A002762 n)
-
-end
-
-end A305347.P12844180421805252195
 
 /-!
 # A305348: a(n) is the smallest number k such that k * A002202(n) is not a term of A000010.

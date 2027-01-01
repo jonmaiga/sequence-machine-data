@@ -4387,26 +4387,26 @@ end
 
 end A295165.P13348986317494981371
 
-/-! ## A295165.P10430413227971866591
+/-! ## A295165.P2045525605196343493
 
-`eq[1, A335750(A285572(abs(2-n)+n))%13]`
+`eq[1, A335750(A285572(abs(2-n)+n))]`
 -/
 
-namespace A295165.P10430413227971866591
+namespace A295165.P2045525605196343493
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   1
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A335750 (A285572 (|2 - (n : ℤ)| + (n : ℤ)).toNat).toNat) 13
+  A335750 (A285572 (|2 - (n : ℤ)| + (n : ℤ)).toNat).toNat
 
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n
 
 end
 
-end A295165.P10430413227971866591
+end A295165.P2045525605196343493
 
 /-!
 # A295166: Chromatic invariant of the n-cocktail party graph.

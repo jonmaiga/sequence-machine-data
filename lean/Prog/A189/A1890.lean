@@ -36,7 +36,6 @@ import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C043
 import Seq.B000.C044
-import Seq.B000.C045
 import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
@@ -1174,21 +1173,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A189008.P16531300916226967123
-
-/-! ## A189008.P6952112464013447865
-
-`1-a(n-A048766(n)%A177763(n+2))` with `a(0)=0`
--/
-
-namespace A189008.P6952112464013447865
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
-  1 - a ((n : ℤ) - Int.tmod (A048766 n) (A177763 (n + 2))).toNat
-
-end
-
-end A189008.P6952112464013447865
 
 /-! ## A189008.P13890260328071349083
 
@@ -10878,16 +10862,16 @@ end
 
 end A189091.P2966278068811724150
 
-/-! ## A189091.P1504355319393604062
+/-! ## A189091.P5700946444307296144
 
-`char[(A189093(A028310(n))-1)%A249680(n)]`
+`char[A189093(A028310(n))-1]`
 -/
 
-namespace A189091.P1504355319393604062
+namespace A189091.P5700946444307296144
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A189093 (A028310 n).toNat - 1) (A249680 n)
+  A189093 (A028310 n).toNat - 1
 
 open Classical in
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
@@ -10895,22 +10879,7 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A189091.P1504355319393604062
-
-/-! ## A189091.P10042006345080080900
-
-`A298952(A187769(n)%A250004(n+1))`
--/
-
-namespace A189091.P10042006345080080900
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A298952 (Int.tmod (A187769 n) (A250004 (n + 1))).toNat
-
-end
-
-end A189091.P10042006345080080900
+end A189091.P5700946444307296144
 
 /-! ## A189091.P8085722781801660544
 

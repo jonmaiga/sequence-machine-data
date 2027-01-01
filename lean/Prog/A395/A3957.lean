@@ -9,7 +9,6 @@ import Seq.B000.C006
 import Seq.B000.C007
 import Seq.B000.C008
 import Seq.B000.C009
-import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C015
@@ -67,7 +66,6 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
-import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -1209,21 +1207,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A395726.P12777713662075724147
-
-/-! ## A395726.P10352436272724436727
-
-`A333627(A048993(n)%A086123(n+1))`
--/
-
-namespace A395726.P10352436272724436727
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A333627 (Int.tmod (A048993 n) (A086123 (n + 1))).toNat
-
-end
-
-end A395726.P10352436272724436727
 
 /-!
 # A395735: Expansion of (Sum_{k>=0} binomial(5*k,k) * x^k)^4.

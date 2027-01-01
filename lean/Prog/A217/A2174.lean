@@ -5706,24 +5706,6 @@ end
 
 end A217484.P8822606974862622554
 
-/-! ## A217484.P3490133216893350019
-
-`A080253(n)+a((n-1)%p?[A054406(n+1)])` with `a(0)=1`
--/
-
-namespace A217484.P3490133216893350019
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A054406 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A080253 n + a (Int.tmod ((n : ℤ) - 1) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))).toNat
-
-end
-
-end A217484.P3490133216893350019
-
 /-!
 # A217485: Convolution of the numbers in sequence A080253.
 

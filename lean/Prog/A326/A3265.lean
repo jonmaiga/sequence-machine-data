@@ -459,47 +459,26 @@ end
 
 end A326502.P13092363509212824471
 
-/-! ## A326502.P15615445600030064381
+/-! ## A326502.P4896301229274541972
 
-`∑[abs(Δ[A254297(n+1)])]`
+`∑[Δ[A254297(n+1)]]`
 -/
 
-namespace A326502.P15615445600030064381
+namespace A326502.P4896301229274541972
 noncomputable section
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A254297 (n + 1)
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |f2 (n + 1) - f2 n|
+  f2 (n + 1) - f2 n
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   ∑ j ∈ Finset.range (n + 1), f1 j
 
 end
 
-end A326502.P15615445600030064381
-
-/-! ## A326502.P17456544832466672207
-
-`∑[Δ[A254297(n+1)]%A017331(n)]`
--/
-
-namespace A326502.P17456544832466672207
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A254297 (n + 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) (A017331 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A326502.P17456544832466672207
+end A326502.P4896301229274541972
 
 /-! ## A326502.P3164092787261544344
 
@@ -2384,21 +2363,6 @@ end
 
 end A326534.P14881059628668876014
 
-/-! ## A326534.P9237300249616942153
-
-`A298538(n+1)%A002762(n)`
--/
-
-namespace A326534.P9237300249616942153
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A298538 (n + 1)) (A002762 n)
-
-end
-
-end A326534.P9237300249616942153
-
 /-!
 # A326535: MM-numbers of multiset partitions where each part has a different sum.
 
@@ -2434,21 +2398,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A326535.P12315259393222655260
-
-/-! ## A326535.P12333407025165870540
-
-`A298540(n+1)%A002189(n)`
--/
-
-namespace A326535.P12333407025165870540
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A298540 (n + 1)) (A002189 n)
-
-end
-
-end A326535.P12333407025165870540
 
 /-! ## A326535.P675433190362067588
 
@@ -2545,21 +2494,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A326536.P9929177688238812298
-
-/-! ## A326536.P6446151849086704613
-
-`A322902(n+1)%A002762(n)`
--/
-
-namespace A326536.P6446151849086704613
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A322902 (n + 1)) (A002762 n)
-
-end
-
-end A326536.P6446151849086704613
 
 /-!
 # A326537: MM-numbers of multiset partitions where each part has a different average.

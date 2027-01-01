@@ -59,7 +59,6 @@ import Seq.B003.C002
 import Seq.B004.C000
 import Seq.B004.C003
 import Seq.B005.C000
-import Seq.B005.C001
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B007.C000
@@ -2646,21 +2645,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A228717.P16719432157862653708
-
-/-! ## A228717.P7105910192948728285
-
-`A235224(A324564(n)%A324636(n+9))`
--/
-
-namespace A228717.P7105910192948728285
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A235224 (Int.tmod (A324564 n) (A324636 (n + 9))).toNat
-
-end
-
-end A228717.P7105910192948728285
 
 /-!
 # A228718: Sequence taken from Garvan's paper (see slides 28, 29).

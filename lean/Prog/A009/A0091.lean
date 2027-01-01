@@ -83,7 +83,7 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
-import Seq.Opaque.C013
+import Seq.Opaque.C012
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -91,7 +91,6 @@ import Seq.Opaque.C017
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind_references
@@ -4005,21 +4004,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A009150.P10735465251863239591
-
-/-! ## A009150.P365784679160330424
-
-`A009217(n)-(A024258(n)+A024258(n)%A013725(n))`
--/
-
-namespace A009150.P365784679160330424
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A009217 n - (A024258 n + Int.tmod (A024258 n) (A013725 n))
-
-end
-
-end A009150.P365784679160330424
 
 /-! ## A009150.P9499631912624966313
 

@@ -2437,21 +2437,6 @@ end
 
 end A350529.P6479255748367271329
 
-/-! ## A350529.P16447495069986377112
-
-`A353434(n%A089321(n+1))`
--/
-
-namespace A350529.P16447495069986377112
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A353434 (Int.tmod (n : ℤ) (A089321 (n + 1))).toNat
-
-end
-
-end A350529.P16447495069986377112
-
 /-! ## A350529.P15446970418246674538
 
 `A353434(A055644(n))`
@@ -7259,21 +7244,6 @@ end A350595
 
 The programs for A350597, there is no canonical definition to state claims against.
 -/
-
-/-! ## A350597.P10505292101513837921
-
-`A335105(n+1)%26`
--/
-
-namespace A350597.P10505292101513837921
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A335105 (n + 1)) 26
-
-end
-
-end A350597.P10505292101513837921
 
 /-! ## A350597.P14252580551165090467
 

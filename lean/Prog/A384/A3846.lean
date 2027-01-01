@@ -82,6 +82,7 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
+import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -1757,24 +1758,6 @@ def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
 end
 
 end A384627.P10410284434007291654
-
-/-! ## A384627.P3380321387917947862
-
-`Δ[(floor(n/3)*(floor(n/3)-1)/2)%A066730(n+1)]`
--/
-
-namespace A384627.P3380321387917947862
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway ((⌊(n : ℚ) / 3⌋ * (⌊(n : ℚ) / 3⌋ - 1) : ℚ) / 2)) (A066730 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A384627.P3380321387917947862
 
 /-! ## A384627.P14444236997516270870
 

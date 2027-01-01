@@ -455,42 +455,6 @@ def P16732080334501746238.Spec : Prop :=
 end A393011
 
 /-!
-# A393012: List giving least 5-rough number (A007310) of each prime signature.
-
-The programs for A393012, there is no canonical definition to state claims against.
--/
-
-/-! ## A393012.P1935066094573766842
-
-`A003961(A131801(n)%A280546(n+1))`
--/
-
-namespace A393012.P1935066094573766842
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003961 (Int.tmod (A131801 n) (A280546 (n + 1))).toNat
-
-end
-
-end A393012.P1935066094573766842
-
-/-! ## A393012.P3299312569904032779
-
-`A003961(A131801(n)%A277260(n+1))`
--/
-
-namespace A393012.P3299312569904032779
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003961 (Int.tmod (A131801 n) (A277260 (n + 1))).toNat
-
-end
-
-end A393012.P3299312569904032779
-
-/-!
 # A393014: Primes that are palindromic in both base 2 and base 9.
 
 The programs for A393014, there is no canonical definition to state claims against.

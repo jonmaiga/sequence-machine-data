@@ -72,7 +72,6 @@ import Seq.B002.C006
 import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C001
-import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C004
 import Seq.B004.C000
@@ -10729,42 +10728,6 @@ def P13545588494329129332.Spec : Prop :=
   ∀ n, P13545588494329129332.a n = A101488 n
 
 end A101488
-
-/-!
-# A101489: Square array T(n,k), read by antidiagonals: number of binary trees, with n nodes that have no label greater than k.
-
-The programs for A101489, there is no canonical definition to state claims against.
--/
-
-/-! ## A101489.P2905854216761625246
-
-`A079726(A380367(n)%A049054(n+2))`
--/
-
-namespace A101489.P2905854216761625246
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A079726 (Int.tmod (A380367 n) (A049054 (n + 2))).toNat
-
-end
-
-end A101489.P2905854216761625246
-
-/-! ## A101489.P8242862624708120953
-
-`A115392(A136605(n+1)%A326004(3*n+1))`
--/
-
-namespace A101489.P8242862624708120953
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A115392 (Int.tmod (A136605 (n + 1)) (A326004 (3 * n + 1))).toNat
-
-end
-
-end A101489.P8242862624708120953
 
 /-!
 # A101490: G.f. satisfies A(x) = x*(1+A^2)^2/(1-A+A^2).

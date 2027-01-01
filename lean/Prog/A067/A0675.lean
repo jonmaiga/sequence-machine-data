@@ -99,7 +99,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
@@ -4978,29 +4977,6 @@ theorem P14343510215084639402.correct : P14343510215084639402.Spec := by
 
 end A067552
 
-/-! ## A067552.P13750074989291735127
-
-`A000290(A007953(n)%(n+1))-A004159(n)`
--/
-
-namespace A067552.P13750074989291735127
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000290 (Int.tmod (A007953 n) (n + 1 : ℤ)).toNat - A004159 n
-
-end
-
-end A067552.P13750074989291735127
-
-namespace A067552
-
-/-- `A000290(A007953(n)%(n+1))-A004159(n)` -/
-def P13750074989291735127.Spec : Prop :=
-  ∀ n, P13750074989291735127.a n = A067552 n
-
-end A067552
-
 /-! ## A067552.P13528296187005820271
 
 `A061762(10*n)²-A004159(n)`
@@ -7425,21 +7401,6 @@ def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
 end
 
 end A067575.P1573110757220726062
-
-/-! ## A067575.P11447554148924215805
-
-`A193022(n+1)%A068234(n+1)`
--/
-
-namespace A067575.P11447554148924215805
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A193022 (n + 1)) (A068234 (n + 1))
-
-end
-
-end A067575.P11447554148924215805
 
 /-! ## A067575.P6752436778016847406
 

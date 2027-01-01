@@ -470,21 +470,6 @@ end
 
 end A175105.P15065510069733310650
 
-/-! ## A175105.P3837483977239345099
-
-`A065108(A104559(n)%A089317(n))`
--/
-
-namespace A175105.P3837483977239345099
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A065108 (Int.tmod (A104559 n) (A089317 n)).toNat
-
-end
-
-end A175105.P3837483977239345099
-
 /-! ## A175105.P4717295591113657953
 
 `A001222(A004248(n)!)+A007318(n)`
@@ -622,27 +607,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A175106.P4291610790644973499
-
-/-!
-# A175107: a(1)=1. For n >= 2, if A025474(n) is the exponent of the n-th prime-power (1 is considered the first prime-power here), then a(n) = the A025474(n)th integer from among those positive integers not yet in the sequence.
-
-The programs for A175107, there is no canonical definition to state claims against.
--/
-
-/-! ## A175107.P15512732564209009429
-
-`A073287(A316669(n+1)%A048940(n+1))`
--/
-
-namespace A175107.P15512732564209009429
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A073287 (Int.tmod (A316669 (n + 1)) (A048940 (n + 1))).toNat
-
-end
-
-end A175107.P15512732564209009429
 
 /-!
 # A175109: a(n) = ((2*n+1)^3+(-1)^n)/2.
@@ -11068,21 +11032,6 @@ end A175173.P13446200869864512246
 
 The programs for A175174, there is no canonical definition to state claims against.
 -/
-
-/-! ## A175174.P3939679229014353266
-
-`A004793(A212953(n+1)%A192292(2*n+5))`
--/
-
-namespace A175174.P3939679229014353266
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A004793 (Int.tmod (A212953 (n + 1)) (A192292 (2 * n + 5))).toNat
-
-end
-
-end A175174.P3939679229014353266
 
 /-! ## A175174.P8140747447260983418
 

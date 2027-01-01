@@ -647,21 +647,6 @@ end A197861.P18219241585577191491
 The programs for A197862, there is no canonical definition to state claims against.
 -/
 
-/-! ## A197862.P11338408636935246196
-
-`A006530(A125746(n+2)%A125745(n+2))`
--/
-
-namespace A197862.P11338408636935246196
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A006530 (Int.tmod (A125746 (n + 2)) (A125745 (n + 2))).toNat
-
-end
-
-end A197862.P11338408636935246196
-
 /-! ## A197862.P15714278091371869057
 
 `A088387(A236563(n+2))`
@@ -2473,61 +2458,32 @@ def P7547569026935955081.Spec : Prop :=
 
 end A197879
 
-/-! ## A197879.P13577120360602372603
+/-! ## A197879.P13438387329567416554
 
-`(∑[Δ[floor(n*sqrt(8))]%4]%2)²`
+`(∑[Δ[floor(n*sqrt(8))]]%2)²`
 -/
 
-namespace A197879.P13577120360602372603
+namespace A197879.P13438387329567416554
 noncomputable section
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   ⌊(n : ℝ) * Real.sqrt (8 : ℝ)⌋
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) 4
+  f2 (n + 1) - f2 n
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   Int.tmod (∑ j ∈ Finset.range (n + 1), f1 j) 2 ^ 2
 
 end
 
-end A197879.P13577120360602372603
+end A197879.P13438387329567416554
 
 namespace A197879
 
-/-- `(∑[Δ[floor(n*sqrt(8))]%4]%2)²` -/
-def P13577120360602372603.Spec : Prop :=
-  ∀ n, P13577120360602372603.a n = A197879 (n + 1)
-
-end A197879
-
-/-! ## A197879.P2679466602560793370
-
-`(∑[runs[ceil((n+1)/sqrt(8))]]%2)²`
--/
-
-namespace A197879.P2679466602560793370
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈(n + 1 : ℝ) / Real.sqrt (8 : ℝ)⌉
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => j = 0 ∨ f2 j ≠ f2 (j - 1)) (n + 1) - SequenceMachineLib.nth (fun j => j = 0 ∨ f2 j ≠ f2 (j - 1)) n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ((∑ j ∈ Finset.range (n + 1), f1 j) % 2) ^ 2
-
-end
-
-end A197879.P2679466602560793370
-
-namespace A197879
-
-/-- `(∑[runs[ceil((n+1)/sqrt(8))]]%2)²` -/
-def P2679466602560793370.Spec : Prop :=
-  ∀ n, (P2679466602560793370.a n : ℤ) = A197879 (n + 1)
+/-- `(∑[Δ[floor(n*sqrt(8))]]%2)²` -/
+def P13438387329567416554.Spec : Prop :=
+  ∀ n, P13438387329567416554.a n = A197879 (n + 1)
 
 end A197879
 

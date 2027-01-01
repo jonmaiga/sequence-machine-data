@@ -520,21 +520,6 @@ end
 
 end A243613.P5783209114053755112
 
-/-! ## A243613.P17398942689238815856
-
-`A325277(A194029(n+1)%A013591(2*n+5))`
--/
-
-namespace A243613.P17398942689238815856
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A325277 (Int.tmod (A194029 (n + 1)) (A013591 (2 * n + 5))).toNat
-
-end
-
-end A243613.P17398942689238815856
-
 /-!
 # A243614: Irregular triangular array of numerators of the positive rational numbers ordered as in Comments.
 
@@ -4242,27 +4227,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A243640.P2367101801675467807
-
-/-!
-# A243641: T(n,k)=Number of length n+2 0..k arrays with no three unequal elements in a row and new values 0..k introduced in 0..k order.
-
-The programs for A243641, there is no canonical definition to state claims against.
--/
-
-/-! ## A243641.P16695593430302292027
-
-`A003714(A243729(n+1)%A128335(n+1))`
--/
-
-namespace A243641.P16695593430302292027
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003714 (Int.tmod (A243729 (n + 1)) (A128335 (n + 1))).toNat
-
-end
-
-end A243641.P16695593430302292027
 
 /-!
 # A243642: Expansion of -(4*x)/((1-sqrt(1-4*x))/2-sqrt(-3*(1-sqrt(1-4*x))+(1-sqrt(1-4*x))^2/4+1)+1).

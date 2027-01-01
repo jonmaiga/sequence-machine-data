@@ -106,7 +106,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.bitwise_constants
 import Tactics.Generated.bitwise_constants_references
@@ -4460,21 +4459,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A348447.P7146358097522715260
-
-/-! ## A348447.P12924090755897854915
-
-`A152271(A049472(n+1)%A152638(n+1))`
--/
-
-namespace A348447.P12924090755897854915
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A152271 (Int.tmod (A049472 (n + 1)) (A152638 (n + 1))).toNat
-
-end
-
-end A348447.P12924090755897854915
 
 /-!
 # A348448: Records in A307730.

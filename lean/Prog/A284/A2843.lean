@@ -1146,21 +1146,6 @@ end A284313.P3650218659997465216
 The programs for A284314, there is no canonical definition to state claims against.
 -/
 
-/-! ## A284314.P4877401408207758252
-
-`A284585(A047226(n+1))%A157140(n)`
--/
-
-namespace A284314.P4877401408207758252
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A284585 (A047226 (n + 1)).toNat) (A157140 n)
-
-end
-
-end A284314.P4877401408207758252
-
 /-! ## A284314.P16923748276370907224
 
 `A284585(A047226(n+1))+A000007(A157140(n)+1)`

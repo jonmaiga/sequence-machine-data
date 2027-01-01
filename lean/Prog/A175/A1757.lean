@@ -98,7 +98,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -3372,32 +3371,6 @@ def P11697267400181790626.Spec : Prop :=
 
 end A175724
 
-/-! ## A175724.P12698875752377553441
-
-`∑[floor(n²/12)%(n²+3)]`
--/
-
-namespace A175724.P12698875752377553441
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊(n ^ 2 : ℚ) / 12⌋ (n ^ 2 + 3 : ℤ)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A175724.P12698875752377553441
-
-namespace A175724
-
-/-- `∑[floor(n²/12)%(n²+3)]` -/
-def P12698875752377553441.Spec : Prop :=
-  ∀ n, P12698875752377553441.a n = A175724 n
-
-end A175724
-
 /-! ## A175724.P75019652207286614
 
 `∑[floor(∑[a(n-2)+1/3])]` with `a(0)=0, a(1)=0`
@@ -5642,29 +5615,6 @@ The programs for A175743, the canonical program `A175743.P361553405530527540` is
 The definition of A175743 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 198 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A175743.P3986861412237007204
-
-`(A178740(n+1)%A178740(3*n+5))²`
--/
-
-namespace A175743.P3986861412237007204
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A178740 (n + 1)) (A178740 (3 * n + 5)) ^ 2
-
-end
-
-end A175743.P3986861412237007204
-
-namespace A175743
-
-/-- `(A178740(n+1)%A178740(3*n+5))²` -/
-def P3986861412237007204.Spec : Prop :=
-  ∀ n, P3986861412237007204.a n = A175743 (n + 1)
-
-end A175743
-
 /-! ## A175743.P17843204645993538580
 
 `∩[A030630(n+1), A119251(n+1)]²`
@@ -5846,51 +5796,6 @@ end A175744
 The programs for A175745, there is no canonical definition to state claims against.
 -/
 
-/-! ## A175745.P16699942786520984222
-
-`(A143610(n+1)%A143583(n+2))²`
--/
-
-namespace A175745.P16699942786520984222
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A143610 (n + 1)) (A143583 (n + 2)) ^ 2
-
-end
-
-end A175745.P16699942786520984222
-
-/-! ## A175745.P8425661989452608972
-
-`A190464(n+1)%A116643(n+1)`
--/
-
-namespace A175745.P8425661989452608972
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A190464 (n + 1)) (A116643 (n + 1))
-
-end
-
-end A175745.P8425661989452608972
-
-/-! ## A175745.P12021504136708917710
-
-`A190464(n+1)%A010329(n+1)`
--/
-
-namespace A175745.P12021504136708917710
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A190464 (n + 1)) (A010329 (n + 1))
-
-end
-
-end A175745.P12021504136708917710
-
 /-! ## A175745.P14652914908623019650
 
 `lcm(A123271(n+2), A190464(n+1))`
@@ -5905,21 +5810,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A175745.P14652914908623019650
-
-/-! ## A175745.P4364946496618047315
-
-`A190464(n+1)%A054738(n)`
--/
-
-namespace A175745.P4364946496618047315
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A190464 (n + 1)) (A054738 n)
-
-end
-
-end A175745.P4364946496618047315
 
 /-!
 # A175746: Numbers with 36 divisors.
@@ -6165,21 +6055,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A175748.P2724734874129757637
-
-/-! ## A175748.P5585221596448145393
-
-`A189987(n+1)*A189987((n+1)%A030630(n+1))`
--/
-
-namespace A175748.P5585221596448145393
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A189987 (n + 1) * A189987 (Int.tmod (n + 1 : ℤ) (A030630 (n + 1))).toNat
-
-end
-
-end A175748.P5585221596448145393
 
 /-! ## A175748.P6126598508171513487
 
@@ -12108,24 +11983,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A175793.P4213133960878015381
-
-/-! ## A175793.P469641958364830967
-
-`∑[(-1)^(A001355(n+2+n)%17)]`
--/
-
-namespace A175793.P469641958364830967
-noncomputable section
-
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (-1 : ℚ) ^ (Int.tmod (A001355 (n + 2 + n)) 17 : ℤ)
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A175793.P469641958364830967
 
 /-! ## A175793.P1694375815390382351
 

@@ -155,21 +155,6 @@ end
 
 end A066201.P1284040362633316204
 
-/-! ## A066201.P11566120897184561934
-
-`A010887(A087401(n)%A072847(n+1))`
--/
-
-namespace A066201.P11566120897184561934
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A010887 (Int.tmod (A087401 n) (A072847 (n + 1))).toNat
-
-end
-
-end A066201.P11566120897184561934
-
 /-! ## A066201.P12178587411296709814
 
 `and(A007522(A269052(n+1)), A303273(n))`
@@ -2334,21 +2319,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A066215.P8733397619293426663
-
-/-! ## A066215.P172890967798143680
-
-`A166447(A135572(n+1)%A103008(2*(n+2)))`
--/
-
-namespace A066215.P172890967798143680
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A166447 (Int.tmod (A135572 (n + 1)) (A103008 (2 * (n + 2)))).toNat
-
-end
-
-end A066215.P172890967798143680
 
 /-! ## A066215.P14056019894407348456
 
@@ -6950,6 +6920,35 @@ def P9065068560501068663.Spec : Prop :=
 
 end A066251
 
+/-! ## A066251.P7603823470394796381
+
+`∑[Δ[A073846(n+1)]]`
+-/
+
+namespace A066251.P7603823470394796381
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A073846 (n + 1)
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f2 (n + 1) - f2 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A066251.P7603823470394796381
+
+namespace A066251
+
+/-- `∑[Δ[A073846(n+1)]]` -/
+def P7603823470394796381.Spec : Prop :=
+  ∀ n, P7603823470394796381.a n = A066251 (n + 1)
+
+end A066251
+
 /-! ## A066251.P6119874869913294500
 
 `Δ[A088636(n+1)]-1`
@@ -6999,64 +6998,6 @@ namespace A066251
 /-- `abs(Δ[A073892(n+1)])-1` -/
 def P8130453796311384938.Spec : Prop :=
   ∀ n, P8130453796311384938.a n = A066251 (n + 1)
-
-end A066251
-
-/-! ## A066251.P1425998529473803760
-
-`abs(∑[-Δ[A073846(n+1)]])`
--/
-
-namespace A066251.P1425998529473803760
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A073846 (n + 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  -(f2 (n + 1) - f2 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |∑ j ∈ Finset.range (n + 1), f1 j|
-
-end
-
-end A066251.P1425998529473803760
-
-namespace A066251
-
-/-- `abs(∑[-Δ[A073846(n+1)]])` -/
-def P1425998529473803760.Spec : Prop :=
-  ∀ n, P1425998529473803760.a n = A066251 (n + 1)
-
-end A066251
-
-/-! ## A066251.P14686917260504672945
-
-`∑[Δ[A073846(n+1)]%A000040(n+1)]`
--/
-
-namespace A066251.P14686917260504672945
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A073846 (n + 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) (A000040 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A066251.P14686917260504672945
-
-namespace A066251
-
-/-- `∑[Δ[A073846(n+1)]%A000040(n+1)]` -/
-def P14686917260504672945.Spec : Prop :=
-  ∀ n, P14686917260504672945.a n = A066251 (n + 1)
 
 end A066251
 
@@ -10593,29 +10534,6 @@ def P7428242589187083466.Spec : Prop :=
 
 end A066274
 
-/-! ## A066274.P15487959434583066981
-
-`(n+1)^((n+1)%(n+1)²)-(n+1)^n`
--/
-
-namespace A066274.P15487959434583066981
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((n + 1) ^ ((n + 1) % (n + 1) ^ 2) : ℤ) - ((n + 1) ^ n : ℤ)
-
-end
-
-end A066274.P15487959434583066981
-
-namespace A066274
-
-/-- `(n+1)^((n+1)%(n+1)²)-(n+1)^n` -/
-def P15487959434583066981.Spec : Prop :=
-  ∀ n, P15487959434583066981.a n = A066274 (n + 1)
-
-end A066274
-
 /-! ## A066274.P3834685300871446663
 
 `(n+1)^(n+1)+(n+1)^(n+1)/xor(n, -1)`
@@ -11983,21 +11901,6 @@ end
 
 end A066286.P14465736695147146252
 
-/-! ## A066286.P13405524042402718736
-
-`A155764(n+1)+A155764(n+1)%A000032(n+2)`
--/
-
-namespace A066286.P13405524042402718736
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A155764 (n + 1) + Int.tmod (A155764 (n + 1)) (A000032 (n + 2))
-
-end
-
-end A066286.P13405524042402718736
-
 /-!
 # A066287: Number of 3-dimensional polyominoes (or polycubes) with n cells and rotational symmetry group of order exactly 8.
 
@@ -12024,21 +11927,6 @@ end A066287.P5143360881583784225
 
 The programs for A066288, there is no canonical definition to state claims against.
 -/
-
-/-! ## A066288.P87136849565646352
-
-`A376971(n+1)%3`
--/
-
-namespace A066288.P87136849565646352
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A376971 (n + 1)) 3
-
-end
-
-end A066288.P87136849565646352
 
 /-! ## A066288.P519506532547215681
 

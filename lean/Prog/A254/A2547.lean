@@ -6177,24 +6177,6 @@ end
 
 end A254752.P16180772995544971423
 
-/-! ## A254752.P4248347460026476268
-
-`record[A329428(A254750(n+1)%A254754(n+1))]`
--/
-
-namespace A254752.P4248347460026476268
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A329428 (Int.tmod (A254750 (n + 1)) (A254754 (n + 1))).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A254752.P4248347460026476268
-
 /-!
 # A254753: Composite numbers with only prime proper prefixes and suffixes in base 10.
 

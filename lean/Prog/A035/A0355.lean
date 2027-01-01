@@ -75,7 +75,6 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
-import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -200,28 +199,28 @@ end
 
 end A035500.P15304475752643265833
 
-/-! ## A035500.P6289078825689685979
+/-! ## A035500.P9451444228220184832
 
-`comp[comp[A035490(n+1)]%A023108(n+1)]`
+`comp[comp[A035490(n+1)]]`
 -/
 
-namespace A035500.P6289078825689685979
+namespace A035500.P9451444228220184832
 noncomputable section
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A035490 (n + 1)
 
 open Classical in
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.nth (fun x => ∀ j, f2 j ≠ (x : ℤ)) n : ℤ) (A023108 (n + 1))
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => ∀ j, f2 j ≠ (x : ℤ)) n
 
 open Classical in
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n
+  SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n
 
 end
 
-end A035500.P6289078825689685979
+end A035500.P9451444228220184832
 
 /-! ## A035500.P6378090134012951336
 
@@ -1439,29 +1438,6 @@ theorem P16503924714337673631.correct : P16503924714337673631.Spec := by
 
 end A035511
 
-/-! ## A035511.P3622482710189357358
-
-`A022413(A035510(n))%A014755(n+1)-1`
--/
-
-namespace A035511.P3622482710189357358
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A022413 (A035510 n).toNat) (A014755 (n + 1)) - 1
-
-end
-
-end A035511.P3622482710189357358
-
-namespace A035511
-
-/-- `A022413(A035510(n))%A014755(n+1)-1` -/
-def P3622482710189357358.Spec : Prop :=
-  ∀ n, P3622482710189357358.a n = A035511 n
-
-end A035511
-
 /-! ## A035511.P13567298270255747171
 
 `A007064(A035510(n)+1)`
@@ -2184,21 +2160,6 @@ end A035526.P17795939688909455902
 
 The programs for A035527, there is no canonical definition to state claims against.
 -/
-
-/-! ## A035527.P10479746030377665129
-
-`A001599(A181807(n+1)%A348922(n+1))`
--/
-
-namespace A035527.P10479746030377665129
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001599 (Int.tmod (A181807 (n + 1)) (A348922 (n + 1))).toNat
-
-end
-
-end A035527.P10479746030377665129
 
 /-! ## A035527.P10685185469857345081
 
@@ -4512,21 +4473,6 @@ end
 
 end A035564.P11397281849818808821
 
-/-! ## A035564.P18300190221507280493
-
-`(A035554(n)%A052022(n+2))%A107235(n)`
--/
-
-namespace A035564.P18300190221507280493
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Int.tmod (A035554 n) (A052022 (n + 2))) (A107235 n)
-
-end
-
-end A035564.P18300190221507280493
-
 /-! ## A035564.P273695445286113482
 
 `A111660(A206557(n+1)+A024793(n+1))`
@@ -4577,36 +4523,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A035565.P9565231888634870584
-
-/-! ## A035565.P13813507583302890518
-
-`A035555(n)%(A107234(n)%A052022(n+2))`
--/
-
-namespace A035565.P13813507583302890518
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A035555 n) (Int.tmod (A107234 n) (A052022 (n + 2)))
-
-end
-
-end A035565.P13813507583302890518
-
-/-! ## A035565.P12945870046570827983
-
-`A035555(n)%(A107234(n)%A134937(n+1))`
--/
-
-namespace A035565.P12945870046570827983
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A035555 n) (Int.tmod (A107234 n) (A134937 (n + 1)))
-
-end
-
-end A035565.P12945870046570827983
 
 /-!
 # A035569: Number of partitions of n with equal nonzero number of parts congruent to each of 2 and 3 (mod 5).
@@ -5783,21 +5699,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A035587.P3809039435770251837
-
-/-! ## A035587.P2921309427516031312
-
-`A035577(n)%(A035371(n)%A141214(n))`
--/
-
-namespace A035587.P2921309427516031312
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A035577 n) (Int.tmod (A035371 n) (A141214 n))
-
-end
-
-end A035587.P2921309427516031312
 
 /-!
 # A035590: Number of partitions of n with equal nonzero number of parts congruent to each of 1, 3 and 4 (mod 5).

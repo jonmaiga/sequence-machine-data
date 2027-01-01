@@ -34,7 +34,7 @@ import Seq.B000.C039
 import Seq.B000.C041
 import Seq.B000.C043
 import Seq.B000.C044
-import Seq.B000.C045
+import Seq.B000.C046
 import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
@@ -91,6 +91,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -3112,36 +3113,6 @@ end A088642.P2431588073904644078
 The programs for A088643, there is no canonical definition to state claims against.
 -/
 
-/-! ## A088643.P16774717112212244701
-
-`A051237(A038722(n+1))%A062395(n)²`
--/
-
-namespace A088643.P16774717112212244701
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A051237 (A038722 (n + 1)).toNat) (A062395 n ^ 2)
-
-end
-
-end A088643.P16774717112212244701
-
-/-! ## A088643.P11533177795563593867
-
-`A051237(A038722(n+1)%A088614(n+1))`
--/
-
-namespace A088643.P11533177795563593867
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A051237 (Int.tmod (A038722 (n + 1)) (A088614 (n + 1))).toNat
-
-end
-
-end A088643.P11533177795563593867
-
 /-! ## A088643.P15724119083610665672
 
 `A014963(A107982(n+1))*A051237(A038722(n+1))`
@@ -4605,21 +4576,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A088670.P7240754993168943992
-
-/-! ## A088670.P11449754166421040316
-
-`A091581(n)%A002189(n)`
--/
-
-namespace A088670.P11449754166421040316
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A091581 n) (A002189 n)
-
-end
-
-end A088670.P11449754166421040316
 
 /-! ## A088670.P16529245548353294300
 

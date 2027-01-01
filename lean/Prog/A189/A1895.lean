@@ -106,7 +106,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.generating_function
@@ -562,21 +561,6 @@ end A189512.P6981284802172123817
 
 The programs for A189513, there is no canonical definition to state claims against.
 -/
-
-/-! ## A189513.P5941448466990095361
-
-`A247064(A330115(n+1)%A032530(n+1))`
--/
-
-namespace A189513.P5941448466990095361
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A247064 (Int.tmod (A330115 (n + 1)) (A032530 (n + 1))).toNat
-
-end
-
-end A189513.P5941448466990095361
 
 /-! ## A189513.P17230484104512340983
 
@@ -1863,29 +1847,6 @@ def P5356702563773021901.Spec : Prop :=
 
 end A189524
 
-/-! ## A189524.P12005834441783412664
-
-`A057353(A186539(3*(n+1))%A271486(3*n+4))`
--/
-
-namespace A189524.P12005834441783412664
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A057353 (Int.tmod (A186539 (3 * (n + 1))) (A271486 (3 * n + 4))).toNat
-
-end
-
-end A189524.P12005834441783412664
-
-namespace A189524
-
-/-- `A057353(A186539(3*(n+1))%A271486(3*n+4))` -/
-def P12005834441783412664.Spec : Prop :=
-  ∀ n, P12005834441783412664.a n = A189524 (n + 1)
-
-end A189524
-
 /-! ## A189524.P4078665022804603081
 
 `∑[A324852(∑[A279930(n+4)])]`
@@ -2998,21 +2959,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A189535.P16022606165537933185
-
-/-! ## A189535.P14564124476464618898
-
-`A004773(A064676(n+1)%A051967(n+1))`
--/
-
-namespace A189535.P14564124476464618898
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A004773 (Int.tmod (A064676 (n + 1)) (A051967 (n + 1))).toNat
-
-end
-
-end A189535.P14564124476464618898
 
 /-! ## A189535.P15241067186225051893
 

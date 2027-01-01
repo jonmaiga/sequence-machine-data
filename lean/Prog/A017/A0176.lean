@@ -83,7 +83,6 @@ import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
-import Seq.Opaque.C017
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
@@ -26298,21 +26297,6 @@ end
 
 end A017678.P8692151809382681840
 
-/-! ## A017678.P16373327670860475296
-
-`(n+1)²%A317863(A167614(n+2)+1)*A017674(n+1)`
--/
-
-namespace A017678.P16373327670860475296
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ((n + 1) ^ 2 : ℤ) (A317863 (A167614 (n + 2) + 1).toNat) * A017674 (n + 1)
-
-end
-
-end A017678.P16373327670860475296
-
 /-! ## A017678.P4300980430988869168
 
 `A017674(n+1)*A187046(A000124(n))`
@@ -26836,21 +26820,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A017686.P11211277435046653438
-
-/-! ## A017686.P12633850811378775971
-
-`(n+1)²%A317863(A167614(n+2)+1)*A017674(n+1)*(n+1)²²`
--/
-
-namespace A017686.P12633850811378775971
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ((n + 1) ^ 2 : ℤ) (A317863 (A167614 (n + 2) + 1).toNat) * A017674 (n + 1) * (((n + 1) ^ 2) ^ 2 : ℤ)
-
-end
-
-end A017686.P12633850811378775971
 
 /-! ## A017686.P15468765827518440419
 

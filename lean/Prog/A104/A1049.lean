@@ -4,7 +4,6 @@ import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
 import Seq.B000.C003
-import Seq.B000.C004
 import Seq.B000.C006
 import Seq.B000.C007
 import Seq.B000.C008
@@ -78,7 +77,6 @@ import Seq.Opaque.C012
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
-import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
@@ -2494,36 +2492,6 @@ end A104938.P16630066081335573395
 The programs for A104939, there is no canonical definition to state claims against.
 -/
 
-/-! ## A104939.P2197598171447224245
-
-`A198779(A270428(n+1)%A179387(n+1))`
--/
-
-namespace A104939.P2197598171447224245
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A198779 (Int.tmod (A270428 (n + 1)) (A179387 (n + 1))).toNat
-
-end
-
-end A104939.P2197598171447224245
-
-/-! ## A104939.P16121680912505943807
-
-`A198779(A270428(n+1))%A198780(A000041(n))`
--/
-
-namespace A104939.P16121680912505943807
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A198779 (A270428 (n + 1)).toNat) (A198780 (A000041 n).toNat)
-
-end
-
-end A104939.P16121680912505943807
-
 /-! ## A104939.P16019784238855622590
 
 `A198779(∑[A061704(A100157(n+1))])`
@@ -2958,42 +2926,6 @@ end A104947.P15384709313538783745
 
 The programs for A104948, there is no canonical definition to state claims against.
 -/
-
-/-! ## A104948.P14432488714487061631
-
-`p?[A193493(n+1)]%A084482(n+1)`
--/
-
-namespace A104948.P14432488714487061631
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A193493 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)) (A084482 (n + 1))
-
-end
-
-end A104948.P14432488714487061631
-
-/-! ## A104948.P14410017570820126440
-
-`p?[A193493(n+1)]%A046455(A020710(n))`
--/
-
-namespace A104948.P14410017570820126440
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A193493 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)) (A046455 (A020710 n).toNat)
-
-end
-
-end A104948.P14410017570820126440
 
 /-! ## A104948.P16751928328407331884
 

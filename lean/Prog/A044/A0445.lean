@@ -1063,27 +1063,6 @@ end
 end A044516.P6697907573989566861
 
 /-!
-# A044517: Numbers n such that string 5,4 occurs in the base 6 representation of n but not of n+1.
-
-The programs for A044517, there is no canonical definition to state claims against.
--/
-
-/-! ## A044517.P10373741317741955773
-
-`A044516(n+1)+A044515(n+1)-(A044134(n+1)%A093472(n)-1)`
--/
-
-namespace A044517.P10373741317741955773
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A044516 (n + 1) + A044515 (n + 1) - (Int.tmod (A044134 (n + 1)) (A093472 n) - 1)
-
-end
-
-end A044517.P10373741317741955773
-
-/-!
 # A044519: Numbers n such that string 0,0 occurs in the base 7 representation of n but not of n+1.
 
 The programs for A044519, there is no canonical definition to state claims against.

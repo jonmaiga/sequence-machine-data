@@ -5200,24 +5200,6 @@ end
 
 end A367482.P18022437109377509258
 
-/-! ## A367482.P9449970043323299045
-
-`A004273((∑{p}[n+1, n²%#]%(n+1))%A213342(n+2))`
--/
-
-namespace A367482.P9449970043323299045
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A004273 (Int.tmod (((∑ p ∈ Nat.primeFactors (f1 n), n ^ 2 % p) % (n + 1) : ℕ) : ℤ) (A213342 (n + 2))).toNat
-
-end
-
-end A367482.P9449970043323299045
-
 /-! ## A367482.P7154355322678160071
 
 `A252736(A066048(n+1)^A001221(n+1))`

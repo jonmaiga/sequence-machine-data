@@ -57,7 +57,6 @@ import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
-import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -3184,27 +3183,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A167711.P15584394531766811112
-
-/-!
-# A167712: a(n) = the smallest positive number, not ending in 0, whose square has a substring of exactly n identical digits.
-
-The programs for A167712, there is no canonical definition to state claims against.
--/
-
-/-! ## A167712.P11370056557290259428
-
-`sqrt(A137416(n+1))%A003010(n)`
--/
-
-namespace A167712.P11370056557290259428
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway (Real.sqrt (A137416 (n + 1) : ℝ))) (A003010 n)
-
-end
-
-end A167712.P11370056557290259428
 
 /-!
 # A167713: a(n) = 16^n * Sum_{k=0..n} binomial(2*k, k) / 16^k.
@@ -8253,21 +8231,6 @@ end
 
 end A167764.P17805689672206656452
 
-/-! ## A167764.P13185023605096385875
-
-`A065770(A090497(n+2)%A090495(n+1))`
--/
-
-namespace A167764.P13185023605096385875
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A065770 (Int.tmod (A090497 (n + 2)) (A090495 (n + 1))).toNat
-
-end
-
-end A167764.P13185023605096385875
-
 /-!
 # A167766: Minimum numbers whose phi of phi are multiples of the n-th prime: the n-th term is the minimum integer x such that: prime(n) | phi(phi(x)), prime(n) being the n-th prime.
 
@@ -8403,24 +8366,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A167769.P14231537343251095817
-
-/-! ## A167769.P8918646814004154458
-
-`A145569(A119369(n)%p?[A119369(n)])`
--/
-
-namespace A167769.P8918646814004154458
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A119369 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A145569 (Int.tmod (A119369 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))).toNat
-
-end
-
-end A167769.P8918646814004154458
 
 /-!
 # A167770: a(n) = prime(n)^2 modulo prime(n+1).
@@ -9254,29 +9199,6 @@ namespace A167774
 /-- `9*(170+39*sqrt(19))^n/2+9*(170-39*sqrt(19))^n/2` -/
 def P5432798071833717864.Spec : Prop :=
   ∀ n, P5432798071833717864.a n = (A167774 n : ℝ)
-
-end A167774
-
-/-! ## A167774.P10480464699491352248
-
-`lcm(9, A114048(n+1)%A167775(n))`
--/
-
-namespace A167774.P10480464699491352248
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.lcm 9 (Int.tmod (A114048 (n + 1)) (A167775 n))
-
-end
-
-end A167774.P10480464699491352248
-
-namespace A167774
-
-/-- `lcm(9, A114048(n+1)%A167775(n))` -/
-def P10480464699491352248.Spec : Prop :=
-  ∀ n, (P10480464699491352248.a n : ℤ) = A167774 n
 
 end A167774
 

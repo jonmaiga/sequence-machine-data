@@ -5903,27 +5903,6 @@ end
 
 end A140137.P18106975851261513896
 
-/-! ## A140137.P1698130884504823933
-
-`eq[1, A140083(n+n)%3]`
--/
-
-namespace A140137.P1698130884504823933
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A140083 (n + n)) 3
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n
-
-end
-
-end A140137.P1698130884504823933
-
 /-! ## A140137.P5470804044309177903
 
 `eq[4, A140083(n+1+n)²]`

@@ -106,6 +106,7 @@ import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
+import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
@@ -3419,36 +3420,6 @@ end
 
 end A111026.P13665081777607262547
 
-/-! ## A111026.P14019745628155113735
-
-`A246547(A298670(n+1)%A298670(2*n+3))`
--/
-
-namespace A111026.P14019745628155113735
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A246547 (Int.tmod (A298670 (n + 1)) (A298670 (2 * n + 3))).toNat
-
-end
-
-end A111026.P14019745628155113735
-
-/-! ## A111026.P16534246226062850634
-
-`A246547(A298670(n+1)%A298649(n+5))`
--/
-
-namespace A111026.P16534246226062850634
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A246547 (Int.tmod (A298670 (n + 1)) (A298649 (n + 5))).toNat
-
-end
-
-end A111026.P16534246226062850634
-
 /-!
 # A111029: Magic products of 3 X 3 multiplicative magic squares.
 
@@ -4754,24 +4725,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A111043.P15485110169270867207
-
-/-! ## A111043.P6063673986237646617
-
-`∑[A001622(n)*A001622(n%(n+1))]`
--/
-
-namespace A111043.P6063673986237646617
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001622 (n + 1) * A001622 (n % (n + 1) + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A111043.P6063673986237646617
 
 /-! ## A111043.P14027138995220282709
 
@@ -6685,7 +6638,7 @@ end A111059.P11746050664652104020
 /-!
 # A111060: a(n) = sum of primes dividing the n-th squarefree positive integer.
 
-The programs for A111060, the canonical program `A111060.P4105044473920745879` is in `Seq.B002.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A111060 has offset 1).
+The programs for A111060, the canonical program `A111060.P4105044473920745879` is in `Seq.B002.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A111060 has offset 1).
 
 The definition of A111060 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -6694,7 +6647,7 @@ The definition of A111060 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A001414(A005117(n+1))`
 
-The canonical program, it is in `Seq.B002.C002`.
+The canonical program, it is in `Seq.B002.C003`.
 -/
 
 namespace A111060
@@ -8429,7 +8382,7 @@ end A111069.P12193788459166341959
 /-!
 # A111071: Difference between the product of two consecutive primes and the next prime.
 
-The programs for A111071, the canonical program `A111071.P17768111592594357772` is in `Seq.B002.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A111071 has offset 1).
+The programs for A111071, the canonical program `A111071.P17768111592594357772` is in `Seq.B002.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A111071 has offset 1).
 
 The definition of A111071 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -8438,7 +8391,7 @@ The definition of A111071 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A006094(n+1)-A000040(n+3)`
 
-The canonical program, it is in `Seq.B002.C002`.
+The canonical program, it is in `Seq.B002.C003`.
 -/
 
 namespace A111071

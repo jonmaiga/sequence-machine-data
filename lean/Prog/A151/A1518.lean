@@ -80,7 +80,6 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
-import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -1854,21 +1853,6 @@ end
 
 end A151824.P8186538202470698457
 
-/-! ## A151824.P18188939728311309400
-
-`A373953(A266886(n+1)%A299158(n+2))`
--/
-
-namespace A151824.P18188939728311309400
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A373953 (Int.tmod (A266886 (n + 1)) (A299158 (n + 2))).toNat
-
-end
-
-end A151824.P18188939728311309400
-
 /-! ## A151824.P5127624353384258061
 
 `ceil((A266904(n+1)%A000005(A299158(n+1)))^γ)`
@@ -2267,24 +2251,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A151836.P10078151878461174898
-
-/-! ## A151836.P9119401838016694510
-
-`A004773(Δ[A160715(n)]%A035525(n+1))`
--/
-
-namespace A151836.P9119401838016694510
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A160715 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A004773 (Int.tmod (f1 (n + 1) - f1 n) (A035525 (n + 1))).toNat
-
-end
-
-end A151836.P9119401838016694510
 
 /-! ## A151836.P17308887449912641701
 
@@ -2875,29 +2841,29 @@ def P593505445077462117.Spec : Prop :=
 
 end A151842
 
-/-! ## A151842.P3270151311904442723
+/-! ## A151842.P16144515318334079462
 
-`runs[n-a(a(n-2))%2+1]+a(n-3)` with `a(0)=0, a(1)=1, a(2)=1, a(3)=1`
+`runs[n-a(a(n-2))+1]+a(n-3)` with `a(0)=0, a(1)=1, a(2)=1, a(3)=1`
 -/
 
-namespace A151842.P3270151311904442723
+namespace A151842.P16144515318334079462
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.rec [0, 1, 1, 1] fun n f1 =>
-  (n : ℤ) - Int.tmod (f1 (f1 (n - 2)).toNat) 2 + 1
+  (n : ℤ) - f1 (f1 (n - 2)).toNat + 1
 
 def a : ℕ → ℕ := SequenceMachineLib.rec [0, 1, 1, 1] fun n a =>
   SequenceMachineLib.nth (fun j => j = 0 ∨ f1 j ≠ f1 (j - 1)) (n + 1) - SequenceMachineLib.nth (fun j => j = 0 ∨ f1 j ≠ f1 (j - 1)) n + a (n - 3)
 
 end
 
-end A151842.P3270151311904442723
+end A151842.P16144515318334079462
 
 namespace A151842
 
-/-- `runs[n-a(a(n-2))%2+1]+a(n-3)` -/
-def P3270151311904442723.Spec : Prop :=
-  ∀ n, (P3270151311904442723.a n : ℤ) = A151842 n
+/-- `runs[n-a(a(n-2))+1]+a(n-3)` -/
+def P16144515318334079462.Spec : Prop :=
+  ∀ n, (P16144515318334079462.a n : ℤ) = A151842 n
 
 end A151842
 

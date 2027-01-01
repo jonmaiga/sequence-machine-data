@@ -101,7 +101,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.bitwise_constants
@@ -7450,6 +7449,29 @@ def P4766933916932487190.Spec : Prop :=
 
 end A098749
 
+/-! ## A098749.P16329659541423788935
+
+`a(2)+(1-n)²` with `a(0)=1, a(1)=1, a(2)=1`
+-/
+
+namespace A098749.P16329659541423788935
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1, 1] fun n a =>
+  a 2 + (1 - (n : ℤ)) ^ 2
+
+end
+
+end A098749.P16329659541423788935
+
+namespace A098749
+
+/-- `a(2)+(1-n)²` -/
+def P16329659541423788935.Spec : Prop :=
+  ∀ n, P16329659541423788935.a n = A098749 n
+
+end A098749
+
 /-! ## A098749.P3931570205406733831
 
 `gcd(1+(1-n)², C(2, n))`
@@ -7568,29 +7590,6 @@ def P5350923876205597273.Spec : Prop :=
 
 end A098749
 
-/-! ## A098749.P3010280367354564528
-
-`a(2%n)+(1-n)²` with `a(0)=1, a(1)=1, a(2)=1`
--/
-
-namespace A098749.P3010280367354564528
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1, 1] fun n a =>
-  a (2 % n) + (1 - (n : ℤ)) ^ 2
-
-end
-
-end A098749.P3010280367354564528
-
-namespace A098749
-
-/-- `a(2%n)+(1-n)²` -/
-def P3010280367354564528.Spec : Prop :=
-  ∀ n, P3010280367354564528.a n = A098749 n
-
-end A098749
-
 /-! ## A098749.P14659294372535161133
 
 `(3%(n+1))%2+(1-n)²`
@@ -7634,29 +7633,6 @@ namespace A098749
 /-- `ogf((1-2x+x^2+4x^3-3x^4+x^5)/(1-3x+3x^2-x^3))` -/
 def P15852535711661034660.Spec : Prop :=
   ∀ n, P15852535711661034660.a n = A098749 n
-
-end A098749
-
-/-! ## A098749.P9780548958066600203
-
-`floor((a(n-1)+n²)/2)` with `a(0)=1, a(1)=1, a(2)=1`
--/
-
-namespace A098749.P9780548958066600203
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1, 1] fun n a =>
-  ⌊(a (n - 1) + (n ^ 2 : ℤ) : ℚ) / 2⌋
-
-end
-
-end A098749.P9780548958066600203
-
-namespace A098749
-
-/-- `floor((a(n-1)+n²)/2)` -/
-def P9780548958066600203.Spec : Prop :=
-  ∀ n, P9780548958066600203.a n = A098749 n
 
 end A098749
 

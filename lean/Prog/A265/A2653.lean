@@ -3320,6 +3320,21 @@ end
 
 end A265337.P3782517348503777713
 
+/-! ## A265337.P7437654705401200160
+
+`A001222(A278222(A264966(n)))`
+-/
+
+namespace A265337.P7437654705401200160
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001222 (A278222 (A264966 n).toNat).toNat
+
+end
+
+end A265337.P7437654705401200160
+
 /-! ## A265337.P7617485535043858381
 
 `A048881(2*A263273(n))`
@@ -3334,21 +3349,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A265337.P7617485535043858381
-
-/-! ## A265337.P10870668546633530859
-
-`A001222(A278222(A264966(n)%A186619(n+1)))`
--/
-
-namespace A265337.P10870668546633530859
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001222 (A278222 (Int.tmod (A264966 n) (A186619 (n + 1))).toNat).toNat
-
-end
-
-end A265337.P10870668546633530859
 
 /-!
 # A265338: Self-inverse permutation of nonnegative integers: a(n) = A264979(8*n) / 8.

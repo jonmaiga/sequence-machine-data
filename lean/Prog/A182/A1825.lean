@@ -102,7 +102,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.bitwise_constants
 import Tactics.Generated.floor_residues
@@ -1903,6 +1902,29 @@ def P16515558335490847974.Spec : Prop :=
 
 end A182525
 
+/-! ## A182525.P16657172391048144184
+
+`A336601(A152947(n+1))+(2*n-1)*a(n-1)` with `a(0)=1`
+-/
+
+namespace A182525.P16657172391048144184
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
+  A336601 (A152947 (n + 1)).toNat + ((2 * n : ℤ) - 1) * a (n - 1)
+
+end
+
+end A182525.P16657172391048144184
+
+namespace A182525
+
+/-- `A336601(A152947(n+1))+(2*n-1)*a(n-1)` -/
+def P16657172391048144184.Spec : Prop :=
+  ∀ n, P16657172391048144184.a n = A182525 n
+
+end A182525
+
 /-! ## A182525.P9171274309888118277
 
 `A000142(n)+n*A336601(A152947(n+1))`
@@ -1923,52 +1945,6 @@ namespace A182525
 /-- `A000142(n)+n*A336601(A152947(n+1))` -/
 def P9171274309888118277.Spec : Prop :=
   ∀ n, P9171274309888118277.a n = A182525 n
-
-end A182525
-
-/-! ## A182525.P6332845363001635629
-
-`(2*n-1)*a(n-1)+A336601(A152947(n+1))-A000007(n)` with `a(0)=1`
--/
-
-namespace A182525.P6332845363001635629
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  ((2 * n : ℤ) - 1) * a (n - 1) + (A336601 (A152947 (n + 1)).toNat - A000007 n)
-
-end
-
-end A182525.P6332845363001635629
-
-namespace A182525
-
-/-- `(2*n-1)*a(n-1)+A336601(A152947(n+1))-A000007(n)` -/
-def P6332845363001635629.Spec : Prop :=
-  ∀ n, P6332845363001635629.a n = A182525 n
-
-end A182525
-
-/-! ## A182525.P12007651012503409685
-
-`A336601(A152947(n+1))%A034430(n)+(2*n-1)*a(n-1)` with `a(0)=1`
--/
-
-namespace A182525.P12007651012503409685
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  Int.tmod (A336601 (A152947 (n + 1)).toNat) (A034430 n) + ((2 * n : ℤ) - 1) * a (n - 1)
-
-end
-
-end A182525.P12007651012503409685
-
-namespace A182525
-
-/-- `A336601(A152947(n+1))%A034430(n)+(2*n-1)*a(n-1)` -/
-def P12007651012503409685.Spec : Prop :=
-  ∀ n, P12007651012503409685.a n = A182525 n
 
 end A182525
 

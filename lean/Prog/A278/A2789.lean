@@ -729,32 +729,6 @@ def P871920578379935867.Spec : Prop :=
 
 end A278908
 
-/-! ## A278908.P10081258826414466176
-
-`∏{e}[n+1, 2^A001221(#%(n+1))]`
--/
-
-namespace A278908.P10081258826414466176
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ∏ p ∈ Nat.primeFactors (f1 n), (2 : ℚ) ^ (A001221 (Nat.factorization (f1 n) p % (n + 1)) : ℤ)
-
-end
-
-end A278908.P10081258826414466176
-
-namespace A278908
-
-/-- `∏{e}[n+1, 2^A001221(#%(n+1))]` -/
-def P10081258826414466176.Spec : Prop :=
-  ∀ n, P10081258826414466176.a n = (A278908 (n + 1) : ℚ)
-
-end A278908
-
 /-! ## A278908.P2668927752404032130
 
 `A307848(A338782(n+1))`
@@ -1291,21 +1265,6 @@ end
 
 end A278911.P1614797638050859823
 
-/-! ## A278911.P12360271633753232225
-
-`A193070(n+1)%A193070(n+2)*A193070(n+1)`
--/
-
-namespace A278911.P12360271633753232225
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A193070 (n + 1)) (A193070 (n + 2)) * A193070 (n + 1)
-
-end
-
-end A278911.P12360271633753232225
-
 /-! ## A278911.P5427954117084796202
 
 `filter[A023194(n+1), #%4]`
@@ -1805,21 +1764,6 @@ end A278916.P11301328912359922214
 The programs for A278917, there is no canonical definition to state claims against.
 -/
 
-/-! ## A278917.P4572073591419473856
-
-`A279023(n)%A129152(n)`
--/
-
-namespace A278917.P4572073591419473856
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A279023 n) (A129152 n)
-
-end
-
-end A278917.P4572073591419473856
-
 /-! ## A278917.P9443709015319691735
 
 `A279023(n)^exp(A061858(n))`
@@ -1885,21 +1829,6 @@ end A278917.P12213110066834782398
 
 The programs for A278918, there is no canonical definition to state claims against.
 -/
-
-/-! ## A278918.P5930560778262630639
-
-`A279025(n)%A129152(n)`
--/
-
-namespace A278918.P5930560778262630639
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A279025 n) (A129152 n)
-
-end
-
-end A278918.P5930560778262630639
 
 /-! ## A278918.P1233438575877635168
 
@@ -3205,27 +3134,6 @@ end
 end A278948.P16343576799796172892
 
 /-!
-# A278949: Expansion of Product_{k>=1} 1/(1 - x^(k*(2*k-1))).
-
-The programs for A278949, there is no canonical definition to state claims against.
--/
-
-/-! ## A278949.P9772716681038936565
-
-`A280950(A004396(n)%A336452(n+1))`
--/
-
-namespace A278949.P9772716681038936565
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A280950 (Int.tmod (A004396 n) (A336452 (n + 1))).toNat
-
-end
-
-end A278949.P9772716681038936565
-
-/-!
 # A278951: Binary representation of the x-axis, from the left edge to the origin, of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 118", based on the 5-celled von Neumann neighborhood.
 
 The programs for A278951, there is no canonical definition to state claims against.
@@ -3718,21 +3626,6 @@ end A278959
 
 The programs for A278961, there is no canonical definition to state claims against.
 -/
-
-/-! ## A278961.P6801619797415984335
-
-`A384046(A004830(n+2)%A224642(2*(n+1)))`
--/
-
-namespace A278961.P6801619797415984335
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A384046 (Int.tmod (A004830 (n + 2)) (A224642 (2 * (n + 1)))).toNat
-
-end
-
-end A278961.P6801619797415984335
 
 /-! ## A278961.P13487711054911232154
 

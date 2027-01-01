@@ -83,6 +83,7 @@ import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
+import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
@@ -3106,105 +3107,27 @@ end A145225
 /-!
 # A145229: Coefficients in expansion of E'_1(q).
 
-The programs for A145229, the canonical program `A145229.P6100243278817655101` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A145229 has offset 0).
+The programs for A145229, the canonical program `A145229.P16492410366773871029` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A145229 has offset 0).
 
 The definition of A145229 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A145229.P6100243278817655101
+/-! ## A145229.P16492410366773871029
 
-`4*∑{d}[n+1, lcm(#, n+1)]`
+`∑{d}[n+1, (n+1)*4]`
 
 The canonical program, it is in `Seq.B000.C026`.
 -/
 
 namespace A145229
 
-/-- `4*∑{d}[n+1, lcm(#, n+1)]` -/
-def P6100243278817655101.Spec : Prop :=
-  ∀ n, (P6100243278817655101.a n : ℤ) = A145229 n
+/-- `∑{d}[n+1, (n+1)*4]` -/
+def P16492410366773871029.Spec : Prop :=
+  ∀ n, (P16492410366773871029.a n : ℤ) = A145229 n
 
-theorem P6100243278817655101.correct : P6100243278817655101.Spec := by
+theorem P16492410366773871029.correct : P16492410366773871029.Spec := by
   intro n
   simp only [A145229]
-
-end A145229
-
-/-! ## A145229.P252623523556022176
-
-`4*∑{d}[n+1, gcd(n, #)+n]`
--/
-
-namespace A145229.P252623523556022176
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  4 * (∑ d ∈ Nat.divisors (f1 n), (Nat.gcd n d + n))
-
-end
-
-end A145229.P252623523556022176
-
-namespace A145229
-
-/-- `4*∑{d}[n+1, gcd(n, #)+n]` -/
-def P252623523556022176.Spec : Prop :=
-  ∀ n, (P252623523556022176.a n : ℤ) = A145229 n
-
-end A145229
-
-/-! ## A145229.P2478101304101198547
-
-`4*∑{d}[n+1, n-or(#, -1)]`
--/
-
-namespace A145229.P2478101304101198547
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  4 * (∑ d ∈ Nat.divisors (f1 n), ((n : ℤ) - Int.lor (d : ℤ) (-1)))
-
-end
-
-end A145229.P2478101304101198547
-
-namespace A145229
-
-/-- `4*∑{d}[n+1, n-or(#, -1)]` -/
-def P2478101304101198547.Spec : Prop :=
-  ∀ n, P2478101304101198547.a n = A145229 n
-
-end A145229
-
-/-! ## A145229.P14967939298619618844
-
-`4*∑{d}[n+1, ceil(1/#+n)]`
--/
-
-namespace A145229.P14967939298619618844
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  4 * (∑ d ∈ Nat.divisors (f1 n), ⌈1 / (d : ℚ) + (n : ℚ)⌉)
-
-end
-
-end A145229.P14967939298619618844
-
-namespace A145229
-
-/-- `4*∑{d}[n+1, ceil(1/#+n)]` -/
-def P14967939298619618844.Spec : Prop :=
-  ∀ n, P14967939298619618844.a n = A145229 n
 
 end A145229
 
@@ -3231,113 +3154,6 @@ namespace A145229
 /-- `4*(n+1)*∏{e}[n+1, #+1]` -/
 def P5965951149820839551.Spec : Prop :=
   ∀ n, (P5965951149820839551.a n : ℤ) = A145229 n
-
-end A145229
-
-/-! ## A145229.P9767877347583260997
-
-`∑{d}[n+1, (n+1)*4%(#+4)]`
--/
-
-namespace A145229.P9767877347583260997
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f1 n), (n + 1) * (4 % (d + 4))
-
-end
-
-end A145229.P9767877347583260997
-
-namespace A145229
-
-/-- `∑{d}[n+1, (n+1)*4%(#+4)]` -/
-def P9767877347583260997.Spec : Prop :=
-  ∀ n, (P9767877347583260997.a n : ℤ) = A145229 n
-
-end A145229
-
-/-! ## A145229.P9402448064075618311
-
-`4*(n+1)*∑{d}[n+1, and(1, #)!]`
--/
-
-namespace A145229.P9402448064075618311
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  4 * ((n + 1) * (∑ d ∈ Nat.divisors (f1 n), Nat.factorial (Nat.land 1 d)))
-
-end
-
-end A145229.P9402448064075618311
-
-namespace A145229
-
-/-- `4*(n+1)*∑{d}[n+1, and(1, #)!]` -/
-def P9402448064075618311.Spec : Prop :=
-  ∀ n, (P9402448064075618311.a n : ℤ) = A145229 n
-
-end A145229
-
-/-! ## A145229.P12352260137628020525
-
-`4*(n+1)*∑{d}[n+1, val(#, n+2)!]`
--/
-
-namespace A145229.P12352260137628020525
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  4 * ((n + 1) * (∑ d ∈ Nat.divisors (f1 n), Nat.factorial (SequenceMachineLib.valuation d (n + 2))))
-
-end
-
-end A145229.P12352260137628020525
-
-namespace A145229
-
-/-- `4*(n+1)*∑{d}[n+1, val(#, n+2)!]` -/
-def P12352260137628020525.Spec : Prop :=
-  ∀ n, (P12352260137628020525.a n : ℤ) = A145229 n
-
-end A145229
-
-/-! ## A145229.P11239499372488970444
-
-`4*(n+1)*(∑{d}[n+1, #+1]-∑{d}[n+1, #])`
--/
-
-namespace A145229.P11239499372488970444
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  4 * ((n + 1 : ℤ) * (((∑ d ∈ Nat.divisors (f1 n), (d + 1) : ℕ) : ℤ) - ((∑ d ∈ Nat.divisors (f2 n), d : ℕ) : ℤ)))
-
-end
-
-end A145229.P11239499372488970444
-
-namespace A145229
-
-/-- `4*(n+1)*(∑{d}[n+1, #+1]-∑{d}[n+1, #])` -/
-def P11239499372488970444.Spec : Prop :=
-  ∀ n, P11239499372488970444.a n = A145229 n
 
 end A145229
 
@@ -3476,32 +3292,6 @@ namespace A145229
 /-- `4/(n+1)*A034714(n+1)` -/
 def P4334447262176667941.Spec : Prop :=
   ∀ n, P4334447262176667941.a n = (A145229 n : ℚ)
-
-end A145229
-
-/-! ## A145229.P8442505998112536295
-
-`4*(n+1)*(∑{d}[n+1, #+1]-A000203(n+1))`
--/
-
-namespace A145229.P8442505998112536295
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  4 * ((n + 1 : ℤ) * (((∑ d ∈ Nat.divisors (f1 n), (d + 1) : ℕ) : ℤ) - A000203 (n + 1)))
-
-end
-
-end A145229.P8442505998112536295
-
-namespace A145229
-
-/-- `4*(n+1)*(∑{d}[n+1, #+1]-A000203(n+1))` -/
-def P8442505998112536295.Spec : Prop :=
-  ∀ n, P8442505998112536295.a n = A145229 n
 
 end A145229
 

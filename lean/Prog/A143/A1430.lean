@@ -6236,21 +6236,6 @@ end
 
 end A143068.P8809529755462099448
 
-/-! ## A143068.P4095393142451853347
-
-`sqrt(A262938(n)*A262938(n%(n+1)))`
--/
-
-namespace A143068.P4095393142451853347
-noncomputable section
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  Real.sqrt (A262938 n * A262938 (n % (n + 1)) : ℝ)
-
-end
-
-end A143068.P4095393142451853347
-
 /-! ## A143068.P10419636273496880704
 
 `A057079(4*n)*A307757(n)`
@@ -6265,27 +6250,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A143068.P10419636273496880704
-
-/-!
-# A143069: Least number k such that n*k has the fewest possible ones in its binary expansion.
-
-The programs for A143069, there is no canonical definition to state claims against.
--/
-
-/-! ## A143069.P3409118556454576287
-
-`A028310(A143073(n+1)%A304719(n))`
--/
-
-namespace A143069.P3409118556454576287
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A028310 (Int.tmod (A143073 (n + 1)) (A304719 n)).toNat
-
-end
-
-end A143069.P3409118556454576287
 
 /-!
 # A143070: A positive integer n is included if the number of 0's in the binary representation of n is a power of 2 (including being possibly 1).
@@ -8406,21 +8370,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A143080.P5073557491610876762
-
-/-! ## A143080.P1239494657176557235
-
-`A126445(A029931(n)%A125949(n+1))`
--/
-
-namespace A143080.P1239494657176557235
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A126445 (Int.tmod (A029931 n) (A125949 (n + 1))).toNat
-
-end
-
-end A143080.P1239494657176557235
 
 /-!
 # A143082: Longer side (k) of bordered rectangle described in A168339.

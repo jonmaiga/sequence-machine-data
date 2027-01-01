@@ -36,7 +36,6 @@ import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C049
 import Seq.B000.C050
-import Seq.B000.C051
 import Seq.B000.C052
 import Seq.B000.C053
 import Seq.B001.C000
@@ -931,21 +930,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A370220.P13129986872001908775
-
-/-! ## A370220.P9137131828280512115
-
-`A140061(A165416(n+1)%A270890(3*n+5))`
--/
-
-namespace A370220.P9137131828280512115
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A140061 (Int.tmod (A165416 (n + 1)) (A270890 (3 * n + 5))).toNat
-
-end
-
-end A370220.P9137131828280512115
 
 /-!
 # A370221: Irregular triangle T(n,k) read by rows: row n lists the values encoding a permutation (see comments) related to the properly nested string of parentheses encoded by A063171(n).
@@ -4248,21 +4232,6 @@ end A370263.P3530158078041778410
 
 The programs for A370264, there is no canonical definition to state claims against.
 -/
-
-/-! ## A370264.P6196043944837664206
-
-`A194959((C(7, n)%2+n)%A029988(3*n+5))`
--/
-
-namespace A370264.P6196043944837664206
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A194959 (Int.tmod ((Nat.choose 7 n % 2 + n : ℕ) : ℤ) (A029988 (3 * n + 5))).toNat
-
-end
-
-end A370264.P6196043944837664206
 
 /-! ## A370264.P15913434295325012876
 

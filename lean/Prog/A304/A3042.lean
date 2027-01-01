@@ -76,7 +76,6 @@ import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
-import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
@@ -2021,36 +2020,6 @@ end A304242.P15545693627183790887
 The programs for A304244, there is no canonical definition to state claims against.
 -/
 
-/-! ## A304244.P10582957674429332314
-
-`A304247(n+1)%A333137(n+1)`
--/
-
-namespace A304244.P10582957674429332314
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A304247 (n + 1)) (A333137 (n + 1))
-
-end
-
-end A304244.P10582957674429332314
-
-/-! ## A304244.P18083978994936988456
-
-`A304245(n+1)%A331043(n+2)`
--/
-
-namespace A304244.P18083978994936988456
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A304245 (n + 1)) (A331043 (n + 2))
-
-end
-
-end A304244.P18083978994936988456
-
 /-! ## A304244.P14905728274748064193
 
 `A304245(n+1)+A185284(A035382(n))`
@@ -2101,21 +2070,6 @@ end A304244.P11996527405431184235
 
 The programs for A304245, there is no canonical definition to state claims against.
 -/
-
-/-! ## A304245.P13996805940946890331
-
-`A304247(n+1)%A109139(n)`
--/
-
-namespace A304245.P13996805940946890331
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A304247 (n + 1)) (A109139 n)
-
-end
-
-end A304245.P13996805940946890331
 
 /-! ## A304245.P15604806631941771815
 
@@ -3046,27 +3000,6 @@ def P1894184896340721719.Spec : Prop :=
   ∀ n, P1894184896340721719.a n = A304252 n
 
 end A304252
-
-/-!
-# A304254: Irregular triangle read by rows: row n lists divisors of n^2 in decreasing order.
-
-The programs for A304254, there is no canonical definition to state claims against.
--/
-
-/-! ## A304254.P6084326187790051610
-
-`A277646(A260653(n+1)%A322831(n+3))`
--/
-
-namespace A304254.P6084326187790051610
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A277646 (Int.tmod (A260653 (n + 1)) (A322831 (n + 3))).toNat
-
-end
-
-end A304254.P6084326187790051610
 
 /-!
 # A304255: Triangle read by rows: T(0,0) = 1; T(n,k) = 6*T(n-1,k) + T(n-2,k-1) for k = 0..floor(n/2); T(n,k)=0 for n or k < 0.

@@ -21,7 +21,6 @@ import Seq.B000.C023
 import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C029
-import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C033
 import Seq.B000.C036
@@ -407,21 +406,6 @@ end A229606.P4341530436935633647
 The programs for A229607, there is no canonical definition to state claims against.
 -/
 
-/-! ## A229607.P14748758737071385251
-
-`A380277(n+1)%A141214(n+1)`
--/
-
-namespace A229607.P14748758737071385251
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A380277 (n + 1)) (A141214 (n + 1))
-
-end
-
-end A229607.P14748758737071385251
-
 /-! ## A229607.P13492911601005495222
 
 `A380277(n+1)+A000007(A245501(n))`
@@ -451,21 +435,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A229607.P13263072742713235014
-
-/-! ## A229607.P7623617877234395705
-
-`A380277(n+1)%A176542(A291655(n))`
--/
-
-namespace A229607.P7623617877234395705
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A380277 (n + 1)) (A176542 (A291655 n).toNat)
-
-end
-
-end A229607.P7623617877234395705
 
 /-! ## A229607.P2811031200654729764
 
@@ -502,21 +471,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A229608.P8945023954345544810
-
-/-! ## A229608.P10341366500496600032
-
-`A178762(A194903(n+1)%A178805(3*n+1))`
--/
-
-namespace A229608.P10341366500496600032
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A178762 (Int.tmod (A194903 (n + 1)) (A178805 (3 * n + 1))).toNat
-
-end
-
-end A229608.P10341366500496600032
 
 /-!
 # A229609: Array: each row starts with the least prime not in a previous row, and each prime p in a row is followed by the greatest prime < 3*p.
@@ -2370,21 +2324,6 @@ end
 
 end A229637.P1064464789272241818
 
-/-! ## A229637.P2316582243351192933
-
-`A264128(n+1)-A194979(n+1)%A095631(n)`
--/
-
-namespace A229637.P2316582243351192933
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A264128 (n + 1) - Int.tmod (A194979 (n + 1)) (A095631 n)
-
-end
-
-end A229637.P2316582243351192933
-
 /-! ## A229637.P7620458579760851745
 
 `A005940(A347940(n))-A194979(A032559(n+1))`
@@ -2399,21 +2338,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A229637.P7620458579760851745
-
-/-! ## A229637.P2563638230316753215
-
-`A005940(A347940(n)%A095631(n))-A194979(n+1)`
--/
-
-namespace A229637.P2563638230316753215
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005940 (Int.tmod (A347940 n) (A095631 n)).toNat - A194979 (n + 1)
-
-end
-
-end A229637.P2563638230316753215
 
 /-!
 # A229638: Number of defective 3-colorings of a 2 X n 0..2 array connected horizontally, diagonally and antidiagonally with exactly two mistakes, and colors introduced in row-major 0..2 order.
@@ -2768,21 +2692,6 @@ def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
 end
 
 end A229649.P6185764427984770056
-
-/-! ## A229649.P4232478512933440120
-
-`A359705(n)%A359664(n+1)²`
--/
-
-namespace A229649.P4232478512933440120
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A359705 n) (A359664 (n + 1) ^ 2)
-
-end
-
-end A229649.P4232478512933440120
 
 /-!
 # A229650: Cogrowth function of the group Baumslag-Solitar(8,8).

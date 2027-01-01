@@ -471,27 +471,6 @@ end
 end A327006.P9110055124523784766
 
 /-!
-# A327007: a(n) = number of iterations of f(x)=floor((x^2+n)/(2x)) starting at x=n to reach the value floor(sqrt(n)) (=A000196(n)).
-
-The programs for A327007, there is no canonical definition to state claims against.
--/
-
-/-! ## A327007.P16763273769344218742
-
-`A000195((2*A249683(n))%A248381(n+1))`
--/
-
-namespace A327007.P16763273769344218742
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000195 (Int.tmod (2 * A249683 n) (A248381 (n + 1))).toNat
-
-end
-
-end A327007.P16763273769344218742
-
-/-!
 # A327008: a(n) = number of iterations of f(x)=floor((x^2+n^2)/(2x)) starting at x=n^2 to reach the value n.
 
 The programs for A327008, the canonical program `A327008.P7042617821927860861` is in `Seq.B008.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A327008 has offset 1).

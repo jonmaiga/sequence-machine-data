@@ -80,7 +80,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.common_recurrence
 import Tactics.generating_function
@@ -1375,21 +1374,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A396319.P8996863889116747482
-
-/-! ## A396319.P13176680373153979049
-
-`A000203(A354933(n+2)%A119715(3*n+2))`
--/
-
-namespace A396319.P13176680373153979049
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000203 (Int.tmod (A354933 (n + 2)) (A119715 (3 * n + 2))).toNat
-
-end
-
-end A396319.P13176680373153979049
 
 /-!
 # A396321: Number of n X n binary matrices with exactly 10 1's such that there are an even number of 1's in every row and column.

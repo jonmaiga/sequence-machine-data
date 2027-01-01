@@ -4530,20 +4530,20 @@ end
 
 end A088150.P7283396661377544679
 
-/-! ## A088150.P8134187716962438399
+/-! ## A088150.P14133091646551942436
 
-`abs(ceil((n/2)^n-n%2)%2)`
+`abs(ceil((n/2)^n-n)%2)`
 -/
 
-namespace A088150.P8134187716962438399
+namespace A088150.P14133091646551942436
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |Int.tmod ⌈((n : ℚ) / 2) ^ n - ((n % 2 : ℕ) : ℚ)⌉ 2|
+  |Int.tmod ⌈((n : ℚ) / 2) ^ n - (n : ℚ)⌉ 2|
 
 end
 
-end A088150.P8134187716962438399
+end A088150.P14133091646551942436
 
 /-! ## A088150.P3661302433877394368
 
@@ -5956,27 +5956,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A088168.P244690026858143040
-
-/-!
-# A088169: Numbers n such that the set S(n) = {k: k + reverse(k) = n} is not empty and all elements of S(n) have the same number of digits as n.
-
-The programs for A088169, there is no canonical definition to state claims against.
--/
-
-/-! ## A088169.P16457608452275151980
-
-`A332240(A341750(n+1)%A054905(n+1))`
--/
-
-namespace A088169.P16457608452275151980
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A332240 (Int.tmod (A341750 (n + 1)) (A054905 (n + 1))).toNat
-
-end
-
-end A088169.P16457608452275151980
 
 /-!
 # A088170: Numbers n such that the set S(n) = {k: k + reverse(k) = n} is not empty and all elements of S(n) have one digit less than n has.

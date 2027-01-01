@@ -953,21 +953,6 @@ end
 
 end A187210.P4303310666375393399
 
-/-! ## A187210.P10015598929065592433
-
-`a(n-1)+A187211(n)%A017042(n)` with `a(0)=0`
--/
-
-namespace A187210.P10015598929065592433
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
-  a (n - 1) + Int.tmod (A187211 n) (A017042 n)
-
-end
-
-end A187210.P10015598929065592433
-
 /-! ## A187210.P14826617994109535145
 
 `A187211(n)+a(n-and(1, A000040(n+1)))` with `a(0)=0`
@@ -1258,21 +1243,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A187212.P5879390765471546781
-
-/-! ## A187212.P1083809517131977332
-
-`a(n-1)+A187213(n)%A226922(n+1)` with `a(0)=0, a(1)=1`
--/
-
-namespace A187212.P1083809517131977332
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0, 1] fun n a =>
-  a (n - 1) + Int.tmod (A187213 n) (A226922 (n + 1))
-
-end
-
-end A187212.P1083809517131977332
 
 /-! ## A187212.P4014523210780425088
 
@@ -6451,29 +6421,6 @@ def P13795321648809411727.Spec : Prop :=
 
 end A187258
 
-/-! ## A187258.P6293869788023873059
-
-`A203611(n)%((A166287(n)+1)%A237011(n+1))`
--/
-
-namespace A187258.P6293869788023873059
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A203611 n) (Int.tmod (A166287 n + 1) (A237011 (n + 1)))
-
-end
-
-end A187258.P6293869788023873059
-
-namespace A187258
-
-/-- `A203611(n)%((A166287(n)+1)%A237011(n+1))` -/
-def P6293869788023873059.Spec : Prop :=
-  ∀ n, P6293869788023873059.a n = A187258 n
-
-end A187258
-
 /-!
 # A187259: Number of UH^jU's, DH^jD's, and DH^jU's for some j>0, in all peakless Motzkin paths of length n (here U=(1,1), D=(1,-1) and H=(1,0); can be easily expressed using RNA secondary structure terminology).
 
@@ -6528,21 +6475,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A187259.P607146237384263324
-
-/-! ## A187259.P9700848484669339672
-
-`A190163(n)+A187257(n)+A187257(n)%A167539(n+1)`
--/
-
-namespace A187259.P9700848484669339672
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A190163 n + (A187257 n + Int.tmod (A187257 n) (A167539 (n + 1)))
-
-end
-
-end A187259.P9700848484669339672
 
 /-! ## A187259.P12412450207238183042
 

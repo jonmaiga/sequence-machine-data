@@ -64,7 +64,6 @@ import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C003
-import Seq.B003.C004
 import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C001
@@ -3355,29 +3354,6 @@ namespace A097123
 /-- `∑{#}[n, C(n, #)*A133851(#)]` -/
 def P1915718963733340718.Spec : Prop :=
   ∀ n, P1915718963733340718.a n = A097123 n
-
-end A097123
-
-/-! ## A097123.P2171246253329194450
-
-`A042968(A378850(n)%A062934(3*n+4))`
--/
-
-namespace A097123.P2171246253329194450
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A042968 (Int.tmod (A378850 n) (A062934 (3 * n + 4))).toNat
-
-end
-
-end A097123.P2171246253329194450
-
-namespace A097123
-
-/-- `A042968(A378850(n)%A062934(3*n+4))` -/
-def P2171246253329194450.Spec : Prop :=
-  ∀ n, P2171246253329194450.a n = A097123 n
 
 end A097123
 
@@ -12515,27 +12491,6 @@ def P8626109460399020496.Spec : Prop :=
   ∀ n, P8626109460399020496.a n = (A097178 n : ℚ)
 
 end A097178
-
-/-!
-# A097179: Triangle read by rows in which row n gives coefficients of polynomial R_n(y) that satisfies R_n(1/2) = 4^n, where R_n(y) forms the initial (n+1) terms of g.f. A077860(y)^(n+1).
-
-The programs for A097179, there is no canonical definition to state claims against.
--/
-
-/-! ## A097179.P5698347651083848624
-
-`A112351(A245300(n))%A310398(A000108(n))`
--/
-
-namespace A097179.P5698347651083848624
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A112351 (A245300 n).toNat) (A310398 (A000108 n).toNat)
-
-end
-
-end A097179.P5698347651083848624
 
 /-!
 # A097180: Row sums of triangle A097179, in which the n-th row polynomial R_n(y) is formed from the initial (n+1) terms of g.f. A077860(y)^(n+1), where R_n(1/2) = 4^n for all n>=0.

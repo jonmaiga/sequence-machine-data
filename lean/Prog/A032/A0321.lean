@@ -39,7 +39,6 @@ import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C043
 import Seq.B000.C044
-import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C050
 import Seq.B000.C053
@@ -5666,21 +5665,6 @@ end
 
 end A032146.P4374449473087850537
 
-/-! ## A032146.P9128715507461411172
-
-`(A032051(n)+A032311(n)%A000040(floor((ϕ^n)²)+n))/2`
--/
-
-namespace A032146.P9128715507461411172
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A032051 n + Int.tmod (A032311 n) (A000040 (⌊(Real.goldenRatio ^ n) ^ 2⌋ + (n : ℤ)).toNat) : ℚ) / 2
-
-end
-
-end A032146.P9128715507461411172
-
 /-!
 # A032147: "CGJ" (necklace, element, labeled) transform of 2,2,2,2...
 
@@ -7272,21 +7256,6 @@ end A032170
 The programs for A032171, there is no canonical definition to state claims against.
 -/
 
-/-! ## A032171.P3969003973814044274
-
-`A005378(A027852(n+1)%A141080(n+3))`
--/
-
-namespace A032171.P3969003973814044274
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005378 (Int.tmod (A027852 (n + 1)) (A141080 (n + 3))).toNat
-
-end
-
-end A032171.P3969003973814044274
-
 /-! ## A032171.P4795941386159639221
 
 `A005041(A002995(n)*A036717(n))`
@@ -7529,21 +7498,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A032175.P8081056192098544033
-
-/-! ## A032175.P4170906105682464915
-
-`A116380(n+1)+A032177(n+1)%A127120(2*n)`
--/
-
-namespace A032175.P4170906105682464915
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A116380 (n + 1) + Int.tmod (A032177 (n + 1)) (A127120 (2 * n))
-
-end
-
-end A032175.P4170906105682464915
 
 /-!
 # A032176: Functions of n points with no symmetries.
@@ -9899,32 +9853,32 @@ The programs for A032198, the canonical program `A032198.P9785697460154991402` i
 The definition of A032198 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 244 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A032198.P15715230398342077895
+/-! ## A032198.P16586334777638319772
 
-`∑[abs(Δ[A005594(n)])]`
+`∑[Δ[A005594(n)]]`
 -/
 
-namespace A032198.P15715230398342077895
+namespace A032198.P16586334777638319772
 noncomputable section
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A005594 n
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |f2 (n + 1) - f2 n|
+  f2 (n + 1) - f2 n
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   ∑ j ∈ Finset.range (n + 1), f1 j
 
 end
 
-end A032198.P15715230398342077895
+end A032198.P16586334777638319772
 
 namespace A032198
 
-/-- `∑[abs(Δ[A005594(n)])]` -/
-def P15715230398342077895.Spec : Prop :=
-  ∀ n, P15715230398342077895.a n = A032198 (n + 1)
+/-- `∑[Δ[A005594(n)]]` -/
+def P16586334777638319772.Spec : Prop :=
+  ∀ n, P16586334777638319772.a n = A032198 (n + 1)
 
 end A032198
 
@@ -9990,35 +9944,6 @@ def P9785697460154991402.Spec : Prop :=
 theorem P9785697460154991402.correct : P9785697460154991402.Spec := by
   intro n
   simp only [A032198, Nat.add_sub_cancel]
-
-end A032198
-
-/-! ## A032198.P6581926461244364612
-
-`∑[Δ[A005594(n)]%A208723(n+1)]`
--/
-
-namespace A032198.P6581926461244364612
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005594 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) (A208723 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A032198.P6581926461244364612
-
-namespace A032198
-
-/-- `∑[Δ[A005594(n)]%A208723(n+1)]` -/
-def P6581926461244364612.Spec : Prop :=
-  ∀ n, P6581926461244364612.a n = A032198 (n + 1)
 
 end A032198
 

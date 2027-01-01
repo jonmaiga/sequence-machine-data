@@ -1481,38 +1481,6 @@ theorem P16168805868319302535.correct : P16168805868319302535.Spec := by
 
 end A006503
 
-/-! ## A006503.P2051367830149490314
-
-`∑[2*n]+∑[∑[n%(n+1)]]`
--/
-
-namespace A006503.P2051367830149490314
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 * n
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n % (n + 1)
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f3 j
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j + ∑ j ∈ Finset.range (n + 1), f2 j
-
-end
-
-end A006503.P2051367830149490314
-
-namespace A006503
-
-/-- `∑[2*n]+∑[∑[n%(n+1)]]` -/
-def P2051367830149490314.Spec : Prop :=
-  ∀ n, (P2051367830149490314.a n : ℤ) = A006503 n
-
-end A006503
-
 /-!
 # A006504: Coefficient of x^4 in (1-x-x^2)^(-n).
 
@@ -1626,38 +1594,6 @@ namespace A006504
 /-- `∑[∑[∑[1+a(n-1)]]]` -/
 def P13629693402673552661.Spec : Prop :=
   ∀ n, (P13629693402673552661.a n : ℤ) = A006504 (n + 1)
-
-end A006504
-
-/-! ## A006504.P9540302849792641396
-
-`∑[∑[∑[4+n%(1+n)]+1]]`
--/
-
-namespace A006504.P9540302849792641396
-noncomputable section
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  4 + n % (1 + n)
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f3 j + 1
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A006504.P9540302849792641396
-
-namespace A006504
-
-/-- `∑[∑[∑[4+n%(1+n)]+1]]` -/
-def P9540302849792641396.Spec : Prop :=
-  ∀ n, (P9540302849792641396.a n : ℤ) = A006504 (n + 1)
 
 end A006504
 
@@ -2492,21 +2428,6 @@ end A006508.P5176544473237415790
 
 The programs for A006509, there is no canonical definition to state claims against.
 -/
-
-/-! ## A006509.P16882688767856335228
-
-`A117128(n)%A002189(n)`
--/
-
-namespace A006509.P16882688767856335228
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A117128 n) (A002189 n)
-
-end
-
-end A006509.P16882688767856335228
 
 /-! ## A006509.P8576297793687721631
 
@@ -11199,35 +11120,6 @@ theorem P15430177408506957222.correct : P15430177408506957222.Spec := by
 
 end A006564
 
-/-! ## A006564.P9847075715347785491
-
-`(5*∑[n%Δ[n²]]+1)*(n+1)`
--/
-
-namespace A006564.P9847075715347785491
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n ^ 2
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (n : ℤ) ((f2 (n + 1) : ℤ) - (f2 n : ℤ))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (5 * (∑ j ∈ Finset.range (n + 1), f1 j) + 1) * (n + 1 : ℤ)
-
-end
-
-end A006564.P9847075715347785491
-
-namespace A006564
-
-/-- `(5*∑[n%Δ[n²]]+1)*(n+1)` -/
-def P9847075715347785491.Spec : Prop :=
-  ∀ n, P9847075715347785491.a n = A006564 (n + 1)
-
-end A006564
-
 /-! ## A006564.P1393285606342103948
 
 `(n+1)*(a(n-1)/n+5*n)` with `a(0)=1`
@@ -15178,29 +15070,6 @@ namespace A006583
 /-- `A028387(n)+1-A006581(n+2)` -/
 def P3425788453565640895.Spec : Prop :=
   ∀ n, P3425788453565640895.a n = A006583 (n + 2)
-
-end A006583
-
-/-! ## A006583.P11637909298349936701
-
-`A006582(n+2)+A006581(n+2)%A278484(n+1)`
--/
-
-namespace A006583.P11637909298349936701
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A006582 (n + 2) + Int.tmod (A006581 (n + 2)) (A278484 (n + 1))
-
-end
-
-end A006583.P11637909298349936701
-
-namespace A006583
-
-/-- `A006582(n+2)+A006581(n+2)%A278484(n+1)` -/
-def P11637909298349936701.Spec : Prop :=
-  ∀ n, P11637909298349936701.a n = A006583 (n + 2)
 
 end A006583
 

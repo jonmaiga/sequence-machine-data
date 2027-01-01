@@ -6274,21 +6274,6 @@ end
 
 end A276651.P17641838594874464838
 
-/-! ## A276651.P13044426155071831142
-
-`A132740(A008472(n+2)%A139182(n+1))`
--/
-
-namespace A276651.P13044426155071831142
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A132740 (Int.tmod (A008472 (n + 2)) (A139182 (n + 1))).toNat
-
-end
-
-end A276651.P13044426155071831142
-
 /-!
 # A276652: a(n) = denominator of Sum_{p|n} 0.d where p runs through the prime divisors of n.
 
@@ -11255,32 +11240,6 @@ namespace A276683
 /-- `∑{d}[(2*n+1)²+n, ceil(1/#)]` -/
 def P3997627328324038594.Spec : Prop :=
   ∀ n, P3997627328324038594.a n = A276683 (n + 1)
-
-end A276683
-
-/-! ## A276683.P16006189276029803464
-
-`∏{e}[(2*n+1)²+n, #+1]%(3*(n+1))`
--/
-
-namespace A276683.P16006189276029803464
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (2 * n + 1) ^ 2 + n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∏ p ∈ Nat.primeFactors (f1 n), (Nat.factorization (f1 n) p + 1)) % (3 * (n + 1))
-
-end
-
-end A276683.P16006189276029803464
-
-namespace A276683
-
-/-- `∏{e}[(2*n+1)²+n, #+1]%(3*(n+1))` -/
-def P16006189276029803464.Spec : Prop :=
-  ∀ n, (P16006189276029803464.a n : ℤ) = A276683 (n + 1)
 
 end A276683
 

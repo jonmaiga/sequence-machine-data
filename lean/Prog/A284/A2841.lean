@@ -86,7 +86,6 @@ import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
-import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
@@ -2031,66 +2030,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A284119.P8461008367890052802
-
-/-! ## A284119.P6810183736667824704
-
-`A302202(n+1)-A028310(A291793(n+1))%A014284(61*n+37)`
--/
-
-namespace A284119.P6810183736667824704
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A302202 (n + 1) - Int.tmod (A028310 (A291793 (n + 1)).toNat) (A014284 (61 * n + 37))
-
-end
-
-end A284119.P6810183736667824704
-
-/-! ## A284119.P16014081861629450101
-
-`A302202(n+1)-A028310(A291793(n+1)%A333277(n+1))`
--/
-
-namespace A284119.P16014081861629450101
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A302202 (n + 1) - A028310 (Int.tmod (A291793 (n + 1)) (A333277 (n + 1))).toNat
-
-end
-
-end A284119.P16014081861629450101
-
-/-! ## A284119.P8977761976321172118
-
-`A302202(n+1)-A028310(A291793(n+1))%A007824(n)`
--/
-
-namespace A284119.P8977761976321172118
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A302202 (n + 1) - Int.tmod (A028310 (A291793 (n + 1)).toNat) (A007824 n)
-
-end
-
-end A284119.P8977761976321172118
-
-/-! ## A284119.P15629612645249790583
-
-`A302202(n+1)-A028310(A291793(n+1)%A271991(n))`
--/
-
-namespace A284119.P15629612645249790583
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A302202 (n + 1) - A028310 (Int.tmod (A291793 (n + 1)) (A271991 n)).toNat
-
-end
-
-end A284119.P15629612645249790583
 
 /-!
 # A284120: Permutation of the positive integers: a(n) = A258746(A117120(n)) = A117120(A258746(n)).
@@ -6054,27 +5993,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A284184.P13791158660619584790
-
-/-!
-# A284185: Decimal representation of the x-axis, from the left edge to the origin, of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 825", based on the 5-celled von Neumann neighborhood.
-
-The programs for A284185, there is no canonical definition to state claims against.
--/
-
-/-! ## A284185.P10407820997826352098
-
-`A030101(A284186(n))%A128026(n+1)`
--/
-
-namespace A284185.P10407820997826352098
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A030101 (A284186 n).toNat) (A128026 (n + 1))
-
-end
-
-end A284185.P10407820997826352098
 
 /-!
 # A284190: Numbers k such that k![14]-2 is prime, where k![14] is the fourteen-fold multifactorial.

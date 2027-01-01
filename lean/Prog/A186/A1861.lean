@@ -80,6 +80,7 @@ import Seq.Opaque.C001
 import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
+import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
@@ -97,7 +98,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.window7_closers_references
@@ -9369,32 +9369,6 @@ namespace A186194
 /-- `lcm(floor(10^n/9), ceil(10^n/9))` -/
 def P2388928011433747848.Spec : Prop :=
   ∀ n, (P2388928011433747848.a n : ℤ) = A186194 n
-
-end A186194
-
-/-! ## A186194.P17078471976611255130
-
-`round(∑[10^((n-1)%(n+2))])+floor(10^n/9)²`
--/
-
-namespace A186194.P17078471976611255130
-noncomputable section
-
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (10 : ℚ) ^ (Int.tmod ((n : ℤ) - 1) (n + 2 : ℤ) : ℤ)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway (∑ j ∈ Finset.range (n + 1), f1 j) + ⌊(10 ^ n : ℚ) / 9⌋ ^ 2
-
-end
-
-end A186194.P17078471976611255130
-
-namespace A186194
-
-/-- `round(∑[10^((n-1)%(n+2))])+floor(10^n/9)²` -/
-def P17078471976611255130.Spec : Prop :=
-  ∀ n, P17078471976611255130.a n = A186194 n
 
 end A186194
 

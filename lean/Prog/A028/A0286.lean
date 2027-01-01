@@ -1140,36 +1140,6 @@ end A028614.P1447145349727890091
 The programs for A028615, there is no canonical definition to state claims against.
 -/
 
-/-! ## A028615.P15760259142459505960
-
-`A028639(A120634(n)%A028755(n+1))`
--/
-
-namespace A028615.P15760259142459505960
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A028639 (Int.tmod (A120634 n) (A028755 (n + 1))).toNat
-
-end
-
-end A028615.P15760259142459505960
-
-/-! ## A028615.P13382671171958377191
-
-`A028639(A120634(n))%A177804(n+1)`
--/
-
-namespace A028615.P13382671171958377191
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A028639 (A120634 n).toNat) (A177804 (n + 1))
-
-end
-
-end A028615.P13382671171958377191
-
 /-! ## A028615.P17435189008457705724
 
 `A000034(A195321(n))*A028639(A120634(n))`
@@ -1200,21 +1170,6 @@ end
 
 end A028615.P8179083237824211227
 
-/-! ## A028615.P5045612695157266063
-
-`A028623(A159966(n))%A000040(A020695(n))`
--/
-
-namespace A028615.P5045612695157266063
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A028623 (A159966 n).toNat) (A000040 (A020695 n).toNat)
-
-end
-
-end A028615.P5045612695157266063
-
 /-!
 # A028616: Expansion of (theta_3(z)*theta_3(12z)+theta_2(z)*theta_2(12z))^4.
 
@@ -1238,21 +1193,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A028616.P1477405618210928399
-
-/-! ## A028616.P1087317250288484442
-
-`A028624(A159966(n)%A099971(n))`
--/
-
-namespace A028616.P1087317250288484442
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A028624 (Int.tmod (A159966 n) (A099971 n)).toNat
-
-end
-
-end A028616.P1087317250288484442
 
 /-!
 # A028617: Expansion of (theta_3(z)*theta_3(13z) + theta_2(z)*theta_2(13z)).
@@ -1344,21 +1284,6 @@ end
 
 end A028618.P4529075700039858053
 
-/-! ## A028618.P4049966931927949744
-
-`A028622(A014601(n)%A353746(n+1))`
--/
-
-namespace A028618.P4049966931927949744
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A028622 (Int.tmod (A014601 n) (A353746 (n + 1))).toNat
-
-end
-
-end A028618.P4049966931927949744
-
 /-!
 # A028619: Expansion of (theta_3(z)*theta_3(13z)+theta_2(z)*theta_2(13z))^3.
 
@@ -1379,25 +1304,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A028619.P7107301124283900394
-
-/-! ## A028619.P12748322007200353741
-
-`A028623(comp[or(2, n)-1]%A200170(n+2))`
--/
-
-namespace A028619.P12748322007200353741
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (Nat.lor 2 n : ℤ) - 1
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A028623 (Int.tmod (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n : ℤ) (A200170 (n + 2))).toNat
-
-end
-
-end A028619.P12748322007200353741
 
 /-!
 # A028620: Expansion of (theta_3(z)*theta_3(13z)+theta_2(z)*theta_2(13z))^4.
@@ -1437,21 +1343,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A028620.P12077752873582837432
-
-/-! ## A028620.P2389227885439868828
-
-`A028616(A042948(n)%A054682(3*n+2))`
--/
-
-namespace A028620.P2389227885439868828
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A028616 (Int.tmod (A042948 n) (A054682 (3 * n + 2))).toNat
-
-end
-
-end A028620.P2389227885439868828
 
 /-! ## A028620.P10467483339787618
 
@@ -1548,24 +1439,6 @@ end A028622.P16328510255856651385
 
 The programs for A028623, there is no canonical definition to state claims against.
 -/
-
-/-! ## A028623.P5055012040901162636
-
-`A028631(A120634(n)%p?[A008177(n)])`
--/
-
-namespace A028623.P5055012040901162636
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008177 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A028631 (Int.tmod (A120634 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))).toNat
-
-end
-
-end A028623.P5055012040901162636
 
 /-! ## A028623.P14492320039014036714
 
@@ -2155,21 +2028,6 @@ end
 
 end A028632.P9131385336011374922
 
-/-! ## A028632.P7646475116476552827
-
-`A028640(A159966(n)%A343729(n+1))`
--/
-
-namespace A028632.P7646475116476552827
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A028640 (Int.tmod (A159966 n) (A343729 (n + 1))).toNat
-
-end
-
-end A028632.P7646475116476552827
-
 /-! ## A028632.P8867019731714493509
 
 `A028640(A065190(n+1))+A010054(A001605(n+1))`
@@ -2295,27 +2153,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A028634.P10922795546131051260
-
-/-!
-# A028635: Expansion of (theta_3(z)*theta_3(17z)+theta_2(z)*theta_2(17z))^3.
-
-The programs for A028635, there is no canonical definition to state claims against.
--/
-
-/-! ## A028635.P12175788610425734336
-
-`A028639(A014601(n)%A120937(2*n))`
--/
-
-namespace A028635.P12175788610425734336
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A028639 (Int.tmod (A014601 n) (A120937 (2 * n))).toNat
-
-end
-
-end A028635.P12175788610425734336
 
 /-!
 # A028636: Expansion of (theta_3(z)*theta_3(17z)+theta_2(z)*theta_2(17z))^4.
@@ -2491,21 +2328,6 @@ end
 
 end A028638.P14193640885779522528
 
-/-! ## A028638.P13404179277833999229
-
-`A028646(A120634(n)%A001605(n+1))`
--/
-
-namespace A028638.P13404179277833999229
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A028646 (Int.tmod (A120634 n) (A001605 (n + 1))).toNat
-
-end
-
-end A028638.P13404179277833999229
-
 /-! ## A028638.P16519853510610402025
 
 `A028646(A065190(n+1))+A010054(A141214(n))`
@@ -2550,27 +2372,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A028638.P2239404941893802601
-
-/-!
-# A028639: Expansion of (theta_3(z)*theta_3(18z)+theta_2(z)*theta_2(18z))^3.
-
-The programs for A028639, there is no canonical definition to state claims against.
--/
-
-/-! ## A028639.P5769898669362067109
-
-`A028647(A120634(n)%A029494(n+1))`
--/
-
-namespace A028639.P5769898669362067109
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A028647 (Int.tmod (A120634 n) (A029494 (n + 1))).toNat
-
-end
-
-end A028639.P5769898669362067109
 
 /-!
 # A028640: Expansion of (theta_3(z)*theta_3(18z)+theta_2(z)*theta_2(18z))^4.
@@ -3017,101 +2818,11 @@ end
 
 end A028648.P10837979741173648965
 
-/-! ## A028648.P15176933411312764268
-
-`A028656(A159966(n)%A054682(n+1))`
--/
-
-namespace A028648.P15176933411312764268
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A028656 (Int.tmod (A159966 n) (A054682 (n + 1))).toNat
-
-end
-
-end A028648.P15176933411312764268
-
-/-! ## A028648.P16013193125078806599
-
-`A028656(A159966(n)%A120937(n))`
--/
-
-namespace A028648.P16013193125078806599
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A028656 (Int.tmod (A159966 n) (A120937 n)).toNat
-
-end
-
-end A028648.P16013193125078806599
-
 /-!
 # A028649: Expansion of (theta_3(z)*theta_3(21z) + theta_2(z)*theta_2(21z)).
 
 The programs for A028649, there is no canonical definition to state claims against.
 -/
-
-/-! ## A028649.P17506724719578869811
-
-`A028653(A014601(n)%A054682(n+1))`
--/
-
-namespace A028649.P17506724719578869811
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A028653 (Int.tmod (A014601 n) (A054682 (n + 1))).toNat
-
-end
-
-end A028649.P17506724719578869811
-
-/-! ## A028649.P10230349965212556503
-
-`A028645(A042948(n)%A054682(n+1))`
--/
-
-namespace A028649.P10230349965212556503
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A028645 (Int.tmod (A042948 n) (A054682 (n + 1))).toNat
-
-end
-
-end A028649.P10230349965212556503
-
-/-! ## A028649.P1591290355755594319
-
-`A028653(A014601(n)%A120937(n))`
--/
-
-namespace A028649.P1591290355755594319
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A028653 (Int.tmod (A014601 n) (A120937 n)).toNat
-
-end
-
-end A028649.P1591290355755594319
-
-/-! ## A028649.P6508702027584480087
-
-`A028645(A042948(n)%A120937(n))`
--/
-
-namespace A028649.P6508702027584480087
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A028645 (Int.tmod (A042948 n) (A120937 n)).toNat
-
-end
-
-end A028649.P6508702027584480087
 
 /-! ## A028649.P12297320586103997946
 
@@ -3151,21 +2862,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A028650.P7705520207271256365
-
-/-! ## A028650.P10375408735139362141
-
-`A028654(A014601(n)%A119175(n+1))`
--/
-
-namespace A028650.P10375408735139362141
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A028654 (Int.tmod (A014601 n) (A119175 (n + 1))).toNat
-
-end
-
-end A028650.P10375408735139362141
 
 /-! ## A028650.P9219853008552831039
 
@@ -3217,21 +2913,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A028651.P16679261594203243569
-
-/-! ## A028651.P2495296399397147618
-
-`A028655(A014601(n))%A000203(A120937(n))`
--/
-
-namespace A028651.P2495296399397147618
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A028655 (A014601 n).toNat) (A000203 (A120937 n).toNat)
-
-end
-
-end A028651.P2495296399397147618
 
 /-!
 # A028652: Expansion of (theta_3(z)*theta_3(21z)+theta_2(z)*theta_2(21z))^4.
@@ -3423,27 +3104,6 @@ end
 end A028654.P9240864811712783781
 
 /-!
-# A028655: Expansion of (theta_3(z)*theta_3(22z)+theta_2(z)*theta_2(22z))^3.
-
-The programs for A028655, there is no canonical definition to state claims against.
--/
-
-/-! ## A028655.P9999805786965240400
-
-`A028663(A120634(n)%A084644(n+1))`
--/
-
-namespace A028655.P9999805786965240400
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A028663 (Int.tmod (A120634 n) (A084644 (n + 1))).toNat
-
-end
-
-end A028655.P9999805786965240400
-
-/-!
 # A028656: Expansion of (theta_3(z)*theta_3(22z)+theta_2(z)*theta_2(22z))^4.
 
 The programs for A028656, there is no canonical definition to state claims against.
@@ -3467,51 +3127,6 @@ end
 
 end A028656.P4978074682561624745
 
-/-! ## A028656.P15306257203886895389
-
-`A028648(A159966(n)%A175552(3*n+4))`
--/
-
-namespace A028656.P15306257203886895389
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A028648 (Int.tmod (A159966 n) (A175552 (3 * n + 4))).toNat
-
-end
-
-end A028656.P15306257203886895389
-
-/-! ## A028656.P14235656539867444844
-
-`A028648(A159966(n)%A054682(n+1))`
--/
-
-namespace A028656.P14235656539867444844
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A028648 (Int.tmod (A159966 n) (A054682 (n + 1))).toNat
-
-end
-
-end A028656.P14235656539867444844
-
-/-! ## A028656.P17029100361785122157
-
-`A028648(A159966(n)%A120937(n))`
--/
-
-namespace A028656.P17029100361785122157
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A028648 (Int.tmod (A159966 n) (A120937 n)).toNat
-
-end
-
-end A028656.P17029100361785122157
-
 /-!
 # A028657: Triangle read by rows: T(n,k) = number of n-node graphs with k nodes in distinguished bipartite block, k = 0..n.
 
@@ -3532,21 +3147,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A028657.P18406875396932686209
-
-/-! ## A028657.P3651182129658174705
-
-`A287929(A088699(n)%A078861(n+1))`
--/
-
-namespace A028657.P3651182129658174705
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A287929 (Int.tmod (A088699 n) (A078861 (n + 1))).toNat
-
-end
-
-end A028657.P3651182129658174705
 
 /-! ## A028657.P5500756005795571393
 

@@ -33,6 +33,7 @@ import Seq.B000.C031
 import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C038
+import Seq.B000.C039
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
@@ -8299,36 +8300,6 @@ namespace A359275
 /-- `floor(sqrt(n^3))-xor(1, xor(1, n))` -/
 def P5391497210607752996.Spec : Prop :=
   ∀ n, P5391497210607752996.a n = A359275 n
-
-end A359275
-
-/-! ## A359275.P14318751577672707324
-
-`floor(sqrt(n^3))-n%comp[∑[n]]`
--/
-
-namespace A359275.P14318751577672707324
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (Nat.sqrt (n ^ 3) : ℤ) - ((n % SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n : ℕ) : ℤ)
-
-end
-
-end A359275.P14318751577672707324
-
-namespace A359275
-
-/-- `floor(sqrt(n^3))-n%comp[∑[n]]` -/
-def P14318751577672707324.Spec : Prop :=
-  ∀ n, P14318751577672707324.a n = A359275 n
 
 end A359275
 

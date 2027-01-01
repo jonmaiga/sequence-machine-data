@@ -5686,36 +5686,6 @@ end A374461
 The programs for A374463, there is no canonical definition to state claims against.
 -/
 
-/-! ## A374463.P4373617059598196473
-
-`A003961(A374464(n+1)%A000215(n))`
--/
-
-namespace A374463.P4373617059598196473
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003961 (Int.tmod (A374464 (n + 1)) (A000215 n)).toNat
-
-end
-
-end A374463.P4373617059598196473
-
-/-! ## A374463.P17359413041108622054
-
-`A003961(A374464(n+1))%A351448(3*n+5)`
--/
-
-namespace A374463.P17359413041108622054
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A003961 (A374464 (n + 1)).toNat) (A351448 (3 * n + 5))
-
-end
-
-end A374463.P17359413041108622054
-
 /-! ## A374463.P10168549659998119736
 
 `A003961(A374464(n+1)^A266499(n))`
@@ -5811,21 +5781,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A374464.P4116532973032210268
-
-/-! ## A374464.P15405973685356733833
-
-`A064989(A374463(n+1)%A154532(n+1))`
--/
-
-namespace A374464.P15405973685356733833
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A064989 (Int.tmod (A374463 (n + 1)) (A154532 (n + 1))).toNat
-
-end
-
-end A374464.P15405973685356733833
 
 /-!
 # A374465: Positions of 5's in A347381.

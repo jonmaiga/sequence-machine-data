@@ -591,21 +591,6 @@ end
 
 end A006306.P14929201946206631029
 
-/-! ## A006306.P6930709252492865404
-
-`A153172(n)-(A153174(n)+A153174(n)%A153176(n))`
--/
-
-namespace A006306.P6930709252492865404
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A153172 n - (A153174 n + Int.tmod (A153174 n) (A153176 n))
-
-end
-
-end A006306.P6930709252492865404
-
 /-!
 # A006307: Number of ways writing 2^n as unordered sums of 2 primes.
 
@@ -5182,14 +5167,12 @@ def P12313085210329752596.Spec : Prop :=
 
 end A006327
 
-/-! ## A006327.P7648989288687873880
+/-! ## A006327.P8200846165559046741
 
-`4-floor(1-a(n-1)-a(n-2))` with `a(0)=0, a(1)=2`
-
-`floor` is left out, it is the identity on integers.
+`4-(1-a(n-1)-a(n-2))` with `a(0)=0, a(1)=2`
 -/
 
-namespace A006327.P7648989288687873880
+namespace A006327.P8200846165559046741
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.rec [0, 2] fun n a =>
@@ -5197,70 +5180,17 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [0, 2] fun n a =>
 
 end
 
-end A006327.P7648989288687873880
+end A006327.P8200846165559046741
 
 namespace A006327
 
-/-- `4-floor(1-a(n-1)-a(n-2))` -/
-def P7648989288687873880.Spec : Prop :=
-  ∀ n, P7648989288687873880.a n = A006327 (n + 4)
+/-- `4-(1-a(n-1)-a(n-2))` -/
+def P8200846165559046741.Spec : Prop :=
+  ∀ n, P8200846165559046741.a n = A006327 (n + 4)
 
 /-- Found by the tactic `keepers_merged_references`. -/
-theorem P7648989288687873880.correct : P7648989288687873880.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A006327] [A006327.P7648989288687873880.a, A006327.P16731944309453537489.a] [A000045, A000045.P1633355882836688186.a]
-
-end A006327
-
-/-! ## A006327.P17325860211038774535
-
-`n-∑[a(n-1)-(1-a(n-2))]` with `a(0)=0, a(1)=-1`
--/
-
-namespace A006327.P17325860211038774535
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.rec [0, -1] fun n f1 =>
-  f1 (n - 1) - (1 - f1 (n - 2))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n : ℤ) - ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A006327.P17325860211038774535
-
-namespace A006327
-
-/-- `n-∑[a(n-1)-(1-a(n-2))]` -/
-def P17325860211038774535.Spec : Prop :=
-  ∀ n, P17325860211038774535.a n = A006327 (n + 4)
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P17325860211038774535.correct : P17325860211038774535.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A006327] [A006327.P17325860211038774535.f1, A006327.P17325860211038774535.a, A006327.P16731944309453537489.a] [A000045, A000045.P1633355882836688186.a]
-
-end A006327
-
-/-! ## A006327.P10676214034134462692
-
-`4-((1-a(n-1))%a(n-1)-a(n-2))` with `a(0)=0, a(1)=2`
--/
-
-namespace A006327.P10676214034134462692
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0, 2] fun n a =>
-  4 - (Int.tmod (1 - a (n - 1)) (a (n - 1)) - a (n - 2))
-
-end
-
-end A006327.P10676214034134462692
-
-namespace A006327
-
-/-- `4-((1-a(n-1))%a(n-1)-a(n-2))` -/
-def P10676214034134462692.Spec : Prop :=
-  ∀ n, P10676214034134462692.a n = A006327 (n + 4)
+theorem P8200846165559046741.correct : P8200846165559046741.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A006327] [A006327.P8200846165559046741.a, A006327.P16731944309453537489.a] [A000045, A000045.P1633355882836688186.a]
 
 end A006327
 
@@ -7544,32 +7474,6 @@ def P18073383527400178789.Spec : Prop :=
 
 end A006337
 
-/-! ## A006337.P11558933575939578422
-
-`Δ[floor((n+1)*sqrt(2))]%3`
--/
-
-namespace A006337.P11558933575939578422
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n + 1 : ℝ) * Real.sqrt (2 : ℝ)⌋
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f1 (n + 1) - f1 n) 3
-
-end
-
-end A006337.P11558933575939578422
-
-namespace A006337
-
-/-- `Δ[floor((n+1)*sqrt(2))]%3` -/
-def P11558933575939578422.Spec : Prop :=
-  ∀ n, P11558933575939578422.a n = A006337 (n + 1)
-
-end A006337
-
 /-! ## A006337.P7482968924455699519
 
 `and(3, Δ[ceil((n+1)*sqrt(2))])`
@@ -7998,32 +7902,6 @@ namespace A006338
 /-- `gcd(2, Δ[round((n+1)*sqrt(2))])` -/
 def P17504056641130628047.Spec : Prop :=
   ∀ n, (P17504056641130628047.a n : ℤ) = A006338 (n + 1)
-
-end A006338
-
-/-! ## A006338.P11643768451924685713
-
-`Δ[round((n+1)*sqrt(2))]%3`
--/
-
-namespace A006338.P11643768451924685713
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway ((n + 1 : ℝ) * Real.sqrt (2 : ℝ))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f1 (n + 1) - f1 n) 3
-
-end
-
-end A006338.P11643768451924685713
-
-namespace A006338
-
-/-- `Δ[round((n+1)*sqrt(2))]%3` -/
-def P11643768451924685713.Spec : Prop :=
-  ∀ n, P11643768451924685713.a n = A006338 (n + 1)
 
 end A006338
 

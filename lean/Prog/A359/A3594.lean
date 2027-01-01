@@ -103,6 +103,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -1377,32 +1378,6 @@ def P5950552281873352777.Spec : Prop :=
 
 end A359411
 
-/-! ## A359411.P10577687281681720465
-
-`∏{e}[n+1, 2^A001221(#%(n+1))]/A056624(n+1)`
--/
-
-namespace A359411.P10577687281681720465
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (∏ p ∈ Nat.primeFactors (f1 n), (2 : ℚ) ^ (A001221 (Nat.factorization (f1 n) p % (n + 1)) : ℤ)) / (A056624 (n + 1) : ℚ)
-
-end
-
-end A359411.P10577687281681720465
-
-namespace A359411
-
-/-- `∏{e}[n+1, 2^A001221(#%(n+1))]/A056624(n+1)` -/
-def P10577687281681720465.Spec : Prop :=
-  ∀ n, P10577687281681720465.a n = (A359411 (n + 1) : ℚ)
-
-end A359411
-
 /-! ## A359411.P2941165447894493990
 
 `∏{e}[A278254(n+1), A000005(A000120(#))]`
@@ -1965,27 +1940,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A359415.P11879391266756921353
-
-/-!
-# A359416: Write n as 2^m - k, where 2^m is the least power of 2 >= n (0 <= k <= 2^(m-1)-1). For n a power of 2 (k = 0), a(n) = n. For numbers with k > 0, a(n) is the least p*a(k) which has not occurred previously, the count of k being taken from right to left (backwards) from k = 1 at 2^m - 1.
-
-The programs for A359416, there is no canonical definition to state claims against.
--/
-
-/-! ## A359416.P16924054794619081042
-
-`A005940(A122199(n+1)%A105714(n))`
--/
-
-namespace A359416.P16924054794619081042
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005940 (Int.tmod (A122199 (n + 1)) (A105714 n)).toNat
-
-end
-
-end A359416.P16924054794619081042
 
 /-!
 # A359417: Phi-practical numbers (A260653) whose divisors have distinct values of the Euler totient function (A000010).

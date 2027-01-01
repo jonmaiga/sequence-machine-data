@@ -4639,36 +4639,6 @@ end
 
 end A101158.P15178988276290670136
 
-/-! ## A101158.P15735757636019997726
-
-`A101157(n+1)^(2%A000404(n+1))`
--/
-
-namespace A101158.P15735757636019997726
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A101157 (n + 1) : ℚ) ^ (Int.tmod 2 (A000404 (n + 1)) : ℤ)
-
-end
-
-end A101158.P15735757636019997726
-
-/-! ## A101158.P7990302559987611522
-
-`(A101157(n+1)%A050801(n+1))^2`
--/
-
-namespace A101158.P7990302559987611522
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A101157 (n + 1)) (A050801 (n + 1)) ^ 2
-
-end
-
-end A101158.P7990302559987611522
-
 /-! ## A101158.P9627817044071112754
 
 `A000217(A101159(n+1))-A000217(n)`
@@ -4873,6 +4843,27 @@ end A101159.P13018105415279066196
 The programs for A101160, there is no canonical definition to state claims against.
 -/
 
+/-! ## A101160.P12167036676266580447
+
+`∑[Δ[A214728(n)]]`
+-/
+
+namespace A101160.P12167036676266580447
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A214728 n
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f2 (n + 1) - f2 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A101160.P12167036676266580447
+
 /-! ## A101160.P9504675435010423127
 
 `A214728(1+n)-1`
@@ -4887,27 +4878,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A101160.P9504675435010423127
-
-/-! ## A101160.P12072387867040587429
-
-`Δ[∑[A214728(n)]-n]`
--/
-
-namespace A101160.P12072387867040587429
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A214728 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j - (n : ℤ)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A101160.P12072387867040587429
 
 /-! ## A101160.P6721681701009727857
 
@@ -4938,27 +4908,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A101160.P9787599231921620109
-
-/-! ## A101160.P895276846851372318
-
-`∑[Δ[A214728(n)]%A008256(n)]`
--/
-
-namespace A101160.P895276846851372318
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A214728 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) (A008256 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A101160.P895276846851372318
 
 /-! ## A101160.P3054126569836630725
 
@@ -5222,21 +5171,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A101163.P3620739172055822746
-
-/-! ## A101163.P15625657601974401085
-
-`a(n-1)+A157271(A309159(n))%A034472(n)` with `a(0)=1`
--/
-
-namespace A101163.P15625657601974401085
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A157271 (A309159 n).toNat) (A034472 n)
-
-end
-
-end A101163.P15625657601974401085
 
 /-!
 # A101164: Triangle read by rows: Delannoy numbers minus binomial coefficients.
@@ -7532,21 +7466,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A101179.P16944802648861403726
-
-/-! ## A101179.P1788773241389799218
-
-`A101177(n+1)/(A077175(n+1)/A100918(n+1))%A077175(n+2)`
--/
-
-namespace A101179.P1788773241389799218
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A101177 (n + 1) : ℚ) / (Int.tmod (SequenceMachineLib.roundAway ((A077175 (n + 1) : ℚ) / (A100918 (n + 1) : ℚ))) (A077175 (n + 2)) : ℚ)
-
-end
-
-end A101179.P1788773241389799218
 
 /-! ## A101179.P6782732005031479246
 

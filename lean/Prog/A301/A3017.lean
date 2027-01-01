@@ -36,6 +36,7 @@ import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
+import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
@@ -51,7 +52,6 @@ import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
-import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
@@ -3244,52 +3244,6 @@ namespace A301715
 /-- `A301714(n)+a(A000027(n+1)-2)` -/
 def P16730619672962775567.Spec : Prop :=
   ∀ n, P16730619672962775567.a n = A301715 n
-
-end A301715
-
-/-! ## A301715.P15301099146559800227
-
-`a(n-1)+A301714(n)%A008597(n)` with `a(0)=1`
--/
-
-namespace A301715.P15301099146559800227
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A301714 n) (A008597 n)
-
-end
-
-end A301715.P15301099146559800227
-
-namespace A301715
-
-/-- `a(n-1)+A301714(n)%A008597(n)` -/
-def P15301099146559800227.Spec : Prop :=
-  ∀ n, P15301099146559800227.a n = A301715 n
-
-end A301715
-
-/-! ## A301715.P13836713504277858548
-
-`A301714(n)+a(n%A299636(n)-1)` with `a(0)=1`
--/
-
-namespace A301715.P13836713504277858548
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A301714 n + a (Int.tmod (n : ℤ) (A299636 n) - 1).toNat
-
-end
-
-end A301715.P13836713504277858548
-
-namespace A301715
-
-/-- `A301714(n)+a(n%A299636(n)-1)` -/
-def P13836713504277858548.Spec : Prop :=
-  ∀ n, P13836713504277858548.a n = A301715 n
 
 end A301715
 
@@ -6904,29 +6858,6 @@ def P9643154280972808165.Spec : Prop :=
 
 end A301727
 
-/-! ## A301727.P11544095781747046924
-
-`a(n-1)+A301726(n)%A096942(n)` with `a(0)=1`
--/
-
-namespace A301727.P11544095781747046924
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A301726 n) (A096942 n)
-
-end
-
-end A301727.P11544095781747046924
-
-namespace A301727
-
-/-- `a(n-1)+A301726(n)%A096942(n)` -/
-def P11544095781747046924.Spec : Prop :=
-  ∀ n, P11544095781747046924.a n = A301727 n
-
-end A301727
-
 /-! ## A301727.P11822341711062555471
 
 `Δ[n^3]-∑[A004525(A047263(n+1))]`
@@ -10011,21 +9942,6 @@ end A301753.P3994730320589915703
 
 The programs for A301754, there is no canonical definition to state claims against.
 -/
-
-/-! ## A301754.P18196225398088758296
-
-`A083210(A083198(n+5)%A143588(3*n+4))`
--/
-
-namespace A301754.P18196225398088758296
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A083210 (Int.tmod (A083198 (n + 5)) (A143588 (3 * n + 4))).toNat
-
-end
-
-end A301754.P18196225398088758296
 
 /-! ## A301754.P16256070561334193915
 

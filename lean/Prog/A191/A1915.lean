@@ -8055,21 +8055,6 @@ end
 
 end A191598.P12021100044263402321
 
-/-! ## A191598.P14223703289734408142
-
-`A034701(A270427(n+1)%(A153802(n+1)+A000040(n+1)))`
--/
-
-namespace A191598.P14223703289734408142
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A034701 (Int.tmod (A270427 (n + 1)) (A153802 (n + 1) + A000040 (n + 1))).toNat
-
-end
-
-end A191598.P14223703289734408142
-
 /-!
 # A191599: Numbers k that do not divide Ramanujan's tau(k).
 

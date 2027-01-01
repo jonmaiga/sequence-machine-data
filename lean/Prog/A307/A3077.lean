@@ -6445,24 +6445,6 @@ end A307778.P441534721906458185
 The programs for A307779, there is no canonical definition to state claims against.
 -/
 
-/-! ## A307779.P9303013705903293546
-
-`∑[A366852(n)%A375084(n+1)]+1`
--/
-
-namespace A307779.P9303013705903293546
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A366852 n) (A375084 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j + 1
-
-end
-
-end A307779.P9303013705903293546
-
 /-! ## A307779.P3451202602997696523
 
 `A003056(A093327(A087135(n)))`

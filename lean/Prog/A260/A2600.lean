@@ -4329,21 +4329,6 @@ end
 
 end A260084.P10762013528024447268
 
-/-! ## A260084.P10562291525976810163
-
-`lcm(2, A260124(n%(n+1)))`
--/
-
-namespace A260084.P10562291525976810163
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.lcm 2 (A260124 (n % (n + 1)))
-
-end
-
-end A260084.P10562291525976810163
-
 /-! ## A260084.P8341912693336723512
 
 `∑[A260085(floor(acot(n)+n))]-2`

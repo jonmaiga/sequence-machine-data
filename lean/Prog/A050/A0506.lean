@@ -424,21 +424,6 @@ end
 
 end A050601.P6928917064619884016
 
-/-! ## A050601.P6672019713069634829
-
-`A304886(A304894(n+1)%A391011(n+1))`
--/
-
-namespace A050601.P6672019713069634829
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A304886 (Int.tmod (A304894 (n + 1)) (A391011 (n + 1))).toNat
-
-end
-
-end A050601.P6672019713069634829
-
 /-! ## A050601.P12000253420451219014
 
 `A375571(A103450(n))`
@@ -1650,29 +1635,6 @@ namespace A050605
 /-- `val(1+or(1, n), 2)-1` -/
 def P13232860700004944926.Spec : Prop :=
   ∀ n, P13232860700004944926.a n = A050605 n
-
-end A050605
-
-/-! ## A050605.P4976815978990475218
-
-`val(C(n+2, 2), 2)%17`
--/
-
-namespace A050605.P4976815978990475218
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.valuation (Nat.choose (n + 2) 2) 2 % 17
-
-end
-
-end A050605.P4976815978990475218
-
-namespace A050605
-
-/-- `val(C(n+2, 2), 2)%17` -/
-def P4976815978990475218.Spec : Prop :=
-  ∀ n, (P4976815978990475218.a n : ℤ) = A050605 n
 
 end A050605
 

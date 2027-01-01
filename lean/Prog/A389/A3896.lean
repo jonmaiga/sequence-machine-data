@@ -3904,29 +3904,6 @@ def P17189028838882370466.Spec : Prop :=
 
 end A389633
 
-/-! ## A389633.P3635817403817763907
-
-`A367734(n+1)%A002189(n)`
--/
-
-namespace A389633.P3635817403817763907
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A367734 (n + 1)) (A002189 n)
-
-end
-
-end A389633.P3635817403817763907
-
-namespace A389633
-
-/-- `A367734(n+1)%A002189(n)` -/
-def P3635817403817763907.Spec : Prop :=
-  ∀ n, P3635817403817763907.a n = A389633 (n + 1)
-
-end A389633
-
 /-!
 # A389634: Numbers k whose abundancy (sigma(k)/k) is at least 4/3, where sigma(k) = A000203(k).
 
@@ -6423,21 +6400,6 @@ end A389682.P916308782006405859
 
 The programs for A389686, there is no canonical definition to state claims against.
 -/
-
-/-! ## A389686.P7001008098847438019
-
-`A368847(A061579(n)%A101303(n+5))`
--/
-
-namespace A389686.P7001008098847438019
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A368847 (Int.tmod (A061579 n) (A101303 (n + 5))).toNat
-
-end
-
-end A389686.P7001008098847438019
 
 /-! ## A389686.P14039926498338742267
 

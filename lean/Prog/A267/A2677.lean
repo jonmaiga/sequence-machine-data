@@ -98,7 +98,6 @@ import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
-import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
@@ -676,21 +675,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A267701.P3090737599569392838
-
-/-! ## A267701.P11061255604503016604
-
-`A283042(A211100(n)%A090410(n+2))`
--/
-
-namespace A267701.P11061255604503016604
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A283042 (Int.tmod (A211100 n) (A090410 (n + 2))).toNat
-
-end
-
-end A267701.P11061255604503016604
 
 /-!
 # A267702: Numbers that are the sum of 3 nonzero squares (A000408) and the sum of 2 positive cubes (A003325).
@@ -11399,24 +11383,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A267795.P2277493553240941641
-
-/-! ## A267795.P7590886866369114615
-
-`∑[A083227(n)%A155885(n+1)]`
--/
-
-namespace A267795.P7590886866369114615
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A083227 n) (A155885 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A267795.P7590886866369114615
 
 /-! ## A267795.P7839773875773464753
 

@@ -2315,32 +2315,6 @@ def P3114045152892773078.Spec : Prop :=
 
 end A061316
 
-/-! ## A061316.P5919385458782489544
-
-`∑[n*((n%(n+1))²+2)]`
--/
-
-namespace A061316.P5919385458782489544
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n * ((n % (n + 1)) ^ 2 + 2)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A061316.P5919385458782489544
-
-namespace A061316
-
-/-- `∑[n*((n%(n+1))²+2)]` -/
-def P5919385458782489544.Spec : Prop :=
-  ∀ n, (P5919385458782489544.a n : ℤ) = A061316 n
-
-end A061316
-
 /-! ## A061316.P8170682301017931402
 
 `∑[n*(gcd(2, 2*n)+n²)]`
@@ -2449,32 +2423,6 @@ def P7324906481104256966.Spec : Prop :=
 /-- Found by the tactic `keepers_merged`. -/
 theorem P7324906481104256966.correct : P7324906481104256966.Spec := by
   sequence_tactic Tactics.keepers_merged [A061316] [A061316.P7324906481104256966.a, A061316.P10788089235195443183.a] []
-
-end A061316
-
-/-! ## A061316.P13030520230196391064
-
-`∑[n*(n^(2%(n+1))+2)]`
--/
-
-namespace A061316.P13030520230196391064
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n * (n ^ (2 % (n + 1)) + 2)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A061316.P13030520230196391064
-
-namespace A061316
-
-/-- `∑[n*(n^(2%(n+1))+2)]` -/
-def P13030520230196391064.Spec : Prop :=
-  ∀ n, (P13030520230196391064.a n : ℤ) = A061316 n
 
 end A061316
 

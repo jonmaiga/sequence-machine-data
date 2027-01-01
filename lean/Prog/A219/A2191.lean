@@ -4807,21 +4807,6 @@ end A219181.P1948634833541842936
 The programs for A219182, there is no canonical definition to state claims against.
 -/
 
-/-! ## A219182.P2685632318433641109
-
-`A246359(A219107(n)%A122599(n+1))`
--/
-
-namespace A219182.P2685632318433641109
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A246359 (Int.tmod (A219107 n) (A122599 (n + 1))).toNat
-
-end
-
-end A219182.P2685632318433641109
-
 /-! ## A219182.P6868216609265186119
 
 `A246359(A219107(n)+A097479(n))`

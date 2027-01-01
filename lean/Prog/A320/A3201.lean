@@ -1715,24 +1715,6 @@ end
 
 end A320115.P16527735854893260919
 
-/-! ## A320115.P17920535175381527211
-
-`A319994(n+1)%record[A339859(n+1)]`
--/
-
-namespace A320115.P17920535175381527211
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A339859 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A319994 (n + 1)) (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n))
-
-end
-
-end A320115.P17920535175381527211
-
 /-! ## A320115.P15877958825794955211
 
 `A319994(n+1)+A000007(A014217(n))`
@@ -1768,36 +1750,6 @@ end A320115.P17377326903871938148
 
 The programs for A320117, there is no canonical definition to state claims against.
 -/
-
-/-! ## A320117.P17709628872441580805
-
-`A319996(n+1)%A127820(n+1)`
--/
-
-namespace A320117.P17709628872441580805
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A319996 (n + 1)) (A127820 (n + 1))
-
-end
-
-end A320117.P17709628872441580805
-
-/-! ## A320117.P8768820306811963636
-
-`A319996(1+n)%A001358(A098859(n))`
--/
-
-namespace A320117.P8768820306811963636
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A319996 (1 + n)) (A001358 (A098859 n).toNat)
-
-end
-
-end A320117.P8768820306811963636
 
 /-! ## A320117.P13780165699177342395
 
@@ -5591,36 +5543,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A320199.P14938381270800889056
-
-/-! ## A320199.P5787323699625811243
-
-`A033756(n)%A084482(n+1)`
--/
-
-namespace A320199.P5787323699625811243
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A033756 n) (A084482 (n + 1))
-
-end
-
-end A320199.P5787323699625811243
-
-/-! ## A320199.P15184994982256318987
-
-`A033756(n)%A007522(A007542(n))`
--/
-
-namespace A320199.P15184994982256318987
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A033756 n) (A007522 (A007542 n).toNat)
-
-end
-
-end A320199.P15184994982256318987
 
 /-! ## A320199.P16928206635317207135
 

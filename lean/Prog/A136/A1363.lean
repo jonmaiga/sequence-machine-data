@@ -92,6 +92,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -7659,28 +7660,6 @@ end
 
 end A136339.P4955225600160638939
 
-/-! ## A136339.P3839010757390465131
-
-`∪[A019505(n+1)%A141420(n+5), A094783(n+4)]`
--/
-
-namespace A136339.P3839010757390465131
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A019505 (n + 1)) (A141420 (n + 5))
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A094783 (n + 4)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A136339.P3839010757390465131
-
 /-!
 # A136340: Fibonacci numbers where every digit is a prime.
 
@@ -9213,27 +9192,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A136371.P13788485841590756915
-
-/-!
-# A136372: Prime factors of terms of A127263.
-
-The programs for A136372, there is no canonical definition to state claims against.
--/
-
-/-! ## A136372.P10929640273862383773
-
-`A057719(A065027(n)%A057692(n))`
--/
-
-namespace A136372.P10929640273862383773
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A057719 (Int.tmod (A065027 n) (A057692 n)).toNat
-
-end
-
-end A136372.P10929640273862383773
 
 /-!
 # A136374: a(n) = (A128677(n) - 1)/(2*A000040(n)).

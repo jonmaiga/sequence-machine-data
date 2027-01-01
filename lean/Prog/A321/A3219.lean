@@ -23,7 +23,6 @@ import Seq.B000.C023
 import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B000.C030
-import Seq.B000.C031
 import Seq.B000.C035
 import Seq.B000.C037
 import Seq.B000.C038
@@ -83,7 +82,6 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
-import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -4461,21 +4459,6 @@ end
 
 end A321980.P16021847044165278
 
-/-! ## A321980.P9562697851377395418
-
-`A185914(A160755(n+1)%A019276(2*(n+1)))`
--/
-
-namespace A321980.P9562697851377395418
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A185914 (Int.tmod (A160755 (n + 1)) (A019276 (2 * (n + 1)))).toNat
-
-end
-
-end A321980.P9562697851377395418
-
 /-! ## A321980.P15252311536943910436
 
 `A135818(n+3)%A083947(A002478(n))`
@@ -5528,25 +5511,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A321997.P4791101353107049630
-
-/-! ## A321997.P16323186093254791104
-
-`comp[A258068(A065033(n))%A000009(n)]`
--/
-
-namespace A321997.P16323186093254791104
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A258068 (A065033 n).toNat) (A000009 n)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n
-
-end
-
-end A321997.P16323186093254791104
 
 /-!
 # A321998: Numbers that cannot be written using eight 8's and operations +, -, * and/or /. Complement of A258069.

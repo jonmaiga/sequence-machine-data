@@ -47,6 +47,7 @@ import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C006
 import Seq.Opaque.C007
+import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C011
 import Seq.Opaque.C012
@@ -58,6 +59,7 @@ import Seq.Opaque.C017
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
@@ -900,21 +902,6 @@ def a : ℕ → ℕ := SequenceMachineLib.rec [1, 2] fun n a =>
 end
 
 end A018311.P8493867001389956131
-
-/-! ## A018311.P14409801019550464409
-
-`(a(n-2)*3)%200` with `a(0)=1, a(1)=2`
--/
-
-namespace A018311.P14409801019550464409
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [1, 2] fun n a =>
-  a (n - 2) * 3 % 200
-
-end
-
-end A018311.P14409801019550464409
 
 /-! ## A018311.P3096411883903090084
 
@@ -4251,21 +4238,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A018356.P14060546354808868278
-
-/-! ## A018356.P4084609954444897261
-
-`5*a((n-2)%8)` with `a(0)=1, a(1)=2`
--/
-
-namespace A018356.P4084609954444897261
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [1, 2] fun n a =>
-  5 * a (Int.tmod ((n : ℤ) - 2) 8).toNat
-
-end
-
-end A018356.P4084609954444897261
 
 /-! ## A018356.P17412411377425811754
 

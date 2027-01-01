@@ -74,13 +74,11 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
-import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
-import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
@@ -499,32 +497,6 @@ namespace A051500
 /-- `(3^(n-1)+sqrt(a(n-1)))²` -/
 def P5603202858585051962.Spec : Prop :=
   ∀ n, P5603202858585051962.a n = (A051500 n : ℝ)
-
-end A051500
-
-/-! ## A051500.P6094244979512236914
-
-`∑[ceil(3^(n-1))]^(2%(n+2))`
--/
-
-namespace A051500.P6094244979512236914
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈(3 : ℚ) ^ ((n : ℤ) - 1 : ℤ)⌉
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (∑ j ∈ Finset.range (n + 1), f1 j) ^ (2 % (n + 2))
-
-end
-
-end A051500.P6094244979512236914
-
-namespace A051500
-
-/-- `∑[ceil(3^(n-1))]^(2%(n+2))` -/
-def P6094244979512236914.Spec : Prop :=
-  ∀ n, P6094244979512236914.a n = A051500 n
 
 end A051500
 
@@ -2667,21 +2639,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A051518.P2947745278123924842
-
-/-! ## A051518.P12651194350984017723
-
-`A005843(A305704(n+1)%A167487(n+3))`
--/
-
-namespace A051518.P12651194350984017723
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005843 (Int.tmod (A305704 (n + 1)) (A167487 (n + 3))).toNat
-
-end
-
-end A051518.P12651194350984017723
 
 /-! ## A051518.P4712378362022121024
 
@@ -8002,29 +7959,6 @@ theorem P16521016373129158441.correct : P16521016373129158441.Spec := by
 
 end A051572
 
-/-! ## A051572.P3519622238523586594
-
-`A000203(a(xor(-1, -n)))%(6^n)` with `a(0)=5, a(1)=6`
--/
-
-namespace A051572.P3519622238523586594
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [5, 6] fun n a =>
-  Int.tmod (A000203 (a (Int.xor (-1) (-(n : ℤ))).toNat).toNat) (6 ^ n : ℤ)
-
-end
-
-end A051572.P3519622238523586594
-
-namespace A051572
-
-/-- `A000203(a(xor(-1, -n)))%(6^n)` -/
-def P3519622238523586594.Spec : Prop :=
-  ∀ n, P3519622238523586594.a n = A051572 (n + 1)
-
-end A051572
-
 /-! ## A051572.P16719508200764168311
 
 `A060866(a(n-1))` with `a(0)=5`
@@ -10389,21 +10323,6 @@ end A051593.P15858260724913067837
 The programs for A051596, there is no canonical definition to state claims against.
 -/
 
-/-! ## A051596.P3066797638542035466
-
-`(a(n-1)+a(n-dr(n)))%401` with `a(0)=1`
--/
-
-namespace A051596.P3066797638542035466
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
-  (a (n - 1) + a (n - SequenceMachineLib.digitalRoot (n : ℤ))) % 401
-
-end
-
-end A051596.P3066797638542035466
-
 /-! ## A051596.P4561817975591012218
 
 `char[22]+a(n-1)+a(n-dr(n))` with `a(0)=1`
@@ -10422,36 +10341,6 @@ def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A051596.P4561817975591012218
-
-/-! ## A051596.P10544151469063211646
-
-`(a(n-1)+10^floor((n-1)/9))%665` with `a(0)=1`
--/
-
-namespace A051596.P10544151469063211646
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  Int.tmod (SequenceMachineLib.roundAway ((a (n - 1) : ℚ) + (10 : ℚ) ^ (⌊((n : ℤ) - 1 : ℚ) / 9⌋ : ℤ))) 665
-
-end
-
-end A051596.P10544151469063211646
-
-/-! ## A051596.P1249214981946180267
-
-`((n%9+1)*10^floor(n/9))%(n²+7)`
--/
-
-namespace A051596.P1249214981946180267
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway (((n % 9 + 1 : ℕ) : ℚ) * (10 : ℚ) ^ (⌊(n : ℚ) / 9⌋ : ℤ))) (n ^ 2 + 7 : ℤ)
-
-end
-
-end A051596.P1249214981946180267
 
 /-!
 # A051597: Rows of triangle formed using Pascal's rule except begin and end n-th row with n+1.

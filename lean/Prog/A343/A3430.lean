@@ -277,29 +277,6 @@ def P276557303160260909.Spec : Prop :=
 
 end A343000
 
-/-! ## A343000.P1334569231762497063
-
-`A343001(n+1)%A343001(n+2)*A343001(n+1)`
--/
-
-namespace A343000.P1334569231762497063
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A343001 (n + 1)) (A343001 (n + 2)) * A343001 (n + 1)
-
-end
-
-end A343000.P1334569231762497063
-
-namespace A343000
-
-/-- `A343001(n+1)%A343001(n+2)*A343001(n+1)` -/
-def P1334569231762497063.Spec : Prop :=
-  ∀ n, P1334569231762497063.a n = A343000 (n + 1)
-
-end A343000
-
 /-! ## A343000.P17908420363780089500
 
 `(lt[1, A160498(n+1)]+1)²`
@@ -3039,21 +3016,6 @@ end
 
 end A343012.P3983131050054708125
 
-/-! ## A343012.P1150716750271060821
-
-`A269847(A073846(n+1)%A103744(n+1))`
--/
-
-namespace A343012.P1150716750271060821
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A269847 (Int.tmod (A073846 (n + 1)) (A103744 (n + 1))).toNat
-
-end
-
-end A343012.P1150716750271060821
-
 /-!
 # A343013: Lexicographically earliest strictly increasing sequence of numbers whose partial products have mutually distinct exponents in their prime factorization (A130091).
 
@@ -4304,29 +4266,6 @@ theorem P4764789768869650578.correct : P4764789768869650578.Spec := by
 
 end A343024
 
-/-! ## A343024.P9881327575985571562
-
-`A343025(n+1)*A343025((n+1)%A103604(n))`
--/
-
-namespace A343024.P9881327575985571562
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A343025 (n + 1) * A343025 (Int.tmod (n + 1 : ℤ) (A103604 n)).toNat
-
-end
-
-end A343024.P9881327575985571562
-
-namespace A343024
-
-/-- `A343025(n+1)*A343025((n+1)%A103604(n))` -/
-def P9881327575985571562.Spec : Prop :=
-  ∀ n, P9881327575985571562.a n = A343024 (n + 1)
-
-end A343024
-
 /-! ## A343024.P12690991635884601559
 
 `or(A267776(n), A343025(n+1))*A343025(n+1)`
@@ -4347,29 +4286,6 @@ namespace A343024
 /-- `or(A267776(n), A343025(n+1))*A343025(n+1)` -/
 def P12690991635884601559.Spec : Prop :=
   ∀ n, P12690991635884601559.a n = A343024 (n + 1)
-
-end A343024
-
-/-! ## A343024.P13031610177610248406
-
-`A343025(n+1)%A343025(n+2)*A343025(n+1)`
--/
-
-namespace A343024.P13031610177610248406
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A343025 (n + 1)) (A343025 (n + 2)) * A343025 (n + 1)
-
-end
-
-end A343024.P13031610177610248406
-
-namespace A343024
-
-/-- `A343025(n+1)%A343025(n+2)*A343025(n+1)` -/
-def P13031610177610248406.Spec : Prop :=
-  ∀ n, P13031610177610248406.a n = A343024 (n + 1)
 
 end A343024
 
@@ -5420,21 +5336,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A343026.P998946498599433279
-
-/-! ## A343026.P6668500927130724770
-
-`A003002(A276204(n)%A003003(n+1))+1`
--/
-
-namespace A343026.P6668500927130724770
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003002 (Int.tmod (A276204 n) (A003003 (n + 1))).toNat + 1
-
-end
-
-end A343026.P6668500927130724770
 
 /-! ## A343026.P6971272956400591163
 
@@ -7444,44 +7345,17 @@ end A343039.P16699527375614269498
 /-!
 # A343040: Array T(n, k), n, k >= 0, read by antidiagonals; lunar addition table for the factorial base.
 
-The programs for A343040, the canonical program `A343040.P15828590831483345487` is in `Seq.B006.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A343040 has offset 0).
+The programs for A343040, the canonical program `A343040.P15453251423499688587` is in `Seq.B006.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A343040 has offset 0).
 
-The definition of A343040 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 470 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A343040 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 465 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
-
-/-! ## A343040.P15828590831483345487
-
-`A343044(n)%A343044(A341002(n+1))`
-
-The canonical program, it is in `Seq.B006.C002`.
--/
-
-namespace A343040
-
-/-- `A343044(n)%A343044(A341002(n+1))` -/
-def P15828590831483345487.Spec : Prop :=
-  ∀ n, P15828590831483345487.a n = A343040 n
-
-theorem P15828590831483345487.correct : P15828590831483345487.Spec := by
-  intro n
-  simp only [A343040]
-
-end A343040
 
 /-! ## A343040.P15453251423499688587
 
 `A343044(n)+A000007(A341002(n+4))`
+
+The canonical program, it is in `Seq.B006.C002`.
 -/
-
-namespace A343040.P15453251423499688587
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A343044 n + A000007 (A341002 (n + 4)).toNat
-
-end
-
-end A343040.P15453251423499688587
 
 namespace A343040
 
@@ -7489,28 +7363,9 @@ namespace A343040
 def P15453251423499688587.Spec : Prop :=
   ∀ n, P15453251423499688587.a n = A343040 n
 
-end A343040
-
-/-! ## A343040.P11374262601916783082
-
-`A343044(n)%A351666(n+1)`
--/
-
-namespace A343040.P11374262601916783082
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A343044 n) (A351666 (n + 1))
-
-end
-
-end A343040.P11374262601916783082
-
-namespace A343040
-
-/-- `A343044(n)%A351666(n+1)` -/
-def P11374262601916783082.Spec : Prop :=
-  ∀ n, P11374262601916783082.a n = A343040 n
+theorem P15453251423499688587.correct : P15453251423499688587.Spec := by
+  intro n
+  simp only [A343040]
 
 end A343040
 
@@ -7603,29 +7458,6 @@ namespace A343040
 /-- `A343044(n)+A209229(A351666(n+4))` -/
 def P4667875183754078399.Spec : Prop :=
   ∀ n, P4667875183754078399.a n = A343040 n
-
-end A343040
-
-/-! ## A343040.P8257343356024612207
-
-`A343044(n)%A001875(n)`
--/
-
-namespace A343040.P8257343356024612207
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A343044 n) (A001875 n)
-
-end
-
-end A343040.P8257343356024612207
-
-namespace A343040
-
-/-- `A343044(n)%A001875(n)` -/
-def P8257343356024612207.Spec : Prop :=
-  ∀ n, P8257343356024612207.a n = A343040 n
 
 end A343040
 
@@ -8264,21 +8096,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A343042.P546070376115655943
-
-/-! ## A343042.P5449679614750337230
-
-`A343046(n)%A000024(n)`
--/
-
-namespace A343042.P5449679614750337230
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A343046 n) (A000024 n)
-
-end
-
-end A343042.P5449679614750337230
 
 /-! ## A343042.P6671874168253900834
 

@@ -95,8 +95,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
-import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.common_recurrence
 import Tactics.generating_function
@@ -2020,27 +2018,6 @@ end
 end A301330.P11722678564887020198
 
 /-!
-# A301331: Number of compositions (ordered partitions) of n into parts having the same number of divisors as n.
-
-The programs for A301331, there is no canonical definition to state claims against.
--/
-
-/-! ## A301331.P9923441568962762356
-
-`A037452(A300977(n)%(A160758(n+4)+1))`
--/
-
-namespace A301331.P9923441568962762356
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A037452 (Int.tmod (A300977 n) (A160758 (n + 4) + 1)).toNat
-
-end
-
-end A301331.P9923441568962762356
-
-/-!
 # A301332: Number of compositions (ordered partitions) of n into parts having the same number of distinct prime divisors as n.
 
 The programs for A301332, there is no canonical definition to state claims against.
@@ -2129,21 +2106,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A301333.P4937938645646883696
-
-/-! ## A301333.P10593657683675899837
-
-`A301331(A051724(n)%A255207(2*(n+1)))`
--/
-
-namespace A301333.P10593657683675899837
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A301331 (Int.tmod (A051724 n) (A255207 (2 * (n + 1)))).toNat
-
-end
-
-end A301333.P10593657683675899837
 
 /-! ## A301333.P10647570072313698216
 
@@ -2761,6 +2723,24 @@ end A301336
 The programs for A301337, there is no canonical definition to state claims against.
 -/
 
+/-! ## A301337.P2824546675231117680
+
+`∑[a(n-6)]+n` with `a(0)=1, a(1)=-1, a(2)=0, a(3)=-1, a(4)=-1, a(5)=0, a(6)=0, a(7)=-1, a(8)=1`
+-/
+
+namespace A301337.P2824546675231117680
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.rec [1, -1, 0, -1, -1, 0, 0, -1, 1] fun n f1 =>
+  f1 (n - 6)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j + (n : ℤ)
+
+end
+
+end A301337.P2824546675231117680
+
 /-! ## A301337.P1317220680052129404
 
 `n-floor((a(n-1)+and(2, a(n-2)))/2)` with `a(0)=1, a(1)=1`
@@ -2775,24 +2755,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1] fun n a =>
 end
 
 end A301337.P1317220680052129404
-
-/-! ## A301337.P11151824282815735777
-
-`∑[a(n-6)%3]+n` with `a(0)=1, a(1)=-1, a(2)=0, a(3)=-1, a(4)=-1, a(5)=0, a(6)=0, a(7)=-1, a(8)=1`
--/
-
-namespace A301337.P11151824282815735777
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.rec [1, -1, 0, -1, -1, 0, 0, -1, 1] fun n f1 =>
-  Int.tmod (f1 (n - 6)) 3
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j + (n : ℤ)
-
-end
-
-end A301337.P11151824282815735777
 
 /-! ## A301337.P8902048331747813292
 
@@ -4075,21 +4037,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A301365.P16672525449364425665
-
-/-! ## A301365.P13474381300379274182
-
-`row(A398074(n)%A107275(n+1))`
--/
-
-namespace A301365.P13474381300379274182
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.triRow (Int.tmod (A398074 n) (A107275 (n + 1))).toNat
-
-end
-
-end A301365.P13474381300379274182
 
 /-! ## A301365.P10756751609409457190
 

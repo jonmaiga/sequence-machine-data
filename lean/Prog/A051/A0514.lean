@@ -87,7 +87,6 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
-import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -4366,21 +4365,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A051424.P14652611471467820870
-
-/-! ## A051424.P12654345513960598538
-
-`A007359(n)+a(n-1)%A299253(n)` with `a(0)=1`
--/
-
-namespace A051424.P12654345513960598538
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A007359 n + Int.tmod (a (n - 1)) (A299253 n)
-
-end
-
-end A051424.P12654345513960598538
 
 /-! ## A051424.P3956786677838188086
 
@@ -14147,21 +14131,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A051497.P10026786172688320689
-
-/-! ## A051497.P12475567294583488713
-
-`A273943(A014476(n+1)%A286837(n+1))`
--/
-
-namespace A051497.P12475567294583488713
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A273943 (Int.tmod (A014476 (n + 1)) (A286837 (n + 1))).toNat
-
-end
-
-end A051497.P12475567294583488713
 
 /-!
 # A051498: a(n) = floor(tan(n)^3).

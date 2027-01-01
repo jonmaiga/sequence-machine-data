@@ -4991,51 +4991,6 @@ end
 
 end A281243.P13097923925168844846
 
-/-! ## A281243.P18370776985864143402
-
-`abs(A284317(n)%A284284(2*n+3))`
--/
-
-namespace A281243.P18370776985864143402
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |Int.tmod (A284317 n) (A284284 (2 * n + 3))|
-
-end
-
-end A281243.P18370776985864143402
-
-/-! ## A281243.P3684562764830650562
-
-`abs(A284317(n)%A124416(n+3))`
--/
-
-namespace A281243.P3684562764830650562
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |Int.tmod (A284317 n) (A124416 (n + 3))|
-
-end
-
-end A281243.P3684562764830650562
-
-/-! ## A281243.P13971691393189754654
-
-`abs(A284317(n)%A016825(A007504(n)))`
--/
-
-namespace A281243.P13971691393189754654
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |Int.tmod (A284317 n) (A016825 (A007504 n).toNat)|
-
-end
-
-end A281243.P13971691393189754654
-
 /-! ## A281243.P1943845677929865898
 
 `lcm(A123271(n+2), A284317(n))`
@@ -6414,36 +6369,6 @@ end
 
 end A281271.P3767712925442289145
 
-/-! ## A281271.P1142654434424125700
-
-`abs(A284320(n)%A048225(A048224(n+1)))`
--/
-
-namespace A281271.P1142654434424125700
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |Int.tmod (A284320 n) (A048225 (A048224 (n + 1)).toNat)|
-
-end
-
-end A281271.P1142654434424125700
-
-/-! ## A281271.P14133015585125445334
-
-`abs(A284320(n)%A138919(n+1))`
--/
-
-namespace A281271.P14133015585125445334
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |Int.tmod (A284320 n) (A138919 (n + 1))|
-
-end
-
-end A281271.P14133015585125445334
-
 /-! ## A281271.P10737681833679241851
 
 `abs(A020985(A130330(n))*A284320(n))`
@@ -6509,21 +6434,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A281272.P12507245962879778566
-
-/-! ## A281272.P12557688550243693021
-
-`abs(A284319(n)%A023096(n+5))`
--/
-
-namespace A281272.P12557688550243693021
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |Int.tmod (A284319 n) (A023096 (n + 5))|
-
-end
-
-end A281272.P12557688550243693021
 
 /-! ## A281272.P9916926810076684652
 

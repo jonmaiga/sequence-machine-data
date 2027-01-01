@@ -331,33 +331,6 @@ end
 end A225102.P7571789644977071150
 
 /-!
-# A225103: Numbers that can be represented as a sum of two distinct nontrivial prime powers in two or more ways.
-
-The programs for A225103, there is no canonical definition to state claims against.
--/
-
-/-! ## A225103.P18149356010724000102
-
-`A389486(∑[1+∑{e}[n+1, #]]%A050279(3*n+2))`
--/
-
-namespace A225103.P18149356010724000102
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1 + ∑ p ∈ Nat.primeFactors (f2 n), Nat.factorization (f2 n) p
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A389486 (Int.tmod ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ) (A050279 (3 * n + 2))).toNat
-
-end
-
-end A225103.P18149356010724000102
-
-/-!
 # A225105: Odd numbers n such that the largest odd term in Collatz(3x+1) trajectory of n is prime.
 
 The programs for A225105, there is no canonical definition to state claims against.
@@ -2134,21 +2107,6 @@ end A225126
 The programs for A225136, there is no canonical definition to state claims against.
 -/
 
-/-! ## A225136.P2163649050634574413
-
-`A017365(A014612(n+1)%A239934(2*(n+1)))`
--/
-
-namespace A225136.P2163649050634574413
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A017365 (Int.tmod (A014612 (n + 1)) (A239934 (2 * (n + 1)))).toNat
-
-end
-
-end A225136.P2163649050634574413
-
 /-! ## A225136.P16226097588391415209
 
 `A017365(A014612(n+1))*A057427(A259753(n+1))`
@@ -2178,21 +2136,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A225136.P5499494524476431337
-
-/-! ## A225136.P13864981530179885407
-
-`A017365(A014612(n+1))%A038009(2*(n+1))`
--/
-
-namespace A225136.P13864981530179885407
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A017365 (A014612 (n + 1)).toNat) (A038009 (2 * (n + 1)))
-
-end
-
-end A225136.P13864981530179885407
 
 /-!
 # A225137: Integer nearest to (4*((S(n))^(n-1))), where S(n) = Sum_{i=0..2} (C(i)*(log(log(A*(B+n^(8/3)))))^(2i)) (see coefficients A, B, C(i) in comments).

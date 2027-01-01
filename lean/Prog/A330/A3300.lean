@@ -1077,21 +1077,6 @@ end
 
 end A330006.P15674126864855631060
 
-/-! ## A330006.P7446203597954532362
-
-`A373320(n+1)%A002762(n)`
--/
-
-namespace A330006.P7446203597954532362
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A373320 (n + 1)) (A002762 n)
-
-end
-
-end A330006.P7446203597954532362
-
 /-! ## A330006.P7195255079942353209
 
 `and(A359082(n+1), A373320(n+1))`
@@ -8254,41 +8239,11 @@ end
 
 end A330095.P418962010029772769
 
-/-! ## A330095.P128174653620694231
-
-`A047516(n+1)%A002764(n)`
--/
-
-namespace A330095.P128174653620694231
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A047516 (n + 1)) (A002764 n)
-
-end
-
-end A330095.P128174653620694231
-
 /-!
 # A330097: MM-numbers of VDD-normalized multiset partitions.
 
 The programs for A330097, there is no canonical definition to state claims against.
 -/
-
-/-! ## A330097.P7460325574304446453
-
-`A330122(n+1)%A002764(n)`
--/
-
-namespace A330097.P7460325574304446453
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A330122 (n + 1)) (A002764 n)
-
-end
-
-end A330097.P7460325574304446453
 
 /-! ## A330097.P6755189240882390471
 
@@ -8574,19 +8529,4 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A330099.P17664846676847912041
-
-/-! ## A330099.P4321121099493117426
-
-`A330100(n)%A001665(n)`
--/
-
-namespace A330099.P4321121099493117426
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A330100 n) (A001665 n)
-
-end
-
-end A330099.P4321121099493117426
 

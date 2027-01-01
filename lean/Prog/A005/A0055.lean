@@ -5144,32 +5144,32 @@ theorem P13897412625164502479.correct : P13897412625164502479.Spec := by
 
 end A005557
 
-/-! ## A005557.P16833797016922938259
+/-! ## A005557.P6774485206528737165
 
-`∑[abs(Δ[A115129(n)])]`
+`∑[Δ[A115129(n)]]`
 -/
 
-namespace A005557.P16833797016922938259
+namespace A005557.P6774485206528737165
 noncomputable section
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A115129 n
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |f2 (n + 1) - f2 n|
+  f2 (n + 1) - f2 n
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   ∑ j ∈ Finset.range (n + 1), f1 j
 
 end
 
-end A005557.P16833797016922938259
+end A005557.P6774485206528737165
 
 namespace A005557
 
-/-- `∑[abs(Δ[A115129(n)])]` -/
-def P16833797016922938259.Spec : Prop :=
-  ∀ n, P16833797016922938259.a n = A005557 n
+/-- `∑[Δ[A115129(n)]]` -/
+def P6774485206528737165.Spec : Prop :=
+  ∀ n, P6774485206528737165.a n = A005557 n
 
 end A005557
 
@@ -5193,35 +5193,6 @@ namespace A005557
 /-- `A115129(n+1)-14` -/
 def P16694158260484935247.Spec : Prop :=
   ∀ n, P16694158260484935247.a n = A005557 n
-
-end A005557
-
-/-! ## A005557.P9437235943009797882
-
-`∑[Δ[A115129(n)]%A017201(n)]`
--/
-
-namespace A005557.P9437235943009797882
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A115129 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) (A017201 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A005557.P9437235943009797882
-
-namespace A005557
-
-/-- `∑[Δ[A115129(n)]%A017201(n)]` -/
-def P9437235943009797882.Spec : Prop :=
-  ∀ n, P9437235943009797882.a n = A005557 n
 
 end A005557
 

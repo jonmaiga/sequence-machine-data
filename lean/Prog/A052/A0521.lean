@@ -2836,21 +2836,6 @@ end
 
 end A052116.P3789513245403393784
 
-/-! ## A052116.P18272154441950922431
-
-`n²%A005111(C(2*n, n))-A241831(n)`
--/
-
-namespace A052116.P18272154441950922431
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (n ^ 2 : ℤ) (A005111 (Nat.choose (2 * n) n)) - A241831 n
-
-end
-
-end A052116.P18272154441950922431
-
 /-!
 # A052117: Number of nonnegative integer pairs (i,j) with binomial(i+r,r) + binomial(j+r,r) <= binomial(n+r,r), r=4.
 
@@ -3025,47 +3010,26 @@ end
 
 end A052119.P10896356744695053236
 
-/-! ## A052119.P11842206710887647501
+/-! ## A052119.P12139615311273213006
 
-`Δ[∑[A247844(n)]%A017413(n)]`
+`Δ[∑[A247844(n)]]`
 -/
 
-namespace A052119.P11842206710887647501
+namespace A052119.P12139615311273213006
 noncomputable section
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A247844 (n + 1)
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (∑ j ∈ Finset.range (n + 1), f2 j) (A017413 n)
+  ∑ j ∈ Finset.range (n + 1), f2 j
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   f1 (n + 1) - f1 n
 
 end
 
-end A052119.P11842206710887647501
-
-/-! ## A052119.P3327803259601036157
-
-`Δ[A028310(∑[A247844(n)])]`
--/
-
-namespace A052119.P3327803259601036157
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A247844 (n + 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A028310 (∑ j ∈ Finset.range (n + 1), f2 j).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A052119.P3327803259601036157
+end A052119.P12139615311273213006
 
 /-!
 # A052120: Number of 3-valent trees (= boron trees or binary trees) with n nodes.
@@ -5464,29 +5428,6 @@ def P2124336843376682488.Spec : Prop :=
 
 end A052144
 
-/-! ## A052144.P6321019432378875732
-
-`A000172(n)^(2%A002895(n))`
--/
-
-namespace A052144.P6321019432378875732
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A000172 n : ℚ) ^ (Int.tmod 2 (A002895 n) : ℤ)
-
-end
-
-end A052144.P6321019432378875732
-
-namespace A052144
-
-/-- `A000172(n)^(2%A002895(n))` -/
-def P6321019432378875732.Spec : Prop :=
-  ∀ n, P6321019432378875732.a n = (A052144 n : ℚ)
-
-end A052144
-
 /-! ## A052144.P15757782172997636580
 
 `(A181418(n)/record[A126930(n)])²`
@@ -5764,6 +5705,32 @@ def P2560906161932117842.Spec : Prop :=
 
 end A052146
 
+/-! ## A052146.P12370140698045140226
+
+`∑[T(n-1,k-1)]-1` with `a(0)=1`
+-/
+
+namespace A052146.P12370140698045140226
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.rec [1] fun n f1 =>
+  SequenceMachineLib.triUpLeft f1 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ) - 1
+
+end
+
+end A052146.P12370140698045140226
+
+namespace A052146
+
+/-- `∑[T(n-1,k-1)]-1` -/
+def P12370140698045140226.Spec : Prop :=
+  ∀ n, P12370140698045140226.a n = A052146 (n + 1)
+
+end A052146
+
 /-! ## A052146.P11361693494554844522
 
 `row(n-row(n))`
@@ -5919,32 +5886,6 @@ namespace A052146
 /-- `fp[∑[n]-1]-2` -/
 def P14101774417277402738.Spec : Prop :=
   ∀ n, P14101774417277402738.a n = A052146 (n + 1)
-
-end A052146
-
-/-! ## A052146.P15429861553730728479
-
-`∑[T(n-1,k-1)%2]-1` with `a(0)=1`
--/
-
-namespace A052146.P15429861553730728479
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [1] fun n f1 =>
-  SequenceMachineLib.triUpLeft f1 n % 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ) - 1
-
-end
-
-end A052146.P15429861553730728479
-
-namespace A052146
-
-/-- `∑[T(n-1,k-1)%2]-1` -/
-def P15429861553730728479.Spec : Prop :=
-  ∀ n, P15429861553730728479.a n = A052146 (n + 1)
 
 end A052146
 

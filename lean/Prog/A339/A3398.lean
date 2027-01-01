@@ -484,21 +484,6 @@ end
 
 end A339808.P12523098614404225625
 
-/-! ## A339808.P16635471460814206796
-
-`(A339548(n+2)-1)%A351900(n)`
--/
-
-namespace A339808.P16635471460814206796
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A339548 (n + 2) - 1) (A351900 n)
-
-end
-
-end A339808.P16635471460814206796
-
 /-! ## A339808.P10329695213934123552
 
 `A339548(n+2)-A000035(A006131(n))`
@@ -875,36 +860,6 @@ end
 
 end A339810.P8443252171250765462
 
-/-! ## A339810.P11724751214973779591
-
-`A071364(A339809(n+1)%A248757(n+1))`
--/
-
-namespace A339810.P11724751214973779591
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A071364 (Int.tmod (A339809 (n + 1)) (A248757 (n + 1))).toNat
-
-end
-
-end A339810.P11724751214973779591
-
-/-! ## A339810.P9199598714653242517
-
-`A309015(A339811(n+1)%A339806(n+3))`
--/
-
-namespace A339810.P9199598714653242517
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A309015 (Int.tmod (A339811 (n + 1)) (A339806 (n + 3))).toNat
-
-end
-
-end A339810.P9199598714653242517
-
 /-! ## A339810.P8572727678145646934
 
 `A286383(A056431(n+1))`
@@ -1069,21 +1024,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A339812.P1022492678364333035
-
-/-! ## A339812.P10003813779795553513
-
-`A065770(A339810(n+1)%A033816(n))`
--/
-
-namespace A339812.P10003813779795553513
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A065770 (Int.tmod (A339810 (n + 1)) (A033816 n)).toNat
-
-end
-
-end A339812.P10003813779795553513
 
 /-! ## A339812.P17871910834649099988
 
@@ -6610,24 +6550,6 @@ end
 
 end A339856.P12317625308076981925
 
-/-! ## A339856.P6204817585998729841
-
-`Δ[A029000(2*(n+3))%A054830(2^(n+1))]`
--/
-
-namespace A339856.P6204817585998729841
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A029000 (2 * (n + 3))) (A054830 (2 ^ (n + 1)))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A339856.P6204817585998729841
-
 /-!
 # A339857: Smallest side of integer-sided primitive triangles whose sides a < b < c form a geometric progression.
 
@@ -9069,29 +8991,6 @@ namespace A339879
 /-- `and(A058000(n+1), A392921(n+1))` -/
 def P13079151055435196636.Spec : Prop :=
   ∀ n, P13079151055435196636.a n = A339879 (n + 1)
-
-end A339879
-
-/-! ## A339879.P11275647187762443539
-
-`A392921(n+1)%A002189(n)`
--/
-
-namespace A339879.P11275647187762443539
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A392921 (n + 1)) (A002189 n)
-
-end
-
-end A339879.P11275647187762443539
-
-namespace A339879
-
-/-- `A392921(n+1)%A002189(n)` -/
-def P11275647187762443539.Spec : Prop :=
-  ∀ n, P11275647187762443539.a n = A339879 (n + 1)
 
 end A339879
 

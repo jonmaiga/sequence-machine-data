@@ -38,6 +38,7 @@ import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
+import Seq.B000.C043
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C048
@@ -6386,21 +6387,6 @@ end
 
 end A060450.P12495925563102588482
 
-/-! ## A060450.P13953619582334542438
-
-`ceil((row(n)-col(n))/2)%A334329(n+1)`
--/
-
-namespace A060450.P13953619582334542438
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌈((SequenceMachineLib.triRow n : ℤ) - (SequenceMachineLib.triCol n : ℤ) : ℚ) / 2⌉ (A334329 (n + 1))
-
-end
-
-end A060450.P13953619582334542438
-
 /-! ## A060450.P18317542910273795054
 
 `A244415(A025626(n+1))`
@@ -6725,21 +6711,6 @@ end A060453
 The programs for A060454, there is no canonical definition to state claims against.
 -/
 
-/-! ## A060454.P13035799987633760763
-
-`A060452(n+2)%(A093472(n)^3)`
--/
-
-namespace A060454.P13035799987633760763
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A060452 (n + 2)) (A093472 n ^ 3)
-
-end
-
-end A060454.P13035799987633760763
-
 /-! ## A060454.P13722392510190412659
 
 `A060452(n+2)+A000038(A283613(n))`
@@ -6754,21 +6725,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A060454.P13722392510190412659
-
-/-! ## A060454.P4946383686849423962
-
-`A060452(n+2)%A005897(A008527(n))`
--/
-
-namespace A060454.P4946383686849423962
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A060452 (n + 2)) (A005897 (A008527 n).toNat)
-
-end
-
-end A060454.P4946383686849423962
 
 /-! ## A060454.P15619065558820638433
 
@@ -6897,29 +6853,6 @@ namespace A060455
 /-- `A106609(A106609(ceil(3*2^(n-3)))+1)` -/
 def P16468993058918061508.Spec : Prop :=
   ∀ n, P16468993058918061508.a n = A060455 n
-
-end A060455
-
-/-! ## A060455.P13676272609435803758
-
-`A016921(A009714(n+2)%A339615(3*n+2))`
--/
-
-namespace A060455.P13676272609435803758
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A016921 (Int.tmod (A009714 (n + 2)) (A339615 (3 * n + 2))).toNat
-
-end
-
-end A060455.P13676272609435803758
-
-namespace A060455
-
-/-- `A016921(A009714(n+2)%A339615(3*n+2))` -/
-def P13676272609435803758.Spec : Prop :=
-  ∀ n, P13676272609435803758.a n = A060455 n
 
 end A060455
 

@@ -25,6 +25,7 @@ import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C033
+import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C038
 import Seq.B000.C040
@@ -1938,35 +1939,20 @@ end
 
 end A375324.P9755831958876395611
 
-/-! ## A375324.P10898228050875864845
+/-! ## A375324.P12347922845351029343
 
-`A000244(A388145(n+1))+2`
+`A259821(A388145(n+1))`
 -/
 
-namespace A375324.P10898228050875864845
+namespace A375324.P12347922845351029343
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000244 (A388145 (n + 1)).toNat + 2
+  A259821 (A388145 (n + 1)).toNat
 
 end
 
-end A375324.P10898228050875864845
-
-/-! ## A375324.P12433730720920122330
-
-`A259821(A388145(n+1)%A005051(n))`
--/
-
-namespace A375324.P12433730720920122330
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A259821 (Int.tmod (A388145 (n + 1)) (A005051 n)).toNat
-
-end
-
-end A375324.P12433730720920122330
+end A375324.P12347922845351029343
 
 /-!
 # A375325: a(n) is the number of divisors of n which are Loeschian numbers (A003136).

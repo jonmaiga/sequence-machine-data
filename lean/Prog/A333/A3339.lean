@@ -89,7 +89,6 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -103,7 +102,6 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
-import SequenceMachineLib.Triangle
 import Tactics.generating_function
 import Tactics.unfold_references
 
@@ -1662,21 +1660,6 @@ end
 
 end A333915.P13124200313318093606
 
-/-! ## A333915.P4311736298042493819
-
-`row(A045778(3*n+2)%A378595(2*n+3))`
--/
-
-namespace A333915.P4311736298042493819
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.triRow (Int.tmod (A045778 (3 * n + 2)) (A378595 (2 * n + 3))).toNat
-
-end
-
-end A333915.P4311736298042493819
-
 /-!
 # A333916: a(n) is the least integer that is pyramidal in exactly n ways.
 
@@ -2866,21 +2849,6 @@ end A333937.P7215477588576290614
 The programs for A333939, there is no canonical definition to state claims against.
 -/
 
-/-! ## A333939.P12728928730134577741
-
-`A333942(A333627(n)%A158375(n))`
--/
-
-namespace A333939.P12728928730134577741
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A333942 (Int.tmod (A333627 n) (A158375 n)).toNat
-
-end
-
-end A333939.P12728928730134577741
-
 /-! ## A333939.P10440258659195482909
 
 `A043558(3^A333627(n))`
@@ -3708,21 +3676,6 @@ end A333949.P17815039795302786286
 The programs for A333950, there is no canonical definition to state claims against.
 -/
 
-/-! ## A333950.P9161817481766916244
-
-`A357697(n+1)%A061627(n)`
--/
-
-namespace A333950.P9161817481766916244
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A357697 (n + 1)) (A061627 n)
-
-end
-
-end A333950.P9161817481766916244
-
 /-! ## A333950.P2541973169943551799
 
 `filter[A005231(n+1), A212793(#)]`
@@ -3973,21 +3926,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A333953.P14686020595680731753
-
-/-! ## A333953.P13322445649459308757
-
-`A333963(n+1)%A002764(n)`
--/
-
-namespace A333953.P13322445649459308757
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A333963 (n + 1)) (A002764 n)
-
-end
-
-end A333953.P13322445649459308757
 
 /-! ## A333953.P2985027599768176520
 
@@ -5964,21 +5902,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A333980.P17461879606453624370
-
-/-! ## A333980.P2827699830280341225
-
-`A337490(n)+a(n%A008574(n)-1)` with `a(0)=1`
--/
-
-namespace A333980.P2827699830280341225
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A337490 n + a (Int.tmod (n : ℤ) (A008574 n) - 1).toNat
-
-end
-
-end A333980.P2827699830280341225
 
 /-! ## A333980.P15575729660143011734
 

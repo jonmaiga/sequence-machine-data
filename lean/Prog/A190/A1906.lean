@@ -1938,7 +1938,7 @@ end A190619
 /-!
 # A190620: Odd numbers with a single zero in their binary expansion.
 
-The programs for A190620, the canonical program `A190620.P17543203208516142486` is in `Seq.B002.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A190620 has offset 1).
+The programs for A190620, the canonical program `A190620.P17543203208516142486` is in `Seq.B002.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A190620 has offset 1).
 
 The definition of A190620 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1947,7 +1947,7 @@ The definition of A190620 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A000225(A002024(n+1)+2)-A000079(A004736(n+1))`
 
-The canonical program, it is in `Seq.B002.C004`.
+The canonical program, it is in `Seq.B002.C005`.
 -/
 
 namespace A190620
@@ -3574,7 +3574,7 @@ end A190639.P7242898514485740948
 /-!
 # A190640: Numbers whose base-3 expansion ends in 2 and does not contain any 1's.
 
-The programs for A190640, the canonical program `A190640.P15798364428475001138` is in `Seq.B002.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A190640 has offset 1).
+The programs for A190640, the canonical program `A190640.P15798364428475001138` is in `Seq.B002.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A190640 has offset 1).
 
 The definition of A190640 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3583,7 +3583,7 @@ The definition of A190640 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A005823(2*(n+1))`
 
-The canonical program, it is in `Seq.B002.C004`.
+The canonical program, it is in `Seq.B002.C005`.
 -/
 
 namespace A190640
@@ -5640,21 +5640,6 @@ end
 
 end A190662.P8294783599043967887
 
-/-! ## A190662.P11868252538327008903
-
-`lcm(A082434(n+1)%A167614(n+1), A190663(n+1))`
--/
-
-namespace A190662.P11868252538327008903
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.lcm (Int.tmod (A082434 (n + 1)) (A167614 (n + 1))) (A190663 (n + 1))
-
-end
-
-end A190662.P11868252538327008903
-
 /-!
 # A190663: Largest prime factor of the least semiprime whose prime factors differ by 2*n!
 
@@ -6746,7 +6731,7 @@ end A190669
 /-!
 # A190670: Positions of 0 in A190669; complement of A190671.
 
-The programs for A190670, the canonical program `A190670.P6357552631536216047` is in `Seq.B002.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A190670 has offset 1).
+The programs for A190670, the canonical program `A190670.P6357552631536216047` is in `Seq.B002.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A190670 has offset 1).
 
 The definition of A190670 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -6755,7 +6740,7 @@ The definition of A190670 is `conjectured`: the Lean definition is a formula tha
 
 `∪[A003512(n+1), A190695(n+1)]`
 
-The canonical program, it is in `Seq.B002.C004`.
+The canonical program, it is in `Seq.B002.C005`.
 -/
 
 namespace A190670
@@ -10931,21 +10916,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A190682.P220604037044221174
-
-/-! ## A190682.P14557874299815855157
-
-`A000290(A121321(n+1)%A119735(n+1))`
--/
-
-namespace A190682.P14557874299815855157
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000290 (Int.tmod (A121321 (n + 1)) (A119735 (n + 1))).toNat
-
-end
-
-end A190682.P14557874299815855157
 
 /-! ## A190682.P4927975747632011859
 

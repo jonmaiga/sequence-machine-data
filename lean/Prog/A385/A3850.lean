@@ -38,10 +38,8 @@ import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C044
 import Seq.B000.C046
-import Seq.B000.C048
 import Seq.B000.C049
 import Seq.B000.C050
-import Seq.B000.C051
 import Seq.B000.C052
 import Seq.B001.C000
 import Seq.B001.C001
@@ -246,7 +244,7 @@ end A385001.P12211776063428734807
 /-!
 # A385004: a(n) = Sum_{k=0..n} 2^(n-k) * binomial(3*n,k).
 
-The programs for A385004, the canonical program `A385004.P7358653039067983006` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A385004 has offset 0).
+The programs for A385004, the canonical program `A385004.P7358653039067983006` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A385004 has offset 0).
 
 The definition of A385004 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A385004.anchor (n : ℕ) : (A385004 n : ℚ) = ∑ k ∈ Finset.range (n + 1), (2 : ℚ) ^ ((n : ℤ) - (k : ℤ) : ℤ) * (Nat.choose (3 * n) k : ℚ)` in `Proof.A385.A385004`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -255,7 +253,7 @@ The definition of A385004 is `verified`: an anchor theorem with a hand-written p
 
 `∑{#}[n, 2^(n-#)*C(3*n, #)]`
 
-The canonical program, it is in `Seq.B000.C051`.
+The canonical program, it is in `Seq.B000.C052`.
 -/
 
 namespace A385004
@@ -292,7 +290,7 @@ end A385004
 /-!
 # A385006: The sum of the biquadratefree divisors of n.
 
-The programs for A385006, the canonical program `A385006.P9769662058316795847` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A385006 has offset 1).
+The programs for A385006, the canonical program `A385006.P9769662058316795847` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A385006 has offset 1).
 
 The definition of A385006 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -301,7 +299,7 @@ The definition of A385006 is `conjectured`: the Lean definition is a formula tha
 
 `∑{d}[∏{p}[n+1, gcd(n+1, #^3)], #]`
 
-The canonical program, it is in `Seq.B000.C051`.
+The canonical program, it is in `Seq.B000.C052`.
 -/
 
 namespace A385006
@@ -579,21 +577,6 @@ end
 
 end A385009.P9419687584797871172
 
-/-! ## A385009.P7409152507171987834
-
-`A289436(A354789(n)%A179793(2*n+3))`
--/
-
-namespace A385009.P7409152507171987834
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A289436 (Int.tmod (A354789 n) (A179793 (2 * n + 3))).toNat
-
-end
-
-end A385009.P7409152507171987834
-
 /-! ## A385009.P14736835656706475727
 
 `A003105(3*n+1)-A294937(A376850(n+1))`
@@ -681,24 +664,6 @@ end
 
 end A385011.P8372323876827048389
 
-/-! ## A385011.P15411904946945297068
-
-`∑[A106624(n)%A029471(n+2)]`
--/
-
-namespace A385011.P15411904946945297068
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A106624 n) (A029471 (n + 2))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A385011.P15411904946945297068
-
 /-! ## A385011.P11706002273554452466
 
 `A316843(A373543(n+1))`
@@ -734,24 +699,6 @@ end A385011.P12697108109549136839
 
 The programs for A385012, there is no canonical definition to state claims against.
 -/
-
-/-! ## A385012.P14521713865727011966
-
-`∑[A182713(n+3)%A078136(n+4)]`
--/
-
-namespace A385012.P14521713865727011966
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A182713 (n + 3)) (A078136 (n + 4))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A385012.P14521713865727011966
 
 /-! ## A385012.P12448675563408832855
 
@@ -6553,21 +6500,6 @@ end A385087.P7846618550009937542
 
 The programs for A385088, there is no canonical definition to state claims against.
 -/
-
-/-! ## A385088.P15889408427657343155
-
-`A053229(A342528(n)%A259146(n+2))`
--/
-
-namespace A385088.P15889408427657343155
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A053229 (Int.tmod (A342528 n) (A259146 (n + 2))).toNat
-
-end
-
-end A385088.P15889408427657343155
 
 /-! ## A385088.P12542474015116489366
 

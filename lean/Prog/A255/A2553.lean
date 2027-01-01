@@ -2126,24 +2126,6 @@ end
 
 end A255316.P17056196544595041739
 
-/-! ## A255316.P17878150257454717937
-
-`p?[A133232(2*(n+1))%A133208(2*n+1)]`
--/
-
-namespace A255316.P17878150257454717937
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A133232 (2 * (n + 1))) (A133208 (2 * n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
-
-end
-
-end A255316.P17878150257454717937
-
 /-!
 # A255317: Expansion of psi(-x^3)^2 / chi(-x) in powers of x where psi(), chi() are Ramanujan theta functions.
 

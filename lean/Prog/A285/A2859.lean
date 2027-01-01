@@ -3328,21 +3328,6 @@ end A285944.P10609034650151545350
 The programs for A285947, there is no canonical definition to state claims against.
 -/
 
-/-! ## A285947.P535775010505277048
-
-`lcm(2, A285948(n)%A002149(n²))/2`
--/
-
-namespace A285947.P535775010505277048
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Int.lcm 2 (Int.tmod (A285948 n) (A002149 (n ^ 2))) : ℚ) / 2
-
-end
-
-end A285947.P535775010505277048
-
 /-! ## A285947.P5064043132524766991
 
 `A318516(A285844(n))`

@@ -781,21 +781,6 @@ end A049804.P10317577387230142473
 The programs for A049805, there is no canonical definition to state claims against.
 -/
 
-/-! ## A049805.P13858143297406206634
-
-`A078898(A087112(n+1))%A177201(3*n+5)`
--/
-
-namespace A049805.P13858143297406206634
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A078898 (A087112 (n + 1)).toNat) (A177201 (3 * n + 5))
-
-end
-
-end A049805.P13858143297406206634
-
 /-! ## A049805.P4618412928737650601
 
 `A078898(A087112(n+1))+A000038(A122412(n+1))`
@@ -1968,32 +1953,32 @@ theorem P15772779216377533066.correct : P15772779216377533066.Spec := by
 
 end A049816
 
-/-! ## A049816.P13848573099009711276
+/-! ## A049816.P10992202980223882078
 
-`∑[Δ[A107435(A028310(n))]%15]`
+`∑[Δ[A107435(A028310(n))]]`
 -/
 
-namespace A049816.P13848573099009711276
+namespace A049816.P10992202980223882078
 noncomputable section
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A107435 (A028310 n).toNat
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) 15
+  f2 (n + 1) - f2 n
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   ∑ j ∈ Finset.range (n + 1), f1 j
 
 end
 
-end A049816.P13848573099009711276
+end A049816.P10992202980223882078
 
 namespace A049816
 
-/-- `∑[Δ[A107435(A028310(n))]%15]` -/
-def P13848573099009711276.Spec : Prop :=
-  ∀ n, P13848573099009711276.a n = A049816 (n + 1)
+/-- `∑[Δ[A107435(A028310(n))]]` -/
+def P10992202980223882078.Spec : Prop :=
+  ∀ n, P10992202980223882078.a n = A049816 (n + 1)
 
 end A049816
 

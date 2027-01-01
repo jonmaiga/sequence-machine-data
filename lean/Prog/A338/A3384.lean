@@ -5201,21 +5201,6 @@ end A338476.P18279627562458424436
 The programs for A338477, there is no canonical definition to state claims against.
 -/
 
-/-! ## A338477.P14760125096799875838
-
-`ceil(sqrt(A338476(n+1))/20)%A002189(n)`
--/
-
-namespace A338477.P14760125096799875838
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌈Real.sqrt (A338476 (n + 1) : ℝ) / 20⌉ (A002189 n)
-
-end
-
-end A338477.P14760125096799875838
-
 /-! ## A338477.P17127846392800982250
 
 `A000196(round(sqrt(A338476(n+1))/20)²)`
@@ -5245,21 +5230,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A338477.P16463847430566483440
-
-/-! ## A338477.P3205584845633914179
-
-`round(sqrt(A338476(n+1))/20)%A161807(n)`
--/
-
-namespace A338477.P3205584845633914179
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway (Real.sqrt (A338476 (n + 1) : ℝ) / 20)) (A161807 n)
-
-end
-
-end A338477.P3205584845633914179
 
 /-!
 # A338479: Least number of hexagonal numbers needed to represent n.

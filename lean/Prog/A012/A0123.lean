@@ -31,11 +31,9 @@ import Seq.B003.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
-import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
-import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
@@ -202,27 +200,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A012304.P13335309557412754557
-
-/-!
-# A012305: Expansion of e.g.f. arcsin(arcsin(x)*log(x+1)).
-
-The programs for A012305, there is no canonical definition to state claims against.
--/
-
-/-! ## A012305.P5838330475145690030
-
-`A012309(n)%A174250(n+1)`
--/
-
-namespace A012305.P5838330475145690030
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A012309 n) (A174250 (n + 1))
-
-end
-
-end A012305.P5838330475145690030
 
 /-!
 # A012306: Expansion of e.g.f. tan(arcsin(x) * log(x+1)).
@@ -1016,16 +993,16 @@ end A012342.P10555702263705320599
 The programs for A012344, there is no canonical definition to state claims against.
 -/
 
-/-! ## A012344.P6373179948122768193
+/-! ## A012344.P4539382196736014928
 
-`(1-A283992(∏[(n%8)²+1]))*record[A009195(2*(n+1))]`
+`(1-A283992(∏[n²+1]))*record[A009195(2*(n+1))]`
 -/
 
-namespace A012344.P6373179948122768193
+namespace A012344.P4539382196736014928
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (n % 8) ^ 2 + 1
+  n ^ 2 + 1
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A009195 (2 * (n + 1))
@@ -1035,7 +1012,7 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A012344.P6373179948122768193
+end A012344.P4539382196736014928
 
 /-!
 # A012345: Coefficients in the expansion sinh(arcsin(x)*arcsin(x)) = 2*x^2/2!+8*x^4/4!+248*x^6/6!+11328*x^8/8!+...

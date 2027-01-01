@@ -2845,21 +2845,6 @@ end
 
 end A318933.P17179192880986611798
 
-/-! ## A318933.P11674686649158372808
-
-`A134108(A318932(1+n))%A155933(A151707(n))`
--/
-
-namespace A318933.P11674686649158372808
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A134108 (A318932 (1 + n)).toNat) (A155933 (A151707 n).toNat)
-
-end
-
-end A318933.P11674686649158372808
-
 /-! ## A318933.P5148078685866186862
 
 `A134108(A318932(n+1)^A178334(n))`
@@ -10043,21 +10028,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A318991.P3733894747232459558
-
-/-! ## A318991.P3392938400573333805
-
-`A347457(n+1)%A002762(n)`
--/
-
-namespace A318991.P3392938400573333805
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A347457 (n + 1)) (A002762 n)
-
-end
-
-end A318991.P3392938400573333805
 
 /-!
 # A318992: Numbers whose consecutive prime indices are not all divisible.

@@ -34,7 +34,7 @@ import Seq.B000.C046
 import Seq.B000.C048
 import Seq.B000.C049
 import Seq.B000.C050
-import Seq.B000.C052
+import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C003
 import Seq.B001.C006
@@ -74,7 +74,6 @@ import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
-import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C023
 import Seq.Opaque.C024
@@ -5712,21 +5711,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A009096.P4860340805424814319
-
-/-! ## A009096.P8127897007866534808
-
-`A107487(n+1)+A107487(n+1)%A334759(n+1)`
--/
-
-namespace A009096.P8127897007866534808
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A107487 (n + 1) + Int.tmod (A107487 (n + 1)) (A334759 (n + 1))
-
-end
-
-end A009096.P8127897007866534808
 
 /-!
 # A009098: Expansion of e.g.f. cos(x)*cos(sinh(x)), even powers only.

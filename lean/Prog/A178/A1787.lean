@@ -1637,32 +1637,6 @@ def P14134975529420188905.Spec : Prop :=
 
 end A178711
 
-/-! ## A178711.P348592525069417439
-
-`∑[floor(5^(n%A097801(n)+2)/35)]`
--/
-
-namespace A178711.P348592525069417439
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(5 : ℚ) ^ (Int.tmod (n : ℤ) (A097801 n) + 2 : ℤ) / 35⌋
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A178711.P348592525069417439
-
-namespace A178711
-
-/-- `∑[floor(5^(n%A097801(n)+2)/35)]` -/
-def P348592525069417439.Spec : Prop :=
-  ∀ n, P348592525069417439.a n = A178711 (n + 1)
-
-end A178711
-
 /-!
 # A178715: a(n) = solution to the "Select All, Copy, Paste" problem: Given the ability to type a single letter, or to type individual "Select All", "Copy" or "Paste" command keystrokes, what is the maximum number of letters of text that can be obtained with n keystrokes?
 
@@ -4346,29 +4320,6 @@ namespace A178735
 /-- `xor(1, xor(n, n/(1/3)²))-1` -/
 def P15368727360960372348.Spec : Prop :=
   ∀ n, P15368727360960372348.a n = A178735 n
-
-end A178735
-
-/-! ## A178735.P8025488043705683849
-
-`xor(n, n/(1/3)²)%((n+1)^5)`
--/
-
-namespace A178735.P8025488043705683849
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Int.xor (n : ℤ) (SequenceMachineLib.roundAway ((n : ℚ) / ((1 : ℚ) / 3) ^ 2))) ((n + 1) ^ 5 : ℤ)
-
-end
-
-end A178735.P8025488043705683849
-
-namespace A178735
-
-/-- `xor(n, n/(1/3)²)%((n+1)^5)` -/
-def P8025488043705683849.Spec : Prop :=
-  ∀ n, P8025488043705683849.a n = A178735 n
 
 end A178735
 
@@ -9492,50 +9443,20 @@ end
 
 end A178761.P17512233443931318027
 
-/-! ## A178761.P7516846374683010347
+/-! ## A178761.P14344710080287475120
 
-`a(n-1)+A178760(n+1)+A000038(n)` with `a(0)=0`
+`A178760(n+1)+a(n-1)` with `a(0)=0`
 -/
 
-namespace A178761.P7516846374683010347
+namespace A178761.P14344710080287475120
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
-  a (n - 1) + (A178760 (n + 1) + A000038 n)
+  A178760 (n + 1) + a (n - 1)
 
 end
 
-end A178761.P7516846374683010347
-
-/-! ## A178761.P11650259725779681207
-
-`a(n-1)+A178760(n+1)%A157917(n)` with `a(0)=0`
--/
-
-namespace A178761.P11650259725779681207
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
-  a (n - 1) + Int.tmod (A178760 (n + 1)) (A157917 n)
-
-end
-
-end A178761.P11650259725779681207
-
-/-! ## A178761.P1598297855548874540
-
-`A178760(n+1)+a(n-1)%A073735(n+1)` with `a(0)=0`
--/
-
-namespace A178761.P1598297855548874540
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
-  A178760 (n + 1) + Int.tmod (a (n - 1)) (A073735 (n + 1))
-
-end
-
-end A178761.P1598297855548874540
+end A178761.P14344710080287475120
 
 /-!
 # A178762: Prime numbers that are Fibonacci integers.

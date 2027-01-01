@@ -17,7 +17,6 @@ import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
-import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C022
 import Seq.B000.C023
@@ -58,7 +57,6 @@ import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C003
-import Seq.B003.C004
 import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C001
@@ -2719,21 +2717,6 @@ end A336924
 The programs for A336925, there is no canonical definition to state claims against.
 -/
 
-/-! ## A336925.P18041170712980093513
-
-`A323892(A286603(n+1)%A347391(n+1))`
--/
-
-namespace A336925.P18041170712980093513
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A323892 (Int.tmod (A286603 (n + 1)) (A347391 (n + 1))).toNat
-
-end
-
-end A336925.P18041170712980093513
-
 /-! ## A336925.P2978847427418076139
 
 `gcd(A000010(A331449(n)), A049474(n))`
@@ -2850,24 +2833,6 @@ end A336926.P15694381789587938131
 
 The programs for A336927, there is no canonical definition to state claims against.
 -/
-
-/-! ## A336927.P13463996059306884510
-
-`A005245(A318832(n+1)%∑{d}[A073941(2*n+5), #])`
--/
-
-namespace A336927.P13463996059306884510
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A073941 (2 * n + 5)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005245 (Int.tmod (A318832 (n + 1)) ((∑ d ∈ Nat.divisors (f1 n).natAbs, d : ℕ) : ℤ)).toNat
-
-end
-
-end A336927.P13463996059306884510
 
 /-! ## A336927.P915023703916132650
 
@@ -4002,36 +3967,6 @@ end
 
 end A336933.P4937253995139116864
 
-/-! ## A336933.P12762700846269645320
-
-`A278059(A003602(n+1))%A276086(A002274(n+1))`
--/
-
-namespace A336933.P12762700846269645320
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A278059 (A003602 (n + 1)).toNat) (A276086 (A002274 (n + 1)).toNat)
-
-end
-
-end A336933.P12762700846269645320
-
-/-! ## A336933.P14168791545524504719
-
-`A278059(A003602(n+1)%A340058(3*n+1))`
--/
-
-namespace A336933.P14168791545524504719
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A278059 (Int.tmod (A003602 (n + 1)) (A340058 (3 * n + 1))).toNat
-
-end
-
-end A336933.P14168791545524504719
-
 /-! ## A336933.P15441758232900817799
 
 `A133622(A052955(n+2))*A278059(A351090(n+1))`
@@ -4154,36 +4089,6 @@ end A336935.P4315492347242188948
 
 The programs for A336936, there is no canonical definition to state claims against.
 -/
-
-/-! ## A336936.P18153647429645794369
-
-`A291766(A025480(n)%A024980(n+1))`
--/
-
-namespace A336936.P18153647429645794369
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A291766 (Int.tmod (A025480 n) (A024980 (n + 1))).toNat
-
-end
-
-end A336936.P18153647429645794369
-
-/-! ## A336936.P12283335937480898131
-
-`A291766(A025480(n))%A153413(n+1)`
--/
-
-namespace A336936.P12283335937480898131
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A291766 (A025480 n).toNat) (A153413 (n + 1))
-
-end
-
-end A336936.P12283335937480898131
 
 /-! ## A336936.P9887981218551189478
 
@@ -4742,21 +4647,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A336938.P11758029898361734951
-
-/-! ## A336938.P4328384134815250880
-
-`A100774(round(sqrt(2*n))%A104332(3*(n+1)))`
--/
-
-namespace A336938.P4328384134815250880
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A100774 (Int.tmod (SequenceMachineLib.roundAway (Real.sqrt (2 * n : ℝ))) (A104332 (3 * (n + 1)))).toNat
-
-end
-
-end A336938.P4328384134815250880
 
 /-!
 # A336939: Irregular triangle read by rows where T(n,k) is the number of divisors d of n! with k prime factors (counting multiplicity), such that both d and n!/d have distinct prime multiplicities.
@@ -5848,52 +5738,6 @@ theorem P15058899882861974710.correct : P15058899882861974710.Spec := by
 
 end A336963
 
-/-! ## A336963.P13203949507516760221
-
-`A166404(A322464(n)%A054573(n+1))`
--/
-
-namespace A336963.P13203949507516760221
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A166404 (Int.tmod (A322464 n) (A054573 (n + 1))).toNat
-
-end
-
-end A336963.P13203949507516760221
-
-namespace A336963
-
-/-- `A166404(A322464(n)%A054573(n+1))` -/
-def P13203949507516760221.Spec : Prop :=
-  ∀ n, P13203949507516760221.a n = A336963 n
-
-end A336963
-
-/-! ## A336963.P13630492273360906219
-
-`A166404(A322464(n)%A187491(n))`
--/
-
-namespace A336963.P13630492273360906219
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A166404 (Int.tmod (A322464 n) (A187491 (n + 10))).toNat
-
-end
-
-end A336963.P13630492273360906219
-
-namespace A336963
-
-/-- `A166404(A322464(n)%A187491(n))` -/
-def P13630492273360906219.Spec : Prop :=
-  ∀ n, P13630492273360906219.a n = A336963 n
-
-end A336963
-
 /-!
 # A336964: Irregular triangle in which first row is 1, n-th row (n > 1) lists distinct prime numbers in the prime tower factorization of n.
 
@@ -6154,30 +5998,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A336965.P3578971707745638886
-
-/-! ## A336965.P13940632185827683987
-
-`∏{p}[∏{p}[n+1, #]*∏{e}[n+1, #], #]%A001037(3*n+1)`
--/
-
-namespace A336965.P13940632185827683987
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∏ p ∈ Nat.primeFactors (f2 n), p) * (∏ p ∈ Nat.primeFactors (f3 n), Nat.factorization (f3 n) p)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ((∏ p ∈ Nat.primeFactors (f1 n), p : ℕ) : ℤ) (A001037 (3 * n + 1))
-
-end
-
-end A336965.P13940632185827683987
 
 /-! ## A336965.P12303936988932312735
 

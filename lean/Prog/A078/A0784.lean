@@ -117,7 +117,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -11073,58 +11072,6 @@ def P277806746715673588.Spec : Prop :=
 
 end A078472
 
-/-! ## A078472.P11608617814648209929
-
-`∑[A078473(A031363(n+1))%A043423(n+1)]`
--/
-
-namespace A078472.P11608617814648209929
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A078473 (A031363 (n + 1)).toNat) (A043423 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A078472.P11608617814648209929
-
-namespace A078472
-
-/-- `∑[A078473(A031363(n+1))%A043423(n+1)]` -/
-def P11608617814648209929.Spec : Prop :=
-  ∀ n, P11608617814648209929.a n = A078472 (n + 1)
-
-end A078472
-
-/-! ## A078472.P15405052135163425877
-
-`∑[A078473(A031363(n+1)%A253367(n+1))]`
--/
-
-namespace A078472.P15405052135163425877
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A078473 (Int.tmod (A031363 (n + 1)) (A253367 (n + 1))).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A078472.P15405052135163425877
-
-namespace A078472
-
-/-- `∑[A078473(A031363(n+1)%A253367(n+1))]` -/
-def P15405052135163425877.Spec : Prop :=
-  ∀ n, P15405052135163425877.a n = A078472 (n + 1)
-
-end A078472
-
 /-! ## A078472.P12839246623143198255
 
 `record[A353997(A117910(n))]`
@@ -12938,42 +12885,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A078482.P17441046338882532996
-
-/-! ## A078482.P13949747483200741500
-
-`-((A272687(n)-∑[A272687(n)])%A103137(n+1))`
--/
-
-namespace A078482.P13949747483200741500
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A272687 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  -Int.tmod (A272687 n - ∑ j ∈ Finset.range (n + 1), f1 j) (A103137 (n + 1))
-
-end
-
-end A078482.P13949747483200741500
-
-/-! ## A078482.P3783963988690327766
-
-`-((A272687(n)-∑[A272687(n)])%A120106(n))`
--/
-
-namespace A078482.P3783963988690327766
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A272687 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  -Int.tmod (A272687 n - ∑ j ∈ Finset.range (n + 1), f1 j) (A120106 n)
-
-end
-
-end A078482.P3783963988690327766
 
 /-!
 # A078483: Expansion of g.f. -2*x/(1 - 5*x - sqrt(1-4*x) + x*sqrt(1-4*x) + 2*x^2).

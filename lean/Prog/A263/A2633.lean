@@ -1278,42 +1278,6 @@ end A263313
 The programs for A263314, there is no canonical definition to state claims against.
 -/
 
-/-! ## A263314.P13568136399119153901
-
-`A267086(n+2)%p?[7*n²+1]`
--/
-
-namespace A263314.P13568136399119153901
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  7 * n ^ 2 + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A267086 (n + 2)) (f1 (SequenceMachineLib.nth (fun j => (f1 j).Prime) n) : ℤ)
-
-end
-
-end A263314.P13568136399119153901
-
-/-! ## A263314.P17254483894606135557
-
-`A267086(n+2)%∑[A354586(n+3)]`
--/
-
-namespace A263314.P17254483894606135557
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A354586 (n + 3)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A267086 (n + 2)) (∑ j ∈ Finset.range (n + 1), f1 j)
-
-end
-
-end A263314.P17254483894606135557
-
 /-! ## A263314.P531744752505061031
 
 `A168181(A067313(n+1))*A267086(n+2)`
@@ -1358,21 +1322,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A263314.P11606925566166258522
-
-/-! ## A263314.P15406363153180058476
-
-`A267086(n+2)%A226112(A304442(n))`
--/
-
-namespace A263314.P15406363153180058476
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A267086 (n + 2)) (A226112 (A304442 n).toNat)
-
-end
-
-end A263314.P15406363153180058476
 
 /-! ## A263314.P14409047633932827902
 
@@ -2892,72 +2841,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A263332.P5926757878417951231
-
-/-!
-# A263333: T(n,k)=Number of (n+2)X(k+2) 0..2 arrays with each row and column divisible by 11, read as a base-3 number with top and left being the most significant digits.
-
-The programs for A263333, there is no canonical definition to state claims against.
--/
-
-/-! ## A263333.P12306001053462142383
-
-`A004396(A223387(n+1)%A095627(n))`
--/
-
-namespace A263333.P12306001053462142383
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A004396 (Int.tmod (A223387 (n + 1)) (A095627 n)).toNat
-
-end
-
-end A263333.P12306001053462142383
-
-/-! ## A263333.P17782304822777649420
-
-`A191130(A274858(n+1)%A095627(n))`
--/
-
-namespace A263333.P17782304822777649420
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A191130 (Int.tmod (A274858 (n + 1)) (A095627 n)).toNat
-
-end
-
-end A263333.P17782304822777649420
-
-/-! ## A263333.P11118097228080288608
-
-`A004396(A223387(n+1))%A223390(n+1)`
--/
-
-namespace A263333.P11118097228080288608
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A004396 (A223387 (n + 1)).toNat) (A223390 (n + 1))
-
-end
-
-end A263333.P11118097228080288608
-
-/-! ## A263333.P5659214851776514247
-
-`A191130(A274858(n+1))%A223390(n+1)`
--/
-
-namespace A263333.P5659214851776514247
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A191130 (A274858 (n + 1)).toNat) (A223390 (n + 1))
-
-end
-
-end A263333.P5659214851776514247
 
 /-!
 # A263334: Number of (n+2) X (1+2) 0..2 arrays with each row and column divisible by 13, read as a base-3 number with top and left being the most significant digits.

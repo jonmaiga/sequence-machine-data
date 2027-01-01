@@ -5987,21 +5987,6 @@ end
 
 end A117144.P16609148577091693595
 
-/-! ## A117144.P16868154020966330971
-
-`A000926(A029071(n)%A246850(n+1))`
--/
-
-namespace A117144.P16868154020966330971
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000926 (Int.tmod (A029071 n) (A246850 (n + 1))).toNat
-
-end
-
-end A117144.P16868154020966330971
-
 /-!
 # A117145: Triangle read by rows: T(n,k) is the number of partitions of n into parts of the form 2^j-1, j=1,2,... and having k parts (n>=0, 0<=k<=n). Partitions into parts of the form 2^j-1, j=1,2,... are called s-partitions.
 
@@ -12179,6 +12164,32 @@ def P2218265384076140306.Spec : Prop :=
 
 end A117198
 
+/-! ## A117198.P9927539480600897888
+
+`∏{p}[2-A126988(n+1), C(#, n)]`
+-/
+
+namespace A117198.P9927539480600897888
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  2 - A126988 (n + 1)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∏ p ∈ Nat.primeFactors (f1 n).natAbs, Nat.choose p n
+
+end
+
+end A117198.P9927539480600897888
+
+namespace A117198
+
+/-- `∏{p}[2-A126988(n+1), C(#, n)]` -/
+def P9927539480600897888.Spec : Prop :=
+  ∀ n, (P9927539480600897888.a n : ℤ) = A117198 n
+
+end A117198
+
 /-! ## A117198.P16503094905174641013
 
 `floor(2/root(A059026(n+1)+1, 2))`
@@ -12199,32 +12210,6 @@ namespace A117198
 /-- `floor(2/root(A059026(n+1)+1, 2))` -/
 def P16503094905174641013.Spec : Prop :=
   ∀ n, P16503094905174641013.a n = A117198 n
-
-end A117198
-
-/-! ## A117198.P16886285716179091915
-
-`∏{p}[2-A126988(n+1), C(#, n)%2]`
--/
-
-namespace A117198.P16886285716179091915
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  2 - A126988 (n + 1)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∏ p ∈ Nat.primeFactors (f1 n).natAbs, Nat.choose p n % 2
-
-end
-
-end A117198.P16886285716179091915
-
-namespace A117198
-
-/-- `∏{p}[2-A126988(n+1), C(#, n)%2]` -/
-def P16886285716179091915.Spec : Prop :=
-  ∀ n, (P16886285716179091915.a n : ℤ) = A117198 n
 
 end A117198
 

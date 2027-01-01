@@ -1540,27 +1540,6 @@ end A148735.P12621576548786532684
 The programs for A148736, there is no canonical definition to state claims against.
 -/
 
-/-! ## A148736.P4276811983348453009
-
-`A148737(n)%p?[∑[2^n]]`
--/
-
-namespace A148736.P4276811983348453009
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 ^ n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A148737 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).Prime) n) : ℤ)
-
-end
-
-end A148736.P4276811983348453009
-
 /-! ## A148736.P3660455749519005567
 
 `A148737(A073788(n))`
@@ -3345,24 +3324,6 @@ end A148779.P8861127800039044535
 
 The programs for A148780, there is no canonical definition to state claims against.
 -/
-
-/-! ## A148780.P13341967229223537812
-
-`A148781(n)%p?[2^n-1]`
--/
-
-namespace A148780.P13341967229223537812
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (2 ^ n : ℤ) - 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A148781 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
-
-end
-
-end A148780.P13341967229223537812
 
 /-! ## A148780.P13778460952132342093
 

@@ -95,7 +95,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged
 import Tactics.generating_function
 import Tactics.unfold_references
@@ -290,21 +289,6 @@ end
 
 end A331804.P12467125759265596064
 
-/-! ## A331804.P8431023363911826024
-
-`A206913(A331471(n)%A227946(n))`
--/
-
-namespace A331804.P8431023363911826024
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A206913 (Int.tmod (A331471 n) (A227946 n)).toNat
-
-end
-
-end A331804.P8431023363911826024
-
 /-! ## A331804.P4139917034090322719
 
 `A145799(A008574(n))%∏[A255610(n)]`
@@ -358,21 +342,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A331806.P17362001450990229314
-
-/-! ## A331806.P9571033375749721002
-
-`A331807(n+2)%A061745(n)`
--/
-
-namespace A331806.P9571033375749721002
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A331807 (n + 2)) (A061745 n)
-
-end
-
-end A331806.P9571033375749721002
 
 /-! ## A331806.P17860508416119162761
 
@@ -3298,21 +3267,6 @@ end
 
 end A331841.P7726756997442745625
 
-/-! ## A331841.P3667493873334360521
-
-`A085782(A051037(n+1)%A217137(3*n+5))`
--/
-
-namespace A331841.P3667493873334360521
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A085782 (Int.tmod (A051037 (n + 1)) (A217137 (3 * n + 5))).toNat
-
-end
-
-end A331841.P3667493873334360521
-
 /-!
 # A331843: Number of compositions (ordered partitions) of n into distinct triangular numbers.
 
@@ -4529,29 +4483,6 @@ def P4634127846581184446.Spec : Prop :=
 
 end A331859
 
-/-! ## A331859.P3807165756848119428
-
-`A002024(A054385(3*n+4)%A298566(n+2))`
--/
-
-namespace A331859.P3807165756848119428
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A002024 (Int.tmod (A054385 (3 * n + 4)) (A298566 (n + 2))).toNat
-
-end
-
-end A331859.P3807165756848119428
-
-namespace A331859
-
-/-- `A002024(A054385(3*n+4)%A298566(n+2))` -/
-def P3807165756848119428.Spec : Prop :=
-  ∀ n, P3807165756848119428.a n = A331859 (n + 1)
-
-end A331859
-
 /-!
 # A331860: Numbers k such that R(k) + 10^floor(k/2-1) is prime, where R(k) = (10^k-1)/9 (repunit: A002275).
 
@@ -5149,21 +5080,6 @@ end
 
 end A331880.P18361668592975224495
 
-/-! ## A331880.P16081493653997912638
-
-`A294069(n+6)%A237639(n+2)`
--/
-
-namespace A331880.P16081493653997912638
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A294069 (n + 6)) (A237639 (n + 2))
-
-end
-
-end A331880.P16081493653997912638
-
 /-! ## A331880.P6639018558567465949
 
 `A294069(n+6)+A083928(A000124(n))`
@@ -5499,21 +5415,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A331887.P4068422693518670905
-
-/-! ## A331887.P16254349596445723959
-
-`A123578(A332003(n)%A069324(n+1))`
--/
-
-namespace A331887.P16254349596445723959
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A123578 (Int.tmod (A332003 n) (A069324 (n + 1))).toNat
-
-end
-
-end A331887.P16254349596445723959
 
 /-!
 # A331889: Table T(n,k) read by upward antidiagonals. T(n,k) is the minimum value of Sum_{i=1..n} Product_{j=1..k} r[(i-1)*k+j] among all permutations r of {1..kn}.

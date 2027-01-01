@@ -205,21 +205,6 @@ end
 
 end A353303.P5297935408333134843
 
-/-! ## A353303.P821465787483562067
-
-`A353333(n+1)%A002907(n)`
--/
-
-namespace A353303.P821465787483562067
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A353333 (n + 1)) (A002907 n)
-
-end
-
-end A353303.P821465787483562067
-
 /-!
 # A353304: Number of factorizations of n^2 into factors k > 1 for which A156552(k) is a multiple of three.
 
@@ -240,21 +225,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A353304.P14857897819703185140
-
-/-! ## A353304.P1308342741818053990
-
-`A353334(n+1)%A002907(n)`
--/
-
-namespace A353304.P1308342741818053990
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A353334 (n + 1)) (A002907 n)
-
-end
-
-end A353304.P1308342741818053990
 
 /-! ## A353304.P10915856257130816547
 
@@ -8891,21 +8861,6 @@ end
 
 end A353368.P4747844747184375259
 
-/-! ## A353368.P18368878228850415983
-
-`A353369(n+1)-A331743(n)%A007484(n)`
--/
-
-namespace A353368.P18368878228850415983
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A353369 (n + 1) - Int.tmod (A331743 n) (A007484 n)
-
-end
-
-end A353368.P18368878228850415983
-
 /-!
 # A353369: Sum of A103391 ("even fractal sequence") and its Dirichlet inverse.
 
@@ -9049,21 +9004,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A353369.P3480462588494034619
-
-/-! ## A353369.P17754921799173009970
-
-`A353368(n+1)+A331743(n)%A007484(n)`
--/
-
-namespace A353369.P17754921799173009970
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A353368 (n + 1) + Int.tmod (A331743 n) (A007484 n)
-
-end
-
-end A353369.P17754921799173009970
 
 /-!
 # A353370: a(n) = 1 if the prime factorization of n contains as many even as odd prime indices, when counted with multiplicity, otherwise 0.
@@ -12291,21 +12231,6 @@ end
 
 end A353377.P14542098718667239719
 
-/-! ## A353377.P16041561506091576837
-
-`A347438(A079065(n+1)%A270660(n+1))`
--/
-
-namespace A353377.P16041561506091576837
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A347438 (Int.tmod (A079065 (n + 1)) (A270660 (n + 1))).toNat
-
-end
-
-end A353377.P16041561506091576837
-
 /-! ## A353377.P688707510345277340
 
 `A035263(n+1)*A240668(A165826(n+1))`
@@ -12387,20 +12312,20 @@ end
 
 end A353378.P12381964882448914808
 
-/-! ## A353378.P4233734074739324737
+/-! ## A353378.P14446797276542856504
 
-`A353334(A290641(n+1)%(n+2)²)`
+`A353334(A290641(n+1))`
 -/
 
-namespace A353378.P4233734074739324737
+namespace A353378.P14446797276542856504
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A353334 (Int.tmod (A290641 (n + 1)) ((n + 2) ^ 2 : ℤ)).toNat
+  A353334 (A290641 (n + 1)).toNat
 
 end
 
-end A353378.P4233734074739324737
+end A353378.P14446797276542856504
 
 /-! ## A353378.P15687514256107243545
 

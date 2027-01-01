@@ -99,7 +99,6 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
-import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -7635,21 +7634,6 @@ end
 
 end A302788.P4878703456158653014
 
-/-! ## A302788.P6036152912276812696
-
-`A070939(A302787(n+1)%A218416(n+1))`
--/
-
-namespace A302788.P6036152912276812696
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A070939 (Int.tmod (A302787 (n + 1)) (A218416 (n + 1))).toNat
-
-end
-
-end A302788.P6036152912276812696
-
 /-! ## A302788.P15797870779141460603
 
 `A211098(A368746(n+1))`
@@ -7700,21 +7684,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A302789.P14025309628795748090
-
-/-! ## A302789.P9310381838948284123
-
-`A235121(A302776(n+1)%A134245(n+1))`
--/
-
-namespace A302789.P9310381838948284123
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A235121 (Int.tmod (A302776 (n + 1)) (A134245 (n + 1))).toNat
-
-end
-
-end A302789.P9310381838948284123
 
 /-! ## A302789.P3910140507289124409
 

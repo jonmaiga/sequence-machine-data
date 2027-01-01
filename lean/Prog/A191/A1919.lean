@@ -93,7 +93,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.bitwise_constants
@@ -544,29 +543,6 @@ def P17169478183987640365.Spec : Prop :=
 /-- Found by the tactic `floor_residues`. -/
 theorem P17169478183987640365.correct : P17169478183987640365.Spec := by
   sequence_tactic Tactics.floor_residues [A191901] [A191901.P17169478183987640365.a, A191901.P12339139261325296151.a] []
-
-end A191901
-
-/-! ## A191901.P10822820595706555117
-
-`floor((n+1)^6/2)%((n+1)^6)`
--/
-
-namespace A191901.P10822820595706555117
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊((n + 1) ^ 6 : ℚ) / 2⌋ ((n + 1) ^ 6 : ℤ)
-
-end
-
-end A191901.P10822820595706555117
-
-namespace A191901
-
-/-- `floor((n+1)^6/2)%((n+1)^6)` -/
-def P10822820595706555117.Spec : Prop :=
-  ∀ n, P10822820595706555117.a n = A191901 n
 
 end A191901
 
@@ -3571,21 +3547,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A191922.P6502167640834799823
-
-/-! ## A191922.P12707657166739780325
-
-`A191923(n+1)%A316489(n+1)`
--/
-
-namespace A191922.P12707657166739780325
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A191923 (n + 1)) (A316489 (n + 1))
-
-end
-
-end A191922.P12707657166739780325
 
 /-! ## A191922.P7059923011036601671
 

@@ -25,6 +25,7 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
+import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
@@ -8571,33 +8572,6 @@ def P4163001470076100768.Spec : Prop :=
 
 end A185065
 
-/-! ## A185065.P2717572005642532969
-
-`(n%(n+1))²²+2*n`
--/
-
-namespace A185065.P2717572005642532969
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ((n % (n + 1)) ^ 2) ^ 2 + 2 * n
-
-end
-
-end A185065.P2717572005642532969
-
-namespace A185065
-
-/-- `(n%(n+1))²²+2*n` -/
-def P2717572005642532969.Spec : Prop :=
-  ∀ n, (P2717572005642532969.a n : ℤ) = A185065 n
-
-/-- Found by the tactic `unfold_norm_num`. -/
-theorem P2717572005642532969.correct : P2717572005642532969.Spec := by
-  sequence_tactic Tactics.unfold_norm_num [A185065] [A185065.P2717572005642532969.a, A185065.P13419024490524670823.a] []
-
-end A185065
-
 /-! ## A185065.P3311111314877987083
 
 `(∑[n]+C(n, 2))²+2*n`
@@ -9046,23 +9020,23 @@ end
 
 end A185075.P8528594998284465479
 
-/-! ## A185075.P13804656004653488216
+/-! ## A185075.P17745290522261797907
 
-`ceil(∑{d}[n+1, #²]/A000203(A077168(n))%64)`
+`ceil(∑{d}[n+1, #²]/A000203(A077168(n)))`
 -/
 
-namespace A185075.P13804656004653488216
+namespace A185075.P17745290522261797907
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   n + 1
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈((∑ d ∈ Nat.divisors (f1 n), d ^ 2 : ℕ) : ℚ) / (Int.tmod (A000203 (A077168 n).toNat) 64 : ℚ)⌉
+  ⌈((∑ d ∈ Nat.divisors (f1 n), d ^ 2 : ℕ) : ℚ) / (A000203 (A077168 n).toNat : ℚ)⌉
 
 end
 
-end A185075.P13804656004653488216
+end A185075.P17745290522261797907
 
 /-! ## A185075.P3724785131822749992
 

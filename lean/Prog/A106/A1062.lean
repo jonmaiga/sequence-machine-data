@@ -332,23 +332,23 @@ end
 
 end A106209.P17205291730908545054
 
-/-! ## A106209.P4924945254448662193
+/-! ## A106209.P10776522949369058441
 
-`A321695(A302750(2*(n+1)))+∑[n%11]`
+`A321695(A302750(2*(n+1)))+∑[n]`
 -/
 
-namespace A106209.P4924945254448662193
+namespace A106209.P10776522949369058441
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n % 11
+  n
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A321695 (A302750 (2 * (n + 1))).toNat + ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ)
 
 end
 
-end A106209.P4924945254448662193
+end A106209.P10776522949369058441
 
 /-!
 # A106210: Triangular matrix T, read by rows, that satisfies: [T^-1](n,k) = -k^2*T(n-2,k) when (n-2)>=k>=0, with T(n,n) = 1 and T(n+1,n) = (2*n+1) for n>=0.
@@ -3024,21 +3024,6 @@ end A106237.P11577112648366864191
 
 The programs for A106239, there is no canonical definition to state claims against.
 -/
-
-/-! ## A106239.P6271394483821807009
-
-`A057500(A010766(n+1)%A331684(n+5))`
--/
-
-namespace A106239.P6271394483821807009
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A057500 (Int.tmod (A010766 (n + 1)) (A331684 (n + 5))).toNat
-
-end
-
-end A106239.P6271394483821807009
 
 /-! ## A106239.P8585109078286808737
 

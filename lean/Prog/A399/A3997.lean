@@ -2781,21 +2781,6 @@ end
 
 end A399740.P10956899339278749042
 
-/-! ## A399740.P12318614347814715163
-
-`(A399732(n+1)*A399734(n+1)/A363289(n+1))%A191912(n+1)`
--/
-
-namespace A399740.P12318614347814715163
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway ((A399732 (n + 1) * A399734 (n + 1) : ℚ) / (A363289 (n + 1) : ℚ))) (A191912 (n + 1))
-
-end
-
-end A399740.P12318614347814715163
-
 /-! ## A399740.P17136241820620328756
 
 `A399733(∑[4*n+1])/A399733(2*n+1)`
@@ -2813,21 +2798,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A399740.P17136241820620328756
-
-/-! ## A399740.P4707200536828331268
-
-`A399733(n+1)%A033548(A094442(n))`
--/
-
-namespace A399740.P4707200536828331268
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A399733 (n + 1)) (A033548 (A094442 n).toNat)
-
-end
-
-end A399740.P4707200536828331268
 
 /-! ## A399740.P7667998988787178554
 

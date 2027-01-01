@@ -242,21 +242,6 @@ end A286601
 The programs for A286602, there is no canonical definition to state claims against.
 -/
 
-/-! ## A286602.P5969827311180653451
-
-`A233279(A286600(n)%A237592(n+1))`
--/
-
-namespace A286602.P5969827311180653451
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A233279 (Int.tmod (A286600 n) (A237592 (n + 1))).toNat
-
-end
-
-end A286602.P5969827311180653451
-
 /-! ## A286602.P9359115404760932146
 
 `A007318(n)+A001221(A183325(n+1))`
@@ -544,21 +529,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A286605.P10983684005685973652
-
-/-! ## A286605.P11504295037144831189
-
-`A257472(A320111(2*(n+1))%A257475(n+1))`
--/
-
-namespace A286605.P11504295037144831189
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A257472 (Int.tmod (A320111 (2 * (n + 1))) (A257475 (n + 1))).toNat
-
-end
-
-end A286605.P11504295037144831189
 
 /-! ## A286605.P2751599695234834522
 
@@ -2283,42 +2253,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A286616.P16389810667215524408
-
-/-!
-# A286617: Restricted growth sequence of A278217 (prime-signature of A075159(1+n)).
-
-The programs for A286617, there is no canonical definition to state claims against.
--/
-
-/-! ## A286617.P2425993569356113121
-
-`A101296(A278217(n)%A055036(n+1))`
--/
-
-namespace A286617.P2425993569356113121
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A101296 (Int.tmod (A278217 n) (A055036 (n + 1))).toNat
-
-end
-
-end A286617.P2425993569356113121
-
-/-! ## A286617.P4492076270999999121
-
-`A101296(A278217(n))%A358018(n+1)`
--/
-
-namespace A286617.P4492076270999999121
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A101296 (A278217 n).toNat) (A358018 (n + 1))
-
-end
-
-end A286617.P4492076270999999121
 
 /-!
 # A286618: Binary representation of the diagonal from the corner to the origin of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 662", based on the 5-celled von Neumann neighborhood.
@@ -4783,21 +4717,6 @@ end A286640.P11116248039602711379
 The programs for A286641, there is no canonical definition to state claims against.
 -/
 
-/-! ## A286641.P3163101178758909483
-
-`A288360(n)%A117881(n)`
--/
-
-namespace A286641.P3163101178758909483
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A288360 n) (A117881 n)
-
-end
-
-end A286641.P3163101178758909483
-
 /-! ## A286641.P17318908401352071243
 
 `and(A288360(n), A383046(n+3))`
@@ -4864,21 +4783,6 @@ end A286641.P9592635880943996432
 The programs for A286642, there is no canonical definition to state claims against.
 -/
 
-/-! ## A286642.P13502586973901866870
-
-`A290860(n)%C(A291776(n+2), n+2)`
--/
-
-namespace A286642.P13502586973901866870
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A290860 n) (Nat.choose (A291776 (n + 2)).toNat (n + 2) : ℤ)
-
-end
-
-end A286642.P13502586973901866870
-
 /-! ## A286642.P16618872546210924215
 
 `or(A290825(A290830(n)), A290860(n))`
@@ -4929,21 +4833,6 @@ end A286642.P13300231720756505620
 
 The programs for A286644, there is no canonical definition to state claims against.
 -/
-
-/-! ## A286644.P13818366648848999068
-
-`A290862(n)%A093046(n+1)`
--/
-
-namespace A286644.P13818366648848999068
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A290862 n) (A093046 (n + 1))
-
-end
-
-end A286644.P13818366648848999068
 
 /-! ## A286644.P182724501826967460
 
@@ -5219,42 +5108,6 @@ end
 
 end A286652.P12605729341274760322
 
-/-! ## A286652.P5072243528021235224
-
-`record[A066990(A334901(n+1)%A305885(n+1))]`
--/
-
-namespace A286652.P5072243528021235224
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A066990 (Int.tmod (A334901 (n + 1)) (A305885 (n + 1))).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A286652.P5072243528021235224
-
-/-! ## A286652.P2885141066232187841
-
-`record[A066990(A334898(n+1)%A305885(n+1))]`
--/
-
-namespace A286652.P2885141066232187841
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A066990 (Int.tmod (A334898 (n + 1)) (A305885 (n + 1))).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A286652.P2885141066232187841
-
 /-!
 # A286653: Square array A(n,k), n>=0, k>=1, read by antidiagonals, where column k is the expansion of Product_{j>=1} (1 - x^(k*j))/(1 - x^j).
 
@@ -5522,32 +5375,6 @@ namespace A286655
 /-- `dr(Δ[ceil((n+1)/sqrt(8))])` -/
 def P13610234481706233794.Spec : Prop :=
   ∀ n, (P13610234481706233794.a n : ℤ) = A286655 (n + 1)
-
-end A286655
-
-/-! ## A286655.P1873462604799261842
-
-`Δ[ceil((n+1)/sqrt(8))]%2`
--/
-
-namespace A286655.P1873462604799261842
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈(n + 1 : ℝ) / Real.sqrt (8 : ℝ)⌉
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f1 (n + 1) - f1 n) 2
-
-end
-
-end A286655.P1873462604799261842
-
-namespace A286655
-
-/-- `Δ[ceil((n+1)/sqrt(8))]%2` -/
-def P1873462604799261842.Spec : Prop :=
-  ∀ n, P1873462604799261842.a n = A286655 (n + 1)
 
 end A286655
 
@@ -7220,35 +7047,6 @@ namespace A286667
 /-- `ceil(sqrt(∑[or(1, n)+1]+1))+n` -/
 def P4612765238254563841.Spec : Prop :=
   ∀ n, P4612765238254563841.a n = A286667 (n + 1)
-
-end A286667
-
-/-! ## A286667.P10493670878560928921
-
-`∑[Δ[floor((n+1)/sqrt(2))]%2+1]`
--/
-
-namespace A286667.P10493670878560928921
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n + 1 : ℝ) / Real.sqrt (2 : ℝ)⌋
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) 2 + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A286667.P10493670878560928921
-
-namespace A286667
-
-/-- `∑[Δ[floor((n+1)/sqrt(2))]%2+1]` -/
-def P10493670878560928921.Spec : Prop :=
-  ∀ n, P10493670878560928921.a n = A286667 (n + 1)
 
 end A286667
 

@@ -112,42 +112,6 @@ set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
 
 /-!
-# A352200: a(0)=0, a(1)=1; thereafter, a(n) is the smallest number m not yet in the sequence such that the binary expansions of m and a(n-1) have a 1 in the same position, but the positions of the 1's in the binary expansions of m and a(n-2) are disjoint, except that the second condition is ignored if it would imply that no choice for m were possible.
-
-The programs for A352200, there is no canonical definition to state claims against.
--/
-
-/-! ## A352200.P17976079891509459667
-
-`A248663(A100113(n+1)%A133788(n+1))`
--/
-
-namespace A352200.P17976079891509459667
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A248663 (Int.tmod (A100113 (n + 1)) (A133788 (n + 1))).toNat
-
-end
-
-end A352200.P17976079891509459667
-
-/-! ## A352200.P1249638382997642661
-
-`A248663(A100113(n+1))%A194265(3*n+5)`
--/
-
-namespace A352200.P1249638382997642661
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A248663 (A100113 (n + 1)).toNat) (A194265 (3 * n + 5))
-
-end
-
-end A352200.P1249638382997642661
-
-/-!
 # A352201: a(n) = binary weight of A338833(n).
 
 The programs for A352201, there is no canonical definition to state claims against.
@@ -1357,21 +1321,6 @@ end A352217.P10111613864508067542
 The programs for A352218, there is no canonical definition to state claims against.
 -/
 
-/-! ## A352218.P11388770547932352776
-
-`A074206(A389352(2*n+1)%A219578(3*n+1))`
--/
-
-namespace A352218.P11388770547932352776
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A074206 (Int.tmod (A389352 (2 * n + 1)) (A219578 (3 * n + 1))).toNat
-
-end
-
-end A352218.P11388770547932352776
-
 /-! ## A352218.P9012094942971091423
 
 `A004218(A249248(2*n+1)+n)`
@@ -1910,6 +1859,35 @@ The programs for A352228, the canonical program `A352228.P3369549821197344394` i
 The definition of A352228 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A352228.P10448297800152038011
+
+`∑[a(∑[n%2])]` with `a(0)=0, a(1)=0, a(2)=1, a(3)=0`
+-/
+
+namespace A352228.P10448297800152038011
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n % 2
+
+def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 0, 1, 0] fun n f1 =>
+  f1 (∑ j ∈ Finset.range (n + 1), f2 j)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A352228.P10448297800152038011
+
+namespace A352228
+
+/-- `∑[a(∑[n%2])]` -/
+def P10448297800152038011.Spec : Prop :=
+  ∀ n, (P10448297800152038011.a n : ℤ) = A352228 (n + 1)
+
+end A352228
+
 /-! ## A352228.P3369549821197344394
 
 `∑[a(ceil(n/2))²]` with `a(0)=0, a(1)=0, a(2)=1, a(3)=0`
@@ -2010,35 +1988,6 @@ namespace A352228
 /-- `∑[a(ceil(n/2))^5]` -/
 def P17039318374929198211.Spec : Prop :=
   ∀ n, (P17039318374929198211.a n : ℤ) = A352228 (n + 1)
-
-end A352228
-
-/-! ## A352228.P3454610530953988988
-
-`∑[a(∑[n%2])%2]` with `a(0)=0, a(1)=0, a(2)=1, a(3)=0`
--/
-
-namespace A352228.P3454610530953988988
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n % 2
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 0, 1, 0] fun n f1 =>
-  f1 (∑ j ∈ Finset.range (n + 1), f2 j) % 2
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A352228.P3454610530953988988
-
-namespace A352228
-
-/-- `∑[a(∑[n%2])%2]` -/
-def P3454610530953988988.Spec : Prop :=
-  ∀ n, (P3454610530953988988.a n : ℤ) = A352228 (n + 1)
 
 end A352228
 
@@ -3100,26 +3049,6 @@ end
 
 end A352241.P398197283812046263
 
-/-! ## A352241.P4573568556628442466
-
-`∑[floor(a(n-5))]%A340113(n+1)` with `a(0)=1, a(1)=0, a(2)=0, a(3)=1, a(4)=1, a(5)=1, a(6)=1`
-
-`floor` is left out, it is the identity on integers.
--/
-
-namespace A352241.P4573568556628442466
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [1, 0, 0, 1, 1, 1, 1] fun n f1 =>
-  f1 (n - 5)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ) (A340113 (n + 1))
-
-end
-
-end A352241.P4573568556628442466
-
 /-! ## A352241.P15674056680348410026
 
 `A057354(2*n+3)-A157928(A054556(n+1))`
@@ -3611,39 +3540,6 @@ end A352258.P15421204270210717549
 The programs for A352259, there is no canonical definition to state claims against.
 -/
 
-/-! ## A352259.P12976668671815139491
-
-`A352286(n)%p?[3*n²+10]`
--/
-
-namespace A352259.P12976668671815139491
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  3 * n ^ 2 + 10
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A352286 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).Prime) n) : ℤ)
-
-end
-
-end A352259.P12976668671815139491
-
-/-! ## A352259.P1946594068284105537
-
-`A352286(n)%A201073(n+1)`
--/
-
-namespace A352259.P1946594068284105537
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A352286 n) (A201073 (n + 1))
-
-end
-
-end A352259.P1946594068284105537
-
 /-! ## A352259.P13320605192971374482
 
 `A352286(n)+A000007(A008170(n))`
@@ -3673,21 +3569,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A352259.P5850118538105037881
-
-/-! ## A352259.P2944084432439675691
-
-`A352286(n)%A000040(A256139(n))`
--/
-
-namespace A352259.P2944084432439675691
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A352286 n) (A000040 (A256139 n).toNat)
-
-end
-
-end A352259.P2944084432439675691
 
 /-! ## A352259.P17507213580613883699
 
@@ -4502,21 +4383,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A352269.P10513523584211578249
-
-/-! ## A352269.P16276663226744008457
-
-`A378154(A214878(n)%A324697(3*n+5))`
--/
-
-namespace A352269.P16276663226744008457
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A378154 (Int.tmod (A214878 n) (A324697 (3 * n + 5))).toNat
-
-end
-
-end A352269.P16276663226744008457
 
 /-!
 # A352270: Expansion of e.g.f. 1/(2 - exp(x) + log(1 - x)).

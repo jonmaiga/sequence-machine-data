@@ -17446,33 +17446,6 @@ def P3127407177523818155.Spec : Prop :=
 
 end A000184
 
-/-! ## A000184.P13674796509115806374
-
-`A029887(n)+A029887(n%(n+1))`
--/
-
-namespace A000184.P13674796509115806374
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A029887 n + A029887 (n % (n + 1))
-
-end
-
-end A000184.P13674796509115806374
-
-namespace A000184
-
-/-- `A029887(n)+A029887(n%(n+1))` -/
-def P13674796509115806374.Spec : Prop :=
-  ∀ n, P13674796509115806374.a n = A000184 (n + 2)
-
-/-- Found by the tactic `unfold_norm_num`. -/
-theorem P13674796509115806374.correct : P13674796509115806374.Spec := by
-  sequence_tactic Tactics.unfold_norm_num [A000184] [A000184.P13674796509115806374.a, A000184.P18437926326760812806.a] []
-
-end A000184
-
 /-! ## A000184.P4711549080626218315
 
 `A002802(n+1)+A014916(n+1)-A014916(n+2)`
@@ -19798,29 +19771,6 @@ namespace A000194
 /-- `fp[(1/2+n)²]` -/
 def P4175694050710409934.Spec : Prop :=
   ∀ n, (P4175694050710409934.a n : ℤ) = A000194 n
-
-end A000194
-
-/-! ## A000194.P15906393717367284062
-
-`round(sqrt(n))%(n+1)`
--/
-
-namespace A000194.P15906393717367284062
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway (Real.sqrt (n : ℝ))) (n + 1 : ℤ)
-
-end
-
-end A000194.P15906393717367284062
-
-namespace A000194
-
-/-- `round(sqrt(n))%(n+1)` -/
-def P15906393717367284062.Spec : Prop :=
-  ∀ n, P15906393717367284062.a n = A000194 n
 
 end A000194
 

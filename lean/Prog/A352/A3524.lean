@@ -61,7 +61,6 @@ import Seq.B003.C004
 import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C001
-import Seq.B004.C002
 import Seq.B004.C003
 import Seq.B005.C000
 import Seq.B005.C001
@@ -97,7 +96,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.Generated.unfold_grind_references
 import Tactics.generating_function
@@ -3801,21 +3799,6 @@ end
 
 end A352460.P18431968056595557143
 
-/-! ## A352460.P3630278679547544128
-
-`A089047(A205558(n+1)%A080201(n+1))`
--/
-
-namespace A352460.P3630278679547544128
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A089047 (Int.tmod (A205558 (n + 1)) (A080201 (n + 1))).toNat
-
-end
-
-end A352460.P3630278679547544128
-
 /-!
 # A352461: Numbers k whose decimal expansion starts with the sum of digits of k.
 
@@ -4009,24 +3992,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A352462.P6592287061175167252
-
-/-! ## A352462.P7840440381392397908
-
-`∑[A131361(A246660(3*n+4)%A006203(n+1))]`
--/
-
-namespace A352462.P7840440381392397908
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A131361 (Int.tmod (A246660 (3 * n + 4)) (A006203 (n + 1))).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A352462.P7840440381392397908
 
 /-!
 # A352463: Numbers k with the property that the product of the digits of k starts k.

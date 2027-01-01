@@ -30,7 +30,6 @@ import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C035
-import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C042
@@ -2475,21 +2474,6 @@ end A312030.P14499763959436888049
 The programs for A312031, there is no canonical definition to state claims against.
 -/
 
-/-! ## A312031.P3898122288825716618
-
-`A330066(A008576(n)%A330076(n+1))`
--/
-
-namespace A312031.P3898122288825716618
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A330066 (Int.tmod (A008576 n) (A330076 (n + 1))).toNat
-
-end
-
-end A312031.P3898122288825716618
-
 /-! ## A312031.P8526373335944440997
 
 `A301298(n)-A076885(n)%A333249(n+1)`
@@ -2519,21 +2503,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A312031.P287896004867955662
-
-/-! ## A312031.P14868015689960722082
-
-`A313099(n)-A002264(n+1)%A189049(2*n+3)`
--/
-
-namespace A312031.P14868015689960722082
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A313099 n - Int.tmod (A002264 (n + 1)) (A189049 (2 * n + 3))
-
-end
-
-end A312031.P14868015689960722082
 
 /-! ## A312031.P8549993808660234636
 

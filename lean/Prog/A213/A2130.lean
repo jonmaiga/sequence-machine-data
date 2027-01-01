@@ -104,7 +104,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.floor_residues
@@ -754,21 +753,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [26] fun n a =>
 end
 
 end A213012.P17319063458193356543
-
-/-! ## A213012.P6394727473559304512
-
-`A055944(a(A023443(n)))%A058042(n)` with `a(0)=26`
--/
-
-namespace A213012.P6394727473559304512
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [26] fun n a =>
-  Int.tmod (A055944 (a (A023443 n).toNat).toNat) (A058042 n)
-
-end
-
-end A213012.P6394727473559304512
 
 /-!
 # A213013: (2^3^4^5^...^n) mod n.
@@ -10679,21 +10663,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A213081.P4641945882634687839
-
-/-! ## A213081.P10915848898574836166
-
-`A119387(A282528(n+1)%A367222(3*n+4))`
--/
-
-namespace A213081.P10915848898574836166
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A119387 (Int.tmod (A282528 (n + 1)) (A367222 (3 * n + 4))).toNat
-
-end
-
-end A213081.P10915848898574836166
 
 /-!
 # A213082: Values of n for which the number of roots of the function sin(x)/x - 1/n increases.

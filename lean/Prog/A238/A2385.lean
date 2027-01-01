@@ -6966,21 +6966,6 @@ end
 
 end A238556.P7452034260930132435
 
-/-! ## A238556.P3131166361470494357
-
-`A005349(A238583(n+4)%A321805(3*n+2))`
--/
-
-namespace A238556.P3131166361470494357
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005349 (Int.tmod (A238583 (n + 4)) (A321805 (3 * n + 2))).toNat
-
-end
-
-end A238556.P3131166361470494357
-
 /-!
 # A238560: Number of partitions of 3^n into parts that are at most n.
 

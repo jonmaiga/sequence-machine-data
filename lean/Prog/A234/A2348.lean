@@ -74,7 +74,6 @@ import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
-import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
@@ -3568,35 +3567,6 @@ def P868556346788714259.Spec : Prop :=
 theorem P868556346788714259.correct : P868556346788714259.Spec := by
   intro n
   simp only [A234861, Nat.add_sub_cancel]
-
-end A234861
-
-/-! ## A234861.P1871401949781518028
-
-`∑{p}[(n+1)^3-1, #]%Δ[C(n²+1, 2)]`
--/
-
-namespace A234861.P1871401949781518028
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((n + 1) ^ 3 : ℤ) - 1
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.choose (n ^ 2 + 1) 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ((∑ p ∈ Nat.primeFactors (f1 n).natAbs, p : ℕ) : ℤ) ((f2 (n + 1) : ℤ) - (f2 n : ℤ))
-
-end
-
-end A234861.P1871401949781518028
-
-namespace A234861
-
-/-- `∑{p}[(n+1)^3-1, #]%Δ[C(n²+1, 2)]` -/
-def P1871401949781518028.Spec : Prop :=
-  ∀ n, P1871401949781518028.a n = A234861 (n + 1)
 
 end A234861
 

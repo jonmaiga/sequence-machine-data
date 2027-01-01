@@ -41,7 +41,6 @@ import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
-import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
@@ -87,7 +86,6 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
-import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
@@ -101,7 +99,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Tactics.Generated.keepers_merged_references
 import Tactics.generating_function
@@ -2573,21 +2570,6 @@ end
 
 end A297036.P14448726624871199903
 
-/-! ## A297036.P5948294344566187849
-
-`A057367(A000523(n+1)%A029494(n+1))`
--/
-
-namespace A297036.P5948294344566187849
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A057367 (Int.tmod (A000523 (n + 1)) (A029494 (n + 1))).toNat
-
-end
-
-end A297036.P5948294344566187849
-
 /-! ## A297036.P2575833964019267907
 
 `A001221(∏[Δ[A007094(n)]])`
@@ -2626,21 +2608,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A297036.P14425964818850723775
-
-/-! ## A297036.P2728544527229056135
-
-`A308884(A113473(n+1)%A045506(n))`
--/
-
-namespace A297036.P2728544527229056135
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A308884 (Int.tmod (A113473 (n + 1)) (A045506 n)).toNat
-
-end
-
-end A297036.P2728544527229056135
 
 /-!
 # A297037: Number of pieces in the list d(m), d(m-1), ..., d(0) of base-9 digits of n; see Comments.

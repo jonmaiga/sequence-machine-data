@@ -16,7 +16,6 @@ import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
-import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
@@ -102,6 +101,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.floor_residues_references
@@ -3777,21 +3777,6 @@ end
 
 end A272926.P2588598528138323717
 
-/-! ## A272926.P3544494339206053644
-
-`A272924(n%A272924(n))+a(n-1)` with `a(0)=1`
--/
-
-namespace A272926.P3544494339206053644
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A272924 (Int.tmod (n : ℤ) (A272924 n)).toNat + a (n - 1)
-
-end
-
-end A272926.P3544494339206053644
-
 /-! ## A272926.P15104081494779763913
 
 `a(n-1)+A000045(ceil(n/(n+1)))*A272924(n)` with `a(0)=1`
@@ -6154,21 +6139,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A272945.P12749819532577202616
-
-/-! ## A272945.P16015686652214814267
-
-`a(n-1)+A272943(n)%A185469(n+1)` with `a(0)=1`
--/
-
-namespace A272945.P16015686652214814267
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A272943 n) (A185469 (n + 1))
-
-end
-
-end A272945.P16015686652214814267
 
 /-! ## A272945.P16383624523470746301
 

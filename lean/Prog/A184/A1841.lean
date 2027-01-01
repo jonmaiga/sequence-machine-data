@@ -3266,36 +3266,6 @@ def P2642352857777893529.Spec : Prop :=
 
 end A184117
 
-/-! ## A184117.P14555669525612878192
-
-`comp[floor(2*sqrt(∑[n%(n+1)]))+2*n]`
--/
-
-namespace A184117.P14555669525612878192
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n % (n + 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊2 * Real.sqrt ((∑ j ∈ Finset.range (n + 1), f2 j : ℕ) : ℝ)⌋ + (2 * n : ℤ)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n
-
-end
-
-end A184117.P14555669525612878192
-
-namespace A184117
-
-/-- `comp[floor(2*sqrt(∑[n%(n+1)]))+2*n]` -/
-def P14555669525612878192.Spec : Prop :=
-  ∀ n, (P14555669525612878192.a n : ℤ) = A184117 (n + 1)
-
-end A184117
-
 /-! ## A184117.P1547249911047843206
 
 `comp[eq[0, val(∪[2*(n+1)², (n+1)²], 2)]]`
@@ -6242,21 +6212,6 @@ end A184163
 
 The programs for A184164, there is no canonical definition to state claims against.
 -/
-
-/-! ## A184164.P4843668724502976441
-
-`A344406(A348553(n)%A335676(n+4))`
--/
-
-namespace A184164.P4843668724502976441
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A344406 (Int.tmod (A348553 n) (A335676 (n + 4))).toNat
-
-end
-
-end A184164.P4843668724502976441
 
 /-! ## A184164.P17245306791645699698
 

@@ -339,6 +339,21 @@ end
 
 end A074201.P358755823514452192
 
+/-! ## A074201.P4834859288953995150
+
+`(A034888(5*n+2)+A000040(n+1))%2`
+-/
+
+namespace A074201.P4834859288953995150
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A034888 (5 * n + 2) + A000040 (n + 1)) 2
+
+end
+
+end A074201.P4834859288953995150
+
 /-! ## A074201.P15582260681119145242
 
 `and(1, A292665(3*n+2)+Δ[A000040(n+1)])`
@@ -356,21 +371,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A074201.P15582260681119145242
-
-/-! ## A074201.P16954604330892460417
-
-`(A034888(5*n+2)+A000040(n+1)%2)%2`
--/
-
-namespace A074201.P16954604330892460417
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A034888 (5 * n + 2) + Int.tmod (A000040 (n + 1)) 2) 2
-
-end
-
-end A074201.P16954604330892460417
 
 /-!
 # A074202: Numbers k such that the number of 1's in the binary expansion of k divides 2^k-1.
@@ -13127,39 +13127,6 @@ theorem P14114170349531926327.correct : P14114170349531926327.Spec := by
 
 end A074279
 
-/-! ## A074279.P1831984000667478989
-
-`∑[char[∑[n^2]]]%41`
--/
-
-namespace A074279.P1831984000667478989
-noncomputable section
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n ^ 2
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f3 j
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  if ∃ j, f2 j = n then 1 else 0
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∑ j ∈ Finset.range (n + 1), f1 j) % 41
-
-end
-
-end A074279.P1831984000667478989
-
-namespace A074279
-
-/-- `∑[char[∑[n^2]]]%41` -/
-def P1831984000667478989.Spec : Prop :=
-  ∀ n, (P1831984000667478989.a n : ℤ) = A074279 (n + 1)
-
-end A074279
-
 /-! ## A074279.P7534856674484848486
 
 `fp[C(2*n, 3)/4]-1`
@@ -13379,42 +13346,6 @@ namespace A074279
 /-- `∑[char[∑[lcm(n, n+1)+n+1]]]+1` -/
 def P4619732844239650454.Spec : Prop :=
   ∀ n, (P4619732844239650454.a n : ℤ) = A074279 (n + 1)
-
-end A074279
-
-/-! ## A074279.P10264482990284295519
-
-`∑[char[∑[∑[2*n+1]]]]%(n+1)+1`
--/
-
-namespace A074279.P10264482990284295519
-noncomputable section
-
-def f4 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 * n + 1
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f4 j
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f3 j
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  if ∃ j, f2 j = n then 1 else 0
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∑ j ∈ Finset.range (n + 1), f1 j) % (n + 1) + 1
-
-end
-
-end A074279.P10264482990284295519
-
-namespace A074279
-
-/-- `∑[char[∑[∑[2*n+1]]]]%(n+1)+1` -/
-def P10264482990284295519.Spec : Prop :=
-  ∀ n, (P10264482990284295519.a n : ℤ) = A074279 (n + 1)
 
 end A074279
 
@@ -18420,21 +18351,6 @@ end A074295
 
 The programs for A074298, there is no canonical definition to state claims against.
 -/
-
-/-! ## A074298.P6021825747513133175
-
-`A130784(A156242(n+1)%A258250(2*(n+1)))`
--/
-
-namespace A074298.P6021825747513133175
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A130784 (Int.tmod (A156242 (n + 1)) (A258250 (2 * (n + 1)))).toNat
-
-end
-
-end A074298.P6021825747513133175
 
 /-! ## A074298.P10073854227459008161
 

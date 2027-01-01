@@ -2194,21 +2194,6 @@ end
 
 end A010360.P14218246773593543058
 
-/-! ## A010360.P12018058915930139996
-
-`A210436(A259862(n+1)%A348764(n+1))`
--/
-
-namespace A010360.P12018058915930139996
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A210436 (Int.tmod (A259862 (n + 1)) (A348764 (n + 1))).toNat
-
-end
-
-end A010360.P12018058915930139996
-
 /-!
 # A010361: Number of Class A multi-edge stars with n edges and 2 odd unlabeled roots.
 
@@ -3317,20 +3302,20 @@ end A010371
 The programs for A010372, there is no canonical definition to state claims against.
 -/
 
-/-! ## A010372.P5173608424622577532
+/-! ## A010372.P9287509521421507771
 
-`A122197(A109912(n))-round(sin(n%10/ϕ))`
+`A122197(A109912(n))-round(sin(n/ϕ))`
 -/
 
-namespace A010372.P5173608424622577532
+namespace A010372.P9287509521421507771
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A122197 (A109912 n).toNat - SequenceMachineLib.roundAway (Real.sin (((n % 10 : ℕ) : ℝ) / Real.goldenRatio))
+  A122197 (A109912 n).toNat - SequenceMachineLib.roundAway (Real.sin ((n : ℝ) / Real.goldenRatio))
 
 end
 
-end A010372.P5173608424622577532
+end A010372.P9287509521421507771
 
 /-!
 # A010373: Number of unrooted quartic trees with 2n (unlabeled) nodes and possessing a bicentroid; number of 2n-carbon alkanes C(2n)H(4n+2) with a bicentroid, ignoring stereoisomers.

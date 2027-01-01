@@ -772,28 +772,26 @@ def P8301628844978510025.Spec : Prop :=
 
 end A130103
 
-/-! ## A130103.P1356588792204862084
+/-! ## A130103.P15166465992545070466
 
-`floor(a(n-1)-1+a(n-1)+n)` with `a(0)=0, a(1)=1, a(2)=1`
-
-`floor` is left out, it is the identity on integers.
+`a(n-1)+a(n-1)-1+n` with `a(0)=0, a(1)=1, a(2)=1`
 -/
 
-namespace A130103.P1356588792204862084
+namespace A130103.P15166465992545070466
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.rec [0, 1, 1] fun n a =>
-  a (n - 1) - 1 + (a (n - 1) + (n : ℤ))
+  a (n - 1) + (a (n - 1) - 1) + (n : ℤ)
 
 end
 
-end A130103.P1356588792204862084
+end A130103.P15166465992545070466
 
 namespace A130103
 
-/-- `floor(a(n-1)-1+a(n-1)+n)` -/
-def P1356588792204862084.Spec : Prop :=
-  ∀ n, P1356588792204862084.a n = A130103 n
+/-- `a(n-1)+a(n-1)-1+n` -/
+def P15166465992545070466.Spec : Prop :=
+  ∀ n, P15166465992545070466.a n = A130103 n
 
 end A130103
 
@@ -819,29 +817,6 @@ namespace A130103
 /-- `floor(n-(1-a(n-1)-a(n-1)))` -/
 def P6625293578350617527.Spec : Prop :=
   ∀ n, P6625293578350617527.a n = A130103 n
-
-end A130103
-
-/-! ## A130103.P3558005837999211467
-
-`a(n-1)+(a(n-1)-1)%a(n-1)+n` with `a(0)=0, a(1)=1, a(2)=1`
--/
-
-namespace A130103.P3558005837999211467
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0, 1, 1] fun n a =>
-  a (n - 1) + Int.tmod (a (n - 1) - 1) (a (n - 1)) + (n : ℤ)
-
-end
-
-end A130103.P3558005837999211467
-
-namespace A130103
-
-/-- `a(n-1)+(a(n-1)-1)%a(n-1)+n` -/
-def P3558005837999211467.Spec : Prop :=
-  ∀ n, P3558005837999211467.a n = A130103 n
 
 end A130103
 
@@ -7218,21 +7193,6 @@ end
 
 end A130148.P2027852496138123828
 
-/-! ## A130148.P5087551096650630160
-
-`A003056(floor((n+1)*sqrt(ϕ))%A038123(n+1))`
--/
-
-namespace A130148.P5087551096650630160
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003056 (Int.tmod ⌊(n + 1 : ℝ) * Real.sqrt Real.goldenRatio⌋ (A038123 (n + 1))).toNat
-
-end
-
-end A130148.P5087551096650630160
-
 /-! ## A130148.P14019720267394813836
 
 `A130255(A349060(n))`
@@ -9247,21 +9207,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A130176.P5210862794732901262
-
-/-! ## A130176.P13631583587036391285
-
-`A156541(2+n%A144378(3*n+4))`
--/
-
-namespace A130176.P13631583587036391285
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A156541 (2 + Int.tmod (n : ℤ) (A144378 (3 * n + 4))).toNat
-
-end
-
-end A130176.P13631583587036391285
 
 /-!
 # A130178: Triangular numbers which are the average of two consecutive primes.
@@ -11486,52 +11431,6 @@ namespace A130199
 /-- `A130200(A028310(n+1))+A130200(n+1)` -/
 def P10537038913810586716.Spec : Prop :=
   ∀ n, P10537038913810586716.a n = A130199 (n + 1)
-
-end A130199
-
-/-! ## A130199.P1211685252837361489
-
-`A130200(n+1)+A130200((n+1)%A000028(n+1))`
--/
-
-namespace A130199.P1211685252837361489
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A130200 (n + 1) + A130200 (Int.tmod (n + 1 : ℤ) (A000028 (n + 1))).toNat
-
-end
-
-end A130199.P1211685252837361489
-
-namespace A130199
-
-/-- `A130200(n+1)+A130200((n+1)%A000028(n+1))` -/
-def P1211685252837361489.Spec : Prop :=
-  ∀ n, P1211685252837361489.a n = A130199 (n + 1)
-
-end A130199
-
-/-! ## A130199.P5959466020377133546
-
-`A130200(n+1)+A130200(n+1)%A006010(n+1)`
--/
-
-namespace A130199.P5959466020377133546
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A130200 (n + 1) + Int.tmod (A130200 (n + 1)) (A006010 (n + 1))
-
-end
-
-end A130199.P5959466020377133546
-
-namespace A130199
-
-/-- `A130200(n+1)+A130200(n+1)%A006010(n+1)` -/
-def P5959466020377133546.Spec : Prop :=
-  ∀ n, P5959466020377133546.a n = A130199 (n + 1)
 
 end A130199
 

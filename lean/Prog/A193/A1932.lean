@@ -4094,29 +4094,6 @@ def P12696401051476855606.Spec : Prop :=
 
 end A193232
 
-/-! ## A193232.P8727356805664615418
-
-`xor(a(n-1), A000217(n))%A023855(n+1)` with `a(0)=0`
--/
-
-namespace A193232.P8727356805664615418
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
-  Int.tmod (Int.xor (a (n - 1)) (A000217 n)) (A023855 (n + 1))
-
-end
-
-end A193232.P8727356805664615418
-
-namespace A193232
-
-/-- `xor(a(n-1), A000217(n))%A023855(n+1)` -/
-def P8727356805664615418.Spec : Prop :=
-  ∀ n, P8727356805664615418.a n = A193232 n
-
-end A193232
-
 /-! ## A193232.P2314106269328320452
 
 `A000027(xor(a(n-1), A000217(n)))` with `a(0)=0`

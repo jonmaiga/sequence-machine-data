@@ -9424,32 +9424,6 @@ theorem P10371708228444877773.correct : P10371708228444877773.Spec := by
 
 end A080956
 
-/-! ## A080956.P11619282708516976078
-
-`-(∑[n-1]%((n+2)^10))`
--/
-
-namespace A080956.P11619282708516976078
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n : ℤ) - 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  -Int.tmod (∑ j ∈ Finset.range (n + 1), f1 j) ((n + 2) ^ 10 : ℤ)
-
-end
-
-end A080956.P11619282708516976078
-
-namespace A080956
-
-/-- `-(∑[n-1]%((n+2)^10))` -/
-def P11619282708516976078.Spec : Prop :=
-  ∀ n, P11619282708516976078.a n = A080956 n
-
-end A080956
-
 /-! ## A080956.P8371739661019777173
 
 `-((n-2)*record[abs((n-1)/2)])`

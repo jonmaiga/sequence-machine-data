@@ -29,7 +29,6 @@ import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C043
-import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C049
@@ -1309,27 +1308,6 @@ end
 end A382323.P11697865964665854960
 
 /-!
-# A382324: a(n) = least integer h >= 1 such that n is a sum of the form Sum_{k>=0} floor(h/m^k) for some integer m >= 2.
-
-The programs for A382324, there is no canonical definition to state claims against.
--/
-
-/-! ## A382324.P8805522154697920436
-
-`A240751(n+1)%A121877(n+1)/A240755(n+1)`
--/
-
-namespace A382324.P8805522154697920436
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Int.tmod (A240751 (n + 1)) (A121877 (n + 1)) : ℚ) / (A240755 (n + 1) : ℚ)
-
-end
-
-end A382324.P8805522154697920436
-
-/-!
 # A382325: Numbers with a record ratio of proper factorizations to nontrivial divisors.
 
 The programs for A382325, there is no canonical definition to state claims against.
@@ -1615,21 +1593,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A382328.P4101581450852258616
-
-/-! ## A382328.P13465105235593907194
-
-`A002093(A067659(2*(n+1))%A345670(2*n+1))`
--/
-
-namespace A382328.P13465105235593907194
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A002093 (Int.tmod (A067659 (2 * (n + 1))) (A345670 (2 * n + 1))).toNat
-
-end
-
-end A382328.P13465105235593907194
 
 /-!
 # A382329: Least positive integer that gives a square of an integer when multiplied by the n-th harmonic number.
@@ -3249,21 +3212,6 @@ end
 
 end A382371.P17494821967674401415
 
-/-! ## A382371.P5314084279559107872
-
-`A382401(1+n)%A000578(A089597(n))`
--/
-
-namespace A382371.P5314084279559107872
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A382401 (1 + n)) (A000578 (A089597 n).toNat)
-
-end
-
-end A382371.P5314084279559107872
-
 /-! ## A382371.P16506858675206848816
 
 `A382401(n+1)+A318518(A213078(n+1))`
@@ -3293,21 +3241,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A382371.P10145383763813160079
-
-/-! ## A382371.P18310308690649549468
-
-`A382401(n+1)%A006530(A299285(n+4))`
--/
-
-namespace A382371.P18310308690649549468
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A382401 (n + 1)) (A006530 (A299285 (n + 4)).toNat)
-
-end
-
-end A382371.P18310308690649549468
 
 /-! ## A382371.P7758259983912736104
 
@@ -3369,21 +3302,6 @@ end
 
 end A382371.P12032285208488372912
 
-/-! ## A382371.P4903169479053302987
-
-`A382401(n+1)%A000321(n)`
--/
-
-namespace A382371.P4903169479053302987
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A382401 (n + 1)) (A000321 n)
-
-end
-
-end A382371.P4903169479053302987
-
 /-! ## A382371.P7074906013250336748
 
 `A382401(n+1)+A000007(A254053(n+1))`
@@ -3398,21 +3316,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A382371.P7074906013250336748
-
-/-! ## A382371.P1288300108018174677
-
-`A382401(n+1)+A000007(((n+1)/10^val(n+1, 10))%A344729(n+1))`
--/
-
-namespace A382371.P1288300108018174677
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A382401 (n + 1) + A000007 (Int.tmod (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (10 ^ SequenceMachineLib.valuation (n + 1) 10 : ℚ))) (A344729 (n + 1))).toNat
-
-end
-
-end A382371.P1288300108018174677
 
 /-!
 # A382372: Expansion of 1/( 1 - Sum_{k>=0} x^(4^k) / (1 - x^(4^k)) ).

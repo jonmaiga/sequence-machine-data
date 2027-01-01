@@ -92,6 +92,7 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
+import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -6309,24 +6310,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A108070.P12303205121625636720
-
-/-! ## A108070.P15371141382789788945
-
-`A038145(n+1)+A323930(n+1)%p?[2^n-1]`
--/
-
-namespace A108070.P15371141382789788945
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (2 ^ n : ℤ) - 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A038145 (n + 1) + Int.tmod (A323930 (n + 1)) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
-
-end
-
-end A108070.P15371141382789788945
 
 /-!
 # A108071: Number of inner dual graphs of planar polyhexes with n hexagons.

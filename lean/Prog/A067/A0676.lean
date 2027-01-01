@@ -4866,21 +4866,6 @@ end
 
 end A067657.P5868634794072164813
 
-/-! ## A067657.P11631579998397395489
-
-`A175441(A056903(n+1)%A065100(n))`
--/
-
-namespace A067657.P11631579998397395489
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A175441 (Int.tmod (A056903 (n + 1)) (A065100 n)).toNat
-
-end
-
-end A067657.P11631579998397395489
-
 /-!
 # A067658: Odd integers k such that k = gcd(((k-1)/2)!+1, ((k-1)/2)^((k-1)/2)+1).
 
@@ -7409,21 +7394,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A067684.P9376260670095040738
-
-/-! ## A067684.P9176222934736195491
-
-`A067685(n+1)+A067685(n+1)%A067714(n)`
--/
-
-namespace A067684.P9176222934736195491
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A067685 (n + 1) + Int.tmod (A067685 (n + 1)) (A067714 n)
-
-end
-
-end A067684.P9176222934736195491
 
 /-!
 # A067685: Numbers n such that sigma(4n+1)=6n.

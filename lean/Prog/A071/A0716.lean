@@ -7580,21 +7580,6 @@ end
 
 end A071652.P12074643766576319342
 
-/-! ## A071652.P8318707206314367870
-
-`A071654(A071651(A071654(n)%A000302(n)))`
--/
-
-namespace A071652.P8318707206314367870
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A071654 (A071651 (Int.tmod (A071654 n) (A000302 n)).toNat).toNat
-
-end
-
-end A071652.P8318707206314367870
-
 /-!
 # A071653: Permutation of natural numbers induced by reranking plane binary trees given in the standard lexicographic order (A014486) with an "arithmetic global ranking algorithm", using the bivariate form of A001477 as the packing bijection N x N -> N.
 
@@ -7688,21 +7673,6 @@ end
 
 end A071654.P10605092949056812217
 
-/-! ## A071654.P3636060482826238173
-
-`A071652(A071653(A071652(n)%A000302(n)))`
--/
-
-namespace A071654.P3636060482826238173
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A071652 (A071653 (Int.tmod (A071652 n) (A000302 n)).toNat).toNat
-
-end
-
-end A071654.P3636060482826238173
-
 /-!
 # A071655: Permutation of natural numbers induced by the automorphism robr_car_cdr! acting on the parenthesizations encoded by A014486.
 
@@ -7795,21 +7765,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A071656.P11892330138100484116
-
-/-! ## A071656.P16616986055362257988
-
-`A089868(A057502(n)%A155489(n+1))`
--/
-
-namespace A071656.P16616986055362257988
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A089868 (Int.tmod (A057502 n) (A155489 (n + 1))).toNat
-
-end
-
-end A071656.P16616986055362257988
 
 /-!
 # A071657: Permutation of natural numbers induced by the automorphism car_robr_cdr! acting on the parenthesizations encoded by A014486.

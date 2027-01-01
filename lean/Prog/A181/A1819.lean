@@ -3447,29 +3447,6 @@ def P10704216571110056628.Spec : Prop :=
 
 end A181940
 
-/-! ## A181940.P15947932197962541284
-
-`(ceil(abs(round(sqrt(2*(n+1)))²-(2*n+1)+γ))-1)%26`
--/
-
-namespace A181940.P15947932197962541284
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (⌈|(SequenceMachineLib.roundAway (Real.sqrt (2 * (n + 1) : ℝ)) ^ 2 - (2 * n + 1 : ℤ) : ℝ) + Real.eulerMascheroniConstant|⌉ - 1) 26
-
-end
-
-end A181940.P15947932197962541284
-
-namespace A181940
-
-/-- `(ceil(abs(round(sqrt(2*(n+1)))²-(2*n+1)+γ))-1)%26` -/
-def P15947932197962541284.Spec : Prop :=
-  ∀ n, P15947932197962541284.a n = A181940 n
-
-end A181940
-
 /-! ## A181940.P3849467732654995697
 
 `abs(round(sqrt(2*(n+1)))²-(2*n+1))-dr(round(n/∑[char[∑[n]]]²))`
@@ -7611,33 +7588,6 @@ namespace A181983
 /-- `n/(-1)^a(n-1)` -/
 def P2179221779975317870.Spec : Prop :=
   ∀ n, P2179221779975317870.a n = (A181983 n : ℝ)
-
-end A181983
-
-/-! ## A181983.P5900794301023069567
-
-`n/(-1)^((n+1)%2)`
--/
-
-namespace A181983.P5900794301023069567
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (n : ℚ) / ((-1) ^ ((n + 1) % 2) : ℚ)
-
-end
-
-end A181983.P5900794301023069567
-
-namespace A181983
-
-/-- `n/(-1)^((n+1)%2)` -/
-def P5900794301023069567.Spec : Prop :=
-  ∀ n, P5900794301023069567.a n = (A181983 n : ℚ)
-
-/-- Found by the tactic `offset_window_closers`. -/
-theorem P5900794301023069567.correct : P5900794301023069567.Spec := by
-  sequence_tactic Tactics.offset_window_closers [A181983] [A181983.P5900794301023069567.a, A181983.P3699358180015306672.a] []
 
 end A181983
 

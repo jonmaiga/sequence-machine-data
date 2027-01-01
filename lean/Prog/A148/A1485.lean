@@ -3346,27 +3346,6 @@ end A148590.P17687084909771415347
 The programs for A148591, there is no canonical definition to state claims against.
 -/
 
-/-! ## A148591.P6310769802178797785
-
-`A148592(n)%p?[∑[2^n]]`
--/
-
-namespace A148591.P6310769802178797785
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 ^ n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A148592 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).Prime) n) : ℤ)
-
-end
-
-end A148591.P6310769802178797785
-
 /-! ## A148591.P236873308352501638
 
 `A148592(A073788(n))`

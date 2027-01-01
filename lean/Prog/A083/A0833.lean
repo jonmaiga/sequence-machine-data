@@ -12684,21 +12684,6 @@ end
 
 end A083353.P2816913511302740932
 
-/-! ## A083353.P15004126360053778177
-
-`A083354(n)^(2%A083352(n))`
--/
-
-namespace A083353.P15004126360053778177
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A083354 n : ℚ) ^ (Int.tmod 2 (A083352 n) : ℤ)
-
-end
-
-end A083353.P15004126360053778177
-
 /-! ## A083353.P8195666034693362299
 
 `A083354(n)^A000124(n/A028310(n))`
@@ -12713,21 +12698,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A083353.P8195666034693362299
-
-/-! ## A083353.P2145293027795281059
-
-`A083354(n)*A083354(n%A083354(n))`
--/
-
-namespace A083353.P2145293027795281059
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A083354 n * A083354 (Int.tmod (n : ℤ) (A083354 n)).toNat
-
-end
-
-end A083353.P2145293027795281059
 
 /-!
 # A083354: Square root of coefficients of power series: A083352(x)^2 + A083352(x) - 1; term-by-term square root of A083353.
@@ -13376,21 +13346,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A083360.P3735392760636019245
-
-/-! ## A083360.P11907549722600847724
-
-`A324258(A268335(n+1)%A324258(3*n+2))`
--/
-
-namespace A083360.P11907549722600847724
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A324258 (Int.tmod (A268335 (n + 1)) (A324258 (3 * n + 2))).toNat
-
-end
-
-end A083360.P11907549722600847724
 
 /-! ## A083360.P3200372185857042353
 

@@ -14588,21 +14588,6 @@ end A268395
 The programs for A268396, there is no canonical definition to state claims against.
 -/
 
-/-! ## A268396.P14882487673768136329
-
-`A245616(n+1)%A297327(n+2)`
--/
-
-namespace A268396.P14882487673768136329
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A245616 (n + 1)) (A297327 (n + 2))
-
-end
-
-end A268396.P14882487673768136329
-
 /-! ## A268396.P12548412888046417637
 
 `A245616(or(n+1, C(A034261(n), n)))`
@@ -14632,21 +14617,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A268396.P5522388636276298133
-
-/-! ## A268396.P8096649469836225595
-
-`A245616(n+1)%A049358(A060058(n))`
--/
-
-namespace A268396.P8096649469836225595
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A245616 (n + 1)) (A049358 (A060058 n).toNat)
-
-end
-
-end A268396.P8096649469836225595
 
 /-! ## A268396.P15600746973418316468
 

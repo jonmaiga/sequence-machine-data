@@ -13089,29 +13089,6 @@ def P18362100573229231358.Spec : Prop :=
 
 end A004257
 
-/-! ## A004257.P17015246830971719609
-
-`round(log(n+1)/log(2))%23`
--/
-
-namespace A004257.P17015246830971719609
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway (Real.log (n + 1 : ℝ) / Real.log (2 : ℝ))) 23
-
-end
-
-end A004257.P17015246830971719609
-
-namespace A004257
-
-/-- `round(log(n+1)/log(2))%23` -/
-def P17015246830971719609.Spec : Prop :=
-  ∀ n, P17015246830971719609.a n = A004257 (n + 1)
-
-end A004257
-
 /-! ## A004257.P2701567846841740556
 
 `fp[floor(sqrt(2^(2*n+1)))]`

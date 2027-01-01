@@ -65,6 +65,7 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
+import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C018
 import Seq.Opaque.C019
@@ -2893,36 +2894,6 @@ end A398231.P9934655659791092858
 
 The programs for A398232, there is no canonical definition to state claims against.
 -/
-
-/-! ## A398232.P131191578649785886
-
-`A398237(n+1)%A165767(n+1)`
--/
-
-namespace A398232.P131191578649785886
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A398237 (n + 1)) (A165767 (n + 1))
-
-end
-
-end A398232.P131191578649785886
-
-/-! ## A398232.P14752108447840275775
-
-`A398237(n+1)%A005728(A000330(n))`
--/
-
-namespace A398232.P14752108447840275775
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A398237 (n + 1)) (A005728 (A000330 n).toNat)
-
-end
-
-end A398232.P14752108447840275775
 
 /-! ## A398232.P17198439198619502781
 

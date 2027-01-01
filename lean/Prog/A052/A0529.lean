@@ -80,12 +80,10 @@ import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C003
 import Seq.Opaque.C004
-import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C010
-import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -420,29 +418,6 @@ def P13045907945168294993.Spec : Prop :=
 /-- Found by the tactic `common_recurrence`. -/
 theorem P13045907945168294993.correct : P13045907945168294993.Spec := by
   sequence_tactic Tactics.common_recurrence [A052903] [A052903.P13045907945168294993.f1, A052903.P13045907945168294993.a, A052903.P13101012123192536246.a] [A052908, A052908.P4144264818074347102.a] {expansion := "canonical", numerator := [1, 0, 0, -1], denominator := [1, -2, 0, -1, 1], common := [1, -3, 2, -1, 2, -1], part := [1, -2, 0, -1, 1], cofactor := [1, -1], base := 5, partial_sum := 1, terms := [[[1, -1, 0, -1, 1], [1, -2, 0, -1, 1], [1], 0, 0, []]]}
-
-end A052903
-
-/-! ## A052903.P993152169887703764
-
-`A052908(n%n²)+a(n-1)` with `a(0)=1`
--/
-
-namespace A052903.P993152169887703764
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A052908 (n % n ^ 2) + a (n - 1)
-
-end
-
-end A052903.P993152169887703764
-
-namespace A052903
-
-/-- `A052908(n%n²)+a(n-1)` -/
-def P993152169887703764.Spec : Prop :=
-  ∀ n, P993152169887703764.a n = A052903 n
 
 end A052903
 
@@ -9580,29 +9555,6 @@ theorem P713731497033919707.correct : P713731497033919707.Spec := by
 
 end A052933
 
-/-! ## A052933.P16409503879310696414
-
-`A281716(n+1)%A281717(n+1)-A000079(n)`
--/
-
-namespace A052933.P16409503879310696414
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A281716 (n + 1)) (A281717 (n + 1)) - A000079 n
-
-end
-
-end A052933.P16409503879310696414
-
-namespace A052933
-
-/-- `A281716(n+1)%A281717(n+1)-A000079(n)` -/
-def P16409503879310696414.Spec : Prop :=
-  ∀ n, P16409503879310696414.a n = A052933 n
-
-end A052933
-
 /-!
 # A052934: Expansion of (1-x)/(1-6*x).
 
@@ -9758,32 +9710,6 @@ namespace A052934
 /-- `abs(∏[-a(n-1)])` -/
 def P9915130929328080596.Spec : Prop :=
   ∀ n, P9915130929328080596.a n = A052934 n
-
-end A052934
-
-/-! ## A052934.P11261003887348965469
-
-`ceil(Δ[6^((n-1)%(n+2))])`
--/
-
-namespace A052934.P11261003887348965469
-noncomputable section
-
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (6 : ℚ) ^ (Int.tmod ((n : ℤ) - 1) (n + 2 : ℤ) : ℤ)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈f1 (n + 1) - f1 n⌉
-
-end
-
-end A052934.P11261003887348965469
-
-namespace A052934
-
-/-- `ceil(Δ[6^((n-1)%(n+2))])` -/
-def P11261003887348965469.Spec : Prop :=
-  ∀ n, P11261003887348965469.a n = A052934 n
 
 end A052934
 
@@ -31950,21 +31876,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A052998.P9376080328092937285
-
-/-! ## A052998.P11379080155903407901
-
-`A007376(A052902(n+1)%A114931(n+1))`
--/
-
-namespace A052998.P11379080155903407901
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007376 (Int.tmod (A052902 (n + 1)) (A114931 (n + 1))).toNat
-
-end
-
-end A052998.P11379080155903407901
 
 /-!
 # A052999: Take n-th prime p, let P(p) = all primes that can be obtained by permuting the digits of p and possibly adding or omitting zeros; a(n) = |p-q| where q in P(p) is the closest to p but different from p (a(n)=0 if no such q exists).

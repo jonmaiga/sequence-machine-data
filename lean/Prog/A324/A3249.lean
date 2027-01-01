@@ -2112,16 +2112,16 @@ def P1649498191728927990.Spec : Prop :=
 
 end A324908
 
-/-! ## A324908.P1605567727967658143
+/-! ## A324908.P2329805556447975794
 
-`(∑[(-1)^(n%3)]%(2-Δ[floor(sqrt(n))]))²`
+`(∑[(-1)^n]%(2-Δ[floor(sqrt(n))]))²`
 -/
 
-namespace A324908.P1605567727967658143
+namespace A324908.P2329805556447975794
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (-1) ^ (n % 3)
+  (-1) ^ n
 
 def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   Nat.sqrt n
@@ -2131,13 +2131,13 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A324908.P1605567727967658143
+end A324908.P2329805556447975794
 
 namespace A324908
 
-/-- `(∑[(-1)^(n%3)]%(2-Δ[floor(sqrt(n))]))²` -/
-def P1605567727967658143.Spec : Prop :=
-  ∀ n, P1605567727967658143.a n = A324908 (n + 1)
+/-- `(∑[(-1)^n]%(2-Δ[floor(sqrt(n))]))²` -/
+def P2329805556447975794.Spec : Prop :=
+  ∀ n, P2329805556447975794.a n = A324908 (n + 1)
 
 end A324908
 
@@ -3270,29 +3270,6 @@ def P626608519399304593.Spec : Prop :=
 theorem P626608519399304593.correct : P626608519399304593.Spec := by
   intro n
   simp only [A324912, Nat.add_sub_cancel]
-
-end A324912
-
-/-! ## A324912.P12368970190603091504
-
-`A028310(A051903(n+1)%A301686(3*n))`
--/
-
-namespace A324912.P12368970190603091504
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A028310 (Int.tmod (A051903 (n + 1)) (A301686 (3 * n))).toNat
-
-end
-
-end A324912.P12368970190603091504
-
-namespace A324912
-
-/-- `A028310(A051903(n+1)%A301686(3*n))` -/
-def P12368970190603091504.Spec : Prop :=
-  ∀ n, P12368970190603091504.a n = A324912 (n + 1)
 
 end A324912
 
@@ -8214,21 +8191,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A324939.P3522803365718385632
-
-/-! ## A324939.P9624748197265210309
-
-`A057335(A187769(n)%A289883(n+1))`
--/
-
-namespace A324939.P9624748197265210309
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A057335 (Int.tmod (A187769 n) (A289883 (n + 1))).toNat
-
-end
-
-end A324939.P9624748197265210309
 
 /-!
 # A324940: Numbers of the form x^2+7*y^2+7*z^2.

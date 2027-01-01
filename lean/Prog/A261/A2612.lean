@@ -371,23 +371,23 @@ end
 
 end A261203.P14235689385252819458
 
-/-! ## A261203.P10741460217488676855
+/-! ## A261203.P18013680597305597321
 
-`record[((n%2)^n)%3*A261154(n)]`
+`record[(n%2)^n*A261154(n)]`
 -/
 
-namespace A261203.P10741460217488676855
+namespace A261203.P18013680597305597321
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (((n % 2) ^ n % 3 : ℕ) : ℤ) * A261154 n
+  (((n % 2) ^ n : ℕ) : ℤ) * A261154 n
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
 
 end
 
-end A261203.P10741460217488676855
+end A261203.P18013680597305597321
 
 /-! ## A261203.P10080359150374907268
 
@@ -2947,19 +2947,19 @@ theorem P11927618512995110622.correct : P11927618512995110622.Spec := by
 
 end A261224
 
-/-! ## A261224.P3437341623347008418
+/-! ## A261224.P7042373394456181471
 
-`Δ[abs(∑[Δ[A261222(n)]%A081423(n)])]`
+`Δ[abs(∑[Δ[A261222(n)]])]`
 -/
 
-namespace A261224.P3437341623347008418
+namespace A261224.P7042373394456181471
 noncomputable section
 
 def f3 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A261222 n
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f3 (n + 1) - f3 n) (A081423 n)
+  f3 (n + 1) - f3 n
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   |∑ j ∈ Finset.range (n + 1), f2 j|
@@ -2969,13 +2969,13 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A261224.P3437341623347008418
+end A261224.P7042373394456181471
 
 namespace A261224
 
-/-- `Δ[abs(∑[Δ[A261222(n)]%A081423(n)])]` -/
-def P3437341623347008418.Spec : Prop :=
-  ∀ n, P3437341623347008418.a n = A261224 (n + 1)
+/-- `Δ[abs(∑[Δ[A261222(n)]])]` -/
+def P7042373394456181471.Spec : Prop :=
+  ∀ n, P7042373394456181471.a n = A261224 (n + 1)
 
 end A261224
 

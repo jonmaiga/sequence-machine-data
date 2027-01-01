@@ -98,7 +98,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
@@ -548,21 +547,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A268507.P293486389448689781
-
-/-! ## A268507.P12655104582839246230
-
-`A382204(A272351(n+1)%A385271(n))`
--/
-
-namespace A268507.P12655104582839246230
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A382204 (Int.tmod (A272351 (n + 1)) (A385271 n)).toNat
-
-end
-
-end A268507.P12655104582839246230
 
 /-!
 # A268509: Numbers x such that x^3 = y^2 + z for some y and some nonzero z with -x < z < x.

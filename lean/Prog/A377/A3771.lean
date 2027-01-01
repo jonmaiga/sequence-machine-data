@@ -264,21 +264,6 @@ end A377106.P15273558067906247676
 The programs for A377108, there is no canonical definition to state claims against.
 -/
 
-/-! ## A377108.P10627691124475018624
-
-`A350656(A026801(n+1)%A217927(3*n+2))`
--/
-
-namespace A377108.P10627691124475018624
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A350656 (Int.tmod (A026801 (n + 1)) (A217927 (3 * n + 2))).toNat
-
-end
-
-end A377108.P10627691124475018624
-
 /-! ## A377108.P16473607586844617450
 
 `A198318(n+1-A186747(A198317(n)))`
@@ -308,21 +293,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A377108.P5368592906308617330
-
-/-! ## A377108.P2418092296770716129
-
-`A350656(A026801(n+1)%A250022(n+1))`
--/
-
-namespace A377108.P2418092296770716129
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A350656 (Int.tmod (A026801 (n + 1)) (A250022 (n + 1))).toNat
-
-end
-
-end A377108.P2418092296770716129
 
 /-! ## A377108.P10575502422908910316
 
@@ -4293,21 +4263,6 @@ end
 
 end A377178.P8996394774501870764
 
-/-! ## A377178.P3607509410488241797
-
-`A003629(A030124(n+1)%A101752(n+5))`
--/
-
-namespace A377178.P3607509410488241797
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003629 (Int.tmod (A030124 (n + 1)) (A101752 (n + 5))).toNat
-
-end
-
-end A377178.P3607509410488241797
-
 /-!
 # A377179: Primes p such that -9/2 is a primitive root modulo p.
 
@@ -4358,21 +4313,6 @@ end A377179.P4762943543195173034
 
 The programs for A377185, there is no canonical definition to state claims against.
 -/
-
-/-! ## A377185.P4865382791180768328
-
-`A014574(A129740(n+1)%A089768(n+2))`
--/
-
-namespace A377185.P4865382791180768328
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A014574 (Int.tmod (A129740 (n + 1)) (A089768 (n + 2))).toNat
-
-end
-
-end A377185.P4865382791180768328
 
 /-! ## A377185.P6656392344591137999
 

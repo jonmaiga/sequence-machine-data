@@ -95,7 +95,7 @@ import Seq.Opaque.C017
 import Seq.Opaque.C019
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C024
+import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.bitwise_constants
 import Tactics.Generated.bitwise_constants_references
@@ -16886,29 +16886,6 @@ namespace A158499
 /-- `a(n-1)+A246432(n)+a(n-1)` -/
 def P632967754656442802.Spec : Prop :=
   ∀ n, P632967754656442802.a n = A158499 n
-
-end A158499
-
-/-! ## A158499.P315714682189846835
-
-`a(n-1)+a(n-1)-A000108((n-1)%n)` with `a(0)=1`
--/
-
-namespace A158499.P315714682189846835
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + (a (n - 1) - A000108 (Int.tmod ((n : ℤ) - 1) (n : ℤ)).toNat)
-
-end
-
-end A158499.P315714682189846835
-
-namespace A158499
-
-/-- `a(n-1)+a(n-1)-A000108((n-1)%n)` -/
-def P315714682189846835.Spec : Prop :=
-  ∀ n, P315714682189846835.a n = A158499 n
 
 end A158499
 

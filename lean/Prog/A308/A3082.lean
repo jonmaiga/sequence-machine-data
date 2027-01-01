@@ -4977,27 +4977,6 @@ end
 end A308257.P13583350653369208775
 
 /-!
-# A308259: a(n) is equal to the sum of the factorials of the digits of a(n-1), initial term is 3.
-
-The programs for A308259, there is no canonical definition to state claims against.
--/
-
-/-! ## A308259.P8313164370733042331
-
-`A351328(n+4)%A347612(n+3)²`
--/
-
-namespace A308259.P8313164370733042331
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A351328 (n + 4)) (A347612 (n + 3) ^ 2)
-
-end
-
-end A308259.P8313164370733042331
-
-/-!
 # A308260: a(n) = Product_{k=1..n, gcd(n,k) = 1} prime(k).
 
 The programs for A308260, there is no canonical definition to state claims against.
@@ -5994,42 +5973,6 @@ end
 
 end A308272.P16746864853194189615
 
-/-! ## A308272.P18220999540026728108
-
-`∑[A321378(2*n)]%A087146(n+3)`
--/
-
-namespace A308272.P18220999540026728108
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A321378 (2 * n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (∑ j ∈ Finset.range (n + 1), f1 j) (A087146 (n + 3))
-
-end
-
-end A308272.P18220999540026728108
-
-/-! ## A308272.P8661674288068922903
-
-`∑[A321378(2*n)]%A046255(A000124(n))`
--/
-
-namespace A308272.P8661674288068922903
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A321378 (2 * n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (∑ j ∈ Finset.range (n + 1), f1 j) (A046255 (A000124 n).toNat)
-
-end
-
-end A308272.P8661674288068922903
-
 /-! ## A308272.P1087938858569845010
 
 `A014963(A330191(n+1))*∑[A321378(2*n)]`
@@ -6726,21 +6669,6 @@ end A308282
 
 The programs for A308283, there is no canonical definition to state claims against.
 -/
-
-/-! ## A308283.P7855799412499522976
-
-`A325368(A000009(n)%A200775(n+1))`
--/
-
-namespace A308283.P7855799412499522976
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A325368 (Int.tmod (A000009 n) (A200775 (n + 1))).toNat
-
-end
-
-end A308283.P7855799412499522976
 
 /-! ## A308283.P5193252177086266349
 

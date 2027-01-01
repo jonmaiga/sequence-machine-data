@@ -185,24 +185,6 @@ end
 
 end A069800.P3168350151694401634
 
-/-! ## A069800.P17012218655674242948
-
-`A098488(A113698(n+1)%p?[round(8*n/7)]²)`
--/
-
-namespace A069800.P17012218655674242948
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway (8 * ((n : ℚ) / 7))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A098488 (Int.tmod (A113698 (n + 1)) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n) ^ 2)).toNat
-
-end
-
-end A069800.P17012218655674242948
-
 /-!
 # A069802: Primes related to the nondecreasing subsequence of A053666.
 

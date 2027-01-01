@@ -105,7 +105,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
@@ -4606,21 +4605,6 @@ end A086341
 
 The programs for A086342, there is no canonical definition to state claims against.
 -/
-
-/-! ## A086342.P8504943963064558584
-
-`A319420(A356354(n)%A210020(n+1))`
--/
-
-namespace A086342.P8504943963064558584
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A319420 (Int.tmod (A356354 n) (A210020 (n + 1))).toNat
-
-end
-
-end A086342.P8504943963064558584
 
 /-! ## A086342.P14943916247553483368
 

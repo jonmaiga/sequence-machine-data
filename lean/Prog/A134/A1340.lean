@@ -42,7 +42,7 @@ import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C046
 import Seq.B000.C047
-import Seq.B000.C051
+import Seq.B000.C052
 import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
@@ -6845,6 +6845,24 @@ end
 
 end A134027.P15189113121633415582
 
+/-! ## A134027.P4007938895868645121
+
+`record[A091684(A233010(n+1))]`
+-/
+
+namespace A134027.P4007938895868645121
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A091684 (A233010 (n + 1)).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+
+end
+
+end A134027.P4007938895868645121
+
 /-! ## A134027.P8440980232362669541
 
 `filter[A233010(1+n), A267208(#)]`
@@ -6985,24 +7003,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A134027.P1605418053830496256
-
-/-! ## A134027.P7320430794918572536
-
-`record[A091684(A233010(n+1)%A224502(n+1))]`
--/
-
-namespace A134027.P7320430794918572536
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A091684 (Int.tmod (A233010 (n + 1)) (A224502 (n + 1))).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A134027.P7320430794918572536
 
 /-!
 # A134028: Reversal of n in balanced ternary representation.

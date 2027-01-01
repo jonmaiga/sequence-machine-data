@@ -25,7 +25,7 @@ import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B000.C031
 import Seq.B000.C033
-import Seq.B000.C039
+import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
@@ -3003,28 +3003,6 @@ end
 
 end A340745.P12912413037779451407
 
-/-! ## A340745.P12885982812927233854
-
-`∑[char[3^n]]%5+n`
--/
-
-namespace A340745.P12885982812927233854
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  3 ^ n
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  if ∃ j, f2 j = n then 1 else 0
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∑ j ∈ Finset.range (n + 1), f1 j) % 5 + n
-
-end
-
-end A340745.P12885982812927233854
-
 /-! ## A340745.P567172260276270967
 
 `and(∑[char[3^n]]+n, -1)`
@@ -3121,21 +3099,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A340749.P4028895667560304124
-
-/-! ## A340749.P12794105178054627805
-
-`A024619(A253643(n+1)%A319033(n+2))`
--/
-
-namespace A340749.P12794105178054627805
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A024619 (Int.tmod (A253643 (n + 1)) (A319033 (n + 2))).toNat
-
-end
-
-end A340749.P12794105178054627805
 
 /-! ## A340749.P2299646769959850263
 
@@ -3463,21 +3426,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A340759.P9103578603078205402
-
-/-! ## A340759.P5031861708281811242
-
-`A000040(A308197(n+1)%A255739(n+3))`
--/
-
-namespace A340759.P5031861708281811242
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000040 (Int.tmod (A308197 (n + 1)) (A255739 (n + 3))).toNat
-
-end
-
-end A340759.P5031861708281811242
 
 /-!
 # A340760: Number of partitions of n into 4 parts whose largest 3 parts have the same parity.
@@ -7452,21 +7400,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A340783.P4217164536213525194
-
-/-! ## A340783.P9307352023174851498
-
-`A387731(n+1)%A133590(n+1)`
--/
-
-namespace A340783.P9307352023174851498
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A387731 (n + 1)) (A133590 (n + 1))
-
-end
-
-end A340783.P9307352023174851498
 
 /-! ## A340783.P5632903009806473149
 

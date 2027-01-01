@@ -214,29 +214,6 @@ def P10144656683504499775.Spec : Prop :=
 
 end A261301
 
-/-! ## A261301.P10159763460233584649
-
-`((a(n-1)+n)%(n+1))%A274118(n+1)` with `a(0)=1`
--/
-
-namespace A261301.P10159763460233584649
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  Int.tmod (Int.tmod (a (n - 1) + (n : ℤ)) (n + 1 : ℤ)) (A274118 (n + 1))
-
-end
-
-end A261301.P10159763460233584649
-
-namespace A261301
-
-/-- `((a(n-1)+n)%(n+1))%A274118(n+1)` -/
-def P10159763460233584649.Spec : Prop :=
-  ∀ n, P10159763460233584649.a n = A261301 (n + 1)
-
-end A261301
-
 /-! ## A261301.P12318493150427938931
 
 `(2*a(floor((n+1)/2)-1)+1-(n+1)%2)%A128154(n+1)` with `a(0)=1`
@@ -359,24 +336,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A261304.P10527395240691534792
-
-/-! ## A261304.P6154549784547969533
-
-`∑[A152755(A002618(n+1)%A186260(n+1))]`
--/
-
-namespace A261304.P6154549784547969533
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A152755 (Int.tmod (A002618 (n + 1)) (A186260 (n + 1))).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A261304.P6154549784547969533
 
 /-! ## A261304.P1251542754115230601
 
@@ -2234,21 +2193,6 @@ end A261336.P6555946848459465405
 
 The programs for A261337, there is no canonical definition to state claims against.
 -/
-
-/-! ## A261337.P10566401369559541492
-
-`A034968((lcm(16, n)/16)%A098289(n+3))`
--/
-
-namespace A261337.P10566401369559541492
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A034968 (Int.tmod (SequenceMachineLib.roundAway ((Nat.lcm 16 n : ℚ) / 16)) (A098289 (n + 3))).toNat
-
-end
-
-end A261337.P10566401369559541492
 
 /-! ## A261337.P6988753115567615102
 

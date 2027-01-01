@@ -11998,21 +11998,6 @@ end
 
 end A089857.P10238219380329289632
 
-/-! ## A089857.P9807437640668870788
-
-`A123713(A123713(n)%A085451(n+1))`
--/
-
-namespace A089857.P9807437640668870788
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A123713 (Int.tmod (A123713 n) (A085451 (n + 1))).toNat
-
-end
-
-end A089857.P9807437640668870788
-
 /-!
 # A089858: Permutation of natural numbers induced by Catalan Automorphism *A089858 acting on the binary trees/parenthesizations encoded by A014486/A063171.
 
@@ -14311,36 +14296,6 @@ end
 
 end A089868.P11964140752378210661
 
-/-! ## A089868.P5299571392755774026
-
-`A130396(A130954(n)%A130972(n+3))`
--/
-
-namespace A089868.P5299571392755774026
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A130396 (Int.tmod (A130954 n) (A130972 (n + 3))).toNat
-
-end
-
-end A089868.P5299571392755774026
-
-/-! ## A089868.P6042908410132993225
-
-`A154453(A073286(n)%A153830(3*n+1))`
--/
-
-namespace A089868.P6042908410132993225
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A154453 (Int.tmod (A073286 n) (A153830 (3 * n + 1))).toNat
-
-end
-
-end A089868.P6042908410132993225
-
 /-!
 # A089869: Permutation of natural numbers induced by the Catalan bijection gma089869 acting on the parenthesizations/binary trees encoded by A014486/A063171.
 
@@ -14424,51 +14379,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A089869.P12867690079488302832
-
-/-! ## A089869.P11972634055456529786
-
-`A069767(A122301(n)%A106410(n+1))`
--/
-
-namespace A089869.P11972634055456529786
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A069767 (Int.tmod (A122301 n) (A106410 (n + 1))).toNat
-
-end
-
-end A089869.P11972634055456529786
-
-/-! ## A089869.P1007801830886534981
-
-`A122349(A122282(n)%A106410(n+1))`
--/
-
-namespace A089869.P1007801830886534981
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A122349 (Int.tmod (A122282 n) (A106410 (n + 1))).toNat
-
-end
-
-end A089869.P1007801830886534981
-
-/-! ## A089869.P9544591340087234414
-
-`A122311(A154454(n)%A106410(n+1))`
--/
-
-namespace A089869.P9544591340087234414
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A122311 (Int.tmod (A154454 n) (A106410 (n + 1))).toNat
-
-end
-
-end A089869.P9544591340087234414
 
 /-!
 # A089870: Permutation of natural numbers induced by the Catalan bijection gma089870 acting on the parenthesizations/binary trees encoded by A014486/A063171.

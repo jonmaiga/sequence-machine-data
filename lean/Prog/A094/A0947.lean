@@ -53,7 +53,6 @@ import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
-import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C014
 import Seq.B002.C000
@@ -72,7 +71,6 @@ import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
-import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B006.C002
 import Seq.B007.C000
@@ -7024,42 +7022,6 @@ def P6453597043298742767.Spec : Prop :=
 end A094743
 
 /-!
-# A094744: Rearrangement of primes so that sum of the absolute value of the successive differences is also a prime.
-
-The programs for A094744, there is no canonical definition to state claims against.
--/
-
-/-! ## A094744.P518466611639487238
-
-`A028864(A191672(n+1)%A101451(n+1))`
--/
-
-namespace A094744.P518466611639487238
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A028864 (Int.tmod (A191672 (n + 1)) (A101451 (n + 1))).toNat
-
-end
-
-end A094744.P518466611639487238
-
-/-! ## A094744.P12628559068606105805
-
-`A028864(A191672(n+1))%A094745(A028864(n+1))`
--/
-
-namespace A094744.P12628559068606105805
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A028864 (A191672 (n + 1)).toNat) (A094745 (A028864 (n + 1)).toNat)
-
-end
-
-end A094744.P12628559068606105805
-
-/-!
 # A094745: Primes arising as the partial sums of the successive differences in A094744.
 
 The programs for A094745, there is no canonical definition to state claims against.
@@ -7758,21 +7720,6 @@ end
 
 end A094756.P3970764444951310028
 
-/-! ## A094756.P15879530814774443718
-
-`A206889(A072627(3*(n+1))%A071372(n+1))`
--/
-
-namespace A094756.P15879530814774443718
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A206889 (Int.tmod (A072627 (3 * (n + 1))) (A071372 (n + 1))).toNat
-
-end
-
-end A094756.P15879530814774443718
-
 /-! ## A094756.P6983855303293215744
 
 `A130335(A401970(n+1))`
@@ -8254,29 +8201,6 @@ def P9870737326904307043.Spec : Prop :=
 
 end A094761
 
-/-! ## A094761.P1331500836256606279
-
-`(n-floor(sqrt(n))²+n)%C(n+4, 4)`
--/
-
-namespace A094761.P1331500836256606279
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ((n : ℤ) - (Nat.sqrt n ^ 2 : ℤ) + (n : ℤ)) (Nat.choose (n + 4) 4 : ℤ)
-
-end
-
-end A094761.P1331500836256606279
-
-namespace A094761
-
-/-- `(n-floor(sqrt(n))²+n)%C(n+4, 4)` -/
-def P1331500836256606279.Spec : Prop :=
-  ∀ n, P1331500836256606279.a n = A094761 n
-
-end A094761
-
 /-! ## A094761.P17392249586333549807
 
 `2*n-fp[a(n-1)+2*n+1]²` with `a(0)=1`
@@ -8357,29 +8281,6 @@ def P17480041544744296033.Spec : Prop :=
 /-- Found by the tactic `unfold_references`. -/
 theorem P17480041544744296033.correct : P17480041544744296033.Spec := by
   sequence_tactic Tactics.unfold_references [A094761] [A094761.P17480041544744296033.a, A094761.P14380524267373049670.a] [A053186, A053186.P11336721340617541042.a, A094765, A094765.P13286102005147657890.a] {features := []}
-
-end A094761
-
-/-! ## A094761.P4180658446202979462
-
-`(n-floor(sqrt(n))²+n)%A250120(n)`
--/
-
-namespace A094761.P4180658446202979462
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ((n : ℤ) - (Nat.sqrt n ^ 2 : ℤ) + (n : ℤ)) (A250120 n)
-
-end
-
-end A094761.P4180658446202979462
-
-namespace A094761
-
-/-- `(n-floor(sqrt(n))²+n)%A250120(n)` -/
-def P4180658446202979462.Spec : Prop :=
-  ∀ n, P4180658446202979462.a n = A094761 n
 
 end A094761
 

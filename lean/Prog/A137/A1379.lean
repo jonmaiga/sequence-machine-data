@@ -134,21 +134,6 @@ set_option linter.unreachableTactic false
 The programs for A137900, there is no canonical definition to state claims against.
 -/
 
-/-! ## A137900.P14330145194542902402
-
-`A347578(A240808(n)%A069176(n+1))`
--/
-
-namespace A137900.P14330145194542902402
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A347578 (Int.tmod (A240808 n) (A069176 (n + 1))).toNat
-
-end
-
-end A137900.P14330145194542902402
-
 /-! ## A137900.P3426862476005415838
 
 `A025837(A010051(A011782(n))+n)`

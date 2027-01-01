@@ -348,21 +348,6 @@ end
 
 end A193405.P199857961129694703
 
-/-! ## A193405.P11881236538078477523
-
-`A193402(n+1)%A002762(n)`
--/
-
-namespace A193405.P11881236538078477523
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A193402 (n + 1)) (A002762 n)
-
-end
-
-end A193405.P11881236538078477523
-
 /-!
 # A193406: The Matula numbers of the rooted trees that have no perfect matchings.
 

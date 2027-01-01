@@ -2199,21 +2199,6 @@ end
 
 end A340120.P6957791629643099809
 
-/-! ## A340120.P13361758278464751002
-
-`A337237(A255582(n+1)%A352221(3*n+1))`
--/
-
-namespace A340120.P13361758278464751002
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A337237 (Int.tmod (A255582 (n + 1)) (A352221 (3 * n + 1))).toNat
-
-end
-
-end A340120.P13361758278464751002
-
 /-!
 # A340122: Odd composite integers m such that A001906(2*m-J(m,5)) == J(m,5) (mod m), where J(m,5) is the Jacobi symbol.
 
@@ -7974,21 +7959,6 @@ end A340196
 
 The programs for A340197, there is no canonical definition to state claims against.
 -/
-
-/-! ## A340197.P4000744240838737938
-
-`A061020(A019555(n+1))%A089795(n+1)+n`
--/
-
-namespace A340197.P4000744240838737938
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A061020 (A019555 (n + 1)).toNat) (A089795 (n + 1)) + (n : ℤ)
-
-end
-
-end A340197.P4000744240838737938
 
 /-! ## A340197.P4317781289578471399
 

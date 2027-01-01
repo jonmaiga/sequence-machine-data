@@ -51,7 +51,6 @@ import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
-import Seq.B001.C008
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
@@ -6427,36 +6426,6 @@ end A283364.P1514075210650303590
 
 The programs for A283365, there is no canonical definition to state claims against.
 -/
-
-/-! ## A283365.P4510207970833252231
-
-`A260688(A174139(n+1)%A032563(2*(n+1)))`
--/
-
-namespace A283365.P4510207970833252231
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A260688 (Int.tmod (A174139 (n + 1)) (A032563 (2 * (n + 1)))).toNat
-
-end
-
-end A283365.P4510207970833252231
-
-/-! ## A283365.P10754062142852906906
-
-`A260688(A174139(n+1)%A268448(n+2))`
--/
-
-namespace A283365.P10754062142852906906
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A260688 (Int.tmod (A174139 (n + 1)) (A268448 (n + 2))).toNat
-
-end
-
-end A283365.P10754062142852906906
 
 /-! ## A283365.P7861587118258844830
 

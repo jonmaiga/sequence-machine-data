@@ -30,6 +30,7 @@ import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C037
 import Seq.B000.C038
+import Seq.B000.C039
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C044
@@ -3869,21 +3870,6 @@ end A372351.P16279627360873179472
 
 The programs for A372353, there is no canonical definition to state claims against.
 -/
-
-/-! ## A372353.P10073159051219807778
-
-`A372359(1+n)%A293441(n)²`
--/
-
-namespace A372353.P10073159051219807778
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A372359 (1 + n)) (A293441 n ^ 2)
-
-end
-
-end A372353.P10073159051219807778
 
 /-! ## A372353.P9640015445839294397
 

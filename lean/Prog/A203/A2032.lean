@@ -4834,36 +4834,6 @@ end A203275.P3409090938370227639
 The programs for A203277, there is no canonical definition to state claims against.
 -/
 
-/-! ## A203277.P1930373122217144525
-
-`A203271(A007318(n)%A304124(n+2))`
--/
-
-namespace A203277.P1930373122217144525
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A203271 (Int.tmod (A007318 n) (A304124 (n + 2))).toNat
-
-end
-
-end A203277.P1930373122217144525
-
-/-! ## A203277.P13602455264986033938
-
-`A203271(A007318(n)%A203250(n+1))`
--/
-
-namespace A203277.P13602455264986033938
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A203271 (Int.tmod (A007318 n) (A203250 (n + 1))).toNat
-
-end
-
-end A203277.P13602455264986033938
-
 /-! ## A203277.P15738382457759468215
 
 `A093414(A201461(n))`

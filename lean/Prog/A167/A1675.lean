@@ -89,15 +89,16 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
-import Seq.Opaque.C014
+import Seq.Opaque.C013
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
+import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
-import Seq.Opaque.C024
+import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.bitwise_constants
 import Tactics.Generated.bitwise_constants_window
@@ -6675,28 +6676,6 @@ end A167559.P7109512846435455708
 The programs for A167560, there is no canonical definition to state claims against.
 -/
 
-/-! ## A167560.P15890389588335391295
-
-`A090238(comp[∑[n]]%A281915(3*n+5))`
--/
-
-namespace A167560.P15890389588335391295
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A090238 (Int.tmod (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n : ℤ) (A281915 (3 * n + 5))).toNat
-
-end
-
-end A167560.P15890389588335391295
-
 /-! ## A167560.P2331281059033576273
 
 `A132159(n)-A112765(A006784(n+1))`
@@ -10631,21 +10610,6 @@ end A167593
 
 The programs for A167596, there is no canonical definition to state claims against.
 -/
-
-/-! ## A167596.P8580640457103087459
-
-`A065033(A176656(n+1))%A174024(n+1)-(n+1)`
--/
-
-namespace A167596.P8580640457103087459
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A065033 (A176656 (n + 1)).toNat) (A174024 (n + 1)) - (n + 1 : ℤ)
-
-end
-
-end A167596.P8580640457103087459
 
 /-! ## A167596.P7496211250968118741
 

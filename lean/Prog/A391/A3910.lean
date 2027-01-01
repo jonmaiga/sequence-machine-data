@@ -4468,21 +4468,6 @@ end A391061.P14983764334373729790
 The programs for A391062, there is no canonical definition to state claims against.
 -/
 
-/-! ## A391062.P11342496966162567003
-
-`A109613(A395331(n+1)+A389286(n)%A389283(n+1))`
--/
-
-namespace A391062.P11342496966162567003
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A109613 (A395331 (n + 1) + Int.tmod (A389286 n) (A389283 (n + 1))).toNat
-
-end
-
-end A391062.P11342496966162567003
-
 /-! ## A391062.P7236652505166108690
 
 `A001462(A326091(n))-n`

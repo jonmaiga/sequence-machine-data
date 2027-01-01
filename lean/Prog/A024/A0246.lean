@@ -2397,29 +2397,32 @@ theorem P5749676377506554357.correct : P5749676377506554357.Spec := by
 
 end A024618
 
-/-! ## A024618.P9548766940031549312
+/-! ## A024618.P12379029332981002572
 
-`record[(n+1)/A001222(A024614(n+1))]`
+`lt[A001222(A024614(n+1)), 2]+1`
 -/
 
-namespace A024618.P9548766940031549312
+namespace A024618.P12379029332981002572
 noncomputable section
 
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (n + 1 : ℚ) / (A001222 (A024614 (n + 1)).toNat : ℚ)
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001222 (A024614 (n + 1)).toNat
 
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  2
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j < (f2 j : ℤ)) n + 1
 
 end
 
-end A024618.P9548766940031549312
+end A024618.P12379029332981002572
 
 namespace A024618
 
-/-- `record[(n+1)/A001222(A024614(n+1))]` -/
-def P9548766940031549312.Spec : Prop :=
-  ∀ n, P9548766940031549312.a n = (A024618 (n + 1) : ℚ)
+/-- `lt[A001222(A024614(n+1)), 2]+1` -/
+def P12379029332981002572.Spec : Prop :=
+  ∀ n, (P12379029332981002572.a n : ℤ) = A024618 (n + 1)
 
 end A024618
 
@@ -2452,35 +2455,6 @@ namespace A024618
 /-- `eq[1, -∏{d}[A024614(n+1), A008683(#)]]+1` -/
 def P6580646716675265570.Spec : Prop :=
   ∀ n, (P6580646716675265570.a n : ℤ) = A024618 (n + 1)
-
-end A024618
-
-/-! ## A024618.P18284119295190670032
-
-`lt[A001222(A024614(n+1))%A234000(n+1), 2]+1`
--/
-
-namespace A024618.P18284119295190670032
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A001222 (A024614 (n + 1)).toNat) (A234000 (n + 1))
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < (f2 j : ℤ)) n + 1
-
-end
-
-end A024618.P18284119295190670032
-
-namespace A024618
-
-/-- `lt[A001222(A024614(n+1))%A234000(n+1), 2]+1` -/
-def P18284119295190670032.Spec : Prop :=
-  ∀ n, (P18284119295190670032.a n : ℤ) = A024618 (n + 1)
 
 end A024618
 
@@ -14966,29 +14940,6 @@ namespace A024690
 /-- `A024687(n+1)+A023858(n+1)+A023859(n+1)-A023869(n+1)` -/
 def P9973374935749448967.Spec : Prop :=
   ∀ n, P9973374935749448967.a n = A024690 (n + 1)
-
-end A024690
-
-/-! ## A024690.P12633388688997149760
-
-`A004956(A024687(n+1)%A225748(n+1))`
--/
-
-namespace A024690.P12633388688997149760
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A004956 (Int.tmod (A024687 (n + 1)) (A225748 (n + 1))).toNat
-
-end
-
-end A024690.P12633388688997149760
-
-namespace A024690
-
-/-- `A004956(A024687(n+1)%A225748(n+1))` -/
-def P12633388688997149760.Spec : Prop :=
-  ∀ n, P12633388688997149760.a n = A024690 (n + 1)
 
 end A024690
 

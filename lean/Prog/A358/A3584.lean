@@ -31,7 +31,6 @@ import Seq.B000.C049
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
-import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C010
@@ -52,7 +51,6 @@ import Seq.B003.C003
 import Seq.B003.C004
 import Seq.B004.C000
 import Seq.B004.C001
-import Seq.B004.C002
 import Seq.B004.C003
 import Seq.B005.C000
 import Seq.B006.C001
@@ -77,7 +75,6 @@ import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
-import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
@@ -292,27 +289,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A358403.P2605410057825638654
-
-/-!
-# A358404: Multipliers involving Fibonacci-like sequences and Pythagorean triples.
-
-The programs for A358404, there is no canonical definition to state claims against.
--/
-
-/-! ## A358404.P6255248258613090853
-
-`A014237(A130290(n+5)%A177243(3*n+4))`
--/
-
-namespace A358404.P6255248258613090853
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A014237 (Int.tmod (A130290 (n + 5)) (A177243 (3 * n + 4))).toNat
-
-end
-
-end A358404.P6255248258613090853
 
 /-!
 # A358405: a(1) = 0; for n > 1, let a(n-1) = m; if a(n-1) is the first occurrence of m then a(n) = 0, but if there is a k < n-1 with a(k) = m, a(n) is the maximum of n-1-k and j, where a(j) is the first occurrence of m in the sequence.
@@ -2922,42 +2898,6 @@ end
 end A358460.P13907834509594087144
 
 /-!
-# A358463: a(n) is the first average of a twin prime pair that is the sum of two distinct averages of twin prime pairs in exactly n ways.
-
-The programs for A358463, there is no canonical definition to state claims against.
--/
-
-/-! ## A358463.P9997951644706408857
-
-`A014574(A181132(3*n+2)%A005820(n+1))`
--/
-
-namespace A358463.P9997951644706408857
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A014574 (Int.tmod (A181132 (3 * n + 2)) (A005820 (n + 1))).toNat
-
-end
-
-end A358463.P9997951644706408857
-
-/-! ## A358463.P4440691158693277356
-
-`A014574(A181132(3*n+2))%A350739(2*(n+2))`
--/
-
-namespace A358463.P4440691158693277356
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A014574 (A181132 (3 * n + 2)).toNat) (A350739 (2 * (n + 2)))
-
-end
-
-end A358463.P4440691158693277356
-
-/-!
 # A358464: a(n) is the greatest m such that Sum_{k = 1..m} 1/(1 + n*k) <= 1.
 
 The programs for A358464, there is no canonical definition to state claims against.
@@ -3955,24 +3895,6 @@ end
 
 end A358480.P61763448315005069
 
-/-! ## A358480.P17437547999312417429
-
-`Δ[A358475(A028310(n))%A000041(n)]`
--/
-
-namespace A358480.P17437547999312417429
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A358475 (A028310 n).toNat) (A000041 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A358480.P17437547999312417429
-
 /-! ## A358480.P862996980251826609
 
 `abs(A358475(A028310(n))-A358475(n+1))`
@@ -4456,21 +4378,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A358497.P7067807388663970543
-
-/-! ## A358497.P7156515617427787240
-
-`A004185(A213217(n)%A267759(n+1))`
--/
-
-namespace A358497.P7156515617427787240
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A004185 (Int.tmod (A213217 n) (A267759 (n + 1))).toNat
-
-end
-
-end A358497.P7156515617427787240
 
 /-! ## A358497.P6299013730734340101
 

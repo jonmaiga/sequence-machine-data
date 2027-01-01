@@ -9715,51 +9715,6 @@ end
 
 end A067458.P9390157719067448727
 
-/-! ## A067458.P8446503150282087329
-
-`A088330(n)%A000664(n)`
--/
-
-namespace A067458.P8446503150282087329
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A088330 (n + 10)) (A000664 n)
-
-end
-
-end A067458.P8446503150282087329
-
-/-! ## A067458.P10344691982619524752
-
-`A088330(n)%A000105(n)`
--/
-
-namespace A067458.P10344691982619524752
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A088330 (n + 10)) (A000105 n)
-
-end
-
-end A067458.P10344691982619524752
-
-/-! ## A067458.P6856984390498180751
-
-`A088330(n)%A000077(n)`
--/
-
-namespace A067458.P6856984390498180751
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A088330 (n + 10)) (A000077 n)
-
-end
-
-end A067458.P6856984390498180751
-
 /-!
 # A067459: Sum of the remainders when n^2 is divided by squares less than n.
 
@@ -14461,26 +14416,26 @@ def P4714364305313746474.Spec : Prop :=
 
 end A067497
 
-/-! ## A067497.P1417529183963246942
+/-! ## A067497.P14110165472122208512
 
-`(floor(n*log2(10))+1)%(5*(2*a(floor(n/2))-(-1)^n+1)-n%2)` with `a(0)=0`
+`(floor(n*log2(10))+1)%(5*(2*a(floor(n/2))-(-1)^n+1)-n)` with `a(0)=0`
 -/
 
-namespace A067497.P1417529183963246942
+namespace A067497.P14110165472122208512
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
-  Int.tmod (⌊(n : ℝ) * Real.logb 2 (10 : ℝ)⌋ + 1) (5 * (2 * a ⌊(n : ℚ) / 2⌋.toNat - (-1) ^ n + 1) - ((n % 2 : ℕ) : ℤ))
+  Int.tmod (⌊(n : ℝ) * Real.logb 2 (10 : ℝ)⌋ + 1) (5 * (2 * a ⌊(n : ℚ) / 2⌋.toNat - (-1) ^ n + 1) - (n : ℤ))
 
 end
 
-end A067497.P1417529183963246942
+end A067497.P14110165472122208512
 
 namespace A067497
 
-/-- `(floor(n*log2(10))+1)%(5*(2*a(floor(n/2))-(-1)^n+1)-n%2)` -/
-def P1417529183963246942.Spec : Prop :=
-  ∀ n, P1417529183963246942.a n = A067497 n
+/-- `(floor(n*log2(10))+1)%(5*(2*a(floor(n/2))-(-1)^n+1)-n)` -/
+def P14110165472122208512.Spec : Prop :=
+  ∀ n, P14110165472122208512.a n = A067497 n
 
 end A067497
 

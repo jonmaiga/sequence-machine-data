@@ -56,7 +56,7 @@ import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C003
 import Seq.B004.C000
-import Seq.B004.C003
+import Seq.B004.C002
 import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B006.C000
@@ -77,7 +77,6 @@ import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C018
 import Seq.Opaque.C019
-import Seq.Opaque.C021
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -2778,27 +2777,6 @@ def P1475581781675570393.Spec : Prop :=
 end A185543
 
 /-!
-# A185544: Convert n to binary, use as coefficients of polynomial in GF(2)[x], apply the map f defined in A185000, write down coefficient vector of the result, highest powers first.
-
-The programs for A185544, there is no canonical definition to state claims against.
--/
-
-/-! ## A185544.P5997288237448144254
-
-`A085186(A001281(n)%A346143(n))`
--/
-
-namespace A185544.P5997288237448144254
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A085186 (Int.tmod (A001281 n) (A346143 n)).toNat
-
-end
-
-end A185544.P5997288237448144254
-
-/-!
 # A185545: Numbers n such that there exists a sequence of n consecutive perfect squares that add up to a perfect square.
 
 The programs for A185545, there is no canonical definition to state claims against.
@@ -3376,33 +3354,6 @@ def P14101851146936227693.Spec : Prop :=
 
 end A185547
 
-/-! ## A185547.P3803719953092622933
-
-`comp[floor((n+1)/2*sqrt(n+1))]%A001248(n+1)`
--/
-
-namespace A185547.P3803719953092622933
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊((n + 1 : ℚ) / 2 : ℝ) * Real.sqrt (n + 1 : ℝ)⌋
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n : ℤ) (A001248 (n + 1))
-
-end
-
-end A185547.P3803719953092622933
-
-namespace A185547
-
-/-- `comp[floor((n+1)/2*sqrt(n+1))]%A001248(n+1)` -/
-def P3803719953092622933.Spec : Prop :=
-  ∀ n, P3803719953092622933.a n = A185547 (n + 1)
-
-end A185547
-
 /-! ## A185547.P17140467579806359423
 
 `eq[char[A185546(n+1)], A000007(n)]`
@@ -3749,29 +3700,6 @@ namespace A185549
 /-- `xor(1, xor(1, ceil(sqrt(n^3))))` -/
 def P3412093457286271374.Spec : Prop :=
   ∀ n, P3412093457286271374.a n = A185549 n
-
-end A185549
-
-/-! ## A185549.P3342735331653364639
-
-`ceil(sqrt(n^3))%(n+1)²`
--/
-
-namespace A185549.P3342735331653364639
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌈Real.sqrt (n ^ 3 : ℝ)⌉ ((n + 1) ^ 2 : ℤ)
-
-end
-
-end A185549.P3342735331653364639
-
-namespace A185549
-
-/-- `ceil(sqrt(n^3))%(n+1)²` -/
-def P3342735331653364639.Spec : Prop :=
-  ∀ n, P3342735331653364639.a n = A185549 n
 
 end A185549
 
@@ -6804,33 +6732,6 @@ namespace A185596
 /-- `comp[A185595(1+n)-1]+1` -/
 def P13757853071251848643.Spec : Prop :=
   ∀ n, (P13757853071251848643.a n : ℤ) = A185596 (n + 1)
-
-end A185596
-
-/-! ## A185596.P14219019823166895025
-
-`comp[floor((n+1)^(3/2))-floor((n+1)^(1/2))]%A003635(n+1)`
--/
-
-namespace A185596.P14219019823166895025
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n + 1 : ℝ) ^ ((3 : ℚ) / 2 : ℝ)⌋ - ⌊(n + 1 : ℝ) ^ ((1 : ℚ) / 2 : ℝ)⌋
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n : ℤ) (A003635 (n + 1))
-
-end
-
-end A185596.P14219019823166895025
-
-namespace A185596
-
-/-- `comp[floor((n+1)^(3/2))-floor((n+1)^(1/2))]%A003635(n+1)` -/
-def P14219019823166895025.Spec : Prop :=
-  ∀ n, P14219019823166895025.a n = A185596 (n + 1)
 
 end A185596
 

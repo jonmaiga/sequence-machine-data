@@ -81,7 +81,6 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -93,7 +92,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged_references
@@ -1131,21 +1129,6 @@ end
 
 end A145515.P9750320578488651005
 
-/-! ## A145515.P1402823687423001288
-
-`A065515(A267383(n+1)%A386559(n+1))`
--/
-
-namespace A145515.P1402823687423001288
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A065515 (Int.tmod (A267383 (n + 1)) (A386559 (n + 1))).toNat
-
-end
-
-end A145515.P1402823687423001288
-
 /-! ## A145515.P14030321609833131245
 
 `gcd(A050166(A344855(n)), A128166(3*n+5))`
@@ -1160,21 +1143,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A145515.P14030321609833131245
-
-/-! ## A145515.P17651390055988133710
-
-`A020658(A287216(n+1)%A283739(3*n+2))`
--/
-
-namespace A145515.P17651390055988133710
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A020658 (Int.tmod (A287216 (n + 1)) (A283739 (3 * n + 2))).toNat
-
-end
-
-end A145515.P17651390055988133710
 
 /-!
 # A145516: 11^1,22^2,33^3,44^4,...

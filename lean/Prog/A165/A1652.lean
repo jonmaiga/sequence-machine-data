@@ -10530,27 +10530,6 @@ def P17257901913809610045.Spec : Prop :=
 end A165283
 
 /-!
-# A165287: Primes which are the sum of at least 3 consecutive odd nonprimes (A014076) >1.
-
-The programs for A165287, there is no canonical definition to state claims against.
--/
-
-/-! ## A165287.P16537666019593204100
-
-`A000040(A320325(2*(n+2))%A029495(n+3))`
--/
-
-namespace A165287.P16537666019593204100
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000040 (Int.tmod (A320325 (2 * (n + 2))) (A029495 (n + 3))).toNat
-
-end
-
-end A165287.P16537666019593204100
-
-/-!
 # A165288: Possible values of the difference between a cube and the largest square not larger than the cube.
 
 The programs for A165288, there is no canonical definition to state claims against.

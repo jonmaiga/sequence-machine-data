@@ -13,7 +13,6 @@ import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
-import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
@@ -38,6 +37,7 @@ import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
+import Seq.B000.C044
 import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C048
@@ -95,11 +95,11 @@ import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
+import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -1646,66 +1646,6 @@ end
 
 end A008917.P6156187117421291992
 
-/-! ## A008917.P8383261778530075094
-
-`A025396(n+1)%A063058(n)`
--/
-
-namespace A008917.P8383261778530075094
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A025396 (n + 1)) (A063058 n)
-
-end
-
-end A008917.P8383261778530075094
-
-/-! ## A008917.P8494592679484701117
-
-`A025396(n+1)%A054738(n)`
--/
-
-namespace A008917.P8494592679484701117
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A025396 (n + 1)) (A054738 n)
-
-end
-
-end A008917.P8494592679484701117
-
-/-! ## A008917.P18204017790173572842
-
-`A025396(n+1)%A038009(n)`
--/
-
-namespace A008917.P18204017790173572842
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A025396 (n + 1)) (A038009 n)
-
-end
-
-end A008917.P18204017790173572842
-
-/-! ## A008917.P10984490331385450002
-
-`A025396(n+1)%A034820(n)`
--/
-
-namespace A008917.P10984490331385450002
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A025396 (n + 1)) (A034820 n)
-
-end
-
-end A008917.P10984490331385450002
-
 /-!
 # A008918: Numbers k such that 4*k = (k written backwards), k > 0.
 
@@ -2259,21 +2199,6 @@ end
 
 end A008922.P15580693075168421864
 
-/-! ## A008922.P13751523331171247919
-
-`A008921(n%A008921(n))+a(n-1)` with `a(0)=1`
--/
-
-namespace A008922.P13751523331171247919
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A008921 (Int.tmod (n : ℤ) (A008921 n)).toNat + a (n - 1)
-
-end
-
-end A008922.P13751523331171247919
-
 /-!
 # A008925: Molien series for Conway group Con.0.
 
@@ -2342,21 +2267,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A008925.P4819374313838868737
-
-/-! ## A008925.P16994218705581251020
-
-`a(n-1)+A008924(n)%A069778(n)` with `a(0)=1`
--/
-
-namespace A008925.P16994218705581251020
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A008924 n) (A069778 n)
-
-end
-
-end A008925.P16994218705581251020
 
 /-!
 # A008926: Number of uniquely agreeing sequences.

@@ -80,7 +80,6 @@ import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
-import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
@@ -3477,21 +3476,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A222853.P5613137235548531669
-
-/-! ## A222853.P15881062604406852157
-
-`A234041(A197805(n+1))%A141214(A234041(n))`
--/
-
-namespace A222853.P15881062604406852157
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A234041 (A197805 (n + 1)).toNat) (A141214 (A234041 n).toNat)
-
-end
-
-end A222853.P15881062604406852157
 
 /-!
 # A222854: Number of n X n 0..1 arrays with every row and column least squares fitting to a nonnegative slope straight line, with a single point array taken as having zero slope.

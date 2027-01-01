@@ -2115,6 +2115,29 @@ def P7266332104700840298.Spec : Prop :=
 
 end A035928
 
+/-! ## A035928.P12234028696980758785
+
+`A290254(n+2)+A290254(n+2)`
+-/
+
+namespace A035928.P12234028696980758785
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A290254 (n + 2) + A290254 (n + 2)
+
+end
+
+end A035928.P12234028696980758785
+
+namespace A035928
+
+/-- `A290254(n+2)+A290254(n+2)` -/
+def P12234028696980758785.Spec : Prop :=
+  ∀ n, P12234028696980758785.a n = A035928 (n + 1)
+
+end A035928
+
 /-! ## A035928.P9372563706420647823
 
 `A036044(n+1)+A253608(n+1)-A035327(n+1)`
@@ -2135,29 +2158,6 @@ namespace A035928
 /-- `A036044(n+1)+A253608(n+1)-A035327(n+1)` -/
 def P9372563706420647823.Spec : Prop :=
   ∀ n, P9372563706420647823.a n = A035928 (n + 1)
-
-end A035928
-
-/-! ## A035928.P17038775710739756859
-
-`A290254(n+2)+A290254((n+1)%A136889(n+2)+1)`
--/
-
-namespace A035928.P17038775710739756859
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A290254 (n + 2) + A290254 (Int.tmod (n + 1 : ℤ) (A136889 (n + 2)) + 1).toNat
-
-end
-
-end A035928.P17038775710739756859
-
-namespace A035928
-
-/-- `A290254(n+2)+A290254((n+1)%A136889(n+2)+1)` -/
-def P17038775710739756859.Spec : Prop :=
-  ∀ n, P17038775710739756859.a n = A035928 (n + 1)
 
 end A035928
 
@@ -2759,24 +2759,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A035930.P3261016778575326047
-
-/-! ## A035930.P5205972488327808918
-
-`A330633(A004186(n)%p?[A002522(n)])`
--/
-
-namespace A035930.P5205972488327808918
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A002522 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A330633 (Int.tmod (A004186 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))).toNat
-
-end
-
-end A035930.P5205972488327808918
 
 /-!
 # A035931: Number of steps to reach 0 under "k->max product of two numbers whose concatenation is k".
@@ -6643,36 +6625,6 @@ end A035980.P17548957337637452740
 
 The programs for A035981, there is no canonical definition to state claims against.
 -/
-
-/-! ## A035981.P17050738121773323200
-
-`A262346(2*(n+1))%A124249(n+2)`
--/
-
-namespace A035981.P17050738121773323200
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A262346 (2 * (n + 1))) (A124249 (n + 2))
-
-end
-
-end A035981.P17050738121773323200
-
-/-! ## A035981.P7833899125561754906
-
-`A262346(2*n+2)%A226259(n+3)`
--/
-
-namespace A035981.P7833899125561754906
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A262346 (2 * n + 2)) (A226259 (n + 3))
-
-end
-
-end A035981.P7833899125561754906
 
 /-! ## A035981.P18122892282127979313
 

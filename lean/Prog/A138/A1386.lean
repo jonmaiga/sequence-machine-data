@@ -106,6 +106,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind
@@ -10598,21 +10599,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A138650.P15426504980366362138
-
-/-! ## A138650.P5651987079519611560
-
-`A007694(A048996(n)%A174217(n+1))`
--/
-
-namespace A138650.P5651987079519611560
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007694 (Int.tmod (A048996 n) (A174217 (n + 1))).toNat
-
-end
-
-end A138650.P5651987079519611560
 
 /-!
 # A138651: Number of distinct values obtained when each of the operators # in the expression 1#2#3#...#n is replaced by + (add) or x (multiply) in all possible ways, for n=1,2,3,...

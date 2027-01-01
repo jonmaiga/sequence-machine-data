@@ -5751,21 +5751,6 @@ end
 
 end A262678.P10097919201155045601
 
-/-! ## A262678.P11251835648250792671
-
-`n-A262689(n%(n+1))^2`
--/
-
-namespace A262678.P11251835648250792671
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n : ℤ) - A262689 (n % (n + 1)) ^ 2
-
-end
-
-end A262678.P11251835648250792671
-
 /-! ## A262678.P1067235801482394651
 
 `-(A262690(n)+A001489(n))`
@@ -5883,21 +5868,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A262679.P17660058982689725215
-
-/-! ## A262679.P16657829505572278633
-
-`A263269(A262904(n)%A109825(n+1))`
--/
-
-namespace A262679.P16657829505572278633
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A263269 (Int.tmod (A262904 n) (A109825 (n + 1))).toNat
-
-end
-
-end A262679.P16657829505572278633
 
 /-!
 # A262680: Number of squares encountered before zero is reached when iterating A049820 starting from n: a(0) = 0 and for n >= 1, a(n) = A010052(n) + a(A049820(n)).
@@ -7893,21 +7863,6 @@ end
 
 end A262690.P632681688672610950
 
-/-! ## A262690.P15102540502545671508
-
-`A262689(n%(4*n+2))^2`
--/
-
-namespace A262690.P15102540502545671508
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A262689 (n % (4 * n + 2)) ^ 2
-
-end
-
-end A262690.P15102540502545671508
-
 /-! ## A262690.P3423511102476396980
 
 `A002620(2*A262689(n))`
@@ -8581,21 +8536,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A262694.P11265114523215361407
-
-/-! ## A262694.P11247356628798654314
-
-`A262693(n)+a(n-1)%A107600(n+9)` with `a(0)=0`
--/
-
-namespace A262694.P11247356628798654314
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
-  A262693 n + Int.tmod (a (n - 1)) (A107600 (n + 9))
-
-end
-
-end A262694.P11247356628798654314
 
 /-! ## A262694.P8510275792269895303
 

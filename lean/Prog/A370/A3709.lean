@@ -3977,21 +3977,6 @@ end A370943.P11782838939821256370
 The programs for A370945, there is no canonical definition to state claims against.
 -/
 
-/-! ## A370945.P15466534885838408559
-
-`A382302(A365381(n)%A128684(n+3))`
--/
-
-namespace A370945.P15466534885838408559
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A382302 (Int.tmod (A365381 n) (A128684 (n + 3))).toNat
-
-end
-
-end A370945.P15466534885838408559
-
 /-! ## A370945.P15826299279911472993
 
 `A100196(A369596(n)^A059592(2*n+3))`

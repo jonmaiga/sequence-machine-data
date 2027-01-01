@@ -39,7 +39,6 @@ import Seq.B001.C001
 import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C010
-import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C004
 import Seq.B003.C000
@@ -58,13 +57,14 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
+import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C012
 import Seq.Opaque.C013
+import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
-import Seq.Opaque.C018
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
@@ -1657,21 +1657,6 @@ end
 
 end A223221.P3360346293348825164
 
-/-! ## A223221.P10393583458375933338
-
-`A223220(n+1)%A223188(n+1)*A223220(n+1)`
--/
-
-namespace A223221.P10393583458375933338
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A223220 (n + 1)) (A223188 (n + 1)) * A223220 (n + 1)
-
-end
-
-end A223221.P10393583458375933338
-
 /-!
 # A223222: Number of nX3 0..1 arrays with all rows and columns having a nonnegative second derivative in a quadratic least squares fit, with one and two element arrays taken as having a zero second derivative.
 
@@ -3238,21 +3223,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A223256.P588145934311690100
-
-/-! ## A223256.P17203085461001763430
-
-`A042996(A022166(n)%A052023(n+1))`
--/
-
-namespace A223256.P17203085461001763430
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A042996 (Int.tmod (A022166 n) (A052023 (n + 1))).toNat
-
-end
-
-end A223256.P17203085461001763430
 
 /-! ## A223256.P17244925731163134601
 

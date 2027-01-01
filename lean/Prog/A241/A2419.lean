@@ -91,7 +91,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
@@ -7263,21 +7262,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A241988.P11937368241794719772
-
-/-! ## A241988.P7121543468803400655
-
-`a(n-1)+A241987(n)%A017209(n)` with `a(0)=1`
--/
-
-namespace A241988.P7121543468803400655
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A241987 n) (A017209 n)
-
-end
-
-end A241988.P7121543468803400655
 
 /-! ## A241988.P5237995071910065261
 

@@ -35,6 +35,7 @@ import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C048
 import Seq.B000.C050
+import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -92,6 +93,7 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
+import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -114,42 +116,6 @@ import Tactics.unfold_references
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
-
-/-!
-# A366800: Lexicographically earliest infinite sequence such that a(i) = a(j) => A366799(i) = A366799(j) for all i, j >= 0, where A366799 is the number of divisors d of n that are not of the form 4k+2, as permuted by the Doudna sequence.
-
-The programs for A366800, there is no canonical definition to state claims against.
--/
-
-/-! ## A366800.P16280376492809945536
-
-`A369137(A366799(n)%A282538(n+1))`
--/
-
-namespace A366800.P16280376492809945536
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A369137 (Int.tmod (A366799 n) (A282538 (n + 1))).toNat
-
-end
-
-end A366800.P16280376492809945536
-
-/-! ## A366800.P18341491771144182527
-
-`A036042(A267148(or(1, n)-1)%A121507(n+1))`
--/
-
-namespace A366800.P18341491771144182527
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A036042 (Int.tmod (A267148 (Nat.lor 1 n - 1)) (A121507 (n + 1))).toNat
-
-end
-
-end A366800.P18341491771144182527
 
 /-!
 # A366801: Arithmetic derivative without its inherited divisor applied to the Doudna sequence: a(n) = A342001(A005940(1+n)).
@@ -382,36 +348,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A366806.P8360812146286946571
-
-/-! ## A366806.P14524565698088719362
-
-`A366881(n)%A002189(n)`
--/
-
-namespace A366806.P14524565698088719362
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A366881 n) (A002189 n)
-
-end
-
-end A366806.P14524565698088719362
-
-/-! ## A366806.P16067248426496587203
-
-`A366891(n)%A002189(n)`
--/
-
-namespace A366806.P16067248426496587203
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A366891 n) (A002189 n)
-
-end
-
-end A366806.P16067248426496587203
 
 /-! ## A366806.P2276399262616336445
 
@@ -6717,21 +6653,6 @@ end
 
 end A366881.P16149271703614844608
 
-/-! ## A366881.P3576516251574514446
-
-`A366891(n)%A004733(n)`
--/
-
-namespace A366881.P3576516251574514446
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A366891 n) (A004733 n)
-
-end
-
-end A366881.P3576516251574514446
-
 /-! ## A366881.P14035287919165334480
 
 `and(A099035(n+1), A366891(n))`
@@ -6926,21 +6847,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A366881.P15553619846576439945
-
-/-! ## A366881.P2888797862363629516
-
-`A366891(n)%A002203(n)`
--/
-
-namespace A366881.P2888797862363629516
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A366891 n) (A002203 n)
-
-end
-
-end A366881.P2888797862363629516
 
 /-! ## A366881.P14011769561589315325
 

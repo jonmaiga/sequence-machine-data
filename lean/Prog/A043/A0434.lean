@@ -46,7 +46,6 @@ import Seq.B002.C003
 import Seq.B002.C006
 import Seq.B002.C007
 import Seq.B003.C000
-import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C004
 import Seq.B004.C000
@@ -83,7 +82,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
@@ -1188,21 +1186,6 @@ end A043413
 The programs for A043414, there is no canonical definition to state claims against.
 -/
 
-/-! ## A043414.P2047660235409941100
-
-`A044553(n+1)+6%A200829(n+1)`
--/
-
-namespace A043414.P2047660235409941100
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A044553 (n + 1) + Int.tmod 6 (A200829 (n + 1))
-
-end
-
-end A043414.P2047660235409941100
-
 /-! ## A043414.P4811912333812811376
 
 `A271091(A020699(n))+A044173(n+1)`
@@ -1238,21 +1221,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A043416.P14834441708860267447
-
-/-! ## A043416.P12506887072539539537
-
-`A017041(A043415(n+1))%A075941(n+1)`
--/
-
-namespace A043416.P12506887072539539537
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A017041 (A043415 (n + 1)).toNat) (A075941 (n + 1))
-
-end
-
-end A043416.P12506887072539539537
 
 /-!
 # A043417: Numbers whose base-7 representation contains exactly one 6.
@@ -1432,73 +1400,6 @@ theorem P16320520258228525458.correct : P16320520258228525458.Spec := by
   simp only [A043418, Nat.add_sub_cancel]
 
 end A043418
-
-/-! ## A043418.P8254361507099920928
-
-`A068505(A043514(n+1)%A155005(2*n+5))`
--/
-
-namespace A043418.P8254361507099920928
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A068505 (Int.tmod (A043514 (n + 1)) (A155005 (2 * n + 5))).toNat
-
-end
-
-end A043418.P8254361507099920928
-
-namespace A043418
-
-/-- `A068505(A043514(n+1)%A155005(2*n+5))` -/
-def P8254361507099920928.Spec : Prop :=
-  ∀ n, P8254361507099920928.a n = A043418 (n + 1)
-
-end A043418
-
-/-! ## A043418.P14856261596655307067
-
-`A017053(A337141(n+1)%A321642(n))`
--/
-
-namespace A043418.P14856261596655307067
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A017053 (Int.tmod (A337141 (n + 1)) (A321642 n)).toNat
-
-end
-
-end A043418.P14856261596655307067
-
-namespace A043418
-
-/-- `A017053(A337141(n+1)%A321642(n))` -/
-def P14856261596655307067.Spec : Prop :=
-  ∀ n, P14856261596655307067.a n = A043418 (n + 1)
-
-end A043418
-
-/-!
-# A043419: Numbers whose base-7 representation contains exactly three 6's.
-
-The programs for A043419, there is no canonical definition to state claims against.
--/
-
-/-! ## A043419.P1802071412195071985
-
-`A017053(A043418(n+1)%A125522(n+1))`
--/
-
-namespace A043419.P1802071412195071985
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A017053 (Int.tmod (A043418 (n + 1)) (A125522 (n + 1))).toNat
-
-end
-
-end A043419.P1802071412195071985
 
 /-!
 # A043420: Numbers whose base-7 representation contains exactly four 6's.
@@ -3128,25 +3029,10 @@ end
 
 end A043436.P11632225339255482038
 
-/-! ## A043436.P6868315054269643283
-
-`A037462(A043348(n+1)%A096708(2*n+3))`
--/
-
-namespace A043436.P6868315054269643283
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A037462 (Int.tmod (A043348 (n + 1)) (A096708 (2 * n + 3))).toNat
-
-end
-
-end A043436.P6868315054269643283
-
 /-!
 # A043437: Numbers having one 4 in base 8.
 
-The programs for A043437, the canonical program `A043437.P12782922583909026684` is in `Seq.B002.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A043437 has offset 1).
+The programs for A043437, the canonical program `A043437.P12782922583909026684` is in `Seq.B002.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A043437 has offset 1).
 
 The definition of A043437 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1372 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3155,7 +3041,7 @@ The definition of A043437 is `conjectured`: the Lean definition is a formula tha
 
 `eq[1, A316865(A007094(n))]`
 
-The canonical program, it is in `Seq.B002.C000`.
+The canonical program, it is in `Seq.B002.C001`.
 -/
 
 namespace A043437
@@ -3362,7 +3248,7 @@ end A043440.P14299975934756799822
 /-!
 # A043441: Numbers having one 5 in base 8.
 
-The programs for A043441, the canonical program `A043441.P6379859131163105572` is in `Seq.B002.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A043441 has offset 1).
+The programs for A043441, the canonical program `A043441.P6379859131163105572` is in `Seq.B002.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A043441 has offset 1).
 
 The definition of A043441 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1372 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3371,7 +3257,7 @@ The definition of A043441 is `conjectured`: the Lean definition is a formula tha
 
 `eq[1, A316866(A007094(n))]`
 
-The canonical program, it is in `Seq.B002.C000`.
+The canonical program, it is in `Seq.B002.C001`.
 -/
 
 namespace A043441
@@ -3444,29 +3330,6 @@ namespace A043441
 /-- `eq[1, A316866(record[A222250(n)])]` -/
 def P8773428544289482006.Spec : Prop :=
   ∀ n, (P8773428544289482006.a n : ℤ) = A043441 (n + 1)
-
-end A043441
-
-/-! ## A043441.P1524654371445321923
-
-`A037471(A043389(n+1)%A398890(n+1))`
--/
-
-namespace A043441.P1524654371445321923
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A037471 (Int.tmod (A043389 (n + 1)) (A398890 (n + 1))).toNat
-
-end
-
-end A043441.P1524654371445321923
-
-namespace A043441
-
-/-- `A037471(A043389(n+1)%A398890(n+1))` -/
-def P1524654371445321923.Spec : Prop :=
-  ∀ n, P1524654371445321923.a n = A043441 (n + 1)
 
 end A043441
 
@@ -3548,36 +3411,6 @@ end A043443.P7914800213777571072
 The programs for A043444, there is no canonical definition to state claims against.
 -/
 
-/-! ## A043444.P18153181588931385434
-
-`A037471(A043392(n+1))%A043388(A075296(n+1))`
--/
-
-namespace A043444.P18153181588931385434
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A037471 (A043392 (n + 1)).toNat) (A043388 (A075296 (n + 1)).toNat)
-
-end
-
-end A043444.P18153181588931385434
-
-/-! ## A043444.P8199301819051128377
-
-`A037471(A043392(n+1)%A118078(n+1))`
--/
-
-namespace A043444.P8199301819051128377
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A037471 (Int.tmod (A043392 (n + 1)) (A118078 (n + 1))).toNat
-
-end
-
-end A043444.P8199301819051128377
-
 /-! ## A043444.P12611206570647890481
 
 `A037471(A043392(n+1))*A105700(A000043(n+1))`
@@ -3611,7 +3444,7 @@ end A043444.P18127625276767516463
 /-!
 # A043445: Numbers having exactly one 6 in base 8.
 
-The programs for A043445, the canonical program `A043445.P5603443380075508067` is in `Seq.B002.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A043445 has offset 1).
+The programs for A043445, the canonical program `A043445.P5603443380075508067` is in `Seq.B002.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A043445 has offset 1).
 
 The definition of A043445 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1372 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3620,7 +3453,7 @@ The definition of A043445 is `conjectured`: the Lean definition is a formula tha
 
 `eq[1, A316867(A007094(n))]`
 
-The canonical program, it is in `Seq.B002.C000`.
+The canonical program, it is in `Seq.B002.C001`.
 -/
 
 namespace A043445
@@ -3801,21 +3634,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A043446.P4594790962395317416
-
-/-! ## A043446.P13213133836366324070
-
-`A037474(A043418(n+1))%A001281(A031781(n+1))`
--/
-
-namespace A043446.P13213133836366324070
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A037474 (A043418 (n + 1)).toNat) (A001281 (A031781 (n + 1)).toNat)
-
-end
-
-end A043446.P13213133836366324070
 
 /-! ## A043446.P9686236396841489051
 
@@ -4061,21 +3879,6 @@ end A043450
 
 The programs for A043451, there is no canonical definition to state claims against.
 -/
-
-/-! ## A043451.P17711721073410249284
-
-`A004771(A043450(n+1)%A356638(2*n+1))`
--/
-
-namespace A043451.P17711721073410249284
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A004771 (Int.tmod (A043450 (n + 1)) (A356638 (2 * n + 1))).toNat
-
-end
-
-end A043451.P17711721073410249284
 
 /-! ## A043451.P11305345178317947222
 
@@ -5792,21 +5595,6 @@ end A043467.P7455620485296378601
 The programs for A043468, there is no canonical definition to state claims against.
 -/
 
-/-! ## A043468.P1307290568686779837
-
-`A037463(A043348(n+1)%A096708(2*n+3))`
--/
-
-namespace A043468.P1307290568686779837
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A037463 (Int.tmod (A043348 (n + 1)) (A096708 (2 * n + 3))).toNat
-
-end
-
-end A043468.P1307290568686779837
-
 /-! ## A043468.P17570360527102089876
 
 `A037472(lcm(3, A043384(n+1)))`
@@ -6399,21 +6187,6 @@ end A043474
 The programs for A043475, there is no canonical definition to state claims against.
 -/
 
-/-! ## A043475.P12226194307574110822
-
-`A037477(A043443(n+1))%A215327(n+9)`
--/
-
-namespace A043475.P12226194307574110822
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A037477 (A043443 (n + 1)).toNat) (A215327 (n + 9))
-
-end
-
-end A043475.P12226194307574110822
-
 /-! ## A043475.P6383604887268722163
 
 `A132792(A008805(n))+A037477(A043443(n+1))`
@@ -6479,36 +6252,6 @@ end A043475.P18360570793373564489
 
 The programs for A043476, there is no canonical definition to state claims against.
 -/
-
-/-! ## A043476.P1759155392848557400
-
-`A037472(A043392(n+1)%A350335(n+1))`
--/
-
-namespace A043476.P1759155392848557400
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A037472 (Int.tmod (A043392 (n + 1)) (A350335 (n + 1))).toNat
-
-end
-
-end A043476.P1759155392848557400
-
-/-! ## A043476.P17910196831698123931
-
-`A037472(A043392(n+1))%A043388(A075296(n+1))`
--/
-
-namespace A043476.P17910196831698123931
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A037472 (A043392 (n + 1)).toNat) (A043388 (A075296 (n + 1)).toNat)
-
-end
-
-end A043476.P17910196831698123931
 
 /-! ## A043476.P9137099868580394589
 
@@ -6726,36 +6469,6 @@ end
 
 end A043479.P9871012488536329087
 
-/-! ## A043479.P5246927977120174204
-
-`A037475(A043419(n+1))%A309092(A043427(n+1))`
--/
-
-namespace A043479.P5246927977120174204
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A037475 (A043419 (n + 1)).toNat) (A309092 (A043427 (n + 1)).toNat)
-
-end
-
-end A043479.P5246927977120174204
-
-/-! ## A043479.P18368617684999900281
-
-`A037477(A043447(n+1))%A309092(A043427(n+1))`
--/
-
-namespace A043479.P18368617684999900281
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A037477 (A043447 (n + 1)).toNat) (A309092 (A043427 (n + 1)).toNat)
-
-end
-
-end A043479.P18368617684999900281
-
 /-! ## A043479.P1959483040015387167
 
 `A037477(A043447(n+1))-A000038(A138906(n+1))`
@@ -6943,27 +6656,6 @@ def P512687386798737482.Spec : Prop :=
   ∀ n, P512687386798737482.a n = A043481 (n + 1)
 
 end A043481
-
-/-!
-# A043482: Numbers having two 7's in base 9.
-
-The programs for A043482, there is no canonical definition to state claims against.
--/
-
-/-! ## A043482.P8790020081819702235
-
-`A037477(A043450(n+1)%A356638(2*n+1))`
--/
-
-namespace A043482.P8790020081819702235
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A037477 (Int.tmod (A043450 (n + 1)) (A356638 (2 * n + 1))).toNat
-
-end
-
-end A043482.P8790020081819702235
 
 /-!
 # A043483: Numbers having three 7's in base 9.

@@ -22,7 +22,6 @@ import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
-import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
@@ -2898,36 +2897,6 @@ namespace A097430
 /-- `dr(1-∑[char[floor(π*n²)]])` -/
 def P11259231783782597430.Spec : Prop :=
   ∀ n, (P11259231783782597430.a n : ℤ) = A097430 (n + 1)
-
-end A097430
-
-/-! ## A097430.P12583116926700463725
-
-`(∑[char[floor(π*n²)]]-1)%6`
--/
-
-namespace A097430.P12583116926700463725
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊Real.pi * (n ^ 2 : ℝ)⌋
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  if ∃ j, f2 j = (n : ℤ) then 1 else 0
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ) - 1) 6
-
-end
-
-end A097430.P12583116926700463725
-
-namespace A097430
-
-/-- `(∑[char[floor(π*n²)]]-1)%6` -/
-def P12583116926700463725.Spec : Prop :=
-  ∀ n, P12583116926700463725.a n = A097430 (n + 1)
 
 end A097430
 

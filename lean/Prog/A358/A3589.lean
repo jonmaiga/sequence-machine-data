@@ -14,7 +14,6 @@ import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
-import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C018
 import Seq.B000.C019
@@ -31,11 +30,9 @@ import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C041
-import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C048
 import Seq.B000.C049
-import Seq.B000.C050
 import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
@@ -1886,21 +1883,6 @@ end A358966
 The programs for A358967, there is no canonical definition to state claims against.
 -/
 
-/-! ## A358967.P7446201104706373772
-
-`A359031(n)%A001875(n)`
--/
-
-namespace A358967.P7446201104706373772
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A359031 n) (A001875 n)
-
-end
-
-end A358967.P7446201104706373772
-
 /-! ## A358967.P4798294148283155670
 
 `A359031(and(n, A198275(n)))`
@@ -2005,21 +1987,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A358967.P12702820567879645600
-
-/-! ## A358967.P15182968117653956379
-
-`A359031(n)%A001792(n)`
--/
-
-namespace A358967.P15182968117653956379
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A359031 n) (A001792 n)
-
-end
-
-end A358967.P15182968117653956379
 
 /-! ## A358967.P16426612943578932405
 
@@ -2391,30 +2358,28 @@ end
 
 end A358973.P5678680069476741930
 
-/-! ## A358973.P5919494552925055030
+/-! ## A358973.P1050118146001304668
 
-`lt[0, char[A229109(n+1)]]`
+`comp[comp[A229109(n+1)]]`
 -/
 
-namespace A358973.P5919494552925055030
+namespace A358973.P1050118146001304668
 noncomputable section
 
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  0
-
-def f3 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A229109 (n + 1)
 
 open Classical in
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  if ∃ j, f3 j = (n : ℤ) then 1 else 0
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => ∀ j, f2 j ≠ (x : ℤ)) n
 
+open Classical in
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
+  SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n
 
 end
 
-end A358973.P5919494552925055030
+end A358973.P1050118146001304668
 
 /-! ## A358973.P8554196747294975947
 
@@ -2488,29 +2453,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A358973.P18212233092764914319
-
-/-! ## A358973.P1535220480943373470
-
-`comp[comp[A229109(n+1)]%A082140(n)]`
--/
-
-namespace A358973.P1535220480943373470
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A229109 (n + 1)
-
-open Classical in
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.nth (fun x => ∀ j, f2 j ≠ (x : ℤ)) n : ℤ) (A082140 n)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n
-
-end
-
-end A358973.P1535220480943373470
 
 /-!
 # A358974: a(n) is the least prime p such that q-p = n*(r-q) where p,q,r are consecutive primes.
@@ -3589,21 +3531,6 @@ end
 
 end A358991.P8012780918383727047
 
-/-! ## A358991.P8721452872413815985
-
-`A358992(n)%(A358993(n)%A001359(n+1))`
--/
-
-namespace A358991.P8721452872413815985
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A358992 n) (Int.tmod (A358993 n) (A001359 (n + 1)))
-
-end
-
-end A358991.P8721452872413815985
-
 /-!
 # A358992: a(n) is the number of digits in the product of the first n odd numbers not divisible by 5.
 
@@ -4091,21 +4018,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A358997.P17519692668448081043
-
-/-! ## A358997.P17296406590620897069
-
-`A285869(A018837(n)%A274384(n+2))`
--/
-
-namespace A358997.P17296406590620897069
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A285869 (Int.tmod (A018837 n) (A274384 (n + 2))).toNat
-
-end
-
-end A358997.P17296406590620897069
 
 /-! ## A358997.P511702852330814093
 

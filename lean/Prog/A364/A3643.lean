@@ -3893,21 +3893,6 @@ end
 
 end A364358.P10585985155518678470
 
-/-! ## A364358.P11398890907129131740
-
-`A294207(A217581(n+1)%A346447(n+1))`
--/
-
-namespace A364358.P11398890907129131740
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A294207 (Int.tmod (A217581 (n + 1)) (A346447 (n + 1))).toNat
-
-end
-
-end A364358.P11398890907129131740
-
 /-! ## A364358.P6569025122218047633
 
 `gcd(A018244(n+1), A271509(n+1))`
@@ -4312,21 +4297,6 @@ end A364362.P4837481512525781304
 
 The programs for A364366, there is no canonical definition to state claims against.
 -/
-
-/-! ## A364366.P8825098083071247554
-
-`A079487(A316670(1+n)%A000047(n))`
--/
-
-namespace A364366.P8825098083071247554
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A079487 (Int.tmod (A316670 (1 + n)) (A000047 n)).toNat
-
-end
-
-end A364366.P8825098083071247554
 
 /-! ## A364366.P3662278777415667067
 

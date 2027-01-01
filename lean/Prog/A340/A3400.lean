@@ -88,7 +88,6 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
-import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
@@ -791,24 +790,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A340014.P975526314870069940
-
-/-! ## A340014.P2566473868714107408
-
-`record[A305056(n+1)%A062185(n+1)]`
--/
-
-namespace A340014.P2566473868714107408
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A305056 (n + 1)) (A062185 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A340014.P2566473868714107408
 
 /-! ## A340014.P7577788957763241028
 
@@ -7957,7 +7938,7 @@ end A340081
 /-!
 # A340082: a(n) = A003958(n) / gcd(n-1, A003958(n)).
 
-The programs for A340082, the canonical program `A340082.P8525962363158034396` is in `Seq.B006.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A340082 has offset 1).
+The programs for A340082, the canonical program `A340082.P8525962363158034396` is in `Seq.B006.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A340082 has offset 1).
 
 The definition of A340082 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A003958, A340081, whose definitions are only conditional or conjectured, so it is only correct if theirs are. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -7966,7 +7947,7 @@ The definition of A340082 is `conditional`: the Lean definition is an OEIS formu
 
 `A003958(n+1)/A340081(n+1)`
 
-The canonical program, it is in `Seq.B006.C002`.
+The canonical program, it is in `Seq.B006.C001`.
 -/
 
 namespace A340082

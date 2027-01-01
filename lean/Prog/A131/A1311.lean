@@ -8869,21 +8869,6 @@ end
 
 end A131140.P9844619537349377168
 
-/-! ## A131140.P10808354301764332293
-
-`A037314(A000041(n))%A345397(n+1)`
--/
-
-namespace A131140.P10808354301764332293
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A037314 (A000041 n).toNat) (A345397 (n + 1))
-
-end
-
-end A131140.P10808354301764332293
-
 /-!
 # A131141: Signature permutation of a Catalan automorphism: row 3 of A122285.
 
@@ -9463,21 +9448,6 @@ end
 
 end A131146.P2317214258385214541
 
-/-! ## A131146.P744388030910846682
-
-`A131145(A131145(A131145(n)%A176589(n+1)))`
--/
-
-namespace A131146.P744388030910846682
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A131145 (A131145 (Int.tmod (A131145 n) (A176589 (n + 1))).toNat).toNat
-
-end
-
-end A131146.P744388030910846682
-
 /-!
 # A131147: Signature permutation of a Catalan automorphism: row 6 of A122285.
 
@@ -9790,21 +9760,6 @@ end
 
 end A131151.P9873058599921384408
 
-/-! ## A131151.P5809208182898719550
-
-`A131152(n)%A003064(n)`
--/
-
-namespace A131151.P5809208182898719550
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A131152 n) (A003064 n)
-
-end
-
-end A131151.P5809208182898719550
-
 /-!
 # A131153: Signature permutation of a Catalan automorphism: row 11 of A122285.
 
@@ -9925,24 +9880,6 @@ end
 
 end A131157.P17077708860374794561
 
-/-! ## A131157.P5802814711729415087
-
-`A130997(A122282(n)%p?[A122282(n)])`
--/
-
-namespace A131157.P5802814711729415087
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A122282 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A130997 (Int.tmod (A122282 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))).toNat
-
-end
-
-end A131157.P5802814711729415087
-
 /-! ## A131157.P7884886200066819391
 
 `A186746(A162663(n))+A130957(A130947(n))`
@@ -9957,21 +9894,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A131157.P7884886200066819391
-
-/-! ## A131157.P14973940094555757166
-
-`A130957(A130947(n)%A299073(3*(n+1)))`
--/
-
-namespace A131157.P14973940094555757166
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A130957 (Int.tmod (A130947 n) (A299073 (3 * (n + 1)))).toNat
-
-end
-
-end A131157.P14973940094555757166
 
 /-!
 # A131158: Signature permutation of a Catalan automorphism: row 19 of A122286.
@@ -9996,21 +9918,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A131158.P14483281736411461689
-
-/-! ## A131158.P4091947023212012651
-
-`A127292(A209861(n)%A018889(n+1))`
--/
-
-namespace A131158.P4091947023212012651
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A127292 (Int.tmod (A209861 n) (A018889 (n + 1))).toNat
-
-end
-
-end A131158.P4091947023212012651
 
 /-! ## A131158.P2758412181510073055
 
@@ -10114,21 +10021,6 @@ end
 
 end A131161.P7667783704887373617
 
-/-! ## A131161.P4419677439730177124
-
-`A122302(A130346(n)%A266988(3*n+4))`
--/
-
-namespace A131161.P4419677439730177124
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A122302 (Int.tmod (A130346 n) (A266988 (3 * n + 4))).toNat
-
-end
-
-end A131161.P4419677439730177124
-
 /-!
 # A131162: Signature permutation of a Catalan automorphism: row 20 of A122286.
 
@@ -10231,21 +10123,6 @@ end
 
 end A131164.P12435979688249361909
 
-/-! ## A131164.P8889816131303943715
-
-`A122349(A057504(n)%A214837(n+1))`
--/
-
-namespace A131164.P8889816131303943715
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A122349 (Int.tmod (A057504 n) (A214837 (n + 1))).toNat
-
-end
-
-end A131164.P8889816131303943715
-
 /-!
 # A131165: Signature permutation of a Catalan automorphism: row 19 of A122285.
 
@@ -10269,21 +10146,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A131165.P7701131563871760016
-
-/-! ## A131165.P16591030895430328040
-
-`A130381(A069768(n)%A123694(n+2))`
--/
-
-namespace A131165.P16591030895430328040
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A130381 (Int.tmod (A069768 n) (A123694 (n + 2))).toNat
-
-end
-
-end A131165.P16591030895430328040
 
 /-!
 # A131166: Signature permutation of a Catalan automorphism: row 14 of A122286.
@@ -10422,21 +10284,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A131169.P12117739740592824846
-
-/-! ## A131169.P15535798224576152132
-
-`A131170(n)%A003064(n)`
--/
-
-namespace A131169.P15535798224576152132
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A131170 n) (A003064 n)
-
-end
-
-end A131169.P15535798224576152132
 
 /-!
 # A131171: Signature permutation of a Catalan automorphism: row 12 of A122285.
@@ -13355,21 +13202,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A131194.P6332345155282027065
-
-/-! ## A131194.P4346298604079056273
-
-`A210759(A316413(n+1)%A254625(n+1))`
--/
-
-namespace A131194.P4346298604079056273
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A210759 (Int.tmod (A316413 (n + 1)) (A254625 (n + 1))).toNat
-
-end
-
-end A131194.P4346298604079056273
 
 /-!
 # A131195: Nonprime record values of Euler's totient function (A000010): 1 and composite n such that phi(n) is greater than all smaller composites.

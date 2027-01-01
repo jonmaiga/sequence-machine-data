@@ -96,13 +96,14 @@ import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
+import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
+import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -3342,21 +3343,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A104014.P6173399708705712250
-
-/-! ## A104014.P12493310199188171491
-
-`A233411(A118106(2*(n+1))%A161807(3*n))`
--/
-
-namespace A104014.P12493310199188171491
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A233411 (Int.tmod (A118106 (2 * (n + 1))) (A161807 (3 * n))).toNat
-
-end
-
-end A104014.P12493310199188171491
 
 /-!
 # A104015: Binary expansion of Euler's constant (or Euler-Mascheroni constant) gamma (A001620).

@@ -83,7 +83,6 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
-import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
@@ -353,21 +352,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A378103.P14165284990997462845
-
-/-! ## A378103.P13296912645587953222
-
-`A003714(A378340(n+3)%A112709(n+4))`
--/
-
-namespace A378103.P13296912645587953222
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003714 (Int.tmod (A378340 (n + 3)) (A112709 (n + 4))).toNat
-
-end
-
-end A378103.P13296912645587953222
 
 /-! ## A378103.P12598282735852704916
 
@@ -1124,21 +1108,6 @@ end
 
 end A378112.P1867631982796706650
 
-/-! ## A378112.P10700423337728217975
-
-`A005579(A264909(n)%A014886(n+1))`
--/
-
-namespace A378112.P10700423337728217975
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005579 (Int.tmod (A264909 n) (A014886 (n + 1))).toNat
-
-end
-
-end A378112.P10700423337728217975
-
 /-!
 # A378113: Number of n-tuples (p_1, p_2, ..., p_n) of Dyck paths of semilength n, such that each p_i is never below p_{i-1} and the upper path p_n only touches the x-axis at its endpoints.
 
@@ -1833,12 +1802,12 @@ def P8893116237219432931.Spec : Prop :=
 
 end A378123
 
-/-! ## A378123.P11703294817780567445
+/-! ## A378123.P10487547659340059039
 
-`A056239(∏{p}[∑[A008578(n+3)], 2%#²])`
+`A056239(∏{p}[∑[A008578(n+3)], 2])`
 -/
 
-namespace A378123.P11703294817780567445
+namespace A378123.P10487547659340059039
 noncomputable section
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
@@ -1848,17 +1817,17 @@ def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   ∑ j ∈ Finset.range (n + 1), f2 j
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A056239 (∏ p ∈ Nat.primeFactors (f1 n).natAbs, 2 % p ^ 2)
+  A056239 (∏ p ∈ Nat.primeFactors (f1 n).natAbs, 2)
 
 end
 
-end A378123.P11703294817780567445
+end A378123.P10487547659340059039
 
 namespace A378123
 
-/-- `A056239(∏{p}[∑[A008578(n+3)], 2%#²])` -/
-def P11703294817780567445.Spec : Prop :=
-  ∀ n, P11703294817780567445.a n = A378123 (n + 1)
+/-- `A056239(∏{p}[∑[A008578(n+3)], 2])` -/
+def P10487547659340059039.Spec : Prop :=
+  ∀ n, P10487547659340059039.a n = A378123 (n + 1)
 
 end A378123
 
@@ -4461,32 +4430,6 @@ theorem P11771161171678520695.correct : P11771161171678520695.Spec := by
 
 end A378181
 
-/-! ## A378181.P15082626555712495054
-
-`A355393(∏{e}[n+1, #+1]%A123142(n))`
--/
-
-namespace A378181.P15082626555712495054
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A355393 (Int.tmod ((∏ p ∈ Nat.primeFactors (f1 n), (Nat.factorization (f1 n) p + 1) : ℕ) : ℤ) (A123142 (n + 64))).toNat
-
-end
-
-end A378181.P15082626555712495054
-
-namespace A378181
-
-/-- `A355393(∏{e}[n+1, #+1]%A123142(n))` -/
-def P15082626555712495054.Spec : Prop :=
-  ∀ n, P15082626555712495054.a n = A378181 (n + 1)
-
-end A378181
-
 /-! ## A378181.P341944021195964185
 
 `A028335(A000005(n+1))%A128679(n+1)`
@@ -4977,21 +4920,6 @@ end A378196.P6388157462454030018
 The programs for A378198, there is no canonical definition to state claims against.
 -/
 
-/-! ## A378198.P10242658104699608615
-
-`A258076(A130403(n)%A386419(n+1))`
--/
-
-namespace A378198.P10242658104699608615
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A258076 (Int.tmod (A130403 n) (A386419 (n + 1))).toNat
-
-end
-
-end A378198.P10242658104699608615
-
 /-! ## A378198.P16606750908248589040
 
 `A374996(7^A122286(n))`
@@ -5006,21 +4934,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A378198.P16606750908248589040
-
-/-! ## A378198.P3100977526611887988
-
-`A091449(A122283(n)%A008986(n+2))`
--/
-
-namespace A378198.P3100977526611887988
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A091449 (Int.tmod (A122283 n) (A008986 (n + 2))).toNat
-
-end
-
-end A378198.P3100977526611887988
 
 /-! ## A378198.P15725763651376318274
 

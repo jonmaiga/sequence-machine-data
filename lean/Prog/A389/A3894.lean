@@ -4569,29 +4569,6 @@ def P17934889466836041340.Spec : Prop :=
 
 end A389453
 
-/-! ## A389453.P1662643498386720533
-
-`A371192(A368333(n+1)%floor((n+1)*sqrt(35/11)))`
--/
-
-namespace A389453.P1662643498386720533
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A371192 (Int.tmod (A368333 (n + 1)) ⌊(n + 1 : ℝ) * Real.sqrt ((35 : ℚ) / 11 : ℝ)⌋).toNat
-
-end
-
-end A389453.P1662643498386720533
-
-namespace A389453
-
-/-- `A371192(A368333(n+1)%floor((n+1)*sqrt(35/11)))` -/
-def P1662643498386720533.Spec : Prop :=
-  ∀ n, P1662643498386720533.a n = A389453 (n + 1)
-
-end A389453
-
 /-!
 # A389454: Arithmetic derivative of the largest unitary divisor of n that is a term in A048103 (not divisible by p^p for any prime p).
 

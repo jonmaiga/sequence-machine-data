@@ -103,7 +103,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers_references
@@ -925,29 +924,6 @@ namespace A225215
 /-- `ceil(sqrt(record[(abs(1-n)-2)²]/3+1))-1` -/
 def P5453036068026155333.Spec : Prop :=
   ∀ n, P5453036068026155333.a n = A225215 (n + 1)
-
-end A225215
-
-/-! ## A225215.P10339884116084846171
-
-`floor((acot(n+1)+n+1)/sqrt(3))%(3*n+4)`
--/
-
-namespace A225215.P10339884116084846171
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊(SequenceMachineLib.acot (n + 1 : ℝ) + (n : ℝ) + 1) / Real.sqrt (3 : ℝ)⌋ (3 * n + 4 : ℤ)
-
-end
-
-end A225215.P10339884116084846171
-
-namespace A225215
-
-/-- `floor((acot(n+1)+n+1)/sqrt(3))%(3*n+4)` -/
-def P10339884116084846171.Spec : Prop :=
-  ∀ n, P10339884116084846171.a n = A225215 (n + 1)
 
 end A225215
 
@@ -5212,21 +5188,6 @@ end A225249.P8396073183541619516
 The programs for A225250, there is no canonical definition to state claims against.
 -/
 
-/-! ## A225250.P2835741412432262387
-
-`A225251(n+1)-A002378(n)%A080315(n)`
--/
-
-namespace A225250.P2835741412432262387
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A225251 (n + 1) - Int.tmod (A002378 n) (A080315 n)
-
-end
-
-end A225250.P2835741412432262387
-
 /-! ## A225250.P3482471858952447362
 
 `A225251(A242474(n+1))-∑[2*n]`
@@ -5265,21 +5226,6 @@ end A225250.P2403986457888660474
 
 The programs for A225251, there is no canonical definition to state claims against.
 -/
-
-/-! ## A225251.P16077466757879215712
-
-`A225250(n+1)+A002378(n)%A080315(n)`
--/
-
-namespace A225251.P16077466757879215712
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A225250 (n + 1) + Int.tmod (A002378 n) (A080315 n)
-
-end
-
-end A225251.P16077466757879215712
 
 /-! ## A225251.P7624240361775927054
 

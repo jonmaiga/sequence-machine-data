@@ -384,29 +384,6 @@ def P11205117547223970845.Spec : Prop :=
 
 end A366902
 
-/-! ## A366902.P8255054355177109912
-
-`A134310(A051903(n+1)%A332319(n+5))`
--/
-
-namespace A366902.P8255054355177109912
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A134310 (Int.tmod (A051903 (n + 1)) (A332319 (n + 5))).toNat
-
-end
-
-end A366902.P8255054355177109912
-
-namespace A366902
-
-/-- `A134310(A051903(n+1)%A332319(n+5))` -/
-def P8255054355177109912.Spec : Prop :=
-  ∀ n, P8255054355177109912.a n = A366902 (n + 1)
-
-end A366902
-
 /-!
 # A366903: The sum of exponentially odious divisors of n.
 
@@ -1351,27 +1328,6 @@ def P9000904032420004951.Spec : Prop :=
   ∀ n, P9000904032420004951.a n = A366919 (n + 1)
 
 end A366919
-
-/-!
-# A366921: a(n) is the least prime factor > 3 of 10^n - 1.
-
-The programs for A366921, there is no canonical definition to state claims against.
--/
-
-/-! ## A366921.P14497700385627251156
-
-`A007138(A007947(n+2)%A087886(2*(n+2)))`
--/
-
-namespace A366921.P14497700385627251156
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007138 (Int.tmod (A007947 (n + 2)) (A087886 (2 * (n + 2)))).toNat
-
-end
-
-end A366921.P14497700385627251156
 
 /-!
 # A366922: a(n) is the exponent of 3 in the prime factorization of 10^n - 1.

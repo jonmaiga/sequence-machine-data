@@ -1432,29 +1432,6 @@ def P9817945105531508051.Spec : Prop :=
 
 end A336224
 
-/-! ## A336224.P1754546564195807875
-
-`A389497(n+1)%A002189(n)`
--/
-
-namespace A336224.P1754546564195807875
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A389497 (n + 1)) (A002189 n)
-
-end
-
-end A336224.P1754546564195807875
-
-namespace A336224
-
-/-- `A389497(n+1)%A002189(n)` -/
-def P1754546564195807875.Spec : Prop :=
-  ∀ n, P1754546564195807875.a n = A336224 (n + 1)
-
-end A336224
-
 /-!
 # A336225: Table read by antidiagonals: T(n, k) = digitsum(n*k) with n >= 0 and k >= 0.
 

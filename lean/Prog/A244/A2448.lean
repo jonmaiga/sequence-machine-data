@@ -103,7 +103,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.bitwise_constants
@@ -3051,24 +3050,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A244807.P5635797418590157485
-
-/-! ## A244807.P14708410625471960751
-
-`A007376(∑[a(n-1)+6]+1)%15` with `a(0)=0, a(1)=1`
--/
-
-namespace A244807.P14708410625471960751
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 1] fun n f1 =>
-  f1 (n - 1) + 6
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A007376 (∑ j ∈ Finset.range (n + 1), f1 j + 1)) 15
-
-end
-
-end A244807.P14708410625471960751
 
 /-!
 # A244808: The hexagonal spiral of Champernowne, read along the 60-degree ray.
@@ -6129,21 +6110,6 @@ end A244860.P4426284831122268427
 The programs for A244862, there is no canonical definition to state claims against.
 -/
 
-/-! ## A244862.P11687478257664822444
-
-`A373794(n+1)%A065557(A250120(n))`
--/
-
-namespace A244862.P11687478257664822444
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A373794 (n + 1)) (A065557 (A250120 n).toNat)
-
-end
-
-end A244862.P11687478257664822444
-
 /-! ## A244862.P6485745504226034786
 
 `A373794(n+1)+A098108(A195024(n+1))`
@@ -6248,21 +6214,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A244862.P798424360778288272
-
-/-! ## A244862.P12893297116272823493
-
-`A373794(n+1)%A052242(A033638(n))`
--/
-
-namespace A244862.P12893297116272823493
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A373794 (n + 1)) (A052242 (A033638 n).toNat)
-
-end
-
-end A244862.P12893297116272823493
 
 /-!
 # A244863: Semiprimes whose digit sum is a perfect square.
@@ -7587,32 +7538,6 @@ namespace A244868
 /-- `Δ[A004068(∑[n])]` -/
 def P11143008144684791235.Spec : Prop :=
   ∀ n, P11143008144684791235.a n = A244868 n
-
-end A244868
-
-/-! ## A244868.P1824753970705349705
-
-`Δ[A004068(A000217(n))%A017560(n)]`
--/
-
-namespace A244868.P1824753970705349705
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A004068 (A000217 n).toNat) (A017560 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A244868.P1824753970705349705
-
-namespace A244868
-
-/-- `Δ[A004068(A000217(n))%A017560(n)]` -/
-def P1824753970705349705.Spec : Prop :=
-  ∀ n, P1824753970705349705.a n = A244868 n
 
 end A244868
 
@@ -10471,7 +10396,7 @@ end A244890.P14941582715851253231
 /-!
 # A244892: a(n) = a(n-a(n-1)) with initial values 5,2,5,2.
 
-The programs for A244892, the canonical program `A244892.P9673838035700945392` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A244892 has offset 0).
+The programs for A244892, the canonical program `A244892.P9673838035700945392` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A244892 has offset 0).
 
 The definition of A244892 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `a(n-a(n-1))` (program `A244892.P9673838035700945392`, by `A244892.P9673838035700945392.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -10480,7 +10405,7 @@ The definition of A244892 is `verified`: the Lean definition is proven equivalen
 
 `a(n-a(n-1))` with `a(0)=5, a(1)=2, a(2)=5, a(3)=2`
 
-The canonical program, it is in `Seq.B000.C038`.
+The canonical program, it is in `Seq.B000.C039`.
 -/
 
 namespace A244892
@@ -10498,7 +10423,7 @@ end A244892
 /-!
 # A244893: a(n) = a(n-a(n-1)) with initial values 2,3,2.
 
-The programs for A244893, the canonical program `A244893.P3866079690777160842` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A244893 has offset 1).
+The programs for A244893, the canonical program `A244893.P3866079690777160842` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A244893 has offset 1).
 
 The definition of A244893 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `a(n-a(n-1))` (program `A244893.P3866079690777160842`, by `A244893.P3866079690777160842.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -10507,7 +10432,7 @@ The definition of A244893 is `verified`: the Lean definition is proven equivalen
 
 `a(n-a(n-1))` with `a(0)=2, a(1)=3, a(2)=2`
 
-The canonical program, it is in `Seq.B000.C038`.
+The canonical program, it is in `Seq.B000.C039`.
 -/
 
 namespace A244893
@@ -10672,7 +10597,7 @@ end A244894.P7325869597337612896
 /-!
 # A244895: Period 5: repeat [0, 1, 1, -1, -1].
 
-The programs for A244895, the canonical program `A244895.P3287071687313047282` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A244895 has offset 0).
+The programs for A244895, the canonical program `A244895.P3287071687313047282` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A244895 has offset 0).
 
 The definition of A244895 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A244895.anchor (n : ℕ) : A244895 n = [0, 1, 1, -1, -1].getD (n % 5) 0` in `Proof.A244.A244895`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -10681,7 +10606,7 @@ The definition of A244895 is `verified`: an anchor theorem with a hand-written p
 
 `ogf((x+x^2-x^3-x^4)/(1-x^5))`
 
-The canonical program, it is in `Seq.B000.C038`.
+The canonical program, it is in `Seq.B000.C039`.
 -/
 
 namespace A244895

@@ -3543,27 +3543,6 @@ end
 end A110949.P3874090199630356680
 
 /-!
-# A110950: a(n) = permanent of an n X n matrix M of zeros and ones defined as follows: if we concatenate the rows of M to form a vector v of length n^2, v_i = 0 if i is prime and v_i = 1, otherwise.
-
-The programs for A110950, there is no canonical definition to state claims against.
--/
-
-/-! ## A110950.P14442791921822298880
-
-`A033036(A104371(n+1)%A125222(3*(n+1)))`
--/
-
-namespace A110950.P14442791921822298880
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A033036 (Int.tmod (A104371 (n + 1)) (A125222 (3 * (n + 1)))).toNat
-
-end
-
-end A110950.P14442791921822298880
-
-/-!
 # A110951: a(n) = permanent of an n X n matrix M of zeros and ones defined as follows: if we concatenate the rows of M to form a vector v of length n^2, v_i = 0 if i is a Fibonacci number and v_i = 1, otherwise.
 
 The programs for A110951, there is no canonical definition to state claims against.

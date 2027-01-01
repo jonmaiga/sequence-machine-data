@@ -92,6 +92,7 @@ import Seq.Opaque.C012
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
+import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
@@ -3507,21 +3508,6 @@ end A328242
 
 The programs for A328243, there is no canonical definition to state claims against.
 -/
-
-/-! ## A328243.P4111032012409196292
-
-`A369240(A306202(n+1)%A003022(3*n+4))`
--/
-
-namespace A328243.P4111032012409196292
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A369240 (Int.tmod (A306202 (n + 1)) (A003022 (3 * n + 4))).toNat
-
-end
-
-end A328243.P4111032012409196292
 
 /-! ## A328243.P2109563895740289521
 

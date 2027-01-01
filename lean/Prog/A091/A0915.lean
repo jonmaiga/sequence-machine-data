@@ -1894,95 +1894,26 @@ theorem P11767486297331256816.correct : P11767486297331256816.Spec := by
 
 end A091522
 
-/-! ## A091522.P8210261082646101976
+/-! ## A091522.P13437967569474368307
 
-`abs(floor((2*a(n-1)+1)/sqrt(2)))` with `a(0)=5`
+`floor((2*a(n-1)+1)/sqrt(2))` with `a(0)=5`
 -/
 
-namespace A091522.P8210261082646101976
+namespace A091522.P13437967569474368307
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.rec [5] fun n a =>
-  |⌊(2 * a (n - 1) + 1 : ℝ) / Real.sqrt (2 : ℝ)⌋|
+  ⌊(2 * a (n - 1) + 1 : ℝ) / Real.sqrt (2 : ℝ)⌋
 
 end
 
-end A091522.P8210261082646101976
+end A091522.P13437967569474368307
 
 namespace A091522
 
-/-- `abs(floor((2*a(n-1)+1)/sqrt(2)))` -/
-def P8210261082646101976.Spec : Prop :=
-  ∀ n, P8210261082646101976.a n = A091522 (n + 1)
-
-end A091522
-
-/-! ## A091522.P9761946853721949987
-
-`floor((2*a(n-1)+1)/sqrt(2))%(2*a(n-1))` with `a(0)=5`
--/
-
-namespace A091522.P9761946853721949987
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [5] fun n a =>
-  Int.tmod ⌊(2 * a (n - 1) + 1 : ℝ) / Real.sqrt (2 : ℝ)⌋ (2 * a (n - 1))
-
-end
-
-end A091522.P9761946853721949987
-
-namespace A091522
-
-/-- `floor((2*a(n-1)+1)/sqrt(2))%(2*a(n-1))` -/
-def P9761946853721949987.Spec : Prop :=
-  ∀ n, P9761946853721949987.a n = A091522 (n + 1)
-
-end A091522
-
-/-! ## A091522.P7963250562653146796
-
-`floor((2*a(n-1)+1)/sqrt(2))*A060576(n+1)` with `a(0)=5`
--/
-
-namespace A091522.P7963250562653146796
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [5] fun n a =>
-  ⌊(2 * a (n - 1) + 1 : ℝ) / Real.sqrt (2 : ℝ)⌋ * A060576 (n + 1)
-
-end
-
-end A091522.P7963250562653146796
-
-namespace A091522
-
-/-- `floor((2*a(n-1)+1)/sqrt(2))*A060576(n+1)` -/
-def P7963250562653146796.Spec : Prop :=
-  ∀ n, P7963250562653146796.a n = A091522 (n + 1)
-
-end A091522
-
-/-! ## A091522.P335541873676940401
-
-`floor((2*a(n-1)+1)/sqrt(2))%A091523(n+1)` with `a(0)=5`
--/
-
-namespace A091522.P335541873676940401
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [5] fun n a =>
-  Int.tmod ⌊(2 * a (n - 1) + 1 : ℝ) / Real.sqrt (2 : ℝ)⌋ (A091523 (n + 1))
-
-end
-
-end A091522.P335541873676940401
-
-namespace A091522
-
-/-- `floor((2*a(n-1)+1)/sqrt(2))%A091523(n+1)` -/
-def P335541873676940401.Spec : Prop :=
-  ∀ n, P335541873676940401.a n = A091522 (n + 1)
+/-- `floor((2*a(n-1)+1)/sqrt(2))` -/
+def P13437967569474368307.Spec : Prop :=
+  ∀ n, P13437967569474368307.a n = A091522 (n + 1)
 
 end A091522
 
@@ -8800,21 +8731,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A091580.P1376453928037072500
-
-/-! ## A091580.P3476647521663301429
-
-`A088669(n)%A333980((1-n)²+1)`
--/
-
-namespace A091580.P3476647521663301429
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A088669 n) (A333980 ((1 - (n : ℤ)) ^ 2 + 1).toNat)
-
-end
-
-end A091580.P3476647521663301429
 
 /-! ## A091580.P17851576483985043182
 

@@ -4207,24 +4207,6 @@ end
 
 end A214528.P1609997630350935637
 
-/-! ## A214528.P2038135815664596362
-
-`∏[A102632(2*n+5)%A103032(3*n+2)]`
--/
-
-namespace A214528.P2038135815664596362
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A102632 (2 * n + 5)) (A103032 (3 * n + 2))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∏ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A214528.P2038135815664596362
-
 /-! ## A214528.P7894895878135256977
 
 `A281230(n!)`
@@ -8308,24 +8290,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A214583.P7207954571922574758
-
-/-! ## A214583.P15959822784053248062
-
-`record[A224075(n+1)%A090961(n+4)+1]`
--/
-
-namespace A214583.P15959822784053248062
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A224075 (n + 1)) (A090961 (n + 4)) + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A214583.P15959822784053248062
 
 /-! ## A214583.P15249783961143360738
 

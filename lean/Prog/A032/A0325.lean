@@ -95,7 +95,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import Tactics.Generated.floor_residues
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.unfold_grind_references
@@ -579,68 +578,6 @@ def P15981262622696406184.Spec : Prop :=
 
 end A032512
 
-/-! ## A032512.P3516865247816245268
-
-`∑[fp[(n+1)²²]]%(n+1)²`
--/
-
-namespace A032512.P3516865247816245268
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ((n + 1) ^ 2) ^ 2
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => n < f2 j) 0
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∑ j ∈ Finset.range (n + 1), f1 j) % (n + 1) ^ 2
-
-end
-
-end A032512.P3516865247816245268
-
-namespace A032512
-
-/-- `∑[fp[(n+1)²²]]%(n+1)²` -/
-def P3516865247816245268.Spec : Prop :=
-  ∀ n, (P3516865247816245268.a n : ℤ) = A032512 n
-
-end A032512
-
-/-! ## A032512.P9858875048019617496
-
-`∑[∑[char[(n+1)²²]]]%(n²+2+n)`
--/
-
-namespace A032512.P9858875048019617496
-noncomputable section
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ((n + 1) ^ 2) ^ 2
-
-open Classical in
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  if ∃ j, f3 j = n then 1 else 0
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∑ j ∈ Finset.range (n + 1), f1 j) % (n ^ 2 + 2 + n)
-
-end
-
-end A032512.P9858875048019617496
-
-namespace A032512
-
-/-- `∑[∑[char[(n+1)²²]]]%(n²+2+n)` -/
-def P9858875048019617496.Spec : Prop :=
-  ∀ n, (P9858875048019617496.a n : ℤ) = A032512 n
-
-end A032512
-
 /-! ## A032512.P465950241514210513
 
 `∑[∑[char[A000290(n)²]]]-(n+1)`
@@ -1001,32 +938,6 @@ namespace A032513
 /-- `∑[∑[char[n*A000290(n)²]]]-1-n` -/
 def P7242642117606912358.Spec : Prop :=
   ∀ n, P7242642117606912358.a n = A032513 n
-
-end A032513
-
-/-! ## A032513.P10839486382257125752
-
-`∑[floor(n^(1/5))]%A133263(n+1)`
--/
-
-namespace A032513.P10839486382257125752
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℝ) ^ ((1 : ℚ) / 5 : ℝ)⌋
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (∑ j ∈ Finset.range (n + 1), f1 j) (A133263 (n + 1))
-
-end
-
-end A032513.P10839486382257125752
-
-namespace A032513
-
-/-- `∑[floor(n^(1/5))]%A133263(n+1)` -/
-def P10839486382257125752.Spec : Prop :=
-  ∀ n, P10839486382257125752.a n = A032513 n
 
 end A032513
 
@@ -3961,32 +3872,6 @@ def P1736118100035705448.Spec : Prop :=
 /-- Found by the tactic `floor_residues`. -/
 theorem P1736118100035705448.correct : P1736118100035705448.Spec := by
   sequence_tactic Tactics.floor_residues [A032525] [A032525.P1736118100035705448.a, A032525.P10829071454421506549.a] []
-
-end A032525
-
-/-! ## A032525.P11763665407160310284
-
-`floor(7*n*n/2)%∑[12*n+2]`
--/
-
-namespace A032525.P11763665407160310284
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  12 * n + 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊(7 * n : ℚ) * ((n : ℚ) / 2)⌋ ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ)
-
-end
-
-end A032525.P11763665407160310284
-
-namespace A032525
-
-/-- `floor(7*n*n/2)%∑[12*n+2]` -/
-def P11763665407160310284.Spec : Prop :=
-  ∀ n, P11763665407160310284.a n = A032525 n
 
 end A032525
 

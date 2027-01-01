@@ -6081,21 +6081,6 @@ end
 
 end A316858.P16834454237051726852
 
-/-! ## A316858.P12970075161608105098
-
-`A316859(n+1)%A046049(n+4)`
--/
-
-namespace A316858.P12970075161608105098
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A316859 (n + 1)) (A046049 (n + 4))
-
-end
-
-end A316858.P12970075161608105098
-
 /-! ## A316858.P18285499207035474096
 
 `lcm(A040000(C(n, 5)), A316859(n+1))`
@@ -6110,21 +6095,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A316858.P18285499207035474096
-
-/-! ## A316858.P8495047572173068094
-
-`A316859(n+1)%A000143(A053375(n))`
--/
-
-namespace A316858.P8495047572173068094
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A316859 (n + 1)) (A000143 (A053375 n).toNat)
-
-end
-
-end A316858.P8495047572173068094
 
 /-!
 # A316860: Integers k that do not divide A053818(k).
@@ -11303,21 +11273,6 @@ end
 
 end A316893.P9643478582481887495
 
-/-! ## A316893.P7556269957777075316
-
-`A316897(1+n)%A316887(n+1)`
--/
-
-namespace A316893.P7556269957777075316
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A316897 (1 + n)) (A316887 (n + 1))
-
-end
-
-end A316893.P7556269957777075316
-
 /-! ## A316893.P14277376910263649998
 
 `A316897(n+1)^A124010(A316887(n+1))`
@@ -11434,21 +11389,6 @@ end A316895.P7291083858931404644
 
 The programs for A316896, there is no canonical definition to state claims against.
 -/
-
-/-! ## A316896.P13534872797129401232
-
-`A051908(A331737(n+1)%A318587(n+1))`
--/
-
-namespace A316896.P13534872797129401232
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A051908 (Int.tmod (A331737 (n + 1)) (A318587 (n + 1))).toNat
-
-end
-
-end A316896.P13534872797129401232
 
 /-! ## A316896.P17692263978080830558
 

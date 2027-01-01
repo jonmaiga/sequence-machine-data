@@ -2153,21 +2153,6 @@ end
 
 end A259430.P17726402738187519267
 
-/-! ## A259430.P7495012099983465960
-
-`A007918(A008726(n)%A370808(3*n+4))`
--/
-
-namespace A259430.P7495012099983465960
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007918 (Int.tmod (A008726 n) (A370808 (3 * n + 4))).toNat
-
-end
-
-end A259430.P7495012099983465960
-
 /-!
 # A259431: Inverse of permutation in A183209.
 
@@ -4865,21 +4850,6 @@ end A259472.P2282175886353472646
 
 The programs for A259475, there is no canonical definition to state claims against.
 -/
-
-/-! ## A259475.P17510888320188617073
-
-`A361952(n)%A046002(n+1)`
--/
-
-namespace A259475.P17510888320188617073
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A361952 n) (A046002 (n + 1))
-
-end
-
-end A259475.P17510888320188617073
 
 /-! ## A259475.P6619465084910376738
 

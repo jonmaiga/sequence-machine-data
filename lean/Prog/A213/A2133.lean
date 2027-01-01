@@ -3129,24 +3129,6 @@ end
 
 end A213363.P10326209287575753249
 
-/-! ## A213363.P3456042874822460784
-
-`∑[A213361(abs(xor(n, -1)))%9]`
--/
-
-namespace A213363.P3456042874822460784
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A213361 |Int.xor (n : ℤ) (-1)|.toNat) 9
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A213363.P3456042874822460784
-
 /-! ## A213363.P15422452078271397498
 
 `A001281(A213364(n+1))`

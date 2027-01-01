@@ -35,7 +35,6 @@ import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C038
 import Seq.B000.C039
-import Seq.B000.C040
 import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
@@ -3336,27 +3335,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A024821.P17210129035669963424
-
-/-!
-# A024823: Least m such that if r and s in {1/2, 1/5, 1/8,..., 1/(3n-1)}, satisfy r < s, then r < k/m < s for some integer k.
-
-The programs for A024823, there is no canonical definition to state claims against.
--/
-
-/-! ## A024823.P7175730474330348667
-
-`A263807(A001651(n+1)%A109458(n))`
--/
-
-namespace A024823.P7175730474330348667
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A263807 (Int.tmod (A001651 (n + 1)) (A109458 n)).toNat
-
-end
-
-end A024823.P7175730474330348667
 
 /-!
 # A024824: a(n) = least m such that if r and s in {1/3, 1/6, 1/9,..., 1/3n} satisfy r < s, then r < k/m < s for some integer k.
@@ -8679,7 +8657,7 @@ end A024874
 /-!
 # A024875: a(n) = s(1)s(n) + s(2)s(n-1) + ... + s(k)s(n-k+1), where k = floor( n/2 ), s = natural numbers >= 3.
 
-The programs for A024875, the canonical program `A024875.P9147129307490151332` is in `Seq.B000.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A024875 has offset 2).
+The programs for A024875, the canonical program `A024875.P9147129307490151332` is in `Seq.B000.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A024875 has offset 2).
 
 The definition of A024875 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -8688,7 +8666,7 @@ The definition of A024875 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((12+3x-13x^2-2x^3+4x^4)/(1-x-3x^2+3x^3+3x^4-3x^5-x^6+x^7))`
 
-The canonical program, it is in `Seq.B000.C005`.
+The canonical program, it is in `Seq.B000.C006`.
 -/
 
 namespace A024875

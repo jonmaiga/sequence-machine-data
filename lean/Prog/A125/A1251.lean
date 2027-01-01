@@ -24,7 +24,6 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
@@ -113,7 +112,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.floor_residues
 import Tactics.Generated.floor_residues_references
@@ -7284,21 +7282,6 @@ end
 
 end A125158.P9458430413191338979
 
-/-! ## A125158.P12479220082919748074
-
-`A305829(A324347(n)%A194133(3*n+4))`
--/
-
-namespace A125158.P12479220082919748074
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A305829 (Int.tmod (A324347 n) (A194133 (3 * n + 4))).toNat
-
-end
-
-end A125158.P12479220082919748074
-
 /-! ## A125158.P298048616185150535
 
 `gcd((floor(n/(xor(n, n+1)+1))+1)², A217016(n+1))`
@@ -8706,32 +8689,6 @@ namespace A125168
 /-- `gcd(A070824(n+1)+1, C(n+1, n))` -/
 def P2651419398058423781.Spec : Prop :=
   ∀ n, (P2651419398058423781.a n : ℤ) = A125168 (n + 1)
-
-end A125168
-
-/-! ## A125168.P3564962076738188123
-
-`gcd(Δ[A006218(n)]-1, (n+1)%(n+2))`
--/
-
-namespace A125168.P3564962076738188123
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A006218 n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (f1 (n + 1) - f1 n - 1) (((n + 1) % (n + 2) : ℕ) : ℤ)
-
-end
-
-end A125168.P3564962076738188123
-
-namespace A125168
-
-/-- `gcd(Δ[A006218(n)]-1, (n+1)%(n+2))` -/
-def P3564962076738188123.Spec : Prop :=
-  ∀ n, (P3564962076738188123.a n : ℤ) = A125168 (n + 1)
 
 end A125168
 

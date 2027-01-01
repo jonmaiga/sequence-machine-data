@@ -1441,36 +1441,6 @@ end
 
 end A015714.P15146995917678834665
 
-/-! ## A015714.P18097339702583428007
-
-`A016044(n)%A322348(n)`
--/
-
-namespace A015714.P18097339702583428007
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A016044 n) (A322348 n)
-
-end
-
-end A015714.P18097339702583428007
-
-/-! ## A015714.P12664194340788110977
-
-`A016264(n)%A322348(n)`
--/
-
-namespace A015714.P12664194340788110977
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A016264 n) (A322348 n)
-
-end
-
-end A015714.P12664194340788110977
-
 /-! ## A015714.P10340697654929949974
 
 `and(A016044(n), A391477(n+1))`
@@ -3403,51 +3373,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A015731.P13741401351141382512
-
-/-! ## A015731.P5719000832876379907
-
-`A015815(n)%A282535(n+4)`
--/
-
-namespace A015731.P5719000832876379907
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A015815 n) (A282535 (n + 4))
-
-end
-
-end A015731.P5719000832876379907
-
-/-! ## A015731.P3678944355092673749
-
-`A015983(n)%A282535(n+4)`
--/
-
-namespace A015731.P3678944355092673749
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A015983 n) (A282535 (n + 4))
-
-end
-
-end A015731.P3678944355092673749
-
-/-! ## A015731.P1460887433125601997
-
-`A016235(n)%A282535(n+4)`
--/
-
-namespace A015731.P1460887433125601997
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A016235 n) (A282535 (n + 4))
-
-end
-
-end A015731.P1460887433125601997
 
 /-!
 # A015732: Even numbers k such that d(k) | phi(k).
@@ -7473,21 +7398,6 @@ end A015755.P1551716661085863899
 The programs for A015757, there is no canonical definition to state claims against.
 -/
 
-/-! ## A015757.P14176645799214927341
-
-`A016213(n)%A073261(n)`
--/
-
-namespace A015757.P14176645799214927341
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A016213 n) (A073261 n)
-
-end
-
-end A015757.P14176645799214927341
-
 /-! ## A015757.P16027967927776884610
 
 `A000007(A034487(n+1))*A056594(n)`
@@ -7589,51 +7499,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A015758.P13446733170639727270
-
-/-! ## A015758.P5516692363758348552
-
-`A015956(n)%A157439(n)`
--/
-
-namespace A015758.P5516692363758348552
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A015956 n) (A157439 n)
-
-end
-
-end A015758.P5516692363758348552
-
-/-! ## A015758.P17566558821690682843
-
-`A016022(n)%A157439(n)`
--/
-
-namespace A015758.P17566558821690682843
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A016022 n) (A157439 n)
-
-end
-
-end A015758.P17566558821690682843
-
-/-! ## A015758.P14916032665069668780
-
-`A016220(n)%A157439(n)`
--/
-
-namespace A015758.P14916032665069668780
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A016220 n) (A157439 n)
-
-end
-
-end A015758.P14916032665069668780
 
 /-!
 # A015759: Numbers k such that phi(k) | sigma_2(k).
@@ -8128,96 +7993,6 @@ theorem P5986724967069183809.correct : P5986724967069183809.Spec := by
 
 end A015761
 
-/-! ## A015761.P14846381258555823581
-
-`∩[A015774(n+1)%A015773(n+5), A015767(n+1)]`
--/
-
-namespace A015761.P14846381258555823581
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A015774 (n + 1)) (A015773 (n + 5))
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A015767 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A015761.P14846381258555823581
-
-namespace A015761
-
-/-- `∩[A015774(n+1)%A015773(n+5), A015767(n+1)]` -/
-def P14846381258555823581.Spec : Prop :=
-  ∀ n, (P14846381258555823581.a n : ℤ) = A015761 (n + 1)
-
-end A015761
-
-/-! ## A015761.P1619376124976540880
-
-`∪[A015771(n+1)%A034820(n), A078544(n+1)]`
--/
-
-namespace A015761.P1619376124976540880
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A015771 (n + 1)) (A034820 n)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A078544 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A015761.P1619376124976540880
-
-namespace A015761
-
-/-- `∪[A015771(n+1)%A034820(n), A078544(n+1)]` -/
-def P1619376124976540880.Spec : Prop :=
-  ∀ n, (P1619376124976540880.a n : ℤ) = A015761 (n + 1)
-
-end A015761
-
-/-! ## A015761.P12007046771407862585
-
-`∪[A020492(n+1)%A034820(n), A078544(n+1)]`
--/
-
-namespace A015761.P12007046771407862585
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A020492 (n + 1)) (A034820 n)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A078544 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A015761.P12007046771407862585
-
-namespace A015761
-
-/-- `∪[A020492(n+1)%A034820(n), A078544(n+1)]` -/
-def P12007046771407862585.Spec : Prop :=
-  ∀ n, (P12007046771407862585.a n : ℤ) = A015761 (n + 1)
-
-end A015761
-
 /-! ## A015761.P4605566989306751844
 
 `∪[A020492(n+1)^A185255(n)!, A078544(n+1)]`
@@ -8307,36 +8082,6 @@ The programs for A015763, the canonical program `A015763.P16867863019437908684` 
 The definition of A015763 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 195 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A015763.P293818635089782086
-
-`∪[A020492(n+1)%A015773(3*n+4), A074866(n+1)]`
--/
-
-namespace A015763.P293818635089782086
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A020492 (n + 1)) (A015773 (3 * n + 4))
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A074866 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A015763.P293818635089782086
-
-namespace A015763
-
-/-- `∪[A020492(n+1)%A015773(3*n+4), A074866(n+1)]` -/
-def P293818635089782086.Spec : Prop :=
-  ∀ n, (P293818635089782086.a n : ℤ) = A015763 (n + 1)
-
-end A015763
-
 /-! ## A015763.P16867863019437908684
 
 `lt[A001160(n+1)%A000010(n+1), 1]+1`
@@ -8353,36 +8098,6 @@ def P16867863019437908684.Spec : Prop :=
 theorem P16867863019437908684.correct : P16867863019437908684.Spec := by
   intro n
   simp only [A015763, Nat.add_sub_cancel]
-
-end A015763
-
-/-! ## A015763.P1654607815201134121
-
-`∪[A015771(n+1)%A034820(n), A074866(n+1)]`
--/
-
-namespace A015763.P1654607815201134121
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A015771 (n + 1)) (A034820 n)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A074866 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A015763.P1654607815201134121
-
-namespace A015763
-
-/-- `∪[A015771(n+1)%A034820(n), A074866(n+1)]` -/
-def P1654607815201134121.Spec : Prop :=
-  ∀ n, (P1654607815201134121.a n : ℤ) = A015763 (n + 1)
 
 end A015763
 
@@ -8498,34 +8213,6 @@ end
 end A015766.P9098971022923104748
 
 /-!
-# A015767: Numbers k such that phi(k) | sigma_9(k).
-
-The programs for A015767, there is no canonical definition to state claims against.
--/
-
-/-! ## A015767.P10588300466103725067
-
-`∪[A020492(n+1)%A015759(n+4), A077801(n+1)]`
--/
-
-namespace A015767.P10588300466103725067
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A020492 (n + 1)) (A015759 (n + 4))
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A077801 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A015767.P10588300466103725067
-
-/-!
 # A015768: Numbers k such that phi(k) | sigma_10(k).
 
 The programs for A015768, there is no canonical definition to state claims against.
@@ -8618,28 +8305,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A015769.P10516528648998231764
-
-/-! ## A015769.P15304754888364564223
-
-`∪[A015771(n+1)%A034820(n), A077803(n+1)]`
--/
-
-namespace A015769.P15304754888364564223
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A015771 (n + 1)) (A034820 n)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A077803 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A015769.P15304754888364564223
 
 /-!
 # A015771: Numbers k such that phi(k) | sigma_13(k).
@@ -8819,28 +8484,6 @@ end A015773.P12309909090004082926
 The programs for A015774, there is no canonical definition to state claims against.
 -/
 
-/-! ## A015774.P8613445357894521935
-
-`∪[A074866(n+1)%A015770(n+5), A015761(n+1)]`
--/
-
-namespace A015774.P8613445357894521935
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A074866 (n + 1)) (A015770 (n + 5))
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A015761 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A015774.P8613445357894521935
-
 /-! ## A015774.P1011686967399415782
 
 `A015761(A062399(n+1))`
@@ -8952,21 +8595,6 @@ end
 
 end A015776.P16235262991818035200
 
-/-! ## A015776.P13721266477756464517
-
-`A016118(n)%A322348(n)`
--/
-
-namespace A015776.P13721266477756464517
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A016118 n) (A322348 n)
-
-end
-
-end A015776.P13721266477756464517
-
 /-!
 # A015777: Inverse of 1768th cyclotomic polynomial.
 
@@ -9011,21 +8639,6 @@ end A015777.P14440894576962134979
 
 The programs for A015778, there is no canonical definition to state claims against.
 -/
-
-/-! ## A015778.P2314074050908931970
-
-`A014262(A026405(n+1)%A197299(n+1))`
--/
-
-namespace A015778.P2314074050908931970
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A014262 (Int.tmod (A026405 (n + 1)) (A197299 (n + 1))).toNat
-
-end
-
-end A015778.P2314074050908931970
 
 /-! ## A015778.P14966509014000780052
 

@@ -62,7 +62,6 @@ import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B003.C000
-import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C004
@@ -91,13 +90,11 @@ import Seq.Opaque.C009
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
-import Seq.Opaque.C014
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
-import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
@@ -569,21 +566,6 @@ end
 
 end A120706.P14017494517393852155
 
-/-! ## A120706.P17732806790056091806
-
-`A130351(A057163(n)%A222413(2*n+3))`
--/
-
-namespace A120706.P17732806790056091806
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A130351 (Int.tmod (A057163 n) (A222413 (2 * n + 3))).toNat
-
-end
-
-end A120706.P17732806790056091806
-
 /-!
 # A120707: Number of cycles in range [A014137(n-1)..A014138(n-1)] of permutation A120705/A120706.
 
@@ -742,21 +724,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A120710.P5373923592455953569
-
-/-! ## A120710.P6853274304946363171
-
-`2*A213673(n)%A241718(3*n+4)`
--/
-
-namespace A120710.P6853274304946363171
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  2 * Int.tmod (A213673 n) (A241718 (3 * n + 4))
-
-end
-
-end A120710.P6853274304946363171
 
 /-! ## A120710.P183746839176083898
 
@@ -11452,21 +11419,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A120788.P9422185430770064309
-
-/-! ## A120788.P5683618212320393341
-
-`A120088(n)%(A046161(n+1)%A234437(n+1))`
--/
-
-namespace A120788.P5683618212320393341
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A120088 n) (Int.tmod (A046161 (n + 1)) (A234437 (n + 1)))
-
-end
-
-end A120788.P5683618212320393341
 
 /-! ## A120788.P15470176623360633270
 

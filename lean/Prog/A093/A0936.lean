@@ -439,35 +439,6 @@ theorem P673764674873971808.correct : P673764674873971808.Spec := by
 
 end A093609
 
-/-! ## A093609.P15143398614123811894
-
-`∑[(Δ[floor(n*exp(γ))]+1)%5]`
--/
-
-namespace A093609.P15143398614123811894
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℝ) * Real.exp Real.eulerMascheroniConstant⌋
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n + 1) 5
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A093609.P15143398614123811894
-
-namespace A093609
-
-/-- `∑[(Δ[floor(n*exp(γ))]+1)%5]` -/
-def P15143398614123811894.Spec : Prop :=
-  ∀ n, P15143398614123811894.a n = A093609 (n + 1)
-
-end A093609
-
 /-! ## A093609.P17714165928480433605
 
 `A059565(1+n)+1+n`

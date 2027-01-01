@@ -914,36 +914,6 @@ def P261730303072399816.Spec : Prop :=
 
 end A327705
 
-/-! ## A327705.P13733416658839891144
-
-`a(n-∑[char[5*n]])%(n+2)+1` with `a(0)=1`
--/
-
-namespace A327705.P13733416658839891144
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  5 * n
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  if ∃ j, f2 j = n then 1 else 0
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - ∑ j ∈ Finset.range (n + 1), f1 j) % (n + 2) + 1
-
-end
-
-end A327705.P13733416658839891144
-
-namespace A327705
-
-/-- `a(n-∑[char[5*n]])%(n+2)+1` -/
-def P13733416658839891144.Spec : Prop :=
-  ∀ n, (P13733416658839891144.a n : ℤ) = A327705 (n + 1)
-
-end A327705
-
 /-! ## A327705.P10523081988791020166
 
 `fp[A279075(n)]`
@@ -1846,21 +1816,6 @@ end
 
 end A327710.P8096609610601953603
 
-/-! ## A327710.P10804067512638640153
-
-`A339101(n+3)%A010063(A056606(n))`
--/
-
-namespace A327710.P10804067512638640153
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A339101 (n + 3)) (A010063 (A056606 n).toNat)
-
-end
-
-end A327710.P10804067512638640153
-
 /-!
 # A327711: Sum of multinomials M(n-k; p_1-1, ..., p_k-1), where p = (p_1, ..., p_k) ranges over all partitions of n (k is a partition length).
 
@@ -2266,21 +2221,6 @@ end
 
 end A327719.P15953296000701902288
 
-/-! ## A327719.P8569546096787558480
-
-`A327716(n)%A093661(3*n+4)-A065718(n)`
--/
-
-namespace A327719.P8569546096787558480
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A327716 n) (A093661 (3 * n + 4)) - A065718 n
-
-end
-
-end A327719.P8569546096787558480
-
 /-!
 # A327720: Expansion of Product_{k>=1} (1 + x^k/(1 + x^(2*k)/(1 + x^(3*k)/(1 + x^(4*k)/(1 + x^(5*k)))))).
 
@@ -2574,21 +2514,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A327722.P6289622762191896767
-
-/-! ## A327722.P10898485725889637812
-
-`A130073(A377441(n)%A105383(n+1))`
--/
-
-namespace A327722.P10898485725889637812
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A130073 (Int.tmod (A377441 n) (A105383 (n + 1))).toNat
-
-end
-
-end A327722.P10898485725889637812
 
 /-!
 # A327724: Product of A003059 and A071797.

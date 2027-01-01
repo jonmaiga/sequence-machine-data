@@ -2575,24 +2575,6 @@ end
 
 end A085320.P11699046799103234963
 
-/-! ## A085320.P13103614547357514937
-
-`Δ[A345619(n+1)%A394640(2*n+5)]`
--/
-
-namespace A085320.P13103614547357514937
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A345619 (n + 1)) (A394640 (2 * n + 5))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A085320.P13103614547357514937
-
 /-! ## A085320.P333432877793900979
 
 `Δ[A028310(A346337(n+1))]`
@@ -11082,24 +11064,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A085370.P14355809841508679971
-
-/-! ## A085370.P7967700353804853885
-
-`record[A051176(A005349(n+1)%A055259(n))]`
--/
-
-namespace A085370.P7967700353804853885
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A051176 (Int.tmod (A005349 (n + 1)) (A055259 n)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A085370.P7967700353804853885
 
 /-! ## A085370.P18373569880492194087
 

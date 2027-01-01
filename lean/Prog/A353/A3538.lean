@@ -8596,21 +8596,6 @@ end A353864.P4777200927374082430
 The programs for A353865, there is no canonical definition to state claims against.
 -/
 
-/-! ## A353865.P6034841639300740533
-
-`A002095(A056239(n+4)%A019988(n+1))`
--/
-
-namespace A353865.P6034841639300740533
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A002095 (Int.tmod (A056239 (n + 4)) (A019988 (n + 1))).toNat
-
-end
-
-end A353865.P6034841639300740533
-
 /-! ## A353865.P11392641256866186215
 
 `A001221(A280412(n)+A091202(n+1))`
@@ -9589,21 +9574,6 @@ end
 
 end A353881.P7469347010919376381
 
-/-! ## A353881.P12226521228998330608
-
-`A353892(n)%A300398(n+1)`
--/
-
-namespace A353881.P12226521228998330608
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A353892 n) (A300398 (n + 1))
-
-end
-
-end A353881.P12226521228998330608
-
 /-!
 # A353882: Expansion of e.g.f. 1/(1 - (x * log(1-x))^4 / 576).
 
@@ -9769,21 +9739,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A353885.P6552809437337819121
-
-/-! ## A353885.P3928228604800446333
-
-`A353896(n)%A059118(n+1)`
--/
-
-namespace A353885.P3928228604800446333
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A353896 n) (A059118 (n + 1))
-
-end
-
-end A353885.P3928228604800446333
 
 /-!
 # A353886: Nonnegative numbers k such that k^2 + k + 1 is squarefree.

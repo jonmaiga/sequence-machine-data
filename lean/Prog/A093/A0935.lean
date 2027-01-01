@@ -1459,27 +1459,6 @@ end
 end A093507.P13154999329328481847
 
 /-!
-# A093508: Semiperimeter of primitive Pythagorean triangles sorted on hypotenuse A020882(n).
-
-The programs for A093508, there is no canonical definition to state claims against.
--/
-
-/-! ## A093508.P17518826346964224523
-
-`A001281(A093507(n+1)%A152294(n+1))`
--/
-
-namespace A093508.P17518826346964224523
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001281 (Int.tmod (A093507 (n + 1)) (A152294 (n + 1))).toNat
-
-end
-
-end A093508.P17518826346964224523
-
-/-!
 # A093509: Multiples of 5 or 6.
 
 The programs for A093509, the canonical program `A093509.P960984560595031353` is in `Seq.B000.C017`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A093509 has offset 1).

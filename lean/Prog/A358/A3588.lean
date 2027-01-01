@@ -524,52 +524,6 @@ theorem P6080470734846673490.correct : P6080470734846673490.Spec := by
 
 end A358817
 
-/-! ## A358817.P9003020602443983694
-
-`A369166(n+1)%A000917(n)`
--/
-
-namespace A358817.P9003020602443983694
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A369166 (n + 1)) (A000917 n)
-
-end
-
-end A358817.P9003020602443983694
-
-namespace A358817
-
-/-- `A369166(n+1)%A000917(n)` -/
-def P9003020602443983694.Spec : Prop :=
-  ∀ n, P9003020602443983694.a n = A358817 (n + 1)
-
-end A358817
-
-/-! ## A358817.P11171662202814113530
-
-`A369211(n+1)%A000917(n)`
--/
-
-namespace A358817.P11171662202814113530
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A369211 (n + 1)) (A000917 n)
-
-end
-
-end A358817.P11171662202814113530
-
-namespace A358817
-
-/-- `A369211(n+1)%A000917(n)` -/
-def P11171662202814113530.Spec : Prop :=
-  ∀ n, P11171662202814113530.a n = A358817 (n + 1)
-
-end A358817
-
 /-! ## A358817.P3458887608685947217
 
 `and(A060416(n), A369166(n+1))`
@@ -1494,21 +1448,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A358834.P3900117369590625767
-
-/-! ## A358834.P7610382381631854849
-
-`A213706(A027193(n)%A099070(n+1))`
--/
-
-namespace A358834.P7610382381631854849
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A213706 (Int.tmod (A027193 n) (A099070 (n + 1))).toNat
-
-end
-
-end A358834.P7610382381631854849
 
 /-! ## A358834.P269163620687372126
 
@@ -7693,19 +7632,4 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A358899.P3215102710695951592
-
-/-! ## A358899.P16915883503694898688
-
-`A354871(A358900(n+1)%A251893(n+1))`
--/
-
-namespace A358899.P16915883503694898688
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A354871 (Int.tmod (A358900 (n + 1)) (A251893 (n + 1))).toNat
-
-end
-
-end A358899.P16915883503694898688
 

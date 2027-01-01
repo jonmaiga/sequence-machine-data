@@ -147,21 +147,6 @@ end
 
 end A077307.P10779025292979805577
 
-/-! ## A077307.P710406271534363168
-
-`A005925(n%(n+1))+a(n-1)` with `a(0)=1`
--/
-
-namespace A077307.P710406271534363168
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A005925 (n % (n + 1)) + a (n - 1)
-
-end
-
-end A077307.P710406271534363168
-
 /-! ## A077307.P2774951990615273666
 
 `∑[A004013(n)-A005927(n)]`
@@ -2435,36 +2420,6 @@ end A077338.P6493638960732438180
 The programs for A077339, there is no canonical definition to state claims against.
 -/
 
-/-! ## A077339.P13193932843143813713
-
-`A077341(n+1)%A007484(n)`
--/
-
-namespace A077339.P13193932843143813713
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A077341 (n + 1)) (A007484 n)
-
-end
-
-end A077339.P13193932843143813713
-
-/-! ## A077339.P5114975588775428945
-
-`A077341(n+1)%A001551(n)`
--/
-
-namespace A077339.P5114975588775428945
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A077341 (n + 1)) (A001551 n)
-
-end
-
-end A077339.P5114975588775428945
-
 /-! ## A077339.P10669990507825598427
 
 `and(A077341(n+1), A083420(n))`
@@ -2569,21 +2524,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A077339.P16848935872852928219
-
-/-! ## A077339.P7658337097671043013
-
-`A077341(n+1)%A000917(n)`
--/
-
-namespace A077339.P7658337097671043013
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A077341 (n + 1)) (A000917 n)
-
-end
-
-end A077339.P7658337097671043013
 
 /-! ## A077339.P9423536064082347699
 
@@ -5670,21 +5610,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A077396.P5916926106877247010
-
-/-! ## A077396.P4432147397321093003
-
-`A033676(A076093(n+1)%A017366(n))`
--/
-
-namespace A077396.P4432147397321093003
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A033676 (Int.tmod (A076093 (n + 1)) (A017366 n)).toNat
-
-end
-
-end A077396.P4432147397321093003
 
 /-! ## A077396.P4855774911680663464
 

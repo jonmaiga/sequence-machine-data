@@ -1721,41 +1721,11 @@ end
 
 end A346724.P1474591126911088961
 
-/-! ## A346724.P18389516031098360986
-
-`A346725(n+1)%A006540(n)`
--/
-
-namespace A346724.P18389516031098360986
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A346725 (n + 1)) (A006540 n)
-
-end
-
-end A346724.P18389516031098360986
-
 /-!
 # A346725: Use the cells of a hexagonal grid to represent the algebraic integers in the integer ring of Q(sqrt(-67)) as explained in the comments. Number the cells along the counterclockwise hexagonal spiral that starts with cells 0 and 1 representing integers 0 and 1. List the cells that represent 0 or a prime in the ring.
 
 The programs for A346725, there is no canonical definition to state claims against.
 -/
-
-/-! ## A346725.P9997669574651867977
-
-`A346726(n+1)%A000998(n)`
--/
-
-namespace A346725.P9997669574651867977
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A346726 (n + 1)) (A000998 n)
-
-end
-
-end A346725.P9997669574651867977
 
 /-! ## A346725.P15343629311144036307
 
@@ -6304,21 +6274,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A346791.P9569661127059980345
-
-/-! ## A346791.P13510520689354598532
-
-`A302199(n)%A007903(n+1)`
--/
-
-namespace A346791.P13510520689354598532
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A302199 n) (A007903 (n + 1))
-
-end
-
-end A346791.P13510520689354598532
 
 /-!
 # A346794: Primes p such that the largest Dyck path of the symmetric representation of sigma(p) does not touch the largest Dyck path of the symmetric representation of sigma(p+1).

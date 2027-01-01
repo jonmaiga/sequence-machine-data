@@ -3563,29 +3563,6 @@ def P14822551209126260695.Spec : Prop :=
 
 end A121842
 
-/-! ## A121842.P106609296524440614
-
-`-((A000578(n)-A014220(n))%A019429(2*n+1))`
--/
-
-namespace A121842.P106609296524440614
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  -Int.tmod (A000578 n - A014220 n) (A019429 (2 * n + 1))
-
-end
-
-end A121842.P106609296524440614
-
-namespace A121842
-
-/-- `-((A000578(n)-A014220(n))%A019429(2*n+1))` -/
-def P106609296524440614.Spec : Prop :=
-  ∀ n, P106609296524440614.a n = A121842 n
-
-end A121842
-
 /-!
 # A121844: Excess of n^3 over previous prime.
 
@@ -6183,24 +6160,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A121862.P5522247131724291469
-
-/-! ## A121862.P11830504097317918683
-
-`Δ[A084758(A028242(2*n))%A017138(n)]`
--/
-
-namespace A121862.P11830504097317918683
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A084758 (A028242 (2 * n)).toNat) (A017138 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A121862.P11830504097317918683
 
 /-! ## A121862.P4023074822454871827
 

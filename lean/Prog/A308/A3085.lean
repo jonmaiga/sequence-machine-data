@@ -59,6 +59,7 @@ import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C004
 import Seq.B002.C005
+import Seq.B002.C006
 import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C002
@@ -2778,6 +2779,24 @@ end
 
 end A308544.P5909848577396413117
 
+/-! ## A308544.P16790401757995073379
+
+`A008676(A091142(n+2))+A008676(∑[n])`
+-/
+
+namespace A308544.P16790401757995073379
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A008676 (A091142 (n + 2)).toNat + A008676 (∑ j ∈ Finset.range (n + 1), f1 j)
+
+end
+
+end A308544.P16790401757995073379
+
 /-! ## A308544.P7934728480056115992
 
 `A029354(2*n)+A008676(A091142(n+2))`
@@ -2807,24 +2826,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A308544.P14030953536747140143
-
-/-! ## A308544.P13852204249060944485
-
-`A008676(A091142(n+2))+A008676(∑[n]%A002222(n+2))`
--/
-
-namespace A308544.P13852204249060944485
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008676 (A091142 (n + 2)).toNat + A008676 (Int.tmod ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ) (A002222 (n + 2))).toNat
-
-end
-
-end A308544.P13852204249060944485
 
 /-!
 # A308545: Number of connected graceful graphs on n edges.

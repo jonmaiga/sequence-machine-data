@@ -2744,21 +2744,6 @@ end A380952
 The programs for A380954, there is no canonical definition to state claims against.
 -/
 
-/-! ## A380954.P1798264653447020531
-
-`abs(A381301(n)%A394738(n+1))`
--/
-
-namespace A380954.P1798264653447020531
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |Int.tmod (A381301 n) (A394738 (n + 1))|
-
-end
-
-end A380954.P1798264653447020531
-
 /-! ## A380954.P12782435234764384132
 
 `gcd(A000122(A057552(n)), A381301(n))`

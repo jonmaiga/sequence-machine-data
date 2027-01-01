@@ -98,7 +98,6 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -1434,35 +1433,6 @@ namespace A307513
 /-- `-ceil(xor(n, -1)/log(2))` -/
 def P855276635093127781.Spec : Prop :=
   ∀ n, P855276635093127781.a n = A307513 (n + 1)
-
-end A307513
-
-/-! ## A307513.P5362766548374122896
-
-`∑[Δ[floor(n/log(2))]%4]`
--/
-
-namespace A307513.P5362766548374122896
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℝ) / Real.log (2 : ℝ)⌋
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) 4
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A307513.P5362766548374122896
-
-namespace A307513
-
-/-- `∑[Δ[floor(n/log(2))]%4]` -/
-def P5362766548374122896.Spec : Prop :=
-  ∀ n, P5362766548374122896.a n = A307513 (n + 1)
 
 end A307513
 
@@ -3176,25 +3146,6 @@ end A307530.P7664482274532298027
 
 The programs for A307531, there is no canonical definition to state claims against.
 -/
-
-/-! ## A307531.P1615010399844634321
-
-`A116939(comp[or(2, n)-1]%A111030(n))`
--/
-
-namespace A307531.P1615010399844634321
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (Nat.lor 2 n : ℤ) - 1
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A116939 (Int.tmod (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n : ℤ) (A111030 n)).toNat
-
-end
-
-end A307531.P1615010399844634321
 
 /-! ## A307531.P9267918317706999334
 
@@ -5588,42 +5539,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A307558.P17933078502156984280
-
-/-! ## A307558.P5880931688316290085
-
-`Δ[A307518(A008619(2*n))%A017126(n)]`
--/
-
-namespace A307558.P5880931688316290085
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A307518 (A008619 (2 * n)).toNat) (A017126 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A307558.P5880931688316290085
-
-/-! ## A307558.P17908542467854373839
-
-`Δ[A307518(A110514(2*n))%A001539(n)]`
--/
-
-namespace A307558.P17908542467854373839
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A307518 (A110514 (2 * n)).toNat) (A001539 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A307558.P17908542467854373839
 
 /-! ## A307558.P15493942625045521717
 

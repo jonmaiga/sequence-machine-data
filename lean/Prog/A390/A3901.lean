@@ -2939,29 +2939,6 @@ def P9346651093174245260.Spec : Prop :=
 
 end A390161
 
-/-! ## A390161.P5550947076088892069
-
-`A004001(A209416(n+1)%A217599(n+1))`
--/
-
-namespace A390161.P5550947076088892069
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A004001 (Int.tmod (A209416 (n + 1)) (A217599 (n + 1))).toNat
-
-end
-
-end A390161.P5550947076088892069
-
-namespace A390161
-
-/-- `A004001(A209416(n+1)%A217599(n+1))` -/
-def P5550947076088892069.Spec : Prop :=
-  ∀ n, P5550947076088892069.a n = A390161 (n + 1)
-
-end A390161
-
 /-! ## A390161.P16761416003038825935
 
 `A368296(n+2)+A305121(A051390(n+1))`
@@ -3146,21 +3123,6 @@ end A390166.P5503530887832792616
 
 The programs for A390167, there is no canonical definition to state claims against.
 -/
-
-/-! ## A390167.P16403810529710965668
-
-`abs(A001057(A382345(n)%A355386(n+2)))`
--/
-
-namespace A390167.P16403810529710965668
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |A001057 (Int.tmod (A382345 n) (A355386 (n + 2))).toNat|
-
-end
-
-end A390167.P16403810529710965668
 
 /-! ## A390167.P8231738889791660339
 
@@ -4329,21 +4291,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A390192.P13691360611372914149
-
-/-! ## A390192.P7465569888117790408
-
-`A114994(A089259(n)%A363373(3*(n+1)))`
--/
-
-namespace A390192.P7465569888117790408
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A114994 (Int.tmod (A089259 n) (A363373 (3 * (n + 1)))).toNat
-
-end
-
-end A390192.P7465569888117790408
 
 /-!
 # A390193: Number of achiral polyominoes in {4,5} tessellation of the hyperbolic plane.

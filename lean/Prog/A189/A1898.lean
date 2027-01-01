@@ -107,7 +107,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -6663,24 +6662,6 @@ end A189871.P9417839026801703755
 
 The programs for A189872, there is no canonical definition to state claims against.
 -/
-
-/-! ## A189872.P10715272238836000864
-
-`A189881(n+1)%p?[floor(2^n+3^(n-1))]`
--/
-
-namespace A189872.P10715272238836000864
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(2 ^ n : ℚ) + (3 : ℚ) ^ ((n : ℤ) - 1 : ℤ)⌋
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A189881 (n + 1)) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
-
-end
-
-end A189872.P10715272238836000864
 
 /-! ## A189872.P16026579526923347261
 

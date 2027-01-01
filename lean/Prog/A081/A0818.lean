@@ -52,7 +52,6 @@ import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C008
 import Seq.B001.C009
-import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
@@ -171,21 +170,6 @@ end
 
 end A081804.P17516699432183735467
 
-/-! ## A081804.P4795824138340876200
-
-`A103606(3*(n+1))%A103617(A285598(3*n+1))`
--/
-
-namespace A081804.P4795824138340876200
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A103606 (3 * (n + 1))) (A103617 (A285598 (3 * n + 1)).toNat)
-
-end
-
-end A081804.P4795824138340876200
-
 /-! ## A081804.P17332853492099655490
 
 `A121373(A016038(n+5))+A103606(3*n+3)`
@@ -200,36 +184,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A081804.P17332853492099655490
-
-/-! ## A081804.P6654245728006595718
-
-`A103606(3*(n+1))%A103617(A250120(n))`
--/
-
-namespace A081804.P6654245728006595718
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A103606 (3 * (n + 1))) (A103617 (A250120 n).toNat)
-
-end
-
-end A081804.P6654245728006595718
-
-/-! ## A081804.P1607598143339462454
-
-`A103606(A033627(n+2)+2)%A272607(n+1)`
--/
-
-namespace A081804.P1607598143339462454
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A103606 (A033627 (n + 2) + 2).toNat) (A272607 (n + 1))
-
-end
-
-end A081804.P1607598143339462454
 
 /-! ## A081804.P4212979643927272580
 
@@ -1450,7 +1404,7 @@ end A081812.P14381613530680925900
 /-!
 # A081827: Successive differences of Hofstadter Q-sequence.
 
-The programs for A081827, the canonical program `A081827.P14419077917004219734` is in `Seq.B001.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A081827 has offset 1).
+The programs for A081827, the canonical program `A081827.P14419077917004219734` is in `Seq.B001.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A081827 has offset 1).
 
 The definition of A081827 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1459,7 +1413,7 @@ The definition of A081827 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A005185(n+2)-A005185(n+1)`
 
-The canonical program, it is in `Seq.B001.C004`.
+The canonical program, it is in `Seq.B001.C003`.
 -/
 
 namespace A081827
@@ -3431,25 +3385,6 @@ end
 
 end A081842.P6978979173150525578
 
-/-! ## A081842.P17286949773273315920
-
-`comp[A184485(n+1)]%A168472(n+7)+n+n`
--/
-
-namespace A081842.P17286949773273315920
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A184485 (n + 1)
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n : ℤ) (A168472 (n + 7)) + (n : ℤ) + (n : ℤ)
-
-end
-
-end A081842.P17286949773273315920
-
 /-! ## A081842.P981918406895625357
 
 `A081834(n+1)-A284677(A008486(n))`
@@ -4960,21 +4895,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A081859.P9598150753733312218
-
-/-! ## A081859.P6204482524528098177
-
-`A103606(3*n+1)%A003329(A034718(n+1))`
--/
-
-namespace A081859.P6204482524528098177
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A103606 (3 * n + 1)) (A003329 (A034718 (n + 1)).toNat)
-
-end
-
-end A081859.P6204482524528098177
 
 /-! ## A081859.P17131896172671212738
 
@@ -7769,21 +7689,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A081872.P7832631718071622433
-
-/-! ## A081872.P15438955793794901393
-
-`A103606(A016789(n))%A001556(n)`
--/
-
-namespace A081872.P15438955793794901393
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A103606 (A016789 n).toNat) (A001556 n)
-
-end
-
-end A081872.P15438955793794901393
 
 /-!
 # A081873: Ordered semiperimeter of primitive Pythagorean triangles with an odd short leg (or an even long leg).

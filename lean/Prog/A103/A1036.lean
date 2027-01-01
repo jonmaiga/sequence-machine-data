@@ -23,7 +23,6 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
@@ -8096,21 +8095,6 @@ end
 
 end A103655.P14794903872021512194
 
-/-! ## A103655.P5403469135110625296
-
-`A061395(A103654(n+1)%A158693(n+1))`
--/
-
-namespace A103655.P5403469135110625296
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A061395 (Int.tmod (A103654 (n + 1)) (A158693 (n + 1))).toNat
-
-end
-
-end A103655.P5403469135110625296
-
 /-! ## A103655.P17275169665459002084
 
 `A061395(2*A103654(n+1))`
@@ -8309,20 +8293,20 @@ end
 
 end A103662.P13371587561747213079
 
-/-! ## A103662.P16566739171948303220
+/-! ## A103662.P14775065560273035030
 
-`(A161849(A096958(n))%A087172(A018252(n+2)+1)+1)^n`
+`(A161849(A096958(n))+1)^n`
 -/
 
-namespace A103662.P16566739171948303220
+namespace A103662.P14775065560273035030
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (Int.tmod (A161849 (A096958 n).toNat) (A087172 (A018252 (n + 2) + 1).toNat) + 1) ^ n
+  (A161849 (A096958 n).toNat + 1) ^ n
 
 end
 
-end A103662.P16566739171948303220
+end A103662.P14775065560273035030
 
 /-! ## A103662.P8498574272725644718
 
@@ -11295,32 +11279,6 @@ theorem P13762460104342488993.correct : P13762460104342488993.Spec := by
 
 end A103685
 
-/-! ## A103685.P8630023948000310088
-
-`∑[(A117189(n)%A159035(n))%A141583(n+2)]`
--/
-
-namespace A103685.P8630023948000310088
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Int.tmod (A117189 n) (A159035 n)) (A141583 (n + 2))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A103685.P8630023948000310088
-
-namespace A103685
-
-/-- `∑[(A117189(n)%A159035(n))%A141583(n+2)]` -/
-def P8630023948000310088.Spec : Prop :=
-  ∀ n, P8630023948000310088.a n = A103685 n
-
-end A103685
-
 /-!
 # A103686: Even semiprimes of the form p^2 + q^2, where p and q are primes.
 
@@ -11660,21 +11618,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A103689.P11700281127028761972
-
-/-! ## A103689.P10390744880597466815
-
-`A002326(A194591(n+1)%A343436(n+3))`
--/
-
-namespace A103689.P10390744880597466815
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A002326 (Int.tmod (A194591 (n + 1)) (A343436 (n + 3))).toNat
-
-end
-
-end A103689.P10390744880597466815
 
 /-!
 # A103690: Triangle read by rows: T(n,k)=binomial(n,k-1)*k^(k-1)*(n+1-k)^(n-k) (1<=k<=n).

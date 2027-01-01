@@ -3358,24 +3358,6 @@ end
 
 end A257046.P16163860755586144817
 
-/-! ## A257046.P14610452667213916425
-
-`record[n+1-A256914(n%(n+1))]`
--/
-
-namespace A257046.P14610452667213916425
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n + 1 : ℤ) - A256914 (n % (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A257046.P14610452667213916425
-
 /-! ## A257046.P7290692983398314517
 
 `lt[A026806(2+A256914(n)), 2]`
@@ -7748,28 +7730,6 @@ end
 
 end A257086.P8675422960972776703
 
-/-! ## A257086.P6571234776466132964
-
-`∪[A136973(n+1)%A103317(n+1), A136810(n+1)]`
--/
-
-namespace A257086.P6571234776466132964
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A136973 (n + 1)) (A103317 (n + 1))
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A136810 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A257086.P6571234776466132964
-
 /-!
 # A257088: a(2*n) = 4*n if n>0, a(2*n + 1) = 2*n + 1, a(0) = 1.
 
@@ -10060,23 +10020,23 @@ end
 
 end A257099.P4608443313612408524
 
-/-! ## A257099.P9273034784014984949
+/-! ## A257099.P400854004816836328
 
-`∏{p}[n+1, -1%#]-A316197(ceil(xor(n, n+1)/4))`
+`∏{p}[n+1, -1]-A316197(ceil(xor(n, n+1)/4))`
 -/
 
-namespace A257099.P9273034784014984949
+namespace A257099.P400854004816836328
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   n + 1
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∏ p ∈ Nat.primeFactors (f1 n), Int.tmod (-1) (p : ℤ) - A316197 ⌈(Nat.xor n (n + 1) : ℚ) / 4⌉.toNat
+  ∏ p ∈ Nat.primeFactors (f1 n), (-1) - A316197 ⌈(Nat.xor n (n + 1) : ℚ) / 4⌉.toNat
 
 end
 
-end A257099.P9273034784014984949
+end A257099.P400854004816836328
 
 /-! ## A257099.P5362409617972965434
 

@@ -67,6 +67,7 @@ import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
+import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
@@ -1615,21 +1616,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A264519.P12062212669460850591
-
-/-! ## A264519.P12890619383511763547
-
-`A264509(n+1)%A264518(n+1)*A264509(n+1)`
--/
-
-namespace A264519.P12890619383511763547
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A264509 (n + 1)) (A264518 (n + 1)) * A264509 (n + 1)
-
-end
-
-end A264519.P12890619383511763547
 
 /-!
 # A264520: T(n,k)=Number of (n+1)X(k+1) arrays of permutations of 0..(n+1)*(k+1)-1 with each element having directed index change -1,0 0,2 -1,-2 or 1,0.

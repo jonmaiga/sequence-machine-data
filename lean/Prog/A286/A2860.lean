@@ -4241,21 +4241,6 @@ end
 
 end A286042.P3041101602797923638
 
-/-! ## A286042.P17716481314011983901
-
-`A000040(A145397(n+4)%A102805(n+1))`
--/
-
-namespace A286042.P17716481314011983901
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000040 (Int.tmod (A145397 (n + 4)) (A102805 (n + 1))).toNat
-
-end
-
-end A286042.P17716481314011983901
-
 /-! ## A286042.P9602643940289722182
 
 `filter[A102348(n+1), A377191(#)]`
@@ -13895,21 +13880,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A286085.P453179794757068446
-
-/-! ## A286085.P9160600700787996741
-
-`A286119(n)%A358887(n+1)`
--/
-
-namespace A286085.P9160600700787996741
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A286119 n) (A358887 (n + 1))
-
-end
-
-end A286085.P9160600700787996741
 
 /-!
 # A286086: Binary representation of the diagonal from the corner to the origin of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 150", based on the 5-celled von Neumann neighborhood.

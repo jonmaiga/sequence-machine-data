@@ -5059,21 +5059,6 @@ end
 
 end A326445.P2795844911169989977
 
-/-! ## A326445.P6325853914652114450
-
-`A028904(A326446(n)%A121371(n+1))`
--/
-
-namespace A326445.P6325853914652114450
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A028904 (Int.tmod (A326446 n) (A121371 (n + 1))).toNat
-
-end
-
-end A326445.P6325853914652114450
-
 /-!
 # A326446: Sum of the seventh largest parts of the partitions of n into 8 squarefree parts.
 
@@ -5110,21 +5095,6 @@ end
 
 end A326446.P4964355244196507903
 
-/-! ## A326446.P1296989425173308561
-
-`A007095(A326445(n)%A121371(n+1))`
--/
-
-namespace A326446.P1296989425173308561
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007095 (Int.tmod (A326445 n) (A121371 (n + 1))).toNat
-
-end
-
-end A326446.P1296989425173308561
-
 /-!
 # A326447: Sum of the sixth largest parts in the partitions of n into 8 squarefree parts.
 
@@ -5145,21 +5115,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A326447.P16046340754482005216
-
-/-! ## A326447.P2126787341600194629
-
-`A037477(A326446(n)%A121371(n+1))`
--/
-
-namespace A326447.P2126787341600194629
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A037477 (Int.tmod (A326446 n) (A121371 (n + 1))).toNat
-
-end
-
-end A326447.P2126787341600194629
 
 /-!
 # A326448: Sum of the fifth largest parts of the partitions of n into 8 squarefree parts.
@@ -6078,21 +6033,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A326468.P8086617469176363610
-
-/-! ## A326468.P222928945772350307
-
-`A007095(A326467(n)%A324840(n+1))`
--/
-
-namespace A326468.P222928945772350307
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007095 (Int.tmod (A326467 n) (A324840 (n + 1))).toNat
-
-end
-
-end A326468.P222928945772350307
 
 /-! ## A326468.P6950985791623096288
 

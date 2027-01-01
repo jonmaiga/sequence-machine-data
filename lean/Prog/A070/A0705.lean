@@ -8807,41 +8807,12 @@ def P797152940297543327.Spec : Prop :=
 
 end A070564
 
-/-! ## A070564.P9943153589464390061
+/-! ## A070564.P6537309681832308860
 
-`∑[round(cos((∑{d}[n, (n*#)^3]+2)%3))]`
+`∑[(∑{d}[n, n*#]*∑{d}[n, #])%3]`
 -/
 
-namespace A070564.P9943153589464390061
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway (Real.cos (((∑ d ∈ Nat.divisors (f2 n), (n * d) ^ 3 + 2) % 3 : ℕ) : ℝ))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A070564.P9943153589464390061
-
-namespace A070564
-
-/-- `∑[round(cos((∑{d}[n, (n*#)^3]+2)%3))]` -/
-def P9943153589464390061.Spec : Prop :=
-  ∀ n, P9943153589464390061.a n = A070564 n
-
-end A070564
-
-/-! ## A070564.P5397758160532452448
-
-`∑[(∑{d}[n, n*#]%3*∑{d}[n, #])%3]`
--/
-
-namespace A070564.P5397758160532452448
+namespace A070564.P6537309681832308860
 noncomputable section
 
 def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
@@ -8851,20 +8822,20 @@ def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   n
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∑ d ∈ Nat.divisors (f2 n), n * d) % 3 * (∑ d ∈ Nat.divisors (f3 n), d) % 3
+  (∑ d ∈ Nat.divisors (f2 n), n * d) * (∑ d ∈ Nat.divisors (f3 n), d) % 3
 
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   ∑ j ∈ Finset.range (n + 1), f1 j
 
 end
 
-end A070564.P5397758160532452448
+end A070564.P6537309681832308860
 
 namespace A070564
 
-/-- `∑[(∑{d}[n, n*#]%3*∑{d}[n, #])%3]` -/
-def P5397758160532452448.Spec : Prop :=
-  ∀ n, (P5397758160532452448.a n : ℤ) = A070564 n
+/-- `∑[(∑{d}[n, n*#]*∑{d}[n, #])%3]` -/
+def P6537309681832308860.Spec : Prop :=
+  ∀ n, (P6537309681832308860.a n : ℤ) = A070564 n
 
 end A070564
 

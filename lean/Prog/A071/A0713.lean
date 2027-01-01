@@ -6271,21 +6271,6 @@ end
 
 end A071339.P10027492685228823376
 
-/-! ## A071339.P1052654645855742790
-
-`A145154(A071340(n)%A000079(n))`
--/
-
-namespace A071339.P1052654645855742790
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A145154 (Int.tmod (A071340 n) (A000079 n)).toNat
-
-end
-
-end A071339.P1052654645855742790
-
 /-! ## A071339.P9330611244086677301
 
 `A104794(2*A071340(n))`
@@ -6328,21 +6313,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A071340.P2474513929662377883
-
-/-! ## A071340.P2313059361373115573
-
-`A071341(A206913(n)%A071371(n+1))`
--/
-
-namespace A071340.P2313059361373115573
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A071341 (Int.tmod (A206913 n) (A071371 (n + 1))).toNat
-
-end
-
-end A071340.P2313059361373115573
 
 /-! ## A071340.P11185495948280626256
 

@@ -101,7 +101,6 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
-import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
@@ -1184,42 +1183,6 @@ def P11448174008455446776.Spec : Prop :=
   ∀ n, P11448174008455446776.a n = A133603 n
 
 end A133603
-
-/-!
-# A133604: Elements of A005282 that are also the sum of a pair of not necessarily distinct elements of A005282.
-
-The programs for A133604, there is no canonical definition to state claims against.
--/
-
-/-! ## A133604.P11235313249817796159
-
-`A005282(A198394(n+1)%A338601(2*(n+1)))`
--/
-
-namespace A133604.P11235313249817796159
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005282 (Int.tmod (A198394 (n + 1)) (A338601 (2 * (n + 1)))).toNat
-
-end
-
-end A133604.P11235313249817796159
-
-/-! ## A133604.P16470480968682660449
-
-`A005282(A198394(n+1))%A103426(3*n+4)`
--/
-
-namespace A133604.P16470480968682660449
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A005282 (A198394 (n + 1)).toNat) (A103426 (3 * n + 4))
-
-end
-
-end A133604.P16470480968682660449
 
 /-!
 # A133607: Triangle read by rows: T(n, k) = qStirling2(n, k, q) for q = -1, with 0 <= k <= n.

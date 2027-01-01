@@ -88,6 +88,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -1321,35 +1322,6 @@ namespace A246412
 /-- `A023453(A246406(2+n))` -/
 def P15787436313909852069.Spec : Prop :=
   ∀ n, P15787436313909852069.a n = A246412 (n + 1)
-
-end A246412
-
-/-! ## A246412.P17872171265948780945
-
-`∑[Δ[A246406(n+1)]%A185571(3*(n+1))]`
--/
-
-namespace A246412.P17872171265948780945
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A246406 (n + 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) (A185571 (3 * (n + 1)))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A246412.P17872171265948780945
-
-namespace A246412
-
-/-- `∑[Δ[A246406(n+1)]%A185571(3*(n+1))]` -/
-def P17872171265948780945.Spec : Prop :=
-  ∀ n, P17872171265948780945.a n = A246412 (n + 1)
 
 end A246412
 
@@ -3167,26 +3139,26 @@ end
 
 end A246430.P3153069401342734741
 
-/-! ## A246430.P635636297320732343
+/-! ## A246430.P9119255644492950457
 
-`A320056(∑[∑[((n+1)/6^val(n+1, 6))%6]])`
+`A320056(∑[∑[(n+1)/6^val(n+1, 6)]])`
 -/
 
-namespace A246430.P635636297320732343
+namespace A246430.P9119255644492950457
 noncomputable section
 
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (6 ^ SequenceMachineLib.valuation (n + 1) 6 : ℚ))) 6
+def f2 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (n + 1 : ℚ) / (6 ^ SequenceMachineLib.valuation (n + 1) 6 : ℚ)
 
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
   ∑ j ∈ Finset.range (n + 1), f2 j
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A320056 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
+  A320056 (SequenceMachineLib.roundAway (∑ j ∈ Finset.range (n + 1), f1 j)).toNat
 
 end
 
-end A246430.P635636297320732343
+end A246430.P9119255644492950457
 
 /-!
 # A246431: Smallest m such that A101403(m) = n.
@@ -5449,29 +5421,6 @@ namespace A246439
 /-- `a(n-1)+A101404(n)/n` -/
 def P9667306080169033790.Spec : Prop :=
   ∀ n, P9667306080169033790.a n = (A246439 (n + 1) : ℚ)
-
-end A246439
-
-/-! ## A246439.P14398342210876889641
-
-`A101403(n%(n+1))+a(n-1)` with `a(0)=1`
--/
-
-namespace A246439.P14398342210876889641
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A101403 (n % (n + 1)) + a (n - 1)
-
-end
-
-end A246439.P14398342210876889641
-
-namespace A246439
-
-/-- `A101403(n%(n+1))+a(n-1)` -/
-def P14398342210876889641.Spec : Prop :=
-  ∀ n, P14398342210876889641.a n = A246439 (n + 1)
 
 end A246439
 
@@ -13356,29 +13305,6 @@ namespace A246473
 /-- `2*(A098578(n+4)+1)` -/
 def P10251883253912500866.Spec : Prop :=
   ∀ n, P10251883253912500866.a n = A246473 (n + 1)
-
-end A246473
-
-/-! ## A246473.P11294293357960610726
-
-`A017898(n+11)+A017898(n+11)%A017898(n+12)`
--/
-
-namespace A246473.P11294293357960610726
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A017898 (n + 11) + Int.tmod (A017898 (n + 11)) (A017898 (n + 12))
-
-end
-
-end A246473.P11294293357960610726
-
-namespace A246473
-
-/-- `A017898(n+11)+A017898(n+11)%A017898(n+12)` -/
-def P11294293357960610726.Spec : Prop :=
-  ∀ n, P11294293357960610726.a n = A246473 (n + 1)
 
 end A246473
 

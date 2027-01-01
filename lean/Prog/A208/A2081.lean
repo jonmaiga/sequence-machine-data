@@ -24,7 +24,6 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
@@ -36,7 +35,7 @@ import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
-import Seq.B000.C039
+import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
@@ -3840,32 +3839,6 @@ namespace A208138
 /-- `(3*lcm(n+1, n+2))²/4` -/
 def P16596555582334574894.Spec : Prop :=
   ∀ n, P16596555582334574894.a n = (A208138 (n + 1) : ℚ)
-
-end A208138
-
-/-! ## A208138.P11221372795292039553
-
-`∑[3*(n+1)]^(2%(n+3))`
--/
-
-namespace A208138.P11221372795292039553
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  3 * (n + 1)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∑ j ∈ Finset.range (n + 1), f1 j) ^ (2 % (n + 3))
-
-end
-
-end A208138.P11221372795292039553
-
-namespace A208138
-
-/-- `∑[3*(n+1)]^(2%(n+3))` -/
-def P11221372795292039553.Spec : Prop :=
-  ∀ n, (P11221372795292039553.a n : ℤ) = A208138 (n + 1)
 
 end A208138
 

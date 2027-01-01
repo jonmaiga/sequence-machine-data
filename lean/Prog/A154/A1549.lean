@@ -1915,21 +1915,6 @@ end
 
 end A154923.P11471886000228588151
 
-/-! ## A154923.P3275516931400232787
-
-`A283857(n+1)+A142470(n)-A302965(n+1)%A181957(n)`
--/
-
-namespace A154923.P3275516931400232787
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A283857 (n + 1) + (A142470 n - Int.tmod (A302965 (n + 1)) (A181957 n))
-
-end
-
-end A154923.P3275516931400232787
-
 /-!
 # A154926: Signed version of Pascal's triangle. Diagonal positive, rest negative.
 
@@ -7108,21 +7093,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A154967.P15617390769844942285
-
-/-! ## A154967.P10160719544860529661
-
-`A055396(A155025(n+1)%A137985(n+1))`
--/
-
-namespace A154967.P10160719544860529661
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A055396 (Int.tmod (A155025 (n + 1)) (A137985 (n + 1))).toNat
-
-end
-
-end A154967.P10160719544860529661
 
 /-! ## A154967.P13596983005491851150
 

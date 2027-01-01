@@ -6863,21 +6863,6 @@ end
 
 end A116946.P5583635243669488948
 
-/-! ## A116946.P3804707214188561922
-
-`A001358(xor(1, n)+1)%A185240(n+1)`
--/
-
-namespace A116946.P3804707214188561922
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A001358 (Nat.xor 1 n + 1)) (A185240 (n + 1))
-
-end
-
-end A116946.P3804707214188561922
-
 /-!
 # A116947: Numbers k such that 4*k^6 + 1 is prime.
 

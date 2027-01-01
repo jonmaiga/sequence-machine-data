@@ -45,7 +45,6 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C011
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C017
@@ -2571,21 +2570,6 @@ end A041241
 
 The programs for A041246, there is no canonical definition to state claims against.
 -/
-
-/-! ## A041246.P16219684742500532091
-
-`a(n-1)%A197459(3*n+4)+a(n-2)` with `a(0)=11, a(1)=12`
--/
-
-namespace A041246.P16219684742500532091
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [11, 12] fun n a =>
-  Int.tmod (a (n - 1)) (A197459 (3 * n + 4)) + a (n - 2)
-
-end
-
-end A041246.P16219684742500532091
 
 /-! ## A041246.P3633884863107245055
 

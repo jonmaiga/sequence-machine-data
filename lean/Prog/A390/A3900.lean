@@ -7,7 +7,6 @@ import Seq.B000.C003
 import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
-import Seq.B000.C007
 import Seq.B000.C008
 import Seq.B000.C009
 import Seq.B000.C013
@@ -69,7 +68,6 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -1350,20 +1348,20 @@ end
 
 end A390031.P14355124809175225240
 
-/-! ## A390031.P10656641558630315366
+/-! ## A390031.P10971665115044171035
 
-`A002033(2*n+1-a(2%n))` with `a(0)=0, a(1)=1, a(2)=2`
+`A002033(2*n+1-a(2))` with `a(0)=0, a(1)=1, a(2)=2`
 -/
 
-namespace A390031.P10656641558630315366
+namespace A390031.P10971665115044171035
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.rec [0, 1, 2] fun n a =>
-  A002033 ((2 * n + 1 : ℤ) - a (2 % n)).toNat
+  A002033 ((2 * n + 1 : ℤ) - a 2).toNat
 
 end
 
-end A390031.P10656641558630315366
+end A390031.P10971665115044171035
 
 /-! ## A390031.P18163947293831302245
 
@@ -1634,29 +1632,6 @@ namespace A390035
 /-- `A017847(3*(n+5)-1)` -/
 def P1658779442101850937.Spec : Prop :=
   ∀ n, P1658779442101850937.a n = A390035 n
-
-end A390035
-
-/-! ## A390035.P15190331027115717548
-
-`A390037(A032766(n)%A390050(n+1))`
--/
-
-namespace A390035.P15190331027115717548
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A390037 (Int.tmod (A032766 n) (A390050 (n + 1))).toNat
-
-end
-
-end A390035.P15190331027115717548
-
-namespace A390035
-
-/-- `A390037(A032766(n)%A390050(n+1))` -/
-def P15190331027115717548.Spec : Prop :=
-  ∀ n, P15190331027115717548.a n = A390035 n
 
 end A390035
 
@@ -2064,29 +2039,6 @@ namespace A390040
 /-- `A392491(2*n+9)` -/
 def P3330318996109115794.Spec : Prop :=
   ∀ n, P3330318996109115794.a n = A390040 n
-
-end A390040
-
-/-! ## A390040.P17973502642433574977
-
-`A000292(A008722(n)%A080536(2*n))`
--/
-
-namespace A390040.P17973502642433574977
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000292 (Int.tmod (A008722 n) (A080536 (2 * n))).toNat
-
-end
-
-end A390040.P17973502642433574977
-
-namespace A390040
-
-/-- `A000292(A008722(n)%A080536(2*n))` -/
-def P17973502642433574977.Spec : Prop :=
-  ∀ n, P17973502642433574977.a n = A390040 n
 
 end A390040
 
@@ -2691,27 +2643,6 @@ end
 
 end A390048.P1760070585830511423
 
-/-! ## A390048.P7059423403292627567
-
-`∑[∑[A091434(n)%A162817(n+1)]]`
--/
-
-namespace A390048.P7059423403292627567
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A091434 n) (A162817 (n + 1))
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A390048.P7059423403292627567
-
 /-! ## A390048.P11835034862518776413
 
 `A003056(A269144(n)+A011927(n))`
@@ -2979,27 +2910,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A390053.P1623812293515583258
-
-/-!
-# A390054: a(1) = 1; for n > 1, a(n) is the least number not already in the sequence that is a multiple of the largest digit of a(n-1).
-
-The programs for A390054, there is no canonical definition to state claims against.
--/
-
-/-! ## A390054.P5932275950031209388
-
-`A237851(A080197(n+1))%A290365(3*n+4)`
--/
-
-namespace A390054.P5932275950031209388
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A237851 (A080197 (n + 1)).toNat) (A290365 (3 * n + 4))
-
-end
-
-end A390054.P5932275950031209388
 
 /-!
 # A390055: Powers k^m, m > 0, of nonsquarefree numbers k that are not squareful.
@@ -3946,21 +3856,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A390091.P8156402900321308407
-
-/-! ## A390091.P16770026912267463686
-
-`A337582(n+1)%A001668(n)`
--/
-
-namespace A390091.P16770026912267463686
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A337582 (n + 1)) (A001668 n)
-
-end
-
-end A390091.P16770026912267463686
 
 /-! ## A390091.P11917856931454901346
 

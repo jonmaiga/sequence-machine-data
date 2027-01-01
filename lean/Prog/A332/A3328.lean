@@ -6079,27 +6079,6 @@ end
 end A332860.P2940950232924855613
 
 /-!
-# A332861: Primes p with the property that if q<p is the least part of a partition of p into primes, then p has at least one other prime partition with the same least part.
-
-The programs for A332861, there is no canonical definition to state claims against.
--/
-
-/-! ## A332861.P11899385715380906881
-
-`A233134(A274384(n+1)%A180015(n+1))`
--/
-
-namespace A332861.P11899385715380906881
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A233134 (Int.tmod (A274384 (n + 1)) (A180015 (n + 1))).toNat
-
-end
-
-end A332861.P11899385715380906881
-
-/-!
 # A332863: Total binary weight squared of all A005251(n) binary sequences of length n not containing any isolated 1's.
 
 The programs for A332863, the canonical program `A332863.P15738836866367521469` is in `Seq.B000.C047`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A332863 has offset 0).

@@ -7738,21 +7738,6 @@ end
 
 end A065548.P10483429948428229442
 
-/-! ## A065548.P17327090249445027558
-
-`A008620(A325966(n+1)%A202240(n+2))`
--/
-
-namespace A065548.P17327090249445027558
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008620 (Int.tmod (A325966 (n + 1)) (A202240 (n + 2))).toNat
-
-end
-
-end A065548.P17327090249445027558
-
 /-! ## A065548.P13363891629434158316
 
 `and(A000120(A211529(n+1)), A211503(n+1))`
@@ -9830,24 +9815,6 @@ end A065572.P12672196793618677881
 
 The programs for A065574, there is no canonical definition to state claims against.
 -/
-
-/-! ## A065574.P15808629855018376931
-
-`record[A144150(3*n+2)%A216824(n+1)]`
--/
-
-namespace A065574.P15808629855018376931
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A144150 (3 * n + 2)) (A216824 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A065574.P15808629855018376931
 
 /-! ## A065574.P17014490107137114486
 

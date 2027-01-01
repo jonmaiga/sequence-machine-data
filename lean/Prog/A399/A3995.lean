@@ -72,9 +72,9 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
-import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -903,36 +903,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A399514.P7953963334742531898
-
-/-! ## A399514.P14439201120240078032
-
-`A399512(n)+A399512(n)%A218414(n+1)`
--/
-
-namespace A399514.P14439201120240078032
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A399512 n + Int.tmod (A399512 n) (A218414 (n + 1))
-
-end
-
-end A399514.P14439201120240078032
-
-/-! ## A399514.P13173308042120978669
-
-`A399512(n)+A399512(n)%A217601(n+1)`
--/
-
-namespace A399514.P13173308042120978669
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A399512 n + Int.tmod (A399512 n) (A217601 (n + 1))
-
-end
-
-end A399514.P13173308042120978669
 
 /-!
 # A399515: Numbers a for which there are smaller integers b > c > d > 0 such that c^2 = a + d and d^2 = b + c.
@@ -1883,21 +1853,6 @@ end
 
 end A399541.P11100848503590601091
 
-/-! ## A399541.P16393906881127738941
-
-`A399226(n+1)%A320873(n+1)`
--/
-
-namespace A399541.P16393906881127738941
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A399226 (n + 1)) (A320873 (n + 1))
-
-end
-
-end A399541.P16393906881127738941
-
 /-! ## A399541.P15578789939643247511
 
 `A399226(n+1)+A007239(n+2)%2`
@@ -1927,21 +1882,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A399541.P17401125015206884370
-
-/-! ## A399541.P14413800647364795045
-
-`A399226(n+1)%A372708(n)`
--/
-
-namespace A399541.P14413800647364795045
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A399226 (n + 1)) (A372708 n)
-
-end
-
-end A399541.P14413800647364795045
 
 /-!
 # A399542: Array read by ascending antidiagonals: A(n,k) = n*k*(n^2 - k^2)/6, with n, k >= 0.

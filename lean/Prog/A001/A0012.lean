@@ -773,26 +773,26 @@ end A001207.P12585360526958959490
 The programs for A001208, there is no canonical definition to state claims against.
 -/
 
-/-! ## A001208.P14059765102598699257
+/-! ## A001208.P10301400147363866052
 
-`∑[abs(Δ[A195618(n)])]`
+`∑[Δ[A195618(n)]]`
 -/
 
-namespace A001208.P14059765102598699257
+namespace A001208.P10301400147363866052
 noncomputable section
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A195618 n
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |f2 (n + 1) - f2 n|
+  f2 (n + 1) - f2 n
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   ∑ j ∈ Finset.range (n + 1), f1 j
 
 end
 
-end A001208.P14059765102598699257
+end A001208.P10301400147363866052
 
 /-! ## A001208.P162754385086531319
 
@@ -808,48 +808,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A001208.P162754385086531319
-
-/-! ## A001208.P8802621347713591317
-
-`∑[Δ[A195618(n)]%A000040(n+1)²]`
--/
-
-namespace A001208.P8802621347713591317
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A195618 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) (A000040 (n + 1) ^ 2)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A001208.P8802621347713591317
-
-/-! ## A001208.P12493714758189953943
-
-`∑[A000027(Δ[A195618(n)])]`
--/
-
-namespace A001208.P12493714758189953943
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A195618 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000027 (f2 (n + 1) - f2 n).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A001208.P12493714758189953943
 
 /-! ## A001208.P16063742626905169781
 
@@ -4814,21 +4772,6 @@ end
 
 end A001235.P8066863296294929737
 
-/-! ## A001235.P18050460987497667629
-
-`A343708(n+1)%A221286(n)`
--/
-
-namespace A001235.P18050460987497667629
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A343708 (n + 1)) (A221286 n)
-
-end
-
-end A001235.P18050460987497667629
-
 /-! ## A001235.P8403492725128331385
 
 `record[A343708(A134478(n))]`
@@ -4846,21 +4789,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A001235.P8403492725128331385
-
-/-! ## A001235.P17978718569298499967
-
-`A343708(n+1)%A063054(n)`
--/
-
-namespace A001235.P17978718569298499967
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A343708 (n + 1)) (A063054 n)
-
-end
-
-end A001235.P17978718569298499967
 
 /-! ## A001235.P5141107326980128609
 
@@ -6873,35 +6801,6 @@ namespace A001249
 /-- `∑[∑[a(n-1)+1]]^2` -/
 def P11483000534992361791.Spec : Prop :=
   ∀ n, (P11483000534992361791.a n : ℤ) = A001249 n
-
-end A001249
-
-/-! ## A001249.P13611330313881203602
-
-`∑[∑[n+1]]^(2%(n+2))`
--/
-
-namespace A001249.P13611330313881203602
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∑ j ∈ Finset.range (n + 1), f1 j) ^ (2 % (n + 2))
-
-end
-
-end A001249.P13611330313881203602
-
-namespace A001249
-
-/-- `∑[∑[n+1]]^(2%(n+2))` -/
-def P13611330313881203602.Spec : Prop :=
-  ∀ n, (P13611330313881203602.a n : ℤ) = A001249 n
 
 end A001249
 
@@ -14657,38 +14556,6 @@ namespace A001297
 /-- `∑[∑[n*∑[gcd(n, n)]]*n]` -/
 def P3702362474433436194.Spec : Prop :=
   ∀ n, (P3702362474433436194.a n : ℤ) = A001297 n
-
-end A001297
-
-/-! ## A001297.P3982675892698574530
-
-`∑[∑[∑[n%(n+1)]*n]*n]`
--/
-
-namespace A001297.P3982675892698574530
-noncomputable section
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n % (n + 1)
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∑ j ∈ Finset.range (n + 1), f3 j) * n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∑ j ∈ Finset.range (n + 1), f2 j) * n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A001297.P3982675892698574530
-
-namespace A001297
-
-/-- `∑[∑[∑[n%(n+1)]*n]*n]` -/
-def P3982675892698574530.Spec : Prop :=
-  ∀ n, (P3982675892698574530.a n : ℤ) = A001297 n
 
 end A001297
 

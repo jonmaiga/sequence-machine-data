@@ -2728,21 +2728,6 @@ end A370126.P15830987065104187939
 The programs for A370127, there is no canonical definition to state claims against.
 -/
 
-/-! ## A370127.P842341412032514812
-
-`A351228(A074946(n+1)%A383368(2*n+5))`
--/
-
-namespace A370127.P842341412032514812
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A351228 (Int.tmod (A074946 (n + 1)) (A383368 (2 * n + 5))).toNat
-
-end
-
-end A370127.P842341412032514812
-
 /-! ## A370127.P9845834564293331702
 
 `eq[A268238(n), A317836(n)]`

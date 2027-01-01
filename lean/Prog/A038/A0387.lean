@@ -4181,35 +4181,6 @@ def P4771533004475441399.Spec : Prop :=
 
 end A038716
 
-/-! ## A038716.P1864619891682524367
-
-`ceil((∑[∑[((-1)^(n+1))%2]]/2)²)-1`
--/
-
-namespace A038716.P1864619891682524367
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ((-1) ^ (n + 1)) 2
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈(((∑ j ∈ Finset.range (n + 1), f1 j : ℤ) : ℚ) / 2) ^ 2⌉ - 1
-
-end
-
-end A038716.P1864619891682524367
-
-namespace A038716
-
-/-- `ceil((∑[∑[((-1)^(n+1))%2]]/2)²)-1` -/
-def P1864619891682524367.Spec : Prop :=
-  ∀ n, P1864619891682524367.a n = A038716 n
-
-end A038716
-
 /-! ## A038716.P9462250601457314057
 
 `A038715(or(1, n))`

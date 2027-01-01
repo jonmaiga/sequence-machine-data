@@ -1176,36 +1176,6 @@ end A080607
 The programs for A080608, there is no canonical definition to state claims against.
 -/
 
-/-! ## A080608.P16743177047061718935
-
-`A305352(n+1)%A010904(n)`
--/
-
-namespace A080608.P16743177047061718935
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A305352 (n + 1)) (A010904 n)
-
-end
-
-end A080608.P16743177047061718935
-
-/-! ## A080608.P1360699925866102500
-
-`A305352(n+1)%A001551(n)`
--/
-
-namespace A080608.P1360699925866102500
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A305352 (n + 1)) (A001551 n)
-
-end
-
-end A080608.P1360699925866102500
-
 /-! ## A080608.P18149469345099157495
 
 `and(A130567(n+1), A305352(n+1))`
@@ -1310,21 +1280,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A080608.P9994934717570684231
-
-/-! ## A080608.P17456225081965678212
-
-`A305352(n+1)%A000917(n)`
--/
-
-namespace A080608.P17456225081965678212
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A305352 (n + 1)) (A000917 n)
-
-end
-
-end A080608.P17456225081965678212
 
 /-!
 # A080609: Binomial transform of central Delannoy numbers A001850.
@@ -7425,36 +7380,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A080665.P4566772851794834295
-
-/-! ## A080665.P5878295573251998791
-
-`A076304(n+1)*A076304((n+1)%A000040(n+1))`
--/
-
-namespace A080665.P5878295573251998791
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A076304 (n + 1) * A076304 (Int.tmod (n + 1 : ℤ) (A000040 (n + 1))).toNat
-
-end
-
-end A080665.P5878295573251998791
-
-/-! ## A080665.P15704564105406148023
-
-`A076304(n+1)%A206279(n+1)*A076304(n+1)`
--/
-
-namespace A080665.P15704564105406148023
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A076304 (n + 1)) (A206279 (n + 1)) * A076304 (n + 1)
-
-end
-
-end A080665.P15704564105406148023
 
 /-! ## A080665.P957416833245845384
 

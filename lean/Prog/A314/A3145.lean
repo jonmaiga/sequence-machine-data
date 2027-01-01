@@ -34,6 +34,7 @@ import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
+import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C043
@@ -3714,21 +3715,6 @@ end
 
 end A314563.P9541803849969936941
 
-/-! ## A314563.P7339613022787523497
-
-`A007814(n+1)+A312499(n)%A109070(3*n+4)`
--/
-
-namespace A314563.P7339613022787523497
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007814 (n + 1) + Int.tmod (A312499 n) (A109070 (3 * n + 4))
-
-end
-
-end A314563.P7339613022787523497
-
 /-!
 # A314565: Coordination sequence Gal.6.558.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
 
@@ -4335,24 +4321,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A314590.P3109739312757373872
-
-/-! ## A314590.P5586020956395716539
-
-`A346132((∑[5-gcd(3, n)]-1)%A019286(n+1))`
--/
-
-namespace A314590.P5586020956395716539
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  5 - (Nat.gcd 3 n : ℤ)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A346132 (Int.tmod (∑ j ∈ Finset.range (n + 1), f1 j - 1) (A019286 (n + 1))).toNat
-
-end
-
-end A314590.P5586020956395716539
 
 /-! ## A314590.P355286312441725793
 

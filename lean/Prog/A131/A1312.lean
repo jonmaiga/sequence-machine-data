@@ -3987,29 +3987,6 @@ def P6502141854649675508.Spec : Prop :=
 
 end A131225
 
-/-! ## A131225.P1858927302724802800
-
-`A092942(A131226(n+1)%(n+3))`
--/
-
-namespace A131225.P1858927302724802800
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A092942 (Int.tmod (A131226 (n + 1)) (n + 3 : ℤ)).toNat
-
-end
-
-end A131225.P1858927302724802800
-
-namespace A131225
-
-/-- `A092942(A131226(n+1)%(n+3))` -/
-def P1858927302724802800.Spec : Prop :=
-  ∀ n, P1858927302724802800.a n = A131225 (n + 1)
-
-end A131225
-
 /-! ## A131225.P11335553318511910058
 
 `ceil((A131226(n+1)+A002262(n))/2)`
@@ -4682,21 +4659,6 @@ end A131227
 
 The programs for A131228, there is no canonical definition to state claims against.
 -/
-
-/-! ## A131228.P17681097766984308019
-
-`A032766(A131227(n))%A001844(A013610(n))`
--/
-
-namespace A131228.P17681097766984308019
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A032766 (A131227 n).toNat) (A001844 (A013610 n).toNat)
-
-end
-
-end A131228.P17681097766984308019
 
 /-! ## A131228.P6233434205896909519
 

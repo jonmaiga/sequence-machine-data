@@ -93,6 +93,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.keepers_merged_references
 import Tactics.generating_function
 
 set_option linter.unusedSimpArgs false
@@ -156,21 +157,6 @@ end A359901.P17817613946350335925
 
 The programs for A359902, there is no canonical definition to state claims against.
 -/
-
-/-! ## A359902.P2392201725356474438
-
-`C(A116598(n)%A223066(3*n+4), A135723(n+1))`
--/
-
-namespace A359902.P2392201725356474438
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.choose (Int.tmod (A116598 n) (A223066 (3 * n + 4))).toNat (A135723 (n + 1)).toNat
-
-end
-
-end A359902.P2392201725356474438
 
 /-! ## A359902.P14444908390641686887
 
@@ -654,21 +640,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A359909.P7644520752888955752
-
-/-! ## A359909.P2295310084829745972
-
-`row(A069264(n+1)%A393332(2*(n+2)))`
--/
-
-namespace A359909.P2295310084829745972
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.triRow (Int.tmod (A069264 (n + 1)) (A393332 (2 * (n + 2)))).toNat
-
-end
-
-end A359909.P2295310084829745972
 
 /-! ## A359909.P7149142789837369350
 
@@ -2030,29 +2001,6 @@ def P8106539787645978020.Spec : Prop :=
 
 end A359938
 
-/-! ## A359938.P15193251771684641775
-
-`A070319(A070304(n+1)%A235007(3*n+1))`
--/
-
-namespace A359938.P15193251771684641775
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A070319 (Int.tmod (A070304 (n + 1)) (A235007 (3 * n + 1))).toNat
-
-end
-
-end A359938.P15193251771684641775
-
-namespace A359938
-
-/-- `A070319(A070304(n+1)%A235007(3*n+1))` -/
-def P15193251771684641775.Spec : Prop :=
-  ∀ n, P15193251771684641775.a n = A359938 (n + 1)
-
-end A359938
-
 /-!
 # A359939: Lexicographically earliest strictly increasing sequence of primes whose partial products lie between noncomposite numbers.
 
@@ -2079,21 +2027,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A359939.P8160686662348617903
-
-/-! ## A359939.P5625284125591943294
-
-`A085400(A000070(n)%A134107(n+1))`
--/
-
-namespace A359939.P5625284125591943294
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A085400 (Int.tmod (A000070 n) (A134107 (n + 1))).toNat
-
-end
-
-end A359939.P5625284125591943294
 
 /-!
 # A359941: Irregular triangle read row by row. The k-th row are integers from 0 to 2^k-1 in base 2 ordered in graded reverse lexicographical order.
@@ -3938,21 +3871,6 @@ end
 
 end A359982.P12983346888558053308
 
-/-! ## A359982.P8991494164070613766
-
-`A084984(A020660(n+1)%A224063(n+1))`
--/
-
-namespace A359982.P8991494164070613766
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A084984 (Int.tmod (A020660 (n + 1)) (A224063 (n + 1))).toNat
-
-end
-
-end A359982.P8991494164070613766
-
 /-!
 # A359983: Numbers with exactly two nonzero decimal digits and not ending with 0.
 
@@ -4334,26 +4252,30 @@ theorem P16956677956167761577.correct : P16956677956167761577.Spec := by
 
 end A359988
 
-/-! ## A359988.P1480484427332440959
+/-! ## A359988.P6159551381040341238
 
-`4*32^n-A158453(n+1)%A049311(3*n+2)`
+`4*32^n-A158453(n+1)`
 -/
 
-namespace A359988.P1480484427332440959
+namespace A359988.P6159551381040341238
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (4 * 32 ^ n : ℤ) - Int.tmod (A158453 (n + 1)) (A049311 (3 * n + 2))
+  (4 * 32 ^ n : ℤ) - A158453 (n + 1)
 
 end
 
-end A359988.P1480484427332440959
+end A359988.P6159551381040341238
 
 namespace A359988
 
-/-- `4*32^n-A158453(n+1)%A049311(3*n+2)` -/
-def P1480484427332440959.Spec : Prop :=
-  ∀ n, P1480484427332440959.a n = A359988 (n + 1)
+/-- `4*32^n-A158453(n+1)` -/
+def P6159551381040341238.Spec : Prop :=
+  ∀ n, P6159551381040341238.a n = A359988 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P6159551381040341238.correct : P6159551381040341238.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A359988] [A359988.P6159551381040341238.a, A359988.P16956677956167761577.a] [A013823, A013823.P13296377485291357389.a, A158453, A158453.P8238170917612706101.a]
 
 end A359988
 
@@ -4400,29 +4322,6 @@ namespace A359988
 /-- `4*32^n-A359993(A034856(n+2))` -/
 def P11165467282073208298.Spec : Prop :=
   ∀ n, P11165467282073208298.a n = A359988 (n + 1)
-
-end A359988
-
-/-! ## A359988.P16123327159554335506
-
-`A013823(n)-A359993(A034856(n+2))%A013823(n)`
--/
-
-namespace A359988.P16123327159554335506
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A013823 n - Int.tmod (A359993 (A034856 (n + 2)).toNat) (A013823 n)
-
-end
-
-end A359988.P16123327159554335506
-
-namespace A359988
-
-/-- `A013823(n)-A359993(A034856(n+2))%A013823(n)` -/
-def P16123327159554335506.Spec : Prop :=
-  ∀ n, P16123327159554335506.a n = A359988 (n + 1)
 
 end A359988
 

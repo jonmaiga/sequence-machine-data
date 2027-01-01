@@ -2193,21 +2193,6 @@ end
 
 end A383924.P10457267355451782302
 
-/-! ## A383924.P6474892137262640518
-
-`A331806(A383923(n+1))%A105656(3*n+4)`
--/
-
-namespace A383924.P6474892137262640518
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A331806 (A383923 (n + 1)).toNat) (A105656 (3 * n + 4))
-
-end
-
-end A383924.P6474892137262640518
-
 /-!
 # A383925: Primes of the form (m^(p^2) - 1)/(m^p - 1) with prime p and integer m >= 2.
 

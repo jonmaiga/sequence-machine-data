@@ -39,13 +39,12 @@ import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C042
 import Seq.B000.C043
-import Seq.B000.C050
+import Seq.B000.C051
 import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
-import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C008
@@ -8772,21 +8771,6 @@ end
 
 end A103182.P7658254716628757776
 
-/-! ## A103182.P8640839890386046213
-
-`A358703(n+1)%A358707(n+2)`
--/
-
-namespace A103182.P8640839890386046213
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A358703 (n + 1)) (A358707 (n + 2))
-
-end
-
-end A103182.P8640839890386046213
-
 /-! ## A103182.P1158437178961652831
 
 `A358703(n+1)+A000007(A000079(n))`
@@ -9506,21 +9490,6 @@ end
 
 end A103192.P913264578687607597
 
-/-! ## A103192.P11122044135317508522
-
-`A103127(n+1)%A004733(n)`
--/
-
-namespace A103192.P11122044135317508522
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A103127 (n + 1)) (A004733 n)
-
-end
-
-end A103192.P11122044135317508522
-
 /-! ## A103192.P10216015483274378604
 
 `and(A003261(n+1), A103127(n+1))`
@@ -9656,21 +9625,6 @@ end
 
 end A103192.P2121707106278314805
 
-/-! ## A103192.P15943574080384232217
-
-`A103127(n+1)%A001550(n)`
--/
-
-namespace A103192.P15943574080384232217
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A103127 (n + 1)) (A001550 n)
-
-end
-
-end A103192.P15943574080384232217
-
 /-! ## A103192.P2999433002314766472
 
 `and(A018886(n+1), A103127(n+1))`
@@ -9700,21 +9654,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A103192.P17583127962193787933
-
-/-! ## A103192.P5926294471355221408
-
-`A103127(n+1)%A000980(n)`
--/
-
-namespace A103192.P5926294471355221408
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A103127 (n + 1)) (A000980 n)
-
-end
-
-end A103192.P5926294471355221408
 
 /-! ## A103192.P12277092941062355928
 

@@ -113,7 +113,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -1004,21 +1003,6 @@ end A138305.P18077139717130180438
 
 The programs for A138306, there is no canonical definition to state claims against.
 -/
-
-/-! ## A138306.P93411877727278808
-
-`A138325(2*(n+1))%A088028(n+1)`
--/
-
-namespace A138306.P93411877727278808
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A138325 (2 * (n + 1))) (A088028 (n + 1))
-
-end
-
-end A138306.P93411877727278808
 
 /-! ## A138306.P2107915157158783104
 
@@ -4912,39 +4896,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A138344.P2900098463739483092
-
-/-! ## A138344.P9461445911115517374
-
-`dr(Δ[A049541(n)]%A001283(n+2))`
--/
-
-namespace A138344.P9461445911115517374
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A049541 n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.digitalRoot (Int.tmod (f1 (n + 1) - f1 n) (A001283 (n + 2)))
-
-end
-
-end A138344.P9461445911115517374
-
-/-! ## A138344.P7660277028504191128
-
-`dr(A049541(n+1)-A049541(n%(n+1)))`
--/
-
-namespace A138344.P7660277028504191128
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.digitalRoot (A049541 (n + 1) - A049541 (n % (n + 1)))
-
-end
-
-end A138344.P7660277028504191128
 
 /-! ## A138344.P12873326446621458120
 

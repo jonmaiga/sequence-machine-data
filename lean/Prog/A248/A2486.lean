@@ -24,6 +24,7 @@ import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
+import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C029
@@ -8519,12 +8520,12 @@ theorem P13482163374788990009.correct : P13482163374788990009.Spec := by
 
 end A248671
 
-/-! ## A248671.P1180725090149287497
+/-! ## A248671.P13379779489534690268
 
-`∏{p}[n+1, #+1]+∏{p}[n+1, 2%#²]-1`
+`∏{p}[n+1, #+1]+∏{p}[n+1, 2]-1`
 -/
 
-namespace A248671.P1180725090149287497
+namespace A248671.P13379779489534690268
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
@@ -8534,17 +8535,17 @@ def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   n + 1
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((∏ p ∈ Nat.primeFactors (f1 n), (p + 1) : ℕ) : ℤ) + (((∏ p ∈ Nat.primeFactors (f2 n), 2 % p ^ 2 : ℕ) : ℤ) - 1)
+  ((∏ p ∈ Nat.primeFactors (f1 n), (p + 1) : ℕ) : ℤ) + (((∏ p ∈ Nat.primeFactors (f2 n), 2 : ℕ) : ℤ) - 1)
 
 end
 
-end A248671.P1180725090149287497
+end A248671.P13379779489534690268
 
 namespace A248671
 
-/-- `∏{p}[n+1, #+1]+∏{p}[n+1, 2%#²]-1` -/
-def P1180725090149287497.Spec : Prop :=
-  ∀ n, P1180725090149287497.a n = A248671 (n + 1)
+/-- `∏{p}[n+1, #+1]+∏{p}[n+1, 2]-1` -/
+def P13379779489534690268.Spec : Prop :=
+  ∀ n, P13379779489534690268.a n = A248671 (n + 1)
 
 end A248671
 
@@ -8685,6 +8686,35 @@ def P6938619743035986484.Spec : Prop :=
 
 end A248671
 
+/-! ## A248671.P8424268272765759570
+
+`A000203(∏{p}[n+1, #])+∏{p}[n+1, 2]-1`
+-/
+
+namespace A248671.P8424268272765759570
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000203 (∏ p ∈ Nat.primeFactors (f1 n), p) + (((∏ p ∈ Nat.primeFactors (f2 n), 2 : ℕ) : ℤ) - 1)
+
+end
+
+end A248671.P8424268272765759570
+
+namespace A248671
+
+/-- `A000203(∏{p}[n+1, #])+∏{p}[n+1, 2]-1` -/
+def P8424268272765759570.Spec : Prop :=
+  ∀ n, P8424268272765759570.a n = A248671 (n + 1)
+
+end A248671
+
 /-! ## A248671.P13823700184056645099
 
 `A032741(∏{p}[n+1, #])+∏{p}[n+1, #+1]`
@@ -8740,35 +8770,6 @@ namespace A248671
 /-- `A000225(∑{p}[n+1, gcd(n, #)])+∏{p}[n+1, #+1]` -/
 def P4431655726534442368.Spec : Prop :=
   ∀ n, P4431655726534442368.a n = A248671 (n + 1)
-
-end A248671
-
-/-! ## A248671.P11395196963529624967
-
-`A000203(∏{p}[n+1, #])+∏{p}[n+1, 2%#²]-1`
--/
-
-namespace A248671.P11395196963529624967
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000203 (∏ p ∈ Nat.primeFactors (f1 n), p) + (((∏ p ∈ Nat.primeFactors (f2 n), 2 % p ^ 2 : ℕ) : ℤ) - 1)
-
-end
-
-end A248671.P11395196963529624967
-
-namespace A248671
-
-/-- `A000203(∏{p}[n+1, #])+∏{p}[n+1, 2%#²]-1` -/
-def P11395196963529624967.Spec : Prop :=
-  ∀ n, P11395196963529624967.a n = A248671 (n + 1)
 
 end A248671
 

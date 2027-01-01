@@ -83,12 +83,10 @@ import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
-import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
@@ -639,21 +637,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A193710.P9941232037091005192
-
-/-! ## A193710.P4801712806701633484
-
-`A361640(A193842(n)%A164979(n+1))`
--/
-
-namespace A193710.P4801712806701633484
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A361640 (Int.tmod (A193842 n) (A164979 (n + 1))).toNat
-
-end
-
-end A193710.P4801712806701633484
 
 /-! ## A193710.P15961094647925264742
 
@@ -5851,21 +5834,6 @@ end
 
 end A193749.P16038442299646544605
 
-/-! ## A193749.P17351752625561458278
-
-`A055175(A007318(2*(n+2))%A093047(n+1))`
--/
-
-namespace A193749.P17351752625561458278
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A055175 (Int.tmod (A007318 (2 * (n + 2))) (A093047 (n + 1))).toNat
-
-end
-
-end A193749.P17351752625561458278
-
 /-! ## A193749.P8736714073563383173
 
 `A228425(A241844(A000079(n)+3+n))`
@@ -6989,6 +6957,32 @@ def P4937727721841423227.Spec : Prop :=
 
 end A193766
 
+/-! ## A193766.P6166938590016199591
+
+`∑[a(n-4)]` with `a(0)=2, a(1)=2, a(2)=2, a(3)=2, a(4)=3`
+-/
+
+namespace A193766.P6166938590016199591
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.rec [2, 2, 2, 2, 3] fun n f1 =>
+  f1 (n - 4)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A193766.P6166938590016199591
+
+namespace A193766
+
+/-- `∑[a(n-4)]` -/
+def P6166938590016199591.Spec : Prop :=
+  ∀ n, (P6166938590016199591.a n : ℤ) = A193766 (n + 1)
+
+end A193766
+
 /-! ## A193766.P7745626646417706359
 
 `ceil(or(1, 9*n+4)/4)`
@@ -7009,194 +7003,6 @@ namespace A193766
 /-- `ceil(or(1, 9*n+4)/4)` -/
 def P7745626646417706359.Spec : Prop :=
   ∀ n, P7745626646417706359.a n = A193766 (n + 1)
-
-end A193766
-
-/-! ## A193766.P12131310236676851807
-
-`floor(∑[5/a(n-1)])` with `a(0)=2, a(1)=2`
--/
-
-namespace A193766.P12131310236676851807
-noncomputable section
-
-def f1 : ℕ → ℚ := SequenceMachineLib.rec [2, 2] fun n f1 =>
-  5 / f1 (n - 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊∑ j ∈ Finset.range (n + 1), f1 j⌋
-
-end
-
-end A193766.P12131310236676851807
-
-namespace A193766
-
-/-- `floor(∑[5/a(n-1)])` -/
-def P12131310236676851807.Spec : Prop :=
-  ∀ n, P12131310236676851807.a n = A193766 (n + 1)
-
-end A193766
-
-/-! ## A193766.P12758884438126924460
-
-`∑[abs(a(n-4))]` with `a(0)=2, a(1)=2, a(2)=2, a(3)=2, a(4)=3`
--/
-
-namespace A193766.P12758884438126924460
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [2, 2, 2, 2, 3] fun n f1 =>
-  f1 (n - 4)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A193766.P12758884438126924460
-
-namespace A193766
-
-/-- `∑[abs(a(n-4))]` -/
-def P12758884438126924460.Spec : Prop :=
-  ∀ n, (P12758884438126924460.a n : ℤ) = A193766 (n + 1)
-
-end A193766
-
-/-! ## A193766.P11345012339811521438
-
-`∑[dr(a(n-4))]` with `a(0)=2, a(1)=2, a(2)=2, a(3)=2, a(4)=3`
--/
-
-namespace A193766.P11345012339811521438
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [2, 2, 2, 2, 3] fun n f1 =>
-  SequenceMachineLib.digitalRoot (f1 (n - 4) : ℤ)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A193766.P11345012339811521438
-
-namespace A193766
-
-/-- `∑[dr(a(n-4))]` -/
-def P11345012339811521438.Spec : Prop :=
-  ∀ n, (P11345012339811521438.a n : ℤ) = A193766 (n + 1)
-
-end A193766
-
-/-! ## A193766.P16495811959397200105
-
-`∑[floor(a(n-4))]` with `a(0)=2, a(1)=2, a(2)=2, a(3)=2, a(4)=3`
-
-`floor` is left out, it is the identity on integers.
--/
-
-namespace A193766.P16495811959397200105
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [2, 2, 2, 2, 3] fun n f1 =>
-  f1 (n - 4)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A193766.P16495811959397200105
-
-namespace A193766
-
-/-- `∑[floor(a(n-4))]` -/
-def P16495811959397200105.Spec : Prop :=
-  ∀ n, (P16495811959397200105.a n : ℤ) = A193766 (n + 1)
-
-end A193766
-
-/-! ## A193766.P15533221223940187390
-
-`∑[ceil(a(n-4))]` with `a(0)=2, a(1)=2, a(2)=2, a(3)=2, a(4)=3`
-
-`ceil` is left out, it is the identity on integers.
--/
-
-namespace A193766.P15533221223940187390
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [2, 2, 2, 2, 3] fun n f1 =>
-  f1 (n - 4)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A193766.P15533221223940187390
-
-namespace A193766
-
-/-- `∑[ceil(a(n-4))]` -/
-def P15533221223940187390.Spec : Prop :=
-  ∀ n, (P15533221223940187390.a n : ℤ) = A193766 (n + 1)
-
-end A193766
-
-/-! ## A193766.P4664056884379859330
-
-`∑[round(a(n-4))]` with `a(0)=2, a(1)=2, a(2)=2, a(3)=2, a(4)=3`
-
-`round` is left out, it is the identity on integers.
--/
-
-namespace A193766.P4664056884379859330
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [2, 2, 2, 2, 3] fun n f1 =>
-  f1 (n - 4)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A193766.P4664056884379859330
-
-namespace A193766
-
-/-- `∑[round(a(n-4))]` -/
-def P4664056884379859330.Spec : Prop :=
-  ∀ n, (P4664056884379859330.a n : ℤ) = A193766 (n + 1)
-
-end A193766
-
-/-! ## A193766.P11016874262173010613
-
-`∑[a(n-4)%4]` with `a(0)=2, a(1)=2, a(2)=2, a(3)=2, a(4)=3`
--/
-
-namespace A193766.P11016874262173010613
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [2, 2, 2, 2, 3] fun n f1 =>
-  f1 (n - 4) % 4
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A193766.P11016874262173010613
-
-namespace A193766
-
-/-- `∑[a(n-4)%4]` -/
-def P11016874262173010613.Spec : Prop :=
-  ∀ n, (P11016874262173010613.a n : ℤ) = A193766 (n + 1)
 
 end A193766
 

@@ -98,13 +98,11 @@ import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
-import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.bitwise_constants
 import Tactics.Generated.bitwise_constants_window
@@ -4164,36 +4162,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A136529.P15446703215957984948
-
-/-! ## A136529.P16921089125635422285
-
-`A062011(A020639(n+2)%(A090513(2*(n+1))+1)+1)/2`
--/
-
-namespace A136529.P16921089125635422285
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A062011 (Int.tmod (A020639 (n + 2)) (A090513 (2 * (n + 1)) + 1) + 1).toNat : ℚ) / 2
-
-end
-
-end A136529.P16921089125635422285
-
-/-! ## A136529.P17992491281836497393
-
-`A136528(A092067(n+1)%A050519(n+1))`
--/
-
-namespace A136529.P17992491281836497393
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A136528 (Int.tmod (A092067 (n + 1)) (A050519 (n + 1))).toNat
-
-end
-
-end A136529.P17992491281836497393
 
 /-! ## A136529.P12192608713449276319
 

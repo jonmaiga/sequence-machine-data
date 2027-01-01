@@ -108,7 +108,6 @@ import Seq.Opaque.C017
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
@@ -9269,36 +9268,6 @@ end
 
 end A070966.P18082326485016916151
 
-/-! ## A070966.P17915647783827602326
-
-`A275314(A072499(n+1)%A141214(n))`
--/
-
-namespace A070966.P17915647783827602326
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A275314 (Int.tmod (A072499 (n + 1)) (A141214 n)).toNat
-
-end
-
-end A070966.P17915647783827602326
-
-/-! ## A070966.P8382120900393300907
-
-`A257977(n+1)%A002907(n)`
--/
-
-namespace A070966.P8382120900393300907
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A257977 (n + 1)) (A002907 n)
-
-end
-
-end A070966.P8382120900393300907
-
 /-! ## A070966.P8576162042082274187
 
 `and(A257977(n+1), A359085(n+1))`
@@ -9822,6 +9791,27 @@ end A070971.P3910399911871665964
 The programs for A070974, there is no canonical definition to state claims against.
 -/
 
+/-! ## A070974.P7536030660396901756
+
+`∑[Δ[A081613(n)]]`
+-/
+
+namespace A070974.P7536030660396901756
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A081613 n
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f2 (n + 1) - f2 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A070974.P7536030660396901756
+
 /-! ## A070974.P12900510340929849035
 
 `A081613(1+n)-1`
@@ -9836,69 +9826,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A070974.P12900510340929849035
-
-/-! ## A070974.P11323089474705249688
-
-`Δ[∑[A081613(n)]-n]`
--/
-
-namespace A070974.P11323089474705249688
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A081613 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j - (n : ℤ)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A070974.P11323089474705249688
-
-/-! ## A070974.P625205987472840317
-
-`∑[Δ[A081613(n)]*A057427(n)]`
--/
-
-namespace A070974.P625205987472840317
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A081613 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (f2 (n + 1) - f2 n) * A057427 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A070974.P625205987472840317
-
-/-! ## A070974.P14397615303796609024
-
-`∑[Δ[A081613(n)]%A017057(n)]`
--/
-
-namespace A070974.P14397615303796609024
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A081613 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) (A017057 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A070974.P14397615303796609024
 
 /-! ## A070974.P11630732597933867689
 
@@ -11338,25 +11265,25 @@ end A070991.P8191141393805117221
 /-!
 # A070992: Partial sums of A002487.
 
-The programs for A070992, the canonical program `A070992.P10139312046146458352` is in `Seq.B002.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A070992 has offset 0).
+The programs for A070992, the canonical program `A070992.P7086830500474053848` is in `Seq.B002.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A070992 has offset 0).
 
 The definition of A070992 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A070992.P10139312046146458352
+/-! ## A070992.P7086830500474053848
 
-`∑[abs(Δ[A007729(n)])]`
+`∑[Δ[A007729(n)]]`
 
 The canonical program, it is in `Seq.B002.C001`.
 -/
 
 namespace A070992
 
-/-- `∑[abs(Δ[A007729(n)])]` -/
-def P10139312046146458352.Spec : Prop :=
-  ∀ n, P10139312046146458352.a n = A070992 n
+/-- `∑[Δ[A007729(n)]]` -/
+def P7086830500474053848.Spec : Prop :=
+  ∀ n, P7086830500474053848.a n = A070992 n
 
-theorem P10139312046146458352.correct : P10139312046146458352.Spec := by
+theorem P7086830500474053848.correct : P7086830500474053848.Spec := by
   intro n
   simp only [A070992]
 
@@ -11486,36 +11413,7 @@ def P1721088169827239614.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P1721088169827239614.correct : P1721088169827239614.Spec := by
-  sequence_tactic Tactics.unfold_references [A070992] [A070992.P1721088169827239614.a, A070992.P10139312046146458352.f2, A070992.P10139312046146458352.f1, A070992.P10139312046146458352.a] [A007729, A007729.P12288070540205902374.f1, A007729.P12288070540205902374.a, A174868, A174868.P8863606013298281785.f1, A174868.P8863606013298281785.a, A301977, A301977.P124265642836154627.a, A002487, A002487.P14011177000981426228.a] {features := []}
-
-end A070992
-
-/-! ## A070992.P14263285423538452965
-
-`∑[Δ[A007729(n)]%A000040(n+1)]`
--/
-
-namespace A070992.P14263285423538452965
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007729 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) (A000040 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A070992.P14263285423538452965
-
-namespace A070992
-
-/-- `∑[Δ[A007729(n)]%A000040(n+1)]` -/
-def P14263285423538452965.Spec : Prop :=
-  ∀ n, P14263285423538452965.a n = A070992 n
+  sequence_tactic Tactics.unfold_references [A070992] [A070992.P1721088169827239614.a, A070992.P7086830500474053848.f2, A070992.P7086830500474053848.f1, A070992.P7086830500474053848.a] [A007729, A007729.P12288070540205902374.f1, A007729.P12288070540205902374.a, A174868, A174868.P8863606013298281785.f1, A174868.P8863606013298281785.a, A301977, A301977.P124265642836154627.a, A002487, A002487.P14011177000981426228.a] {features := []}
 
 end A070992
 

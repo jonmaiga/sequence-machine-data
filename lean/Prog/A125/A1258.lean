@@ -10459,21 +10459,6 @@ end A125889.P10429998130710610681
 The programs for A125890, there is no canonical definition to state claims against.
 -/
 
-/-! ## A125890.P2586197404790946310
-
-`A242414(A000607(n+2)%A088701(n))`
--/
-
-namespace A125890.P2586197404790946310
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A242414 (Int.tmod (A000607 (n + 2)) (A088701 n)).toNat
-
-end
-
-end A125890.P2586197404790946310
-
 /-! ## A125890.P10768096657781167678
 
 `A103298(A135318(n))`

@@ -5461,35 +5461,20 @@ end
 
 end A216329.P8887818801013853326
 
-/-! ## A216329.P8984839032212492186
+/-! ## A216329.P4293570054993903126
 
-`A023443(A219997(n+1)%A164987(n+1))`
+`A023443(A219997(n+1))`
 -/
 
-namespace A216329.P8984839032212492186
+namespace A216329.P4293570054993903126
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A023443 (Int.tmod (A219997 (n + 1)) (A164987 (n + 1))).toNat
+  A023443 (A219997 (n + 1)).toNat
 
 end
 
-end A216329.P8984839032212492186
-
-/-! ## A216329.P8676964447697365747
-
-`A233583(A219997(n+1))`
--/
-
-namespace A216329.P8676964447697365747
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A233583 (A219997 (n + 1)).toNat
-
-end
-
-end A216329.P8676964447697365747
+end A216329.P4293570054993903126
 
 /-!
 # A216330: Squares equal to the difference between two successive primes of the form n^2+1.

@@ -2615,24 +2615,6 @@ end
 
 end A330542.P12006866446261396264
 
-/-! ## A330542.P2813876214612898737
-
-`record[A195166(n+2)%A006435(n+1)]`
--/
-
-namespace A330542.P2813876214612898737
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A195166 (n + 2)) (A006435 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A330542.P2813876214612898737
-
 /-!
 # A330543: Expansion of e.g.f. Product_{k>=1} (1 + arctan(x^k)).
 
@@ -4151,12 +4133,12 @@ end
 
 end A330551.P14148866997415864310
 
-/-! ## A330551.P17338773400369755184
+/-! ## A330551.P5350060547599699938
 
-`C(n+1, A036262(comp[∑[n-1]])%7+1+n)`
+`C(n+1, A036262(comp[∑[n-1]])+1+n)`
 -/
 
-namespace A330551.P17338773400369755184
+namespace A330551.P5350060547599699938
 noncomputable section
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
@@ -4167,11 +4149,11 @@ def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 
 open Classical in
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.choose (n + 1) (Int.tmod (A036262 (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n)) 7 + 1 + (n : ℤ)).toNat
+  Nat.choose (n + 1) (A036262 (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n) + 1 + (n : ℤ)).toNat
 
 end
 
-end A330551.P17338773400369755184
+end A330551.P5350060547599699938
 
 /-! ## A330551.P848093765048814009
 
@@ -8474,23 +8456,23 @@ end A330573.P4532457204131966574
 The programs for A330574, there is no canonical definition to state claims against.
 -/
 
-/-! ## A330574.P12835821969128090518
+/-! ## A330574.P9678117772821418344
 
-`A004018(n)²*∏{e}[n+1, #+1]`
+`∑{d}[n+1, A004018(n)²]`
 -/
 
-namespace A330574.P12835821969128090518
+namespace A330574.P9678117772821418344
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   n + 1
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A004018 n ^ 2 * ((∏ p ∈ Nat.primeFactors (f1 n), (Nat.factorization (f1 n) p + 1) : ℕ) : ℤ)
+  ∑ d ∈ Nat.divisors (f1 n), A004018 n ^ 2
 
 end
 
-end A330574.P12835821969128090518
+end A330574.P9678117772821418344
 
 /-! ## A330574.P17282741803937996071
 
@@ -8554,24 +8536,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A330574.P10871041023450881718
-
-/-! ## A330574.P4567380659857833261
-
-`∑{d}[n+1, (A004018(n)%A118886(#))²]`
--/
-
-namespace A330574.P4567380659857833261
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f1 n), Int.tmod (A004018 n) (A118886 d) ^ 2
-
-end
-
-end A330574.P4567380659857833261
 
 /-! ## A330574.P7321829879908168682
 
@@ -9546,21 +9510,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A330584.P3188381178696721768
-
-/-! ## A330584.P6536635226397055721
-
-`A330586(n+1)%A296025(n+1)²`
--/
-
-namespace A330584.P6536635226397055721
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A330586 (n + 1)) (A296025 (n + 1) ^ 2)
-
-end
-
-end A330584.P6536635226397055721
 
 /-! ## A330584.P2966021702927023839
 

@@ -65,7 +65,6 @@ import Seq.B005.C002
 import Seq.B007.C000
 import Seq.B008.C000
 import Seq.B010.C000
-import Seq.B011.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -85,7 +84,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged_references
@@ -5097,29 +5095,6 @@ namespace A387591
 /-- `A065091(lt[A164653(n+3), A033287(n)])` -/
 def P9941904428235720002.Spec : Prop :=
   ∀ n, P9941904428235720002.a n = A387591 (n + 1)
-
-end A387591
-
-/-! ## A387591.P8712299937050111177
-
-`or(1, A167706(n+1)%A153665(n+3))`
--/
-
-namespace A387591.P8712299937050111177
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor 1 (Int.tmod (A167706 (n + 1)) (A153665 (n + 3)))
-
-end
-
-end A387591.P8712299937050111177
-
-namespace A387591
-
-/-- `or(1, A167706(n+1)%A153665(n+3))` -/
-def P8712299937050111177.Spec : Prop :=
-  ∀ n, P8712299937050111177.a n = A387591 (n + 1)
 
 end A387591
 

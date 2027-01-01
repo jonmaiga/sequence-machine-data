@@ -2970,21 +2970,6 @@ end
 
 end A278523.P12421094210236965653
 
-/-! ## A278523.P10786982070075212529
-
-`A278524(n+1)%A002762(n)`
--/
-
-namespace A278523.P10786982070075212529
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A278524 (n + 1)) (A002762 n)
-
-end
-
-end A278523.P10786982070075212529
-
 /-! ## A278523.P9728547171112396912
 
 `and(A278524(n+1), A362531(n+1))`
@@ -6792,27 +6777,6 @@ def P10374737846078063041.Spec : Prop :=
   ∀ n, P10374737846078063041.a n = (A278565 n : ℚ)
 
 end A278565
-
-/-!
-# A278566: Irregular triangle read by rows: row n gives coefficients when the n-th coefficient of the modular function j (A000521(n)) is written as a linear combination of irreducible characters of the Monster simple group (A001379).
-
-The programs for A278566, there is no canonical definition to state claims against.
--/
-
-/-! ## A278566.P15679650208130128285
-
-`A132272(A301917(n+1)%A048949(n+1))`
--/
-
-namespace A278566.P15679650208130128285
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A132272 (Int.tmod (A301917 (n + 1)) (A048949 (n + 1))).toNat
-
-end
-
-end A278566.P15679650208130128285
 
 /-!
 # A278567: Maximal coefficient (in absolute value) of cyclotomic polynomial C(N,x), where N = n-th number which is a product of exactly three distinct primes = A007304(n).

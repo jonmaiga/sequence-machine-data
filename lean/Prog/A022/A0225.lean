@@ -75,6 +75,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -2741,32 +2742,6 @@ def P9895920539812199807.Spec : Prop :=
 /-- Found by the tactic `unfold_references`. -/
 theorem P9895920539812199807.correct : P9895920539812199807.Spec := by
   sequence_tactic Tactics.unfold_references [A022523] [A022523.P9895920539812199807.a, A022523.P11966938056709641489.a] [A001015, A001015.P16876498052081657174.a, A022530, A022530.P13217486023430926947.a] {features := []}
-
-end A022523
-
-/-! ## A022523.P7400828551858131933
-
-`Δ[n^(7%(n+2)!)]`
--/
-
-namespace A022523.P7400828551858131933
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n ^ (7 % Nat.factorial (n + 2))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (f1 (n + 1) : ℤ) - (f1 n : ℤ)
-
-end
-
-end A022523.P7400828551858131933
-
-namespace A022523
-
-/-- `Δ[n^(7%(n+2)!)]` -/
-def P7400828551858131933.Spec : Prop :=
-  ∀ n, P7400828551858131933.a n = A022523 n
 
 end A022523
 
@@ -8617,32 +8592,6 @@ namespace A022554
 /-- `∑[floor(sqrt(or(n, n)))]` -/
 def P6746673636347868640.Spec : Prop :=
   ∀ n, (P6746673636347868640.a n : ℤ) = A022554 n
-
-end A022554
-
-/-! ## A022554.P17602956408089899204
-
-`∑[floor(sqrt(n))%100]`
--/
-
-namespace A022554.P17602956408089899204
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.sqrt n % 100
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A022554.P17602956408089899204
-
-namespace A022554
-
-/-- `∑[floor(sqrt(n))%100]` -/
-def P17602956408089899204.Spec : Prop :=
-  ∀ n, (P17602956408089899204.a n : ℤ) = A022554 n
 
 end A022554
 

@@ -7586,29 +7586,6 @@ theorem P2646161899311287155.correct : P2646161899311287155.Spec := by
 
 end A215259
 
-/-! ## A215259.P7516452015628191446
-
-`A187284(n)%A000124(n)-A001489(n)`
--/
-
-namespace A215259.P7516452015628191446
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A187284 n) (A000124 n) - A001489 n
-
-end
-
-end A215259.P7516452015628191446
-
-namespace A215259
-
-/-- `A187284(n)%A000124(n)-A001489(n)` -/
-def P7516452015628191446.Spec : Prop :=
-  ∀ n, P7516452015628191446.a n = A215259 n
-
-end A215259
-
 /-! ## A215259.P1590365564182497790
 
 `round(log(A003418(n)))`

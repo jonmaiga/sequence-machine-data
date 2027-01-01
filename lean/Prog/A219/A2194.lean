@@ -1959,21 +1959,6 @@ end
 
 end A219433.P6367487727371561766
 
-/-! ## A219433.P16454756470316237389
-
-`A051037(A035096(n+1)%A348927(n+1))`
--/
-
-namespace A219433.P16454756470316237389
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A051037 (Int.tmod (A035096 (n + 1)) (A348927 (n + 1))).toNat
-
-end
-
-end A219433.P16454756470316237389
-
 /-!
 # A219435: Unmatched value maps: number of n X n binary arrays indicating the locations of corresponding elements not equal to any horizontal, diagonal or antidiagonal neighbor in a random 0..1 n X n array.
 
@@ -2480,21 +2465,6 @@ end A219450.P10780315154947072966
 
 The programs for A219451, there is no canonical definition to state claims against.
 -/
-
-/-! ## A219451.P15652751460706206556
-
-`A222248(A219403(n+1)%A360628(2*n+5))`
--/
-
-namespace A219451.P15652751460706206556
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A222248 (Int.tmod (A219403 (n + 1)) (A360628 (2 * n + 5))).toNat
-
-end
-
-end A219451.P15652751460706206556
 
 /-! ## A219451.P7548978879039098165
 
@@ -4541,21 +4511,6 @@ end
 
 end A219480.P12989041402435273377
 
-/-! ## A219480.P11826906965637200242
-
-`A219481(A004777(n+1)%A326005(n))`
--/
-
-namespace A219480.P11826906965637200242
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A219481 (Int.tmod (A004777 (n + 1)) (A326005 n)).toNat
-
-end
-
-end A219480.P11826906965637200242
-
 /-!
 # A219481: Number of representations of n as a sum of distinct elements of the generalized Fibonacci sequence beginning 1, 8, 9, 17, 26, ....
 
@@ -5239,21 +5194,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A219491.P172060286139680734
-
-/-! ## A219491.P15289195741225375904
-
-`A191250(A055048(n+1)%A046410(n+1))`
--/
-
-namespace A219491.P15289195741225375904
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A191250 (Int.tmod (A055048 (n + 1)) (A046410 (n + 1))).toNat
-
-end
-
-end A219491.P15289195741225375904
 
 /-! ## A219491.P4627564058442226104
 

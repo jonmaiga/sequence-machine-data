@@ -379,29 +379,6 @@ theorem P11663400351846862124.correct : P11663400351846862124.Spec := by
 
 end A021914
 
-/-! ## A021914.P16047187868169527592
-
-`A019671(n%(n+1)²)+a(n-1)` with `a(0)=1`
--/
-
-namespace A021914.P16047187868169527592
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A019671 (n % (n + 1) ^ 2) + a (n - 1)
-
-end
-
-end A021914.P16047187868169527592
-
-namespace A021914
-
-/-- `A019671(n%(n+1)²)+a(n-1)` -/
-def P16047187868169527592.Spec : Prop :=
-  ∀ n, P16047187868169527592.a n = A021914 n
-
-end A021914
-
 /-! ## A021914.P6167353024061509416
 
 `A019671(lcm(2, 2*n)/2)+a(n-1)` with `a(0)=1`
@@ -879,29 +856,6 @@ namespace A021944
 /-- `∑[4^n*A000392(n+3)]` -/
 def P13108956558627410126.Spec : Prop :=
   ∀ n, P13108956558627410126.a n = A021944 n
-
-end A021944
-
-/-! ## A021944.P16827232951299693796
-
-`A019677(n%(n+1))+a(n-1)` with `a(0)=1`
--/
-
-namespace A021944.P16827232951299693796
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A019677 (n % (n + 1)) + a (n - 1)
-
-end
-
-end A021944.P16827232951299693796
-
-namespace A021944
-
-/-- `A019677(n%(n+1))+a(n-1)` -/
-def P16827232951299693796.Spec : Prop :=
-  ∀ n, P16827232951299693796.a n = A021944 n
 
 end A021944
 
@@ -2110,21 +2064,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A021994.P16452966298161689119
-
-/-! ## A021994.P3427040191535689886
-
-`A019747(n%(n+1))+a(n-1)` with `a(0)=1`
--/
-
-namespace A021994.P3427040191535689886
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A019747 (n % (n + 1)) + a (n - 1)
-
-end
-
-end A021994.P3427040191535689886
 
 /-! ## A021994.P1801682815630662801
 

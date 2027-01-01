@@ -1890,21 +1890,6 @@ end
 
 end A378522.P12822097038902544424
 
-/-! ## A378522.P9215996132315071552
-
-`A133622(A243352(n+1)%A002274(2*n+1))`
--/
-
-namespace A378522.P9215996132315071552
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A133622 (Int.tmod (A243352 (n + 1)) (A002274 (2 * n + 1))).toNat
-
-end
-
-end A378522.P9215996132315071552
-
 /-! ## A378522.P10707036531869370974
 
 `gcd(A008683(n+1), A130255(A000930(n)))`
@@ -6996,21 +6981,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A378568.P10256147809906598528
-
-/-! ## A378568.P1678104079221914476
-
-`A131234(A020639(n+1)%A080892(n+1))`
--/
-
-namespace A378568.P1678104079221914476
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A131234 (Int.tmod (A020639 (n + 1)) (A080892 (n + 1))).toNat
-
-end
-
-end A378568.P1678104079221914476
 
 /-! ## A378568.P6871409428667737339
 

@@ -22,7 +22,6 @@ import Seq.B000.C023
 import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C028
-import Seq.B000.C031
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C036
@@ -577,21 +576,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A348610.P12335162114349264728
-
-/-! ## A348610.P18023824889368786465
-
-`A186539(A050334(n+1)%A109648(n))`
--/
-
-namespace A348610.P18023824889368786465
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A186539 (Int.tmod (A050334 (n + 1)) (A109648 n)).toNat
-
-end
-
-end A348610.P18023824889368786465
 
 /-!
 # A348611: Number of ordered factorizations of n with no adjacent equal factors.
@@ -3084,24 +3068,6 @@ end
 
 end A348633.P12515706831615835621
 
-/-! ## A348633.P12216495223406339686
-
-`p?[A276103(n+1)%A141214(n)]`
--/
-
-namespace A348633.P12216495223406339686
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A276103 (n + 1)) (A141214 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
-
-end
-
-end A348633.P12216495223406339686
-
 /-! ## A348633.P8636998313085185189
 
 `p?[∏{d}[A276103(n+1), A006530(#)]]`
@@ -3143,24 +3109,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A348633.P14956492847510828341
-
-/-! ## A348633.P3297367438327967598
-
-`p?[A276103(n+1)]%A211763(n+1)`
--/
-
-namespace A348633.P3297367438327967598
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A276103 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)) (A211763 (n + 1))
-
-end
-
-end A348633.P3297367438327967598
 
 /-!
 # A348634: Number of transitive relations on an n-set with exactly five ordered pairs.

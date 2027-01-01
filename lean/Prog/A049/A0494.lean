@@ -94,6 +94,7 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
+import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
@@ -13566,29 +13567,6 @@ def P9469540513536039254.Spec : Prop :=
 
 end A049473
 
-/-! ## A049473.P8769108132356740489
-
-`round(n/2^(1/2))%(n+1)`
--/
-
-namespace A049473.P8769108132356740489
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway ((n : ℝ) / (2 : ℝ) ^ ((1 : ℚ) / 2 : ℝ))) (n + 1 : ℤ)
-
-end
-
-end A049473.P8769108132356740489
-
-namespace A049473
-
-/-- `round(n/2^(1/2))%(n+1)` -/
-def P8769108132356740489.Spec : Prop :=
-  ∀ n, P8769108132356740489.a n = A049473 n
-
-end A049473
-
 /-! ## A049473.P14490034039340532217
 
 `ceil(sqrt(n*n/2-a(n-1)))` with `a(0)=0`
@@ -13609,29 +13587,6 @@ namespace A049473
 /-- `ceil(sqrt(n*n/2-a(n-1)))` -/
 def P14490034039340532217.Spec : Prop :=
   ∀ n, P14490034039340532217.a n = A049473 n
-
-end A049473
-
-/-! ## A049473.P11218388410629615700
-
-`floor(sqrt((sqrt(2)+n)/2*n%(n+1)))`
--/
-
-namespace A049473.P11218388410629615700
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊Real.sqrt ((Real.sqrt (2 : ℝ) + (n : ℝ)) / 2 * ((n % (n + 1) : ℕ) : ℝ))⌋
-
-end
-
-end A049473.P11218388410629615700
-
-namespace A049473
-
-/-- `floor(sqrt((sqrt(2)+n)/2*n%(n+1)))` -/
-def P11218388410629615700.Spec : Prop :=
-  ∀ n, P11218388410629615700.a n = A049473 n
 
 end A049473
 
@@ -14662,21 +14617,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A049479.P18410048313557278903
-
-/-! ## A049479.P5383804829689911936
-
-`A112927(A092067(n+1)%A175251(n+1))`
--/
-
-namespace A049479.P5383804829689911936
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A112927 (Int.tmod (A092067 (n + 1)) (A175251 (n + 1))).toNat
-
-end
-
-end A049479.P5383804829689911936
 
 /-!
 # A049480: a(n) = (2*n-1)*(n^2 -n +6)/6.

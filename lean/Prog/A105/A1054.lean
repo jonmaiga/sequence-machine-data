@@ -6291,21 +6291,6 @@ end
 
 end A105448.P4683750584878015277
 
-/-! ## A105448.P522056739444546183
-
-`A272635(n+1)%A034820(n)`
--/
-
-namespace A105448.P522056739444546183
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A272635 (n + 1)) (A034820 n)
-
-end
-
-end A105448.P522056739444546183
-
 /-!
 # A105449: Positive integers whose representation as Roman Fibonacci numbers has exactly four symbols.
 
@@ -8772,21 +8757,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A105475.P13212340861046115495
-
-/-! ## A105475.P13205485119554061337
-
-`dr(A362308(n)%A122853(n+1))`
--/
-
-namespace A105475.P13205485119554061337
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.digitalRoot (Int.tmod (A362308 n) (A122853 (n + 1)))
-
-end
-
-end A105475.P13205485119554061337
 
 /-! ## A105475.P17362880928495226027
 

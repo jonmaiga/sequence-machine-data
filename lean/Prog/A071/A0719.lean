@@ -8758,7 +8758,7 @@ end A071952
 /-!
 # A071953: Diagonal T(n,n-2) of triangle in A071951.
 
-The programs for A071953, the canonical program `A071953.P880928148515290614` is in `Seq.B000.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A071953 has offset 3).
+The programs for A071953, the canonical program `A071953.P880928148515290614` is in `Seq.B000.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A071953 has offset 3).
 
 The definition of A071953 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -8767,7 +8767,7 @@ The definition of A071953 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((4+24x+12x^2)/(1-7x+21x^2-35x^3+35x^4-21x^5+7x^6-x^7))`
 
-The canonical program, it is in `Seq.B000.C013`.
+The canonical program, it is in `Seq.B000.C014`.
 -/
 
 namespace A071953
@@ -9024,7 +9024,7 @@ end A071953
 /-!
 # A071954: a(n) = 4*a(n-1) - a(n-2) - 4, with a(0) = 2, a(1) = 4.
 
-The programs for A071954, the canonical program `A071954.P12586908185354218137` is in `Seq.B000.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A071954 has offset 0).
+The programs for A071954, the canonical program `A071954.P12586908185354218137` is in `Seq.B000.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A071954 has offset 0).
 
 The definition of A071954 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `4*a(n-1)-a(n-2)-4` (program `A071954.P12586908185354218137`, by `A071954.P12586908185354218137.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -9060,7 +9060,7 @@ end A071954
 
 `4*a(n-1)-a(n-2)-4` with `a(0)=2, a(1)=4`
 
-The canonical program, it is in `Seq.B000.C013`.
+The canonical program, it is in `Seq.B000.C014`.
 -/
 
 namespace A071954
@@ -12638,21 +12638,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A071980.P7721013622926163859
-
-/-! ## A071980.P11794982710437906659
-
-`A138953(n)%A138935(n+1)+n`
--/
-
-namespace A071980.P11794982710437906659
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A138953 n) (A138935 (n + 1)) + (n : ℤ)
-
-end
-
-end A071980.P11794982710437906659
 
 /-! ## A071980.P1129755075464295296
 

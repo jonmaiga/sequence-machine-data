@@ -102,7 +102,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C024
+import Seq.Opaque.C023
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.generating_function
@@ -681,7 +681,7 @@ end A163406.P7101706868962709083
 /-!
 # A163407: Sum of semiprime divisors of n with repetition.
 
-The programs for A163407, the canonical program `A163407.P15515305636135691580` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A163407 has offset 1).
+The programs for A163407, the canonical program `A163407.P15515305636135691580` is in `Seq.B001.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A163407 has offset 1).
 
 The definition of A163407 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -814,7 +814,7 @@ end A163407
 
 `A014682(A001414(n+1)²-A067666(n+1))`
 
-The canonical program, it is in `Seq.B001.C008`.
+The canonical program, it is in `Seq.B001.C007`.
 -/
 
 namespace A163407
@@ -1389,29 +1389,6 @@ namespace A163409
 /-- `∑{d}[comp[A114518(n+1)-2]+2, A092509(#)]` -/
 def P11807223810923171189.Spec : Prop :=
   ∀ n, P11807223810923171189.a n = A163409 (n + 1)
-
-end A163409
-
-/-! ## A163409.P7834581643265185631
-
-`A222416(A163408(n+1)%A004769(n))`
--/
-
-namespace A163409.P7834581643265185631
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A222416 (Int.tmod (A163408 (n + 1)) (A004769 n)).toNat
-
-end
-
-end A163409.P7834581643265185631
-
-namespace A163409
-
-/-- `A222416(A163408(n+1)%A004769(n))` -/
-def P7834581643265185631.Spec : Prop :=
-  ∀ n, P7834581643265185631.a n = A163409 (n + 1)
 
 end A163409
 
@@ -6348,7 +6325,7 @@ end A163455.P11009998036683213714
 /-!
 # A163456: a(n) = binomial(5*n,n)/5.
 
-The programs for A163456, the canonical program `A163456.P15399528921749741339` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A163456 has offset 1).
+The programs for A163456, the canonical program `A163456.P15399528921749741339` is in `Seq.B001.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A163456 has offset 1).
 
 The definition of A163456 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -6380,7 +6357,7 @@ end A163456
 
 `A001449(n+1)/5`
 
-The canonical program, it is in `Seq.B001.C008`.
+The canonical program, it is in `Seq.B001.C007`.
 -/
 
 namespace A163456

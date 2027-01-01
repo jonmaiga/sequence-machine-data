@@ -43,7 +43,6 @@ import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C046
 import Seq.B000.C049
-import Seq.B000.C052
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -2240,20 +2239,20 @@ end
 
 end A066724.P5689447267423753956
 
-/-! ## A066724.P10552173230094500075
+/-! ## A066724.P1540584624138603968
 
-`A302042(A080431(n+1)%A001359(n+1))`
+`A302042(A080431(n+1))`
 -/
 
-namespace A066724.P10552173230094500075
+namespace A066724.P1540584624138603968
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A302042 (Int.tmod (A080431 (n + 1)) (A001359 (n + 1))).toNat
+  A302042 (A080431 (n + 1)).toNat
 
 end
 
-end A066724.P10552173230094500075
+end A066724.P1540584624138603968
 
 /-! ## A066724.P7714444983840332610
 
@@ -2366,21 +2365,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A066724.P15737702670031139111
-
-/-! ## A066724.P12162570530225157731
-
-`A390532(A080431(n+1))`
--/
-
-namespace A066724.P12162570530225157731
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A390532 (A080431 (n + 1)).toNat
-
-end
-
-end A066724.P12162570530225157731
 
 /-!
 # A066725: Primes whose product of digits + 1 is also prime.
@@ -4095,21 +4079,6 @@ end A066737.P3918992848736496530
 The programs for A066738, there is no canonical definition to state claims against.
 -/
 
-/-! ## A066738.P9242429898163096076
-
-`A278799(n+1)%A034820(n)`
--/
-
-namespace A066738.P9242429898163096076
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A278799 (n + 1)) (A034820 n)
-
-end
-
-end A066738.P9242429898163096076
-
 /-! ## A066738.P15023185471484372901
 
 `or(A057211(A032810(n+1)), A278799(n+1))`
@@ -4235,21 +4204,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A066739.P4397455449292692513
-
-/-! ## A066739.P1089404400846459402
-
-`A321566(n)%A002907(n)`
--/
-
-namespace A066739.P1089404400846459402
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A321566 n) (A002907 n)
-
-end
-
-end A066739.P1089404400846459402
 
 /-!
 # A066740: Number of distinct partitions of A007504(n) which can be obtained by merging parts in the partition 2+3+5+...+prime(n), where prime(n) is the n-th prime.

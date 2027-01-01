@@ -42,7 +42,6 @@ import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C003
 import Seq.B010.C000
-import Seq.Opaque.C001
 import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
@@ -788,28 +787,6 @@ end A207702
 
 The programs for A207703, there is no canonical definition to state claims against.
 -/
-
-/-! ## A207703.P8124424927103360466
-
-`char[10]+A209650(n+1)%record[A237762(n+1)]`
--/
-
-namespace A207703.P8124424927103360466
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  10
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A237762 (n + 1)
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((if ∃ j, f1 j = n then 1 else 0 : ℕ) : ℤ) + Int.tmod (A209650 (n + 1)) (f2 (SequenceMachineLib.nth (fun j => ∀ l < j, f2 l < f2 j) n))
-
-end
-
-end A207703.P8124424927103360466
 
 /-! ## A207703.P463715814603920955
 
@@ -1617,21 +1594,6 @@ end A207716.P4204908203530587320
 
 The programs for A207717, there is no canonical definition to state claims against.
 -/
-
-/-! ## A207717.P6660535823261390220
-
-`A208369(n+1)%A034316(n)`
--/
-
-namespace A207717.P6660535823261390220
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A208369 (n + 1)) (A034316 n)
-
-end
-
-end A207717.P6660535823261390220
 
 /-! ## A207717.P4219744935719831978
 

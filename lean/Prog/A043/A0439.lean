@@ -61,7 +61,6 @@ import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
-import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
@@ -3181,36 +3180,6 @@ end A043993.P9467442567524618209
 
 The programs for A043996, there is no canonical definition to state claims against.
 -/
-
-/-! ## A043996.P8603327194220340977
-
-`A007095(A043960(n+1)%A075975(n))`
--/
-
-namespace A043996.P8603327194220340977
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007095 (Int.tmod (A043960 (n + 1)) (A075975 n)).toNat
-
-end
-
-end A043996.P8603327194220340977
-
-/-! ## A043996.P9051089486788230142
-
-`A007095(A043960(n+1))%A225886(n+4)`
--/
-
-namespace A043996.P9051089486788230142
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A007095 (A043960 (n + 1)).toNat) (A225886 (n + 4))
-
-end
-
-end A043996.P9051089486788230142
 
 /-! ## A043996.P1535154318833395265
 

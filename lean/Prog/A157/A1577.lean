@@ -62,7 +62,6 @@ import Seq.B003.C002
 import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C001
-import Seq.B004.C002
 import Seq.B004.C003
 import Seq.B005.C000
 import Seq.B005.C003
@@ -5894,21 +5893,6 @@ end A157748
 
 The programs for A157749, there is no canonical definition to state claims against.
 -/
-
-/-! ## A157749.P16907598024508896592
-
-`A120526(A209187(n+1)%A103962(n+1))`
--/
-
-namespace A157749.P16907598024508896592
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A120526 (Int.tmod (A209187 (n + 1)) (A103962 (n + 1))).toNat
-
-end
-
-end A157749.P16907598024508896592
 
 /-! ## A157749.P17565912873419936814
 

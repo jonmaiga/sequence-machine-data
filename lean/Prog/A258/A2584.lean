@@ -85,6 +85,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
+import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -5217,21 +5218,6 @@ end A258454.P4564936634372166861
 
 The programs for A258455, there is no canonical definition to state claims against.
 -/
-
-/-! ## A258455.P7754301457978758257
-
-`A062459(A325361(n+1)%A020994(n+1))`
--/
-
-namespace A258455.P7754301457978758257
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A062459 (Int.tmod (A325361 (n + 1)) (A020994 (n + 1))).toNat
-
-end
-
-end A258455.P7754301457978758257
 
 /-! ## A258455.P14986605282011962214
 

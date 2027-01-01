@@ -458,21 +458,6 @@ end A369608.P4780334927873560078
 The programs for A369609, there is no canonical definition to state claims against.
 -/
 
-/-! ## A369609.P12354169378894047799
-
-`A284318(n+1)%A078867(n+1)`
--/
-
-namespace A369609.P12354169378894047799
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A284318 (n + 1)) (A078867 (n + 1))
-
-end
-
-end A369609.P12354169378894047799
-
 /-! ## A369609.P3317220176329276399
 
 `gcd(A284318(n+1), A340506(n+1))`

@@ -93,7 +93,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.unfold_grind_references
@@ -5898,21 +5897,6 @@ end
 
 end A381871.P14807878166605845355
 
-/-! ## A381871.P18009912921054951574
-
-`A383100(n+1)%A002764(n)`
--/
-
-namespace A381871.P18009912921054951574
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A383100 (n + 1)) (A002764 n)
-
-end
-
-end A381871.P18009912921054951574
-
 /-!
 # A381873: a(1) = 1, a(2) = 2; for n > 2, a(n) is the smallest unused positive number that shares a factor with a(n-1) while containing at most two distinct prime factors.
 
@@ -6630,27 +6614,6 @@ def P6918801615170855082.Spec : Prop :=
   ∀ n, P6918801615170855082.a n = A381885 (n + 1)
 
 end A381885
-
-/-!
-# A381886: Triangle read by rows: T(n, k) = Sum_{j=1..floor(log[k](n))} floor(n / k^j) if k >= 2, T(n, 1) = n, T(n, 0) = 0^n.
-
-The programs for A381886, there is no canonical definition to state claims against.
--/
-
-/-! ## A381886.P17082857597653240595
-
-`A327029(n)+A065685(n+1)%A003891(n+1)`
--/
-
-namespace A381886.P17082857597653240595
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A327029 n + Int.tmod (A065685 (n + 1)) (A003891 (n + 1))
-
-end
-
-end A381886.P17082857597653240595
 
 /-!
 # A381887: a(n) = 1 if n != p^m*(p-1) for any prime p and any m >= 0, otherwise Product_{p in W} p, where W are the primes such that n = p^m*(p-1) for some m >= 0.

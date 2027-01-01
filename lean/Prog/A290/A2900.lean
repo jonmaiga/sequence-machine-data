@@ -95,6 +95,7 @@ import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
+import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
@@ -1368,27 +1369,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A290018.P8301559389329366543
-
-/-!
-# A290019: Sort the positive integers according to 3 keys, which are, in order of priority, number of digits, omega (A001221), and the number itself.
-
-The programs for A290019, there is no canonical definition to state claims against.
--/
-
-/-! ## A290019.P3692083508460724082
-
-`A322990(A326836(n+1))%A180429(n+1)`
--/
-
-namespace A290019.P3692083508460724082
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A322990 (A326836 (n + 1)).toNat) (A180429 (n + 1))
-
-end
-
-end A290019.P3692083508460724082
 
 /-!
 # A290021: a(0) = 1; for n > 0, a(n) = a(k) + a(m) where binomial(k + m + 2, 2) - m = n and binomial(k + m + 2, 2) is the smallest triangular number larger than or equal to m.
@@ -9400,36 +9380,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A290087.P8862676222325923551
-
-/-! ## A290087.P16654349671890878631
-
-`A323369(n+1)%A110798(3*n+2)-A322592(n+1)`
--/
-
-namespace A290087.P16654349671890878631
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A323369 (n + 1)) (A110798 (3 * n + 2)) - A322592 (n + 1)
-
-end
-
-end A290087.P16654349671890878631
-
-/-! ## A290087.P12754640381758634726
-
-`A323400(n+1)%A110798(3*n+2)-A322592(n+1)`
--/
-
-namespace A290087.P12754640381758634726
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A323400 (n + 1)) (A110798 (3 * n + 2)) - A322592 (n + 1)
-
-end
-
-end A290087.P12754640381758634726
 
 /-!
 # A290088: a(n) = A289626(A000203(n)).

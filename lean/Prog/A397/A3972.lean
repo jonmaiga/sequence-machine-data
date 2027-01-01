@@ -10,7 +10,7 @@ import Seq.B000.C007
 import Seq.B000.C008
 import Seq.B000.C010
 import Seq.B000.C011
-import Seq.B000.C012
+import Seq.B000.C013
 import Seq.B000.C015
 import Seq.B000.C017
 import Seq.B000.C020
@@ -2072,36 +2072,6 @@ def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
 end
 
 end A397248.P3284429975508809056
-
-/-! ## A397248.P6852489862147239067
-
-`root(A397247(n+1)%(A067042(n+1)+2)², 2)`
--/
-
-namespace A397248.P6852489862147239067
-noncomputable section
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  (Int.tmod (A397247 (n + 1)) ((A067042 (n + 1) + 2) ^ 2) : ℝ) ^ (1 / (2 : ℝ))
-
-end
-
-end A397248.P6852489862147239067
-
-/-! ## A397248.P14121005400685131288
-
-`root(A397247(n+1)%(A118592(n)+2)², 2)`
--/
-
-namespace A397248.P14121005400685131288
-noncomputable section
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  (Int.tmod (A397247 (n + 1)) ((A118592 n + 2) ^ 2) : ℝ) ^ (1 / (2 : ℝ))
-
-end
-
-end A397248.P14121005400685131288
 
 /-!
 # A397249: Numbers m such that lambda(2^m - 1) + 1 is prime, where the Carmichael lambda function is A002322.

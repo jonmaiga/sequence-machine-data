@@ -35,6 +35,7 @@ import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C041
 import Seq.B000.C043
+import Seq.B000.C044
 import Seq.B000.C047
 import Seq.B001.C000
 import Seq.B001.C001
@@ -5103,29 +5104,6 @@ namespace A183126
 /-- `a(n-1)+A183127(n)+A000038(n)` -/
 def P9392464095396269124.Spec : Prop :=
   ∀ n, P9392464095396269124.a n = A183126 n
-
-end A183126
-
-/-! ## A183126.P15246840991275831304
-
-`a(n-1)+A183127(n)%A001105(n)` with `a(0)=0`
--/
-
-namespace A183126.P15246840991275831304
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
-  a (n - 1) + Int.tmod (A183127 n) (A001105 n)
-
-end
-
-end A183126.P15246840991275831304
-
-namespace A183126
-
-/-- `a(n-1)+A183127(n)%A001105(n)` -/
-def P15246840991275831304.Spec : Prop :=
-  ∀ n, P15246840991275831304.a n = A183126 n
 
 end A183126
 

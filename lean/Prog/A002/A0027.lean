@@ -846,21 +846,6 @@ end
 
 end A002703.P3955097029490157710
 
-/-! ## A002703.P458523906272296688
-
-`A262567(n+3)+A262567(n+3)%A262568(n+3)`
--/
-
-namespace A002703.P458523906272296688
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A262567 (n + 3) + Int.tmod (A262567 (n + 3)) (A262568 (n + 3))
-
-end
-
-end A002703.P458523906272296688
-
 /-!
 # A002704: Number of sets with a congruence property.
 
@@ -9367,66 +9352,6 @@ namespace A002760
 /-- `(n²%3)!*∪[n*n², n²]` -/
 def P13553901615284586849.Spec : Prop :=
   ∀ n, (P13553901615284586849.a n : ℤ) = A002760 (n + 1)
-
-end A002760
-
-/-! ## A002760.P7335555428044511787
-
-`∪[n*n, n^3]%A020460(n+1)`
--/
-
-namespace A002760.P7335555428044511787
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n * n
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n ^ 3
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.nth (fun x => (∃ j, f1 j = x) ∨ ∃ j, f2 j = x) n : ℤ) (A020460 (n + 1))
-
-end
-
-end A002760.P7335555428044511787
-
-namespace A002760
-
-/-- `∪[n*n, n^3]%A020460(n+1)` -/
-def P7335555428044511787.Spec : Prop :=
-  ∀ n, P7335555428044511787.a n = A002760 (n + 1)
-
-end A002760
-
-/-! ## A002760.P8738477672140400947
-
-`∪[n*n², n²]%A263951(n+1)`
--/
-
-namespace A002760.P8738477672140400947
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n * n ^ 2
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n ^ 2
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.nth (fun x => (∃ j, f1 j = x) ∨ ∃ j, f2 j = x) n : ℤ) (A263951 (n + 1))
-
-end
-
-end A002760.P8738477672140400947
-
-namespace A002760
-
-/-- `∪[n*n², n²]%A263951(n+1)` -/
-def P8738477672140400947.Spec : Prop :=
-  ∀ n, P8738477672140400947.a n = A002760 (n + 1)
 
 end A002760
 

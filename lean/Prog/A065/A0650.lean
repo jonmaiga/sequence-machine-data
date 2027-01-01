@@ -13136,21 +13136,6 @@ end
 
 end A065092.P13023519673770599947
 
-/-! ## A065092.P5115535894745114530
-
-`A137985(A098572(n+1))%A274345(2*n+3)`
--/
-
-namespace A065092.P5115535894745114530
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A137985 (A098572 (n + 1)).toNat) (A274345 (2 * n + 3))
-
-end
-
-end A065092.P5115535894745114530
-
 /-!
 # A065093: Convolution of A000010 with itself.
 
@@ -13260,42 +13245,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A065094.P13969909122716615667
-
-/-! ## A065094.P7515412373480397766
-
-`∑[A241772(A028310(n))%A182361(n)²]`
--/
-
-namespace A065094.P7515412373480397766
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A241772 (A028310 n).toNat) (A182361 n ^ 2)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A065094.P7515412373480397766
-
-/-! ## A065094.P7269198225902520721
-
-`∑[A241772(A028310(n))%A000051(n)]`
--/
-
-namespace A065094.P7269198225902520721
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A241772 (A028310 n).toNat) (A000051 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A065094.P7269198225902520721
 
 /-!
 # A065095: a(1) = 1, a(n+1) is the sum of a(n) and ceiling( arithmetic mean of a(1) ... a(n) ).

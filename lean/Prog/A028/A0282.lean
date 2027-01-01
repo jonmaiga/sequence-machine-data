@@ -10958,32 +10958,6 @@ def P15259075688024488018.Spec : Prop :=
 
 end A028249
 
-/-! ## A028249.P7406108882867128324
-
-`∑[A000217(A008612(n))%A003336(n+1)]`
--/
-
-namespace A028249.P7406108882867128324
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A000217 (A008612 n).toNat) (A003336 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A028249.P7406108882867128324
-
-namespace A028249
-
-/-- `∑[A000217(A008612(n))%A003336(n+1)]` -/
-def P7406108882867128324.Spec : Prop :=
-  ∀ n, P7406108882867128324.a n = A028249 n
-
-end A028249
-
 /-! ## A028249.P5267868867291575909
 
 `∑[∑{#}[Δ[ceil(n²/12)], #]]`

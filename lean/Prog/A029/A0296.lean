@@ -2415,29 +2415,6 @@ theorem P17038310175041813873.correct : P17038310175041813873.Spec := by
 
 end A029613
 
-/-! ## A029613.P11641549047514163258
-
-`A051435(n)+A051435(n)%A252641(n+1)`
--/
-
-namespace A029613.P11641549047514163258
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A051435 n + Int.tmod (A051435 n) (A252641 (n + 1))
-
-end
-
-end A029613.P11641549047514163258
-
-namespace A029613
-
-/-- `A051435(n)+A051435(n)%A252641(n+1)` -/
-def P11641549047514163258.Spec : Prop :=
-  ∀ n, P11641549047514163258.a n = A029613 n
-
-end A029613
-
 /-! ## A029613.P4650102030078737911
 
 `A004277(A051435(n))`
@@ -3914,29 +3891,6 @@ def P8240003134248923136.Spec : Prop :=
 
 end A029623
 
-/-! ## A029623.P13302027936366272961
-
-`A051455(n)+A051455(n)%A251682(n+1)`
--/
-
-namespace A029623.P13302027936366272961
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A051455 n + Int.tmod (A051455 n) (A251682 (n + 1))
-
-end
-
-end A029623.P13302027936366272961
-
-namespace A029623
-
-/-- `A051455(n)+A051455(n)%A251682(n+1)` -/
-def P13302027936366272961.Spec : Prop :=
-  ∀ n, P13302027936366272961.a n = A029623 n
-
-end A029623
-
 /-! ## A029623.P5088643970212364121
 
 `A004277(A051455(n))`
@@ -4585,29 +4539,6 @@ namespace A029627
 /-- `A029618(eq[2*A061896(n), A290452(n)])` -/
 def P2309181957147984056.Spec : Prop :=
   ∀ n, P2309181957147984056.a n = A029627 n
-
-end A029627
-
-/-! ## A029627.P8804019838532112819
-
-`A051457(n)+A051457(n)%A240266(n+1)`
--/
-
-namespace A029627.P8804019838532112819
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A051457 n + Int.tmod (A051457 n) (A240266 (n + 1))
-
-end
-
-end A029627.P8804019838532112819
-
-namespace A029627
-
-/-- `A051457(n)+A051457(n)%A240266(n+1)` -/
-def P8804019838532112819.Spec : Prop :=
-  ∀ n, P8804019838532112819.a n = A029627 n
 
 end A029627
 
@@ -7003,29 +6934,6 @@ def P12257753816725292849.Spec : Prop :=
 
 end A029641
 
-/-! ## A029641.P2851807421510466101
-
-`A051468(n)+A051468(n)%A051456(n)`
--/
-
-namespace A029641.P2851807421510466101
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A051468 n + Int.tmod (A051468 n) (A051456 n)
-
-end
-
-end A029641.P2851807421510466101
-
-namespace A029641
-
-/-- `A051468(n)+A051468(n)%A051456(n)` -/
-def P2851807421510466101.Spec : Prop :=
-  ∀ n, P2851807421510466101.a n = A029641 n
-
-end A029641
-
 /-! ## A029641.P17022318198960243212
 
 `2*A051467(lt[1, A051455(n)])`
@@ -7250,21 +7158,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A029643.P7367652267895311215
-
-/-! ## A029643.P2218390827642563041
-
-`A051469(n)+A051469(n)%A051475(n)`
--/
-
-namespace A029643.P2218390827642563041
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A051469 n + Int.tmod (A051469 n) (A051475 n)
-
-end
-
-end A029643.P2218390827642563041
 
 /-! ## A029643.P2356725810129079296
 
@@ -10952,29 +10845,6 @@ theorem P12151531906077078320.correct : P12151531906077078320.Spec := by
 
 end A029658
 
-/-! ## A029658.P391874194562630389
-
-`A051428(n)+A051428(n)%A051423(n+1)`
--/
-
-namespace A029658.P391874194562630389
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A051428 n + Int.tmod (A051428 n) (A051423 (n + 1))
-
-end
-
-end A029658.P391874194562630389
-
-namespace A029658
-
-/-- `A051428(n)+A051428(n)%A051423(n+1)` -/
-def P391874194562630389.Spec : Prop :=
-  ∀ n, P391874194562630389.a n = A029658 n
-
-end A029658
-
 /-! ## A029658.P17419553780427738417
 
 `A004277(A051428(n))`
@@ -12012,21 +11882,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A029665.P17639703653831888400
-
-/-! ## A029665.P15718148639977272770
-
-`A051425(n)+A051425(n)%A005109(n+1)`
--/
-
-namespace A029665.P15718148639977272770
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A051425 n + Int.tmod (A051425 n) (A005109 (n + 1))
-
-end
-
-end A029665.P15718148639977272770
 
 /-!
 # A029666: Numbers to the right of the central elements of the (2,1)-Pascal triangle A029653.

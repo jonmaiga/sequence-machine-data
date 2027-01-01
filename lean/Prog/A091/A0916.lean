@@ -6237,25 +6237,6 @@ end
 
 end A091679.P4871245650307521158
 
-/-! ## A091679.P18100719663630518662
-
-`comp[n-A055949(n%(n+1))+n]`
--/
-
-namespace A091679.P18100719663630518662
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n : ℤ) - A055949 (n % (n + 1)) + (n : ℤ)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n
-
-end
-
-end A091679.P18100719663630518662
-
 /-! ## A091679.P13773823148507305200
 
 `comp[n+1-A055949(n+1)+n]+1`

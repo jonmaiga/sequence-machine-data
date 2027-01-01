@@ -7218,21 +7218,6 @@ end
 
 end A188466.P4510331043370413320
 
-/-! ## A188466.P15292105551584975223
-
-`A277127(A185165(n+1)%A346694(3*n+1))`
--/
-
-namespace A188466.P15292105551584975223
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A277127 (Int.tmod (A185165 (n + 1)) (A346694 (3 * n + 1))).toNat
-
-end
-
-end A188466.P15292105551584975223
-
 /-!
 # A188467: [4r]-[nr]-[4r-nr], where r=(1+sqrt(5))/2 and [.]=floor.
 
@@ -8824,12 +8809,12 @@ def P8499869034253776122.Spec : Prop :=
 
 end A188470
 
-/-! ## A188470.P15727646299194309536
+/-! ## A188470.P13688986792306310494
 
-`((char[A188468(n+1)]-A096270(n))%3)²^n`
+`(char[A188468(n+1)]-A096270(n))²^n`
 -/
 
-namespace A188470.P15727646299194309536
+namespace A188470.P13688986792306310494
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
@@ -8837,17 +8822,17 @@ def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 
 open Classical in
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (Int.tmod (((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ) - A096270 n) 3 ^ 2) ^ n
+  ((((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ) - A096270 n) ^ 2) ^ n
 
 end
 
-end A188470.P15727646299194309536
+end A188470.P13688986792306310494
 
 namespace A188470
 
-/-- `((char[A188468(n+1)]-A096270(n))%3)²^n` -/
-def P15727646299194309536.Spec : Prop :=
-  ∀ n, P15727646299194309536.a n = A188470 (n + 1)
+/-- `(char[A188468(n+1)]-A096270(n))²^n` -/
+def P13688986792306310494.Spec : Prop :=
+  ∀ n, P13688986792306310494.a n = A188470 (n + 1)
 
 end A188470
 

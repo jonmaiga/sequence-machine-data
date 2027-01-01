@@ -1392,21 +1392,6 @@ end
 
 end A302026.P7880697100900001357
 
-/-! ## A302026.P14520560845141762316
-
-`A250250(A269172(n+1)%A227753(n+1))`
--/
-
-namespace A302026.P14520560845141762316
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A250250 (Int.tmod (A269172 (n + 1)) (A227753 (n + 1))).toNat
-
-end
-
-end A302026.P14520560845141762316
-
 /-!
 # A302027: Permutation of nonnegative integers: a(0) = 0; for n >= 1, a(n) = A057889(1+A057889(n-1)), where A057889 is a bijective bit-reverse.
 
@@ -3265,21 +3250,6 @@ end
 
 end A302042.P17484490214601360548
 
-/-! ## A302042.P14332362719563754861
-
-`A280496(2*A280496(n+1)%A334760(n+1))`
--/
-
-namespace A302042.P14332362719563754861
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A280496 (2 * Int.tmod (A280496 (n + 1)) (A334760 (n + 1))).toNat
-
-end
-
-end A302042.P14332362719563754861
-
 /-!
 # A302043: a(n) = n - A302042(n); an analog of A060681 based on the sieve of Eratosthenes (A083221).
 
@@ -3651,36 +3621,6 @@ end
 
 end A302046.P17048061070365297125
 
-/-! ## A302046.P15879581335774995086
-
-`A101296(A250250(n+1))%A000040(A025706(n))`
--/
-
-namespace A302046.P15879581335774995086
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A101296 (A250250 (n + 1)).toNat) (A000040 (A025706 n).toNat)
-
-end
-
-end A302046.P15879581335774995086
-
-/-! ## A302046.P17792177509188522741
-
-`A085089(A278524(n+1))%A327516(A000040(n+2))`
--/
-
-namespace A302046.P17792177509188522741
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A085089 (A278524 (n + 1)).toNat) (A327516 (A000040 (n + 2)).toNat)
-
-end
-
-end A302046.P17792177509188522741
-
 /-! ## A302046.P11319484536472926153
 
 `A101296(A250250(n+1))+A023533(A056000(n+6)+2)`
@@ -3695,21 +3635,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A302046.P11319484536472926153
-
-/-! ## A302046.P7209625324276467357
-
-`A101296(A250246(n+1))%A198277(A224212(n))`
--/
-
-namespace A302046.P7209625324276467357
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A101296 (A250246 (n + 1)).toNat) (A198277 (A224212 n).toNat)
-
-end
-
-end A302046.P7209625324276467357
 
 /-! ## A302046.P14685042908011241028
 

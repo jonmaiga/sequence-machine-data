@@ -8759,21 +8759,6 @@ end
 
 end A071574.P12062483420830503838
 
-/-! ## A071574.P7624321640004598963
-
-`A332811(A269847(n+1)%A138025(n+1))`
--/
-
-namespace A071574.P7624321640004598963
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A332811 (Int.tmod (A269847 (n + 1)) (A138025 (n + 1))).toNat
-
-end
-
-end A071574.P7624321640004598963
-
 /-!
 # A071575: Number of iterations of cototient(n) needed to reach 1 (cototient(n) = n-phi(n)).
 
@@ -9394,6 +9379,21 @@ end
 
 end A071577.P7890020398249624695
 
+/-! ## A071577.P9146055845096122571
+
+`A071808(1+C(2, n+1)+n)/2`
+-/
+
+namespace A071577.P9146055845096122571
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A071808 (1 + Nat.choose 2 (n + 1) + n) : ℚ) / 2
+
+end
+
+end A071577.P9146055845096122571
+
 /-! ## A071577.P2278290514041508512
 
 `A071808(n*a(n%2)+1)/2` with `a(0)=1, a(1)=1`
@@ -9408,21 +9408,6 @@ def a : ℕ → ℚ := SequenceMachineLib.rec [1, 1] fun n a =>
 end
 
 end A071577.P2278290514041508512
-
-/-! ## A071577.P8451144722417505913
-
-`A071808(1+C(2, n+1)%3+n)/2`
--/
-
-namespace A071577.P8451144722417505913
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A071808 (1 + Nat.choose 2 (n + 1) % 3 + n) : ℚ) / 2
-
-end
-
-end A071577.P8451144722417505913
 
 /-! ## A071577.P17847797804348397289
 
@@ -10444,21 +10429,6 @@ end A071583.P16640500044999375879
 The programs for A071584, there is no canonical definition to state claims against.
 -/
 
-/-! ## A071584.P10964037409238225285
-
-`A134113(A184107(n+1)%A134106(n+1))`
--/
-
-namespace A071584.P10964037409238225285
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A134113 (Int.tmod (A184107 (n + 1)) (A134106 (n + 1))).toNat
-
-end
-
-end A071584.P10964037409238225285
-
 /-! ## A071584.P13714167472336488080
 
 `A004086(7^n)`
@@ -11437,51 +11407,6 @@ end
 
 end A071589.P11664341561285740989
 
-/-! ## A071589.P16914381303609476414
-
-`A297272(n+1)%A022040(n)`
--/
-
-namespace A071589.P16914381303609476414
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A297272 (n + 1)) (A022040 n)
-
-end
-
-end A071589.P16914381303609476414
-
-/-! ## A071589.P16772764448855060481
-
-`A297272(n+1)%A006960(n)`
--/
-
-namespace A071589.P16772764448855060481
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A297272 (n + 1)) (A006960 n)
-
-end
-
-end A071589.P16772764448855060481
-
-/-! ## A071589.P2219039834055577070
-
-`A297272(n+1)%A003539(n)`
--/
-
-namespace A071589.P2219039834055577070
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A297272 (n + 1)) (A003539 n)
-
-end
-
-end A071589.P2219039834055577070
-
 /-!
 # A071590: Numbers k such that reversal(k) < k.
 
@@ -11737,21 +11662,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A071590.P6860305455141159692
-
-/-! ## A071590.P1692621241787471176
-
-`A297270(n+1)%A001816(n)`
--/
-
-namespace A071590.P1692621241787471176
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A297270 (n + 1)) (A001816 n)
-
-end
-
-end A071590.P1692621241787471176
 
 /-! ## A071590.P10600664565216509668
 

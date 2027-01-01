@@ -8060,21 +8060,6 @@ end
 
 end A304482.P11009346761606572248
 
-/-! ## A304482.P9115251001462481728
-
-`dr(A292861(n)%A273140(3*n+4))`
--/
-
-namespace A304482.P9115251001462481728
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.digitalRoot (Int.tmod (A292861 n) (A273140 (3 * n + 4)))
-
-end
-
-end A304482.P9115251001462481728
-
 /-! ## A304482.P12199366535822260818
 
 `A322279(n)^A320080(A269129(n))`

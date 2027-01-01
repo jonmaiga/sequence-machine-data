@@ -71,7 +71,6 @@ import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B005.C003
 import Seq.B006.C000
-import Seq.B006.C001
 import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
@@ -5547,21 +5546,6 @@ end
 
 end A365279.P4089962676176504097
 
-/-! ## A365279.P3638547868277714113
-
-`A253564(A325266(n+1)%A153994(2*n+1))`
--/
-
-namespace A365279.P3638547868277714113
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A253564 (Int.tmod (A325266 (n + 1)) (A153994 (2 * n + 1))).toNat
-
-end
-
-end A365279.P3638547868277714113
-
 /-!
 # A365282: E.g.f. satisfies A(x) = 1 + x*A(x)*exp(x^2*A(x)).
 
@@ -6265,29 +6249,6 @@ namespace A365296
 /-- `gcd(A154920(n), A361810(n+1))` -/
 def P17032832439166221217.Spec : Prop :=
   ∀ n, (P17032832439166221217.a n : ℤ) = A365296 (n + 1)
-
-end A365296
-
-/-! ## A365296.P6874795354237879440
-
-`A366905(n+1)%A112414(A132758(n))/A365297(n+1)`
--/
-
-namespace A365296.P6874795354237879440
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Int.tmod (A366905 (n + 1)) (A112414 (A132758 n).toNat) : ℚ) / (A365297 (n + 1) : ℚ)
-
-end
-
-end A365296.P6874795354237879440
-
-namespace A365296
-
-/-- `A366905(n+1)%A112414(A132758(n))/A365297(n+1)` -/
-def P6874795354237879440.Spec : Prop :=
-  ∀ n, P6874795354237879440.a n = (A365296 (n + 1) : ℚ)
 
 end A365296
 

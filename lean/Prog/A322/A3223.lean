@@ -4305,66 +4305,6 @@ end A322335.P8501398523830362037
 The programs for A322336, there is no canonical definition to state claims against.
 -/
 
-/-! ## A322336.P1977673125247213619
-
-`A327685(n+1)%A005567(n)`
--/
-
-namespace A322336.P1977673125247213619
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A327685 (n + 1)) (A005567 n)
-
-end
-
-end A322336.P1977673125247213619
-
-/-! ## A322336.P8534493639311963614
-
-`A338318(n+1)%A005567(n)`
--/
-
-namespace A322336.P8534493639311963614
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A338318 (n + 1)) (A005567 n)
-
-end
-
-end A322336.P8534493639311963614
-
-/-! ## A322336.P16409064502904030039
-
-`A327685(n+1)%A001816(n)`
--/
-
-namespace A322336.P16409064502904030039
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A327685 (n + 1)) (A001816 n)
-
-end
-
-end A322336.P16409064502904030039
-
-/-! ## A322336.P855523383569745908
-
-`A338318(n+1)%A001816(n)`
--/
-
-namespace A322336.P855523383569745908
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A338318 (n + 1)) (A001816 n)
-
-end
-
-end A322336.P855523383569745908
-
 /-! ## A322336.P11848511708673022195
 
 `and(A107955(n), A327685(n+1))`
@@ -4808,24 +4748,6 @@ end A322344.P7437272208123064192
 
 The programs for A322345, there is no canonical definition to state claims against.
 -/
-
-/-! ## A322345.P8037259467577131137
-
-`A298562(n)%A298562(∑[n+2])`
--/
-
-namespace A322345.P8037259467577131137
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A298562 n) (A298562 (∑ j ∈ Finset.range (n + 1), f1 j))
-
-end
-
-end A322345.P8037259467577131137
 
 /-! ## A322345.P4821919959486844437
 
@@ -9207,27 +9129,6 @@ end
 end A322375.P16480323893514398994
 
 /-!
-# A322376: Positive integers k that are the sum of divisors of some positive integer but there exists no divisor d where 1 < d, k/d of k such that d and k/d have this property.
-
-The programs for A322376, there is no canonical definition to state claims against.
--/
-
-/-! ## A322376.P4560541293669048146
-
-`A002191(A051037(n+1)%A320883(n+1))`
--/
-
-namespace A322376.P4560541293669048146
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A002191 (Int.tmod (A051037 (n + 1)) (A320883 (n + 1))).toNat
-
-end
-
-end A322376.P4560541293669048146
-
-/-!
 # A322377: Numbers n whose divisors can be partitioned into three disjoint sets whose sums are all sigma(n)/3 but no divisor of n has this property.
 
 The programs for A322377, there is no canonical definition to state claims against.
@@ -9291,21 +9192,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A322377.P937161314135857603
-
-/-! ## A322377.P7916630795640900873
-
-`A388019(A325097(n+1)%A326078(3*n+4))`
--/
-
-namespace A322377.P7916630795640900873
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A388019 (Int.tmod (A325097 (n + 1)) (A326078 (3 * n + 4))).toNat
-
-end
-
-end A322377.P7916630795640900873
 
 /-! ## A322377.P4342957783929598946
 

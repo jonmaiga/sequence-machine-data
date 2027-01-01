@@ -2918,21 +2918,6 @@ end
 
 end A306136.P13427249675743539849
 
-/-! ## A306136.P13941213287597488816
-
-`A317271(n+1)%A118544(n+1)`
--/
-
-namespace A306136.P13941213287597488816
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A317271 (n + 1)) (A118544 (n + 1))
-
-end
-
-end A306136.P13941213287597488816
-
 /-! ## A306136.P12416301327812861296
 
 `A004180(A317271(n+1))`
@@ -2947,21 +2932,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A306136.P12416301327812861296
-
-/-! ## A306136.P17696899601660830743
-
-`A317271(n+1)%A002762(n)`
--/
-
-namespace A306136.P17696899601660830743
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A317271 (n + 1)) (A002762 n)
-
-end
-
-end A306136.P17696899601660830743
 
 /-!
 # A306137: Number of nXn 0..1 arrays with every element unequal to 1, 2, 3, 4, 6 or 7 king-move adjacent elements, with upper left element zero.
@@ -6165,21 +6135,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A306186.P16041056865128546836
-
-/-! ## A306186.P5882857371798954354
-
-`A032516(A060642(n+1)%A067814(n+3))`
--/
-
-namespace A306186.P5882857371798954354
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A032516 (Int.tmod (A060642 (n + 1)) (A067814 (n + 3))).toNat
-
-end
-
-end A306186.P5882857371798954354
 
 /-!
 # A306187: Number of n-times partitions of n.

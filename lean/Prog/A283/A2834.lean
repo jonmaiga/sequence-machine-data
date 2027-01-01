@@ -1373,21 +1373,6 @@ end
 
 end A283417.P18233119826720237760
 
-/-! ## A283417.P9974143681298548518
-
-`A004396(A106234(n+1)%A334331(n+1))`
--/
-
-namespace A283417.P9974143681298548518
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A004396 (Int.tmod (A106234 (n + 1)) (A334331 (n + 1))).toNat
-
-end
-
-end A283417.P9974143681298548518
-
 /-!
 # A283419: a(n) is the multiplicative inverse of 3 modulo the n-th prime (or 0 if none exists).
 
@@ -5983,21 +5968,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A283470.P11823285934066098966
-
-/-! ## A283470.P873806595172173724
-
-`xor(A283472(n+1)%A008619(n), A283469(n+1))`
--/
-
-namespace A283470.P873806595172173724
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.xor (Int.tmod (A283472 (n + 1)) (A008619 n)) (A283469 (n + 1))
-
-end
-
-end A283470.P873806595172173724
 
 /-! ## A283470.P9843192837415935898
 

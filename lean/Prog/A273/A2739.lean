@@ -4191,21 +4191,6 @@ end
 
 end A273950.P8131311044135648615
 
-/-! ## A273950.P219451507067472406
-
-`A078752(A078783(3*n+2))%A078798(3*n+5)`
--/
-
-namespace A273950.P219451507067472406
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A078752 (A078783 (3 * n + 2)).toNat) (A078798 (3 * n + 5))
-
-end
-
-end A273950.P219451507067472406
-
 /-!
 # A273952: E.g.f. A(x) satisfies: A( sqrt( A(x^2*exp(-x)) ) ) = x, where A(x) = Sum_{n>=1} a(n)*x^n/(2^(n-1)*(n-1)!).
 
@@ -6355,21 +6340,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A273975.P14707353475034979278
-
-/-! ## A273975.P18013294358806046177
-
-`A003105(A192710(n+1)%A277724(2*n+5))`
--/
-
-namespace A273975.P18013294358806046177
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003105 (Int.tmod (A192710 (n + 1)) (A277724 (2 * n + 5))).toNat
-
-end
-
-end A273975.P18013294358806046177
 
 /-!
 # A273977: Words over an alphabet of size 9 that are in standard order with at least one letter repeated.

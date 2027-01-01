@@ -3269,66 +3269,6 @@ end
 
 end A142719.P10794751972411205428
 
-/-! ## A142719.P13734174683688866569
-
-`A155884(n)%A097400(n)`
--/
-
-namespace A142719.P13734174683688866569
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A155884 n) (A097400 n)
-
-end
-
-end A142719.P13734174683688866569
-
-/-! ## A142719.P11206696317179168236
-
-`A155884(n)%A063058(n)`
--/
-
-namespace A142719.P11206696317179168236
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A155884 n) (A063058 n)
-
-end
-
-end A142719.P11206696317179168236
-
-/-! ## A142719.P16984903258237894431
-
-`A155884(n)%A054738(n)`
--/
-
-namespace A142719.P16984903258237894431
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A155884 n) (A054738 n)
-
-end
-
-end A142719.P16984903258237894431
-
-/-! ## A142719.P9167272945335825350
-
-`A155884(n)%A034820(n)`
--/
-
-namespace A142719.P9167272945335825350
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A155884 n) (A034820 n)
-
-end
-
-end A142719.P9167272945335825350
-
 /-!
 # A142720: A triangle sequence of coefficients of odd sum polynomials: p(x,n) = x^(2*n-1) - (Sum_{i=0..n-1} x^(2*i+1)) - 1.
 
@@ -13986,7 +13926,7 @@ end A142788
 /-!
 # A142789: Primes congruent to 19 mod 60.
 
-The programs for A142789, the canonical program `A142789.P14610620924255852265` is in `Seq.B002.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A142789 has offset 1).
+The programs for A142789, the canonical program `A142789.P14610620924255852265` is in `Seq.B002.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A142789 has offset 1).
 
 The definition of A142789 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 4986 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -14055,7 +13995,7 @@ end A142789
 
 `∩[A107168(n+1), A141887(n+1)]`
 
-The canonical program, it is in `Seq.B002.C003`.
+The canonical program, it is in `Seq.B002.C004`.
 -/
 
 namespace A142789

@@ -89,7 +89,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
@@ -8262,21 +8261,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A253587.P18030447922551372052
-
-/-! ## A253587.P2973647737980825014
-
-`A048850(A317205(n)%A088415(2*n+1))`
--/
-
-namespace A253587.P2973647737980825014
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A048850 (Int.tmod (A317205 n) (A088415 (2 * n + 1))).toNat
-
-end
-
-end A253587.P2973647737980825014
 
 /-!
 # A253588: Upward antidiagonals of array of all multiples of primorial(n), for each n>0.

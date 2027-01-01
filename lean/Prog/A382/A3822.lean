@@ -78,7 +78,6 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
-import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -1468,21 +1467,6 @@ end
 
 end A382239.P8018298444150127621
 
-/-! ## A382239.P5174744899114514569
-
-`A382237(n+1)%A034820(n)`
--/
-
-namespace A382239.P5174744899114514569
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A382237 (n + 1)) (A034820 n)
-
-end
-
-end A382239.P5174744899114514569
-
 /-!
 # A382240: a(n) = Sum_{k=0..n} 3^((n+k-1)*(n-k)/2) * n! / (n-k)!.
 
@@ -2506,27 +2490,6 @@ def P7417750567469103271.Spec : Prop :=
 end A382255
 
 /-!
-# A382256: Smallest binary number whose run lengths of bits correspond to a partition with Heinz number n.
-
-The programs for A382256, there is no canonical definition to state claims against.
--/
-
-/-! ## A382256.P1181997309613510203
-
-`A341916((A233249(n+1)+1)%A080854(n+1)-1)`
--/
-
-namespace A382256.P1181997309613510203
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A341916 (Int.tmod (A233249 (n + 1) + 1) (A080854 (n + 1)) - 1).toNat
-
-end
-
-end A382256.P1181997309613510203
-
-/-!
 # A382257: a(n) is the numerator of tanh(Sum_{k=1..n-1} artanh(k/n)), where artanh is the inverse hyperbolic tangent function.
 
 The programs for A382257, there is no canonical definition to state claims against.
@@ -3284,21 +3247,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A382278.P15181494571738031953
-
-/-! ## A382278.P16425948398493458018
-
-`A048673(A240755(n+1)%A134846(n+1))`
--/
-
-namespace A382278.P16425948398493458018
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A048673 (Int.tmod (A240755 (n + 1)) (A134846 (n + 1))).toNat
-
-end
-
-end A382278.P16425948398493458018
 
 /-! ## A382278.P3038612711147572709
 

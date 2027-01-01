@@ -74,7 +74,6 @@ import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
-import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
@@ -1247,21 +1246,6 @@ end
 
 end A257727.P12475095123263677663
 
-/-! ## A257727.P1443224009898825106
-
-`A005941(A269847(n+1)%A016114(n+1))`
--/
-
-namespace A257727.P1443224009898825106
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005941 (Int.tmod (A269847 (n + 1)) (A016114 (n + 1))).toNat
-
-end
-
-end A257727.P1443224009898825106
-
 /-!
 # A257728: Permutation of natural numbers: a(1)=1; a(2n) = not_an_oddprime(1+a(n)), a(2n+1) = oddprime(a(n)).
 
@@ -2230,21 +2214,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A257743.P15982752575671095274
-
-/-! ## A257743.P14392557034658230214
-
-`A182576(A325355(n+1)%A241008(n+1))`
--/
-
-namespace A257743.P14392557034658230214
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A182576 (Int.tmod (A325355 (n + 1)) (A241008 (n + 1))).toNat
-
-end
-
-end A257743.P14392557034658230214
 
 /-! ## A257743.P8389995574199061568
 

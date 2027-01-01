@@ -682,21 +682,6 @@ end
 
 end A277604.P4448211760630204371
 
-/-! ## A277604.P1029792744461813068
-
-`A235027(A350470(n)%A353285(2*n+5))`
--/
-
-namespace A277604.P1029792744461813068
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A235027 (Int.tmod (A350470 n) (A353285 (2 * n + 5))).toNat
-
-end
-
-end A277604.P1029792744461813068
-
 /-!
 # A277605: Numbers not in a Fibonacci sequence starting with two 1-digit numbers.
 

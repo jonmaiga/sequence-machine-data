@@ -1827,21 +1827,6 @@ end
 
 end A272320.P156341047351805373
 
-/-! ## A272320.P12728952497764802759
-
-`a(n-1)+A272315(n)%A016994(n)` with `a(0)=1`
--/
-
-namespace A272320.P12728952497764802759
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A272315 n) (A016994 n)
-
-end
-
-end A272320.P12728952497764802759
-
 /-!
 # A272321: First differences of number of active (ON, black) cells in n-th stage of growth of two-dimensional cellular automaton defined by "Rule 467", based on the 5-celled von Neumann neighborhood.
 

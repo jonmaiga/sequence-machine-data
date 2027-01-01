@@ -98,6 +98,7 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
+import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -3998,21 +3999,6 @@ end
 
 end A227940.P14817804383185986762
 
-/-! ## A227940.P10573424773778550811
-
-`A260653(floor(3^n/2^n)%A201644(n+1))`
--/
-
-namespace A227940.P10573424773778550811
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A260653 (Int.tmod ⌊(3 ^ n : ℚ) / (2 ^ n : ℚ)⌋ (A201644 (n + 1))).toNat
-
-end
-
-end A227940.P10573424773778550811
-
 /-!
 # A227944: Number of iterations of "take odd part of phi" (A053575) to reach 1 from n.
 
@@ -5634,29 +5620,6 @@ namespace A227970
 /-- `A007590(n)²/2-floor((n/2)²)` -/
 def P12442686426171951749.Spec : Prop :=
   ∀ n, P12442686426171951749.a n = (A227970 n : ℚ)
-
-end A227970
-
-/-! ## A227970.P16588357477482978083
-
-`C(n²-ceil(n²/2), 2)%A107600(n+9)`
--/
-
-namespace A227970.P16588357477482978083
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Nat.choose ((n ^ 2 : ℤ) - ⌈(n ^ 2 : ℚ) / 2⌉).toNat 2 : ℤ) (A107600 (n + 9))
-
-end
-
-end A227970.P16588357477482978083
-
-namespace A227970
-
-/-- `C(n²-ceil(n²/2), 2)%A107600(n+9)` -/
-def P16588357477482978083.Spec : Prop :=
-  ∀ n, P16588357477482978083.a n = A227970 n
 
 end A227970
 
@@ -7523,36 +7486,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A227987.P9894978072662701862
-
-/-! ## A227987.P9890639271439203618
-
-`A225607(A225607(A225607(n+1)%A000043(n+1)))`
--/
-
-namespace A227987.P9890639271439203618
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A225607 (A225607 (Int.tmod (A225607 (n + 1)) (A000043 (n + 1))).toNat).toNat
-
-end
-
-end A227987.P9890639271439203618
-
-/-! ## A227987.P15505340759965261451
-
-`A225607(A225607(A225607(n+1)%A117102(n)))`
--/
-
-namespace A227987.P15505340759965261451
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A225607 (A225607 (Int.tmod (A225607 (n + 1)) (A117102 n)).toNat).toNat
-
-end
-
-end A227987.P15505340759965261451
 
 /-!
 # A227990: 3^a(n) is the highest power of 3 dividing prime(n)+1.

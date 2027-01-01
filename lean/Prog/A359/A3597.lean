@@ -1111,20 +1111,20 @@ end A359739.P13960474426765555460
 The programs for A359740, there is no canonical definition to state claims against.
 -/
 
-/-! ## A359740.P11676164790843025655
+/-! ## A359740.P7057201163680343913
 
-`n-a(2%n)` with `a(0)=0, a(1)=-1, a(2)=-1`
+`n-a(2)` with `a(0)=0, a(1)=-1, a(2)=-1`
 -/
 
-namespace A359740.P11676164790843025655
+namespace A359740.P7057201163680343913
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.rec [0, -1, -1] fun n a =>
-  (n : ℤ) - a (2 % n)
+  (n : ℤ) - a 2
 
 end
 
-end A359740.P11676164790843025655
+end A359740.P7057201163680343913
 
 /-!
 # A359741: Number of n-step self-avoiding walks on a 3D cubic lattice whose end-to-end distance is an integer.
@@ -4016,35 +4016,29 @@ def P17281047986198136899.Spec : Prop :=
 
 end A359768
 
-/-! ## A359768.P7512171922772782508
+/-! ## A359768.P10564843171312595465
 
-`(∑{e}[n+1, #]+val(∑[∑[4*n]+2], 2))%2`
+`(val(n+1, 2)+n+∑{e}[n+1, #]+1)%2`
 -/
 
-namespace A359768.P7512171922772782508
+namespace A359768.P10564843171312595465
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   n + 1
 
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  4 * n
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f3 j + 2
-
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∑ p ∈ Nat.primeFactors (f1 n), Nat.factorization (f1 n) p + SequenceMachineLib.valuation (∑ j ∈ Finset.range (n + 1), f2 j) 2) % 2
+  (SequenceMachineLib.valuation (n + 1) 2 + n + (∑ p ∈ Nat.primeFactors (f1 n), Nat.factorization (f1 n) p + 1)) % 2
 
 end
 
-end A359768.P7512171922772782508
+end A359768.P10564843171312595465
 
 namespace A359768
 
-/-- `(∑{e}[n+1, #]+val(∑[∑[4*n]+2], 2))%2` -/
-def P7512171922772782508.Spec : Prop :=
-  ∀ n, (P7512171922772782508.a n : ℤ) = A359768 (n + 1)
+/-- `(val(n+1, 2)+n+∑{e}[n+1, #]+1)%2` -/
+def P10564843171312595465.Spec : Prop :=
+  ∀ n, (P10564843171312595465.a n : ℤ) = A359768 (n + 1)
 
 end A359768
 
@@ -4097,32 +4091,6 @@ namespace A359768
 /-- `and(1, ∑{p}[n+1, #*val(n+1, #)]+1+n)` -/
 def P13370491410566488361.Spec : Prop :=
   ∀ n, (P13370491410566488361.a n : ℤ) = A359768 (n + 1)
-
-end A359768
-
-/-! ## A359768.P1323459640712691553
-
-`((val(n+1, 2)+n)%2+∑{e}[n+1, #]+1)%2`
--/
-
-namespace A359768.P1323459640712691553
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ((SequenceMachineLib.valuation (n + 1) 2 + n) % 2 + (∑ p ∈ Nat.primeFactors (f1 n), Nat.factorization (f1 n) p + 1)) % 2
-
-end
-
-end A359768.P1323459640712691553
-
-namespace A359768
-
-/-- `((val(n+1, 2)+n)%2+∑{e}[n+1, #]+1)%2` -/
-def P1323459640712691553.Spec : Prop :=
-  ∀ n, (P1323459640712691553.a n : ℤ) = A359768 (n + 1)
 
 end A359768
 
@@ -7357,36 +7325,6 @@ end A359777.P13128643569796173457
 
 The programs for A359778, there is no canonical definition to state claims against.
 -/
-
-/-! ## A359778.P13049413285687347740
-
-`A000009(A359541(n+1)%A273945(n+1))`
--/
-
-namespace A359778.P13049413285687347740
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000009 (Int.tmod (A359541 (n + 1)) (A273945 (n + 1))).toNat
-
-end
-
-end A359778.P13049413285687347740
-
-/-! ## A359778.P16422925659315849845
-
-`A034836(A377515(n+1)%A344022(2*n+3))`
--/
-
-namespace A359778.P16422925659315849845
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A034836 (Int.tmod (A377515 (n + 1)) (A344022 (2 * n + 3))).toNat
-
-end
-
-end A359778.P16422925659315849845
 
 /-! ## A359778.P4354760221684041010
 

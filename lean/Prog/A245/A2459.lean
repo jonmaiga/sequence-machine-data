@@ -38,7 +38,6 @@ import Seq.B000.C037
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
-import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C045
 import Seq.B000.C046
@@ -5029,21 +5028,6 @@ end A245972
 The programs for A245973, there is no canonical definition to state claims against.
 -/
 
-/-! ## A245973.P8173234662469223792
-
-`A214128(n+1)%A000018(n)`
--/
-
-namespace A245973.P8173234662469223792
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A214128 (n + 1)) (A000018 n)
-
-end
-
-end A245973.P8173234662469223792
-
 /-! ## A245973.P9553250935531448096
 
 `A051904(A000041(n))*A214128(n+1)`
@@ -5266,32 +5250,6 @@ namespace A245977
 /-- `gcd(2, Δ[ceil(ϕ*(n+3))])` -/
 def P2938483678117126427.Spec : Prop :=
   ∀ n, (P2938483678117126427.a n : ℤ) = A245977 n
-
-end A245977
-
-/-! ## A245977.P2056563885267332569
-
-`Δ[ceil(ϕ*(n+3))]%3`
--/
-
-namespace A245977.P2056563885267332569
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈Real.goldenRatio * (n + 3 : ℝ)⌉
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f1 (n + 1) - f1 n) 3
-
-end
-
-end A245977.P2056563885267332569
-
-namespace A245977
-
-/-- `Δ[ceil(ϕ*(n+3))]%3` -/
-def P2056563885267332569.Spec : Prop :=
-  ∀ n, P2056563885267332569.a n = A245977 n
 
 end A245977
 

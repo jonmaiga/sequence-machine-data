@@ -5564,36 +5564,6 @@ end
 
 end A318536.P8522678950913123415
 
-/-! ## A318536.P1894963694200189064
-
-`A035332(n+1)%A007484(n)`
--/
-
-namespace A318536.P1894963694200189064
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A035332 (n + 1)) (A007484 n)
-
-end
-
-end A318536.P1894963694200189064
-
-/-! ## A318536.P1763948805317449767
-
-`A035332(n+1)%A000980(n)`
--/
-
-namespace A318536.P1763948805317449767
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A035332 (n + 1)) (A000980 n)
-
-end
-
-end A318536.P1763948805317449767
-
 /-! ## A318536.P7696187546850135953
 
 `lt[A010815(A000217(n)), A080465(n)]`
@@ -6507,6 +6477,27 @@ end
 
 end A318556.P12807849372444786514
 
+/-! ## A318556.P10520769799430672530
+
+`A023443(A279495(∑[∑[n+1]]))`
+-/
+
+namespace A318556.P10520769799430672530
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f2 j
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A023443 (A279495 (∑ j ∈ Finset.range (n + 1), f1 j)).toNat
+
+end
+
+end A318556.P10520769799430672530
+
 /-! ## A318556.P185928651504294758
 
 `abs(1-A279495(A000292(n+1)))`
@@ -6563,27 +6554,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A318556.P8254766751426094306
-
-/-! ## A318556.P1920838760142411462
-
-`A023443(A279495(∑[∑[n+1]])%(2*(n+1)²))`
--/
-
-namespace A318556.P1920838760142411462
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A023443 (Int.tmod (A279495 (∑ j ∈ Finset.range (n + 1), f1 j)) (2 * (n + 1) ^ 2 : ℤ)).toNat
-
-end
-
-end A318556.P1920838760142411462
 
 /-!
 # A318557: Number A(n,k) of n-member subsets of [k*n] whose elements sum to a multiple of k; square array A(n,k), n>=0, k>=0, read by antidiagonals.

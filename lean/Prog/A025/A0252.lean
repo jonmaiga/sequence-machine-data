@@ -41,7 +41,6 @@ import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
-import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C050
@@ -2211,32 +2210,6 @@ namespace A025224
 /-- `xor(1, xor(1, floor(∑[n^(1/2)])))` -/
 def P12996833141573444191.Spec : Prop :=
   ∀ n, P12996833141573444191.a n = A025224 n
-
-end A025224
-
-/-! ## A025224.P15664043954165142687
-
-`floor(∑[n^(1/2)])%(n+1)²`
--/
-
-namespace A025224.P15664043954165142687
-noncomputable section
-
-def f1 : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  (n : ℝ) ^ ((1 : ℚ) / 2 : ℝ)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊∑ j ∈ Finset.range (n + 1), f1 j⌋ ((n + 1) ^ 2 : ℤ)
-
-end
-
-end A025224.P15664043954165142687
-
-namespace A025224
-
-/-- `floor(∑[n^(1/2)])%(n+1)²` -/
-def P15664043954165142687.Spec : Prop :=
-  ∀ n, P15664043954165142687.a n = A025224 n
 
 end A025224
 
@@ -10364,21 +10337,6 @@ end A025286
 The programs for A025287, there is no canonical definition to state claims against.
 -/
 
-/-! ## A025287.P3327728632105418122
-
-`A025305(n+1)%A059666(n+1)`
--/
-
-namespace A025287.P3327728632105418122
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A025305 (n + 1)) (A059666 (n + 1))
-
-end
-
-end A025287.P3327728632105418122
-
 /-! ## A025287.P3013815301148417372
 
 `lcm(A025305(n+1), A123271(n+2))`
@@ -10393,51 +10351,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A025287.P3013815301148417372
-
-/-! ## A025287.P14184878038238327949
-
-`A025305(n+1)%A050814(n+1)`
--/
-
-namespace A025287.P14184878038238327949
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A025305 (n + 1)) (A050814 (n + 1))
-
-end
-
-end A025287.P14184878038238327949
-
-/-! ## A025287.P17949047542765606935
-
-`A025305(n+1)%A063058(n)`
--/
-
-namespace A025287.P17949047542765606935
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A025305 (n + 1)) (A063058 n)
-
-end
-
-end A025287.P17949047542765606935
-
-/-! ## A025287.P1294364340251344404
-
-`A025305(n+1)%A054738(n)`
--/
-
-namespace A025287.P1294364340251344404
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A025305 (n + 1)) (A054738 n)
-
-end
-
-end A025287.P1294364340251344404
 
 /-!
 # A025288: Numbers that are the sum of 2 nonzero squares in exactly 5 ways.
@@ -10599,36 +10512,6 @@ end A025290.P14651528048431859406
 The programs for A025291, there is no canonical definition to state claims against.
 -/
 
-/-! ## A025291.P8120344910824335944
-
-`A025309(n+1)%A116643(n+1)`
--/
-
-namespace A025291.P8120344910824335944
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A025309 (n + 1)) (A116643 (n + 1))
-
-end
-
-end A025291.P8120344910824335944
-
-/-! ## A025291.P3758486416782246291
-
-`A025309(n+1)%A010329(n+1)`
--/
-
-namespace A025291.P3758486416782246291
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A025309 (n + 1)) (A010329 (n + 1))
-
-end
-
-end A025291.P3758486416782246291
-
 /-! ## A025291.P6496411966970082436
 
 `lcm(A025309(n+1), A123271(n+2))`
@@ -10643,21 +10526,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A025291.P6496411966970082436
-
-/-! ## A025291.P15339379165292048407
-
-`A025309(n+1)%A054738(n)`
--/
-
-namespace A025291.P15339379165292048407
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A025309 (n + 1)) (A054738 n)
-
-end
-
-end A025291.P15339379165292048407
 
 /-! ## A025291.P13253758768862019664
 
@@ -10695,41 +10563,11 @@ end
 
 end A025292.P14922005439200245967
 
-/-! ## A025292.P10967027269887868440
-
-`A097245(A306202(n+1)%A057469(n+1))`
--/
-
-namespace A025292.P10967027269887868440
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A097245 (Int.tmod (A306202 (n + 1)) (A057469 (n + 1))).toNat
-
-end
-
-end A025292.P10967027269887868440
-
 /-!
 # A025293: Numbers that are the sum of 2 nonzero squares in exactly 10 ways.
 
 The programs for A025293, there is no canonical definition to state claims against.
 -/
-
-/-! ## A025293.P11372446763188918613
-
-`A025311(n+1)%A098809(n)`
--/
-
-namespace A025293.P11372446763188918613
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A025311 (n + 1)) (A098809 n)
-
-end
-
-end A025293.P11372446763188918613
 
 /-! ## A025293.P12417610009158107078
 
@@ -10944,21 +10782,6 @@ end
 
 end A025295.P6269158133671745986
 
-/-! ## A025295.P2101221508997302298
-
-`A025314(n+1)%A098808(n)`
--/
-
-namespace A025295.P2101221508997302298
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A025314 (n + 1)) (A098808 n)
-
-end
-
-end A025295.P2101221508997302298
-
 /-! ## A025295.P17140450355023129454
 
 `record[A025314(A286622(n))]`
@@ -10994,21 +10817,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A025295.P10390294041732456297
-
-/-! ## A025295.P14453740754516803396
-
-`A025314(n+1)%A063054(n)`
--/
-
-namespace A025295.P14453740754516803396
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A025314 (n + 1)) (A063054 n)
-
-end
-
-end A025295.P14453740754516803396
 
 /-! ## A025295.P17265254072964564197
 
@@ -11323,36 +11131,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A025299.P13479706467112837423
-
-/-! ## A025299.P11693181285178335954
-
-`A025318(n+1)%A116643(n+1)`
--/
-
-namespace A025299.P11693181285178335954
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A025318 (n + 1)) (A116643 (n + 1))
-
-end
-
-end A025299.P11693181285178335954
-
-/-! ## A025299.P10976816843542408076
-
-`A025318(n+1)%A010329(n+1)`
--/
-
-namespace A025299.P10976816843542408076
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A025318 (n + 1)) (A010329 (n + 1))
-
-end
-
-end A025299.P10976816843542408076
 
 /-! ## A025299.P16973322541204024988
 

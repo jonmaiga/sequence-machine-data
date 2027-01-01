@@ -4285,28 +4285,6 @@ end
 
 end A137430.P15626295899534197508
 
-/-! ## A137430.P7451534969499770243
-
-`floor((1+A244419(n%comp[∑[n]]))/2)`
--/
-
-namespace A137430.P7451534969499770243
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(1 + A244419 (n % SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n) : ℚ) / 2⌋
-
-end
-
-end A137430.P7451534969499770243
-
 /-! ## A137430.P13150121577328240691
 
 `A039991(row(n)-2*col(n)+n)+T(n-1,k)` with `a(0)=1`

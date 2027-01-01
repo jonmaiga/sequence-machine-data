@@ -106,7 +106,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged_references
@@ -2549,24 +2548,6 @@ end A314918.P11868553036725275532
 
 The programs for A314919, there is no canonical definition to state claims against.
 -/
-
-/-! ## A314919.P14507869794462012467
-
-`A314920(n)%p?[A336256(n)]`
--/
-
-namespace A314919.P14507869794462012467
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A336256 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A314920 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
-
-end
-
-end A314919.P14507869794462012467
 
 /-! ## A314919.P1968422439413997498
 

@@ -39,7 +39,7 @@ import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
-import Seq.B000.C050
+import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -1057,52 +1057,6 @@ namespace A143512
 /-- `and(A339345(n+1), A375155(n+1))` -/
 def P7777943916272597627.Spec : Prop :=
   ∀ n, P7777943916272597627.a n = A143512 (n + 1)
-
-end A143512
-
-/-! ## A143512.P11041187795371619780
-
-`A174688(n+1)%A004733(n)`
--/
-
-namespace A143512.P11041187795371619780
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A174688 (n + 1)) (A004733 n)
-
-end
-
-end A143512.P11041187795371619780
-
-namespace A143512
-
-/-- `A174688(n+1)%A004733(n)` -/
-def P11041187795371619780.Spec : Prop :=
-  ∀ n, P11041187795371619780.a n = A143512 (n + 1)
-
-end A143512
-
-/-! ## A143512.P12460948218915067613
-
-`A339345(n+1)%A004733(n)`
--/
-
-namespace A143512.P12460948218915067613
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A339345 (n + 1)) (A004733 n)
-
-end
-
-end A143512.P12460948218915067613
-
-namespace A143512
-
-/-- `A339345(n+1)%A004733(n)` -/
-def P12460948218915067613.Spec : Prop :=
-  ∀ n, P12460948218915067613.a n = A143512 (n + 1)
 
 end A143512
 
@@ -3713,24 +3667,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A143522.P17121884309592258910
-
-/-! ## A143522.P10641783437238687560
-
-`∑[A007178(n+1)%A048940(2*(n+2))]`
--/
-
-namespace A143522.P10641783437238687560
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A007178 (n + 1)) (A048940 (2 * (n + 2)))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A143522.P10641783437238687560
 
 /-!
 # A143523: a(n) = n-fold Dumont operator of x evaluated at x=y=1, z=3.

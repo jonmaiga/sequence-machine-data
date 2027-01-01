@@ -872,36 +872,6 @@ end
 
 end A247306.P18006094925376307701
 
-/-! ## A247306.P13650000302716700968
-
-`A212930(A140993(n+1)%A130139(n+4))`
--/
-
-namespace A247306.P13650000302716700968
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A212930 (Int.tmod (A140993 (n + 1)) (A130139 (n + 4))).toNat
-
-end
-
-end A247306.P13650000302716700968
-
-/-! ## A247306.P2888675081241405592
-
-`A091811(A027935(n)%A000043(3*n+1))`
--/
-
-namespace A247306.P2888675081241405592
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A091811 (Int.tmod (A027935 n) (A000043 (3 * n + 1))).toNat
-
-end
-
-end A247306.P2888675081241405592
-
 /-!
 # A247307: Numbers of the form (4^k - 4)/k.
 

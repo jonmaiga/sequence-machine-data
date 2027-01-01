@@ -7915,36 +7915,6 @@ end
 
 end A266089.P18379407816886796079
 
-/-! ## A266089.P12477092897516865445
-
-`A160017(n)%A001665(n)`
--/
-
-namespace A266089.P12477092897516865445
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A160017 n) (A001665 n)
-
-end
-
-end A266089.P12477092897516865445
-
-/-! ## A266089.P4888020877258277767
-
-`A266154(n)%A001665(n)`
--/
-
-namespace A266089.P4888020877258277767
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A266154 n) (A001665 n)
-
-end
-
-end A266089.P4888020877258277767
-
 /-!
 # A266090: Decimal representation of the n-th iteration of the "Rule 17" elementary cellular automaton starting with a single ON (black) cell.
 

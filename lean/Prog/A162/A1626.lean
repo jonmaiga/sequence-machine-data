@@ -5511,30 +5511,6 @@ end
 end A162631.P5212190489402425358
 
 /-!
-# A162632: G.f. is the polynomial (Product_{k=1..14} (1 - x^(3*k)))/(1-x)^14.
-
-The programs for A162632, there is no canonical definition to state claims against.
--/
-
-/-! ## A162632.P18143666252160888328
-
-`∑[A162631(n%A162373(n+1))]`
--/
-
-namespace A162632.P18143666252160888328
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A162631 (Int.tmod (n : ℤ) (A162373 (n + 1))).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A162632.P18143666252160888328
-
-/-!
 # A162633: E.g.f. satisfies: A(x) = exp( x*A(x+x^2) ).
 
 The programs for A162633, there is no canonical definition to state claims against.
@@ -5710,54 +5686,6 @@ end
 end A162635.P9488612420218684542
 
 /-!
-# A162636: G.f. is the polynomial (Product_{k=1..16} (1 - x^(3*k)))/(1-x)^16.
-
-The programs for A162636, there is no canonical definition to state claims against.
--/
-
-/-! ## A162636.P7468280095502584444
-
-`∑[A162635(n%A325145(n+1))]`
--/
-
-namespace A162636.P7468280095502584444
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A162635 (Int.tmod (n : ℤ) (A325145 (n + 1))).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A162636.P7468280095502584444
-
-/-!
-# A162637: G.f. is the polynomial (Product_{k=1..17} (1 - x^(3*k)))/(1-x)^17.
-
-The programs for A162637, there is no canonical definition to state claims against.
--/
-
-/-! ## A162637.P1287377416270939924
-
-`∑[A162636(n%A079021(1+n))]`
--/
-
-namespace A162637.P1287377416270939924
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A162636 (Int.tmod (n : ℤ) (A079021 (1 + n))).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A162637.P1287377416270939924
-
-/-!
 # A162638: G.f. is the polynomial (Product_{k=1..18} (1 - x^(3*k)))/(1-x)^18.
 
 The programs for A162638, there is no canonical definition to state claims against.
@@ -5780,30 +5708,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A162638.P2273793437873237447
-
-/-!
-# A162639: G.f. is the polynomial (Product_{k=1..19} (1 - x^(3*k)))/(1-x)^19.
-
-The programs for A162639, there is no canonical definition to state claims against.
--/
-
-/-! ## A162639.P5784890331975236024
-
-`∑[A162638(n%A079021(n+1))]`
--/
-
-namespace A162639.P5784890331975236024
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A162638 (Int.tmod (n : ℤ) (A079021 (n + 1))).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A162639.P5784890331975236024
 
 /-!
 # A162640: G.f. is the polynomial (Product_{k=1..20} (1 - x^(3*k)))/(1-x)^20.
@@ -8056,30 +7960,6 @@ def P15934853512416781289.Spec : Prop :=
   ∀ n, P15934853512416781289.a n = A162645 (n + 1)
 
 end A162645
-
-/-!
-# A162646: G.f. is the polynomial (Product_{k=1..21} (1 - x^(3*k)))/(1-x)^21.
-
-The programs for A162646, there is no canonical definition to state claims against.
--/
-
-/-! ## A162646.P116286813854231484
-
-`∑[A162640(n%A079021(n+1))]`
--/
-
-namespace A162646.P116286813854231484
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A162640 (Int.tmod (n : ℤ) (A079021 (n + 1))).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A162646.P116286813854231484
 
 /-!
 # A162647: Numerators associated with denominators A000215(n) approximating the complementary Thue-Morse constant.
@@ -10523,32 +10403,6 @@ def P6282197806634149298.Spec : Prop :=
 
 end A162668
 
-/-! ## A162668.P600727061832549774
-
-`n%(n+1)*∑[(n+1)*(n+2)]`
--/
-
-namespace A162668.P600727061832549774
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (n + 1) * (n + 2)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n % (n + 1) * (∑ j ∈ Finset.range (n + 1), f1 j)
-
-end
-
-end A162668.P600727061832549774
-
-namespace A162668
-
-/-- `n%(n+1)*∑[(n+1)*(n+2)]` -/
-def P600727061832549774.Spec : Prop :=
-  ∀ n, (P600727061832549774.a n : ℤ) = A162668 n
-
-end A162668
-
 /-! ## A162668.P6811007990451954753
 
 `2*n*∑[∑[gcd(n+1, ∑[2*n])]]`
@@ -12074,30 +11928,6 @@ end
 end A162679.P17518053731231755355
 
 /-!
-# A162680: G.f. is the polynomial (Product_{k=1..23} (1 - x^(3*k)))/(1-x)^23.
-
-The programs for A162680, there is no canonical definition to state claims against.
--/
-
-/-! ## A162680.P16542769217819909639
-
-`∑[A162679(n%A079021(n+1))]`
--/
-
-namespace A162680.P16542769217819909639
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A162679 (Int.tmod (n : ℤ) (A079021 (n + 1))).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A162680.P16542769217819909639
-
-/-!
 # A162682: If S is countable finite set, we can define n as number of elements in S. There are n^n distinct functions f(S)->S. Each function has a fixed point, or an orbit in S. This sequence is a number of distinct functions g(S)->S, with largest orbit.
 
 The programs for A162682, there is no canonical definition to state claims against.
@@ -12602,30 +12432,6 @@ def P14731507194209240996.Spec : Prop :=
   ∀ n, P14731507194209240996.a n = A162685 (n + 1)
 
 end A162685
-
-/-!
-# A162686: G.f. is the polynomial (Product_{k=1..24} (1 - x^(3*k)))/(1-x)^24.
-
-The programs for A162686, there is no canonical definition to state claims against.
--/
-
-/-! ## A162686.P1194803735052774936
-
-`∑[A162680(n%A079021(n+1))]`
--/
-
-namespace A162686.P1194803735052774936
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A162680 (Int.tmod (n : ℤ) (A079021 (n + 1))).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A162686.P1194803735052774936
 
 /-!
 # A162687: Write the distinct primes dividing n in binary, in order with the largest prime on the left and smallest on the right. Concatenate, and convert to decimal to get a(n).

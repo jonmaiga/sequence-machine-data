@@ -1953,64 +1953,12 @@ theorem P3472749477971540815.correct : P3472749477971540815.Spec := by
 
 end A004119
 
-/-! ## A004119.P3083295323386434528
+/-! ## A004119.P9019861064447774076
 
-`a(n-1)/(1-1/2)-1` with `a(0)=1, a(1)=4`
+`a(n-1)-(1-a(n-1))` with `a(0)=1, a(1)=4`
 -/
 
-namespace A004119.P3083295323386434528
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.rec [1, 4] fun n a =>
-  a (n - 1) / (1 - (1 : ℚ) / 2) - 1
-
-end
-
-end A004119.P3083295323386434528
-
-namespace A004119
-
-/-- `a(n-1)/(1-1/2)-1` -/
-def P3083295323386434528.Spec : Prop :=
-  ∀ n, P3083295323386434528.a n = (A004119 n : ℚ)
-
-/-- Found by the tactic `offset_window_closers`. -/
-theorem P3083295323386434528.correct : P3083295323386434528.Spec := by
-  sequence_tactic Tactics.offset_window_closers [A004119] [A004119.P3083295323386434528.a, A004119.P13776656003286862494.a] []
-
-end A004119
-
-/-! ## A004119.P7524583901654958261
-
-`abs(1-a(n-1)-a(n-1))` with `a(0)=1, a(1)=4`
--/
-
-namespace A004119.P7524583901654958261
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 4] fun n a =>
-  |1 - a (n - 1) - a (n - 1)|
-
-end
-
-end A004119.P7524583901654958261
-
-namespace A004119
-
-/-- `abs(1-a(n-1)-a(n-1))` -/
-def P7524583901654958261.Spec : Prop :=
-  ∀ n, P7524583901654958261.a n = A004119 n
-
-end A004119
-
-/-! ## A004119.P929401029865869059
-
-`floor(a(n-1)-(1-a(n-1)))` with `a(0)=1, a(1)=4`
-
-`floor` is left out, it is the identity on integers.
--/
-
-namespace A004119.P929401029865869059
+namespace A004119.P9019861064447774076
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.rec [1, 4] fun n a =>
@@ -2018,124 +1966,17 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1, 4] fun n a =>
 
 end
 
-end A004119.P929401029865869059
+end A004119.P9019861064447774076
 
 namespace A004119
 
-/-- `floor(a(n-1)-(1-a(n-1)))` -/
-def P929401029865869059.Spec : Prop :=
-  ∀ n, P929401029865869059.a n = A004119 n
+/-- `a(n-1)-(1-a(n-1))` -/
+def P9019861064447774076.Spec : Prop :=
+  ∀ n, P9019861064447774076.a n = A004119 n
 
 /-- Found by the tactic `unfold_ring`. -/
-theorem P929401029865869059.correct : P929401029865869059.Spec := by
-  sequence_tactic Tactics.unfold_ring [A004119] [A004119.P929401029865869059.a, A004119.P13776656003286862494.a] []
-
-end A004119
-
-/-! ## A004119.P17177691163945283872
-
-`ceil(a(n-1)-(1-a(n-1)))` with `a(0)=1, a(1)=4`
-
-`ceil` is left out, it is the identity on integers.
--/
-
-namespace A004119.P17177691163945283872
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 4] fun n a =>
-  a (n - 1) - (1 - a (n - 1))
-
-end
-
-end A004119.P17177691163945283872
-
-namespace A004119
-
-/-- `ceil(a(n-1)-(1-a(n-1)))` -/
-def P17177691163945283872.Spec : Prop :=
-  ∀ n, P17177691163945283872.a n = A004119 n
-
-/-- Found by the tactic `unfold_ring`. -/
-theorem P17177691163945283872.correct : P17177691163945283872.Spec := by
-  sequence_tactic Tactics.unfold_ring [A004119] [A004119.P17177691163945283872.a, A004119.P13776656003286862494.a] []
-
-end A004119
-
-/-! ## A004119.P11389805699887715756
-
-`round(a(n-1)-(1-a(n-1)))` with `a(0)=1, a(1)=4`
-
-`round` is left out, it is the identity on integers.
--/
-
-namespace A004119.P11389805699887715756
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 4] fun n a =>
-  a (n - 1) - (1 - a (n - 1))
-
-end
-
-end A004119.P11389805699887715756
-
-namespace A004119
-
-/-- `round(a(n-1)-(1-a(n-1)))` -/
-def P11389805699887715756.Spec : Prop :=
-  ∀ n, P11389805699887715756.a n = A004119 n
-
-/-- Found by the tactic `unfold_ring`. -/
-theorem P11389805699887715756.correct : P11389805699887715756.Spec := by
-  sequence_tactic Tactics.unfold_ring [A004119] [A004119.P11389805699887715756.a, A004119.P13776656003286862494.a] []
-
-end A004119
-
-/-! ## A004119.P2967912054659266830
-
-`record[a(n-2)-(1-a(n-2))]` with `a(0)=1, a(1)=4`
--/
-
-namespace A004119.P2967912054659266830
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.rec [1, 4] fun n f1 =>
-  f1 (n - 2) - (1 - f1 (n - 2))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A004119.P2967912054659266830
-
-namespace A004119
-
-/-- `record[a(n-2)-(1-a(n-2))]` -/
-def P2967912054659266830.Spec : Prop :=
-  ∀ n, P2967912054659266830.a n = A004119 n
-
-end A004119
-
-/-! ## A004119.P7313735535587977537
-
-`a(n-1)-(1-a(n-1))%a(n-1)` with `a(0)=1, a(1)=4`
--/
-
-namespace A004119.P7313735535587977537
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 4] fun n a =>
-  a (n - 1) - Int.tmod (1 - a (n - 1)) (a (n - 1))
-
-end
-
-end A004119.P7313735535587977537
-
-namespace A004119
-
-/-- `a(n-1)-(1-a(n-1))%a(n-1)` -/
-def P7313735535587977537.Spec : Prop :=
-  ∀ n, P7313735535587977537.a n = A004119 n
+theorem P9019861064447774076.correct : P9019861064447774076.Spec := by
+  sequence_tactic Tactics.unfold_ring [A004119] [A004119.P9019861064447774076.a, A004119.P13776656003286862494.a] []
 
 end A004119
 
@@ -10121,32 +9962,6 @@ def P4798930601153393085.Spec : Prop :=
 
 end A004157
 
-/-! ## A004157.P18020797934735323992
-
-`∑{digits}[C(n+1, 2), #]%(2*n+1)`
--/
-
-namespace A004157.P18020797934735323992
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.choose (n + 1) 2
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ((SequenceMachineLib.digits10 (f1 n)).map fun (x : ℕ) => x).sum % (2 * n + 1)
-
-end
-
-end A004157.P18020797934735323992
-
-namespace A004157
-
-/-- `∑{digits}[C(n+1, 2), #]%(2*n+1)` -/
-def P18020797934735323992.Spec : Prop :=
-  ∀ n, (P18020797934735323992.a n : ℤ) = A004157 n
-
-end A004157
-
 /-! ## A004157.P5803694460737520428
 
 `A118759(∑{digits}[C(n+1, 2), #])`
@@ -13399,21 +13214,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A004181.P14078010800324263932
-
-/-! ## A004181.P2133284667885437610
-
-`A002264(A004151(3*n+2)%A038123(n+1))`
--/
-
-namespace A004181.P2133284667885437610
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A002264 (Int.tmod (A004151 (3 * n + 2)) (A038123 (n + 1))).toNat
-
-end
-
-end A004181.P2133284667885437610
 
 /-! ## A004181.P8729371358381984112
 

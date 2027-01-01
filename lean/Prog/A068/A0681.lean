@@ -30,7 +30,7 @@ import Seq.B000.C032
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
-import Seq.B000.C045
+import Seq.B000.C046
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
@@ -76,7 +76,6 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
-import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -6458,21 +6457,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A068192.P12961852314945933949
-
-/-! ## A068192.P3874341615577444135
-
-`A238853(A068193(n+1)%A195941(2*n+3))`
--/
-
-namespace A068192.P3874341615577444135
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A238853 (Int.tmod (A068193 (n + 1)) (A195941 (2 * n + 3))).toNat
-
-end
-
-end A068192.P3874341615577444135
 
 /-!
 # A068193: The prime indices of sequence A068192. (That sequence is conjectured to contain only primes.).

@@ -5834,32 +5834,6 @@ def P11458707313362571140.Spec : Prop :=
 
 end A286746
 
-/-! ## A286746.P11064148005397205728
-
-`Δ[floor(n*1/(3-ϕ))]%2`
--/
-
-namespace A286746.P11064148005397205728
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℝ) * (1 / (3 - Real.goldenRatio))⌋
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f1 (n + 1) - f1 n) 2
-
-end
-
-end A286746.P11064148005397205728
-
-namespace A286746
-
-/-- `Δ[floor(n*1/(3-ϕ))]%2` -/
-def P11064148005397205728.Spec : Prop :=
-  ∀ n, P11064148005397205728.a n = A286746 (n + 1)
-
-end A286746
-
 /-! ## A286746.P2290873311424509656
 
 `val(1+Δ[floor(n/(3-ϕ))], 2)`
@@ -5910,35 +5884,6 @@ namespace A286746
 /-- `and(1, char[floor((n+1)*(3-ϕ))])` -/
 def P11729339987139416229.Spec : Prop :=
   ∀ n, (P11729339987139416229.a n : ℤ) = A286746 (n + 1)
-
-end A286746
-
-/-! ## A286746.P8371675163568485425
-
-`Δ[floor(n/(3-ϕ))%∑[n+1]²]`
--/
-
-namespace A286746.P8371675163568485425
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊(n : ℝ) / (3 - Real.goldenRatio)⌋ (((∑ j ∈ Finset.range (n + 1), f2 j) ^ 2 : ℕ) : ℤ)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A286746.P8371675163568485425
-
-namespace A286746
-
-/-- `Δ[floor(n/(3-ϕ))%∑[n+1]²]` -/
-def P8371675163568485425.Spec : Prop :=
-  ∀ n, P8371675163568485425.a n = A286746 (n + 1)
 
 end A286746
 

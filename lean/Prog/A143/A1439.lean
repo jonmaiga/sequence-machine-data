@@ -117,7 +117,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.bitwise_constants_window_references
@@ -9598,21 +9597,6 @@ end
 
 end A143964.P13810251298738896104
 
-/-! ## A143964.P3315861477210757518
-
-`11*A007089(n)%A132606(n+1)`
--/
-
-namespace A143964.P3315861477210757518
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  11 * Int.tmod (A007089 n) (A132606 (n + 1))
-
-end
-
-end A143964.P3315861477210757518
-
 /-! ## A143964.P18194413931620399159
 
 `A008593(C(A007089(n), 1-∑{digits}[n, #]+n))`
@@ -9630,21 +9614,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A143964.P18194413931620399159
-
-/-! ## A143964.P12991294828195716645
-
-`11*A159952(n+1)%A169954(3*n+1)`
--/
-
-namespace A143964.P12991294828195716645
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  11 * Int.tmod (A159952 (n + 1)) (A169954 (3 * n + 1))
-
-end
-
-end A143964.P12991294828195716645
 
 /-!
 # A143965: Factorial eigentriangle: A119502 * (A051295 *0^(n-k)); 0 <= k <= n.

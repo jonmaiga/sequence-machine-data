@@ -4113,24 +4113,6 @@ end
 
 end A201020.P18236489215977195012
 
-/-! ## A201020.P13640214751583655104
-
-`record[A288469(A034053(n+1)%A201019(n+1))]`
--/
-
-namespace A201020.P13640214751583655104
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A288469 (Int.tmod (A034053 (n + 1)) (A201019 (n + 1))).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A201020.P13640214751583655104
-
 /-!
 # A201021: Composite numbers whose multiplicative digital root is 7.
 

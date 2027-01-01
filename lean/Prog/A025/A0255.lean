@@ -95,6 +95,7 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
+import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
@@ -6638,32 +6639,6 @@ namespace A025547
 /-- `∏[A014963(2*n+1)^A001221(2*n+1)]` -/
 def P8751937745144842204.Spec : Prop :=
   ∀ n, P8751937745144842204.a n = (A025547 (n + 1) : ℚ)
-
-end A025547
-
-/-! ## A025547.P14669369564821671777
-
-`∏[A014963(2*n+1)%A000040(2*n+1)]`
--/
-
-namespace A025547.P14669369564821671777
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A014963 (2 * n + 1)) (A000040 (2 * n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∏ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A025547.P14669369564821671777
-
-namespace A025547
-
-/-- `∏[A014963(2*n+1)%A000040(2*n+1)]` -/
-def P14669369564821671777.Spec : Prop :=
-  ∀ n, P14669369564821671777.a n = A025547 (n + 1)
 
 end A025547
 
@@ -16143,21 +16118,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A025591.P1259595498787404922
-
-/-! ## A025591.P16098012677047806394
-
-`gcd(A063865(n)%A000980(n), A063866(n))`
--/
-
-namespace A025591.P16098012677047806394
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (Int.tmod (A063865 n) (A000980 n)) (A063866 n)
-
-end
-
-end A025591.P16098012677047806394
 
 /-! ## A025591.P1930824409761165295
 

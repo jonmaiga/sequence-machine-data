@@ -86,7 +86,6 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -4530,36 +4529,6 @@ end A279950.P1586972742172109311
 The programs for A279951, there is no canonical definition to state claims against.
 -/
 
-/-! ## A279951.P12008015404445668334
-
-`A045718(A054898(n)%A300660(3*n+1))`
--/
-
-namespace A279951.P12008015404445668334
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A045718 (Int.tmod (A054898 n) (A300660 (3 * n + 1))).toNat
-
-end
-
-end A279951.P12008015404445668334
-
-/-! ## A279951.P5686471104904623311
-
-`A045718(A054898(n)%A276053(n))`
--/
-
-namespace A279951.P5686471104904623311
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A045718 (Int.tmod (A054898 n) (A276053 n)).toNat
-
-end
-
-end A279951.P5686471104904623311
-
 /-! ## A279951.P16965357113718156869
 
 `A279758(A051754(2+n)-1)`
@@ -4589,21 +4558,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A279951.P8961612462035234220
-
-/-! ## A279951.P11231182723371968883
-
-`A001972(floor(n/9)%A175858(n+1))`
--/
-
-namespace A279951.P11231182723371968883
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001972 (Int.tmod ⌊(n : ℚ) / 9⌋ (A175858 (n + 1))).toNat
-
-end
-
-end A279951.P11231182723371968883
 
 /-!
 # A279952: Number of primes with prime subscripts dividing n.
@@ -5284,21 +5238,6 @@ end A279955.P16186985376589416296
 
 The programs for A279956, there is no canonical definition to state claims against.
 -/
-
-/-! ## A279956.P14078141237280834473
-
-`A000040(A206718(n+1)%A139247(2*n+1))`
--/
-
-namespace A279956.P14078141237280834473
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000040 (Int.tmod (A206718 (n + 1)) (A139247 (2 * n + 1))).toNat
-
-end
-
-end A279956.P14078141237280834473
 
 /-! ## A279956.P316355142709145717
 

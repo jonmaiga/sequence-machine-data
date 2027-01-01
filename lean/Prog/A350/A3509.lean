@@ -96,7 +96,6 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
-import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -107,7 +106,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -402,57 +400,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A350909.P10388738073212367102
-
-/-!
-# A350910: Triangle read by rows: T(n,k) is the number of k-regular digraphs on n unlabeled nodes, k = 0..n-1.
-
-The programs for A350910, there is no canonical definition to state claims against.
--/
-
-/-! ## A350910.P2871839198306310118
-
-`A008284(A238688(n)%A051783(2*n+5))`
--/
-
-namespace A350910.P2871839198306310118
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008284 (Int.tmod (A238688 n) (A051783 (2 * n + 5))).toNat
-
-end
-
-end A350910.P2871839198306310118
-
-/-! ## A350910.P10785741284721720905
-
-`A362610(A034254(n+1)%A234803(3*(n+1)))`
--/
-
-namespace A350910.P10785741284721720905
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A362610 (Int.tmod (A034254 (n + 1)) (A234803 (3 * (n + 1)))).toNat
-
-end
-
-end A350910.P10785741284721720905
-
-/-! ## A350910.P12752113451547762807
-
-`A362610(A034254(n+1)%A179386(n+1))`
--/
-
-namespace A350910.P12752113451547762807
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A362610 (Int.tmod (A034254 (n + 1)) (A179386 (n + 1))).toNat
-
-end
-
-end A350910.P12752113451547762807
 
 /-!
 # A350913: Number of oriented graphs on n unlabeled nodes whose underlying graph is regular.

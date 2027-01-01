@@ -60,7 +60,6 @@ import Seq.B002.C005
 import Seq.B002.C006
 import Seq.B002.C007
 import Seq.B003.C000
-import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C004
 import Seq.B003.C005
@@ -88,10 +87,8 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
-import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
-import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C020
@@ -2478,27 +2475,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A224443.P3777727303327133906
-
-/-!
-# A224444: Multiplicities for representations of nonnegative numbers as primitive sums of three squares of integers (square 0 allowed).
-
-The programs for A224444, there is no canonical definition to state claims against.
--/
-
-/-! ## A224444.P9320592734583941371
-
-`ceil(A295848(n)%A134382(n+1)/6)`
--/
-
-namespace A224444.P9320592734583941371
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈(Int.tmod (A295848 n) (A134382 (n + 1)) : ℚ) / 6⌉
-
-end
-
-end A224444.P9320592734583941371
 
 /-!
 # A224446: Denominators of certain rationals approximating sqrt(3).

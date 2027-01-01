@@ -34,7 +34,6 @@ import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C041
-import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C046
 import Seq.B000.C048
@@ -6212,6 +6211,27 @@ end A053460
 The programs for A053461, there is no canonical definition to state claims against.
 -/
 
+/-! ## A053461.P17909267492015601773
+
+`∑[Δ[A141126(n)]]`
+-/
+
+namespace A053461.P17909267492015601773
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A141126 n
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f2 (n + 1) - f2 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A053461.P17909267492015601773
+
 /-! ## A053461.P5484363410939810174
 
 `A141126(1+n)-1`
@@ -6226,69 +6246,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A053461.P5484363410939810174
-
-/-! ## A053461.P1310874457240699440
-
-`Δ[∑[A141126(n)]-n]`
--/
-
-namespace A053461.P1310874457240699440
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A141126 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j - (n : ℤ)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A053461.P1310874457240699440
-
-/-! ## A053461.P17542996405729831442
-
-`∑[Δ[A141126(n)]*A057427(n)]`
--/
-
-namespace A053461.P17542996405729831442
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A141126 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (f2 (n + 1) - f2 n) * A057427 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A053461.P17542996405729831442
-
-/-! ## A053461.P702774001625873357
-
-`∑[Δ[A141126(n)]%A001504(n)]`
--/
-
-namespace A053461.P702774001625873357
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A141126 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) (A001504 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A053461.P702774001625873357
 
 /-! ## A053461.P10934208969899410952
 

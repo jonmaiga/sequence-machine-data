@@ -1000,24 +1000,6 @@ end
 
 end A299221.P18159663060902823571
 
-/-! ## A299221.P16163353972212384158
-
-`A300035(n+1)%∑{d}[A357640(n)+1, #]`
--/
-
-namespace A299221.P16163353972212384158
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A357640 n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A300035 (n + 1)) ((∑ d ∈ Nat.divisors (f1 n).natAbs, d : ℕ) : ℤ)
-
-end
-
-end A299221.P16163353972212384158
-
 /-! ## A299221.P6737713866456956492
 
 `A004151(A300035(n+1))`
@@ -1308,21 +1290,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A299228.P2525999754220161827
-
-/-! ## A299228.P14061151984575557762
-
-`A300040(n+1)%A007825(n)`
--/
-
-namespace A299228.P14061151984575557762
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A300040 (n + 1)) (A007825 n)
-
-end
-
-end A299228.P14061151984575557762
 
 /-! ## A299228.P16852550333068866626
 
@@ -6168,29 +6135,6 @@ theorem P17055524107159928736.correct : P17055524107159928736.Spec := by
 
 end A299262
 
-/-! ## A299262.P10504889088636569202
-
-`A299256(n%A299256(n))+a(n-1)` with `a(0)=1`
--/
-
-namespace A299262.P10504889088636569202
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A299256 (Int.tmod (n : ℤ) (A299256 n)).toNat + a (n - 1)
-
-end
-
-end A299262.P10504889088636569202
-
-namespace A299262
-
-/-- `A299256(n%A299256(n))+a(n-1)` -/
-def P10504889088636569202.Spec : Prop :=
-  ∀ n, P10504889088636569202.a n = A299262 n
-
-end A299262
-
 /-! ## A299262.P5720989328937693135
 
 `∑[A009946(n)-A107279(A002322(n+1))]`
@@ -6574,29 +6518,6 @@ namespace A299264
 /-- `∑[2*A265078(n)]-A265078(n)` -/
 def P7028865917695350908.Spec : Prop :=
   ∀ n, P7028865917695350908.a n = A299264 n
-
-end A299264
-
-/-! ## A299264.P11937519921180952393
-
-`a(n-1)+A299258(n)%A090076(n+1)` with `a(0)=1`
--/
-
-namespace A299264.P11937519921180952393
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A299258 n) (A090076 (n + 1))
-
-end
-
-end A299264.P11937519921180952393
-
-namespace A299264
-
-/-- `a(n-1)+A299258(n)%A090076(n+1)` -/
-def P11937519921180952393.Spec : Prop :=
-  ∀ n, P11937519921180952393.a n = A299264 n
 
 end A299264
 
@@ -7355,29 +7276,6 @@ def P451652186028468004.Spec : Prop :=
 
 end A299269
 
-/-! ## A299269.P10322933318128201770
-
-`a(n-1)+A299268(n)%A054138(n+4)` with `a(0)=1`
--/
-
-namespace A299269.P10322933318128201770
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A299268 n) (A054138 (n + 4))
-
-end
-
-end A299269.P10322933318128201770
-
-namespace A299269
-
-/-- `a(n-1)+A299268(n)%A054138(n+4)` -/
-def P10322933318128201770.Spec : Prop :=
-  ∀ n, P10322933318128201770.a n = A299269 n
-
-end A299269
-
 /-!
 # A299270: Number of Motzkin paths of length n with all ascents ending at even heights.
 
@@ -8022,21 +7920,6 @@ end
 
 end A299275.P11393748274665624652
 
-/-! ## A299275.P7960059036309368853
-
-`a(n-1)+A299274(n)%A135705(n+1)` with `a(0)=1`
--/
-
-namespace A299275.P7960059036309368853
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A299274 n) (A135705 (n + 1))
-
-end
-
-end A299275.P7960059036309368853
-
 /-!
 # A299276: Partial sums of A008137.
 
@@ -8191,52 +8074,6 @@ namespace A299276
 /-- `∑[∑[A113127(n)-A090223(n)]]` -/
 def P9506599806139400168.Spec : Prop :=
   ∀ n, P9506599806139400168.a n = A299276 n
-
-end A299276
-
-/-! ## A299276.P9431555148851407092
-
-`A008137(n%A005893(n))+a(n-1)` with `a(0)=1`
--/
-
-namespace A299276.P9431555148851407092
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A008137 (Int.tmod (n : ℤ) (A005893 n)).toNat + a (n - 1)
-
-end
-
-end A299276.P9431555148851407092
-
-namespace A299276
-
-/-- `A008137(n%A005893(n))+a(n-1)` -/
-def P9431555148851407092.Spec : Prop :=
-  ∀ n, P9431555148851407092.a n = A299276 n
-
-end A299276
-
-/-! ## A299276.P3971553685919106516
-
-`a(n-1)+A008137(n)%A005899(n)` with `a(0)=1`
--/
-
-namespace A299276.P3971553685919106516
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A008137 n) (A005899 n)
-
-end
-
-end A299276.P3971553685919106516
-
-namespace A299276
-
-/-- `a(n-1)+A008137(n)%A005899(n)` -/
-def P3971553685919106516.Spec : Prop :=
-  ∀ n, P3971553685919106516.a n = A299276 n
 
 end A299276
 
@@ -10939,21 +10776,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A299292.P9455178796754387373
-
-/-! ## A299292.P15855963449882431813
-
-`A299291(n)+a(n-1)%A248449(n)` with `a(0)=1`
--/
-
-namespace A299292.P15855963449882431813
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A299291 n + Int.tmod (a (n - 1)) (A248449 n)
-
-end
-
-end A299292.P15855963449882431813
 
 /-!
 # A299294: Number of order ideals of type e^(0)_n.

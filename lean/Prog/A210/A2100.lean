@@ -142,29 +142,6 @@ def P11187871643602674210.Spec : Prop :=
 
 end A210000
 
-/-! ## A210000.P12531681578104850237
-
-`lcm(2, A171503(n%(n+1)))`
--/
-
-namespace A210000.P12531681578104850237
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.lcm 2 (A171503 (n % (n + 1)))
-
-end
-
-end A210000.P12531681578104850237
-
-namespace A210000
-
-/-- `lcm(2, A171503(n%(n+1)))` -/
-def P12531681578104850237.Spec : Prop :=
-  ∀ n, (P12531681578104850237.a n : ℤ) = A210000 n
-
-end A210000
-
 /-! ## A210000.P5118297030721195654
 
 `lcm(floor(acot(n)²)-2, A326354(n))`
@@ -1415,42 +1392,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A210022.P3638135490564259782
-
-/-! ## A210022.P6279615386514978894
-
-`sqrt(Δ[A210023(n)]²%A001504(n))`
--/
-
-namespace A210022.P6279615386514978894
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A210023 n
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  Real.sqrt (Int.tmod ((f1 (n + 1) - f1 n) ^ 2) (A001504 n) : ℝ)
-
-end
-
-end A210022.P6279615386514978894
-
-/-! ## A210022.P12564024239731093135
-
-`dr(Δ[A210023(n)]%A000040(n+2))`
--/
-
-namespace A210022.P12564024239731093135
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A210023 n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.digitalRoot (Int.tmod (f1 (n + 1) - f1 n) (A000040 (n + 2)))
-
-end
-
-end A210022.P12564024239731093135
 
 /-! ## A210022.P9490082652995891050
 

@@ -88,6 +88,7 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
+import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
@@ -101,7 +102,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.bitwise_constants_window
@@ -1078,29 +1078,6 @@ def P15039567417357167160.Spec : Prop :=
 
 end A307613
 
-/-! ## A307613.P10209557873516645647
-
-`A360434(A345101(n)%A204559(n+1))`
--/
-
-namespace A307613.P10209557873516645647
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A360434 (Int.tmod (A345101 n) (A204559 (n + 1))).toNat
-
-end
-
-end A307613.P10209557873516645647
-
-namespace A307613
-
-/-- `A360434(A345101(n)%A204559(n+1))` -/
-def P10209557873516645647.Spec : Prop :=
-  ∀ n, P10209557873516645647.a n = A307613 n
-
-end A307613
-
 /-!
 # A307614: Number of partitions of the n-th triangular number into consecutive positive triangular numbers.
 
@@ -1448,27 +1425,6 @@ theorem P3439431349271654954.correct : P3439431349271654954.Spec := by
   sequence_tactic Tactics.unfold_references [A307618] [A307618.P3439431349271654954.a, A307618.P1864052292421445551.a] [A000984, A000984.P7946844122574426130.a, A002897, A002897.P4258650905158753039.a] {features := ["choose"]}
 
 end A307618
-
-/-!
-# A307620: Integers x such that [f(0), f(f(0)), ..., f(...f(0)...)] is a permutation of [0, 1, ..., k-1], where k is the number of digits in x and f(a) denotes the 0-based index of the first occurrence of the substring a in x.
-
-The programs for A307620, there is no canonical definition to state claims against.
--/
-
-/-! ## A307620.P5422465923758835996
-
-`A226767(A217647(n+1)%A226747(n))`
--/
-
-namespace A307620.P5422465923758835996
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A226767 (Int.tmod (A217647 (n + 1)) (A226747 n)).toNat
-
-end
-
-end A307620.P5422465923758835996
 
 /-!
 # A307621: Number of cycles in the n-dipyramidal graph.
@@ -3440,21 +3396,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A307636.P18263139328814346178
-
-/-! ## A307636.P5699716158901788123
-
-`A383749(A088185(n+1)%A088275(2*(n+1)))`
--/
-
-namespace A307636.P5699716158901788123
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A383749 (Int.tmod (A088185 (n + 1)) (A088275 (2 * (n + 1)))).toNat
-
-end
-
-end A307636.P5699716158901788123
 
 /-!
 # A307637: Sum of the second largest parts of the partitions of n into 7 primes.

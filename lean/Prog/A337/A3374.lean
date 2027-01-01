@@ -3979,21 +3979,6 @@ end
 
 end A337472.P13904445502375595703
 
-/-! ## A337472.P11690703239725006155
-
-`A385006(A337470(n)%A014210(n))`
--/
-
-namespace A337472.P11690703239725006155
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A385006 (Int.tmod (A337470 n) (A014210 n)).toNat
-
-end
-
-end A337472.P11690703239725006155
-
 /-!
 # A337473: Square array read by falling antidiagonals, where A(n,k) = floor(A337472(n, k)/A337470(n, k)); Abundancy index of A337470(n, k) floored down.
 

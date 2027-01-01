@@ -95,7 +95,6 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
-import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -7283,24 +7282,6 @@ end A089574
 
 The programs for A089575, there is no canonical definition to state claims against.
 -/
-
-/-! ## A089575.P14777538445208739683
-
-`∑[A010059(A029318(n)%A059614(n+1))]`
--/
-
-namespace A089575.P14777538445208739683
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A010059 (Int.tmod (A029318 n) (A059614 (n + 1))).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A089575.P14777538445208739683
 
 /-! ## A089575.P8978875153054339810
 

@@ -1361,6 +1361,35 @@ def P13059033353602230593.Spec : Prop :=
 
 end A020904
 
+/-! ## A020904.P14880028483604931852
+
+`eq[1, (2-a(col(n)+1))²]` with `a(0)=2, a(1)=-1, a(2)=1`
+-/
+
+namespace A020904.P14880028483604931852
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  1
+
+def f2 : ℕ → ℤ := SequenceMachineLib.rec [2, -1, 1] fun n f2 =>
+  (2 - f2 (SequenceMachineLib.triCol n + 1)) ^ 2
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n
+
+end
+
+end A020904.P14880028483604931852
+
+namespace A020904
+
+/-- `eq[1, (2-a(col(n)+1))²]` -/
+def P14880028483604931852.Spec : Prop :=
+  ∀ n, (P14880028483604931852.a n : ℤ) = A020904 (n + 1)
+
+end A020904
+
 /-! ## A020904.P7359499436731449330
 
 `eq[0, 2*a(col(n)+1)]` with `a(0)=1, a(1)=1, a(2)=0, a(3)=-1, a(4)=0`
@@ -1387,35 +1416,6 @@ namespace A020904
 /-- `eq[0, 2*a(col(n)+1)]` -/
 def P7359499436731449330.Spec : Prop :=
   ∀ n, (P7359499436731449330.a n : ℤ) = A020904 (n + 1)
-
-end A020904
-
-/-! ## A020904.P10307493443022646052
-
-`eq[1, ((2-a(col(n)+1))%3)²]` with `a(0)=2, a(1)=-1, a(2)=1`
--/
-
-namespace A020904.P10307493443022646052
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1
-
-def f2 : ℕ → ℤ := SequenceMachineLib.rec [2, -1, 1] fun n f2 =>
-  Int.tmod (2 - f2 (SequenceMachineLib.triCol n + 1)) 3 ^ 2
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n
-
-end
-
-end A020904.P10307493443022646052
-
-namespace A020904
-
-/-- `eq[1, ((2-a(col(n)+1))%3)²]` -/
-def P10307493443022646052.Spec : Prop :=
-  ∀ n, (P10307493443022646052.a n : ℤ) = A020904 (n + 1)
 
 end A020904
 
@@ -10629,7 +10629,7 @@ end A020961.P6105599185013334715
 /-!
 # A020962: a(n) = Sum_{k >= 1} floor((1+sqrt(2))^(n-k)).
 
-The programs for A020962, the canonical program `A020962.P14053905570023298632` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A020962 has offset 1).
+The programs for A020962, the canonical program `A020962.P14053905570023298632` is in `Seq.B000.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A020962 has offset 1).
 
 The definition of A020962 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 261 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -10668,7 +10668,7 @@ end A020962
 
 `∑[a(n-2)+2*(a(n-1)+n%2)]` with `a(0)=1, a(1)=2`
 
-The canonical program, it is in `Seq.B000.C004`.
+The canonical program, it is in `Seq.B000.C005`.
 -/
 
 namespace A020962
@@ -11916,6 +11916,33 @@ theorem P17528604607929692985.correct : P17528604607929692985.Spec := by
 
 end A020967
 
+/-! ## A020967.P16203821751733697758
+
+`n+1+A020966(n+1)+n`
+-/
+
+namespace A020967.P16203821751733697758
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (n + 1 : ℤ) + (A020966 (n + 1) + (n : ℤ))
+
+end
+
+end A020967.P16203821751733697758
+
+namespace A020967
+
+/-- `n+1+A020966(n+1)+n` -/
+def P16203821751733697758.Spec : Prop :=
+  ∀ n, P16203821751733697758.a n = A020967 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P16203821751733697758.correct : P16203821751733697758.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A020967] [A020967.P16203821751733697758.a, A020967.P16043501372584787749.a] [A020965, A020965.P8785795445900425784.a, A020966, A020966.P2146780201554231546.f1, A020966.P2146780201554231546.a, A184922, A184922.P3022455773076834712.a, A005187, A005187.P3874015513960485494.a, A049472, A049472.P13396613520496134978.a]
+
+end A020967
+
 /-! ## A020967.P16043501372584787749
 
 `A184922(1+n)+A020965(n+1)`
@@ -11955,29 +11982,6 @@ namespace A020967
 /-- `A317439(n+1)+A020966(n+1)` -/
 def P6830136771365864905.Spec : Prop :=
   ∀ n, P6830136771365864905.a n = A020967 (n + 1)
-
-end A020967
-
-/-! ## A020967.P12693333214941846395
-
-`n+1+A020966(n+1)+n%A000203(n+1)`
--/
-
-namespace A020967.P12693333214941846395
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n + 1 : ℤ) + (A020966 (n + 1) + Int.tmod (n : ℤ) (A000203 (n + 1)))
-
-end
-
-end A020967.P12693333214941846395
-
-namespace A020967
-
-/-- `n+1+A020966(n+1)+n%A000203(n+1)` -/
-def P12693333214941846395.Spec : Prop :=
-  ∀ n, P12693333214941846395.a n = A020967 (n + 1)
 
 end A020967
 
@@ -16230,26 +16234,26 @@ def P790616216314738560.Spec : Prop :=
 
 end A020987
 
-/-! ## A020987.P14717050845699137970
+/-! ## A020987.P13489316573926755081
 
-`and(1, a(floor(n/2))+n-floor(n/(n%2+1))-n%2)` with `a(0)=0`
+`and(1, a(floor(n/2))+n-floor(n/(n%2+1))-n)` with `a(0)=0`
 -/
 
-namespace A020987.P14717050845699137970
+namespace A020987.P13489316573926755081
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
-  Int.land 1 (a ⌊(n : ℚ) / 2⌋.toNat + (n : ℤ) - ⌊(n : ℚ) / ((n % 2 + 1 : ℕ) : ℚ)⌋ - ((n % 2 : ℕ) : ℤ))
+  Int.land 1 (a ⌊(n : ℚ) / 2⌋.toNat + (n : ℤ) - ⌊(n : ℚ) / ((n % 2 + 1 : ℕ) : ℚ)⌋ - (n : ℤ))
 
 end
 
-end A020987.P14717050845699137970
+end A020987.P13489316573926755081
 
 namespace A020987
 
-/-- `and(1, a(floor(n/2))+n-floor(n/(n%2+1))-n%2)` -/
-def P14717050845699137970.Spec : Prop :=
-  ∀ n, P14717050845699137970.a n = A020987 n
+/-- `and(1, a(floor(n/2))+n-floor(n/(n%2+1))-n)` -/
+def P13489316573926755081.Spec : Prop :=
+  ∀ n, P13489316573926755081.a n = A020987 n
 
 end A020987
 

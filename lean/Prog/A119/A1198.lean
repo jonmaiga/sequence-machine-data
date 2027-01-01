@@ -70,7 +70,6 @@ import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B006.C001
-import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
@@ -297,21 +296,6 @@ end A119800
 
 The programs for A119805, there is no canonical definition to state claims against.
 -/
-
-/-! ## A119805.P12596910307898859834
-
-`A005206(A113504(2*n)%A119746(2*(n+2)))`
--/
-
-namespace A119805.P12596910307898859834
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005206 (Int.tmod (A113504 (2 * n)) (A119746 (2 * (n + 2)))).toNat
-
-end
-
-end A119805.P12596910307898859834
 
 /-! ## A119805.P6602781086934996950
 
@@ -2388,21 +2372,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A119842.P15305328836676246303
-
-/-! ## A119842.P16979850792792807468
-
-`A339016(A281116(n+1)%A028872(n²+2))`
--/
-
-namespace A119842.P16979850792792807468
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A339016 (Int.tmod (A281116 (n + 1)) (A028872 (n ^ 2 + 2))).toNat
-
-end
-
-end A119842.P16979850792792807468
 
 /-! ## A119842.P8299855768980511819
 
@@ -4513,21 +4482,6 @@ end
 
 end A119867.P17544529005937407843
 
-/-! ## A119867.P3801221364785929491
-
-`A289207(A225253(n+1)%A158658(n+1))`
--/
-
-namespace A119867.P3801221364785929491
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A289207 (Int.tmod (A225253 (n + 1)) (A158658 (n + 1))).toNat
-
-end
-
-end A119867.P3801221364785929491
-
 /-! ## A119867.P16783571254179567544
 
 `A004274(A225253(n+1)+1)%(A225253(n+1)+1)`
@@ -5220,24 +5174,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A119874.P1900749418399775891
-
-/-! ## A119874.P10562873646247603902
-
-`∑[A005875(2*n+1)%A017485(n)]`
--/
-
-namespace A119874.P10562873646247603902
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A005875 (2 * n + 1)) (A017485 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A119874.P10562873646247603902
 
 /-! ## A119874.P12177003608190109312
 

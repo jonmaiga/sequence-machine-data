@@ -32,7 +32,6 @@ import Seq.B000.C036
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
-import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C045
 import Seq.B000.C051
@@ -3413,21 +3412,6 @@ end A135641.P15486812199148163284
 The programs for A135642, there is no canonical definition to state claims against.
 -/
 
-/-! ## A135642.P16087317162391616971
-
-`A166323(n+1)%A278131(n)`
--/
-
-namespace A135642.P16087317162391616971
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A166323 (n + 1)) (A278131 n)
-
-end
-
-end A135642.P16087317162391616971
-
 /-! ## A135642.P7329895153107426932
 
 `record[A166323(A134478(n))]`
@@ -3445,36 +3429,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A135642.P7329895153107426932
-
-/-! ## A135642.P15452556650540872669
-
-`A166323(n+1)%A006960(n)`
--/
-
-namespace A135642.P15452556650540872669
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A166323 (n + 1)) (A006960 n)
-
-end
-
-end A135642.P15452556650540872669
-
-/-! ## A135642.P1584042249943967242
-
-`A166323(n+1)%A003539(n)`
--/
-
-namespace A135642.P1584042249943967242
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A166323 (n + 1)) (A003539 n)
-
-end
-
-end A135642.P1584042249943967242
 
 /-! ## A135642.P5549126482458352669
 
@@ -3601,36 +3555,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A135643.P6121971759955041833
-
-/-! ## A135643.P15830186690614880385
-
-`A034840(n)%A097400(n)`
--/
-
-namespace A135643.P15830186690614880385
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A034840 n) (A097400 n)
-
-end
-
-end A135643.P15830186690614880385
-
-/-! ## A135643.P12959296176541059875
-
-`A034840(n)%A063058(n)`
--/
-
-namespace A135643.P12959296176541059875
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A034840 n) (A063058 n)
-
-end
-
-end A135643.P12959296176541059875
 
 /-!
 # A135646: a(m, n) is the number of coprime pairs (i, j) with 1 <= i <= m, 1 <= j <= n; table of a(m, n) read by antidiagonals.

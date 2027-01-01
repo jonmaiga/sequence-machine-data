@@ -2236,21 +2236,6 @@ end
 
 end A334040.P387506400753893128
 
-/-! ## A334040.P3230394947077810172
-
-`A240923(A335522(n+5)%A335527(3*(n+1)))`
--/
-
-namespace A334040.P3230394947077810172
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A240923 (Int.tmod (A335522 (n + 5)) (A335527 (3 * (n + 1)))).toNat
-
-end
-
-end A334040.P3230394947077810172
-
 /-!
 # A334041: (a(n-2) XOR a(n-1)) OR (highest bit of a(n-2))*2 OR 1; a(0)=2, a(1)=3.
 
@@ -7133,32 +7118,6 @@ namespace A334091
 /-- `Δ[A329697(A008574(n))-n]+1` -/
 def P1713202612070118298.Spec : Prop :=
   ∀ n, P1713202612070118298.a n = A334091 (n + 1)
-
-end A334091
-
-/-! ## A334091.P11821129086258529349
-
-`Δ[A329697(A008574(n))%A008778(n)]`
--/
-
-namespace A334091.P11821129086258529349
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A329697 (A008574 n).toNat) (A008778 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A334091.P11821129086258529349
-
-namespace A334091
-
-/-- `Δ[A329697(A008574(n))%A008778(n)]` -/
-def P11821129086258529349.Spec : Prop :=
-  ∀ n, P11821129086258529349.a n = A334091 (n + 1)
 
 end A334091
 

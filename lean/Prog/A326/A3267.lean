@@ -7417,29 +7417,6 @@ def P12840226101359372740.Spec : Prop :=
 
 end A326746
 
-/-! ## A326746.P12098019372529933426
-
-`A080463(n)%A080463((n+1)%A307129(n+2))`
--/
-
-namespace A326746.P12098019372529933426
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A080463 n) (A080463 (Int.tmod (n + 1 : ℤ) (A307129 (n + 2))).toNat)
-
-end
-
-end A326746.P12098019372529933426
-
-namespace A326746
-
-/-- `A080463(n)%A080463((n+1)%A307129(n+2))` -/
-def P12098019372529933426.Spec : Prop :=
-  ∀ n, P12098019372529933426.a n = A326746 n
-
-end A326746
-
 /-!
 # A326749: BII-numbers of connected set-systems.
 
@@ -8890,21 +8867,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A326775.P2379653845782428581
-
-/-! ## A326775.P3106141235459974299
-
-`A001221(A326935(n+1)%A183802(n+1))`
--/
-
-namespace A326775.P3106141235459974299
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001221 (Int.tmod (A326935 (n + 1)) (A183802 (n + 1))).toNat
-
-end
-
-end A326775.P3106141235459974299
 
 /-! ## A326775.P4716346479844268688
 

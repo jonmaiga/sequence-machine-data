@@ -7,7 +7,6 @@ import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C007
-import Seq.B000.C008
 import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
@@ -3029,29 +3028,6 @@ theorem P14186349954241712940.correct : P14186349954241712940.Spec := by
 
 end A376722
 
-/-! ## A376722.P5721845950300747321
-
-`A017827(n)^(2%A090572(n))`
--/
-
-namespace A376722.P5721845950300747321
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A017827 n : ℚ) ^ (Int.tmod 2 (A090572 n) : ℤ)
-
-end
-
-end A376722.P5721845950300747321
-
-namespace A376722
-
-/-- `A017827(n)^(2%A090572(n))` -/
-def P5721845950300747321.Spec : Prop :=
-  ∀ n, P5721845950300747321.a n = (A376722 n : ℚ)
-
-end A376722
-
 /-! ## A376722.P11645449445660775993
 
 `A017827(n)^A020639(A001405(n))`
@@ -4401,21 +4377,6 @@ end A376737.P16928718507769525159
 
 The programs for A376738, there is no canonical definition to state claims against.
 -/
-
-/-! ## A376738.P1958230391404719986
-
-`A078840(A038722(n+1)%A104023(n+1))`
--/
-
-namespace A376738.P1958230391404719986
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A078840 (Int.tmod (A038722 (n + 1)) (A104023 (n + 1))).toNat
-
-end
-
-end A376738.P1958230391404719986
 
 /-! ## A376738.P15015824593910377887
 
@@ -8490,21 +8451,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A376789.P16642786806080592899
-
-/-! ## A376789.P18216975865038264284
-
-`A183558(A003988(n+1)%A109420(3*n+4))`
--/
-
-namespace A376789.P18216975865038264284
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A183558 (Int.tmod (A003988 (n + 1)) (A109420 (3 * n + 4))).toNat
-
-end
-
-end A376789.P18216975865038264284
 
 /-! ## A376789.P10147275120371263214
 

@@ -8306,21 +8306,6 @@ end A072185.P13488942857987538217
 The programs for A072186, there is no canonical definition to state claims against.
 -/
 
-/-! ## A072186.P5873339168259054785
-
-`A001068(A072182(n+1)%A327624(n+1))`
--/
-
-namespace A072186.P5873339168259054785
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001068 (Int.tmod (A072182 (n + 1)) (A327624 (n + 1))).toNat
-
-end
-
-end A072186.P5873339168259054785
-
 /-! ## A072186.P11287207617757366766
 
 `record[lcm(10, A132016(n+1))/2]`

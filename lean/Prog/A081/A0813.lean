@@ -4536,6 +4536,35 @@ def P2274584155050305893.Spec : Prop :=
 
 end A081325
 
+/-! ## A081325.P12915095906577034421
+
+`(7*(∑{d}[∑[2*n+1], #]+2))%4`
+-/
+
+namespace A081325.P12915095906577034421
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  2 * n + 1
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f2 j
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  7 * (∑ d ∈ Nat.divisors (f1 n), d + 2) % 4
+
+end
+
+end A081325.P12915095906577034421
+
+namespace A081325
+
+/-- `(7*(∑{d}[∑[2*n+1], #]+2))%4` -/
+def P12915095906577034421.Spec : Prop :=
+  ∀ n, (P12915095906577034421.a n : ℤ) = A081325 (n + 1)
+
+end A081325
+
 /-! ## A081325.P6188474654481237915
 
 `3-and(2, ∑{d}[n*(n+2)+1, #]+2)`
@@ -4559,35 +4588,6 @@ namespace A081325
 /-- `3-and(2, ∑{d}[n*(n+2)+1, #]+2)` -/
 def P6188474654481237915.Spec : Prop :=
   ∀ n, P6188474654481237915.a n = A081325 (n + 1)
-
-end A081325
-
-/-! ## A081325.P13958452047996320585
-
-`(7*(∑{d}[∑[2*n+1], #]+2)%4)%4`
--/
-
-namespace A081325.P13958452047996320585
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 * n + 1
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  7 * ((∑ d ∈ Nat.divisors (f1 n), d + 2) % 4) % 4
-
-end
-
-end A081325.P13958452047996320585
-
-namespace A081325
-
-/-- `(7*(∑{d}[∑[2*n+1], #]+2)%4)%4` -/
-def P13958452047996320585.Spec : Prop :=
-  ∀ n, (P13958452047996320585.a n : ℤ) = A081325 (n + 1)
 
 end A081325
 
@@ -18619,21 +18619,6 @@ end A081376.P13632055410038117824
 
 The programs for A081377, there is no canonical definition to state claims against.
 -/
-
-/-! ## A081377.P13895863692760996875
-
-`A076533(A076564(n+1)%A014886(n+1))`
--/
-
-namespace A081377.P13895863692760996875
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A076533 (Int.tmod (A076564 (n + 1)) (A014886 (n + 1))).toNat
-
-end
-
-end A081377.P13895863692760996875
 
 /-! ## A081377.P12777441050932100996
 

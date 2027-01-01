@@ -100,7 +100,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.offset_window_closers
 import Tactics.unfold_references
@@ -3114,21 +3113,6 @@ end A137638.P9830292313259745130
 
 The programs for A137639, there is no canonical definition to state claims against.
 -/
-
-/-! ## A137639.P16258411829157916215
-
-`A168019(A286158(n+1)%A097970(n+1))`
--/
-
-namespace A137639.P16258411829157916215
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A168019 (Int.tmod (A286158 (n + 1)) (A097970 (n + 1))).toNat
-
-end
-
-end A137639.P16258411829157916215
 
 /-! ## A137639.P1220409963272883900
 
@@ -7887,21 +7871,6 @@ end A137694.P8400248337393644935
 
 The programs for A137695, there is no canonical definition to state claims against.
 -/
-
-/-! ## A137695.P17084486705018161425
-
-`A005408(A091264(n)%A272842(2^n-1))`
--/
-
-namespace A137695.P17084486705018161425
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005408 (Int.tmod (A091264 n) (A272842 (2 ^ n - 1))).toNat
-
-end
-
-end A137695.P17084486705018161425
 
 /-! ## A137695.P1111689672008027468
 

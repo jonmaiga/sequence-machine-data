@@ -32,6 +32,7 @@ import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
+import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
@@ -88,7 +89,6 @@ import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C002
 import Seq.B007.C000
-import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B009.C000
 import Seq.Opaque.C000
@@ -109,6 +109,7 @@ import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
+import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
@@ -6980,21 +6981,6 @@ end
 
 end A117461.P13338302443200396582
 
-/-! ## A117461.P16118828336545565700
-
-`A344616(A117460(n+1)%A001764(2*(n+1)))`
--/
-
-namespace A117461.P16118828336545565700
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A344616 (Int.tmod (A117460 (n + 1)) (A001764 (2 * (n + 1)))).toNat
-
-end
-
-end A117461.P16118828336545565700
-
 /-!
 # A117462: The number of doubling steps of SOD(n) to exceed or equal n.
 
@@ -7603,21 +7589,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A117471.P5414375807162129156
-
-/-! ## A117471.P16769963736170649911
-
-`A117469(n+1)%(A117467(n+1)%A117480(n+1))`
--/
-
-namespace A117471.P16769963736170649911
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A117469 (n + 1)) (Int.tmod (A117467 (n + 1)) (A117480 (n + 1)))
-
-end
-
-end A117471.P16769963736170649911
 
 /-!
 # A117472: Values of c in a^2 + b^2 = c^2, where b - a = 17 and gcd(a,b,c)=1.

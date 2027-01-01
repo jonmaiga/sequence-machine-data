@@ -2915,21 +2915,6 @@ end
 
 end A101248.P2602274032414119954
 
-/-! ## A101248.P16310602028199861113
-
-`A007090(A285502(n+1)%A185128(3*n+1))`
--/
-
-namespace A101248.P16310602028199861113
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007090 (Int.tmod (A285502 (n + 1)) (A185128 (3 * n + 1))).toNat
-
-end
-
-end A101248.P16310602028199861113
-
 /-!
 # A101251: Primes that are a concatenation of 2, 3, 5 and a prime.
 
@@ -6154,21 +6139,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A101276.P9860825946021918439
-
-/-! ## A101276.P15848828384292415448
-
-`floor(sqrt(A187784(n)%A223763(n+1)))`
--/
-
-namespace A101276.P15848828384292415448
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.sqrt (Int.tmod (A187784 n) (A223763 (n + 1)))
-
-end
-
-end A101276.P15848828384292415448
 
 /-! ## A101276.P2775989507805149206
 

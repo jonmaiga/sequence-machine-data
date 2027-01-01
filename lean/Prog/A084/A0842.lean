@@ -3207,29 +3207,6 @@ theorem P13754907401032804124.correct : P13754907401032804124.Spec := by
 
 end A084221
 
-/-! ## A084221.P2983415887227768039
-
-`a(n-2)%a(n-1)/(1-3/4)` with `a(0)=1, a(1)=3`
--/
-
-namespace A084221.P2983415887227768039
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.rec [1, 3] fun n a =>
-  (Int.tmod (SequenceMachineLib.roundAway (a (n - 2))) (SequenceMachineLib.roundAway (a (n - 1))) : ℚ) / (1 - (3 : ℚ) / 4)
-
-end
-
-end A084221.P2983415887227768039
-
-namespace A084221
-
-/-- `a(n-2)%a(n-1)/(1-3/4)` -/
-def P2983415887227768039.Spec : Prop :=
-  ∀ n, P2983415887227768039.a n = (A084221 n : ℚ)
-
-end A084221
-
 /-! ## A084221.P14766243813645409282
 
 `floor(a(n-2)+a(n-2)+a(n-2)+floor(a(n-2)))` with `a(0)=1, a(1)=3`
@@ -10555,26 +10532,26 @@ end
 
 end A084270.P132552895765902655
 
-/-! ## A084270.P9206236429027760077
+/-! ## A084270.P16068814229504094883
 
-`∑[abs(Δ[A047864(n)])]`
+`∑[Δ[A047864(n)]]`
 -/
 
-namespace A084270.P9206236429027760077
+namespace A084270.P16068814229504094883
 noncomputable section
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A047864 n
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |f2 (n + 1) - f2 n|
+  f2 (n + 1) - f2 n
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   ∑ j ∈ Finset.range (n + 1), f1 j
 
 end
 
-end A084270.P9206236429027760077
+end A084270.P16068814229504094883
 
 /-! ## A084270.P15852821083032395604
 
@@ -10596,27 +10573,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A084270.P15852821083032395604
-
-/-! ## A084270.P5159862955208857781
-
-`∑[Δ[A047864(n)]%A000684(n+1)]`
--/
-
-namespace A084270.P5159862955208857781
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A047864 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) (A000684 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A084270.P5159862955208857781
 
 /-!
 # A084271: Number of labeled 3-chromatic (i.e., chromatic number = 3) graphs on n nodes.
@@ -10735,21 +10691,6 @@ end
 
 end A084272.P16323282683051128033
 
-/-! ## A084272.P695059818122359254
-
-`A084280(n+1)%(A084279(n+1)%A084280(n+4))`
--/
-
-namespace A084272.P695059818122359254
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A084280 (n + 1)) (Int.tmod (A084279 (n + 1)) (A084280 (n + 4)))
-
-end
-
-end A084272.P695059818122359254
-
 /-!
 # A084273: Number of labeled connected 3-chromatic (i.e., chromatic number = 3) graphs on n nodes.
 
@@ -10821,21 +10762,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A084274.P209834466824230225
-
-/-! ## A084274.P15906606253278392168
-
-`A084284(n+1)%(A084283(n+1)%A084273(n+5))`
--/
-
-namespace A084274.P15906606253278392168
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A084284 (n + 1)) (Int.tmod (A084283 (n + 1)) (A084273 (n + 5)))
-
-end
-
-end A084274.P15906606253278392168
 
 /-!
 # A084278: Squarefree numbers n which are the product of an even number of distinct primes such that Fibonacci(n) is also squarefree and the product of an even number of distinct primes.

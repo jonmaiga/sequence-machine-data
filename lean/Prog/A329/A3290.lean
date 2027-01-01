@@ -85,7 +85,6 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
-import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -96,7 +95,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -5294,29 +5292,6 @@ namespace A329047
 /-- `A324886(n+1)/A346091(n+1)*A342920(n+1)` -/
 def P7723699979719968415.Spec : Prop :=
   ∀ n, P7723699979719968415.a n = (A329047 (n + 1) : ℚ)
-
-end A329047
-
-/-! ## A329047.P6095623333692749821
-
-`lcm(A344592(n+1)%A324886(n+1), A342920(n+1))`
--/
-
-namespace A329047.P6095623333692749821
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.lcm (Int.tmod (A344592 (n + 1)) (A324886 (n + 1))) (A342920 (n + 1))
-
-end
-
-end A329047.P6095623333692749821
-
-namespace A329047
-
-/-- `lcm(A344592(n+1)%A324886(n+1), A342920(n+1))` -/
-def P6095623333692749821.Spec : Prop :=
-  ∀ n, (P6095623333692749821.a n : ℤ) = A329047 (n + 1)
 
 end A329047
 

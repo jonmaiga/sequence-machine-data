@@ -6139,29 +6139,6 @@ def P11212244628367481186.Spec : Prop :=
 
 end A168332
 
-/-! ## A168332.P1464416339868594723
-
-`abs(1-7*round((n+1)%(n+3)/2))`
--/
-
-namespace A168332.P1464416339868594723
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |1 - 7 * SequenceMachineLib.roundAway ((((n + 1) % (n + 3) : ℕ) : ℚ) / 2)|
-
-end
-
-end A168332.P1464416339868594723
-
-namespace A168332
-
-/-- `abs(1-7*round((n+1)%(n+3)/2))` -/
-def P1464416339868594723.Spec : Prop :=
-  ∀ n, P1464416339868594723.a n = A168332 (n + 1)
-
-end A168332
-
 /-! ## A168332.P9852163933239315310
 
 `A017053(floor(n/2))`
@@ -9226,24 +9203,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A168350.P3424971667994447202
-
-/-! ## A168350.P12359491535613907334
-
-`∑[A167707(-xor(n, -1))%87]`
--/
-
-namespace A168350.P12359491535613907334
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A167707 (-Int.xor (n : ℤ) (-1)).toNat) 87
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A168350.P12359491535613907334
 
 /-! ## A168350.P1169479671205442493
 

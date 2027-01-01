@@ -732,29 +732,6 @@ theorem P3220675957717204171.correct : P3220675957717204171.Spec := by
 
 end A164826
 
-/-! ## A164826.P7601060667083789455
-
-`(7*A041059(n))%(A041058(n)%A254465(n))`
--/
-
-namespace A164826.P7601060667083789455
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (7 * A041059 n) (Int.tmod (A041058 n) (A254465 n))
-
-end
-
-end A164826.P7601060667083789455
-
-namespace A164826
-
-/-- `(7*A041059(n))%(A041058(n)%A254465(n))` -/
-def P7601060667083789455.Spec : Prop :=
-  ∀ n, P7601060667083789455.a n = A164826 (n + 1)
-
-end A164826
-
 /-!
 # A164827: Generalized Lucas numbers: a(n) = a(n-1) + 10*a(n-2); with a(1)=2 a(2)=1.
 
@@ -1293,42 +1270,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A164837.P6681442875280072301
-
-/-!
-# A164838: Number of letters in n-th prime (in Dutch).
-
-The programs for A164838, there is no canonical definition to state claims against.
--/
-
-/-! ## A164838.P2917476845418494807
-
-`A090589(A000040(n+1)%A292559(n+1))`
--/
-
-namespace A164838.P2917476845418494807
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A090589 (Int.tmod (A000040 (n + 1)) (A292559 (n + 1))).toNat
-
-end
-
-end A164838.P2917476845418494807
-
-/-! ## A164838.P17232054425663215894
-
-`A090589(A000040(n+1)%A071886(n))`
--/
-
-namespace A164838.P17232054425663215894
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A090589 (Int.tmod (A000040 (n + 1)) (A071886 n)).toNat
-
-end
-
-end A164838.P17232054425663215894
 
 /-!
 # A164840: Right-truncatable squares: every prefix is square.
@@ -6742,21 +6683,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2, 3] fun n a =>
 end
 
 end A164886.P11680344527048998989
-
-/-! ## A164886.P12433726879230145704
-
-`a(A164885(n))%A000040(n)` with `a(0)=1, a(1)=2, a(2)=3`
--/
-
-namespace A164886.P12433726879230145704
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2, 3] fun n a =>
-  Int.tmod (a (A164885 n).toNat) (A000040 n)
-
-end
-
-end A164886.P12433726879230145704
 
 /-! ## A164886.P17644047034278080244
 

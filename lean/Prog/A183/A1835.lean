@@ -16,6 +16,7 @@ import Seq.B000.C014
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
+import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
@@ -60,8 +61,6 @@ import Seq.B004.C003
 import Seq.B005.C000
 import Seq.B006.C000
 import Seq.B006.C001
-import Seq.B007.C000
-import Seq.B008.C000
 import Seq.B009.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
@@ -79,7 +78,6 @@ import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
-import Seq.Opaque.C016
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
@@ -2352,20 +2350,18 @@ end A183543.P3056615656147536728
 The programs for A183544, there is no canonical definition to state claims against.
 -/
 
-/-! ## A183544.P7608033228345841051
+/-! ## A183544.P2626744038647782178
 
-`eq[0, round(a(floor(n/ϕ)))]` with `a(0)=1, a(1)=0, a(2)=0, a(3)=1, a(4)=0, a(5)=0`
-
-`round` is left out, it is the identity on integers.
+`eq[1, a(floor(n/ϕ))]` with `a(0)=0, a(1)=1, a(2)=1, a(3)=0, a(4)=1, a(5)=1`
 -/
 
-namespace A183544.P7608033228345841051
+namespace A183544.P2626744038647782178
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  0
+  1
 
-def f2 : ℕ → ℕ := SequenceMachineLib.rec [1, 0, 0, 1, 0, 0] fun n f2 =>
+def f2 : ℕ → ℕ := SequenceMachineLib.rec [0, 1, 1, 0, 1, 1] fun n f2 =>
   f2 ⌊(n : ℝ) / Real.goldenRatio⌋.toNat
 
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
@@ -2373,28 +2369,7 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A183544.P7608033228345841051
-
-/-! ## A183544.P3534808678486524839
-
-`eq[1, a(floor(n/ϕ))%4]` with `a(0)=0, a(1)=1, a(2)=1, a(3)=0, a(4)=1, a(5)=1`
--/
-
-namespace A183544.P3534808678486524839
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1
-
-def f2 : ℕ → ℕ := SequenceMachineLib.rec [0, 1, 1, 0, 1, 1] fun n f2 =>
-  f2 ⌊(n : ℝ) / Real.goldenRatio⌋.toNat % 4
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
-
-end
-
-end A183544.P3534808678486524839
+end A183544.P2626744038647782178
 
 /-! ## A183544.P13000218693645433154
 
@@ -3150,27 +3125,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A183553.P15689482876286815900
-
-/-!
-# A183554: T(n,k)=Number of nXk 0..2 arrays with each element equal to either the maximum or the minimum of its horizontal and vertical neighbors.
-
-The programs for A183554, there is no canonical definition to state claims against.
--/
-
-/-! ## A183554.P7864501540335362169
-
-`A176347(A183501(n+1))%A270929(A192869(n+1))`
--/
-
-namespace A183554.P7864501540335362169
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A176347 (A183501 (n + 1)).toNat) (A270929 (A192869 (n + 1)).toNat)
-
-end
-
-end A183554.P7864501540335362169
 
 /-!
 # A183555: Positions of the records of the positive integers in A179319; a(n) is the first position in A179319 equal to +n.
@@ -5812,12 +5766,12 @@ theorem P15039593679889350833.correct : P15039593679889350833.Spec := by
 
 end A183572
 
-/-! ## A183572.P7683591316161541083
+/-! ## A183572.P11365372802838281476
 
-`eq[0, abs(T(n-2,k-1))]` with `a(0)=1, a(1)=1`
+`eq[0, T(n-2,k-1)]` with `a(0)=1, a(1)=1`
 -/
 
-namespace A183572.P7683591316161541083
+namespace A183572.P11365372802838281476
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
@@ -5831,71 +5785,13 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A183572.P7683591316161541083
+end A183572.P11365372802838281476
 
 namespace A183572
 
-/-- `eq[0, abs(T(n-2,k-1))]` -/
-def P7683591316161541083.Spec : Prop :=
-  ∀ n, (P7683591316161541083.a n : ℤ) = A183572 (n + 1)
-
-end A183572
-
-/-! ## A183572.P18057628807159462077
-
-`eq[0, -T(n-2,k-1)]` with `a(0)=1, a(1)=1`
--/
-
-namespace A183572.P18057628807159462077
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  0
-
-def f2 : ℕ → ℤ := SequenceMachineLib.rec [1, 1] fun n f2 =>
-  -SequenceMachineLib.triUp2Left f2 n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n
-
-end
-
-end A183572.P18057628807159462077
-
-namespace A183572
-
-/-- `eq[0, -T(n-2,k-1)]` -/
-def P18057628807159462077.Spec : Prop :=
-  ∀ n, (P18057628807159462077.a n : ℤ) = A183572 (n + 1)
-
-end A183572
-
-/-! ## A183572.P17711801488053898596
-
-`eq[0, T(n-2,k-1)²]` with `a(0)=1, a(1)=1`
--/
-
-namespace A183572.P17711801488053898596
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  0
-
-def f2 : ℕ → ℕ := SequenceMachineLib.rec [1, 1] fun n f2 =>
-  SequenceMachineLib.triUp2Left f2 n ^ 2
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
-
-end
-
-end A183572.P17711801488053898596
-
-namespace A183572
-
-/-- `eq[0, T(n-2,k-1)²]` -/
-def P17711801488053898596.Spec : Prop :=
-  ∀ n, (P17711801488053898596.a n : ℤ) = A183572 (n + 1)
+/-- `eq[0, T(n-2,k-1)]` -/
+def P11365372802838281476.Spec : Prop :=
+  ∀ n, (P11365372802838281476.a n : ℤ) = A183572 (n + 1)
 
 end A183572
 
@@ -5922,97 +5818,6 @@ namespace A183572
 /-- `∑[T(n-2,k-1)!]` -/
 def P553840550382567876.Spec : Prop :=
   ∀ n, (P553840550382567876.a n : ℤ) = A183572 (n + 1)
-
-end A183572
-
-/-! ## A183572.P13174408208640400193
-
-`eq[0, sqrt(T(n-2,k-1))]` with `a(0)=6, a(1)=1`
--/
-
-namespace A183572.P13174408208640400193
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  0
-
-def f2 : ℕ → ℝ := SequenceMachineLib.rec [6, 1] fun n f2 =>
-  Real.sqrt (SequenceMachineLib.triUp2Left f2 n)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => (f1 j : ℝ) = f2 j) n
-
-end
-
-end A183572.P13174408208640400193
-
-namespace A183572
-
-/-- `eq[0, sqrt(T(n-2,k-1))]` -/
-def P13174408208640400193.Spec : Prop :=
-  ∀ n, (P13174408208640400193.a n : ℤ) = A183572 (n + 1)
-
-end A183572
-
-/-! ## A183572.P12838444045489257075
-
-`eq[0, floor(T(n-2,k-1))]` with `a(0)=1, a(1)=1`
-
-`floor` is left out, it is the identity on integers.
--/
-
-namespace A183572.P12838444045489257075
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  0
-
-def f2 : ℕ → ℕ := SequenceMachineLib.rec [1, 1] fun n f2 =>
-  SequenceMachineLib.triUp2Left f2 n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
-
-end
-
-end A183572.P12838444045489257075
-
-namespace A183572
-
-/-- `eq[0, floor(T(n-2,k-1))]` -/
-def P12838444045489257075.Spec : Prop :=
-  ∀ n, (P12838444045489257075.a n : ℤ) = A183572 (n + 1)
-
-end A183572
-
-/-! ## A183572.P14435734030223691862
-
-`eq[0, ceil(T(n-2,k-1))]` with `a(0)=1, a(1)=1`
-
-`ceil` is left out, it is the identity on integers.
--/
-
-namespace A183572.P14435734030223691862
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  0
-
-def f2 : ℕ → ℕ := SequenceMachineLib.rec [1, 1] fun n f2 =>
-  SequenceMachineLib.triUp2Left f2 n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
-
-end
-
-end A183572.P14435734030223691862
-
-namespace A183572
-
-/-- `eq[0, ceil(T(n-2,k-1))]` -/
-def P14435734030223691862.Spec : Prop :=
-  ∀ n, (P14435734030223691862.a n : ℤ) = A183572 (n + 1)
 
 end A183572
 
@@ -6076,35 +5881,6 @@ def P14943104139719220143.Spec : Prop :=
 
 end A183572
 
-/-! ## A183572.P4229950235196474714
-
-`eq[0, 2*T(n-2,k-1)]` with `a(0)=1, a(1)=1`
--/
-
-namespace A183572.P4229950235196474714
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  0
-
-def f2 : ℕ → ℕ := SequenceMachineLib.rec [1, 1] fun n f2 =>
-  2 * SequenceMachineLib.triUp2Left f2 n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
-
-end
-
-end A183572.P4229950235196474714
-
-namespace A183572
-
-/-- `eq[0, 2*T(n-2,k-1)]` -/
-def P4229950235196474714.Spec : Prop :=
-  ∀ n, (P4229950235196474714.a n : ℤ) = A183572 (n + 1)
-
-end A183572
-
 /-! ## A183572.P305137587816699546
 
 `lt[2*T(n-2,k-1), 1]` with `a(0)=1, a(1)=1`
@@ -6131,35 +5907,6 @@ namespace A183572
 /-- `lt[2*T(n-2,k-1), 1]` -/
 def P305137587816699546.Spec : Prop :=
   ∀ n, (P305137587816699546.a n : ℤ) = A183572 (n + 1)
-
-end A183572
-
-/-! ## A183572.P12561389619476255411
-
-`eq[0, T(n-2,k-1)%2]` with `a(0)=1, a(1)=1`
--/
-
-namespace A183572.P12561389619476255411
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  0
-
-def f2 : ℕ → ℕ := SequenceMachineLib.rec [1, 1] fun n f2 =>
-  SequenceMachineLib.triUp2Left f2 n % 2
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
-
-end
-
-end A183572.P12561389619476255411
-
-namespace A183572
-
-/-- `eq[0, T(n-2,k-1)%2]` -/
-def P12561389619476255411.Spec : Prop :=
-  ∀ n, (P12561389619476255411.a n : ℤ) = A183572 (n + 1)
 
 end A183572
 

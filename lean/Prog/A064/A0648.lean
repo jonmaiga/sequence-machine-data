@@ -6766,29 +6766,6 @@ def P14729223459669920743.Spec : Prop :=
 
 end A064835
 
-/-! ## A064835.P17346838825774693365
-
-`A064836(n)+A064836(n)%A056114(n)`
--/
-
-namespace A064835.P17346838825774693365
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A064836 n + Int.tmod (A064836 n) (A056114 n)
-
-end
-
-end A064835.P17346838825774693365
-
-namespace A064835
-
-/-- `A064836(n)+A064836(n)%A056114(n)` -/
-def P17346838825774693365.Spec : Prop :=
-  ∀ n, P17346838825774693365.a n = A064835 n
-
-end A064835
-
 /-! ## A064835.P12623575849071510602
 
 `2*(A212714(n)-A011848(A004273(n)))`
@@ -7103,29 +7080,6 @@ namespace A064837
 /-- `A064838(A005843(n)-n)+A064838(n)` -/
 def P7728793092284516072.Spec : Prop :=
   ∀ n, P7728793092284516072.a n = A064837 n
-
-end A064837
-
-/-! ## A064837.P7966502699522735921
-
-`A064838(n)+A064838(n%A010010(n))`
--/
-
-namespace A064837.P7966502699522735921
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A064838 n + A064838 (Int.tmod (n : ℤ) (A010010 n)).toNat
-
-end
-
-end A064837.P7966502699522735921
-
-namespace A064837
-
-/-- `A064838(n)+A064838(n%A010010(n))` -/
-def P7966502699522735921.Spec : Prop :=
-  ∀ n, P7966502699522735921.a n = A064837 n
 
 end A064837
 
@@ -10330,21 +10284,6 @@ end
 
 end A064874.P1521497083391968979
 
-/-! ## A064874.P9452195651782804776
-
-`val(A054842(A259372(n)%A005994(n²)), 5)`
--/
-
-namespace A064874.P9452195651782804776
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.valuation (A054842 (Int.tmod (A259372 n) (A005994 (n ^ 2))).toNat).toNat 5
-
-end
-
-end A064874.P9452195651782804776
-
 /-!
 # A064875: Third of four sequences representing the lexicographical minimal decomposition of n in four squares: n = A064873(n)^2 + A064874(n)^2 + a(n)^2 + A064876(n)^2.
 
@@ -10365,36 +10304,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A064875.P3495628642767016179
-
-/-! ## A064875.P12141605838014903477
-
-`val(A054842(A259372(n)%A005994(n²)), 3)`
--/
-
-namespace A064875.P12141605838014903477
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.valuation (A054842 (Int.tmod (A259372 n) (A005994 (n ^ 2))).toNat).toNat 3
-
-end
-
-end A064875.P12141605838014903477
-
-/-! ## A064875.P4293990330015105429
-
-`A054055(A055016(n)-(A055016(n)%A102698(n+1))%10)`
--/
-
-namespace A064875.P4293990330015105429
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A054055 (A055016 n - Int.tmod (Int.tmod (A055016 n) (A102698 (n + 1))) 10).toNat
-
-end
-
-end A064875.P4293990330015105429
 
 /-!
 # A064876: Last of four sequences representing the lexicographical minimal decomposition of n in 4 squares: n = A064873(n)^2 + A064874(n)^2 + A064875(n)^2 + a(n)^2.
@@ -10477,36 +10386,6 @@ end
 
 end A064876.P8171206016204027557
 
-/-! ## A064876.P7978965481940894912
-
-`(A259372(n)%A005994(n²))%10`
--/
-
-namespace A064876.P7978965481940894912
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Int.tmod (A259372 n) (A005994 (n ^ 2))) 10
-
-end
-
-end A064876.P7978965481940894912
-
-/-! ## A064876.P5036822469147603726
-
-`(A055016(n)%A102698(n+1))%10`
--/
-
-namespace A064876.P5036822469147603726
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Int.tmod (A055016 n) (A102698 (n + 1))) 10
-
-end
-
-end A064876.P5036822469147603726
-
 /-!
 # A064877: a(n) = n - (A064873(n) + A064874(n) + A064875(n) + A064876(n)).
 
@@ -10529,24 +10408,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A064877.P10445936134799527470
-
-/-! ## A064877.P6085310264903539974
-
-`n-∑{digits}[A259372(n), #]%A014418(A270181(n))`
--/
-
-namespace A064877.P6085310264903539974
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A259372 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n : ℤ) - Int.tmod ((((SequenceMachineLib.digits10 (f1 n).natAbs).map fun (x : ℕ) => x).sum : ℕ) : ℤ) (A014418 (A270181 n).toNat)
-
-end
-
-end A064877.P6085310264903539974
 
 /-!
 # A064879: Triangle of numbers composed of certain generalized Catalan numbers.
@@ -12360,21 +12221,6 @@ end A064894
 
 The programs for A064895, there is no canonical definition to state claims against.
 -/
-
-/-! ## A064895.P13576131274129368937
-
-`n-A175917(n)%A068150(n+1)`
--/
-
-namespace A064895.P13576131274129368937
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n : ℤ) - Int.tmod (A175917 n) (A068150 (n + 1))
-
-end
-
-end A064895.P13576131274129368937
 
 /-! ## A064895.P13281737453839184579
 

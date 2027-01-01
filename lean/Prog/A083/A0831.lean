@@ -6202,6 +6202,10 @@ namespace A083175
 def P3461698985144090230.Spec : Prop :=
   ∀ n, P3461698985144090230.a n = A083175 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P3461698985144090230.correct : P3461698985144090230.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A083175] [A083175.P3461698985144090230.a, A083175.P13449966882912245673.f1, A083175.P13449966882912245673.a] [A083176, A083176.P7745116735618264883.f1, A083176.P7745116735618264883.a]
+
 end A083175
 
 /-! ## A083175.P3785152212402872000
@@ -6780,27 +6784,6 @@ def P14213459850539282999.Spec : Prop :=
   ∀ n, P14213459850539282999.a n = A083178 (n + 1)
 
 end A083178
-
-/-!
-# A083179: a(1)=1, a(n) = smallest positive integer not included earlier such that the partial sums of a(A000040) are prime and the partial sums of a(A002808) are composite.
-
-The programs for A083179, there is no canonical definition to state claims against.
--/
-
-/-! ## A083179.P15914003146644084763
-
-`A121878(A194977(n+1)%A167517(n+1))`
--/
-
-namespace A083179.P15914003146644084763
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A121878 (Int.tmod (A194977 (n + 1)) (A167517 (n + 1))).toNat
-
-end
-
-end A083179.P15914003146644084763
 
 /-!
 # A083180: Numbers which retain their natural position under the rearrangement of A083179.

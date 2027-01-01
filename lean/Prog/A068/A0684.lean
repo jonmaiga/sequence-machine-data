@@ -107,7 +107,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -1051,47 +1050,26 @@ end
 
 end A068410.P5303673094338685884
 
-/-! ## A068410.P6136107089115805584
+/-! ## A068410.P18399058938741900319
 
-`∑[abs(Δ[A073631(1+n)])]`
+`∑[Δ[A073631(n+1)]]`
 -/
 
-namespace A068410.P6136107089115805584
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A073631 (1 + n)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |f2 (n + 1) - f2 n|
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A068410.P6136107089115805584
-
-/-! ## A068410.P4930084548634349092
-
-`∑[Δ[A073631(n+1)]%A351301(n+4)]`
--/
-
-namespace A068410.P4930084548634349092
+namespace A068410.P18399058938741900319
 noncomputable section
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A073631 (n + 1)
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) (A351301 (n + 4))
+  f2 (n + 1) - f2 n
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   ∑ j ∈ Finset.range (n + 1), f1 j
 
 end
 
-end A068410.P4930084548634349092
+end A068410.P18399058938741900319
 
 /-! ## A068410.P18438020172064166530
 

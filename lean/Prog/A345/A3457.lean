@@ -4472,21 +4472,6 @@ end
 
 end A345768.P17961636062713286104
 
-/-! ## A345768.P2961709307657623180
-
-`A345515(A083047(n)%A096523(n+1))`
--/
-
-namespace A345768.P2961709307657623180
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A345515 (Int.tmod (A083047 n) (A096523 (n + 1))).toNat
-
-end
-
-end A345768.P2961709307657623180
-
 /-!
 # A345769: Numbers that are the sum of six cubes in exactly seven ways.
 
@@ -7129,38 +7114,4 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A345799.P3049790989638841504
-
-/-! ## A345799.P16341191953558577113
-
-`A345546(A317710(n+1)%A054905(n+2))`
--/
-
-namespace A345799.P16341191953558577113
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A345546 (Int.tmod (A317710 (n + 1)) (A054905 (n + 2))).toNat
-
-end
-
-end A345799.P16341191953558577113
-
-/-! ## A345799.P8088610431108668146
-
-`A345546(comp[12*n]%A050248(n+1))`
--/
-
-namespace A345799.P8088610431108668146
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  12 * n
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A345546 (Int.tmod (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n : ℤ) (A050248 (n + 1))).toNat
-
-end
-
-end A345799.P8088610431108668146
 

@@ -21,7 +21,6 @@ import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
-import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
@@ -92,6 +91,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -4624,27 +4624,6 @@ def P6306945237090287632.Spec : Prop :=
   ∀ n, P6306945237090287632.a n = A340646 (n + 1)
 
 end A340646
-
-/-!
-# A340647: G.f.: Sum_{k>=0} x^(k^2) / Product_{j=1..k} (1 - x^(2*j))^2.
-
-The programs for A340647, there is no canonical definition to state claims against.
--/
-
-/-! ## A340647.P5760078205724025413
-
-`A340622(n)+A340621(n)%A231301(n+1)`
--/
-
-namespace A340647.P5760078205724025413
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A340622 n + Int.tmod (A340621 n) (A231301 (n + 1))
-
-end
-
-end A340647.P5760078205724025413
 
 /-!
 # A340648: a(n) is the maximum number of nonzero entries in an n X n sign-restricted matrix.
@@ -10199,24 +10178,6 @@ end A340690.P14798454005716533311
 
 The programs for A340691, there is no canonical definition to state claims against.
 -/
-
-/-! ## A340691.P437586280796550812
-
-`∑{e}[A061395(n+1), #%A004438(n+1)]`
--/
-
-namespace A340691.P437586280796550812
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A061395 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ p ∈ Nat.primeFactors (f1 n).natAbs, Int.tmod (Nat.factorization (f1 n).natAbs p : ℤ) (A004438 (n + 1))
-
-end
-
-end A340691.P437586280796550812
 
 /-! ## A340691.P5708276688285249828
 

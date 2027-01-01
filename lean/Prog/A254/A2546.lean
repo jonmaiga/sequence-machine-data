@@ -102,10 +102,8 @@ import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
-import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -2034,27 +2032,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A254616.P1978252994851626805
-
-/-!
-# A254618: a(n) = k-tuple deficiency of n-th deficient number.
-
-The programs for A254618, there is no canonical definition to state claims against.
--/
-
-/-! ## A254618.P17672149454595686050
-
-`A007906(A364347(n+1)%A109420(3*n+2))`
--/
-
-namespace A254618.P17672149454595686050
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007906 (Int.tmod (A364347 (n + 1)) (A109420 (3 * n + 2))).toNat
-
-end
-
-end A254618.P17672149454595686050
 
 /-!
 # A254619: a(n) = 4^n*(2*n + 1)!/n!.
@@ -5396,7 +5373,7 @@ end A254650.P13237071686850843848
 /-!
 # A254651: Characteristic function of A254614, numbers that are either odd or evil (or both).
 
-The programs for A254651, the canonical program `A254651.P5982598180716446576` is in `Seq.B004.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A254651 has offset 0).
+The programs for A254651, the canonical program `A254651.P5982598180716446576` is in `Seq.B004.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A254651 has offset 0).
 
 The definition of A254651 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -5405,7 +5382,7 @@ The definition of A254651 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `1-A254379(n)`
 
-The canonical program, it is in `Seq.B004.C003`.
+The canonical program, it is in `Seq.B004.C002`.
 -/
 
 namespace A254651

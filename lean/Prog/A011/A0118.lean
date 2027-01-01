@@ -83,13 +83,12 @@ import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
+import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
-import Seq.Opaque.C020
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.floor_residues
 import Tactics.Generated.floor_residues_references
@@ -5487,29 +5486,6 @@ theorem P118359903580239687.correct : P118359903580239687.Spec := by
 
 end A011855
 
-/-! ## A011855.P16867925459695971227
-
-`round(C(n, 9)/9)%A332336(n)²`
--/
-
-namespace A011855.P16867925459695971227
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway ((Nat.choose n 9 : ℚ) / 9)) (A332336 n ^ 2)
-
-end
-
-end A011855.P16867925459695971227
-
-namespace A011855
-
-/-- `round(C(n, 9)/9)%A332336(n)²` -/
-def P16867925459695971227.Spec : Prop :=
-  ∀ n, P16867925459695971227.a n = A011855 n
-
-end A011855
-
 /-!
 # A011856: a(n) = floor(binomial(n,10)/10).
 
@@ -9630,32 +9606,6 @@ def P11343333448197752351.Spec : Prop :=
 
 end A011867
 
-/-! ## A011867.P3470656700552807531
-
-`∑[floor((2+n%(n+1))/7)]`
--/
-
-namespace A011867.P3470656700552807531
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊((2 + n % (n + 1) : ℕ) : ℚ) / 7⌋
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A011867.P3470656700552807531
-
-namespace A011867
-
-/-- `∑[floor((2+n%(n+1))/7)]` -/
-def P3470656700552807531.Spec : Prop :=
-  ∀ n, P3470656700552807531.a n = A011867 n
-
-end A011867
-
 /-! ## A011867.P4803668752111909224
 
 `floor(a(n-1)+(n+2)/7)` with `a(0)=0`
@@ -10437,29 +10387,6 @@ namespace A011869
 /-- `floor(∑[a(n-1)+1/8])` -/
 def P17651703250385186511.Spec : Prop :=
   ∀ n, P17651703250385186511.a n = A011869 n
-
-end A011869
-
-/-! ## A011869.P329173374396405782
-
-`floor((n²/(4*n+2))²)%(n+1)²`
--/
-
-namespace A011869.P329173374396405782
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊((n ^ 2 : ℚ) / (4 * n + 2 : ℚ)) ^ 2⌋ ((n + 1) ^ 2 : ℤ)
-
-end
-
-end A011869.P329173374396405782
-
-namespace A011869
-
-/-- `floor((n²/(4*n+2))²)%(n+1)²` -/
-def P329173374396405782.Spec : Prop :=
-  ∀ n, P329173374396405782.a n = A011869 n
 
 end A011869
 

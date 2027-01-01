@@ -113,25 +113,6 @@ end
 
 end A331000.P13633890257051021235
 
-/-! ## A331000.P9799048197755438989
-
-`A330999(comp[n*(2*n+3)]%A331015(n+1))`
--/
-
-namespace A331000.P9799048197755438989
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n * (2 * n + 3)
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A330999 (Int.tmod (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n : ℤ) (A331015 (n + 1))).toNat
-
-end
-
-end A331000.P9799048197755438989
-
 /-!
 # A331001: Number of symmetrical self-avoiding walks with maximum length on an n X n board which start in the upper left corner and go right on the first step.
 
@@ -2430,6 +2411,27 @@ end
 
 end A331071.P4759996760015649496
 
+/-! ## A331071.P17592485506388349585
+
+`∑[∑{d}[n+1, A004018(n)²]]`
+-/
+
+namespace A331071.P17592485506388349585
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ d ∈ Nat.divisors (f2 n), A004018 n ^ 2
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A331071.P17592485506388349585
+
 /-! ## A331071.P726331121976315073
 
 `∑[A004018(n)²*Δ[A054519(n)]]`
@@ -2504,27 +2506,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A331071.P12653140737370203348
-
-/-! ## A331071.P10056731585116100303
-
-`∑[∑{d}[n+1, (A004018(n)%A118886(#))²]]`
--/
-
-namespace A331071.P10056731585116100303
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f2 n), Int.tmod (A004018 n) (A118886 d) ^ 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A331071.P10056731585116100303
 
 /-! ## A331071.P16328108173657388142
 

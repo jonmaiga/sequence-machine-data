@@ -5952,14 +5952,12 @@ def P7109289135999465757.Spec : Prop :=
 
 end A113422
 
-/-! ## A113422.P17261529370856187469
+/-! ## A113422.P14787168912882358024
 
-`∑[∑[floor(a(n-3))]]` with `a(0)=0, a(1)=2, a(2)=3, a(3)=3, a(4)=4`
-
-`floor` is left out, it is the identity on integers.
+`∑[∑[a(n-3)]]` with `a(0)=0, a(1)=2, a(2)=3, a(3)=3, a(4)=4`
 -/
 
-namespace A113422.P17261529370856187469
+namespace A113422.P14787168912882358024
 noncomputable section
 
 def f2 : ℕ → ℕ := SequenceMachineLib.rec [0, 2, 3, 3, 4] fun n f2 =>
@@ -5973,42 +5971,13 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A113422.P17261529370856187469
+end A113422.P14787168912882358024
 
 namespace A113422
 
-/-- `∑[∑[floor(a(n-3))]]` -/
-def P17261529370856187469.Spec : Prop :=
-  ∀ n, (P17261529370856187469.a n : ℤ) = A113422 n
-
-end A113422
-
-/-! ## A113422.P12066712787940742668
-
-`∑[∑[a(n-3)%5]]` with `a(0)=0, a(1)=2, a(2)=3, a(3)=3, a(4)=4`
--/
-
-namespace A113422.P12066712787940742668
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.rec [0, 2, 3, 3, 4] fun n f2 =>
-  f2 (n - 3) % 5
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A113422.P12066712787940742668
-
-namespace A113422
-
-/-- `∑[∑[a(n-3)%5]]` -/
-def P12066712787940742668.Spec : Prop :=
-  ∀ n, (P12066712787940742668.a n : ℤ) = A113422 n
+/-- `∑[∑[a(n-3)]]` -/
+def P14787168912882358024.Spec : Prop :=
+  ∀ n, (P14787168912882358024.a n : ℤ) = A113422 n
 
 end A113422
 

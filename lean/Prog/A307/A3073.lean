@@ -499,21 +499,6 @@ end
 
 end A307303.P12485987133708728314
 
-/-! ## A307303.P8893616762837265505
-
-`A324252((n+1)%A005940(3*n+2))`
--/
-
-namespace A307303.P8893616762837265505
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A324252 (Int.tmod (n + 1 : ℤ) (A005940 (3 * n + 2))).toNat
-
-end
-
-end A307303.P8893616762837265505
-
 /-! ## A307303.P18130181515275178851
 
 `A324252(n+1)+A010054(A048925(n))`
@@ -1841,21 +1826,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A307315.P18229243880456954068
-
-/-! ## A307315.P4323482754675543061
-
-`A242368(A194061(n+1)%A046036(n+1))`
--/
-
-namespace A307315.P4323482754675543061
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A242368 (Int.tmod (A194061 (n + 1)) (A046036 (n + 1))).toNat
-
-end
-
-end A307315.P4323482754675543061
 
 /-!
 # A307316: Number of unlabeled leafless loopless multigraphs with n edges.
@@ -6451,21 +6421,6 @@ end A307382.P6648941701692385964
 The programs for A307386, there is no canonical definition to state claims against.
 -/
 
-/-! ## A307386.P17543084994134800702
-
-`A307515(n+1)%A056733(n+1)`
--/
-
-namespace A307386.P17543084994134800702
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A307515 (n + 1)) (A056733 (n + 1))
-
-end
-
-end A307386.P17543084994134800702
-
 /-! ## A307386.P1240644054093771685
 
 `A098383(A307515(n+1))`
@@ -6495,36 +6450,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A307386.P14994973920732398674
-
-/-! ## A307386.P8213750823867832825
-
-`A307515(n+1)%A097400(n)`
--/
-
-namespace A307386.P8213750823867832825
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A307515 (n + 1)) (A097400 n)
-
-end
-
-end A307386.P8213750823867832825
-
-/-! ## A307386.P10316167241799942252
-
-`A307515(n+1)%A063058(n)`
--/
-
-namespace A307386.P10316167241799942252
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A307515 (n + 1)) (A063058 n)
-
-end
-
-end A307386.P10316167241799942252
 
 /-!
 # A307388: Length of the period of decimal representation of Product_{k=1..n} A038111(k)/A038110(k).

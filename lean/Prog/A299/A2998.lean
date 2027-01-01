@@ -1704,25 +1704,6 @@ end
 
 end A299839.P16710548159130680543
 
-/-! ## A299839.P14509039149368072458
-
-`char[12]+A299728(n+1)%A000010(4^ceil(n/2))`
--/
-
-namespace A299839.P14509039149368072458
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  12
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((if ∃ j, f1 j = n then 1 else 0 : ℕ) : ℤ) + Int.tmod (A299728 (n + 1)) (A000010 (SequenceMachineLib.roundAway ((4 : ℚ) ^ (⌈(n : ℚ) / 2⌉ : ℤ))).toNat)
-
-end
-
-end A299839.P14509039149368072458
-
 /-! ## A299839.P2184917049884793169
 
 `A299728(n+1)+A011737(A022171(n))`
@@ -4385,21 +4366,6 @@ end
 
 end A299895.P14191526126625263052
 
-/-! ## A299895.P8030148187179541387
-
-`a(n-1)+A299894(n)%A050533(n)` with `a(0)=1`
--/
-
-namespace A299895.P8030148187179541387
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A299894 n) (A050533 n)
-
-end
-
-end A299895.P8030148187179541387
-
 /-!
 # A299897: Partial sums of A299896.
 
@@ -4513,51 +4479,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A299897.P16309872286052448314
-
-/-! ## A299897.P16763428838722322689
-
-`a(n-1)+A299896(n)%A050533(n)` with `a(0)=1`
--/
-
-namespace A299897.P16763428838722322689
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A299896 n) (A050533 n)
-
-end
-
-end A299897.P16763428838722322689
-
-/-! ## A299897.P18048656359765681094
-
-`A299896(n%A299894(n))+a(n-1)` with `a(0)=1`
--/
-
-namespace A299897.P18048656359765681094
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A299896 (Int.tmod (n : ℤ) (A299894 n)).toNat + a (n - 1)
-
-end
-
-end A299897.P18048656359765681094
-
-/-! ## A299897.P16532492135842037786
-
-`A299896(n)+a(n-1)%A299895(n)` with `a(0)=1`
--/
-
-namespace A299897.P16532492135842037786
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A299896 n + Int.tmod (a (n - 1)) (A299895 n)
-
-end
-
-end A299897.P16532492135842037786
 
 /-!
 # A299898: Coordination sequence for "ftu" 3D tiling with respect to first type of node.

@@ -3891,21 +3891,6 @@ end
 
 end A352549.P540830369639770316
 
-/-! ## A352549.P1800972676135090258
-
-`A033950(A084489(n+1)%A187276(2*n+5))`
--/
-
-namespace A352549.P1800972676135090258
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A033950 (Int.tmod (A084489 (n + 1)) (A187276 (2 * n + 5))).toNat
-
-end
-
-end A352549.P1800972676135090258
-
 /-!
 # A352550: a(n) = number of modules with n elements over the ring of integers in the real quadratic field of discriminant 5.
 
@@ -4508,21 +4493,6 @@ end A352562.P14181479648313554954
 
 The programs for A352563, there is no canonical definition to state claims against.
 -/
-
-/-! ## A352563.P4699439133174648407
-
-`A236559(A035182(n+1)%A094348(2*n+5))`
--/
-
-namespace A352563.P4699439133174648407
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A236559 (Int.tmod (A035182 (n + 1)) (A094348 (2 * n + 5))).toNat
-
-end
-
-end A352563.P4699439133174648407
 
 /-! ## A352563.P12592214285978718899
 

@@ -298,83 +298,26 @@ end
 
 end A008302.P12187339780937697450
 
-/-! ## A008302.P8019946853431873445
+/-! ## A008302.P12322699153513932737
 
-`ratio[A274887(n)]*a(n-1)` with `a(0)=1`
+`Δ[∑[A274887(n)]]`
 -/
 
-namespace A008302.P8019946853431873445
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A274887 n
-
-def a : ℕ → ℚ := SequenceMachineLib.rec [1] fun n a =>
-  (f1 (n + 1) : ℚ) / (f1 n : ℚ) * a (n - 1)
-
-end
-
-end A008302.P8019946853431873445
-
-/-! ## A008302.P15437584507090385002
-
-`ratio[A274887(n)]*A274887(n)`
--/
-
-namespace A008302.P15437584507090385002
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A274887 n
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (f1 (n + 1) : ℚ) / (f1 n : ℚ) * (A274887 n : ℚ)
-
-end
-
-end A008302.P15437584507090385002
-
-/-! ## A008302.P13083756654256429439
-
-`Δ[∑[A274887(n)]%A000051(n)]`
--/
-
-namespace A008302.P13083756654256429439
+namespace A008302.P12322699153513932737
 noncomputable section
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A274887 n
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (∑ j ∈ Finset.range (n + 1), f2 j) (A000051 n)
+  ∑ j ∈ Finset.range (n + 1), f2 j
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   f1 (n + 1) - f1 n
 
 end
 
-end A008302.P13083756654256429439
-
-/-! ## A008302.P1638760266446571170
-
-`Δ[A000027(∑[A274887(n)])]`
--/
-
-namespace A008302.P1638760266446571170
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A274887 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000027 (∑ j ∈ Finset.range (n + 1), f2 j).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A008302.P1638760266446571170
+end A008302.P12322699153513932737
 
 /-!
 # A008303: Triangle read by rows: T(n,k) (n >= 1, 0 <= k <= ceiling(n/2)-1) = number of permutations of [n] with k peaks.
@@ -8677,21 +8620,6 @@ end
 
 end A008349.P5582118145617133691
 
-/-! ## A008349.P16440553671108757151
-
-`A008340(n%A008340(n))+a(n-1)` with `a(0)=1`
--/
-
-namespace A008349.P16440553671108757151
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A008340 (Int.tmod (n : ℤ) (A008340 n)).toNat + a (n - 1)
-
-end
-
-end A008349.P16440553671108757151
-
 /-!
 # A008350: Number of orbits of norm 2n vectors in E_8 lattice.
 
@@ -13053,24 +12981,6 @@ end A008367.P6840530789243547619
 
 The programs for A008368, there is no canonical definition to state claims against.
 -/
-
-/-! ## A008368.P2775435458868917358
-
-`ceil(∑[(n+1)*gcd(2, n)²]/6)%42`
--/
-
-namespace A008368.P2775435458868917358
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (n + 1) * Nat.gcd 2 n ^ 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌈((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℚ) / 6⌉ 42
-
-end
-
-end A008368.P2775435458868917358
 
 /-! ## A008368.P13146200779197931586
 

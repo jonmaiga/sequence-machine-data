@@ -2874,21 +2874,6 @@ end
 
 end A125023.P9836572697895105486
 
-/-! ## A125023.P982788214793106725
-
-`a(n-1)+A001372(n)%A000032(2*n+1)²` with `a(0)=1`
--/
-
-namespace A125023.P982788214793106725
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A001372 n) (A000032 (2 * n + 1) ^ 2)
-
-end
-
-end A125023.P982788214793106725
-
 /-! ## A125023.P12523227890598905365
 
 `∑[A254529(n)/n!]`
@@ -6836,21 +6821,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A125077.P14346006830070866316
-
-/-! ## A125077.P6158276471938716621
-
-`A180063(n)%A002907(n)`
--/
-
-namespace A125077.P6158276471938716621
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A180063 n) (A002907 n)
-
-end
-
-end A125077.P6158276471938716621
 
 /-! ## A125077.P11764530990332326250
 

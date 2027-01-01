@@ -2084,7 +2084,7 @@ end A165719
 /-!
 # A165720: Integers of the form k*(k+11)/10.
 
-The programs for A165720, the canonical program `A165720.P16433198714598241724` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A165720 has offset 1).
+The programs for A165720, the canonical program `A165720.P16433198714598241724` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A165720 has offset 1).
 
 The definition of A165720 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2120,7 +2120,7 @@ end A165720
 
 `a(n-1)+2*a(n-2)-2*a(n-3)-a(n-4)+a(n-5)` with `a(0)=6, a(1)=8, a(2)=18, a(3)=21, a(4)=35`
 
-The canonical program, it is in `Seq.B000.C028`.
+The canonical program, it is in `Seq.B000.C029`.
 -/
 
 namespace A165720
@@ -2375,7 +2375,7 @@ end A165720
 /-!
 # A165721: Integers of the form k*(k+13)/12.
 
-The programs for A165721, the canonical program `A165721.P2053970341522285791` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A165721 has offset 1).
+The programs for A165721, the canonical program `A165721.P2053970341522285791` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A165721 has offset 1).
 
 The definition of A165721 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2384,7 +2384,7 @@ The definition of A165721 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((4+2x+x^3-x^5)/(1-3x+5x^2-7x^3+7x^4-5x^5+3x^6-x^7))`
 
-The canonical program, it is in `Seq.B000.C028`.
+The canonical program, it is in `Seq.B000.C029`.
 -/
 
 namespace A165721
@@ -2445,90 +2445,32 @@ def P2854333203833487117.Spec : Prop :=
 
 end A165721
 
-/-! ## A165721.P14919945480251120513
+/-! ## A165721.P13287871292359938443
 
-`∑[abs(Δ[A268539(n+3)])]`
+`∑[Δ[A268539(n+3)]]`
 -/
 
-namespace A165721.P14919945480251120513
+namespace A165721.P13287871292359938443
 noncomputable section
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A268539 (n + 3)
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |f2 (n + 1) - f2 n|
+  f2 (n + 1) - f2 n
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   ∑ j ∈ Finset.range (n + 1), f1 j
 
 end
 
-end A165721.P14919945480251120513
+end A165721.P13287871292359938443
 
 namespace A165721
 
-/-- `∑[abs(Δ[A268539(n+3)])]` -/
-def P14919945480251120513.Spec : Prop :=
-  ∀ n, P14919945480251120513.a n = A165721 (n + 1)
-
-end A165721
-
-/-! ## A165721.P4775566390363265895
-
-`∑[A000027(Δ[A268539(n+3)])]`
--/
-
-namespace A165721.P4775566390363265895
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A268539 (n + 3)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000027 (f2 (n + 1) - f2 n).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A165721.P4775566390363265895
-
-namespace A165721
-
-/-- `∑[A000027(Δ[A268539(n+3)])]` -/
-def P4775566390363265895.Spec : Prop :=
-  ∀ n, P4775566390363265895.a n = A165721 (n + 1)
-
-end A165721
-
-/-! ## A165721.P4402341458312199373
-
-`∑[Δ[A268539(n+3)]%A000217(n+10)]`
--/
-
-namespace A165721.P4402341458312199373
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A268539 (n + 3)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) (A000217 (n + 10))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A165721.P4402341458312199373
-
-namespace A165721
-
-/-- `∑[Δ[A268539(n+3)]%A000217(n+10)]` -/
-def P4402341458312199373.Spec : Prop :=
-  ∀ n, P4402341458312199373.a n = A165721 (n + 1)
+/-- `∑[Δ[A268539(n+3)]]` -/
+def P13287871292359938443.Spec : Prop :=
+  ∀ n, P13287871292359938443.a n = A165721 (n + 1)
 
 end A165721
 
@@ -3507,7 +3449,7 @@ end A165728.P2332011141103777145
 /-!
 # A165734: Period 2: repeat (6,30).
 
-The programs for A165734, the canonical program `A165734.P17144810099035719709` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A165734 has offset 1).
+The programs for A165734, the canonical program `A165734.P17144810099035719709` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A165734 has offset 1).
 
 The definition of A165734 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165734.anchor (n : ℕ) (hn : 1 ≤ n) : A165734 n = [6, 30].getD ((n - 1) % 2) 0` in `Proof.A165.A165734`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -3543,7 +3485,7 @@ end A165734
 
 `30-(n+1)%2*24`
 
-The canonical program, it is in `Seq.B000.C028`.
+The canonical program, it is in `Seq.B000.C029`.
 -/
 
 namespace A165734
@@ -6293,33 +6235,30 @@ theorem P1885500886760224679.correct : P1885500886760224679.Spec := by
 
 end A165751
 
-/-! ## A165751.P14717064254377872245
+/-! ## A165751.P9442938498939944799
 
-`∑[a(n-1)+a(n-1)]` with `a(0)=1, a(1)=-3`
+`a(n-1)+a(n-1)-4` with `a(0)=1`
 -/
 
-namespace A165751.P14717064254377872245
+namespace A165751.P9442938498939944799
 noncomputable section
 
-def f1 : ℕ → ℤ := SequenceMachineLib.rec [1, -3] fun n f1 =>
-  f1 (n - 1) + f1 (n - 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
+def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
+  a (n - 1) + a (n - 1) - 4
 
 end
 
-end A165751.P14717064254377872245
+end A165751.P9442938498939944799
 
 namespace A165751
 
-/-- `∑[a(n-1)+a(n-1)]` -/
-def P14717064254377872245.Spec : Prop :=
-  ∀ n, P14717064254377872245.a n = A165751 n
+/-- `a(n-1)+a(n-1)-4` -/
+def P9442938498939944799.Spec : Prop :=
+  ∀ n, P9442938498939944799.a n = A165751 n
 
-/-- Found by the tactic `keepers_merged`. -/
-theorem P14717064254377872245.correct : P14717064254377872245.Spec := by
-  sequence_tactic Tactics.keepers_merged [A165751] [A165751.P14717064254377872245.f1, A165751.P14717064254377872245.a, A165751.P9848275255671097216.a] []
+/-- Found by the tactic `recursion_induction`. -/
+theorem P9442938498939944799.correct : P9442938498939944799.Spec := by
+  sequence_tactic Tactics.recursion_induction [A165751] [A165751.P9442938498939944799.a, A165751.P9848275255671097216.a] [] {seeds := 1, shifts := [1], recursive := "program"}
 
 end A165751
 
@@ -6396,35 +6335,6 @@ def P1558675929756177302.Spec : Prop :=
 
 end A165751
 
-/-! ## A165751.P11680318556697669518
-
-`floor(a(n-1)+a(n-1)-4)` with `a(0)=1`
-
-`floor` is left out, it is the identity on integers.
--/
-
-namespace A165751.P11680318556697669518
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + (a (n - 1) - 4)
-
-end
-
-end A165751.P11680318556697669518
-
-namespace A165751
-
-/-- `floor(a(n-1)+a(n-1)-4)` -/
-def P11680318556697669518.Spec : Prop :=
-  ∀ n, P11680318556697669518.a n = A165751 n
-
-/-- Found by the tactic `recursion_induction`. -/
-theorem P11680318556697669518.correct : P11680318556697669518.Spec := by
-  sequence_tactic Tactics.recursion_induction [A165751] [A165751.P11680318556697669518.a, A165751.P9848275255671097216.a] [] {seeds := 1, shifts := [1], recursive := "program"}
-
-end A165751
-
 /-! ## A165751.P15482431618388169929
 
 `floor(a(n-1)-(4-a(n-1)))` with `a(0)=1`
@@ -6451,35 +6361,6 @@ def P15482431618388169929.Spec : Prop :=
 /-- Found by the tactic `recursion_induction`. -/
 theorem P15482431618388169929.correct : P15482431618388169929.Spec := by
   sequence_tactic Tactics.recursion_induction [A165751] [A165751.P15482431618388169929.a, A165751.P9848275255671097216.a] [] {seeds := 1, shifts := [1], recursive := "program"}
-
-end A165751
-
-/-! ## A165751.P3792311824892533512
-
-`ceil(a(n-1)+a(n-1)-4)` with `a(0)=1`
-
-`ceil` is left out, it is the identity on integers.
--/
-
-namespace A165751.P3792311824892533512
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + (a (n - 1) - 4)
-
-end
-
-end A165751.P3792311824892533512
-
-namespace A165751
-
-/-- `ceil(a(n-1)+a(n-1)-4)` -/
-def P3792311824892533512.Spec : Prop :=
-  ∀ n, P3792311824892533512.a n = A165751 n
-
-/-- Found by the tactic `recursion_induction`. -/
-theorem P3792311824892533512.correct : P3792311824892533512.Spec := by
-  sequence_tactic Tactics.recursion_induction [A165751] [A165751.P3792311824892533512.a, A165751.P9848275255671097216.a] [] {seeds := 1, shifts := [1], recursive := "program"}
 
 end A165751
 
@@ -6512,35 +6393,6 @@ theorem P7555496595005767022.correct : P7555496595005767022.Spec := by
 
 end A165751
 
-/-! ## A165751.P926002898871142447
-
-`round(a(n-1)+a(n-1)-4)` with `a(0)=1`
-
-`round` is left out, it is the identity on integers.
--/
-
-namespace A165751.P926002898871142447
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + (a (n - 1) - 4)
-
-end
-
-end A165751.P926002898871142447
-
-namespace A165751
-
-/-- `round(a(n-1)+a(n-1)-4)` -/
-def P926002898871142447.Spec : Prop :=
-  ∀ n, P926002898871142447.a n = A165751 n
-
-/-- Found by the tactic `recursion_induction`. -/
-theorem P926002898871142447.correct : P926002898871142447.Spec := by
-  sequence_tactic Tactics.recursion_induction [A165751] [A165751.P926002898871142447.a, A165751.P9848275255671097216.a] [] {seeds := 1, shifts := [1], recursive := "program"}
-
-end A165751
-
 /-! ## A165751.P12971091410081898422
 
 `round(a(n-1)-(4-a(n-1)))` with `a(0)=1`
@@ -6570,29 +6422,6 @@ theorem P12971091410081898422.correct : P12971091410081898422.Spec := by
 
 end A165751
 
-/-! ## A165751.P9711176343419498918
-
-`xor(1, a(n-1)+a(n-1)-3)` with `a(0)=1`
--/
-
-namespace A165751.P9711176343419498918
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  Int.xor 1 (a (n - 1) + (a (n - 1) - 3))
-
-end
-
-end A165751.P9711176343419498918
-
-namespace A165751
-
-/-- `xor(1, a(n-1)+a(n-1)-3)` -/
-def P9711176343419498918.Spec : Prop :=
-  ∀ n, P9711176343419498918.a n = A165751 n
-
-end A165751
-
 /-! ## A165751.P1451107154572067345
 
 `xor(1, a(n-1)-(3-a(n-1)))` with `a(0)=1`
@@ -6613,52 +6442,6 @@ namespace A165751
 /-- `xor(1, a(n-1)-(3-a(n-1)))` -/
 def P1451107154572067345.Spec : Prop :=
   ∀ n, P1451107154572067345.a n = A165751 n
-
-end A165751
-
-/-! ## A165751.P2667529611253025046
-
-`a((n-1)%n)+a(n-1)-4` with `a(0)=1`
--/
-
-namespace A165751.P2667529611253025046
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (Int.tmod ((n : ℤ) - 1) (n : ℤ)).toNat + a (n - 1) - 4
-
-end
-
-end A165751.P2667529611253025046
-
-namespace A165751
-
-/-- `a((n-1)%n)+a(n-1)-4` -/
-def P2667529611253025046.Spec : Prop :=
-  ∀ n, P2667529611253025046.a n = A165751 n
-
-end A165751
-
-/-! ## A165751.P9008580527821485998
-
-`a(n-gcd(3, a(n-1)))+a(n-1)-4` with `a(0)=1`
--/
-
-namespace A165751.P9008580527821485998
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - Int.gcd 3 (a (n - 1))) + a (n - 1) - 4
-
-end
-
-end A165751.P9008580527821485998
-
-namespace A165751
-
-/-- `a(n-gcd(3, a(n-1)))+a(n-1)-4` -/
-def P9008580527821485998.Spec : Prop :=
-  ∀ n, P9008580527821485998.a n = A165751 n
 
 end A165751
 

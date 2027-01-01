@@ -14,7 +14,6 @@ import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C016
-import Seq.B000.C018
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C024
@@ -95,6 +94,7 @@ import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind_references
+import Tactics.Generated.window7_closers_references
 import Tactics.generating_function
 import Tactics.unfold_references
 
@@ -1064,6 +1064,39 @@ def P6053238512521339516.Spec : Prop :=
 
 end A386709
 
+/-! ## A386709.P9630317565888342808
+
+`∑[Δ[A005686(n+2)]]`
+-/
+
+namespace A386709.P9630317565888342808
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A005686 (n + 2)
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f2 (n + 1) - f2 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A386709.P9630317565888342808
+
+namespace A386709
+
+/-- `∑[Δ[A005686(n+2)]]` -/
+def P9630317565888342808.Spec : Prop :=
+  ∀ n, P9630317565888342808.a n = A386709 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P9630317565888342808.correct : P9630317565888342808.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A386709] [A386709.P9630317565888342808.f2, A386709.P9630317565888342808.f1, A386709.P9630317565888342808.a, A386709.P1298591843888637398.a] [A005686, A005686.P9914686524352431087.a]
+
+end A386709
+
 /-! ## A386709.P11258909395628877090
 
 `∑[A001687(n)]-A005686(n)`
@@ -1091,64 +1124,6 @@ def P11258909395628877090.Spec : Prop :=
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P11258909395628877090.correct : P11258909395628877090.Spec := by
   sequence_tactic Tactics.keepers_merged_references [A386709] [A386709.P11258909395628877090.f1, A386709.P11258909395628877090.a, A386709.P1298591843888637398.a] [A001687, A001687.P6224052007800832515.a, A005686, A005686.P9914686524352431087.a]
-
-end A386709
-
-/-! ## A386709.P2939834416495162587
-
-`∑[Δ[A005686(n+2)]%A173258(n)]`
--/
-
-namespace A386709.P2939834416495162587
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005686 (n + 2)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) (A173258 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A386709.P2939834416495162587
-
-namespace A386709
-
-/-- `∑[Δ[A005686(n+2)]%A173258(n)]` -/
-def P2939834416495162587.Spec : Prop :=
-  ∀ n, P2939834416495162587.a n = A386709 (n + 1)
-
-end A386709
-
-/-! ## A386709.P7026045469644126999
-
-`∑[Δ[A005686(n+2)]%A099558(n)]`
--/
-
-namespace A386709.P7026045469644126999
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005686 (n + 2)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) (A099558 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A386709.P7026045469644126999
-
-namespace A386709
-
-/-- `∑[Δ[A005686(n+2)]%A099558(n)]` -/
-def P7026045469644126999.Spec : Prop :=
-  ∀ n, P7026045469644126999.a n = A386709 (n + 1)
 
 end A386709
 
@@ -4317,90 +4292,6 @@ end
 end A386772.P14790468576197565354
 
 /-!
-# A386776: Number of divisors d of n such that d^d == d^n (mod n).
-
-The programs for A386776, there is no canonical definition to state claims against.
--/
-
-/-! ## A386776.P17553429451142646557
-
-`A237591(∏{e}[n+1, 2*#+1])%A078866(n+1)`
--/
-
-namespace A386776.P17553429451142646557
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A237591 (∏ p ∈ Nat.primeFactors (f1 n), (2 * Nat.factorization (f1 n) p + 1))) (A078866 (n + 1))
-
-end
-
-end A386776.P17553429451142646557
-
-/-! ## A386776.P16283928605968576615
-
-`A237591(A048691(n+1))%A078866(n+1)`
--/
-
-namespace A386776.P16283928605968576615
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A237591 (A048691 (n + 1)).toNat) (A078866 (n + 1))
-
-end
-
-end A386776.P16283928605968576615
-
-/-! ## A386776.P4392867135654123376
-
-`A237591(A048691(n+1)%A229323(n+1))`
--/
-
-namespace A386776.P4392867135654123376
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A237591 (Int.tmod (A048691 (n + 1)) (A229323 (n + 1))).toNat
-
-end
-
-end A386776.P4392867135654123376
-
-/-! ## A386776.P8472803099434744984
-
-`A265690(A285573(n+1)%A078866(n+1))`
--/
-
-namespace A386776.P8472803099434744984
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A265690 (Int.tmod (A285573 (n + 1)) (A078866 (n + 1))).toNat
-
-end
-
-end A386776.P8472803099434744984
-
-/-! ## A386776.P14885260249301619001
-
-`A265690(A285573(n+1))%A229323(n+1)`
--/
-
-namespace A386776.P14885260249301619001
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A265690 (A285573 (n + 1)).toNat) (A229323 (n + 1))
-
-end
-
-end A386776.P14885260249301619001
-
-/-!
 # A386777: a(n) = n^2*sigma_6(n).
 
 The programs for A386777, the canonical program `A386777.P12656423041185433258` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A386777 has offset 0).
@@ -7122,36 +7013,6 @@ end A386796
 
 The programs for A386797, there is no canonical definition to state claims against.
 -/
-
-/-! ## A386797.P2377987560880052255
-
-`A375144(n+1)%A093472(n)`
--/
-
-namespace A386797.P2377987560880052255
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A375144 (n + 1)) (A093472 n)
-
-end
-
-end A386797.P2377987560880052255
-
-/-! ## A386797.P3329219012055932716
-
-`A375144(n+1)%A034820(n)`
--/
-
-namespace A386797.P3329219012055932716
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A375144 (n + 1)) (A034820 n)
-
-end
-
-end A386797.P3329219012055932716
 
 /-! ## A386797.P11868199103407058160
 

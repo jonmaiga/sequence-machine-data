@@ -11053,39 +11053,6 @@ end A054345.P15365682697818893376
 The programs for A054346, there is no canonical definition to state claims against.
 -/
 
-/-! ## A054346.P2644521896040975368
-
-`A145393(A028310(n))%p?[A025149(n)]`
--/
-
-namespace A054346.P2644521896040975368
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A025149 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A145393 (A028310 n).toNat) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
-
-end
-
-end A054346.P2644521896040975368
-
-/-! ## A054346.P16198348878364010078
-
-`A145393(A065033(2*n))%A088262(2*n+3)`
--/
-
-namespace A054346.P16198348878364010078
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A145393 (A065033 (2 * n)).toNat) (A088262 (2 * n + 3))
-
-end
-
-end A054346.P16198348878364010078
-
 /-! ## A054346.P4678724610773346616
 
 `A145393(A028310(n))+A010052(A123134(n+1))`
@@ -13205,21 +13172,6 @@ end
 
 end A054358.P17646843012121439886
 
-/-! ## A054358.P4323552204277537691
-
-`A022553(n)+(A022553(n)-A000108(n))%A003239(n)`
--/
-
-namespace A054358.P4323552204277537691
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A022553 n + Int.tmod (A022553 n - A000108 n) (A003239 n)
-
-end
-
-end A054358.P4323552204277537691
-
 /-! ## A054358.P12075880559023233743
 
 `A303913(∑[n+2]-1)`
@@ -14255,24 +14207,6 @@ end A054383.P10700871027326575757
 
 The programs for A054384, there is no canonical definition to state claims against.
 -/
-
-/-! ## A054384.P11471019091772699870
-
-`A008620(∑{d}[n, #%#²]%A127606(n))`
--/
-
-namespace A054384.P11471019091772699870
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008620 (Int.tmod ((∑ d ∈ Nat.divisors (f1 n), d % d ^ 2 : ℕ) : ℤ) (A127606 n)).toNat
-
-end
-
-end A054384.P11471019091772699870
 
 /-! ## A054384.P6781632414124026785
 

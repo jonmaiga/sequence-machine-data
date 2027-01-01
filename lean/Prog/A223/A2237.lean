@@ -2316,24 +2316,6 @@ end
 
 end A223728.P2914692317582044504
 
-/-! ## A223728.P18256656526422567503
-
-`A223726(record[A287635(n+1)]%A223727(n+1))`
--/
-
-namespace A223728.P18256656526422567503
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A287635 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A223726 (Int.tmod (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)) (A223727 (n + 1))).toNat
-
-end
-
-end A223728.P18256656526422567503
-
 /-! ## A223728.P6031408227085969773
 
 `A223726(n+1)*A223726(A219924(n+4))`

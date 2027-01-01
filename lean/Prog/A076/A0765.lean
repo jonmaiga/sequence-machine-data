@@ -29,6 +29,7 @@ import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
+import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
@@ -108,6 +109,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
@@ -6577,35 +6579,6 @@ namespace A076538
 /-- `∑[dr(Δ[floor(19*n/26)])]` -/
 def P6584767007796993972.Spec : Prop :=
   ∀ n, (P6584767007796993972.a n : ℤ) = A076538 (n + 1)
-
-end A076538
-
-/-! ## A076538.P11297842423815028156
-
-`∑[Δ[floor(19*n/26)]%2]`
--/
-
-namespace A076538.P11297842423815028156
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊19 * ((n : ℚ) / 26)⌋
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A076538.P11297842423815028156
-
-namespace A076538
-
-/-- `∑[Δ[floor(19*n/26)]%2]` -/
-def P11297842423815028156.Spec : Prop :=
-  ∀ n, P11297842423815028156.a n = A076538 (n + 1)
 
 end A076538
 

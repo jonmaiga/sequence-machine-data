@@ -2314,24 +2314,6 @@ end
 
 end A136413.P3416319879446791007
 
-/-! ## A136413.P5490159664415571600
-
-`∑[A391992(n)%A392002(3*n+4)]`
--/
-
-namespace A136413.P5490159664415571600
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A391992 n) (A392002 (3 * n + 4))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A136413.P5490159664415571600
-
 /-! ## A136413.P2188758193766286152
 
 `A003056(A053251(2*n+1)+A027927(n+2))`
@@ -7093,21 +7075,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A136446.P10565378865075288321
-
-/-! ## A136446.P13823485806495924847
-
-`A392438(n+1)%A003539(n)`
--/
-
-namespace A136446.P13823485806495924847
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A392438 (n + 1)) (A003539 n)
-
-end
-
-end A136446.P13823485806495924847
 
 /-! ## A136446.P11288575218315181474
 

@@ -712,51 +712,6 @@ end A366711.P14382708376766449086
 The programs for A366712, there is no canonical definition to state claims against.
 -/
 
-/-! ## A366712.P3620277387391890062
-
-`A277013(A366714(n))%A023394(n+1)`
--/
-
-namespace A366712.P3620277387391890062
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A277013 (A366714 n).toNat) (A023394 (n + 1))
-
-end
-
-end A366712.P3620277387391890062
-
-/-! ## A366712.P12449548705540815726
-
-`A001222(A366714(n)%A143823(2*(n+1)))`
--/
-
-namespace A366712.P12449548705540815726
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001222 (Int.tmod (A366714 n) (A143823 (2 * (n + 1)))).toNat
-
-end
-
-end A366712.P12449548705540815726
-
-/-! ## A366712.P4813999091434236436
-
-`A001222(A366714(n))%A242894(A366655(n))`
--/
-
-namespace A366712.P4813999091434236436
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A001222 (A366714 n).toNat) (A242894 (A366655 n).toNat)
-
-end
-
-end A366712.P4813999091434236436
-
 /-! ## A366712.P4658830357603532387
 
 `A121341(A366714(n))`
@@ -5588,29 +5543,6 @@ def P4339729134794832647.Spec : Prop :=
 
 end A366771
 
-/-! ## A366771.P8296742219850374583
-
-`A293442(A278165(n+1)%A033910(n+1))`
--/
-
-namespace A366771.P8296742219850374583
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A293442 (Int.tmod (A278165 (n + 1)) (A033910 (n + 1))).toNat
-
-end
-
-end A366771.P8296742219850374583
-
-namespace A366771
-
-/-- `A293442(A278165(n+1)%A033910(n+1))` -/
-def P8296742219850374583.Spec : Prop :=
-  ∀ n, P8296742219850374583.a n = A366771 (n + 1)
-
-end A366771
-
 /-! ## A366771.P6025927586132902213
 
 `A001616(A278165(n+1))`
@@ -8206,27 +8138,6 @@ def P8522375552649757453.Spec : Prop :=
   ∀ n, P8522375552649757453.a n = A366797 n
 
 end A366797
-
-/-!
-# A366798: Lexicographically earliest infinite sequence such that a(i) = a(j) => A366797(i) = A366797(j) for all i, j >= 0, where A366797 is the number of odd divisors permuted by A163511.
-
-The programs for A366798, there is no canonical definition to state claims against.
--/
-
-/-! ## A366798.P14493370556907874864
-
-`A243571(A366797(n))%A251909(n+1)`
--/
-
-namespace A366798.P14493370556907874864
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A243571 (A366797 n).toNat) (A251909 (n + 1))
-
-end
-
-end A366798.P14493370556907874864
 
 /-!
 # A366799: Number of divisors d of n that are not of the form 4k+2, as permuted by the Doudna sequence.

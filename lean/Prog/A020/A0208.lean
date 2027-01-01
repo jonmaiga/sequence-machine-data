@@ -36,7 +36,6 @@ import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
-import Seq.B000.C045
 import Seq.B000.C049
 import Seq.B000.C050
 import Seq.B001.C000
@@ -5016,21 +5015,6 @@ end
 
 end A020883.P17321008127328867352
 
-/-! ## A020883.P8741214606410081737
-
-`A024354(n+1)%A002764(n)`
--/
-
-namespace A020883.P8741214606410081737
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A024354 (n + 1)) (A002764 n)
-
-end
-
-end A020883.P8741214606410081737
-
 /-!
 # A020884: Ordered short legs of primitive Pythagorean triangles.
 
@@ -5360,21 +5344,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A020886.P5336993444735114621
-
-/-! ## A020886.P9718652492686148018
-
-`A004525(A024364(n+1)%A304839(n+1))`
--/
-
-namespace A020886.P9718652492686148018
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A004525 (Int.tmod (A024364 (n + 1)) (A304839 (n + 1))).toNat
-
-end
-
-end A020886.P9718652492686148018
 
 /-! ## A020886.P4705581832223492056
 
@@ -6219,20 +6188,20 @@ end
 
 end A020891.P13536328071931614203
 
-/-! ## A020891.P7733183558175843428
+/-! ## A020891.P5064121268978636134
 
-`A317440(A020892(n+1))`
+`A005843(A020892(n+1))`
 -/
 
-namespace A020891.P7733183558175843428
+namespace A020891.P5064121268978636134
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A317440 (A020892 (n + 1)).toNat
+  A005843 (A020892 (n + 1)).toNat
 
 end
 
-end A020891.P7733183558175843428
+end A020891.P5064121268978636134
 
 /-! ## A020891.P647597022955061258
 
@@ -6248,21 +6217,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A020891.P647597022955061258
-
-/-! ## A020891.P17389763323644977866
-
-`A005843(A020892(n+1)%(n+4))`
--/
-
-namespace A020891.P17389763323644977866
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005843 (Int.tmod (A020892 (n + 1)) (n + 4 : ℤ)).toNat
-
-end
-
-end A020891.P17389763323644977866
 
 /-! ## A020891.P281749639941158591
 

@@ -54,7 +54,6 @@ import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C004
 import Seq.B003.C005
-import Seq.B003.C006
 import Seq.B004.C003
 import Seq.B004.C004
 import Seq.B005.C000
@@ -90,7 +89,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.generating_function
@@ -5981,29 +5979,6 @@ def P4456690903115669830.Spec : Prop :=
 
 end A351655
 
-/-! ## A351655.P417761889550056329
-
-`A151897(A046660(n+1)%A376601(n+1))`
--/
-
-namespace A351655.P417761889550056329
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A151897 (Int.tmod (A046660 (n + 1)) (A376601 (n + 1))).toNat
-
-end
-
-end A351655.P417761889550056329
-
-namespace A351655
-
-/-- `A151897(A046660(n+1)%A376601(n+1))` -/
-def P417761889550056329.Spec : Prop :=
-  ∀ n, P417761889550056329.a n = A351655 (n + 1)
-
-end A351655
-
 /-!
 # A351656: Dirichlet g.f.: Product_{p prime} 1 / (1 - p^(-s) - p^(-2*s) - p^(-3*s) - p^(-4*s)).
 
@@ -6028,29 +6003,6 @@ def P7142552291936618535.Spec : Prop :=
 theorem P7142552291936618535.correct : P7142552291936618535.Spec := by
   intro n
   simp only [A351656, Nat.add_sub_cancel]
-
-end A351656
-
-/-! ## A351656.P17370577315496034928
-
-`A374697(A375136(n+1)%A236403(n+1))`
--/
-
-namespace A351656.P17370577315496034928
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A374697 (Int.tmod (A375136 (n + 1)) (A236403 (n + 1))).toNat
-
-end
-
-end A351656.P17370577315496034928
-
-namespace A351656
-
-/-- `A374697(A375136(n+1)%A236403(n+1))` -/
-def P17370577315496034928.Spec : Prop :=
-  ∀ n, P17370577315496034928.a n = A351656 (n + 1)
 
 end A351656
 

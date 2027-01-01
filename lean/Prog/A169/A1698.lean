@@ -99,7 +99,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.floor_residues
@@ -2677,32 +2676,6 @@ namespace A169811
 /-- `or(2*n+1, n²+n)-∑[n+1]` -/
 def P4329376451070093190.Spec : Prop :=
   ∀ n, P4329376451070093190.a n = A169811 n
-
-end A169811
-
-/-! ## A169811.P15148726855702913566
-
-`xor(n%(3^n), ∑[n])`
--/
-
-namespace A169811.P15148726855702913566
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.xor (n % 3 ^ n) (∑ j ∈ Finset.range (n + 1), f1 j)
-
-end
-
-end A169811.P15148726855702913566
-
-namespace A169811
-
-/-- `xor(n%(3^n), ∑[n])` -/
-def P15148726855702913566.Spec : Prop :=
-  ∀ n, (P15148726855702913566.a n : ℤ) = A169811 n
 
 end A169811
 
@@ -8609,27 +8582,6 @@ end
 
 end A169867.P774328669625230791
 
-/-! ## A169867.P17022178401584860865
-
-`lt[A383722(n+1)%A121507(n+1), A381664(n+1)]`
--/
-
-namespace A169867.P17022178401584860865
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A383722 (n + 1)) (A121507 (n + 1))
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A381664 (n + 1)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
-
-end
-
-end A169867.P17022178401584860865
-
 /-!
 # A169868: Positions of zeros in binary expansion of the reciprocal of the golden ratio (0.618...).
 
@@ -9989,21 +9941,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A169897.P6933737041572082046
-
-/-! ## A169897.P7805364533586699107
-
-`A323238(A169891(n+1)%A196040(2*(n+1)))`
--/
-
-namespace A169897.P7805364533586699107
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A323238 (Int.tmod (A169891 (n + 1)) (A196040 (2 * (n + 1)))).toNat
-
-end
-
-end A169897.P7805364533586699107
 
 /-!
 # A169899: Carryless sum of {distinct numbers i in the range 1 <= i <= n such that there is a number j in the range 1 <= j <= n for which the carryless product i*j equals n}.

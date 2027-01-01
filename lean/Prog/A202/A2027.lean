@@ -65,7 +65,6 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
-import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
@@ -74,7 +73,6 @@ import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
-import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
@@ -414,21 +412,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A202704.P9086742722405624610
-
-/-! ## A202704.P3554184201771454658
-
-`A185356(A078358(n+1))%A000045(n+3)-A202691(n+1)`
--/
-
-namespace A202704.P3554184201771454658
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A185356 (A078358 (n + 1)).toNat) (A000045 (n + 3)) - A202691 (n + 1)
-
-end
-
-end A202704.P3554184201771454658
 
 /-!
 # A202705: Number of irreducible ways to split 1, 2, 3, ..., 3n into n arithmetic progressions each with 3 terms.
@@ -1179,21 +1162,6 @@ end
 
 end A202727.P9619888819888698578
 
-/-! ## A202727.P2358357604993552903
-
-`A004394(A325600(n+1)%A304024(2*n+1))`
--/
-
-namespace A202727.P2358357604993552903
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A004394 (Int.tmod (A325600 (n + 1)) (A304024 (2 * n + 1))).toNat
-
-end
-
-end A202727.P2358357604993552903
-
 /-!
 # A202728: Records in A067513.
 
@@ -1706,21 +1674,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A202735.P5497642876679965112
-
-/-! ## A202735.P4959921892968302008
-
-`A370047(A047110(n)%A169865(n+1))`
--/
-
-namespace A202735.P4959921892968302008
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A370047 (Int.tmod (A047110 n) (A169865 (n + 1))).toNat
-
-end
-
-end A202735.P4959921892968302008
 
 /-!
 # A202736: Number of n X 2 0..1 arrays with row sums equal and column sums unequal to adjacent columns.

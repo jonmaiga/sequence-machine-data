@@ -1699,29 +1699,6 @@ def P10946316949530707755.Spec : Prop :=
 
 end A334415
 
-/-! ## A334415.P6781187893373055193
-
-`round(n/ϕ²)%(n+1)`
--/
-
-namespace A334415.P6781187893373055193
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway ((n : ℝ) / Real.goldenRatio ^ 2)) (n + 1 : ℤ)
-
-end
-
-end A334415.P6781187893373055193
-
-namespace A334415
-
-/-- `round(n/ϕ²)%(n+1)` -/
-def P6781187893373055193.Spec : Prop :=
-  ∀ n, P6781187893373055193.a n = A334415 n
-
-end A334415
-
 /-! ## A334415.P2329362445808289013
 
 `floor(A195172(n)/2)`
@@ -3385,21 +3362,6 @@ end
 
 end A334442.P1860652429594927956
 
-/-! ## A334442.P2427930601787064005
-
-`A036036(1+n)%9`
--/
-
-namespace A334442.P2427930601787064005
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A036036 (1 + n)) 9
-
-end
-
-end A334442.P2427930601787064005
-
 /-! ## A334442.P3228754508404015287
 
 `and(7, A036036(Δ[n²]-n))`
@@ -3585,24 +3547,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A334454.P15291840644932569109
-
-/-! ## A334454.P2170997118205013894
-
-`∑[A333995(-xor(n, -1))%67]`
--/
-
-namespace A334454.P2170997118205013894
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A333995 (-Int.xor (n : ℤ) (-1)).toNat) 67
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A334454.P2170997118205013894
 
 /-! ## A334454.P5344506531690682197
 

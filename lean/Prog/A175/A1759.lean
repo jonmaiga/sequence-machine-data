@@ -88,6 +88,7 @@ import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
+import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
@@ -368,27 +369,20 @@ end
 
 end A175905.P6640268520353910796
 
-/-! ## A175905.P15235810341962070634
+/-! ## A175905.P1841515605535894091
 
-`lcm(4, A347907((1+n)%comp[∑[n]]))+1`
+`lcm(4, A347907(1+n))+1`
 -/
 
-namespace A175905.P15235810341962070634
+namespace A175905.P1841515605535894091
 noncomputable section
 
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-open Classical in
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.lcm 4 (A347907 ((1 + n) % SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n)) + 1
+  Int.lcm 4 (A347907 (1 + n)) + 1
 
 end
 
-end A175905.P15235810341962070634
+end A175905.P1841515605535894091
 
 /-! ## A175905.P17981287232573315698
 

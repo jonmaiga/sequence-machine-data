@@ -693,21 +693,6 @@ end
 
 end A141810.P16007842215990575908
 
-/-! ## A141810.P3787804914829510340
-
-`A394674(n+1)%A002189(n)`
--/
-
-namespace A141810.P3787804914829510340
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A394674 (n + 1)) (A002189 n)
-
-end
-
-end A141810.P3787804914829510340
-
 /-!
 # A141811: Partial Catalan numbers: triangle read by rows n = 1, 2, 3, ... and columns k = 0, 1, ..., n-1.
 

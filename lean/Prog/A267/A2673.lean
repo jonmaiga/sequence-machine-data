@@ -961,32 +961,6 @@ def P356890394542522568.Spec : Prop :=
 
 end A267309
 
-/-! ## A267309.P7085363852573379931
-
-`∑[A016725(-xor(n, -1))%(32*A005286(n))]`
--/
-
-namespace A267309.P7085363852573379931
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A016725 (-Int.xor (n : ℤ) (-1)).toNat) (32 * A005286 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A267309.P7085363852573379931
-
-namespace A267309
-
-/-- `∑[A016725(-xor(n, -1))%(32*A005286(n))]` -/
-def P7085363852573379931.Spec : Prop :=
-  ∀ n, P7085363852573379931.a n = A267309 (n + 1)
-
-end A267309
-
 /-! ## A267309.P7821699450119643871
 
 `∑[2*∑{d}[2*(n+1), A086932(#)]]`

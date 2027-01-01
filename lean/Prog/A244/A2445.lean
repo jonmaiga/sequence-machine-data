@@ -65,7 +65,6 @@ import Seq.B004.C002
 import Seq.B004.C003
 import Seq.B004.C004
 import Seq.B005.C000
-import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B006.C001
@@ -232,36 +231,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A244504.P9295237798746495851
-
-/-! ## A244504.P3178866582161037948
-
-`a(n-1)+(3*A334087(n+2))%A158493(n)` with `a(0)=3`
--/
-
-namespace A244504.P3178866582161037948
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [3] fun n a =>
-  a (n - 1) + Int.tmod (3 * A334087 (n + 2)) (A158493 n)
-
-end
-
-end A244504.P3178866582161037948
-
-/-! ## A244504.P10421839080632178108
-
-`(a(n-1)+3*A334087(n+2))%A115226(n+1)` with `a(0)=3`
--/
-
-namespace A244504.P10421839080632178108
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [3] fun n a =>
-  Int.tmod (a (n - 1) + 3 * A334087 (n + 2)) (A115226 (n + 1))
-
-end
-
-end A244504.P10421839080632178108
 
 /-! ## A244504.P10528786070546431577
 
@@ -1168,21 +1137,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A244508.P14859374756808637141
-
-/-! ## A244508.P12873762807023444142
-
-`A182908(n+1)%(A024622(n)%A000051(n))`
--/
-
-namespace A244508.P12873762807023444142
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A182908 (n + 1)) (Int.tmod (A024622 n) (A000051 n))
-
-end
-
-end A244508.P12873762807023444142
 
 /-! ## A244508.P4193918929651375596
 
@@ -7225,21 +7179,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A244581.P11708066535143893433
-
-/-! ## A244581.P10998397386737901790
-
-`A083901(A380401(n)%A380393(2*(n+2)))`
--/
-
-namespace A244581.P10998397386737901790
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A083901 (Int.tmod (A380401 n) (A380393 (2 * (n + 2)))).toNat
-
-end
-
-end A244581.P10998397386737901790
 
 /-!
 # A244583: a(n) = sum of all divisors of all positive integers <= prime(n).

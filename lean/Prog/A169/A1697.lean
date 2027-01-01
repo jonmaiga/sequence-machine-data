@@ -42,7 +42,7 @@ import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C046
 import Seq.B000.C047
-import Seq.B000.C051
+import Seq.B000.C052
 import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
@@ -7837,24 +7837,6 @@ end
 
 end A169747.P8069132423884039034
 
-/-! ## A169747.P13208935253493896541
-
-`A064989(A257738(n+1))%Δ[A343677(n)]`
--/
-
-namespace A169747.P13208935253493896541
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A343677 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A064989 (A257738 (n + 1)).toNat) (f1 (n + 1) - f1 n)
-
-end
-
-end A169747.P13208935253493896541
-
 /-! ## A169747.P16921678705888052772
 
 `A001221(A072828(n+1))*A064989(A257738(n+1))`
@@ -7875,21 +7857,6 @@ end A169747.P16921678705888052772
 
 The programs for A169748, there is no canonical definition to state claims against.
 -/
-
-/-! ## A169748.P14965903017896723250
-
-`A169755(n+1)%A000173(n+1)`
--/
-
-namespace A169748.P14965903017896723250
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A169755 (n + 1)) (A000173 (n + 1))
-
-end
-
-end A169748.P14965903017896723250
 
 /-! ## A169748.P13716276008713970882
 
@@ -12255,24 +12222,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A169799.P11331550897022958074
-
-/-! ## A169799.P9287648460898231202
-
-`∑[A169820(-xor(n, -1))%11]`
--/
-
-namespace A169799.P9287648460898231202
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A169820 (-Int.xor (n : ℤ) (-1)).toNat) 11
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A169799.P9287648460898231202
 
 /-! ## A169799.P16029424330162316921
 

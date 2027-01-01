@@ -6781,24 +6781,6 @@ end
 
 end A327332.P3488013228765972808
 
-/-! ## A327332.P9805935679169919307
-
-`∑[A327333(A028310(n))]%A000040(50*(n+1))-1`
--/
-
-namespace A327332.P9805935679169919307
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A327333 (A028310 n).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (∑ j ∈ Finset.range (n + 1), f1 j) (A000040 (50 * (n + 1))) - 1
-
-end
-
-end A327332.P9805935679169919307
-
 /-!
 # A327333: Number of elements added at n-th stage to the toothpick structure of A327332.
 
@@ -7483,21 +7465,6 @@ end A327348.P1991234043529725588
 
 The programs for A327352, there is no canonical definition to state claims against.
 -/
-
-/-! ## A327352.P13528408302074840224
-
-`A327355(A003603(n+1)%A327355(n))`
--/
-
-namespace A327352.P13528408302074840224
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A327355 (Int.tmod (A003603 (n + 1)) (A327355 n)).toNat
-
-end
-
-end A327352.P13528408302074840224
 
 /-! ## A327352.P2304175601171930293
 
@@ -9316,21 +9283,6 @@ end
 
 end A327392.P16903779806070519534
 
-/-! ## A327392.P10647934724264169187
-
-`A112798(A011760(n+2)%A307745(n+1))`
--/
-
-namespace A327392.P10647934724264169187
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A112798 (Int.tmod (A011760 (n + 2)) (A307745 (n + 1))).toNat
-
-end
-
-end A327392.P10647934724264169187
-
 /-! ## A327392.P13493392137266181612
 
 `A112798(comp[A110112(n)-A068932(n)])`
@@ -9641,21 +9593,6 @@ end
 
 end A327395.P4663078155542511402
 
-/-! ## A327395.P12316999001830876973
-
-`A327404(n+1)%A006497(n)`
--/
-
-namespace A327395.P12316999001830876973
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A327404 (n + 1)) (A006497 n)
-
-end
-
-end A327395.P12316999001830876973
-
 /-! ## A327395.P15145897109448519237
 
 `and(A035344(n), A327404(n+1))`
@@ -9685,36 +9622,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A327395.P13876707702366588479
-
-/-! ## A327395.P17189779229621391143
-
-`A327404(n+1)%A002317(n)`
--/
-
-namespace A327395.P17189779229621391143
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A327404 (n + 1)) (A002317 n)
-
-end
-
-end A327395.P17189779229621391143
-
-/-! ## A327395.P8733185801376520891
-
-`A327404(n+1)%A000980(n)`
--/
-
-namespace A327395.P8733185801376520891
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A327404 (n + 1)) (A000980 n)
-
-end
-
-end A327395.P8733185801376520891
 
 /-! ## A327395.P15143589828253464715
 

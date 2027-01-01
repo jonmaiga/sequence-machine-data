@@ -86,7 +86,6 @@ import Seq.Opaque.C001
 import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
-import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
@@ -4480,29 +4479,6 @@ def P8371269193055617934.Spec : Prop :=
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P8371269193055617934.correct : P8371269193055617934.Spec := by
   sequence_tactic Tactics.keepers_merged_references [A074608] [A074608.P8371269193055617934.a, A074608.P13147997992987809488.a] [A007051, A007051.P7538091996316338365.a, A120741, A120741.P5110243079029674494.a]
-
-end A074608
-
-/-! ## A074608.P4389758892991326137
-
-`lcm(2, A081336(n)%A121199(n))`
--/
-
-namespace A074608.P4389758892991326137
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.lcm 2 (Int.tmod (A081336 n) (A121199 n))
-
-end
-
-end A074608.P4389758892991326137
-
-namespace A074608
-
-/-- `lcm(2, A081336(n)%A121199(n))` -/
-def P4389758892991326137.Spec : Prop :=
-  ∀ n, (P4389758892991326137.a n : ℤ) = A074608 n
 
 end A074608
 
@@ -11783,52 +11759,6 @@ def P7618707433342157597.Spec : Prop :=
 
 end A074628
 
-/-! ## A074628.P11004894234692601800
-
-`A232436(n+1)%A014005(n)`
--/
-
-namespace A074628.P11004894234692601800
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A232436 (n + 1)) (A014005 n)
-
-end
-
-end A074628.P11004894234692601800
-
-namespace A074628
-
-/-- `A232436(n+1)%A014005(n)` -/
-def P11004894234692601800.Spec : Prop :=
-  ∀ n, P11004894234692601800.a n = A074628 (n + 1)
-
-end A074628
-
-/-! ## A074628.P268121940079375310
-
-`A232436(n+1)%A001816(n)`
--/
-
-namespace A074628.P268121940079375310
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A232436 (n + 1)) (A001816 n)
-
-end
-
-end A074628.P268121940079375310
-
-namespace A074628
-
-/-- `A232436(n+1)%A001816(n)` -/
-def P268121940079375310.Spec : Prop :=
-  ∀ n, P268121940079375310.a n = A074628 (n + 1)
-
-end A074628
-
 /-! ## A074628.P7288617441120916055
 
 `and(A107955(n), A232436(n+1))`
@@ -16135,21 +16065,6 @@ end
 
 end A074671.P4119389820645198232
 
-/-! ## A074671.P3354041014621662887
-
-`A235157(n+1)%A075466(n)`
--/
-
-namespace A074671.P3354041014621662887
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A235157 (n + 1)) (A075466 n)
-
-end
-
-end A074671.P3354041014621662887
-
 /-! ## A074671.P13172381025659183805
 
 `∩[A031987(n+1), A045707(n+1)]`
@@ -16171,21 +16086,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A074671.P13172381025659183805
-
-/-! ## A074671.P3617986648317543272
-
-`A235157(n+1)%A063433(n)`
--/
-
-namespace A074671.P3617986648317543272
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A235157 (n + 1)) (A063433 n)
-
-end
-
-end A074671.P3617986648317543272
 
 /-!
 # A074672: Differences between successive five-digit distinct-digit primes.
@@ -16637,75 +16537,6 @@ namespace A074673
 /-- `min(A235156(n+1), A235157(n+1))` -/
 def P1857182367141137302.Spec : Prop :=
   ∀ n, P1857182367141137302.a n = A074673 (n + 1)
-
-end A074673
-
-/-! ## A074673.P12442685693218759457
-
-`A235156(n+1)%A221286(n)`
--/
-
-namespace A074673.P12442685693218759457
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A235156 (n + 1)) (A221286 n)
-
-end
-
-end A074673.P12442685693218759457
-
-namespace A074673
-
-/-- `A235156(n+1)%A221286(n)` -/
-def P12442685693218759457.Spec : Prop :=
-  ∀ n, P12442685693218759457.a n = A074673 (n + 1)
-
-end A074673
-
-/-! ## A074673.P2599802561265948822
-
-`A235156(n+1)%A098808(n)`
--/
-
-namespace A074673.P2599802561265948822
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A235156 (n + 1)) (A098808 n)
-
-end
-
-end A074673.P2599802561265948822
-
-namespace A074673
-
-/-- `A235156(n+1)%A098808(n)` -/
-def P2599802561265948822.Spec : Prop :=
-  ∀ n, P2599802561265948822.a n = A074673 (n + 1)
-
-end A074673
-
-/-! ## A074673.P12454957247332863234
-
-`A235156(n+1)%A063054(n)`
--/
-
-namespace A074673.P12454957247332863234
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A235156 (n + 1)) (A063054 n)
-
-end
-
-end A074673.P12454957247332863234
-
-namespace A074673
-
-/-- `A235156(n+1)%A063054(n)` -/
-def P12454957247332863234.Spec : Prop :=
-  ∀ n, P12454957247332863234.a n = A074673 (n + 1)
 
 end A074673
 
@@ -19734,21 +19565,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A074690.P5416637999049925970
-
-/-! ## A074690.P9660452916859713854
-
-`A122350(A122334(n)%A233353(n+1))`
--/
-
-namespace A074690.P9660452916859713854
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A122350 (Int.tmod (A122334 n) (A233353 (n + 1))).toNat
-
-end
-
-end A074690.P9660452916859713854
 
 /-!
 # A074691: Squarefree Fibonacci numbers with odd number of prime factors.

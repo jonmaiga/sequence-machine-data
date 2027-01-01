@@ -85,6 +85,7 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
+import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
@@ -3195,60 +3196,6 @@ end
 
 end A046309.P13786890847325099238
 
-/-! ## A046309.P9109500505177437766
-
-`record[A318518(A046311(n+1)%A069273(n+1))]`
--/
-
-namespace A046309.P9109500505177437766
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A318518 (Int.tmod (A046311 (n + 1)) (A069273 (n + 1))).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A046309.P9109500505177437766
-
-/-! ## A046309.P13045036658027926522
-
-`record[A332893(A046311(n+1))%A069272(n+1)]`
--/
-
-namespace A046309.P13045036658027926522
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A332893 (A046311 (n + 1)).toNat) (A069272 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A046309.P13045036658027926522
-
-/-! ## A046309.P12379012702680210421
-
-`record[A318518(A046311(n+1))%A137484(n+1)]`
--/
-
-namespace A046309.P12379012702680210421
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A318518 (A046311 (n + 1)).toNat) (A137484 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A046309.P12379012702680210421
-
 /-! ## A046309.P11632913222136499076
 
 `record[A273943(A273943(A046313(n+1)))]`
@@ -3360,42 +3307,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A046310.P13030199551371062343
-
-/-! ## A046310.P2968615775005009560
-
-`record[A332893(A046312(n+1))%A083815(n+1)]`
--/
-
-namespace A046310.P2968615775005009560
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A332893 (A046312 (n + 1)).toNat) (A083815 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A046310.P2968615775005009560
-
-/-! ## A046310.P17872202979338606968
-
-`record[A332893(A046312(n+1)%A137484(n+1))]`
--/
-
-namespace A046310.P17872202979338606968
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A332893 (Int.tmod (A046312 (n + 1)) (A137484 (n + 1))).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A046310.P17872202979338606968
 
 /-! ## A046310.P18423106775573534090
 
@@ -3999,58 +3910,6 @@ namespace A046312
 /-- `record[A318518(A069272(n+1)-A046314(n+1))]` -/
 def P12854013808371331993.Spec : Prop :=
   ∀ n, P12854013808371331993.a n = A046312 (n + 1)
-
-end A046312
-
-/-! ## A046312.P7423635140391325065
-
-`record[A332893(A046314(n+1)%A069275(n+1))]`
--/
-
-namespace A046312.P7423635140391325065
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A332893 (Int.tmod (A046314 (n + 1)) (A069275 (n + 1))).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A046312.P7423635140391325065
-
-namespace A046312
-
-/-- `record[A332893(A046314(n+1)%A069275(n+1))]` -/
-def P7423635140391325065.Spec : Prop :=
-  ∀ n, P7423635140391325065.a n = A046312 (n + 1)
-
-end A046312
-
-/-! ## A046312.P11811939531470306480
-
-`record[A332893(A046314(n+1))%A112444(n+1)]`
--/
-
-namespace A046312.P11811939531470306480
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A332893 (A046314 (n + 1)).toNat) (A112444 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A046312.P11811939531470306480
-
-namespace A046312
-
-/-- `record[A332893(A046314(n+1))%A112444(n+1)]` -/
-def P11811939531470306480.Spec : Prop :=
-  ∀ n, P11811939531470306480.a n = A046312 (n + 1)
 
 end A046312
 

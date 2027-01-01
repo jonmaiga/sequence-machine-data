@@ -7,7 +7,6 @@ import Seq.B000.C007
 import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
-import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C021
 import Seq.B000.C024
@@ -19,7 +18,6 @@ import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C042
 import Seq.B000.C046
-import Seq.B000.C052
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -2954,21 +2952,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A147081.P10196854979436769935
-
-/-! ## A147081.P1514506395438462373
-
-`A390551(A005710(n+1)%A358404(2*(n+2)))`
--/
-
-namespace A147081.P1514506395438462373
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A390551 (Int.tmod (A005710 (n + 1)) (A358404 (2 * (n + 2)))).toNat
-
-end
-
-end A147081.P1514506395438462373
 
 /-!
 # A147082: Number of n X n binary arrays symmetric under 180 degree rotation with all ones connected only in a 10000-11111-10000 pattern in any orientation.

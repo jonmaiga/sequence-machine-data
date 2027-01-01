@@ -2955,21 +2955,6 @@ end
 
 end A365172.P12836652230347929021
 
-/-! ## A365172.P13443605922914136606
-
-`A400453(n+1)%A083629(A003557(n+1))`
--/
-
-namespace A365172.P13443605922914136606
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A400453 (n + 1)) (A083629 (A003557 (n + 1)).toNat)
-
-end
-
-end A365172.P13443605922914136606
-
 /-! ## A365172.P9189703647775307338
 
 `A400453(n+1)+A336642(A046143(3*n+4))`
@@ -3029,21 +3014,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A365172.P18293231441140718331
-
-/-! ## A365172.P5071197362598107992
-
-`A400453(n+1)%A008000(A034296(n))`
--/
-
-namespace A365172.P5071197362598107992
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A400453 (n + 1)) (A008000 (A034296 n).toNat)
-
-end
-
-end A365172.P5071197362598107992
 
 /-!
 # A365173: The number of divisors d of n such that gcd(d, n/d) is an exponentially odd number (A268335).

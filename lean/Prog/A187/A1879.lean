@@ -3129,24 +3129,6 @@ end A187928.P528413802969694395
 The programs for A187929, there is no canonical definition to state claims against.
 -/
 
-/-! ## A187929.P15627194411217609925
-
-`record[A215457(n+1)%A115010(n+1)]`
--/
-
-namespace A187929.P15627194411217609925
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A215457 (n + 1)) (A115010 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A187929.P15627194411217609925
-
 /-! ## A187929.P17444181948721682422
 
 `record[A215457(A118168(n))]`
@@ -3164,24 +3146,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A187929.P17444181948721682422
-
-/-! ## A187929.P16478491402965249702
-
-`record[A215457(n+1)%A095275(n)]`
--/
-
-namespace A187929.P16478491402965249702
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A215457 (n + 1)) (A095275 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A187929.P16478491402965249702
 
 /-! ## A187929.P862537130004832556
 

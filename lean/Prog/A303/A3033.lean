@@ -86,7 +86,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
@@ -4478,51 +4477,6 @@ end A303377.P15419523886656548422
 The programs for A303378, there is no canonical definition to state claims against.
 -/
 
-/-! ## A303378.P6184252756061066690
-
-`A000224(A244580(n+1)%A381372(n+1))`
--/
-
-namespace A303378.P6184252756061066690
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000224 (Int.tmod (A244580 (n + 1)) (A381372 (n + 1))).toNat
-
-end
-
-end A303378.P6184252756061066690
-
-/-! ## A303378.P14943533001707649131
-
-`A051059(A244580(n+1))%A245100(2*n+3)`
--/
-
-namespace A303378.P14943533001707649131
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A051059 (A244580 (n + 1)).toNat) (A245100 (2 * n + 3))
-
-end
-
-end A303378.P14943533001707649131
-
-/-! ## A303378.P3582162489456678615
-
-`A000224(A244580(n+1))%A300121(2*n+3)`
--/
-
-namespace A303378.P3582162489456678615
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A000224 (A244580 (n + 1)).toNat) (A300121 (2 * n + 3))
-
-end
-
-end A303378.P3582162489456678615
-
 /-! ## A303378.P7500366461954742459
 
 `A244580(A244580(A071562(A245100(A244580(n+1)))))`
@@ -4537,21 +4491,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A303378.P7500366461954742459
-
-/-! ## A303378.P9416717797494512207
-
-`A000224(A244580(n+1)%A099971(n+1))`
--/
-
-namespace A303378.P9416717797494512207
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000224 (Int.tmod (A244580 (n + 1)) (A099971 (n + 1))).toNat
-
-end
-
-end A303378.P9416717797494512207
 
 /-!
 # A303381: Expansion of Product_{n>=1} ((1 + (8*x)^n)/(1 - (8*x)^n))^(1/8).
@@ -5627,24 +5566,6 @@ end A303386.P2785270546961811522
 The programs for A303387, there is no canonical definition to state claims against.
 -/
 
-/-! ## A303387.P16483628833423879893
-
-`A303490(n)%p?[gcd(2, n)^(n+1)-1]`
--/
-
-namespace A303387.P16483628833423879893
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (Nat.gcd 2 n ^ (n + 1) : ℤ) - 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A303490 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
-
-end
-
-end A303387.P16483628833423879893
-
 /-! ## A303387.P5830369275973317173
 
 `A303490(A001096(n))`
@@ -5875,24 +5796,6 @@ end A303395.P3443096571278414075
 
 The programs for A303396, there is no canonical definition to state claims against.
 -/
-
-/-! ## A303396.P4469168183049925235
-
-`A303491(n)%p?[gcd(2, n)^(n+1)-1]`
--/
-
-namespace A303396.P4469168183049925235
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (Nat.gcd 2 n ^ (n + 1) : ℤ) - 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A303491 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
-
-end
-
-end A303396.P4469168183049925235
 
 /-! ## A303396.P5405275209121263287
 

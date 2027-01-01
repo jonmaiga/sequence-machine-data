@@ -4605,32 +4605,6 @@ def P12870946057012889577.Spec : Prop :=
 
 end A334236
 
-/-! ## A334236.P4729723764681013752
-
-`floor(∑[2-a(n-3)]/3)%A263392(n+5)` with `a(0)=2, a(1)=3, a(2)=3, a(3)=2`
--/
-
-namespace A334236.P4729723764681013752
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.rec [2, 3, 3, 2] fun n f1 =>
-  2 - f1 (n - 3)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊((∑ j ∈ Finset.range (n + 1), f1 j : ℤ) : ℚ) / 3⌋ (A263392 (n + 5))
-
-end
-
-end A334236.P4729723764681013752
-
-namespace A334236
-
-/-- `floor(∑[2-a(n-3)]/3)%A263392(n+5)` -/
-def P4729723764681013752.Spec : Prop :=
-  ∀ n, P4729723764681013752.a n = A334236 n
-
-end A334236
-
 /-! ## A334236.P6637706300625591743
 
 `∑[A103368(A016873(n)²)]`

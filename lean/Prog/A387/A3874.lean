@@ -1937,21 +1937,6 @@ end
 
 end A387417.P10481141044185089290
 
-/-! ## A387417.P9769166765280782239
-
-`A289441(A006039(n+1)%A042894(n))`
--/
-
-namespace A387417.P9769166765280782239
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A289441 (Int.tmod (A006039 (n + 1)) (A042894 n)).toNat
-
-end
-
-end A387417.P9769166765280782239
-
 /-!
 # A387418: Numbers k such that the odd part of (1+k) divides (1 + odd part of A034448(k)), where A034448 is unitary sigma (usigma).
 

@@ -12,7 +12,6 @@ import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
-import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
@@ -3793,27 +3792,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A268425.P1446847069794607472
-
-/-!
-# A268426: Primes of the form p^2 + 12*q^2, p, q primes.
-
-The programs for A268426, there is no canonical definition to state claims against.
--/
-
-/-! ## A268426.P10819477328746973274
-
-`A068228(A269861(n+1)%A005820(n+1))`
--/
-
-namespace A268426.P10819477328746973274
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A068228 (Int.tmod (A269861 (n + 1)) (A005820 (n + 1))).toNat
-
-end
-
-end A268426.P10819477328746973274
 
 /-!
 # A268428: a(n) = (3*(n^2+n+99)+cos(Pi*n/2)-sin(Pi*n/2))/2.

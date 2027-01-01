@@ -91,7 +91,6 @@ import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
-import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
@@ -3025,21 +3024,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A003033.P15610844470698985936
-
-/-! ## A003033.P8790279748957554218
-
-`A193945(A001462(2*n+3)%A299782(n+1))`
--/
-
-namespace A003033.P8790279748957554218
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A193945 (Int.tmod (A001462 (2 * n + 3)) (A299782 (n + 1))).toNat
-
-end
-
-end A003033.P8790279748957554218
 
 /-!
 # A003035: Maximum number of 3-tree rows in n-tree orchard problem.
@@ -6143,29 +6127,6 @@ def P3856047819748507631.Spec : Prop :=
 
 end A003059
 
-/-! ## A003059.P10459021902965768038
-
-`floor(sqrt(n))%(n+1)+1`
--/
-
-namespace A003059.P10459021902965768038
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.sqrt n % (n + 1) + 1
-
-end
-
-end A003059.P10459021902965768038
-
-namespace A003059
-
-/-- `floor(sqrt(n))%(n+1)+1` -/
-def P10459021902965768038.Spec : Prop :=
-  ∀ n, (P10459021902965768038.a n : ℤ) = A003059 (n + 1)
-
-end A003059
-
 /-! ## A003059.P17352358068895053905
 
 `char[n²]+a(n-1)` with `a(0)=1`
@@ -7048,32 +7009,6 @@ def P1640079646269315604.Spec : Prop :=
 /-- Found by the tactic `keepers_merged`. -/
 theorem P1640079646269315604.correct : P1640079646269315604.Spec := by
   sequence_tactic Tactics.keepers_merged [A003063] [A003063.P1640079646269315604.f1, A003063.P1640079646269315604.a, A003063.P3137776878251869551.a] []
-
-end A003063
-
-/-! ## A003063.P6096051848227471062
-
-`(3^n-∑[2^n]-1)%or(2, 3^n-1)`
--/
-
-namespace A003063.P6096051848227471062
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 ^ n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ((3 ^ n : ℤ) - ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ) - 1) (Int.lor 2 ((3 ^ n : ℤ) - 1))
-
-end
-
-end A003063.P6096051848227471062
-
-namespace A003063
-
-/-- `(3^n-∑[2^n]-1)%or(2, 3^n-1)` -/
-def P6096051848227471062.Spec : Prop :=
-  ∀ n, P6096051848227471062.a n = A003063 (n + 1)
 
 end A003063
 

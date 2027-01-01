@@ -15,7 +15,6 @@ import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C015
-import Seq.B000.C016
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
@@ -90,7 +89,6 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
-import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -101,7 +99,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.unfold_grind_references
@@ -4327,29 +4324,6 @@ def P6302053316773950399.Spec : Prop :=
 
 end A057353
 
-/-! ## A057353.P5990169642649561424
-
-`floor(n-n/4)%(n+1)`
--/
-
-namespace A057353.P5990169642649561424
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊(n : ℚ) - (n : ℚ) / 4⌋ (n + 1 : ℤ)
-
-end
-
-end A057353.P5990169642649561424
-
-namespace A057353
-
-/-- `floor(n-n/4)%(n+1)` -/
-def P5990169642649561424.Spec : Prop :=
-  ∀ n, P5990169642649561424.a n = A057353 n
-
-end A057353
-
 /-! ## A057353.P2721877443072699701
 
 `n-round(C(n+1, n)/4)`
@@ -7118,29 +7092,6 @@ namespace A057359
 /-- `∑[char[gcd(7, n*(n+4))+n]]` -/
 def P14096195183617009318.Spec : Prop :=
   ∀ n, (P14096195183617009318.a n : ℤ) = A057359 n
-
-end A057359
-
-/-! ## A057359.P4164333110410617138
-
-`(n-ceil(2*n/7))%(n+2)`
--/
-
-namespace A057359.P4164333110410617138
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ((n : ℤ) - ⌈2 * ((n : ℚ) / 7)⌉) (n + 2 : ℤ)
-
-end
-
-end A057359.P4164333110410617138
-
-namespace A057359
-
-/-- `(n-ceil(2*n/7))%(n+2)` -/
-def P4164333110410617138.Spec : Prop :=
-  ∀ n, P4164333110410617138.a n = A057359 n
 
 end A057359
 
@@ -10352,27 +10303,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A057368.P15514516925183974076
-
-/-!
-# A057371: Numbers k that can be expressed as k = w+x = y*z with w*x = k*(y+z) where w, x, y, and z are all positive integers.
-
-The programs for A057371, there is no canonical definition to state claims against.
--/
-
-/-! ## A057371.P14676530066373138272
-
-`A001694(A085837(n+5)%A229145(n+1))`
--/
-
-namespace A057371.P14676530066373138272
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001694 (Int.tmod (A085837 (n + 5)) (A229145 (n + 1))).toNat
-
-end
-
-end A057371.P14676530066373138272
 
 /-!
 # A057372: Numbers k that can be expressed as k = w + x = y*z with w*x = y^3 + z^3 where w, x, y, and z are all positive integers.

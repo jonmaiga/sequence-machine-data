@@ -51,7 +51,6 @@ import Seq.B003.C006
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C003
-import Seq.B004.C004
 import Seq.B005.C002
 import Seq.B006.C002
 import Seq.B008.C001
@@ -70,6 +69,7 @@ import Seq.Opaque.C010
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
+import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
@@ -3869,21 +3869,6 @@ end
 
 end A389343.P7844638586335610790
 
-/-! ## A389343.P6859366924263476103
-
-`A035377(n)+A189631(A000716(n))%A002863(2*n+3)`
--/
-
-namespace A389343.P6859366924263476103
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A035377 n + Int.tmod (A189631 (A000716 n).toNat) (A002863 (2 * n + 3))
-
-end
-
-end A389343.P6859366924263476103
-
 /-!
 # A389344: Irregular triangle read by rows: T(n,k) is the number of partitions of n into k distinct parts containing k as a part.
 
@@ -4462,36 +4447,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A389362.P15992466576287737005
-
-/-! ## A389362.P3120828950767806666
-
-`A001221(n+1)+A341624(n+1)%A152799(n)`
--/
-
-namespace A389362.P3120828950767806666
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001221 (n + 1) + Int.tmod (A341624 (n + 1)) (A152799 n)
-
-end
-
-end A389362.P3120828950767806666
-
-/-! ## A389362.P17361424414480174553
-
-`A000005(n+1)-A015995(A340149(n+1)%A342383(3*(n+1)))`
--/
-
-namespace A389362.P17361424414480174553
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000005 (n + 1) - A015995 (Int.tmod (A340149 (n + 1)) (A342383 (3 * (n + 1)))).toNat
-
-end
-
-end A389362.P17361424414480174553
 
 /-!
 # A389363: a(n) is the number of isosceles trapezoids in a triangular grid of side length n.

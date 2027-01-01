@@ -1609,21 +1609,6 @@ end
 
 end A321725.P415542643839002667
 
-/-! ## A321725.P9237823931192486122
-
-`A079210(A272919(n+1)%A073162(n+1))`
--/
-
-namespace A321725.P9237823931192486122
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A079210 (Int.tmod (A272919 (n + 1)) (A073162 (n + 1))).toNat
-
-end
-
-end A321725.P9237823931192486122
-
 /-! ## A321725.P14480286253877484019
 
 `A306286((A064896(n+2)-1)/2*A000079(n))`
@@ -2619,21 +2604,6 @@ end
 
 end A321746.P6581289941667101919
 
-/-! ## A321746.P16587382333329440847
-
-`A321914(A028310(n))%A323605(n)`
--/
-
-namespace A321746.P16587382333329440847
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A321914 (A028310 n).toNat) (A323605 n)
-
-end
-
-end A321746.P16587382333329440847
-
 /-!
 # A321747: Sum of coefficients of elementary symmetric functions in the monomial symmetric function of the integer partition with Heinz number n.
 
@@ -2917,21 +2887,6 @@ end
 
 end A321748.P6150286587143670313
 
-/-! ## A321748.P2040929520641935347
-
-`A321915(A000007(n)+n)%A092955(n+2)`
--/
-
-namespace A321748.P2040929520641935347
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A321915 (A000007 n + (n : ℤ)).toNat) (A092955 (n + 2))
-
-end
-
-end A321748.P2040929520641935347
-
 /-!
 # A321749: Irregular triangle read by rows where T(H(u),H(v)) is the coefficient of e(v) in h(u) or, equivalently, the coefficient of h(v) in e(u), where H is Heinz number, e is elementary symmetric functions, and h is homogeneous symmetric functions.
 
@@ -3189,21 +3144,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A321752.P11382087708046622660
-
-/-! ## A321752.P1015666084519149906
-
-`A321918(A028310(n))%A323605(n)`
--/
-
-namespace A321752.P1015666084519149906
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A321918 (A028310 n).toNat) (A323605 n)
-
-end
-
-end A321752.P1015666084519149906
 
 /-!
 # A321753: Sum of coefficients of elementary symmetric functions in the power sum symmetric function indexed by the integer partition with Heinz number n.
@@ -3982,21 +3922,6 @@ end
 
 end A321761.P14490071383780270614
 
-/-! ## A321761.P6314676870122723383
-
-`A290453(A106611(n)%A290469(n+1))`
--/
-
-namespace A321761.P6314676870122723383
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A290453 (Int.tmod (A106611 n) (A290469 (n + 1))).toNat
-
-end
-
-end A321761.P6314676870122723383
-
 /-! ## A321761.P13982920020111124611
 
 `A257217(A321439(n+1)%A231227(n+1))`
@@ -4197,27 +4122,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A321765.P6661004110962262495
-
-/-!
-# A321767: Reverse runs of nonzero digits in ternary expansion of n and convert back to decimal.
-
-The programs for A321767, there is no canonical definition to state claims against.
--/
-
-/-! ## A321767.P11086984649551879927
-
-`A321726(A321464(n)%A110752(n+1))`
--/
-
-namespace A321767.P11086984649551879927
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A321726 (Int.tmod (A321464 n) (A110752 (n + 1))).toNat
-
-end
-
-end A321767.P11086984649551879927
 
 /-!
 # A321768: Consider the ternary tree of triples P(n, k) with n > 0 and 0 < k <= 3^(n-1), such that P(1, 1) = [3; 4; 5] and each triple t on some row branches to the triples A*t, B*t, C*t on the next row (with A = [1, -2, 2; 2, -1, 2; 2, -2, 3], B = [1, 2, 2; 2, 1, 2; 2, 2, 3] and C = [-1, 2, 2; -2, 1, 2; -2, 2, 3]); T(n, k) is the first component of P(n, k).
@@ -7199,21 +7103,6 @@ end A321790.P17999170542687075562
 
 The programs for A321791, there is no canonical definition to state claims against.
 -/
-
-/-! ## A321791.P9622063707209109211
-
-`A339649(n)%A398648(n+1)`
--/
-
-namespace A321791.P9622063707209109211
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A339649 n) (A398648 (n + 1))
-
-end
-
-end A321791.P9622063707209109211
 
 /-! ## A321791.P18179350339016587116
 

@@ -112,7 +112,6 @@ import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind_references
-import Tactics.Generated.unfold_norm_num
 import Tactics.generating_function
 import Tactics.unfold_references
 
@@ -1103,21 +1102,6 @@ end
 
 end A118914.P6037161976810937383
 
-/-! ## A118914.P15874940678858693297
-
-`A001222(A141810(n+2)%A141815(n+1))`
--/
-
-namespace A118914.P15874940678858693297
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001222 (Int.tmod (A141810 (n + 2)) (A141815 (n + 1))).toNat
-
-end
-
-end A118914.P15874940678858693297
-
 /-!
 # A118915: Primes p such that (p^2 + 5)/6 is prime.
 
@@ -2035,33 +2019,6 @@ namespace A118920
 /-- `2*A128899(comp[∑[n]])` -/
 def P14376119568156847815.Spec : Prop :=
   ∀ n, P14376119568156847815.a n = A118920 (n + 1)
-
-end A118920
-
-/-! ## A118920.P14656805062212563952
-
-`A039598(n)+A039598(n%(n+1))`
--/
-
-namespace A118920.P14656805062212563952
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A039598 n + A039598 (n % (n + 1))
-
-end
-
-end A118920.P14656805062212563952
-
-namespace A118920
-
-/-- `A039598(n)+A039598(n%(n+1))` -/
-def P14656805062212563952.Spec : Prop :=
-  ∀ n, P14656805062212563952.a n = A118920 (n + 1)
-
-/-- Found by the tactic `unfold_norm_num`. -/
-theorem P14656805062212563952.correct : P14656805062212563952.Spec := by
-  sequence_tactic Tactics.unfold_norm_num [A118920] [A118920.P14656805062212563952.a, A118920.P14137352841196939575.a] []
 
 end A118920
 

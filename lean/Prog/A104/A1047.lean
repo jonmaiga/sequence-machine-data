@@ -6965,27 +6965,6 @@ end
 end A104740.P13134240734754944609
 
 /-!
-# A104741: First terms in the rearrangements of integer numbers (see comments).
-
-The programs for A104741, there is no canonical definition to state claims against.
--/
-
-/-! ## A104741.P14439586846431878126
-
-`A336934(A334111(n+1)%A190881(n+3))`
--/
-
-namespace A104741.P14439586846431878126
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A336934 (Int.tmod (A334111 (n + 1)) (A190881 (n + 3))).toNat
-
-end
-
-end A104741.P14439586846431878126
-
-/-!
 # A104742: Number of rooted maps of (orientable) genus 3 containing n edges.
 
 The programs for A104742, there is no canonical definition to state claims against.

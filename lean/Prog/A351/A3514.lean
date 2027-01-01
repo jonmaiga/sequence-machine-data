@@ -95,7 +95,6 @@ import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
-import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
@@ -3707,29 +3706,6 @@ def P11531394841990781163.Spec : Prop :=
 
 end A351436
 
-/-! ## A351436.P11356066956681479100
-
-`(2*n+1)%((A351168(n+1)+n)%A000040(n+1)²)`
--/
-
-namespace A351436.P11356066956681479100
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (2 * n + 1 : ℤ) (Int.tmod (A351168 (n + 1) + (n : ℤ)) (A000040 (n + 1) ^ 2))
-
-end
-
-end A351436.P11356066956681479100
-
-namespace A351436
-
-/-- `(2*n+1)%((A351168(n+1)+n)%A000040(n+1)²)` -/
-def P11356066956681479100.Spec : Prop :=
-  ∀ n, P11356066956681479100.a n = A351436 (n + 1)
-
-end A351436
-
 /-!
 # A351437: G.f. A(x) satisfies: A(x) = 1 + x + x^2 * A(x/(1 - x)) / (1 - x)^2.
 
@@ -3942,21 +3918,6 @@ end A351439
 The programs for A351441, there is no canonical definition to state claims against.
 -/
 
-/-! ## A351441.P7385340386088258238
-
-`A366294(n+1)%A359693(n+1)`
--/
-
-namespace A351441.P7385340386088258238
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A366294 (n + 1)) (A359693 (n + 1))
-
-end
-
-end A351441.P7385340386088258238
-
 /-! ## A351441.P16418039204429094500
 
 `A366294(n+1)+A366289(A077552(n))`
@@ -3971,21 +3932,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A351441.P16418039204429094500
-
-/-! ## A351441.P4272633241987088364
-
-`A366294(n+1)%A002808(A011782(n))`
--/
-
-namespace A351441.P4272633241987088364
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A366294 (n + 1)) (A002808 (A011782 n).toNat)
-
-end
-
-end A351441.P4272633241987088364
 
 /-! ## A351441.P1963785223224275036
 
@@ -7100,21 +7046,6 @@ end
 
 end A351461.P3140207136003731746
 
-/-! ## A351461.P11179685340676102653
-
-`A351037(n+1)%A301939(n+1)`
--/
-
-namespace A351461.P11179685340676102653
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A351037 (n + 1)) (A301939 (n + 1))
-
-end
-
-end A351461.P11179685340676102653
-
 /-!
 # A351462: Multiplicative, with a(p^k) = a(p^k-1) + 2 for any k > 0 and p prime.
 
@@ -7177,24 +7108,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A351462.P10961334230116318487
-
-/-! ## A351462.P12116857504481547408
-
-`∑[A292586(n+1)%A359850(n)]`
--/
-
-namespace A351462.P12116857504481547408
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A292586 (n + 1)) (A359850 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A351462.P12116857504481547408
 
 /-! ## A351462.P5382802409199852096
 

@@ -5795,21 +5795,6 @@ end A205561.P6273503679937867368
 The programs for A205562, there is no canonical definition to state claims against.
 -/
 
-/-! ## A205562.P7639615216941243190
-
-`(A205561(n+1)-1)%A104867(n+1)`
--/
-
-namespace A205562.P7639615216941243190
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A205561 (n + 1) - 1) (A104867 (n + 1))
-
-end
-
-end A205562.P7639615216941243190
-
 /-! ## A205562.P6557256686235486377
 
 `A205561(n+1)-A000265(A011782(n))`

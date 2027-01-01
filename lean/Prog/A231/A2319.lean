@@ -70,7 +70,6 @@ import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
-import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
@@ -871,21 +870,6 @@ end
 
 end A231927.P13673102171421644170
 
-/-! ## A231927.P18445855829118744246
-
-`A303789(A231929(n)%A279509(n))`
--/
-
-namespace A231927.P18445855829118744246
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A303789 (Int.tmod (A231929 n) (A279509 n)).toNat
-
-end
-
-end A231927.P18445855829118744246
-
 /-!
 # A231928: Working in base 7: a(0)=0, thereafter a(n+1) is the smallest number not already in the sequence such that the bits of a(n) and a(n+1) together can be rearranged to form a palindrome.
 
@@ -906,27 +890,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A231928.P12324273829596257256
-
-/-!
-# A231929: Terms of A231928 written in base 10: the binary expansions of a(n) and a(n+1) taken together can be rearranged to form a palindrome.
-
-The programs for A231929, there is no canonical definition to state claims against.
--/
-
-/-! ## A231929.P12977970391015670013
-
-`A303789(A231931(n)%A123107(n+1))`
--/
-
-namespace A231929.P12977970391015670013
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A303789 (Int.tmod (A231931 n) (A123107 (n + 1))).toNat
-
-end
-
-end A231929.P12977970391015670013
 
 /-!
 # A231930: Working in base 8: a(0)=0, thereafter a(n+1) is the smallest number not already in the sequence such that the bits of a(n) and a(n+1) together can be rearranged to form a palindrome.

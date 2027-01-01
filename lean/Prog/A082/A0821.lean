@@ -91,13 +91,11 @@ import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
-import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.bitwise_constants
 import Tactics.Generated.induction_first_order
@@ -11195,21 +11193,6 @@ end
 
 end A082153.P1857349540269502167
 
-/-! ## A082153.P8288860074146205299
-
-`A283944(n+1)%A002764(n)`
--/
-
-namespace A082153.P8288860074146205299
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A283944 (n + 1)) (A002764 n)
-
-end
-
-end A082153.P8288860074146205299
-
 /-! ## A082153.P2715058603170842401
 
 `and(A283944(n+1), A359085(n+1))`
@@ -13588,6 +13571,32 @@ def P722170419847088740.Spec : Prop :=
 
 end A082186
 
+/-! ## A082186.P9274515268959899799
+
+`a(n-1)+∑{p}[n+1, 2]/2` with `a(0)=1`
+-/
+
+namespace A082186.P9274515268959899799
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℚ := SequenceMachineLib.rec [1] fun n a =>
+  a (n - 1) + ((∑ p ∈ Nat.primeFactors (f1 n), 2 : ℕ) : ℚ) / 2
+
+end
+
+end A082186.P9274515268959899799
+
+namespace A082186
+
+/-- `a(n-1)+∑{p}[n+1, 2]/2` -/
+def P9274515268959899799.Spec : Prop :=
+  ∀ n, P9274515268959899799.a n = (A082186 (n + 1) : ℚ)
+
+end A082186
+
 /-! ## A082186.P17436342635614170913
 
 `∑{e}[∏{p}[n+1, #], #]+a(n-1)` with `a(0)=1`
@@ -13646,32 +13655,6 @@ namespace A082186
 /-- `∑[∏{e}[∏{e}[n+1, 2*(-1)^#], #]]` -/
 def P7728380685035168918.Spec : Prop :=
   ∀ n, (P7728380685035168918.a n : ℤ) = A082186 (n + 1)
-
-end A082186
-
-/-! ## A082186.P11905373313678635559
-
-`a(n-1)+∑{p}[n+1, 2%#²]/2` with `a(0)=1`
--/
-
-namespace A082186.P11905373313678635559
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℚ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + ((∑ p ∈ Nat.primeFactors (f1 n), 2 % p ^ 2 : ℕ) : ℚ) / 2
-
-end
-
-end A082186.P11905373313678635559
-
-namespace A082186
-
-/-- `a(n-1)+∑{p}[n+1, 2%#²]/2` -/
-def P11905373313678635559.Spec : Prop :=
-  ∀ n, P11905373313678635559.a n = (A082186 (n + 1) : ℚ)
 
 end A082186
 

@@ -91,7 +91,6 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
-import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -9554,42 +9553,6 @@ def P51545993733344504.Spec : Prop :=
 
 end A347155
 
-/-! ## A347155.P1325883151589240979
-
-`∑{d}[∑[char[∑[n]]+1], #]%(5*8*n-23)`
--/
-
-namespace A347155.P1325883151589240979
-noncomputable section
-
-def f4 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f4 j
-
-open Classical in
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (if ∃ j, f3 j = n then 1 else 0) + 1
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ((∑ d ∈ Nat.divisors (f1 n), d : ℕ) : ℤ) ((5 * (8 * n) : ℤ) - 23)
-
-end
-
-end A347155.P1325883151589240979
-
-namespace A347155
-
-/-- `∑{d}[∑[char[∑[n]]+1], #]%(5*8*n-23)` -/
-def P1325883151589240979.Spec : Prop :=
-  ∀ n, P1325883151589240979.a n = A347155 (n + 1)
-
-end A347155
-
 /-! ## A347155.P17774224891752840082
 
 `A000203(comp[C(n, 2)])`
@@ -10672,21 +10635,6 @@ end
 
 end A347162.P17419003936221585877
 
-/-! ## A347162.P4354817091340033120
-
-`A000384(A333807(n+1)%A192366(n))`
--/
-
-namespace A347162.P4354817091340033120
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000384 (Int.tmod (A333807 (n + 1)) (A192366 n)).toNat
-
-end
-
-end A347162.P4354817091340033120
-
 /-!
 # A347163: Primes p such that 10*p can be written as a^2+b^2 where a and b are prime.
 
@@ -11590,21 +11538,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A347179.P8477910351624585793
-
-/-! ## A347179.P17265976704836655317
-
-`A347406(A246088(n+1)%A347391(n+1))`
--/
-
-namespace A347179.P17265976704836655317
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A347406 (Int.tmod (A246088 (n + 1)) (A347391 (n + 1))).toNat
-
-end
-
-end A347179.P17265976704836655317
 
 /-! ## A347179.P12161195941092880499
 

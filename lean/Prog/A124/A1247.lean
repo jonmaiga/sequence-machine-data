@@ -3555,21 +3555,6 @@ end
 
 end A124734.P10982454251387216681
 
-/-! ## A124734.P14389198932089077002
-
-`A337259(n+1)%A147653(n+1)`
--/
-
-namespace A124734.P14389198932089077002
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A337259 (n + 1)) (A147653 (n + 1))
-
-end
-
-end A124734.P14389198932089077002
-
 /-! ## A124734.P18250520731250084547
 
 `lcm(A123271(n+2), A337259(n+1))`
@@ -8314,29 +8299,6 @@ namespace A124759
 /-- `floor(A285097(n)+a(A123108(n)))` -/
 def P215751160435044501.Spec : Prop :=
   ∀ n, P215751160435044501.a n = A124759 n
-
-end A124759
-
-/-! ## A124759.P30482324716327683
-
-`(A285097(n)+a(A123108(n)))%A102831(n+1)` with `a(0)=0`
--/
-
-namespace A124759.P30482324716327683
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
-  Int.tmod (A285097 n + a (A123108 n).toNat) (A102831 (n + 1))
-
-end
-
-end A124759.P30482324716327683
-
-namespace A124759
-
-/-- `(A285097(n)+a(A123108(n)))%A102831(n+1)` -/
-def P30482324716327683.Spec : Prop :=
-  ∀ n, P30482324716327683.a n = A124759 n
 
 end A124759
 

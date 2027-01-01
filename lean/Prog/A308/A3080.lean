@@ -1860,6 +1860,21 @@ end
 
 end A308018.P10002862381897657270
 
+/-! ## A308018.P13930259744940294053
+
+`abs(A099004(A308017(n+1)))`
+-/
+
+namespace A308018.P13930259744940294053
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  |A099004 (A308017 (n + 1)).toNat|
+
+end
+
+end A308018.P13930259744940294053
+
 /-! ## A308018.P3341655063466216106
 
 `gcd(A000038(n), A099004(A308017(n+1)))`
@@ -1907,21 +1922,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A308018.P8994770329889031571
-
-/-! ## A308018.P7721466319343401350
-
-`abs(A099004(A308017(n+1))%A000040(n+1))`
--/
-
-namespace A308018.P7721466319343401350
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |Int.tmod (A099004 (A308017 (n + 1)).toNat) (A000040 (n + 1))|
-
-end
-
-end A308018.P7721466319343401350
 
 /-!
 # A308019: List of x-coordinates of successive points on the higher of the two lines formed by the terms of A308007.

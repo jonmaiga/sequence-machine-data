@@ -424,21 +424,6 @@ end A020603.P862666844711709064
 The programs for A020604, there is no canonical definition to state claims against.
 -/
 
-/-! ## A020604.P5227162618470216565
-
-`A172988(A173016(n+1)%A173002(2*n+1))`
--/
-
-namespace A020604.P5227162618470216565
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A172988 (Int.tmod (A173016 (n + 1)) (A173002 (2 * n + 1))).toNat
-
-end
-
-end A020604.P5227162618470216565
-
 /-! ## A020604.P4799222416741485258
 
 `A065091(lt[A279861(n+1), A237879(n+1)])`
@@ -1464,21 +1449,6 @@ end
 
 end A020617.P1267572297949019900
 
-/-! ## A020617.P1431376595982886615
-
-`A000040(A131881(n+3)%A014886(n+1))`
--/
-
-namespace A020617.P1431376595982886615
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000040 (Int.tmod (A131881 (n + 3)) (A014886 (n + 1))).toNat
-
-end
-
-end A020617.P1431376595982886615
-
 /-!
 # A020618: Smallest nonempty set S containing prime divisors of 8k+5 for each k in S.
 
@@ -2360,21 +2330,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A020631.P13592878087634315151
-
-/-! ## A020631.P9106798070808598907
-
-`A065091(A053233(n+1)%A182657(n+1))`
--/
-
-namespace A020631.P9106798070808598907
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A065091 (Int.tmod (A053233 (n + 1)) (A182657 (n + 1))).toNat
-
-end
-
-end A020631.P9106798070808598907
 
 /-! ## A020631.P8384308109512717596
 
@@ -4473,21 +4428,6 @@ end A020645
 
 The programs for A020646, there is no canonical definition to state claims against.
 -/
-
-/-! ## A020646.P15926060881527929709
-
-`A008458(n)+A053829(n)%A293230(n)`
--/
-
-namespace A020646.P15926060881527929709
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008458 n + Int.tmod (A053829 n) (A293230 n)
-
-end
-
-end A020646.P15926060881527929709
 
 /-! ## A020646.P4839972635308178822
 
@@ -14060,29 +14000,6 @@ def P4379822806415017612.Spec : Prop :=
 /-- Found by the tactic `keepers_merged`. -/
 theorem P4379822806415017612.correct : P4379822806415017612.Spec := by
   sequence_tactic Tactics.keepers_merged [A020695] [A020695.P4379822806415017612.a, A020695.P5292720263086745780.a] []
-
-end A020695
-
-/-! ## A020695.P11484827171330850350
-
-`a(n-1)-(a(n-1)%a(n-2)-a(n-1))%a(n-1)` with `a(0)=2, a(1)=3`
--/
-
-namespace A020695.P11484827171330850350
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [2, 3] fun n a =>
-  a (n - 1) - Int.tmod (Int.tmod (a (n - 1)) (a (n - 2)) - a (n - 1)) (a (n - 1))
-
-end
-
-end A020695.P11484827171330850350
-
-namespace A020695
-
-/-- `a(n-1)-(a(n-1)%a(n-2)-a(n-1))%a(n-1)` -/
-def P11484827171330850350.Spec : Prop :=
-  ∀ n, P11484827171330850350.a n = A020695 n
 
 end A020695
 

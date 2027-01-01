@@ -716,21 +716,6 @@ end A145903
 The programs for A145904, there is no canonical definition to state claims against.
 -/
 
-/-! ## A145904.P4791499629419623471
-
-`A273350(n+2)%(n+2)²`
--/
-
-namespace A145904.P4791499629419623471
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A273350 (n + 2)) ((n + 2) ^ 2 : ℤ)
-
-end
-
-end A145904.P4791499629419623471
-
 /-! ## A145904.P16112482439221763208
 
 `min(A005891(n+2), A273350(n+2))`

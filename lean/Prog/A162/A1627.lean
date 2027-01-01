@@ -69,7 +69,6 @@ import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C005
-import Seq.B003.C006
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
@@ -96,6 +95,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -1445,21 +1445,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A162721.P4753096940581278399
-
-/-! ## A162721.P3665282394234616266
-
-`A246655(A391574(n+1)%A117331(3*n+4))`
--/
-
-namespace A162721.P3665282394234616266
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A246655 (Int.tmod (A391574 (n + 1)) (A117331 (3 * n + 4))).toNat
-
-end
-
-end A162721.P3665282394234616266
 
 /-! ## A162721.P14495440869993580051
 
@@ -10653,24 +10638,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A162780.P17522758025475772254
-
-/-! ## A162780.P7402264466562287232
-
-`∑[A161914(-xor(n, -1))%16]`
--/
-
-namespace A162780.P7402264466562287232
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A161914 (-Int.xor (n : ℤ) (-1)).toNat) 16
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A162780.P7402264466562287232
 
 /-! ## A162780.P10471174756329151671
 

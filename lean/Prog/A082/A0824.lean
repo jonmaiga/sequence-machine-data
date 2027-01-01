@@ -12504,81 +12504,55 @@ theorem P1237645459244079747.correct : P1237645459244079747.Spec := by
 
 end A082476
 
-/-! ## A082476.P13898627017060921816
+/-! ## A082476.P11578614590465671844
 
-`∏{p}[n+1, 5%(#+4)]`
+`∏{p}[n+1, 5]`
 -/
 
-namespace A082476.P13898627017060921816
+namespace A082476.P11578614590465671844
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   n + 1
 
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∏ p ∈ Nat.primeFactors (f1 n), 5 % (p + 4)
+  ∏ p ∈ Nat.primeFactors (f1 n), 5
 
 end
 
-end A082476.P13898627017060921816
+end A082476.P11578614590465671844
 
 namespace A082476
 
-/-- `∏{p}[n+1, 5%(#+4)]` -/
-def P13898627017060921816.Spec : Prop :=
-  ∀ n, (P13898627017060921816.a n : ℤ) = A082476 (n + 1)
+/-- `∏{p}[n+1, 5]` -/
+def P11578614590465671844.Spec : Prop :=
+  ∀ n, (P11578614590465671844.a n : ℤ) = A082476 (n + 1)
 
 end A082476
 
-/-! ## A082476.P905973522464225405
+/-! ## A082476.P3745443015164893710
 
-`∏{p}[n+1, val(#, 4)+5]`
+`∏{e}[n+1, or(5, 4)]`
 -/
 
-namespace A082476.P905973522464225405
+namespace A082476.P3745443015164893710
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   n + 1
 
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∏ p ∈ Nat.primeFactors (f1 n), (SequenceMachineLib.valuation p 4 + 5)
+  ∏ p ∈ Nat.primeFactors (f1 n), Nat.lor 5 4
 
 end
 
-end A082476.P905973522464225405
+end A082476.P3745443015164893710
 
 namespace A082476
 
-/-- `∏{p}[n+1, val(#, 4)+5]` -/
-def P905973522464225405.Spec : Prop :=
-  ∀ n, (P905973522464225405.a n : ℤ) = A082476 (n + 1)
-
-end A082476
-
-/-! ## A082476.P3704320972989745305
-
-`∏{p}[n+1, gcd(5, 5*#)]`
--/
-
-namespace A082476.P3704320972989745305
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∏ p ∈ Nat.primeFactors (f1 n), Nat.gcd 5 (5 * p)
-
-end
-
-end A082476.P3704320972989745305
-
-namespace A082476
-
-/-- `∏{p}[n+1, gcd(5, 5*#)]` -/
-def P3704320972989745305.Spec : Prop :=
-  ∀ n, (P3704320972989745305.a n : ℤ) = A082476 (n + 1)
+/-- `∏{e}[n+1, or(5, 4)]` -/
+def P3745443015164893710.Spec : Prop :=
+  ∀ n, (P3745443015164893710.a n : ℤ) = A082476 (n + 1)
 
 end A082476
 
@@ -12605,168 +12579,6 @@ namespace A082476
 /-- `∏{e}[n+1, (5^#)%10]` -/
 def P15404744744379924077.Spec : Prop :=
   ∀ n, (P15404744744379924077.a n : ℤ) = A082476 (n + 1)
-
-end A082476
-
-/-! ## A082476.P8222763194409419369
-
-`∏{e}[n+1, or(5, 4%#)]`
--/
-
-namespace A082476.P8222763194409419369
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∏ p ∈ Nat.primeFactors (f1 n), Nat.lor 5 (4 % Nat.factorization (f1 n) p)
-
-end
-
-end A082476.P8222763194409419369
-
-namespace A082476
-
-/-- `∏{e}[n+1, or(5, 4%#)]` -/
-def P8222763194409419369.Spec : Prop :=
-  ∀ n, (P8222763194409419369.a n : ℤ) = A082476 (n + 1)
-
-end A082476
-
-/-! ## A082476.P12987154628631155382
-
-`∏{e}[∏{p}[n+1, #], #+4]`
--/
-
-namespace A082476.P12987154628631155382
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∏ p ∈ Nat.primeFactors (f2 n), p
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∏ p ∈ Nat.primeFactors (f1 n), (Nat.factorization (f1 n) p + 4)
-
-end
-
-end A082476.P12987154628631155382
-
-namespace A082476
-
-/-- `∏{e}[∏{p}[n+1, #], #+4]` -/
-def P12987154628631155382.Spec : Prop :=
-  ∀ n, (P12987154628631155382.a n : ℤ) = A082476 (n + 1)
-
-end A082476
-
-/-! ## A082476.P9683199852247842582
-
-`5^∑{e}[∏{p}[n+1, #], #]`
--/
-
-namespace A082476.P9683199852247842582
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∏ p ∈ Nat.primeFactors (f2 n), p
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  5 ^ (∑ p ∈ Nat.primeFactors (f1 n), Nat.factorization (f1 n) p)
-
-end
-
-end A082476.P9683199852247842582
-
-namespace A082476
-
-/-- `5^∑{e}[∏{p}[n+1, #], #]` -/
-def P9683199852247842582.Spec : Prop :=
-  ∀ n, (P9683199852247842582.a n : ℤ) = A082476 (n + 1)
-
-end A082476
-
-/-! ## A082476.P4293401499025584598
-
-`∏{p}[n+1, C(2, #²)+5]`
--/
-
-namespace A082476.P4293401499025584598
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∏ p ∈ Nat.primeFactors (f1 n), (Nat.choose 2 (p ^ 2) + 5)
-
-end
-
-end A082476.P4293401499025584598
-
-namespace A082476
-
-/-- `∏{p}[n+1, C(2, #²)+5]` -/
-def P4293401499025584598.Spec : Prop :=
-  ∀ n, (P4293401499025584598.a n : ℤ) = A082476 (n + 1)
-
-end A082476
-
-/-! ## A082476.P11954200919690244892
-
-`∏{p}[n+1, 4-or(#, -1)]`
--/
-
-namespace A082476.P11954200919690244892
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∏ p ∈ Nat.primeFactors (f1 n), (4 - Int.lor (p : ℤ) (-1))
-
-end
-
-end A082476.P11954200919690244892
-
-namespace A082476
-
-/-- `∏{p}[n+1, 4-or(#, -1)]` -/
-def P11954200919690244892.Spec : Prop :=
-  ∀ n, P11954200919690244892.a n = A082476 (n + 1)
-
-end A082476
-
-/-! ## A082476.P18092289981051275737
-
-`∏{p}[n+1, floor(1/#)+5]`
--/
-
-namespace A082476.P18092289981051275737
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∏ p ∈ Nat.primeFactors (f1 n), (⌊1 / (p : ℚ)⌋ + 5)
-
-end
-
-end A082476.P18092289981051275737
-
-namespace A082476
-
-/-- `∏{p}[n+1, floor(1/#)+5]` -/
-def P18092289981051275737.Spec : Prop :=
-  ∀ n, P18092289981051275737.a n = A082476 (n + 1)
 
 end A082476
 
@@ -12871,58 +12683,6 @@ namespace A082476
 /-- `∑{d}[n+1, A351521(#)]` -/
 def P12360262546416804196.Spec : Prop :=
   ∀ n, P12360262546416804196.a n = A082476 (n + 1)
-
-end A082476
-
-/-! ## A082476.P685309200390540808
-
-`A061200(∏{p}[n+1, #])`
--/
-
-namespace A082476.P685309200390540808
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A061200 (∏ p ∈ Nat.primeFactors (f1 n), p)
-
-end
-
-end A082476.P685309200390540808
-
-namespace A082476
-
-/-- `A061200(∏{p}[n+1, #])` -/
-def P685309200390540808.Spec : Prop :=
-  ∀ n, P685309200390540808.a n = A082476 (n + 1)
-
-end A082476
-
-/-! ## A082476.P12681749167931404520
-
-`A061391(∏{p}[n+1, #])`
--/
-
-namespace A082476.P12681749167931404520
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A061391 (∏ p ∈ Nat.primeFactors (f1 n), p)
-
-end
-
-end A082476.P12681749167931404520
-
-namespace A082476
-
-/-- `A061391(∏{p}[n+1, #])` -/
-def P12681749167931404520.Spec : Prop :=
-  ∀ n, P12681749167931404520.a n = A082476 (n + 1)
 
 end A082476
 

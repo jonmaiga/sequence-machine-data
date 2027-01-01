@@ -1036,21 +1036,6 @@ end
 
 end A194412.P6098060254438776448
 
-/-! ## A194412.P13282940910204513169
-
-`A008585(A194413(n+1)%A167499(n))`
--/
-
-namespace A194412.P13282940910204513169
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008585 (Int.tmod (A194413 (n + 1)) (A167499 n)).toNat
-
-end
-
-end A194412.P13282940910204513169
-
 /-! ## A194412.P1514762108538711055
 
 `eq[A280941(n+1), A358758(n)]`
@@ -1374,21 +1359,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A194416.P1313964556689413064
-
-/-! ## A194416.P2982682359317060584
-
-`A008585(A194417(n+1)%A153819(n))`
--/
-
-namespace A194416.P2982682359317060584
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008585 (Int.tmod (A194417 (n + 1)) (A153819 n)).toNat
-
-end
-
-end A194416.P2982682359317060584
 
 /-! ## A194416.P1172986925695196811
 
@@ -3219,51 +3189,6 @@ end
 
 end A194437.P14272117649969995699
 
-/-! ## A194437.P7178568711557899114
-
-`A003970(A331118(n+1)%A130826(3*n+1))`
--/
-
-namespace A194437.P7178568711557899114
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003970 (Int.tmod (A331118 (n + 1)) (A130826 (3 * n + 1))).toNat
-
-end
-
-end A194437.P7178568711557899114
-
-/-! ## A194437.P2779608359369815491
-
-`A101157(A194844(n+1)%A234517(3*(n+1)))`
--/
-
-namespace A194437.P2779608359369815491
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A101157 (Int.tmod (A194844 (n + 1)) (A234517 (3 * (n + 1)))).toNat
-
-end
-
-end A194437.P2779608359369815491
-
-/-! ## A194437.P6699962191828216360
-
-`A101157(A194844(n+1)%A347391(n+1))`
--/
-
-namespace A194437.P6699962191828216360
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A101157 (Int.tmod (A194844 (n + 1)) (A347391 (n + 1))).toNat
-
-end
-
-end A194437.P6699962191828216360
-
 /-!
 # A194438: Triangle read by rows: T(n,k) is the number of regions of the set of partitions of n into k parts.
 
@@ -3732,24 +3657,6 @@ end
 
 end A194442.P10820170845813950660
 
-/-! ## A194442.P13119393845302606662
-
-`∑[A220523(n)%A003064(n)]`
--/
-
-namespace A194442.P13119393845302606662
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A220523 n) (A003064 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A194442.P13119393845302606662
-
 /-! ## A194442.P9750030756473724400
 
 `lcm(A123271(n+2), A220522(n))`
@@ -3779,21 +3686,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A194442.P16258727335329106956
-
-/-! ## A194442.P3278875937558158531
-
-`A220522(n)%A001668(n)`
--/
-
-namespace A194442.P3278875937558158531
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A220522 n) (A001668 n)
-
-end
-
-end A194442.P3278875937558158531
 
 /-!
 # A194443: Number of toothpicks or D-toothpicks added at n-th stage to the structure of A194442.

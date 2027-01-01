@@ -80,12 +80,10 @@ import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
-import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
-import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C023
 import Tactics.Generated.keepers_merged
@@ -2782,21 +2780,6 @@ end
 
 end A297929.P852703282537733500
 
-/-! ## A297929.P5216421291796108504
-
-`A065769(A073653(n+1)%A081356(2*n+3))`
--/
-
-namespace A297929.P5216421291796108504
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A065769 (Int.tmod (A073653 (n + 1)) (A081356 (2 * n + 3))).toNat
-
-end
-
-end A297929.P5216421291796108504
-
 /-!
 # A297932: Rectangular array, by antidiagonals: row n gives the numbers whose base-2 digits d(m), d(m-1),...,d(0) having n as maximal run-length of 0's.
 
@@ -3217,21 +3200,6 @@ end A297942.P3877139796587932589
 
 The programs for A297943, there is no canonical definition to state claims against.
 -/
-
-/-! ## A297943.P6369305901700827517
-
-`A298554(n+1)%A002762(n)`
--/
-
-namespace A297943.P6369305901700827517
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A298554 (n + 1)) (A002762 n)
-
-end
-
-end A297943.P6369305901700827517
 
 /-! ## A297943.P16657716652400600456
 
@@ -3711,21 +3679,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A297951.P13715838433490317660
-
-/-! ## A297951.P15275293693169254343
-
-`A298560(n+1)%A061931(n+1)`
--/
-
-namespace A297951.P15275293693169254343
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A298560 (n + 1)) (A061931 (n + 1))
-
-end
-
-end A297951.P15275293693169254343
 
 /-! ## A297951.P12683075047641715437
 
@@ -5698,21 +5651,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A297986.P12264639679035050023
-
-/-! ## A297986.P15994553420029463439
-
-`A298635(n+1)%A268126(n+1)`
--/
-
-namespace A297986.P15994553420029463439
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A298635 (n + 1)) (A268126 (n + 1))
-
-end
-
-end A297986.P15994553420029463439
 
 /-! ## A297986.P4969546476840619906
 

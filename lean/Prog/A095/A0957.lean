@@ -10855,21 +10855,6 @@ end A095787.P18237078167141950016
 The programs for A095788, there is no canonical definition to state claims against.
 -/
 
-/-! ## A095788.P9454399409167272021
-
-`A271025(A061579(n))%A104047(2*n+1)`
--/
-
-namespace A095788.P9454399409167272021
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A271025 (A061579 n).toNat) (A104047 (2 * n + 1))
-
-end
-
-end A095788.P9454399409167272021
-
 /-! ## A095788.P14614201782319512785
 
 `A271025(A061579(n))+A000007(A000045(n+1))`

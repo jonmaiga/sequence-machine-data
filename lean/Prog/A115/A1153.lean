@@ -112,7 +112,6 @@ import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
-import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
@@ -451,23 +450,23 @@ end
 
 end A115302.P13941260107930921574
 
-/-! ## A115302.P8969026995361583928
+/-! ## A115302.P12697986039012601703
 
-`xor(∏{d}[1-n, #%2]%A143098(n+1), A088520(n+1))`
+`xor(∏{d}[1-n, #]%A143098(n+1), A088520(n+1))`
 -/
 
-namespace A115302.P8969026995361583928
+namespace A115302.P12697986039012601703
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   1 - (n : ℤ)
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.xor (Int.tmod ((∏ d ∈ Nat.divisors (f1 n).natAbs, d % 2 : ℕ) : ℤ) (A143098 (n + 1))) (A088520 (n + 1))
+  Int.xor (Int.tmod ((∏ d ∈ Nat.divisors (f1 n).natAbs, d : ℕ) : ℤ) (A143098 (n + 1))) (A088520 (n + 1))
 
 end
 
-end A115302.P8969026995361583928
+end A115302.P12697986039012601703
 
 /-! ## A115302.P5855177293197254509
 
@@ -3214,21 +3213,6 @@ end
 
 end A115326.P5222368940541023215
 
-/-! ## A115326.P8470524954574793100
-
-`A047974(n)^(2%A080036(n))`
--/
-
-namespace A115326.P8470524954574793100
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A047974 n : ℚ) ^ (Int.tmod 2 (A080036 n) : ℤ)
-
-end
-
-end A115326.P8470524954574793100
-
 /-!
 # A115327: E.g.f.: exp(x + 3/2*x^2).
 
@@ -4120,21 +4104,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A115332.P6859987249048227827
-
-/-! ## A115332.P9626029857192289534
-
-`A115331(n)^(2%A000040(n+1))`
--/
-
-namespace A115332.P9626029857192289534
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A115331 n : ℚ) ^ (Int.tmod 2 (A000040 (n + 1)) : ℤ)
-
-end
-
-end A115332.P9626029857192289534
 
 /-! ## A115332.P10115879699747385345
 

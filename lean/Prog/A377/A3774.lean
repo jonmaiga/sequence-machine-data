@@ -2524,21 +2524,6 @@ end
 
 end A377434.P17493719299269164246
 
-/-! ## A377434.P13961211887035783012
-
-`A056239(A379154(n+1)%A033215(n+1))`
--/
-
-namespace A377434.P13961211887035783012
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A056239 (Int.tmod (A379154 (n + 1)) (A033215 (n + 1))).toNat
-
-end
-
-end A377434.P13961211887035783012
-
 /-!
 # A377435: Number of perfect-powers x in the range 2^n <= x < 2^(n+1).
 
@@ -2879,21 +2864,6 @@ end
 
 end A377441.P816381447025875465
 
-/-! ## A377441.P5879400531939493615
-
-`A117517(A274859(n)%A277317(n+1))`
--/
-
-namespace A377441.P5879400531939493615
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A117517 (Int.tmod (A274859 n) (A277317 (n + 1))).toNat
-
-end
-
-end A377441.P5879400531939493615
-
 /-! ## A377441.P2974735203823465868
 
 `A353812(A129755(3*n+4))+A341359(n)`
@@ -2908,42 +2878,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A377441.P2974735203823465868
-
-/-! ## A377441.P554087063182768668
-
-`A275839(A259799(n+1)%A277317(n+1))`
--/
-
-namespace A377441.P554087063182768668
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A275839 (Int.tmod (A259799 (n + 1)) (A277317 (n + 1))).toNat
-
-end
-
-end A377441.P554087063182768668
-
-/-!
-# A377442: Square array read by rising antidiagonals: T(n, k) = A377441(-n, k), an extension of A377441 into the domain of negative n.
-
-The programs for A377442, there is no canonical definition to state claims against.
--/
-
-/-! ## A377442.P9470110818837819871
-
-`A027582(A131074(n+1)%A117517(3*n+1))`
--/
-
-namespace A377442.P9470110818837819871
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A027582 (Int.tmod (A131074 (n + 1)) (A117517 (3 * n + 1))).toNat
-
-end
-
-end A377442.P9470110818837819871
 
 /-!
 # A377444: a(n) is the smallest integer k such that the Diophantine equation x^3 + y^3 + z^3 = k^3, where 0 < x <= y <= z has exactly n integer solutions.

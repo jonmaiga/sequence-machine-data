@@ -7,7 +7,6 @@ import Seq.B000.C003
 import Seq.B000.C004
 import Seq.B000.C006
 import Seq.B000.C007
-import Seq.B000.C008
 import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
@@ -37,6 +36,7 @@ import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C047
 import Seq.B000.C050
+import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -242,21 +242,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A300302.P14693816584348424938
-
-/-! ## A300302.P3460817686456687538
-
-`A051162(A038722(n+1)%A139205(n+1))`
--/
-
-namespace A300302.P3460817686456687538
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A051162 (Int.tmod (A038722 (n + 1)) (A139205 (n + 1))).toNat
-
-end
-
-end A300302.P3460817686456687538
 
 /-! ## A300302.P15018929299873484976
 
@@ -4144,21 +4129,6 @@ end A300383.P16361229476889888975
 The programs for A300384, there is no canonical definition to state claims against.
 -/
 
-/-! ## A300384.P17464013019870002535
-
-`A300385(A241909(n+1))%A306316(n+1)`
--/
-
-namespace A300384.P17464013019870002535
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A300385 (A241909 (n + 1)).toNat) (A306316 (n + 1))
-
-end
-
-end A300384.P17464013019870002535
-
 /-! ## A300384.P14219201314850232570
 
 `A300385(A241909(n+1))+A220164(n+1)%((-1)^floor(n/2))`
@@ -4188,36 +4158,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A300384.P18184234816326023921
-
-/-! ## A300384.P11548892721383508530
-
-`A300385(A241909(n+1))%A031338(A306343(n))`
--/
-
-namespace A300384.P11548892721383508530
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A300385 (A241909 (n + 1)).toNat) (A031338 (A306343 n).toNat)
-
-end
-
-end A300384.P11548892721383508530
-
-/-! ## A300384.P4103013992756978433
-
-`A300385(A241909(n+1)%A185223(2*n+1))`
--/
-
-namespace A300384.P4103013992756978433
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A300385 (Int.tmod (A241909 (n + 1)) (A185223 (2 * n + 1))).toNat
-
-end
-
-end A300384.P4103013992756978433
 
 /-!
 # A300385: In the ranked poset of integer partitions ordered by refinement, number of maximal chains from the partition with Heinz number n to the local maximum.
@@ -4416,21 +4356,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A300396.P7246119978408996417
-
-/-! ## A300396.P3882211739074202949
-
-`A300360(n+1)%A001792(n)`
--/
-
-namespace A300396.P3882211739074202949
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A300360 (n + 1)) (A001792 n)
-
-end
-
-end A300396.P3882211739074202949
 
 /-! ## A300396.P13156877656794773041
 

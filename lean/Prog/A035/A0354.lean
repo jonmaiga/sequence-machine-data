@@ -97,7 +97,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers_references
@@ -2398,24 +2397,6 @@ end
 
 end A035424.P13802161077850654761
 
-/-! ## A035424.P12916858740725717319
-
-`∑[A035428(A028310(n))]%A156997(n+1)-1`
--/
-
-namespace A035424.P12916858740725717319
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A035428 (A028310 n).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (∑ j ∈ Finset.range (n + 1), f1 j) (A156997 (n + 1)) - 1
-
-end
-
-end A035424.P12916858740725717319
-
 /-!
 # A035425: First differences of A035421.
 
@@ -3249,24 +3230,6 @@ end A035436.P7146893257567254162
 
 The programs for A035437, there is no canonical definition to state claims against.
 -/
-
-/-! ## A035437.P9697824701299591508
-
-`Δ[A116371(3*n+2)%A046413(n+1)]`
--/
-
-namespace A035437.P9697824701299591508
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A116371 (3 * n + 2)) (A046413 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A035437.P9697824701299591508
 
 /-! ## A035437.P8288933781281660910
 
@@ -4277,21 +4240,6 @@ end
 
 end A035451.P5945866018333625698
 
-/-! ## A035451.P3052245713692828622
-
-`A117957(n%(n+1))+a(n-1)` with `a(0)=1`
--/
-
-namespace A035451.P3052245713692828622
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A117957 (n % (n + 1)) + a (n - 1)
-
-end
-
-end A035451.P3052245713692828622
-
 /-! ## A035451.P2777761727879452953
 
 `A117957(A000027(n))+a(n-1)` with `a(0)=1`
@@ -5124,21 +5072,6 @@ end A035458.P611741196910114977
 
 The programs for A035459, there is no canonical definition to state claims against.
 -/
-
-/-! ## A035459.P18246356852375616689
-
-`A062108(A078134(3*(n+1))%A115172(n+1))`
--/
-
-namespace A035459.P18246356852375616689
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A062108 (Int.tmod (A078134 (3 * (n + 1))) (A115172 (n + 1))).toNat
-
-end
-
-end A035459.P18246356852375616689
 
 /-! ## A035459.P4241968905192900896
 
@@ -6519,21 +6452,6 @@ end A035473
 The programs for A035475, there is no canonical definition to state claims against.
 -/
 
-/-! ## A035475.P9933031855106447309
-
-`A035707(n)%A037033(n)`
--/
-
-namespace A035475.P9933031855106447309
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A035707 n) (A037033 n)
-
-end
-
-end A035475.P9933031855106447309
-
 /-! ## A035475.P14644316572565612097
 
 `A035707(n)+A035695(A165903(n))`
@@ -6611,21 +6529,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A035478.P5567602665534613858
-
-/-! ## A035478.P15356271013228052319
-
-`A035713(n)%A057802(n)²`
--/
-
-namespace A035478.P15356271013228052319
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A035713 n) (A057802 n ^ 2)
-
-end
-
-end A035478.P15356271013228052319
 
 /-! ## A035478.P1796164895933833611
 
@@ -8199,27 +8102,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A035490.P931703972778906889
-
-/-!
-# A035491: Relevant part of deck in Guy's shuffling problem (A035485): row n of the table lists the first 2n "cards" (numbers) after the n-th shuffle.
-
-The programs for A035491, there is no canonical definition to state claims against.
--/
-
-/-! ## A035491.P12315810237648833305
-
-`A003963(A007913(n+3)%A342537(n+5))`
--/
-
-namespace A035491.P12315810237648833305
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003963 (Int.tmod (A007913 (n + 3)) (A342537 (n + 5))).toNat
-
-end
-
-end A035491.P12315810237648833305
 
 /-!
 # A035492: Position of card 1 after n-th shuffle in Guy's shuffling problem (A035485).

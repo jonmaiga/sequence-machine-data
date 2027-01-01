@@ -1989,24 +1989,6 @@ end
 
 end A325519.P1429765670438832634
 
-/-! ## A325519.P10526498914519634817
-
-`Δ[A325426(A028242(2*n))%A167499(n)]`
--/
-
-namespace A325519.P10526498914519634817
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A325426 (A028242 (2 * n)).toNat) (A167499 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A325519.P10526498914519634817
-
 /-! ## A325519.P8801011989354291240
 
 `Δ[record[A325426(A263111(n))]]`
@@ -2944,23 +2926,23 @@ end
 
 end A325526.P16782651999982660383
 
-/-! ## A325526.P3001900991656304544
+/-! ## A325526.P14933027852450459404
 
-`val(ratio[2^A325462(n+1)], 2)`
+`log2(ratio[2^A325462(n+1)])`
 -/
 
-namespace A325526.P3001900991656304544
+namespace A325526.P14933027852450459404
 noncomputable section
 
 def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
   (2 : ℚ) ^ (A325462 (n + 1) : ℤ)
 
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.valuation (SequenceMachineLib.roundAway (f1 (n + 1) / f1 n)).toNat 2
+def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
+  Real.logb 2 (f1 (n + 1) / f1 n : ℝ)
 
 end
 
-end A325526.P3001900991656304544
+end A325526.P14933027852450459404
 
 /-! ## A325526.P7120288654807255367
 
@@ -2979,42 +2961,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A325526.P7120288654807255367
-
-/-! ## A325526.P5367251191915717226
-
-`A026741(log2(ratio[2^A325462(n+1)]²))`
--/
-
-namespace A325526.P5367251191915717226
-noncomputable section
-
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (2 : ℚ) ^ (A325462 (n + 1) : ℤ)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A026741 (SequenceMachineLib.roundAway (Real.logb 2 ((f1 (n + 1) / f1 n) ^ 2 : ℝ))).toNat
-
-end
-
-end A325526.P5367251191915717226
-
-/-! ## A325526.P1649527994722171374
-
-`log2(ratio[2^A325462(n+1)]%A002299(n+1))`
--/
-
-namespace A325526.P1649527994722171374
-noncomputable section
-
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (2 : ℚ) ^ (A325462 (n + 1) : ℤ)
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  Real.logb 2 (Int.tmod (SequenceMachineLib.roundAway (f1 (n + 1) / f1 n)) (A002299 (n + 1)) : ℝ)
-
-end
-
-end A325526.P1649527994722171374
 
 /-!
 # A325527: Difference sequence of A325463.
@@ -4154,21 +4100,6 @@ end A325536.P16654175514653640252
 
 The programs for A325537, there is no canonical definition to state claims against.
 -/
-
-/-! ## A325537.P13184919621697112359
-
-`A128227(A324704(n+1)%A324703(3*n+2))`
--/
-
-namespace A325537.P13184919621697112359
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A128227 (Int.tmod (A324704 (n + 1)) (A324703 (3 * n + 2))).toNat
-
-end
-
-end A325537.P13184919621697112359
 
 /-! ## A325537.P12471857047033255817
 
@@ -6219,21 +6150,6 @@ end
 
 end A325562.P255582061438130288
 
-/-! ## A325562.P8118249142717619802
-
-`A182712(A325355(n+1)%A233425(n+1))`
--/
-
-namespace A325562.P8118249142717619802
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A182712 (Int.tmod (A325355 (n + 1)) (A233425 (n + 1))).toNat
-
-end
-
-end A325562.P8118249142717619802
-
 /-! ## A325562.P18327777083992496407
 
 `A062693(n)%A325355(n+1)`
@@ -6786,21 +6702,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A325565.P5401376301367994546
-
-/-! ## A325565.P13758592358031023375
-
-`A380844(n+1)%A002189(n)`
--/
-
-namespace A325565.P13758592358031023375
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A380844 (n + 1)) (A002189 n)
-
-end
-
-end A325565.P13758592358031023375
 
 /-! ## A325565.P15039613641466467683
 
@@ -9431,21 +9332,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A325592.P8066286299346556176
-
-/-! ## A325592.P11957036306569972954
-
-`A244040(A363946(n)%A335389(n+1))`
--/
-
-namespace A325592.P11957036306569972954
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A244040 (Int.tmod (A363946 n) (A335389 (n + 1))).toNat
-
-end
-
-end A325592.P11957036306569972954
 
 /-! ## A325592.P17140299232303222178
 

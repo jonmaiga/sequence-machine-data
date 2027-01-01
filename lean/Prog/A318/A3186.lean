@@ -7376,29 +7376,6 @@ def P2871282487596857505.Spec : Prop :=
 
 end A318660
 
-/-! ## A318660.P17524244708280171385
-
-`A003961(A064554(n+1)%A345809(n+1))%(n+1)`
--/
-
-namespace A318660.P17524244708280171385
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A003961 (Int.tmod (A064554 (n + 1)) (A345809 (n + 1))).toNat) (n + 1 : ℤ)
-
-end
-
-end A318660.P17524244708280171385
-
-namespace A318660
-
-/-- `A003961(A064554(n+1)%A345809(n+1))%(n+1)` -/
-def P17524244708280171385.Spec : Prop :=
-  ∀ n, P17524244708280171385.a n = A318660 (n + 1)
-
-end A318660
-
 /-! ## A318660.P5574716065644914752
 
 `∏{e}[A181821(n+1), A000040(A000040(#))]%(n+1)`
@@ -7628,21 +7605,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A318663.P816245192150663370
-
-/-! ## A318663.P1365471682801399138
-
-`A001222(A318662(n+1)%A000040(n+1))`
--/
-
-namespace A318663.P1365471682801399138
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001222 (Int.tmod (A318662 (n + 1)) (A000040 (n + 1))).toNat
-
-end
-
-end A318663.P1365471682801399138
 
 /-! ## A318663.P16023413456168063193
 
@@ -9119,21 +9081,6 @@ end
 
 end A318672.P15816791631504498727
 
-/-! ## A318672.P15756482913825792165
-
-`gcd(32, A355936(n+1)%A303808(3*n+4))`
--/
-
-namespace A318672.P15756482913825792165
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd 32 (Int.tmod (A355936 (n + 1)) (A303808 (3 * n + 4)))
-
-end
-
-end A318672.P15756482913825792165
-
 /-! ## A318672.P2249982203788740060
 
 `gcd(A000045(A051903(n+1)), A336182(n))`
@@ -9358,24 +9305,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A318673.P9595535109545906454
-
-/-! ## A318673.P5795655393639137199
-
-`∑{e}[n+1, A063691(#)%A004273(A065599(n))]`
--/
-
-namespace A318673.P5795655393639137199
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ p ∈ Nat.primeFactors (f1 n), Int.tmod (A063691 (Nat.factorization (f1 n) p)) (A004273 (A065599 n).toNat)
-
-end
-
-end A318673.P5795655393639137199
 
 /-! ## A318673.P6453174718526571955
 

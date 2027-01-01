@@ -85,7 +85,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -6166,21 +6165,6 @@ end
 
 end A210770.P17599925465658687748
 
-/-! ## A210770.P9172761532685907280
-
-`A002264(A095720(3*n+4)%A095751(2*(n+1)))`
--/
-
-namespace A210770.P9172761532685907280
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A002264 (Int.tmod (A095720 (3 * n + 4)) (A095751 (2 * (n + 1)))).toNat
-
-end
-
-end A210770.P9172761532685907280
-
 /-!
 # A210771: Inverse permutation to A210770.
 
@@ -6249,21 +6233,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A210771.P498649123901904546
-
-/-! ## A210771.P5202998843216888131
-
-`A186421(A153351(n+1)%(A300397(n+1)+1))`
--/
-
-namespace A210771.P5202998843216888131
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A186421 (Int.tmod (A153351 (n + 1)) (A300397 (n + 1) + 1)).toNat
-
-end
-
-end A210771.P5202998843216888131
 
 /-!
 # A210772: Number of partitions of 2^n into powers of 2 less than or equal to 8.

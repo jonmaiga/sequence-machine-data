@@ -1892,42 +1892,6 @@ end A148652.P9391865848286933638
 The programs for A148654, there is no canonical definition to state claims against.
 -/
 
-/-! ## A148654.P13323326973041252339
-
-`A148655(n)%p?[2^n-1]`
--/
-
-namespace A148654.P13323326973041252339
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (2 ^ n : ℤ) - 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A148655 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
-
-end
-
-end A148654.P13323326973041252339
-
-/-! ## A148654.P8654965771063402809
-
-`A148656(n)%p?[2^n-1]`
--/
-
-namespace A148654.P8654965771063402809
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (2 ^ n : ℤ) - 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A148656 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
-
-end
-
-end A148654.P8654965771063402809
-
 /-! ## A148654.P8475213265850911455
 
 `A148655(A073788(n))`
@@ -1948,21 +1912,6 @@ end A148654.P8475213265850911455
 
 The programs for A148655, there is no canonical definition to state claims against.
 -/
-
-/-! ## A148655.P15224372256158111352
-
-`A148656(n)^(n-n%10)!`
--/
-
-namespace A148655.P15224372256158111352
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A148656 n ^ Nat.factorial ((n : ℤ) - ((n % 10 : ℕ) : ℤ)).toNat
-
-end
-
-end A148655.P15224372256158111352
 
 /-! ## A148655.P9562747927275630407
 

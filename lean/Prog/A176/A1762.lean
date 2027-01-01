@@ -102,6 +102,7 @@ import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
+import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
@@ -8885,29 +8886,6 @@ def P10962118319893199311.Spec : Prop :=
 
 end A176264
 
-/-! ## A176264.P10339966618804773823
-
-`A325862(A230661(n+1))-A230652(n+1)²%A216999(n)`
--/
-
-namespace A176264.P10339966618804773823
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A325862 (A230661 (n + 1)).toNat - Int.tmod (A230652 (n + 1) ^ 2) (A216999 n)
-
-end
-
-end A176264.P10339966618804773823
-
-namespace A176264
-
-/-- `A325862(A230661(n+1))-A230652(n+1)²%A216999(n)` -/
-def P10339966618804773823.Spec : Prop :=
-  ∀ n, P10339966618804773823.a n = A176264 n
-
-end A176264
-
 /-!
 # A176265: a(n) = floor(abs(n*cos(n))).
 
@@ -11770,32 +11748,6 @@ def P14905442779457283806.Spec : Prop :=
 
 end A176283
 
-/-! ## A176283.P1645531461348357885
-
-`((A007318(n)^3)%A050501(2^(n+1)))%Δ[A006503(n+1)]`
--/
-
-namespace A176283.P1645531461348357885
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A006503 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Int.tmod (A007318 n ^ 3) (A050501 (2 ^ (n + 1)))) (f1 (n + 1) - f1 n)
-
-end
-
-end A176283.P1645531461348357885
-
-namespace A176283
-
-/-- `((A007318(n)^3)%A050501(2^(n+1)))%Δ[A006503(n+1)]` -/
-def P1645531461348357885.Spec : Prop :=
-  ∀ n, P1645531461348357885.a n = A176283 n
-
-end A176283
-
 /-!
 # A176284: Triangle T(n,k) = 1 + 3*n*k*(n-k) read by rows.
 
@@ -13879,29 +13831,6 @@ namespace A176297
 /-- `lcm(A124778(n), A375072(n+1))` -/
 def P9262752934000933987.Spec : Prop :=
   ∀ n, (P9262752934000933987.a n : ℤ) = A176297 (n + 1)
-
-end A176297
-
-/-! ## A176297.P15847062471882718902
-
-`A375072(n+1)%A034820(n)`
--/
-
-namespace A176297.P15847062471882718902
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A375072 (n + 1)) (A034820 n)
-
-end
-
-end A176297.P15847062471882718902
-
-namespace A176297
-
-/-- `A375072(n+1)%A034820(n)` -/
-def P15847062471882718902.Spec : Prop :=
-  ∀ n, P15847062471882718902.a n = A176297 (n + 1)
 
 end A176297
 

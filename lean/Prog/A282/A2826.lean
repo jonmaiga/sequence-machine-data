@@ -2404,6 +2404,29 @@ def P12506322850311438590.Spec : Prop :=
 
 end A282622
 
+/-! ## A282622.P16335195641323356112
+
+`col(floor(3*root(n+1, 8)))+1`
+-/
+
+namespace A282622.P16335195641323356112
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.triCol ⌊3 * (n + 1 : ℝ) ^ (1 / (8 : ℝ))⌋.toNat + 1
+
+end
+
+end A282622.P16335195641323356112
+
+namespace A282622
+
+/-- `col(floor(3*root(n+1, 8)))+1` -/
+def P16335195641323356112.Spec : Prop :=
+  ∀ n, (P16335195641323356112.a n : ℤ) = A282622 (n + 1)
+
+end A282622
+
 /-! ## A282622.P9857593915165872529
 
 `round(root(round(C(n+3, 3)/(n+2)), 7))`
@@ -2424,29 +2447,6 @@ namespace A282622
 /-- `round(root(round(C(n+3, 3)/(n+2)), 7))` -/
 def P9857593915165872529.Spec : Prop :=
   ∀ n, P9857593915165872529.a n = A282622 (n + 1)
-
-end A282622
-
-/-! ## A282622.P2548716338520186799
-
-`col(floor(3*root(n+1, 8))%10)+1`
--/
-
-namespace A282622.P2548716338520186799
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.triCol (Int.tmod ⌊3 * (n + 1 : ℝ) ^ (1 / (8 : ℝ))⌋ 10).toNat + 1
-
-end
-
-end A282622.P2548716338520186799
-
-namespace A282622
-
-/-- `col(floor(3*root(n+1, 8))%10)+1` -/
-def P2548716338520186799.Spec : Prop :=
-  ∀ n, (P2548716338520186799.a n : ℤ) = A282622 (n + 1)
 
 end A282622
 
@@ -2723,27 +2723,6 @@ def P8386558299433037486.Spec : Prop :=
   ∀ n, P8386558299433037486.a n = A282622 (n + 1)
 
 end A282622
-
-/-!
-# A282625: Number of cyclic groups in the total direct product factorization of the multiplicative group of integers modulo n, for n >= 1.
-
-The programs for A282625, there is no canonical definition to state claims against.
--/
-
-/-! ## A282625.P3958207928043210666
-
-`A091173(A066589(n+1)%A064236(n))`
--/
-
-namespace A282625.P3958207928043210666
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A091173 (Int.tmod (A066589 (n + 1)) (A064236 n)).toNat
-
-end
-
-end A282625.P3958207928043210666
 
 /-!
 # A282629: Sheffer triangle (exp(x), exp(3*x) - 1). Named S2[3,1].

@@ -1742,21 +1742,6 @@ end
 
 end A241516.P16220916169819739000
 
-/-! ## A241516.P17051341937327983954
-
-`A262038(A002233(n+1)%A334799(n+1))`
--/
-
-namespace A241516.P17051341937327983954
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A262038 (Int.tmod (A002233 (n + 1)) (A334799 (n + 1))).toNat
-
-end
-
-end A241516.P17051341937327983954
-
 /-!
 # A241519: Denominators of b(n) = b(n-1)/2 + 1/(2*n), b(0)=0.
 
@@ -6582,21 +6567,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A241558.P14104646210833629453
-
-/-! ## A241558.P15855362671737234191
-
-`A295422(n+1)%A002762(n)`
--/
-
-namespace A241558.P15855362671737234191
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A295422 (n + 1)) (A002762 n)
-
-end
-
-end A241558.P15855362671737234191
 
 /-! ## A241558.P16215564219003393364
 

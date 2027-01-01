@@ -90,6 +90,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -6014,21 +6015,6 @@ end A128849.P15495086172842466255
 The programs for A128850, there is no canonical definition to state claims against.
 -/
 
-/-! ## A128850.P15290661141288464131
-
-`A128844(n)%A128885(n)`
--/
-
-namespace A128850.P15290661141288464131
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A128844 n) (A128885 n)
-
-end
-
-end A128850.P15290661141288464131
-
 /-! ## A128850.P2689071992482819000
 
 `A128844(n)-A025427(A000079(n))`
@@ -7345,32 +7331,6 @@ namespace A128865
 /-- `∑[2*a(n-1)]^3/2` -/
 def P1732984536587607716.Spec : Prop :=
   ∀ n, P1732984536587607716.a n = (A128865 (n + 1) : ℚ)
-
-end A128865
-
-/-! ## A128865.P15994283845033383150
-
-`∑[2^(n%(n+1)+1)]^3/2`
--/
-
-namespace A128865.P15994283845033383150
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 ^ (n % (n + 1) + 1)
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (((∑ j ∈ Finset.range (n + 1), f1 j) ^ 3 : ℕ) : ℚ) / 2
-
-end
-
-end A128865.P15994283845033383150
-
-namespace A128865
-
-/-- `∑[2^(n%(n+1)+1)]^3/2` -/
-def P15994283845033383150.Spec : Prop :=
-  ∀ n, P15994283845033383150.a n = (A128865 (n + 1) : ℚ)
 
 end A128865
 

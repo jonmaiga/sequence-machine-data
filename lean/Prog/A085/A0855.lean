@@ -93,7 +93,6 @@ import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
-import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
@@ -1907,29 +1906,6 @@ namespace A085525
 /-- `(n^-xor(n, -1))²` -/
 def P9256648714614616092.Spec : Prop :=
   ∀ n, P9256648714614616092.a n = (A085525 n : ℚ)
-
-end A085525
-
-/-! ## A085525.P14745172742284268560
-
-`((n%37)^(n+1))²`
--/
-
-namespace A085525.P14745172742284268560
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ((n % 37) ^ (n + 1)) ^ 2
-
-end
-
-end A085525.P14745172742284268560
-
-namespace A085525
-
-/-- `((n%37)^(n+1))²` -/
-def P14745172742284268560.Spec : Prop :=
-  ∀ n, (P14745172742284268560.a n : ℤ) = A085525 n
 
 end A085525
 
@@ -5602,33 +5578,6 @@ namespace A085540
 /-- `record[(1-n)^4]-(n+1)^3` -/
 def P12643145841604190902.Spec : Prop :=
   ∀ n, P12643145841604190902.a n = A085540 n
-
-end A085540
-
-/-! ## A085540.P3260927718662934793
-
-`n%(n+1)/(n+1)^-3`
--/
-
-namespace A085540.P3260927718662934793
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ((n % (n + 1) : ℕ) : ℚ) / (n + 1 : ℚ) ^ (-3 : ℤ)
-
-end
-
-end A085540.P3260927718662934793
-
-namespace A085540
-
-/-- `n%(n+1)/(n+1)^-3` -/
-def P3260927718662934793.Spec : Prop :=
-  ∀ n, P3260927718662934793.a n = (A085540 n : ℚ)
-
-/-- Found by the tactic `unfold_simp`. -/
-theorem P3260927718662934793.correct : P3260927718662934793.Spec := by
-  sequence_tactic Tactics.unfold_simp [A085540] [A085540.P3260927718662934793.a, A085540.P1594090999451982572.a] []
 
 end A085540
 

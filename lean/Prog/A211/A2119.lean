@@ -6109,29 +6109,6 @@ def P17087052598483722212.Spec : Prop :=
 
 end A211978
 
-/-! ## A211978.P6364456171072048478
-
-`A006128(n)+A006128(n%A023354(n+1))`
--/
-
-namespace A211978.P6364456171072048478
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A006128 n + A006128 (Int.tmod (n : ℤ) (A023354 (n + 1))).toNat
-
-end
-
-end A211978.P6364456171072048478
-
-namespace A211978
-
-/-- `A006128(n)+A006128(n%A023354(n+1))` -/
-def P6364456171072048478.Spec : Prop :=
-  ∀ n, P6364456171072048478.a n = A211978 n
-
-end A211978
-
 /-! ## A211978.P131447733333365494
 
 `A006128(n+1)+A006128(n)-A138137(n+1)`
@@ -7693,24 +7670,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A211992.P5129142757507682237
-
-/-! ## A211992.P5902111284736715707
-
-`A294859((n*∏{p}[n+1, C(#%n, #)]+1)%A049036(n+1))`
--/
-
-namespace A211992.P5902111284736715707
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A294859 (Int.tmod ((n * (∏ p ∈ Nat.primeFactors (f1 n), Nat.choose (p % n) p) + 1 : ℕ) : ℤ) (A049036 (n + 1))).toNat
-
-end
-
-end A211992.P5902111284736715707
 
 /-! ## A211992.P3220742414065325773
 

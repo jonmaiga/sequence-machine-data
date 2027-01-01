@@ -734,21 +734,6 @@ end
 
 end A040017.P1502007842031573675
 
-/-! ## A040017.P8524117259997588786
-
-`A061075(A051627(n+1)%A016946(n))`
--/
-
-namespace A040017.P8524117259997588786
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A061075 (Int.tmod (A051627 (n + 1)) (A016946 n)).toNat
-
-end
-
-end A040017.P8524117259997588786
-
 /-!
 # A040018: (Number of permutations of {1,2,...,n} for which sums of adjacent numbers are all distinct)/2n.
 
@@ -5639,21 +5624,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A040070.P12376005399643028271
-
-/-! ## A040070.P17121317743154393040
-
-`A002476(A080637(n+1)%A119034(3*n+2))`
--/
-
-namespace A040070.P17121317743154393040
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A002476 (Int.tmod (A080637 (n + 1)) (A119034 (3 * n + 2))).toNat
-
-end
-
-end A040070.P17121317743154393040
 
 /-! ## A040070.P15782097745540740688
 

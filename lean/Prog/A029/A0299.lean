@@ -1572,21 +1572,6 @@ end A029907
 The programs for A029908, there is no canonical definition to state claims against.
 -/
 
-/-! ## A029908.P374306668664459990
-
-`A106492(A337310(n+1)%A002231(n+1))`
--/
-
-namespace A029908.P374306668664459990
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A106492 (Int.tmod (A337310 (n + 1)) (A002231 (n + 1))).toNat
-
-end
-
-end A029908.P374306668664459990
-
 /-! ## A029908.P5586716791899685160
 
 `A106492(2^(n+1))-2`
@@ -1943,21 +1928,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A029917.P12604747573899612873
-
-/-! ## A029917.P16363678939757113452
-
-`A004526(A256502(n+1)%A167777(n+1))`
--/
-
-namespace A029917.P16363678939757113452
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A004526 (Int.tmod (A256502 (n + 1)) (A167777 (n + 1))).toNat
-
-end
-
-end A029917.P16363678939757113452
 
 /-!
 # A029918: Convert n from meters to feet.
@@ -2426,29 +2396,6 @@ The programs for A029922, the canonical program `A029922.P2101337220796971716` i
 
 The definition of A029922 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 230 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
-
-/-! ## A029922.P17120976683728503693
-
-`round(n/log(5))%A000040(A320509(n))`
--/
-
-namespace A029922.P17120976683728503693
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway ((n : ℝ) / Real.log (5 : ℝ))) (A000040 (A320509 n).toNat)
-
-end
-
-end A029922.P17120976683728503693
-
-namespace A029922
-
-/-- `round(n/log(5))%A000040(A320509(n))` -/
-def P17120976683728503693.Spec : Prop :=
-  ∀ n, P17120976683728503693.a n = A029922 n
-
-end A029922
 
 /-! ## A029922.P2101337220796971716
 
@@ -3154,21 +3101,6 @@ end A029926
 
 The programs for A029927, there is no canonical definition to state claims against.
 -/
-
-/-! ## A029927.P15471743692488993246
-
-`A123108(A034887(n))%(A072088(n)+1)+n`
--/
-
-namespace A029927.P15471743692488993246
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A123108 (A034887 n).toNat) (A072088 n + 1) + (n : ℤ)
-
-end
-
-end A029927.P15471743692488993246
 
 /-! ## A029927.P16086808783252202619
 
@@ -6547,36 +6479,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A029947.P16237142678534408147
-
-/-! ## A029947.P5311008857494295462
-
-`(A029946(n+1)%A029945(n+1))²*A029946(n+1)`
--/
-
-namespace A029947.P5311008857494295462
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A029946 (n + 1)) (A029945 (n + 1)) ^ 2 * A029946 (n + 1)
-
-end
-
-end A029947.P5311008857494295462
-
-/-! ## A029947.P6049993975155754655
-
-`A029946(n+1)²%A052228(n+1)²*A029946(n+1)`
--/
-
-namespace A029947.P6049993975155754655
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A029946 (n + 1) ^ 2) (A052228 (n + 1) ^ 2) * A029946 (n + 1)
-
-end
-
-end A029947.P6049993975155754655
 
 /-! ## A029947.P18105395898391969654
 

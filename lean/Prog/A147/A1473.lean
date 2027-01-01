@@ -3614,27 +3614,6 @@ end
 end A147368.P12084769354940532517
 
 /-!
-# A147370: Number of n X n binary arrays symmetric under horizontal and vertical reflection with all ones connected only in a 0111-1100-0111 pattern in any orientation.
-
-The programs for A147370, there is no canonical definition to state claims against.
--/
-
-/-! ## A147370.P10066552697699845132
-
-`A007737(A325869(n+4)%A037221(n+5))`
--/
-
-namespace A147370.P10066552697699845132
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007737 (Int.tmod (A325869 (n + 4)) (A037221 (n + 5))).toNat
-
-end
-
-end A147370.P10066552697699845132
-
-/-!
 # A147371: Number of n X n binary arrays symmetric about main diagonal with all ones connected only in a 0111-1100-0111 pattern in any orientation.
 
 The programs for A147371, there is no canonical definition to state claims against.

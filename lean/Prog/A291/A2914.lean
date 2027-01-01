@@ -33,7 +33,6 @@ import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
-import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C008
 import Seq.B001.C009
@@ -41,7 +40,6 @@ import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
-import Seq.B001.C014
 import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C004
@@ -72,7 +70,6 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -431,29 +428,6 @@ namespace A291405
 /-- `A291406((n+n)/2)+A291406(n)` -/
 def P658728084205006874.Spec : Prop :=
   ∀ n, P658728084205006874.a n = A291405 n
-
-end A291405
-
-/-! ## A291405.P3633454846574468339
-
-`A291406(n)+A291406(n)%A291412(n)`
--/
-
-namespace A291405.P3633454846574468339
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A291406 n + Int.tmod (A291406 n) (A291412 n)
-
-end
-
-end A291405.P3633454846574468339
-
-namespace A291405
-
-/-- `A291406(n)+A291406(n)%A291412(n)` -/
-def P3633454846574468339.Spec : Prop :=
-  ∀ n, P3633454846574468339.a n = A291405 n
 
 end A291405
 
@@ -1592,29 +1566,6 @@ theorem P2867726061250887395.correct : P2867726061250887395.Spec := by
 
 end A291417
 
-/-! ## A291417.P12662747351298625359
-
-`A291462(n)+A291462(n%(n+1))`
--/
-
-namespace A291417.P12662747351298625359
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A291462 n + A291462 (n % (n + 1))
-
-end
-
-end A291417.P12662747351298625359
-
-namespace A291417
-
-/-- `A291462(n)+A291462(n%(n+1))` -/
-def P12662747351298625359.Spec : Prop :=
-  ∀ n, P12662747351298625359.a n = A291417 n
-
-end A291417
-
 /-! ## A291417.P15413962473859466063
 
 `A291462(sqrt(A000290(n)))+A291462(n)`
@@ -1635,29 +1586,6 @@ namespace A291417
 /-- `A291462(sqrt(A000290(n)))+A291462(n)` -/
 def P15413962473859466063.Spec : Prop :=
   ∀ n, P15413962473859466063.a n = A291417 n
-
-end A291417
-
-/-! ## A291417.P6142726573421734366
-
-`A291462(n)+A291462(n)%A291416(n)`
--/
-
-namespace A291417.P6142726573421734366
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A291462 n + Int.tmod (A291462 n) (A291416 n)
-
-end
-
-end A291417.P6142726573421734366
-
-namespace A291417
-
-/-- `A291462(n)+A291462(n)%A291416(n)` -/
-def P6142726573421734366.Spec : Prop :=
-  ∀ n, P6142726573421734366.a n = A291417 n
 
 end A291417
 
@@ -2624,21 +2552,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A291446.P10956871971610467354
-
-/-! ## A291446.P16760189283534351275
-
-`A007304(A107947(n+1)%A006075(2*n+5))`
--/
-
-namespace A291446.P16760189283534351275
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007304 (Int.tmod (A107947 (n + 1)) (A006075 (2 * n + 5))).toNat
-
-end
-
-end A291446.P16760189283534351275
 
 /-! ## A291446.P7460321783620864794
 
@@ -3739,27 +3652,6 @@ theorem P5665854333951510631.correct : P5665854333951510631.Spec := by
   sequence_tactic Tactics.unfold_references [A291463] [A291463.P5665854333951510631.a, A291463.P14308935140851577628.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A001223, A001223.P5034056745985311719.a, A008864, A008864.P9177617808325052279.a] {features := []}
 
 end A291463
-
-/-!
-# A291474: The arithmetic function u(n,7,2).
-
-The programs for A291474, there is no canonical definition to state claims against.
--/
-
-/-! ## A291474.P21914167447994782
-
-`A291579(A291478(n+1)%A209432(n+1))`
--/
-
-namespace A291474.P21914167447994782
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A291579 (Int.tmod (A291478 (n + 1)) (A209432 (n + 1))).toNat
-
-end
-
-end A291474.P21914167447994782
 
 /-!
 # A291481: Number of terms of A293630 at stage n.

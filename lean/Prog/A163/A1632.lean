@@ -104,7 +104,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C023
+import Seq.Opaque.C022
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.floor_residues
@@ -10561,32 +10561,6 @@ theorem P2272500082728624863.correct : P2272500082728624863.Spec := by
 
 end A163275
 
-/-! ## A163275.P4642741867901609180
-
-`∑[n%(n+1)]*n^4*(n+1)`
--/
-
-namespace A163275.P4642741867901609180
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n % (n + 1)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∑ j ∈ Finset.range (n + 1), f1 j) * n ^ 4 * (n + 1)
-
-end
-
-end A163275.P4642741867901609180
-
-namespace A163275
-
-/-- `∑[n%(n+1)]*n^4*(n+1)` -/
-def P4642741867901609180.Spec : Prop :=
-  ∀ n, (P4642741867901609180.a n : ℤ) = A163275 n
-
-end A163275
-
 /-! ## A163275.P15188504823619642337
 
 `∑[or(n, n)]*n*(n+1)*n^3`
@@ -16687,7 +16661,7 @@ end A163297
 /-!
 # A163298: Sum of divisors of n minus binary order of n.
 
-The programs for A163298, the canonical program `A163298.P757571966658937127` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A163298 has offset 1).
+The programs for A163298, the canonical program `A163298.P757571966658937127` is in `Seq.B001.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A163298 has offset 1).
 
 The definition of A163298 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -16696,7 +16670,7 @@ The definition of A163298 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A000203(n+1)-A029837(n+1)`
 
-The canonical program, it is in `Seq.B001.C008`.
+The canonical program, it is in `Seq.B001.C007`.
 -/
 
 namespace A163298

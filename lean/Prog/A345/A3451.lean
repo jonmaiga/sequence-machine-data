@@ -53,7 +53,6 @@ import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C007
 import Seq.B003.C000
-import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C004
@@ -1701,29 +1700,6 @@ def P9189672951100956088.Spec : Prop :=
 
 end A345128
 
-/-! ## A345128.P13949847321051793495
-
-`A097140(A007457(n+1)%(n+1))`
--/
-
-namespace A345128.P13949847321051793495
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A097140 (Int.tmod (A007457 (n + 1)) (n + 1 : ℤ)).toNat
-
-end
-
-end A345128.P13949847321051793495
-
-namespace A345128
-
-/-- `A097140(A007457(n+1)%(n+1))` -/
-def P13949847321051793495.Spec : Prop :=
-  ∀ n, P13949847321051793495.a n = A345128 (n + 1)
-
-end A345128
-
 /-! ## A345128.P4529940239228290701
 
 `round(A007457(p?[53*n-7]%2+n)/2)`
@@ -2788,36 +2764,6 @@ end A345150.P17829442807777157711
 
 The programs for A345151, there is no canonical definition to state claims against.
 -/
-
-/-! ## A345151.P8246151229821360382
-
-`A345150(A346151(n)%A346128(2*(n+1)))`
--/
-
-namespace A345151.P8246151229821360382
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A345150 (Int.tmod (A346151 n) (A346128 (2 * (n + 1)))).toNat
-
-end
-
-end A345151.P8246151229821360382
-
-/-! ## A345151.P7576771593495985717
-
-`A345150(A346151(n)%A096762(n+1))`
--/
-
-namespace A345151.P7576771593495985717
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A345150 (Int.tmod (A346151 n) (A096762 (n + 1))).toNat
-
-end
-
-end A345151.P7576771593495985717
 
 /-! ## A345151.P15740601740064146912
 
@@ -4631,27 +4577,6 @@ end
 end A345174.P303666921615494061
 
 /-!
-# A345175: Numbers that are the sum of five third powers in exactly six ways.
-
-The programs for A345175, there is no canonical definition to state claims against.
--/
-
-/-! ## A345175.P13788765167160848799
-
-`A345174(A110303(n+1)%A048367(n+1))`
--/
-
-namespace A345175.P13788765167160848799
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A345174 (Int.tmod (A110303 (n + 1)) (A048367 (n + 1))).toNat
-
-end
-
-end A345175.P13788765167160848799
-
-/-!
 # A345176: a(n) = Sum_{k=1..n} floor(n/k)^k.
 
 The programs for A345176, the canonical program `A345176.P6303342068511053967` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A345176 has offset 1).
@@ -5212,28 +5137,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A345185.P5057643363069507739
-
-/-! ## A345185.P1279412495435805237
-
-`∪[A345186(n+1), A345188(n+1)%A068232(3*n+5)]`
--/
-
-namespace A345185.P1279412495435805237
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A345186 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A345188 (n + 1)) (A068232 (3 * n + 5))
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A345185.P1279412495435805237
 
 /-!
 # A345187: Numbers that are the sum of five third powers in ten or more ways.

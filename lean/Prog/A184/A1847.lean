@@ -4816,29 +4816,6 @@ def P13100922480198936724.Spec : Prop :=
 
 end A184744
 
-/-! ## A184744.P11941733854140711394
-
-`round((1+n)/e)+(n+1)%(n+2)`
--/
-
-namespace A184744.P11941733854140711394
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway ((1 + n : ℝ) / Real.exp 1) + (((n + 1) % (n + 2) : ℕ) : ℤ)
-
-end
-
-end A184744.P11941733854140711394
-
-namespace A184744
-
-/-- `round((1+n)/e)+(n+1)%(n+2)` -/
-def P11941733854140711394.Spec : Prop :=
-  ∀ n, P11941733854140711394.a n = A184744 (n + 1)
-
-end A184744
-
 /-! ## A184744.P4956560657971163712
 
 `round((n+1)/e)+gcd(n+1, n+1)`
@@ -5441,36 +5418,6 @@ def P1597571934417607183.Spec : Prop :=
 
 end A184746
 
-/-! ## A184746.P5747903260198898707
-
-`(round(sqrt(((n+1)²-1)/5))+1)%comp[∑[n]]+n`
--/
-
-namespace A184746.P5747903260198898707
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway (Real.sqrt ((((n + 1) ^ 2 : ℤ) - 1 : ℚ) / 5 : ℝ)) + 1) (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n : ℤ) + (n : ℤ)
-
-end
-
-end A184746.P5747903260198898707
-
-namespace A184746
-
-/-- `(round(sqrt(((n+1)²-1)/5))+1)%comp[∑[n]]+n` -/
-def P5747903260198898707.Spec : Prop :=
-  ∀ n, P5747903260198898707.a n = A184746 (n + 1)
-
-end A184746
-
 /-! ## A184746.P6673532674127339684
 
 `ceil(A189934(1+n)/2)`
@@ -6069,29 +6016,6 @@ namespace A184747
 /-- `-round(ϕ*or(1, -(2*n+1)))` -/
 def P2734911079022606452.Spec : Prop :=
   ∀ n, P2734911079022606452.a n = A184747 (n + 1)
-
-end A184747
-
-/-! ## A184747.P805948530236764086
-
-`round(ϕ*(2*n+1))%(n+2)²`
--/
-
-namespace A184747.P805948530236764086
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway (Real.goldenRatio * (2 * n + 1 : ℝ))) ((n + 2) ^ 2 : ℤ)
-
-end
-
-end A184747.P805948530236764086
-
-namespace A184747
-
-/-- `round(ϕ*(2*n+1))%(n+2)²` -/
-def P805948530236764086.Spec : Prop :=
-  ∀ n, P805948530236764086.a n = A184747 (n + 1)
 
 end A184747
 

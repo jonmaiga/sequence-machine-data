@@ -34,7 +34,6 @@ import Seq.B000.C034
 import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C041
-import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C046
@@ -1196,52 +1195,6 @@ namespace A204617
 /-- `A079458(n+1)/floor(A000010(A004767(n)+1)/2)` -/
 def P11795387169540192370.Spec : Prop :=
   ∀ n, P11795387169540192370.a n = (A204617 (n + 1) : ℚ)
-
-end A204617
-
-/-! ## A204617.P5677675151424793142
-
-`A079458(n+1)/A000010(A004277(n+1))%(n+2)`
--/
-
-namespace A204617.P5677675151424793142
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A079458 (n + 1) : ℚ) / (Int.tmod (A000010 (A004277 (n + 1)).toNat) (n + 2 : ℤ) : ℚ)
-
-end
-
-end A204617.P5677675151424793142
-
-namespace A204617
-
-/-- `A079458(n+1)/A000010(A004277(n+1))%(n+2)` -/
-def P5677675151424793142.Spec : Prop :=
-  ∀ n, P5677675151424793142.a n = (A204617 (n + 1) : ℚ)
-
-end A204617
-
-/-! ## A204617.P5284501650112336750
-
-`A079458(n+1)/A000010(A000027(n+1)+n+1)%(n+2)`
--/
-
-namespace A204617.P5284501650112336750
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A079458 (n + 1) : ℚ) / (Int.tmod (A000010 (A000027 (n + 1) + (n : ℤ) + 1).toNat) (n + 2 : ℤ) : ℚ)
-
-end
-
-end A204617.P5284501650112336750
-
-namespace A204617
-
-/-- `A079458(n+1)/A000010(A000027(n+1)+n+1)%(n+2)` -/
-def P5284501650112336750.Spec : Prop :=
-  ∀ n, P5284501650112336750.a n = (A204617 (n + 1) : ℚ)
 
 end A204617
 
@@ -6952,26 +6905,26 @@ def P18271947908591684644.Spec : Prop :=
 
 end A204697
 
-/-! ## A204697.P11941915543296819004
+/-! ## A204697.P15459491368655734189
 
-`gcd(n+1-(n-1)*n%2, a(floor(n/3))*3^((n%3)%2)*2^floor(n%3/2))` with `a(0)=1`
+`gcd(n+1-(n²-n), a(floor(n/3))*3^(n%2)*2^floor(n%3/2))` with `a(0)=1`
 -/
 
-namespace A204697.P11941915543296819004
+namespace A204697.P15459491368655734189
 noncomputable section
 
 def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
-  Int.gcd ((n + 1 : ℤ) - ((n : ℤ) - 1) * ((n % 2 : ℕ) : ℤ)) (SequenceMachineLib.roundAway ((a ⌊(n : ℚ) / 3⌋.toNat * 3 ^ (n % 3 % 2) : ℚ) * (2 : ℚ) ^ (⌊((n % 3 : ℕ) : ℚ) / 2⌋ : ℤ)))
+  Int.gcd ((n + 1 : ℤ) - ((n ^ 2 : ℤ) - (n : ℤ))) (SequenceMachineLib.roundAway ((a ⌊(n : ℚ) / 3⌋.toNat * 3 ^ (n % 2) : ℚ) * (2 : ℚ) ^ (⌊((n % 3 : ℕ) : ℚ) / 2⌋ : ℤ)))
 
 end
 
-end A204697.P11941915543296819004
+end A204697.P15459491368655734189
 
 namespace A204697
 
-/-- `gcd(n+1-(n-1)*n%2, a(floor(n/3))*3^((n%3)%2)*2^floor(n%3/2))` -/
-def P11941915543296819004.Spec : Prop :=
-  ∀ n, (P11941915543296819004.a n : ℤ) = A204697 n
+/-- `gcd(n+1-(n²-n), a(floor(n/3))*3^(n%2)*2^floor(n%3/2))` -/
+def P15459491368655734189.Spec : Prop :=
+  ∀ n, (P15459491368655734189.a n : ℤ) = A204697 n
 
 end A204697
 

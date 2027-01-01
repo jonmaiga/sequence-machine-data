@@ -9046,21 +9046,6 @@ end A005858.P2153568546511537275
 The programs for A005864, there is no canonical definition to state claims against.
 -/
 
-/-! ## A005864.P18266898414691390403
-
-`A125508(A000009(n)%A134596(n+1))`
--/
-
-namespace A005864.P18266898414691390403
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A125508 (Int.tmod (A000009 n) (A134596 (n + 1))).toNat
-
-end
-
-end A005864.P18266898414691390403
-
 /-! ## A005864.P6338949801574023619
 
 `A337225(A094539(n))`

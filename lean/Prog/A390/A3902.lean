@@ -97,7 +97,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -364,24 +363,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A390209.P8766169899904842710
-
-/-! ## A390209.P3108437300870068988
-
-`∑[A236913(n)%A384482(n)]`
--/
-
-namespace A390209.P3108437300870068988
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A236913 n) (A384482 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A390209.P3108437300870068988
 
 /-! ## A390209.P14770903689027391355
 
@@ -2786,36 +2767,6 @@ def P14317934682542997083.Spec : Prop :=
 theorem P14317934682542997083.correct : P14317934682542997083.Spec := by
   intro n
   simp only [A390252, Nat.add_sub_cancel]
-
-end A390252
-
-/-! ## A390252.P7941689961554909287
-
-`∪[A397842(n+1)%A099344(n+5), A386637(n+1)]`
--/
-
-namespace A390252.P7941689961554909287
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A397842 (n + 1)) (A099344 (n + 5))
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A386637 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A390252.P7941689961554909287
-
-namespace A390252
-
-/-- `∪[A397842(n+1)%A099344(n+5), A386637(n+1)]` -/
-def P7941689961554909287.Spec : Prop :=
-  ∀ n, (P7941689961554909287.a n : ℤ) = A390252 (n + 1)
 
 end A390252
 

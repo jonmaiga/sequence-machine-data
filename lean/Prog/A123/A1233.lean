@@ -8245,21 +8245,6 @@ end A123352.P14281485301820633207
 The programs for A123354, there is no canonical definition to state claims against.
 -/
 
-/-! ## A123354.P2371086401649547526
-
-`A317468(A298636(n+1)%A199191(n+1))`
--/
-
-namespace A123354.P2371086401649547526
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A317468 (Int.tmod (A298636 (n + 1)) (A199191 (n + 1))).toNat
-
-end
-
-end A123354.P2371086401649547526
-
 /-! ## A123354.P3573946938959773179
 
 `A248333(A316623(n))+A008278(n+1)`

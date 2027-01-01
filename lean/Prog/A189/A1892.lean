@@ -4192,29 +4192,6 @@ def P1824838462202328255.Spec : Prop :=
 
 end A189231
 
-/-! ## A189231.P1576385550018791562
-
-`or(A189230(n)%A000712(n), A053121(n))`
--/
-
-namespace A189231.P1576385550018791562
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (Int.tmod (A189230 n) (A000712 n)) (A053121 n)
-
-end
-
-end A189231.P1576385550018791562
-
-namespace A189231
-
-/-- `or(A189230(n)%A000712(n), A053121(n))` -/
-def P1576385550018791562.Spec : Prop :=
-  ∀ n, P1576385550018791562.a n = A189231 n
-
-end A189231
-
 /-!
 # A189232: Triangle read by rows: Number of crossing set partitions of {1,2,...,n} into k blocks.
 
@@ -7610,21 +7587,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A189280.P10903635087461712376
-
-/-! ## A189280.P3548975483660170904
-
-`A377070(A008292(n+1)%A270339(3*n+2))`
--/
-
-namespace A189280.P3548975483660170904
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A377070 (Int.tmod (A008292 (n + 1)) (A270339 (3 * n + 2))).toNat
-
-end
-
-end A189280.P3548975483660170904
 
 /-!
 # A189281: Number of permutations p of 1,2,...,n satisfying p(i+2) - p(i) <> 2 for all 1 <= i <= n-2.

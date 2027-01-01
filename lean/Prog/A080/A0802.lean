@@ -25,7 +25,6 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
@@ -2543,21 +2542,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A080220.P18000511674445877026
-
-/-! ## A080220.P9204880014184865959
-
-`A055377(n+4)%A325881(2*n+5)+n`
--/
-
-namespace A080220.P9204880014184865959
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A055377 (n + 4)) (A325881 (2 * n + 5)) + (n : ℤ)
-
-end
-
-end A080220.P9204880014184865959
 
 /-!
 # A080221: n is Harshad (divisible by the sum of its digits) in a(n) bases from 1 to n.
@@ -7026,25 +7010,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A080240.P220636533418558803
-
-/-! ## A080240.P10544301103608447242
-
-`comp[A325419(A006519(2*(n+2))%A128372(2*n+3)+1)-1]`
--/
-
-namespace A080240.P10544301103608447242
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A325419 (Int.tmod (A006519 (2 * (n + 2))) (A128372 (2 * n + 3)) + 1).toNat - 1
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n
-
-end
-
-end A080240.P10544301103608447242
 
 /-!
 # A080241: Define two sequences by A_n = mex{A_i,B_i : 0 <= i < n} for n >= 0, B_0=0, B_1=1 and for n >= 2, B_n = 2B_{n-1}+(-1)^{A_n}. Sequence gives B_n.

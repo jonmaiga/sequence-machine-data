@@ -92,6 +92,7 @@ import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.offset_window_closers
 import Tactics.generating_function
 import Tactics.unfold_references
 
@@ -2059,24 +2060,6 @@ end A350242.P17042924629340992522
 The programs for A350243, there is no canonical definition to state claims against.
 -/
 
-/-! ## A350243.P4754093072864527366
-
-`A004525(∑[A105309(n)%A181898(n)])`
--/
-
-namespace A350243.P4754093072864527366
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A105309 n) (A181898 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A004525 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
-
-end
-
-end A350243.P4754093072864527366
-
 /-! ## A350243.P7436400469098124603
 
 `A088809(n)+A056792(A194956(n+1))`
@@ -2091,21 +2074,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A350243.P7436400469098124603
-
-/-! ## A350243.P4477205561658419666
-
-`A179254(A118027(n)%A179274(2*n+1))`
--/
-
-namespace A350243.P4477205561658419666
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A179254 (Int.tmod (A118027 n) (A179274 (2 * n + 1))).toNat
-
-end
-
-end A350243.P4477205561658419666
 
 /-!
 # A350244: Indices of record values in A350228.
@@ -5863,29 +5831,33 @@ theorem P2643765296414287942.correct : P2643765296414287942.Spec := by
 
 end A350295
 
-/-! ## A350295.P114792097911875983
+/-! ## A350295.P9936677846928361699
 
-`∑[a(2%n)+n]` with `a(0)=6, a(1)=2, a(2)=2`
+`∑[a(2)+n]` with `a(0)=6, a(1)=2, a(2)=2`
 -/
 
-namespace A350295.P114792097911875983
+namespace A350295.P9936677846928361699
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.rec [6, 2, 2] fun n f1 =>
-  f1 (2 % n) + n
+  f1 2 + n
 
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   ∑ j ∈ Finset.range (n + 1), f1 j
 
 end
 
-end A350295.P114792097911875983
+end A350295.P9936677846928361699
 
 namespace A350295
 
-/-- `∑[a(2%n)+n]` -/
-def P114792097911875983.Spec : Prop :=
-  ∀ n, (P114792097911875983.a n : ℤ) = A350295 (n + 3)
+/-- `∑[a(2)+n]` -/
+def P9936677846928361699.Spec : Prop :=
+  ∀ n, (P9936677846928361699.a n : ℤ) = A350295 (n + 3)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P9936677846928361699.correct : P9936677846928361699.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A350295] [A350295.P9936677846928361699.f1, A350295.P9936677846928361699.a, A350295.P2643765296414287942.a] []
 
 end A350295
 
@@ -5912,36 +5884,6 @@ namespace A350295
 /-- `record[a(n-1)+n]` -/
 def P1479303742817072138.Spec : Prop :=
   ∀ n, (P1479303742817072138.a n : ℤ) = A350295 (n + 3)
-
-end A350295
-
-/-! ## A350295.P2536726642910795135
-
-`∑[a(n-1)+1]` with `a(0)=6, a(1)=2, a(2)=2, a(3)=5`
--/
-
-namespace A350295.P2536726642910795135
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [6, 2, 2, 5] fun n f1 =>
-  f1 (n - 1) + 1
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A350295.P2536726642910795135
-
-namespace A350295
-
-/-- `∑[a(n-1)+1]` -/
-def P2536726642910795135.Spec : Prop :=
-  ∀ n, (P2536726642910795135.a n : ℤ) = A350295 (n + 3)
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P2536726642910795135.correct : P2536726642910795135.Spec := by
-  sequence_tactic Tactics.keepers_merged [A350295] [A350295.P2536726642910795135.f1, A350295.P2536726642910795135.a, A350295.P2643765296414287942.a] []
 
 end A350295
 

@@ -474,32 +474,6 @@ def P12888053272274442402.Spec : Prop :=
 
 end A174709
 
-/-! ## A174709.P1833497528087203963
-
-`∑[floor(n/6)%(n+1)]`
--/
-
-namespace A174709.P1833497528087203963
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊(n : ℚ) / 6⌋ (n + 1 : ℤ)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A174709.P1833497528087203963
-
-namespace A174709
-
-/-- `∑[floor(n/6)%(n+1)]` -/
-def P1833497528087203963.Spec : Prop :=
-  ∀ n, P1833497528087203963.a n = A174709 n
-
-end A174709
-
 /-! ## A174709.P5831681600693746410
 
 `floor(a(n-1)+n/6)` with `a(0)=0`
@@ -582,32 +556,6 @@ namespace A174709
 /-- `∑[∑[char[6+a(n-1)]]]` -/
 def P1548708579032732199.Spec : Prop :=
   ∀ n, (P1548708579032732199.a n : ℤ) = A174709 n
-
-end A174709
-
-/-! ## A174709.P9903050505351963532
-
-`∑[floor(n/6)]%(3^row(n))`
--/
-
-namespace A174709.P9903050505351963532
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℚ) / 6⌋
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (∑ j ∈ Finset.range (n + 1), f1 j) (3 ^ SequenceMachineLib.triRow n : ℤ)
-
-end
-
-end A174709.P9903050505351963532
-
-namespace A174709
-
-/-- `∑[floor(n/6)]%(3^row(n))` -/
-def P9903050505351963532.Spec : Prop :=
-  ∀ n, P9903050505351963532.a n = A174709 n
 
 end A174709
 
@@ -2377,35 +2325,6 @@ theorem P12736996763276672234.correct : P12736996763276672234.Spec := by
 
 end A174723
 
-/-! ## A174723.P9385909430802001614
-
-`∑[2*(n%(n+1))²]+∑[n+1]`
--/
-
-namespace A174723.P9385909430802001614
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 * (n % (n + 1)) ^ 2
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j + ∑ j ∈ Finset.range (n + 1), f2 j
-
-end
-
-end A174723.P9385909430802001614
-
-namespace A174723
-
-/-- `∑[2*(n%(n+1))²]+∑[n+1]` -/
-def P9385909430802001614.Spec : Prop :=
-  ∀ n, (P9385909430802001614.a n : ℤ) = A174723 (n + 1)
-
-end A174723
-
 /-! ## A174723.P15311359270369704606
 
 `a(n-1)+n*(2*n+1)+1` with `a(0)=1`
@@ -3475,27 +3394,6 @@ end
 end A174730.P15865359740654012058
 
 /-!
-# A174731: Triangle T(n, k, q) = (1-q^n)*(1/k)*binomial(n-1, k-1)*binomial(n, k-1) - (1-q^n) + 1, for q = 2, read by rows.
-
-The programs for A174731, there is no canonical definition to state claims against.
--/
-
-/-! ## A174731.P14142959837747083358
-
-`A378829(A144463(n)%A378834(n+5))`
--/
-
-namespace A174731.P14142959837747083358
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A378829 (Int.tmod (A144463 n) (A378834 (n + 5))).toNat
-
-end
-
-end A174731.P14142959837747083358
-
-/-!
 # A174732: Triangle T(n, k, q) = (1-q^n)*(1/k)*binomial(n-1, k-1)*binomial(n, k-1) - (1-q^n) + 1, for q = 3, read by rows.
 
 The programs for A174732, there is no canonical definition to state claims against.
@@ -4170,32 +4068,6 @@ namespace A174738
 /-- `∑[comp[or(7, n)]]-∑[n]` -/
 def P58388499574099396.Spec : Prop :=
   ∀ n, P58388499574099396.a n = A174738 n
-
-end A174738
-
-/-! ## A174738.P10708005718815944385
-
-`∑[floor(n/7)%(n+1)]`
--/
-
-namespace A174738.P10708005718815944385
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊(n : ℚ) / 7⌋ (n + 1 : ℤ)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A174738.P10708005718815944385
-
-namespace A174738
-
-/-- `∑[floor(n/7)%(n+1)]` -/
-def P10708005718815944385.Spec : Prop :=
-  ∀ n, P10708005718815944385.a n = A174738 n
 
 end A174738
 

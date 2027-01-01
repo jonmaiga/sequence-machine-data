@@ -1652,21 +1652,6 @@ end A018420.P13625843918443507177
 The programs for A018421, there is no canonical definition to state claims against.
 -/
 
-/-! ## A018421.P5511507055823816229
-
-`5*a(n-2)%99` with `a(0)=1, a(1)=3, a(2)=5`
--/
-
-namespace A018421.P5511507055823816229
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [1, 3, 5] fun n a =>
-  5 * (a (n - 2) % 99)
-
-end
-
-end A018421.P5511507055823816229
-
 /-! ## A018421.P17667757784544388464
 
 `5*a(n-2)+char[9]` with `a(0)=1, a(1)=3`
@@ -6235,21 +6220,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A018481.P3581169871428717498
-
-/-! ## A018481.P7779964156725011238
-
-`3*a((n-2)%10)` with `a(0)=1, a(1)=2`
--/
-
-namespace A018481.P7779964156725011238
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [1, 2] fun n a =>
-  3 * a (Int.tmod ((n : ℤ) - 2) 10).toNat
-
-end
-
-end A018481.P7779964156725011238
 
 /-!
 # A018482: Divisors of 488.

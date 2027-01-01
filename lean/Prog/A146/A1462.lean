@@ -1460,21 +1460,6 @@ end A146235.P6429640084028693713
 The programs for A146236, there is no canonical definition to state claims against.
 -/
 
-/-! ## A146236.P16265046467041181656
-
-`A197344(A237757(n+3)%A093188(n+3))`
--/
-
-namespace A146236.P16265046467041181656
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A197344 (Int.tmod (A237757 (n + 3)) (A093188 (n + 3))).toNat
-
-end
-
-end A146236.P16265046467041181656
-
 /-! ## A146236.P9277288326968854675
 
 `and(A069131(A334458(n+2)+1), A146379(n+1))`

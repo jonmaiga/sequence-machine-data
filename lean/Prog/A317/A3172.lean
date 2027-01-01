@@ -1025,27 +1025,6 @@ def P15585264032154662215.Spec : Prop :=
 end A317203
 
 /-!
-# A317204: Expansion of n in the p-system based on convergents to sqrt(2).
-
-The programs for A317204, there is no canonical definition to state claims against.
--/
-
-/-! ## A317204.P13536668725589467976
-
-`A014418(A035064(n+1)%A072394(n+1))`
--/
-
-namespace A317204.P13536668725589467976
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A014418 (Int.tmod (A035064 (n + 1)) (A072394 (n + 1))).toNat
-
-end
-
-end A317204.P13536668725589467976
-
-/-!
 # A317205: Sprague-Grundy values for Wythoff's game.
 
 The programs for A317205, there is no canonical definition to state claims against.
@@ -6401,24 +6380,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A317296.P555698952089216879
-
-/-! ## A317296.P5883371235337491009
-
-`record[A299774(A008619(n))%A116570(n)]`
--/
-
-namespace A317296.P5883371235337491009
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A299774 (A008619 n).toNat) (A116570 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A317296.P5883371235337491009
 
 /-!
 # A317297: a(n) = (n - 1)*(4*n^2 - 8*n + 5).

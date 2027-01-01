@@ -93,6 +93,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
@@ -559,21 +560,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A216604.P3077442186244765004
-
-/-! ## A216604.P18177161572611707747
-
-`a(n-1)+A346503(n)%A164216(n)` with `a(0)=1`
--/
-
-namespace A216604.P18177161572611707747
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A346503 n) (A164216 n)
-
-end
-
-end A216604.P18177161572611707747
 
 /-! ## A216604.P12220025568196028707
 
@@ -1899,21 +1885,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A216626.P1692783433123619349
-
-/-! ## A216626.P10803885278084658424
-
-`A399839(A003991(n+1)%A063002(n))`
--/
-
-namespace A216626.P10803885278084658424
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A399839 (Int.tmod (A003991 (n + 1)) (A063002 n)).toNat
-
-end
-
-end A216626.P10803885278084658424
 
 /-! ## A216626.P4672634922039052146
 
@@ -3308,21 +3279,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A216649.P2577374188313554593
-
-/-! ## A216649.P6810095137026230542
-
-`A014486(A082186(n+1)%A354159(n+1))`
--/
-
-namespace A216649.P6810095137026230542
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A014486 (Int.tmod (A082186 (n + 1)) (A354159 (n + 1))).toNat
-
-end
-
-end A216649.P6810095137026230542
 
 /-! ## A216649.P16171288748719687486
 
@@ -6648,20 +6604,20 @@ end A216679.P11893949236343221422
 The programs for A216680, there is no canonical definition to state claims against.
 -/
 
-/-! ## A216680.P902608126026545637
+/-! ## A216680.P7906683773857983590
 
-`A216679(n)%and(5*(2*a(floor(n/2))-(-1)^n+1)-n%2, -2)` with `a(0)=1`
+`A216679(n)%and(5*(2*a(floor(n/2))-(-1)^n+1)-n, -2)` with `a(0)=1`
 -/
 
-namespace A216680.P902608126026545637
+namespace A216680.P7906683773857983590
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  Int.tmod (A216679 n) (Int.land (5 * (2 * a ⌊(n : ℚ) / 2⌋.toNat - (-1) ^ n + 1) - ((n % 2 : ℕ) : ℤ)) (-2))
+  Int.tmod (A216679 n) (Int.land (5 * (2 * a ⌊(n : ℚ) / 2⌋.toNat - (-1) ^ n + 1) - (n : ℤ)) (-2))
 
 end
 
-end A216680.P902608126026545637
+end A216680.P7906683773857983590
 
 /-! ## A216680.P12106130717811693466
 

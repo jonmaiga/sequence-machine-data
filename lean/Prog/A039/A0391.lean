@@ -92,7 +92,6 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
-import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
@@ -125,25 +124,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A039100.P15806742748975041222
-
-/-! ## A039100.P3284006235169850318
-
-`comp[floor((3+sqrt(2))*(n+1))-1]%A338121(n+3)`
--/
-
-namespace A039100.P3284006235169850318
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(3 + Real.sqrt (2 : ℝ)) * (n + 1 : ℝ)⌋ - 1
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n : ℤ) (A338121 (n + 3))
-
-end
-
-end A039100.P3284006235169850318
 
 /-! ## A039100.P3533544830752276360
 
@@ -1010,21 +990,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A039111.P14202679977774860953
-
-/-! ## A039111.P14229495663221704088
-
-`A037475(n)%A003064(n)`
--/
-
-namespace A039111.P14229495663221704088
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A037475 n) (A003064 n)
-
-end
-
-end A039111.P14229495663221704088
 
 /-!
 # A039112: Numbers whose base-10 representation has the same number of 0's and 1's.
@@ -12430,29 +12395,6 @@ def P4252072176882728482.Spec : Prop :=
 
 end A039154
 
-/-! ## A039154.P12260253357952687059
-
-`A222254(A039153(n+1)%A180022(n+1))`
--/
-
-namespace A039154.P12260253357952687059
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A222254 (Int.tmod (A039153 (n + 1)) (A180022 (n + 1))).toNat
-
-end
-
-end A039154.P12260253357952687059
-
-namespace A039154
-
-/-- `A222254(A039153(n+1)%A180022(n+1))` -/
-def P12260253357952687059.Spec : Prop :=
-  ∀ n, P12260253357952687059.a n = A039154 (n + 1)
-
-end A039154
-
 /-!
 # A039155: Numbers whose base-10 representation has the same number of 8's and 9's.
 
@@ -13194,21 +13136,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A039162.P5356496440297351274
-
-/-! ## A039162.P11775146460508054037
-
-`A004523(A002264(n)%A096604(n+2))+n+1`
--/
-
-namespace A039162.P11775146460508054037
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A004523 (Int.tmod (A002264 n) (A096604 (n + 2))).toNat + (n + 1 : ℤ)
-
-end
-
-end A039162.P11775146460508054037
 
 /-! ## A039162.P16937855078149361984
 
@@ -14068,21 +13995,6 @@ end A039185.P4194367992672927109
 The programs for A039187, there is no canonical definition to state claims against.
 -/
 
-/-! ## A039187.P16883356900871130590
-
-`row(A001859(n)%A323498(n+1))`
--/
-
-namespace A039187.P16883356900871130590
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.triRow (Int.tmod (A001859 n) (A323498 (n + 1))).toNat
-
-end
-
-end A039187.P16883356900871130590
-
 /-! ## A039187.P15005868178777378956
 
 `lt[1, A070455(A061037(3*n+4))]`
@@ -14608,24 +14520,6 @@ end
 
 end A039193.P9473456977886311201
 
-/-! ## A039193.P14862448063223928947
-
-`A000196((∑[n]+n²)%A305672(n+1))`
--/
-
-namespace A039193.P14862448063223928947
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000196 (Int.tmod ((∑ j ∈ Finset.range (n + 1), f1 j + n ^ 2 : ℕ) : ℤ) (A305672 (n + 1))).toNat
-
-end
-
-end A039193.P14862448063223928947
-
 /-!
 # A039194: Numbers whose base-11 representation has the same number of 4's and 10's.
 
@@ -14865,21 +14759,6 @@ end A039196.P4299875131881950117
 
 The programs for A039197, there is no canonical definition to state claims against.
 -/
-
-/-! ## A039197.P9119457326378815541
-
-`A002265(A312207(n)%A119426(n))`
--/
-
-namespace A039197.P9119457326378815541
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A002265 (Int.tmod (A312207 n) (A119426 n)).toNat
-
-end
-
-end A039197.P9119457326378815541
 
 /-! ## A039197.P17324315791497186971
 

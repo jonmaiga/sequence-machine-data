@@ -210,29 +210,6 @@ theorem P642104544918864652.correct : P642104544918864652.Spec := by
 
 end A379604
 
-/-! ## A379604.P14898606624939771285
-
-`floor(n/floor(sqrt(1+n)))%(n+1)+1`
--/
-
-namespace A379604.P14898606624939771285
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊(n : ℚ) / (Nat.sqrt (1 + n) : ℚ)⌋ (n + 1 : ℤ) + 1
-
-end
-
-end A379604.P14898606624939771285
-
-namespace A379604
-
-/-- `floor(n/floor(sqrt(1+n)))%(n+1)+1` -/
-def P14898606624939771285.Spec : Prop :=
-  ∀ n, P14898606624939771285.a n = A379604 (n + 1)
-
-end A379604
-
 /-! ## A379604.P6878832584902111102
 
 `lt[3*T(n-1,k), T(n-1,k)-T(n-1,k-1)]%(2*(n+1))` with `a(0)=1, a(1)=-4, a(2)=3`
@@ -2145,21 +2122,6 @@ end
 
 end A379639.P7973642274893453594
 
-/-! ## A379639.P14156551798661730351
-
-`A064082(n+1)%A368920(n+1)`
--/
-
-namespace A379639.P14156551798661730351
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A064082 (n + 1)) (A368920 (n + 1))
-
-end
-
-end A379639.P14156551798661730351
-
 /-!
 # A379640: Smallest primitive prime factor of 7^n-1.
 
@@ -3181,21 +3143,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
 end
 
 end A379667.P5224748888079302717
-
-/-! ## A379667.P16593859900671800973
-
-`A000700(A285567(n+1)%A271269(2*(n+2)))`
--/
-
-namespace A379667.P16593859900671800973
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000700 (Int.tmod (A285567 (n + 1)) (A271269 (2 * (n + 2)))).toNat
-
-end
-
-end A379667.P16593859900671800973
 
 /-!
 # A379668: Array read by antidiagonals downward where A(n,k) is the number of integer partitions of n into parts > 1 with product k.

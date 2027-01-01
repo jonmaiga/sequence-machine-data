@@ -5522,21 +5522,6 @@ end
 
 end A253148.P5668634584653131821
 
-/-! ## A253148.P2597180668674248287
-
-`A253147(n+4)%A212761(A066644(2*(n+1)))`
--/
-
-namespace A253148.P2597180668674248287
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A253147 (n + 4)) (A212761 (A066644 (2 * (n + 1))).toNat)
-
-end
-
-end A253148.P2597180668674248287
-
 /-! ## A253148.P2314731479764729159
 
 `A253147(A382083(n+1)+1)`
@@ -5551,21 +5536,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A253148.P2314731479764729159
-
-/-! ## A253148.P12109924451571893173
-
-`A253147(n+4)%A352350(n+3)²`
--/
-
-namespace A253148.P12109924451571893173
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A253147 (n + 4)) (A352350 (n + 3) ^ 2)
-
-end
-
-end A253148.P12109924451571893173
 
 /-!
 # A253151: Number of (n+1)X(n+1) 0..1 arrays with every 2X2 subblock diagonal minus antidiagonal sum nondecreasing horizontally and vertically.

@@ -5468,25 +5468,25 @@ end A185352.P3040840396653606306
 /-!
 # A185353: a(n) = (1^1 + 2^2 . . . + n^n) mod 10.
 
-The programs for A185353, the canonical program `A185353.P8357871758226520246` is in `Seq.B000.C031`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A185353 has offset 1).
+The programs for A185353, the canonical program `A185353.P7629137930112320548` is in `Seq.B000.C031`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A185353 has offset 1).
 
 The definition of A185353 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A185353.P8357871758226520246
+/-! ## A185353.P7629137930112320548
 
-`∑[((n+1)^(n%4+1))%10]%10`
+`∑[(n+1)^(n%4+1)]%10`
 
 The canonical program, it is in `Seq.B000.C031`.
 -/
 
 namespace A185353
 
-/-- `∑[((n+1)^(n%4+1))%10]%10` -/
-def P8357871758226520246.Spec : Prop :=
-  ∀ n, (P8357871758226520246.a n : ℤ) = A185353 (n + 1)
+/-- `∑[(n+1)^(n%4+1)]%10` -/
+def P7629137930112320548.Spec : Prop :=
+  ∀ n, (P7629137930112320548.a n : ℤ) = A185353 (n + 1)
 
-theorem P8357871758226520246.correct : P8357871758226520246.Spec := by
+theorem P7629137930112320548.correct : P7629137930112320548.Spec := by
   intro n
   simp only [A185353, Nat.add_sub_cancel]
 
@@ -6634,36 +6634,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A185359.P11220452458852790531
-
-/-! ## A185359.P12106284185762832136
-
-`A387326(n+1)%A005567(n)`
--/
-
-namespace A185359.P12106284185762832136
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A387326 (n + 1)) (A005567 n)
-
-end
-
-end A185359.P12106284185762832136
-
-/-! ## A185359.P17651405677563226961
-
-`A387326(n+1)%A001816(n)`
--/
-
-namespace A185359.P17651405677563226961
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A387326 (n + 1)) (A001816 n)
-
-end
-
-end A185359.P17651405677563226961
 
 /-! ## A185359.P16243582286023142667
 

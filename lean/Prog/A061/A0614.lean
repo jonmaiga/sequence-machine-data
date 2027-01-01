@@ -104,7 +104,6 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
-import Tactics.Generated.offset_window_closers
 import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
 import Tactics.unfold_references
@@ -702,52 +701,6 @@ def P2254178269698688534.Spec : Prop :=
 theorem P2254178269698688534.correct : P2254178269698688534.Spec := by
   intro n
   simp only [A061402]
-
-end A061402
-
-/-! ## A061402.P16026973282617944322
-
-`floor(n/sqrt(1/e))%A005914(n)`
--/
-
-namespace A061402.P16026973282617944322
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊(n : ℝ) / Real.sqrt (1 / Real.exp 1)⌋ (A005914 n)
-
-end
-
-end A061402.P16026973282617944322
-
-namespace A061402
-
-/-- `floor(n/sqrt(1/e))%A005914(n)` -/
-def P16026973282617944322.Spec : Prop :=
-  ∀ n, P16026973282617944322.a n = A061402 n
-
-end A061402
-
-/-! ## A061402.P1582412974454760159
-
-`floor(n*exp(2/4))%A027849(n)²`
--/
-
-namespace A061402.P1582412974454760159
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊(n : ℝ) * Real.exp ((2 : ℚ) / 4 : ℝ)⌋ (A027849 n ^ 2)
-
-end
-
-end A061402.P1582412974454760159
-
-namespace A061402
-
-/-- `floor(n*exp(2/4))%A027849(n)²` -/
-def P1582412974454760159.Spec : Prop :=
-  ∀ n, P1582412974454760159.a n = A061402 n
 
 end A061402
 
@@ -4830,33 +4783,6 @@ theorem P14813839474829668923.correct : P14813839474829668923.Spec := by
 
 end A061432
 
-/-! ## A061432.P7821161089825514221
-
-`ceil(sqrt(10^n))^(2%(n+7))`
--/
-
-namespace A061432.P7821161089825514221
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈Real.sqrt (10 ^ n : ℝ)⌉ ^ (2 % (n + 7))
-
-end
-
-end A061432.P7821161089825514221
-
-namespace A061432
-
-/-- `ceil(sqrt(10^n))^(2%(n+7))` -/
-def P7821161089825514221.Spec : Prop :=
-  ∀ n, P7821161089825514221.a n = A061432 (n + 1)
-
-/-- Found by the tactic `offset_window_closers`. -/
-theorem P7821161089825514221.correct : P7821161089825514221.Spec := by
-  sequence_tactic Tactics.offset_window_closers [A061432] [A061432.P7821161089825514221.a, A061432.P14813839474829668923.a] []
-
-end A061432
-
 /-! ## A061432.P3512118873096617876
 
 `(floor(10^(n/2))+n%2)²^ceil(sin(n)²)`
@@ -8276,35 +8202,6 @@ theorem P3147426338817410127.correct : P3147426338817410127.Spec := by
 
 end A061465
 
-/-! ## A061465.P15881577897718027791
-
-`floor(∑[sqrt(2*n+1)])%∑[n+3]`
--/
-
-namespace A061465.P15881577897718027791
-noncomputable section
-
-def f1 : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  Real.sqrt (2 * n + 1 : ℝ)
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 3
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊∑ j ∈ Finset.range (n + 1), f1 j⌋ ((∑ j ∈ Finset.range (n + 1), f2 j : ℕ) : ℤ)
-
-end
-
-end A061465.P15881577897718027791
-
-namespace A061465
-
-/-- `floor(∑[sqrt(2*n+1)])%∑[n+3]` -/
-def P15881577897718027791.Spec : Prop :=
-  ∀ n, P15881577897718027791.a n = A061465 (n + 1)
-
-end A061465
-
 /-! ## A061465.P14269874249561754083
 
 `A000027(floor(∑[sqrt(2*n+1)]))`
@@ -10851,36 +10748,6 @@ end
 
 end A061478.P1240085939832816523
 
-/-! ## A061478.P14698628663284487919
-
-`A061878(n+1)%A089686(n)`
--/
-
-namespace A061478.P14698628663284487919
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A061878 (n + 1)) (A089686 n)
-
-end
-
-end A061478.P14698628663284487919
-
-/-! ## A061478.P17362573964240036167
-
-`A061878(n+1)%A063058(n)`
--/
-
-namespace A061478.P17362573964240036167
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A061878 (n + 1)) (A063058 n)
-
-end
-
-end A061478.P17362573964240036167
-
 /-!
 # A061479: Smallest number m such that first digit - second digit + third digit - fourth digit ... (of m) = n.
 
@@ -11482,35 +11349,6 @@ def P8840931761367903807.Spec : Prop :=
 
 end A061486
 
-/-! ## A061486.P8566667318245080822
-
-`∏{digits}[n, A008817(#)]%Δ[ceil((ϕ*n)²)]-1`
--/
-
-namespace A061486.P8566667318245080822
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈(Real.goldenRatio * (n : ℝ)) ^ 2⌉
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ((SequenceMachineLib.digits10 (f1 n)).map fun (x : ℕ) => A008817 x).prod (f2 (n + 1) - f2 n) - 1
-
-end
-
-end A061486.P8566667318245080822
-
-namespace A061486
-
-/-- `∏{digits}[n, A008817(#)]%Δ[ceil((ϕ*n)²)]-1` -/
-def P8566667318245080822.Spec : Prop :=
-  ∀ n, P8566667318245080822.a n = A061486 n
-
-end A061486
-
 /-! ## A061486.P9546444060789741639
 
 `A264600(n)-A264668(n)`
@@ -11898,24 +11736,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A061488.P8477409217245659231
-
-/-! ## A061488.P15315588272637641017
-
-`p?[A001578(ϕ²-(ϕ-n))%A000032(n)]`
--/
-
-namespace A061488.P15315588272637641017
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A001578 (SequenceMachineLib.roundAway (Real.goldenRatio ^ 2 - (Real.goldenRatio - (n : ℝ)))).toNat) (A000032 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
-
-end
-
-end A061488.P15315588272637641017
 
 /-! ## A061488.P14303600038700806718
 

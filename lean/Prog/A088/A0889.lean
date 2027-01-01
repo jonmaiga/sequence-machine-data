@@ -584,29 +584,29 @@ def P10935398871278127370.Spec : Prop :=
 
 end A088905
 
-/-! ## A088905.P10431878212704059699
+/-! ## A088905.P12876256862032050067
 
-`record[and(A316782(1+n)%2, -n)%3*n+2]`
+`record[and(A316782(1+n)%2, -n)*n+2]`
 -/
 
-namespace A088905.P10431878212704059699
+namespace A088905.P12876256862032050067
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Int.land (Int.tmod (A316782 (1 + n)) 2) (-(n : ℤ))) 3 * (n : ℤ) + 2
+  Int.land (Int.tmod (A316782 (1 + n)) 2) (-(n : ℤ)) * (n : ℤ) + 2
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
 
 end
 
-end A088905.P10431878212704059699
+end A088905.P12876256862032050067
 
 namespace A088905
 
-/-- `record[and(A316782(1+n)%2, -n)%3*n+2]` -/
-def P10431878212704059699.Spec : Prop :=
-  ∀ n, P10431878212704059699.a n = A088905 (n + 1)
+/-- `record[and(A316782(1+n)%2, -n)*n+2]` -/
+def P12876256862032050067.Spec : Prop :=
+  ∀ n, P12876256862032050067.a n = A088905 (n + 1)
 
 end A088905
 
@@ -5035,21 +5035,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A088934.P15132915080683588696
-
-/-! ## A088934.P149036078753950438
-
-`A089294(n)%A337231(n²+(n+1)²)`
--/
-
-namespace A088934.P149036078753950438
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A089294 n) (A337231 (n ^ 2 + (n + 1) ^ 2))
-
-end
-
-end A088934.P149036078753950438
 
 /-! ## A088934.P1635637489006515086
 
@@ -9933,21 +9918,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A088977.P1570283038200157795
-
-/-! ## A088977.P14649269258839856863
-
-`A088241(n+1)%A039687(n+1)*A088298(n+1)`
--/
-
-namespace A088977.P14649269258839856863
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A088241 (n + 1)) (A039687 (n + 1)) * A088298 (n + 1)
-
-end
-
-end A088977.P14649269258839856863
 
 /-!
 # A088978: Number of Pythagorean triangles having the n-th prime prime(n) as one of their sides.

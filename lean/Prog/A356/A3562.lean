@@ -80,7 +80,6 @@ import Seq.B004.C002
 import Seq.B004.C003
 import Seq.B004.C004
 import Seq.B005.C000
-import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B005.C003
 import Seq.B006.C000
@@ -2438,21 +2437,6 @@ end A356229
 
 The programs for A356230, there is no canonical definition to state claims against.
 -/
-
-/-! ## A356230.P3350815581652542757
-
-`A156552(A356231(n+1)%A308251(2*(n+1)))`
--/
-
-namespace A356230.P3350815581652542757
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A156552 (Int.tmod (A356231 (n + 1)) (A308251 (2 * (n + 1)))).toNat
-
-end
-
-end A356230.P3350815581652542757
 
 /-! ## A356230.P11256467135312117323
 

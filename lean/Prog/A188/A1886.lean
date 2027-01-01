@@ -30,7 +30,6 @@ import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
-import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C035
 import Seq.B000.C037
@@ -9647,20 +9646,20 @@ end
 
 end A188674.P15120777051675561092
 
-/-! ## A188674.P7263470197638163632
+/-! ## A188674.P8611170729601360820
 
-`A325165(and(1, -(3%(n+1)))%2+A000217(n))`
+`A325165(and(1, -(3%(n+1)))+A000217(n))`
 -/
 
-namespace A188674.P7263470197638163632
+namespace A188674.P8611170729601360820
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A325165 (Int.tmod (Int.land 1 (-((3 % (n + 1) : ℕ) : ℤ))) 2 + A000217 n).toNat
+  A325165 (Int.land 1 (-((3 % (n + 1) : ℕ) : ℤ)) + A000217 n).toNat
 
 end
 
-end A188674.P7263470197638163632
+end A188674.P8611170729601360820
 
 /-!
 # A188675: Partial sums of the binomial coefficients binomial(3*n,n) (A005809).

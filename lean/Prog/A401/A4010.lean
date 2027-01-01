@@ -1404,21 +1404,6 @@ end
 
 end A401018.P16428962365359869115
 
-/-! ## A401018.P14396523368478655035
-
-`ceil(A336363(n+1)%A279090(2*(n+2))/2)`
--/
-
-namespace A401018.P14396523368478655035
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈(Int.tmod (A336363 (n + 1)) (A279090 (2 * (n + 2))) : ℚ) / 2⌉
-
-end
-
-end A401018.P14396523368478655035
-
 /-! ## A401018.P7414000525464004822
 
 `col(A000005(A321283(((n+1)/2^val(n+1, 2)+1)/2)))`
@@ -1766,24 +1751,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A401024.P8371037602840916520
-
-/-! ## A401024.P15954582347628522663
-
-`record[A007918((A400110(n+1)+n)%A261416(n))]`
--/
-
-namespace A401024.P15954582347628522663
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007918 (Int.tmod (A400110 (n + 1) + (n : ℤ)) (A261416 n)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A401024.P15954582347628522663
 
 /-! ## A401024.P10849462260783289511
 

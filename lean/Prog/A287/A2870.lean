@@ -242,6 +242,27 @@ end
 
 end A287000.P8650826181484583559
 
+/-! ## A287000.P5713094984198980012
+
+`eq[2, A107796(abs(n-1))]+1`
+-/
+
+namespace A287000.P5713094984198980012
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  2
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A107796 |(n : ℤ) - 1|.toNat
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n + 1
+
+end
+
+end A287000.P5713094984198980012
+
 /-! ## A287000.P16915173837148527009
 
 `eq[5, A107793(abs(1-n))+1]+1`
@@ -262,27 +283,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A287000.P16915173837148527009
-
-/-! ## A287000.P10105706278846182036
-
-`eq[2, A107796(abs(n-1))%3]+1`
--/
-
-namespace A287000.P10105706278846182036
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A107796 |(n : ℤ) - 1|.toNat) 3
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n + 1
-
-end
-
-end A287000.P10105706278846182036
 
 /-! ## A287000.P7246048480326193359
 
@@ -5907,21 +5907,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A287088.P9388778821358082166
-
-/-! ## A287088.P5403674493978348955
-
-`A287358(n+1)+A287358((n+1)%A100930(n+1))`
--/
-
-namespace A287088.P5403674493978348955
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A287358 (n + 1) + A287358 (Int.tmod (n + 1 : ℤ) (A100930 (n + 1))).toNat
-
-end
-
-end A287088.P5403674493978348955
 
 /-!
 # A287089: Positions of 2 in A287086.

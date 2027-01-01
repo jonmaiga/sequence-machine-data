@@ -2560,21 +2560,6 @@ end
 
 end A311518.P15759668252918834453
 
-/-! ## A311518.P2065567366836161150
-
-`A311519(n)%A225702(2*n+3)`
--/
-
-namespace A311518.P2065567366836161150
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A311519 n) (A225702 (2 * n + 3))
-
-end
-
-end A311518.P2065567366836161150
-
 /-! ## A311518.P17903296473804882310
 
 `A311519(n)+A000007(A056040(n))`
@@ -6818,21 +6803,6 @@ end
 
 end A311550.P13175955936652351058
 
-/-! ## A311550.P4789648307743443058
-
-`A311496(n)+A311551(n)%(A311497(n)%A352543(n+1))`
--/
-
-namespace A311550.P4789648307743443058
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A311496 n + Int.tmod (A311551 n) (Int.tmod (A311497 n) (A352543 (n + 1)))
-
-end
-
-end A311550.P4789648307743443058
-
 /-! ## A311550.P5047183640958275397
 
 `A311551(n)-A086016(A271269(2*(n+1)))`
@@ -9071,21 +9041,6 @@ end A311571.P16866839836207461352
 
 The programs for A311572, there is no canonical definition to state claims against.
 -/
-
-/-! ## A311572.P12502445991782257820
-
-`A311573(n)%A339709(n)`
--/
-
-namespace A311572.P12502445991782257820
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A311573 n) (A339709 n)
-
-end
-
-end A311572.P12502445991782257820
 
 /-! ## A311572.P15853471584486131391
 

@@ -109,7 +109,6 @@ import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.keepers_merged_references
-import Tactics.Generated.offset_window_closers
 import Tactics.Generated.unfold_grind_references
 import Tactics.common_recurrence
 import Tactics.generating_function
@@ -2604,33 +2603,6 @@ namespace A038608
 /-- `-xor(1, a(n-1))` -/
 def P2673575208762941898.Spec : Prop :=
   ∀ n, P2673575208762941898.a n = A038608 n
-
-end A038608
-
-/-! ## A038608.P8041497759475708533
-
-`n/(-1)^(n%2)`
--/
-
-namespace A038608.P8041497759475708533
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (n : ℚ) / ((-1) ^ (n % 2) : ℚ)
-
-end
-
-end A038608.P8041497759475708533
-
-namespace A038608
-
-/-- `n/(-1)^(n%2)` -/
-def P8041497759475708533.Spec : Prop :=
-  ∀ n, P8041497759475708533.a n = (A038608 n : ℚ)
-
-/-- Found by the tactic `offset_window_closers`. -/
-theorem P8041497759475708533.correct : P8041497759475708533.Spec := by
-  sequence_tactic Tactics.offset_window_closers [A038608] [A038608.P8041497759475708533.a, A038608.P11893247063823867553.a] []
 
 end A038608
 
@@ -8319,29 +8291,6 @@ namespace A038621
 /-- `a(n-1)+A038620(n)+A000038(n)` -/
 def P10905267682863335454.Spec : Prop :=
   ∀ n, P10905267682863335454.a n = A038621 n
-
-end A038621
-
-/-! ## A038621.P4462901312592729014
-
-`A038620(n%A038620(n))+a(n-1)` with `a(0)=1`
--/
-
-namespace A038621.P4462901312592729014
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A038620 (Int.tmod (n : ℤ) (A038620 n)).toNat + a (n - 1)
-
-end
-
-end A038621.P4462901312592729014
-
-namespace A038621
-
-/-- `A038620(n%A038620(n))+a(n-1)` -/
-def P4462901312592729014.Spec : Prop :=
-  ∀ n, P4462901312592729014.a n = A038621 n
 
 end A038621
 

@@ -9,7 +9,6 @@ import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C007
 import Seq.B000.C010
-import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C016
@@ -342,21 +341,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A369706.P15440657754459674515
-
-/-! ## A369706.P13817815632925828477
-
-`A065033(A025591(n)%A121044(n+1))`
--/
-
-namespace A369706.P13817815632925828477
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A065033 (Int.tmod (A025591 n) (A121044 (n + 1))).toNat
-
-end
-
-end A369706.P13817815632925828477
 
 /-! ## A369706.P11020534525467380537
 
@@ -706,21 +690,6 @@ end A369712.P17679787934432846482
 
 The programs for A369713, there is no canonical definition to state claims against.
 -/
-
-/-! ## A369713.P467284601676815961
-
-`A238571(A001055(n+1)%A007658(n+1))`
--/
-
-namespace A369713.P467284601676815961
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A238571 (Int.tmod (A001055 (n + 1)) (A007658 (n + 1))).toNat
-
-end
-
-end A369713.P467284601676815961
 
 /-! ## A369713.P7997665015195078535
 
@@ -2023,21 +1992,6 @@ end A369727.P3947295485058675392
 
 The programs for A369728, there is no canonical definition to state claims against.
 -/
-
-/-! ## A369728.P9805852471580592192
-
-`A369986(n)%A358730(n+2)`
--/
-
-namespace A369728.P9805852471580592192
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A369986 n) (A358730 (n + 2))
-
-end
-
-end A369728.P9805852471580592192
 
 /-! ## A369728.P7560658904092985431
 
@@ -5064,21 +5018,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A369760.P12395899296737421015
-
-/-! ## A369760.P910376789749280419
-
-`A369890(A356194(n+1)%A075047(n+1))`
--/
-
-namespace A369760.P910376789749280419
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A369890 (Int.tmod (A356194 (n + 1)) (A075047 (n + 1))).toNat
-
-end
-
-end A369760.P910376789749280419
 
 /-! ## A369760.P7400286733270284293
 

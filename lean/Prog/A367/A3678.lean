@@ -126,21 +126,6 @@ end
 
 end A367800.P2742740447939740419
 
-/-! ## A367800.P11859843498680133381
-
-`(a(n-1)+a(n-8))%A255011(2*(n+2))` with `a(0)=1, a(1)=1, a(2)=1, a(3)=1, a(4)=1, a(5)=1, a(6)=1, a(7)=1, a(8)=1`
--/
-
-namespace A367800.P11859843498680133381
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1, 1, 1, 1, 1, 1, 1, 1] fun n a =>
-  Int.tmod (a (n - 1) + a (n - 8)) (A255011 (2 * (n + 2)))
-
-end
-
-end A367800.P11859843498680133381
-
 /-! ## A367800.P7390231061185332739
 
 `A057889(A057889(a(n-1)+a(n-8)))` with `a(0)=1, a(1)=1, a(2)=1, a(3)=1, a(4)=1, a(5)=1, a(6)=1, a(7)=1, a(8)=1`
@@ -819,52 +804,6 @@ namespace A367802
 /-- `filter[(n+1)², A355825(#)]` -/
 def P5785096435840349117.Spec : Prop :=
   ∀ n, (P5785096435840349117.a n : ℤ) = A367802 (n + 1)
-
-end A367802
-
-/-! ## A367802.P14391793210795301548
-
-`A354180(n+1)%A018915(n)`
--/
-
-namespace A367802.P14391793210795301548
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A354180 (n + 1)) (A018915 n)
-
-end
-
-end A367802.P14391793210795301548
-
-namespace A367802
-
-/-- `A354180(n+1)%A018915(n)` -/
-def P14391793210795301548.Spec : Prop :=
-  ∀ n, P14391793210795301548.a n = A367802 (n + 1)
-
-end A367802
-
-/-! ## A367802.P13320656762616652315
-
-`A354180(n+1)%A001550(n)`
--/
-
-namespace A367802.P13320656762616652315
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A354180 (n + 1)) (A001550 n)
-
-end
-
-end A367802.P13320656762616652315
-
-namespace A367802
-
-/-- `A354180(n+1)%A001550(n)` -/
-def P13320656762616652315.Spec : Prop :=
-  ∀ n, P13320656762616652315.a n = A367802 (n + 1)
 
 end A367802
 
@@ -5423,36 +5362,6 @@ end
 
 end A367895.P363201195399196883
 
-/-! ## A367895.P9842711498674971874
-
-`A368122(n)%A003064(n)`
--/
-
-namespace A367895.P9842711498674971874
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A368122 n) (A003064 n)
-
-end
-
-end A367895.P9842711498674971874
-
-/-! ## A367895.P788290343122191564
-
-`A368127(n)%A003064(n)`
--/
-
-namespace A367895.P788290343122191564
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A368127 n) (A003064 n)
-
-end
-
-end A367895.P788290343122191564
-
 /-!
 # A367896: a(n) is the y-coordinate of the n-th point in a square spiral mapped to a square grid rotated by Pi/4 using the variant of the distance-limited strip bijection described in A367150.
 
@@ -5503,36 +5412,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A367896.P8096269374428399546
-
-/-! ## A367896.P9487218794340489682
-
-`A368123(n)%A003064(n)`
--/
-
-namespace A367896.P9487218794340489682
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A368123 n) (A003064 n)
-
-end
-
-end A367896.P9487218794340489682
-
-/-! ## A367896.P4750318980611554750
-
-`A368128(n)%A003064(n)`
--/
-
-namespace A367896.P4750318980611554750
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A368128 n) (A003064 n)
-
-end
-
-end A367896.P4750318980611554750
 
 /-!
 # A367897: a(1)=1, a(n) = H_(n-2)(a(n-2), a(n-1)) where H_n is the n-th hyperoperator.

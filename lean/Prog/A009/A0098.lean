@@ -804,21 +804,6 @@ end
 
 end A009817.P13624533531348157595
 
-/-! ## A009817.P1630003548336126580
-
-`A024257(n)+A024257(n)%A003716(n)`
--/
-
-namespace A009817.P1630003548336126580
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A024257 n + Int.tmod (A024257 n) (A003716 n)
-
-end
-
-end A009817.P1630003548336126580
-
 /-!
 # A009819: tanh(tan(x)*tan(x))=2/2!*x^2+16/4!*x^4+32/6!*x^6-18944/8!*x^8...
 

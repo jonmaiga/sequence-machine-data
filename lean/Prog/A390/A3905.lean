@@ -1098,42 +1098,6 @@ end A390520
 The programs for A390521, there is no canonical definition to state claims against.
 -/
 
-/-! ## A390521.P1437239491884876788
-
-`A058977(A000010(n+1)%A036744(n+1))`
--/
-
-namespace A390521.P1437239491884876788
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A058977 (Int.tmod (A000010 (n + 1)) (A036744 (n + 1))).toNat
-
-end
-
-end A390521.P1437239491884876788
-
-/-! ## A390521.P12300138823915230974
-
-`A007947(((n+1)/∏{p}[n+1, #]*∏{p}[n+1, #-1]+1)%A324702(2*(n+1)))`
--/
-
-namespace A390521.P12300138823915230974
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007947 (Int.tmod (SequenceMachineLib.roundAway ((n + 1 : ℚ) / ((∏ p ∈ Nat.primeFactors (f1 n), p : ℕ) : ℚ) * ((∏ p ∈ Nat.primeFactors (f2 n), ((p : ℤ) - 1) : ℤ) : ℚ) + 1)) (A324702 (2 * (n + 1)))).toNat
-
-end
-
-end A390521.P12300138823915230974
-
 /-! ## A390521.P4152402314756629529
 
 `A071187(A066781(n+1))`

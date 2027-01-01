@@ -50,6 +50,7 @@ import Seq.B003.C002
 import Seq.B003.C004
 import Seq.B003.C005
 import Seq.B004.C000
+import Seq.B004.C001
 import Seq.B004.C002
 import Seq.B004.C003
 import Seq.B004.C004
@@ -2225,32 +2226,6 @@ namespace A334341
 /-- `-∑{p}[n+1, xor(n, -1)+#]` -/
 def P8676310910899381943.Spec : Prop :=
   ∀ n, P8676310910899381943.a n = A334341 (n + 1)
-
-end A334341
-
-/-! ## A334341.P8240079485838527354
-
-`∑{p}[n+1, (n*#)%(n+1)]%(n+1)²`
--/
-
-namespace A334341.P8240079485838527354
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∑ p ∈ Nat.primeFactors (f1 n), n * p % (n + 1)) % (n + 1) ^ 2
-
-end
-
-end A334341.P8240079485838527354
-
-namespace A334341
-
-/-- `∑{p}[n+1, (n*#)%(n+1)]%(n+1)²` -/
-def P8240079485838527354.Spec : Prop :=
-  ∀ n, (P8240079485838527354.a n : ℤ) = A334341 (n + 1)
 
 end A334341
 

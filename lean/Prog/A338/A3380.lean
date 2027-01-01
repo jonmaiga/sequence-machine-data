@@ -1049,32 +1049,6 @@ theorem P14673163547521719549.correct : P14673163547521719549.Spec := by
 
 end A338020
 
-/-! ## A338020.P11641269981827924760
-
-`Δ[floor(π*n*n)]%A000032(n+4)`
--/
-
-namespace A338020.P11641269981827924760
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊Real.pi * (n * n : ℝ)⌋
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f1 (n + 1) - f1 n) (A000032 (n + 4))
-
-end
-
-end A338020.P11641269981827924760
-
-namespace A338020
-
-/-- `Δ[floor(π*n*n)]%A000032(n+4)` -/
-def P11641269981827924760.Spec : Prop :=
-  ∀ n, P11641269981827924760.a n = A338020 (n + 1)
-
-end A338020
-
 /-! ## A338020.P3908283512414358750
 
 `runs[floor(sqrt((n+1)/π))]`
@@ -4321,21 +4295,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A338055.P4036203899578115950
-
-/-! ## A338055.P7889369152955904617
-
-`A336957(A005555(n)%A270039(2*(n+2)))`
--/
-
-namespace A338055.P7889369152955904617
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A336957 (Int.tmod (A005555 n) (A270039 (2 * (n + 2)))).toNat
-
-end
-
-end A338055.P7889369152955904617
 
 /-!
 # A338058: A337645(n)/2.

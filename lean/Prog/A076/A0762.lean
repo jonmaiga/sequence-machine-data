@@ -7330,21 +7330,6 @@ end A076265.P4396393094618279829
 The programs for A076266, there is no canonical definition to state claims against.
 -/
 
-/-! ## A076266.P739568543816794175
-
-`(n*floor(3*n/2))%(6%A129124(n+1))`
--/
-
-namespace A076266.P739568543816794175
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ((n : ℤ) * ⌊3 * ((n : ℚ) / 2)⌋) (Int.tmod 6 (A129124 (n + 1)))
-
-end
-
-end A076266.P739568543816794175
-
 /-! ## A076266.P8022114379854181788
 
 `A171960(A000005(5^A057979(n)))`

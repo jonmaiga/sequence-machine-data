@@ -1384,6 +1384,32 @@ def P9695901369111892875.Spec : Prop :=
 
 end A071408
 
+/-! ## A071408.P10074916998604302423
+
+`∑[or(1, ceil(2*n/3))]-1`
+-/
+
+namespace A071408.P10074916998604302423
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor 1 ⌈2 * ((n : ℚ) / 3)⌉
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j - 1
+
+end
+
+end A071408.P10074916998604302423
+
+namespace A071408
+
+/-- `∑[or(1, ceil(2*n/3))]-1` -/
+def P10074916998604302423.Spec : Prop :=
+  ∀ n, P10074916998604302423.a n = A071408 (n + 1)
+
+end A071408
+
 /-! ## A071408.P6026060228697167696
 
 `∑[∑[floor(a(n-3))]]` with `a(0)=0, a(1)=1, a(2)=2, a(3)=0, a(4)=0`
@@ -1513,32 +1539,6 @@ namespace A071408
 /-- `∑[∑[gcd(n+1, n-2)-1]]+n` -/
 def P13043513060128510873.Spec : Prop :=
   ∀ n, P13043513060128510873.a n = A071408 (n + 1)
-
-end A071408
-
-/-! ## A071408.P1193587389904491959
-
-`∑[or(1, ceil(2*n/3)%(n+1))]-1`
--/
-
-namespace A071408.P1193587389904491959
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor 1 (Int.tmod ⌈2 * ((n : ℚ) / 3)⌉ (n + 1 : ℤ))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j - 1
-
-end
-
-end A071408.P1193587389904491959
-
-namespace A071408
-
-/-- `∑[or(1, ceil(2*n/3)%(n+1))]-1` -/
-def P1193587389904491959.Spec : Prop :=
-  ∀ n, P1193587389904491959.a n = A071408 (n + 1)
 
 end A071408
 
@@ -5500,27 +5500,6 @@ end
 end A071435.P11744755809792115927
 
 /-!
-# A071436: Sprague-Grundy values for octal game .560-.563.
-
-The programs for A071436, there is no canonical definition to state claims against.
--/
-
-/-! ## A071436.P275319786423058561
-
-`A071470(A008619(3*n)%A165451(2*n+1))`
--/
-
-namespace A071436.P275319786423058561
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A071470 (Int.tmod (A008619 (3 * n)) (A165451 (2 * n + 1))).toNat
-
-end
-
-end A071436.P275319786423058561
-
-/-!
 # A071440: Start with 1; add the digits of the previous term and the squares of the digits of the previous term.
 
 The programs for A071440, the canonical program `A071440.P12289870813246919657` is in `Seq.B001.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A071440 has offset 0).
@@ -5762,42 +5741,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A071451.P2825735557776679941
-
-/-!
-# A071456: Sprague-Grundy values for octal game .13377.
-
-The programs for A071456, there is no canonical definition to state claims against.
--/
-
-/-! ## A071456.P7952641209061157208
-
-`A180600(A071508(n+1)%A060699(n+1))`
--/
-
-namespace A071456.P7952641209061157208
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A180600 (Int.tmod (A071508 (n + 1)) (A060699 (n + 1))).toNat
-
-end
-
-end A071456.P7952641209061157208
-
-/-! ## A071456.P10091967975730200414
-
-`A180600(A071508(n+1))%A180618(n+1)`
--/
-
-namespace A071456.P10091967975730200414
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A180600 (A071508 (n + 1)).toNat) (A180618 (n + 1))
-
-end
-
-end A071456.P10091967975730200414
 
 /-!
 # A071458: Sprague-Grundy values for octal game .106.

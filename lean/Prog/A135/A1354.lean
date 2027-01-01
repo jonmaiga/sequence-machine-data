@@ -4117,21 +4117,6 @@ end
 
 end A135425.P3935746170315843777
 
-/-! ## A135425.P306008668646676278
-
-`(7^(n%16))^n*6^n`
--/
-
-namespace A135425.P306008668646676278
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (7 ^ (n % 16)) ^ n * 6 ^ n
-
-end
-
-end A135425.P306008668646676278
-
 /-! ## A135425.P4116190466845755340
 
 `2^n*A169634(n)^n`
@@ -11597,33 +11582,6 @@ def P6408684915528881621.Spec : Prop :=
 /-- Found by the tactic `unfold_references`. -/
 theorem P6408684915528881621.correct : P6408684915528881621.Spec := by
   sequence_tactic Tactics.unfold_references [A135497] [A135497.P6408684915528881621.f1, A135497.P6408684915528881621.a, A135497.P15522374803762714202.a] [] {features := ["choose"]}
-
-end A135497
-
-/-! ## A135497.P64382631051334782
-
-`(n^4-n)*n%(n+1)`
--/
-
-namespace A135497.P64382631051334782
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((n ^ 4 : ℤ) - (n : ℤ)) * ((n % (n + 1) : ℕ) : ℤ)
-
-end
-
-end A135497.P64382631051334782
-
-namespace A135497
-
-/-- `(n^4-n)*n%(n+1)` -/
-def P64382631051334782.Spec : Prop :=
-  ∀ n, P64382631051334782.a n = A135497 n
-
-/-- Found by the tactic `unfold_norm_num`. -/
-theorem P64382631051334782.correct : P64382631051334782.Spec := by
-  sequence_tactic Tactics.unfold_norm_num [A135497] [A135497.P64382631051334782.a, A135497.P15522374803762714202.a] []
 
 end A135497
 

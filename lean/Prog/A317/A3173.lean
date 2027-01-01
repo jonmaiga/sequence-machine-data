@@ -84,6 +84,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -1470,6 +1471,27 @@ end
 
 end A317303.P16439657277311847445
 
+/-! ## A317303.P17044649451117757367
+
+`lt[T(n,k-1)^T(n-1,k), 1]+1` with `a(0)=1`
+-/
+
+namespace A317303.P17044649451117757367
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.rec [1] fun n f1 =>
+  SequenceMachineLib.triLeft f1 n ^ SequenceMachineLib.triUp f1 n
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  1
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j < f2 j) n + 1
+
+end
+
+end A317303.P17044649451117757367
+
 /-! ## A317303.P9947759556662628339
 
 `lt[0, -(T(n-1,k)+T(n-1,k-1))]` with `a(0)=-1, a(1)=0`
@@ -1574,27 +1596,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A317303.P2635823744797265657
-
-/-! ## A317303.P2261673364630226107
-
-`lt[(T(n,k-1)^T(n-1,k))%3, 1]+1` with `a(0)=1`
--/
-
-namespace A317303.P2261673364630226107
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [1] fun n f1 =>
-  SequenceMachineLib.triLeft f1 n ^ SequenceMachineLib.triUp f1 n % 3
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n + 1
-
-end
-
-end A317303.P2261673364630226107
 
 /-! ## A317303.P947747852159147455
 

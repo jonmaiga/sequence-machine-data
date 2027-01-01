@@ -97,6 +97,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -108,7 +109,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.bitwise_constants_window_references
 import Tactics.Generated.keepers_merged
@@ -2394,21 +2394,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A108722.P3122415149382809281
-
-/-! ## A108722.P14628740802772897720
-
-`A232487(n+3)%A096355(n+2)`
--/
-
-namespace A108722.P14628740802772897720
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A232487 (n + 3)) (A096355 (n + 2))
-
-end
-
-end A108722.P14628740802772897720
 
 /-!
 # A108723: Triangle read by rows: T(n,k) is number of permutations of [n] with ascending runs consisting of consecutive integers and having k fixed points.
@@ -12830,21 +12815,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A108786.P7365349111677570382
-
-/-! ## A108786.P17044242967817277901
-
-`A008315(n)%A027444(n+1)`
--/
-
-namespace A108786.P17044242967817277901
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A008315 n) (A027444 (n + 1))
-
-end
-
-end A108786.P17044242967817277901
 
 /-! ## A108786.P11354920824517737037
 

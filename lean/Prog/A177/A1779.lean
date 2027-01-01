@@ -6390,21 +6390,6 @@ end
 
 end A177975.P7914137500788151840
 
-/-! ## A177975.P10521828630004129561
-
-`A085170(A340995(n)%A015806(n+1))`
--/
-
-namespace A177975.P10521828630004129561
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A085170 (Int.tmod (A340995 n) (A015806 (n + 1))).toNat
-
-end
-
-end A177975.P10521828630004129561
-
 /-!
 # A177976: Square array T(n,k) read by antidiagonals up. Cumulative column sums of A177975.
 
@@ -8896,21 +8881,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A177993.P17114968725866379753
-
-/-! ## A177993.P17563948212068155394
-
-`A156250(A158909(n)%A078229(n+1))`
--/
-
-namespace A177993.P17563948212068155394
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A156250 (Int.tmod (A158909 n) (A078229 (n + 1))).toNat
-
-end
-
-end A177993.P17563948212068155394
 
 /-! ## A177993.P13692936177458503645
 

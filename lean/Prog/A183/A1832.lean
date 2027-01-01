@@ -89,7 +89,6 @@ import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
-import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
@@ -3354,39 +3353,6 @@ def P4221843108995169272.Spec : Prop :=
 
 end A183220
 
-/-! ## A183220.P9261156125816083317
-
-`∑[(char[∑[6*n]]+1)%3]`
--/
-
-namespace A183220.P9261156125816083317
-noncomputable section
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  6 * n
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f3 j
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ((if ∃ j, f2 j = n then 1 else 0) + 1) % 3
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A183220.P9261156125816083317
-
-namespace A183220
-
-/-- `∑[(char[∑[6*n]]+1)%3]` -/
-def P9261156125816083317.Spec : Prop :=
-  ∀ n, (P9261156125816083317.a n : ℤ) = A183220 (n + 1)
-
-end A183220
-
 /-! ## A183220.P15801628122691383612
 
 `fp[3*n*(n-1)]+n`
@@ -5009,39 +4975,6 @@ namespace A183223
 /-- `comp[8-∑[a(n-1)-9]]` -/
 def P14463730660420784897.Spec : Prop :=
   ∀ n, (P14463730660420784897.a n : ℤ) = A183223 (n + 1)
-
-end A183223
-
-/-! ## A183223.P2304991872484098176
-
-`comp[(∑[9*n+1]-(9*n+1))%(∑[9*n]+1)]`
--/
-
-namespace A183223.P2304991872484098176
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  9 * n + 1
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  9 * n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (((∑ j ∈ Finset.range (n + 1), f2 j : ℕ) : ℤ) - (9 * n + 1 : ℤ)) ((∑ j ∈ Finset.range (n + 1), f3 j + 1 : ℕ) : ℤ)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n
-
-end
-
-end A183223.P2304991872484098176
-
-namespace A183223
-
-/-- `comp[(∑[9*n+1]-(9*n+1))%(∑[9*n]+1)]` -/
-def P2304991872484098176.Spec : Prop :=
-  ∀ n, (P2304991872484098176.a n : ℤ) = A183223 (n + 1)
 
 end A183223
 
@@ -9763,39 +9696,6 @@ def P13581607912694519726.Spec : Prop :=
 
 end A183292
 
-/-! ## A183292.P5649371466646497758
-
-`∑[(char[∑[n+3]]+1)%3]`
--/
-
-namespace A183292.P5649371466646497758
-noncomputable section
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 3
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f3 j
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ((if ∃ j, f2 j = n then 1 else 0) + 1) % 3
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A183292.P5649371466646497758
-
-namespace A183292
-
-/-- `∑[(char[∑[n+3]]+1)%3]` -/
-def P5649371466646497758.Spec : Prop :=
-  ∀ n, (P5649371466646497758.a n : ℤ) = A183292 (n + 1)
-
-end A183292
-
 /-! ## A183292.P1530635156455076246
 
 `∑[and(1, char[∑[n+3]])+1]`
@@ -10105,39 +10005,6 @@ namespace A183293
 /-- `∑[gcd(2, char[∑[n+4]]+1)]` -/
 def P17312317003061171612.Spec : Prop :=
   ∀ n, (P17312317003061171612.a n : ℤ) = A183293 (n + 1)
-
-end A183293
-
-/-! ## A183293.P7584357747989597853
-
-`∑[(char[∑[n+4]]+1)%3]`
--/
-
-namespace A183293.P7584357747989597853
-noncomputable section
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 4
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f3 j
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ((if ∃ j, f2 j = n then 1 else 0) + 1) % 3
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A183293.P7584357747989597853
-
-namespace A183293
-
-/-- `∑[(char[∑[n+4]]+1)%3]` -/
-def P7584357747989597853.Spec : Prop :=
-  ∀ n, (P7584357747989597853.a n : ℤ) = A183293 (n + 1)
 
 end A183293
 
@@ -11647,39 +11514,6 @@ namespace A183296
 /-- `∑[char[∑[a(n-1)+5]]+1]` -/
 def P11586926696358783246.Spec : Prop :=
   ∀ n, (P11586926696358783246.a n : ℤ) = A183296 (n + 1)
-
-end A183296
-
-/-! ## A183296.P667865709946765033
-
-`comp[∑[5*n-3]+3]%(∑[16*n+5]+n)`
--/
-
-namespace A183296.P667865709946765033
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (5 * n : ℤ) - 3
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j + 3
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  16 * n + 5
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n % (∑ j ∈ Finset.range (n + 1), f3 j + n)
-
-end
-
-end A183296.P667865709946765033
-
-namespace A183296
-
-/-- `comp[∑[5*n-3]+3]%(∑[16*n+5]+n)` -/
-def P667865709946765033.Spec : Prop :=
-  ∀ n, (P667865709946765033.a n : ℤ) = A183296 (n + 1)
 
 end A183296
 

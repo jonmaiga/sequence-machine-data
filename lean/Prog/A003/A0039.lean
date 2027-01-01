@@ -11291,42 +11291,6 @@ end
 
 end A003978.P6338228030905928773
 
-/-! ## A003978.P11685050498793948545
-
-`A067036(((n+1)/∏{p}[n+1, #]*∏{p}[n+1, #-1])%A280406(3*n+1))`
--/
-
-namespace A003978.P11685050498793948545
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A067036 (Int.tmod (SequenceMachineLib.roundAway ((n + 1 : ℚ) / ((∏ p ∈ Nat.primeFactors (f1 n), p : ℕ) : ℚ) * ((∏ p ∈ Nat.primeFactors (f2 n), ((p : ℤ) - 1) : ℤ) : ℚ))) (A280406 (3 * n + 1))).toNat
-
-end
-
-end A003978.P11685050498793948545
-
-/-! ## A003978.P17934429388115337821
-
-`A178859(A000010(n+1)%A102878(n+1))`
--/
-
-namespace A003978.P17934429388115337821
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A178859 (Int.tmod (A000010 (n + 1)) (A102878 (n + 1))).toNat
-
-end
-
-end A003978.P17934429388115337821
-
 /-! ## A003978.P10371649201586529812
 
 `A122645(A187829(n+1))`

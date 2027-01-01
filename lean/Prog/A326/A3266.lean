@@ -1456,21 +1456,6 @@ end
 
 end A326627.P5977383832005192603
 
-/-! ## A326627.P4713451777697252455
-
-`A326629(n)%A030223(3*n+4)*n`
--/
-
-namespace A326627.P4713451777697252455
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A326629 n) (A030223 (3 * n + 4)) * (n : ℤ)
-
-end
-
-end A326627.P4713451777697252455
-
 /-!
 # A326628: Sum of the smallest parts of the partitions of n into 10 squarefree parts.
 
@@ -1491,21 +1476,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A326628.P11557071069636941695
-
-/-! ## A326628.P8249739483943634494
-
-`A274399(A326626(n)%A173957(n+1))`
--/
-
-namespace A326628.P8249739483943634494
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A274399 (Int.tmod (A326626 n) (A173957 (n + 1))).toNat
-
-end
-
-end A326628.P8249739483943634494
 
 /-! ## A326628.P3156892746862360628
 
@@ -1609,21 +1579,6 @@ end
 
 end A326630.P8127894927094784652
 
-/-! ## A326630.P13218382531681280923
-
-`A028904(A326631(n)%A096636(n))`
--/
-
-namespace A326630.P13218382531681280923
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A028904 (Int.tmod (A326631 n) (A096636 n)).toNat
-
-end
-
-end A326630.P13218382531681280923
-
 /-!
 # A326631: Sum of the seventh largest parts of the partitions of n into 10 squarefree parts.
 
@@ -1644,21 +1599,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A326631.P11143458006845274332
-
-/-! ## A326631.P10339737156752695479
-
-`(A341714(n)%A293842(n+1))%A261776(n)`
--/
-
-namespace A326631.P10339737156752695479
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Int.tmod (A341714 n) (A293842 (n + 1))) (A261776 n)
-
-end
-
-end A326631.P10339737156752695479
 
 /-!
 # A326632: Sum of the sixth largest parts of the partitions of n into 10 squarefree parts.
@@ -5869,25 +5809,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A326677.P8432101485119636729
-
-/-! ## A326677.P12831623398313296318
-
-`A025487(comp[floor(n*(ϕ+3))]%A347369(3*n+4))`
--/
-
-namespace A326677.P12831623398313296318
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℝ) * (Real.goldenRatio + 3)⌋
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A025487 (Int.tmod (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n : ℤ) (A347369 (3 * n + 4))).toNat
-
-end
-
-end A326677.P12831623398313296318
 
 /-!
 # A326678: Sum of all the parts in the partitions of n into 10 primes.

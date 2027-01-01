@@ -2549,29 +2549,6 @@ def P5890603073365456370.Spec : Prop :=
 
 end A052409
 
-/-! ## A052409.P5850054529028904423
-
-`A327503(n+1)%A000244(n)`
--/
-
-namespace A052409.P5850054529028904423
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A327503 (n + 1)) (A000244 n)
-
-end
-
-end A052409.P5850054529028904423
-
-namespace A052409
-
-/-- `A327503(n+1)%A000244(n)` -/
-def P5850054529028904423.Spec : Prop :=
-  ∀ n, P5850054529028904423.a n = A052409 (n + 1)
-
-end A052409
-
 /-!
 # A052410: Write n = m^k with m, k integers, k >= 1, then a(n) is the smallest possible choice for m.
 
@@ -4903,26 +4880,26 @@ end
 
 end A052423.P2052698896830371230
 
-/-! ## A052423.P292683821611228937
+/-! ## A052423.P9608074999282370909
 
-`∑[Δ[A289508(A113581(n))]%10]`
+`∑[Δ[A289508(A113581(n))]]`
 -/
 
-namespace A052423.P292683821611228937
+namespace A052423.P9608074999282370909
 noncomputable section
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A289508 (A113581 n).toNat
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) 10
+  f2 (n + 1) - f2 n
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   ∑ j ∈ Finset.range (n + 1), f1 j
 
 end
 
-end A052423.P292683821611228937
+end A052423.P9608074999282370909
 
 /-! ## A052423.P2346940560974786531
 

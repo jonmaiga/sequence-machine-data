@@ -7162,21 +7162,6 @@ end A217767.P8532235486359213314
 The programs for A217768, there is no canonical definition to state claims against.
 -/
 
-/-! ## A217768.P7854420334608795414
-
-`A217704(n+1)%A365258(n+1)`
--/
-
-namespace A217768.P7854420334608795414
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A217704 (n + 1)) (A365258 (n + 1))
-
-end
-
-end A217768.P7854420334608795414
-
 /-! ## A217768.P14555157051824193384
 
 `A380439(A063834(n))+A217704(n+1)`
@@ -7191,21 +7176,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A217768.P14555157051824193384
-
-/-! ## A217768.P10310896701182453246
-
-`A217704(n+1)%A217742(A064318(n))`
--/
-
-namespace A217768.P10310896701182453246
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A217704 (n + 1)) (A217742 (A064318 n).toNat)
-
-end
-
-end A217768.P10310896701182453246
 
 /-! ## A217768.P14197026187143810848
 
@@ -7260,24 +7230,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A217769.P5415762828172001443
-
-/-! ## A217769.P6682070151719192892
-
-`A082730(A005843(n))%A056000(∑[n]+7)`
--/
-
-namespace A217769.P6682070151719192892
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A082730 (A005843 n).toNat) (A056000 (∑ j ∈ Finset.range (n + 1), f1 j + 7))
-
-end
-
-end A217769.P6682070151719192892
 
 /-! ## A217769.P11695496288083850001
 

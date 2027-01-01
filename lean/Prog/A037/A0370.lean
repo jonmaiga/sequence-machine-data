@@ -955,47 +955,26 @@ end
 
 end A037002.P12193256712409528339
 
-/-! ## A037002.P14248489793447582982
+/-! ## A037002.P11665493655131251298
 
-`∑[abs(Δ[A053747(1+n)])]`
+`∑[Δ[A053747(n+1)]]`
 -/
 
-namespace A037002.P14248489793447582982
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A053747 (1 + n)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |f2 (n + 1) - f2 n|
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A037002.P14248489793447582982
-
-/-! ## A037002.P5361167153130286585
-
-`∑[A118759(Δ[A053747(n+1)])]`
--/
-
-namespace A037002.P5361167153130286585
+namespace A037002.P11665493655131251298
 noncomputable section
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A053747 (n + 1)
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A118759 (f2 (n + 1) - f2 n).toNat
+  f2 (n + 1) - f2 n
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   ∑ j ∈ Finset.range (n + 1), f1 j
 
 end
 
-end A037002.P5361167153130286585
+end A037002.P11665493655131251298
 
 /-! ## A037002.P15644938790949100479
 
@@ -1011,27 +990,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A037002.P15644938790949100479
-
-/-! ## A037002.P6057024871197659830
-
-`∑[Δ[A053747(n+1)]%A157331(n+1)]`
--/
-
-namespace A037002.P6057024871197659830
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A053747 (n + 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) (A157331 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A037002.P6057024871197659830
 
 /-! ## A037002.P16420435413421323465
 
@@ -6422,7 +6380,7 @@ end A037030.P3855558129938811073
 /-!
 # A037031: Number of combinations of n objects taken pi(n) at a time.
 
-The programs for A037031, the canonical program `A037031.P17145770370026652645` is in `Seq.B000.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A037031 has offset 0).
+The programs for A037031, the canonical program `A037031.P17145770370026652645` is in `Seq.B000.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A037031 has offset 0).
 
 The definition of A037031 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 452 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -6458,7 +6416,7 @@ end A037031
 
 `C(n, ∑[∑{p}[n, C(#, n)]])`
 
-The canonical program, it is in `Seq.B000.C007`.
+The canonical program, it is in `Seq.B000.C008`.
 -/
 
 namespace A037031
@@ -7096,21 +7054,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A037032.P125903725493470834
-
-/-! ## A037032.P3747637136458858227
-
-`A006128(n+1)%A144119((n+1)%A000070(n+1))`
--/
-
-namespace A037032.P3747637136458858227
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A006128 (n + 1)) (A144119 (Int.tmod (n + 1 : ℤ) (A000070 (n + 1))).toNat)
-
-end
-
-end A037032.P3747637136458858227
 
 /-!
 # A037034: Least k such that 4*n*k-1 is a prime.
@@ -11720,29 +11663,6 @@ def P1756253417002156006.Spec : Prop :=
 /-- Found by the tactic `unfold_norm_num`. -/
 theorem P1756253417002156006.correct : P1756253417002156006.Spec := by
   sequence_tactic Tactics.unfold_norm_num [A037085] [A037085.P1756253417002156006.a, A037085.P10307067740225399944.a] []
-
-end A037085
-
-/-! ## A037085.P14932226473258767550
-
-`floor(π*π*n)%A000045(n+9)`
--/
-
-namespace A037085.P14932226473258767550
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊Real.pi * (Real.pi * (n : ℝ))⌋ (A000045 (n + 9))
-
-end
-
-end A037085.P14932226473258767550
-
-namespace A037085
-
-/-- `floor(π*π*n)%A000045(n+9)` -/
-def P14932226473258767550.Spec : Prop :=
-  ∀ n, P14932226473258767550.a n = A037085 n
 
 end A037085
 

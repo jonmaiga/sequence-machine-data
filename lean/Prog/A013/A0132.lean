@@ -19,13 +19,11 @@ import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C005
-import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
-import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
@@ -845,21 +843,6 @@ end
 
 end A013262.P12376394094800074827
 
-/-! ## A013262.P12629295889957665783
-
-`A013269(n)%A137763(n+5)`
--/
-
-namespace A013262.P12629295889957665783
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A013269 n) (A137763 (n + 5))
-
-end
-
-end A013262.P12629295889957665783
-
 /-!
 # A013263: Expansion of e.g.f. sinh(log(x+1) - sinh(x)).
 
@@ -991,69 +974,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A013267.P2397792509862431366
-
-/-!
-# A013271: Expansion of e.g.f. arcsin(log(x+1) - arcsinh(x)).
-
-The programs for A013271, there is no canonical definition to state claims against.
--/
-
-/-! ## A013271.P15326640674392896794
-
-`A013275(n)%A168640(n)`
--/
-
-namespace A013271.P15326640674392896794
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A013275 n) (A168640 n)
-
-end
-
-end A013271.P15326640674392896794
-
-/-!
-# A013272: tan(log(x+1)-arcsinh(x))=-1/2!*x^2+3/3!*x^3-6/4!*x^4+15/5!*x^5...
-
-The programs for A013272, there is no canonical definition to state claims against.
--/
-
-/-! ## A013272.P6747129674364997317
-
-`A013278(n)%A023815(n)`
--/
-
-namespace A013272.P6747129674364997317
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A013278 n) (A023815 n)
-
-end
-
-end A013272.P6747129674364997317
-
-/-!
-# A013273: Expansion of e.g.f. arctan(log(x+1) - arcsinh(x)).
-
-The programs for A013273, there is no canonical definition to state claims against.
--/
-
-/-! ## A013273.P14261761594912967243
-
-`A013277(n)%A095645(n)`
--/
-
-namespace A013273.P14261761594912967243
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A013277 n) (A095645 n)
-
-end
-
-end A013273.P14261761594912967243
 
 /-!
 # A013274: E.g.f.: cos(log(x+1)-arcsinh(x))=1-3/4!*x^4+30/5!*x^5-180/6!*x^6+945/7!*x^7...
@@ -1199,21 +1119,6 @@ end
 
 end A013283.P11441656294610014937
 
-/-! ## A013283.P18090497373928985959
-
-`A013287(n)%A050279(n+5)`
--/
-
-namespace A013283.P18090497373928985959
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A013287 n) (A050279 (n + 5))
-
-end
-
-end A013283.P18090497373928985959
-
 /-!
 # A013284: tan(log(x+1)-tanh(x)) = -1/2!*x^2+4/3!*x^3-6/4!*x^4+8/5!*x^5... .
 
@@ -1234,24 +1139,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A013284.P12714144748572044206
-
-/-! ## A013284.P12267800862735404732
-
-`A013290(n+2)%∑[A051526(n+1)]`
--/
-
-namespace A013284.P12267800862735404732
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A051526 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A013290 (n + 2)) (∑ j ∈ Finset.range (n + 1), f1 j)
-
-end
-
-end A013284.P12267800862735404732
 
 /-! ## A013284.P11818732349847176250
 
@@ -1289,21 +1176,6 @@ end
 
 end A013285.P14487706780313805470
 
-/-! ## A013285.P14629799824503439967
-
-`A013289(n+2)%A137351(A273603(n))`
--/
-
-namespace A013285.P14629799824503439967
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A013289 (n + 2)) (A137351 (A273603 n).toNat)
-
-end
-
-end A013285.P14629799824503439967
-
 /-!
 # A013286: cos(log(x+1)-tanh(x))=1-3/4!*x^4+40/5!*x^5-250/6!*x^6+1008/7!*x^7...
 
@@ -1324,21 +1196,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A013286.P10026439126437868947
-
-/-! ## A013286.P16489291366075666465
-
-`A013293(n)%A051526(n+1)`
--/
-
-namespace A013286.P16489291366075666465
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A013293 n) (A051526 (n + 1))
-
-end
-
-end A013286.P16489291366075666465
 
 /-! ## A013286.P287420066018084229
 

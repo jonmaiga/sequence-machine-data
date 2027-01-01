@@ -2189,29 +2189,6 @@ theorem P13614335455765002012.correct : P13614335455765002012.Spec := by
 
 end A363030
 
-/-! ## A363030.P7355525212511711446
-
-`gcd(A057567(n+1)%A347911(n+2), n%2)+n`
--/
-
-namespace A363030.P7355525212511711446
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (Int.tmod (A057567 (n + 1)) (A347911 (n + 2))) ((n % 2 : ℕ) : ℤ) + n
-
-end
-
-end A363030.P7355525212511711446
-
-namespace A363030
-
-/-- `gcd(A057567(n+1)%A347911(n+2), n%2)+n` -/
-def P7355525212511711446.Spec : Prop :=
-  ∀ n, (P7355525212511711446.a n : ℤ) = A363030 (n + 1)
-
-end A363030
-
 /-!
 # A363031: a(n) = sigma(6*n+1). Sum of the divisors of 6*n+1, n >= 0.
 
@@ -6484,21 +6461,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A363085.P426876243252287623
-
-/-! ## A363085.P686310486094145259
-
-`A333214(A122377(n+1)%A096508(n+1))`
--/
-
-namespace A363085.P686310486094145259
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A333214 (Int.tmod (A122377 (n + 1)) (A096508 (n + 1))).toNat
-
-end
-
-end A363085.P686310486094145259
 
 /-! ## A363085.P5472133187046961199
 

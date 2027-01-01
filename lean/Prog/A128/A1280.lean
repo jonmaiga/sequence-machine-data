@@ -99,7 +99,6 @@ import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
-import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
@@ -11503,27 +11502,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A128083.P17148981872764323093
-
-/-!
-# A128084: Triangle, read by rows of n^2+1 terms, of coefficients of q in the q-analog of the even double factorials: T(n,k) = [q^k] Product_{j=1..n} (1-q^(2j))/(1-q) for n>0, with T(0,0)=1.
-
-The programs for A128084, there is no canonical definition to state claims against.
--/
-
-/-! ## A128084.P8730139232755925676
-
-`A131823(A247760(n+1))%A001605(3*n+4)`
--/
-
-namespace A128084.P8730139232755925676
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A131823 (A247760 (n + 1)).toNat) (A001605 (3 * n + 4))
-
-end
-
-end A128084.P8730139232755925676
 
 /-!
 # A128085: Central coefficients of q in the q-analog of the even double factorials: a(n) = [q^([n^2/2])] Product_{j=1..n} (1-q^(2j))/(1-q).

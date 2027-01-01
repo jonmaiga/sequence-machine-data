@@ -98,7 +98,6 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
-import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -12749,14 +12748,12 @@ def P8048068557291993211.Spec : Prop :=
 
 end A092476
 
-/-! ## A092476.P12995130446782983610
+/-! ## A092476.P8820374667909900878
 
-`∑[floor(a(n-3))]` with `a(0)=1, a(1)=2, a(2)=6, a(3)=5`
-
-`floor` is left out, it is the identity on integers.
+`∑[a(n-3)]` with `a(0)=1, a(1)=2, a(2)=6, a(3)=5`
 -/
 
-namespace A092476.P12995130446782983610
+namespace A092476.P8820374667909900878
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.rec [1, 2, 6, 5] fun n f1 =>
@@ -12767,47 +12764,17 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A092476.P12995130446782983610
+end A092476.P8820374667909900878
 
 namespace A092476
 
-/-- `∑[floor(a(n-3))]` -/
-def P12995130446782983610.Spec : Prop :=
-  ∀ n, (P12995130446782983610.a n : ℤ) = A092476 (n + 1)
+/-- `∑[a(n-3)]` -/
+def P8820374667909900878.Spec : Prop :=
+  ∀ n, (P8820374667909900878.a n : ℤ) = A092476 (n + 1)
 
 /-- Found by the tactic `keepers_merged`. -/
-theorem P12995130446782983610.correct : P12995130446782983610.Spec := by
-  sequence_tactic Tactics.keepers_merged [A092476] [A092476.P12995130446782983610.f1, A092476.P12995130446782983610.a, A092476.P8776827810270881558.a] []
-
-end A092476
-
-/-! ## A092476.P12132650121906018887
-
-`∑[a(n-3)%7]` with `a(0)=1, a(1)=2, a(2)=6, a(3)=5`
--/
-
-namespace A092476.P12132650121906018887
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [1, 2, 6, 5] fun n f1 =>
-  f1 (n - 3) % 7
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A092476.P12132650121906018887
-
-namespace A092476
-
-/-- `∑[a(n-3)%7]` -/
-def P12132650121906018887.Spec : Prop :=
-  ∀ n, (P12132650121906018887.a n : ℤ) = A092476 (n + 1)
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P12132650121906018887.correct : P12132650121906018887.Spec := by
-  sequence_tactic Tactics.keepers_merged [A092476] [A092476.P12132650121906018887.f1, A092476.P12132650121906018887.a, A092476.P8776827810270881558.a] []
+theorem P8820374667909900878.correct : P8820374667909900878.Spec := by
+  sequence_tactic Tactics.keepers_merged [A092476] [A092476.P8820374667909900878.f1, A092476.P8820374667909900878.a, A092476.P8776827810270881558.a] []
 
 end A092476
 

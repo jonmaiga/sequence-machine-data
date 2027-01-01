@@ -23351,21 +23351,6 @@ end
 
 end A140078.P600766364057174267
 
-/-! ## A140078.P6135333662347291879
-
-`A321504(1+n)%A321492(A173022(n))`
--/
-
-namespace A140078.P6135333662347291879
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A321504 (1 + n)) (A321492 (A173022 n).toNat)
-
-end
-
-end A140078.P6135333662347291879
-
 /-! ## A140078.P5650469804230106567
 
 `A321504(n+1)+A000007(A086006(n+1))`
@@ -23536,21 +23521,6 @@ end A140078.P2495287931446064626
 
 The programs for A140079, there is no canonical definition to state claims against.
 -/
-
-/-! ## A140079.P5848091764926060480
-
-`A321505(n+1)%A014889(n+1)`
--/
-
-namespace A140079.P5848091764926060480
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A321505 (n + 1)) (A014889 (n + 1))
-
-end
-
-end A140079.P5848091764926060480
 
 /-! ## A140079.P10740197576226981189
 

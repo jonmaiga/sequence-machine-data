@@ -96,7 +96,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.unfold_references
 
@@ -1072,27 +1071,6 @@ def P13662228511995622212.Spec : Prop :=
   ∀ n, P13662228511995622212.a n = A323014 (n + 1)
 
 end A323014
-
-/-!
-# A323015: a(n) is the number of unordered partitions of 24*n + 4 into four squares of primes (A001248).
-
-The programs for A323015, there is no canonical definition to state claims against.
--/
-
-/-! ## A323015.P18003737641609257069
-
-`A054895(A163380(n+1)%A006814(n+1))`
--/
-
-namespace A323015.P18003737641609257069
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A054895 (Int.tmod (A163380 (n + 1)) (A006814 (n + 1))).toNat
-
-end
-
-end A323015.P18003737641609257069
 
 /-!
 # A323017: T(n,k) = A321477(n,k)/A321476(n,k), 0 <= k <= n - 1.
@@ -2424,29 +2402,6 @@ def P11595341694664684331.Spec : Prop :=
 theorem P11595341694664684331.correct : P11595341694664684331.Spec := by
   intro n
   simp only [A323048, Nat.add_sub_cancel]
-
-end A323048
-
-/-! ## A323048.P682692755633891254
-
-`round((n+1)/144)%2+n`
--/
-
-namespace A323048.P682692755633891254
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway ((n + 1 : ℚ) / 144)) 2 + (n : ℤ)
-
-end
-
-end A323048.P682692755633891254
-
-namespace A323048
-
-/-- `round((n+1)/144)%2+n` -/
-def P682692755633891254.Spec : Prop :=
-  ∀ n, P682692755633891254.a n = A323048 (n + 1)
 
 end A323048
 
@@ -4237,21 +4192,6 @@ end A323067
 
 The programs for A323068, there is no canonical definition to state claims against.
 -/
-
-/-! ## A323068.P8559613140115713290
-
-`A211272(A082553(3*(n+1))%A060529(2*n+3))`
--/
-
-namespace A323068.P8559613140115713290
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A211272 (Int.tmod (A082553 (3 * (n + 1))) (A060529 (2 * n + 3))).toNat
-
-end
-
-end A323068.P8559613140115713290
 
 /-! ## A323068.P3344522941940884379
 

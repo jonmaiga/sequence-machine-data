@@ -86,7 +86,6 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -2417,27 +2416,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A372040.P12549235832944283422
-
-/-!
-# A372042: Monogamously Faithful Primes (primes that are sexy primes with only one other prime in their pair).
-
-The programs for A372042, there is no canonical definition to state claims against.
--/
-
-/-! ## A372042.P2943703657108674715
-
-`A000961(A102488(n+5)%A210787(n+1))`
--/
-
-namespace A372042.P2943703657108674715
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000961 (Int.tmod (A102488 (n + 5)) (A210787 (n + 1))).toNat
-
-end
-
-end A372042.P2943703657108674715
 
 /-!
 # A372043: a(1) = 1. For n > 1 a(n) is the smallest unused k such that A007947(k*a(n-1)) is novel.

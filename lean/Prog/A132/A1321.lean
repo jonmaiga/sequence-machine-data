@@ -91,7 +91,6 @@ import Seq.B007.C001
 import Seq.B008.C001
 import Seq.B009.C000
 import Seq.Opaque.C000
-import Seq.Opaque.C001
 import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
@@ -12353,36 +12352,6 @@ end A132162
 The programs for A132163, there is no canonical definition to state claims against.
 -/
 
-/-! ## A132163.P12268403931276688870
-
-`A004736(A378705(n+1)%A030052(n+1))`
--/
-
-namespace A132163.P12268403931276688870
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A004736 (Int.tmod (A378705 (n + 1)) (A030052 (n + 1))).toNat
-
-end
-
-end A132163.P12268403931276688870
-
-/-! ## A132163.P2743861901246560135
-
-`A002260(A376214(n+1)%A068234(n+1))`
--/
-
-namespace A132163.P2743861901246560135
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A002260 (Int.tmod (A376214 (n + 1)) (A068234 (n + 1))).toNat
-
-end
-
-end A132163.P2743861901246560135
-
 /-! ## A132163.P10925392223920121020
 
 `A172467(n+1)/A063435(A245300(2*n+1))`
@@ -13807,47 +13776,26 @@ end
 
 end A132177.P12228601477281733842
 
-/-! ## A132177.P15642581620701623892
+/-! ## A132177.P10105778117149575290
 
-`∑[abs(Δ[A132176(n+1)])]`
+`∑[Δ[A132176(n+1)]]`
 -/
 
-namespace A132177.P15642581620701623892
+namespace A132177.P10105778117149575290
 noncomputable section
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A132176 (n + 1)
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |f2 (n + 1) - f2 n|
+  f2 (n + 1) - f2 n
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   ∑ j ∈ Finset.range (n + 1), f1 j
 
 end
 
-end A132177.P15642581620701623892
-
-/-! ## A132177.P9317457219242080829
-
-`∑[Δ[A132176(n+1)]%A132153(n+1)]`
--/
-
-namespace A132177.P9317457219242080829
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A132176 (n + 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) (A132153 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A132177.P9317457219242080829
+end A132177.P10105778117149575290
 
 /-!
 # A132178: Triangle read by rows: T(n,m) is the number of cyclic permutations of [n] in which m of successive numbers add to a prime. 0<=m<=n, read by rows n>=0.

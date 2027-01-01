@@ -23,6 +23,7 @@ import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
+import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
@@ -85,6 +86,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -3506,21 +3508,6 @@ end
 
 end A114523.P460144225441780703
 
-/-! ## A114523.P16136027417188645164
-
-`or(1, A066034(n%(n+1)))%2`
--/
-
-namespace A114523.P16136027417188645164
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Int.lor 1 (A066034 (n % (n + 1)))) 2
-
-end
-
-end A114523.P16136027417188645164
-
 /-! ## A114523.P4775143267762861612
 
 `or(A000213(n), A066034(n))%2`
@@ -4254,24 +4241,6 @@ end A114528.P15059522964849977965
 
 The programs for A114536, there is no canonical definition to state claims against.
 -/
-
-/-! ## A114536.P3078701039267213443
-
-`A064446(A284600(n+1)%record[A217118(n)])`
--/
-
-namespace A114536.P3078701039267213443
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A217118 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A064446 (Int.tmod (A284600 (n + 1)) (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n))).toNat
-
-end
-
-end A114536.P3078701039267213443
 
 /-! ## A114536.P9196385904091665016
 

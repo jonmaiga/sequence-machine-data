@@ -90,6 +90,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
@@ -4386,29 +4387,6 @@ def P11978310388637628249.Spec : Prop :=
 theorem P11978310388637628249.correct : P11978310388637628249.Spec := by
   intro n
   simp only [A225372, Nat.add_sub_cancel]
-
-end A225372
-
-/-! ## A225372.P8341880866161287734
-
-`A352111(A007318(n)%A217294(3*(n+1)))`
--/
-
-namespace A225372.P8341880866161287734
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A352111 (Int.tmod (A007318 n) (A217294 (3 * (n + 1)))).toNat
-
-end
-
-end A225372.P8341880866161287734
-
-namespace A225372
-
-/-- `A352111(A007318(n)%A217294(3*(n+1)))` -/
-def P8341880866161287734.Spec : Prop :=
-  ∀ n, P8341880866161287734.a n = A225372 (n + 1)
 
 end A225372
 

@@ -3670,24 +3670,6 @@ end
 
 end A148472.P10068534389212354708
 
-/-! ## A148472.P569406856416949901
-
-`round(A149254(n)%p?[2^n-1]/2)`
--/
-
-namespace A148472.P569406856416949901
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (2 ^ n : ℤ) - 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway ((Int.tmod (A149254 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)) : ℚ) / 2)
-
-end
-
-end A148472.P569406856416949901
-
 /-! ## A148472.P15614129314996160277
 
 `A157271(A149253(n))`

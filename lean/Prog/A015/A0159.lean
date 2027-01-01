@@ -245,27 +245,6 @@ end
 end A015900.P8006722983773498881
 
 /-!
-# A015901: Inverse of 1892nd cyclotomic polynomial.
-
-The programs for A015901, there is no canonical definition to state claims against.
--/
-
-/-! ## A015901.P17739929096389716242
-
-`A015813(n)%(A014262(A026405(n+1)%A197299(n+1))+2)`
--/
-
-namespace A015901.P17739929096389716242
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A015813 n) (A014262 (Int.tmod (A026405 (n + 1)) (A197299 (n + 1))).toNat + 2)
-
-end
-
-end A015901.P17739929096389716242
-
-/-!
 # A015902: Numbers k such that k | 10^k + 10.
 
 The programs for A015902, there is no canonical definition to state claims against.
@@ -559,21 +538,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A015907.P17648725077071925519
-
-/-! ## A015907.P13185011307247905982
-
-`A014958(n)/A014971(A005811(n))%A357972(n)`
--/
-
-namespace A015907.P13185011307247905982
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A014958 n : ℚ) / (Int.tmod (A014971 (A005811 n).toNat) (A357972 n) : ℚ)
-
-end
-
-end A015907.P13185011307247905982
 
 /-! ## A015907.P1650040610061602200
 
@@ -1524,26 +1488,26 @@ theorem P6802983766881013673.correct : P6802983766881013673.Spec := by
 
 end A015912
 
-/-! ## A015912.P11583435635006273703
+/-! ## A015912.P14676651295584778278
 
-`C(2, A308924(3%(n+1)+n))`
+`C(2, A308924(3+n))`
 -/
 
-namespace A015912.P11583435635006273703
+namespace A015912.P14676651295584778278
 noncomputable section
 
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.choose 2 (A308924 (3 % (n + 1) + n)).toNat
+  Nat.choose 2 (A308924 (3 + n)).toNat
 
 end
 
-end A015912.P11583435635006273703
+end A015912.P14676651295584778278
 
 namespace A015912
 
-/-- `C(2, A308924(3%(n+1)+n))` -/
-def P11583435635006273703.Spec : Prop :=
-  ∀ n, (P11583435635006273703.a n : ℤ) = A015912 n
+/-- `C(2, A308924(3+n))` -/
+def P14676651295584778278.Spec : Prop :=
+  ∀ n, (P14676651295584778278.a n : ℤ) = A015912 n
 
 end A015912
 
@@ -3537,36 +3501,6 @@ end
 
 end A015923.P7949916384476773064
 
-/-! ## A015923.P16161113495196205265
-
-`A016055(n)%A139092(n+4)`
--/
-
-namespace A015923.P16161113495196205265
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A016055 n) (A139092 (n + 4))
-
-end
-
-end A015923.P16161113495196205265
-
-/-! ## A015923.P15475180601071838730
-
-`A016055(n)%A118656(n+1)`
--/
-
-namespace A015923.P15475180601071838730
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A016055 n) (A118656 (n + 1))
-
-end
-
-end A015923.P15475180601071838730
-
 /-! ## A015923.P16774780133948951826
 
 `A016055(A351831(n+1))`
@@ -3581,21 +3515,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A015923.P16774780133948951826
-
-/-! ## A015923.P10473256435015975862
-
-`A016055(n)%A003103(n+1)`
--/
-
-namespace A015923.P10473256435015975862
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A016055 n) (A003103 (n + 1))
-
-end
-
-end A015923.P10473256435015975862
 
 /-!
 # A015924: Positive integers n such that 2^n == 16 (mod n).
@@ -4712,36 +4631,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A015934.P5448865008077446271
-
-/-! ## A015934.P11857813386532683030
-
-`A016284(n)%A157439(n)`
--/
-
-namespace A015934.P11857813386532683030
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A016284 n) (A157439 n)
-
-end
-
-end A015934.P11857813386532683030
-
-/-! ## A015934.P2446035721107982110
-
-`A016346(n)%A157439(n)`
--/
-
-namespace A015934.P2446035721107982110
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A016346 n) (A157439 n)
-
-end
-
-end A015934.P2446035721107982110
 
 /-! ## A015934.P1219315520162221117
 
@@ -9212,21 +9101,6 @@ end
 
 end A015981.P15324448264760428830
 
-/-! ## A015981.P7089379156436670447
-
-`A016117(n)%A157439(n)`
--/
-
-namespace A015981.P7089379156436670447
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A016117 n) (A157439 n)
-
-end
-
-end A015981.P7089379156436670447
-
 /-!
 # A015983: Inverse of 1974th cyclotomic polynomial.
 
@@ -9427,21 +9301,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A015987.P3794748245151560864
-
-/-! ## A015987.P5602936376251207795
-
-`A016171(n)%A235923(n+1)`
--/
-
-namespace A015987.P5602936376251207795
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A016171 n) (A235923 (n + 1))
-
-end
-
-end A015987.P5602936376251207795
 
 /-!
 # A015989: Inverse of 1980th cyclotomic polynomial.
@@ -10219,41 +10078,11 @@ end
 
 end A015997.P18392235786956842660
 
-/-! ## A015997.P10410512143405756954
-
-`A015717(A265351(n)%A015727(3*n+1))`
--/
-
-namespace A015997.P10410512143405756954
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A015717 (Int.tmod (A265351 n) (A015727 (3 * n + 1))).toNat
-
-end
-
-end A015997.P10410512143405756954
-
 /-!
 # A015998: Inverse of 1989th cyclotomic polynomial.
 
 The programs for A015998, there is no canonical definition to state claims against.
 -/
-
-/-! ## A015998.P8957492206867234229
-
-`A016232(n)%A157439(n)`
--/
-
-namespace A015998.P8957492206867234229
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A016232 n) (A157439 n)
-
-end
-
-end A015998.P8957492206867234229
 
 /-! ## A015998.P1423366380088903599
 
@@ -10269,21 +10098,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A015998.P1423366380088903599
-
-/-! ## A015998.P10826811765148846103
-
-`A016232(n)%A073261(n)`
--/
-
-namespace A015998.P10826811765148846103
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A016232 n) (A073261 n)
-
-end
-
-end A015998.P10826811765148846103
 
 /-! ## A015998.P5264332727670384380
 

@@ -751,21 +751,6 @@ end A286404.P17996020579521215221
 The programs for A286405, there is no canonical definition to state claims against.
 -/
 
-/-! ## A286405.P6100590281913707304
-
-`A286505(n)%(3^2^n)`
--/
-
-namespace A286405.P6100590281913707304
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A286505 n) (3 ^ 2 ^ n : ℤ)
-
-end
-
-end A286405.P6100590281913707304
-
 /-! ## A286405.P566234311891777628
 
 `A286505(A004891(n+1))`
@@ -922,44 +907,11 @@ end
 
 end A286409.P9109012303697957851
 
-/-! ## A286409.P10240716258866925299
-
-`∏{p}[A233411(n)², #]%(n+7)²-A233411(A286316(n))`
--/
-
-namespace A286409.P10240716258866925299
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A233411 n ^ 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (((∏ p ∈ Nat.primeFactors (f1 n).natAbs, p) % (n + 7) ^ 2 : ℕ) : ℤ) - A233411 (A286316 n).toNat
-
-end
-
-end A286409.P10240716258866925299
-
 /-!
 # A286410: Decimal representation of the diagonal from the origin to the corner of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 182", based on the 5-celled von Neumann neighborhood.
 
 The programs for A286410, there is no canonical definition to state claims against.
 -/
-
-/-! ## A286410.P10797962321813866752
-
-`lcm(A060546(n)%A233425(n+1), A286409(n))`
--/
-
-namespace A286410.P10797962321813866752
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.lcm (Int.tmod (A060546 n) (A233425 (n + 1))) (A286409 n)
-
-end
-
-end A286410.P10797962321813866752
 
 /-! ## A286410.P13551642016206365374
 

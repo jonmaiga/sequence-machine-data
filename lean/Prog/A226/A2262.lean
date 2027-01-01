@@ -64,6 +64,7 @@ import Seq.B002.C003
 import Seq.B002.C005
 import Seq.B002.C006
 import Seq.B003.C000
+import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C004
@@ -1461,21 +1462,6 @@ end A226217
 The programs for A226218, there is no canonical definition to state claims against.
 -/
 
-/-! ## A226218.P8600213636959215175
-
-`A282795(A002808(n+1))%A115401(n+1)²`
--/
-
-namespace A226218.P8600213636959215175
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A282795 (A002808 (n + 1)).toNat) (A115401 (n + 1) ^ 2)
-
-end
-
-end A226218.P8600213636959215175
-
 /-! ## A226218.P7759649167108739707
 
 `A339579(A158493(n+1))+A016837(A002808(n+1))`
@@ -1490,21 +1476,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A226218.P7759649167108739707
-
-/-! ## A226218.P2686943677740360890
-
-`A282795(A002808(n+1))%A001583(A001584(n))`
--/
-
-namespace A226218.P2686943677740360890
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A282795 (A002808 (n + 1)).toNat) (A001583 (A001584 n).toNat)
-
-end
-
-end A226218.P2686943677740360890
 
 /-!
 # A226221: Numbers n such that 2^n mod n is not a power of 2.

@@ -91,7 +91,6 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -5407,21 +5406,6 @@ end A157925.P3571953161091510592
 The programs for A157926, there is no canonical definition to state claims against.
 -/
 
-/-! ## A157926.P15425520672803982198
-
-`A247795(A247832(n+1)%A247816(n+4))`
--/
-
-namespace A157926.P15425520672803982198
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A247795 (Int.tmod (A247832 (n + 1)) (A247816 (n + 4))).toNat
-
-end
-
-end A157926.P15425520672803982198
-
 /-! ## A157926.P4188853848210708452
 
 `A179081(A168559(n+1)+A025386(n+1))`
@@ -5487,36 +5471,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A157927.P3884674226450690282
-
-/-! ## A157927.P845860289528237537
-
-`(A323621(n)+1)%A116020(2*(n+1))`
--/
-
-namespace A157927.P845860289528237537
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A323621 n + 1) (A116020 (2 * (n + 1)))
-
-end
-
-end A157927.P845860289528237537
-
-/-! ## A157927.P3986919925180374103
-
-`A323621(n)%A205647(2*(n+2))+1`
--/
-
-namespace A157927.P3986919925180374103
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A323621 n) (A205647 (2 * (n + 2))) + 1
-
-end
-
-end A157927.P3986919925180374103
 
 /-! ## A157927.P15854353365765566110
 

@@ -90,7 +90,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_ring
@@ -2670,37 +2669,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A075049.P5522863058817061929
-
-/-!
-# A075050: Primes for which the eight closest primes are smaller.
-
-The programs for A075050, there is no canonical definition to state claims against.
--/
-
-/-! ## A075050.P4194020410668298645
-
-`A075043(comp[∑[2*n]]%p?[6^n+6^n-1])`
--/
-
-namespace A075050.P4194020410668298645
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 * n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def f3 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (6 ^ n : ℤ) + ((6 ^ n : ℤ) - 1)
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A075043 (Int.tmod (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n : ℤ) (f3 (SequenceMachineLib.nth (fun j => (f3 j).toNat.Prime) n))).toNat
-
-end
-
-end A075050.P4194020410668298645
 
 /-!
 # A075051: Smallest prime for which the n closest primes are smaller.

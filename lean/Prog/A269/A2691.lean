@@ -5801,21 +5801,6 @@ end
 
 end A269167.P5058695373935693291
 
-/-! ## A269167.P4330011112901227982
-
-`A324867(A121615(n+1)%A006203(2*n+1))`
--/
-
-namespace A269167.P4330011112901227982
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A324867 (Int.tmod (A121615 (n + 1)) (A006203 (2 * n + 1))).toNat
-
-end
-
-end A269167.P4330011112901227982
-
 /-!
 # A269168: Rule 30 binary tree permutation: a(1) = 1, a(2n) = A269160(a(n)), a(2n+1) = A269164(1+a(n)).
 

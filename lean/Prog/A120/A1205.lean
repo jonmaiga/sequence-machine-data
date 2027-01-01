@@ -85,10 +85,9 @@ import Seq.Opaque.C006
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C012
+import Seq.Opaque.C011
 import Seq.Opaque.C013
 import Seq.Opaque.C014
-import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
@@ -2224,36 +2223,6 @@ namespace A120509
 /-- `∑[and(1, A120531(-xor(n, -1)))]` -/
 def P5130053363950370588.Spec : Prop :=
   ∀ n, P5130053363950370588.a n = A120509 (n + 1)
-
-end A120509
-
-/-! ## A120509.P5061679332961241878
-
-`∑[char[a(A002265(n))+2+n]]%(n+3)` with `a(0)=0`
--/
-
-namespace A120509.P5061679332961241878
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.rec [0] fun n f2 =>
-  f2 (A002265 n).toNat + 2 + n
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  if ∃ j, f2 j = n then 1 else 0
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∑ j ∈ Finset.range (n + 1), f1 j) % (n + 3)
-
-end
-
-end A120509.P5061679332961241878
-
-namespace A120509
-
-/-- `∑[char[a(A002265(n))+2+n]]%(n+3)` -/
-def P5061679332961241878.Spec : Prop :=
-  ∀ n, (P5061679332961241878.a n : ℤ) = A120509 (n + 1)
 
 end A120509
 

@@ -108,7 +108,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
@@ -26421,21 +26420,6 @@ end
 
 end A142583.P9855157049707436877
 
-/-! ## A142583.P15581809985966020250
-
-`abs(A142148(n+1)%A007784(n+1))`
--/
-
-namespace A142583.P15581809985966020250
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |Int.tmod (A142148 (n + 1)) (A007784 (n + 1))|
-
-end
-
-end A142583.P15581809985966020250
-
 /-! ## A142583.P15896901668501573665
 
 `gcd(A008683((2^n+1)²-1), A142148(n+1))`
@@ -29353,7 +29337,7 @@ end A142594.P7058283201000787128
 /-!
 # A142595: Triangle T(n,k) = 2*T(n-1, k-1) + 2*T(n-1, k), read by rows.
 
-The programs for A142595, the canonical program `A142595.P15525952707844098224` is in `Seq.B002.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A142595 has offset 1).
+The programs for A142595, the canonical program `A142595.P15525952707844098224` is in `Seq.B002.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A142595 has offset 1).
 
 The definition of A142595 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1275 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -29362,7 +29346,7 @@ The definition of A142595 is `conjectured`: the Lean definition is a formula tha
 
 `(T(n-1,k)+T(n-1,k-1))*A154325(n)` with `a(0)=1`
 
-The canonical program, it is in `Seq.B002.C003`.
+The canonical program, it is in `Seq.B002.C004`.
 -/
 
 namespace A142595

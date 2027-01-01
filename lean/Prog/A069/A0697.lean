@@ -96,7 +96,6 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
-import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -6870,21 +6869,6 @@ end
 
 end A069752.P6577560198941463017
 
-/-! ## A069752.P1508014800453648731
-
-`round(sqrt(2*A068084(n%(n+1)+1)))`
--/
-
-namespace A069752.P1508014800453648731
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway (Real.sqrt (2 * A068084 (n % (n + 1) + 1) : ℝ))
-
-end
-
-end A069752.P1508014800453648731
-
 /-! ## A069752.P14870774861234729349
 
 `round(sqrt(2*A068084(n+1)-A001511(n+1)+1))`
@@ -12825,21 +12809,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A069799.P3382937760908817807
-
-/-! ## A069799.P14322061617427134592
-
-`A225891(n+1)%A002189(n)`
--/
-
-namespace A069799.P14322061617427134592
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A225891 (n + 1)) (A002189 n)
-
-end
-
-end A069799.P14322061617427134592
 
 /-! ## A069799.P4124555446250144361
 

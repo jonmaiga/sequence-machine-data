@@ -34,7 +34,7 @@ import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
-import Seq.B000.C050
+import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -209,36 +209,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A323401.P14854335664821819755
-
-/-! ## A323401.P17339240996873676556
-
-`A326199(n+1)%(69*(A125128(n+1)+3))`
--/
-
-namespace A323401.P17339240996873676556
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A326199 (n + 1)) (69 * (A125128 (n + 1) + 3))
-
-end
-
-end A323401.P17339240996873676556
-
-/-! ## A323401.P14693312020026314914
-
-`A326199(n+1)%A004733(n)`
--/
-
-namespace A323401.P14693312020026314914
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A326199 (n + 1)) (A004733 n)
-
-end
-
-end A323401.P14693312020026314914
 
 /-! ## A323401.P17705859421735319076
 
@@ -434,21 +404,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A323401.P18061310730958034040
-
-/-! ## A323401.P16679256592614692985
-
-`A326199(n+1)%A001550(n)`
--/
-
-namespace A323401.P16679256592614692985
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A326199 (n + 1)) (A001550 n)
-
-end
-
-end A323401.P16679256592614692985
 
 /-! ## A323401.P15626525171114056690
 
@@ -996,39 +951,6 @@ end A323404.P459125522433863860
 
 The programs for A323405, there is no canonical definition to state claims against.
 -/
-
-/-! ## A323405.P6820547403720518237
-
-`A323370(n+1)%∑[A351045(n+3)]`
--/
-
-namespace A323405.P6820547403720518237
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A351045 (n + 3)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A323370 (n + 1)) (∑ j ∈ Finset.range (n + 1), f1 j)
-
-end
-
-end A323405.P6820547403720518237
-
-/-! ## A323405.P9286685853781779935
-
-`A323370(1+n)%A025518(A022304(n))`
--/
-
-namespace A323405.P9286685853781779935
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A323370 (1 + n)) (A025518 (A022304 n).toNat)
-
-end
-
-end A323405.P9286685853781779935
 
 /-! ## A323405.P8413361551688681472
 
@@ -3265,42 +3187,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A323422.P12235489307419965556
-
-/-!
-# A323423: Number of tilings of a 12 X n rectangle using 2*n copies of the disconnected shape [ooo___ooo].
-
-The programs for A323423, there is no canonical definition to state claims against.
--/
-
-/-! ## A323423.P3663047807824417558
-
-`A236577(A024684(n+1)%A036432(n))`
--/
-
-namespace A323423.P3663047807824417558
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A236577 (Int.tmod (A024684 (n + 1)) (A036432 n)).toNat
-
-end
-
-end A323423.P3663047807824417558
-
-/-! ## A323423.P12580615701423701904
-
-`A236577(A024684(n+1))%A270831(3*n+2)`
--/
-
-namespace A323423.P12580615701423701904
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A236577 (A024684 (n + 1)).toNat) (A270831 (3 * n + 2))
-
-end
-
-end A323423.P12580615701423701904
 
 /-!
 # A323424: Number of cycles (mod n) under Collatz map.
@@ -5624,21 +5510,6 @@ end A323453.P15072228568550389481
 
 The programs for A323460, there is no canonical definition to state claims against.
 -/
-
-/-! ## A323460.P12267007695079678754
-
-`A003602(A047518(n+1))%A000043(2*n+1)`
--/
-
-namespace A323460.P12267007695079678754
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A003602 (A047518 (n + 1)).toNat) (A000043 (2 * n + 1))
-
-end
-
-end A323460.P12267007695079678754
 
 /-! ## A323460.P9162240510453756374
 

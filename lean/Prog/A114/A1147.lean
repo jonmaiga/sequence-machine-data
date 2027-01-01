@@ -61,7 +61,6 @@ import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B006.C002
 import Seq.B007.C001
-import Seq.B008.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
@@ -941,35 +940,6 @@ def P8248333090433271966.Spec : Prop :=
 
 end A114708
 
-/-! ## A114708.P14387720703568055324
-
-`Δ[A114707(Δ[n²]-n)%A017514(n)]`
--/
-
-namespace A114708.P14387720703568055324
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n ^ 2
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A114707 ((f2 (n + 1) : ℤ) - (f2 n : ℤ) - (n : ℤ)).toNat) (A017514 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A114708.P14387720703568055324
-
-namespace A114708
-
-/-- `Δ[A114707(Δ[n²]-n)%A017514(n)]` -/
-def P14387720703568055324.Spec : Prop :=
-  ∀ n, P14387720703568055324.a n = A114708 (n + 2)
-
-end A114708
-
 /-! ## A114708.P8419053478651346231
 
 `A033772(A282418(n))`
@@ -1372,36 +1342,6 @@ end A114716.P11170887551882132959
 
 The programs for A114717, there is no canonical definition to state claims against.
 -/
-
-/-! ## A114717.P4559493617385264693
-
-`A119499(A081707(n+1)%A141214(n))`
--/
-
-namespace A114717.P4559493617385264693
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A119499 (Int.tmod (A081707 (n + 1)) (A141214 n)).toNat
-
-end
-
-end A114717.P4559493617385264693
-
-/-! ## A114717.P6308217955407424441
-
-`A131236(A281116(n+1)%A141214(n))`
--/
-
-namespace A114717.P6308217955407424441
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A131236 (Int.tmod (A281116 (n + 1)) (A141214 n)).toNat
-
-end
-
-end A114717.P6308217955407424441
 
 /-! ## A114717.P5735989463213084610
 
@@ -5615,21 +5555,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1] fun n a =>
 end
 
 end A114790.P6715287520020728447
-
-/-! ## A114790.P18261570844036064253
-
-`A085157(n)*a(n%A044918(n+1)-1)` with `a(0)=1`
--/
-
-namespace A114790.P18261570844036064253
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A085157 n * a (Int.tmod (n : ℤ) (A044918 (n + 1)) - 1).toNat
-
-end
-
-end A114790.P18261570844036064253
 
 /-!
 # A114791: Array T where T(n,m), n >= 1, 1 <= m <= n, is the number of n-almost primes less than or equal to 2^m. Array read by columns upwards beginning at n = m.

@@ -1166,21 +1166,6 @@ end
 
 end A183004.P304468430644677075
 
-/-! ## A183004.P13537575783943274071
-
-`a(n-1)+A183005(n)%A053808(n)` with `a(0)=0`
--/
-
-namespace A183004.P13537575783943274071
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
-  a (n - 1) + Int.tmod (A183005 n) (A053808 n)
-
-end
-
-end A183004.P13537575783943274071
-
 /-! ## A183004.P6603723428282194345
 
 `A139250(n)+A187212(n)-floor(atan(n+1))`
@@ -2212,24 +2197,6 @@ end A183012.P2484906533963004675
 The programs for A183013, there is no canonical definition to state claims against.
 -/
 
-/-! ## A183013.P14066733458873823554
-
-`A183019(∑[A183015(n+1)%A000396(n+1)])`
--/
-
-namespace A183013.P14066733458873823554
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A183015 (n + 1)) (A000396 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A183019 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
-
-end
-
-end A183013.P14066733458873823554
-
 /-! ## A183013.P1956129775234692640
 
 `A001065(A183016(n+1))/A183014(n+1)`
@@ -2528,50 +2495,6 @@ end
 
 end A183019.P5951969818704808674
 
-/-! ## A183019.P16752362765029899297
-
-`∪[A063990(n+1), A183013(n+1)%A183022(n+1)]`
--/
-
-namespace A183019.P16752362765029899297
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A063990 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A183013 (n + 1)) (A183022 (n + 1))
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A183019.P16752362765029899297
-
-/-! ## A183019.P3648680951787133268
-
-`∪[A063990(n+1), A183016(n+1)%A183022(n+1)]`
--/
-
-namespace A183019.P3648680951787133268
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A063990 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A183016 (n + 1)) (A183022 (n + 1))
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A183019.P3648680951787133268
-
 /-! ## A183019.P9483043719020882398
 
 `∪[A001065(A002025(n+1)), A183016(n+1)]`
@@ -2614,24 +2537,6 @@ end A183019.P5713252974952465077
 
 The programs for A183023, there is no canonical definition to state claims against.
 -/
-
-/-! ## A183023.P11235116215454569485
-
-`A183029(∑[A183028(n+1)%A183022(n+1)])`
--/
-
-namespace A183023.P11235116215454569485
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A183028 (n + 1)) (A183022 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A183029 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
-
-end
-
-end A183023.P11235116215454569485
 
 /-! ## A183023.P3217081318525276798
 
@@ -3187,21 +3092,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A183035.P4149729795471543666
-
-/-! ## A183035.P17117608105912074469
-
-`A157779(n)%(4%A090058(n+1))`
--/
-
-namespace A183035.P17117608105912074469
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A157779 n) (Int.tmod 4 (A090058 (n + 1)))
-
-end
-
-end A183035.P17117608105912074469
 
 /-!
 # A183036: G.f.: exp( Sum_{n>=1} A001511(n)*2^A001511(n)*x^n/n ) where A001511(n) equals the 2-adic valuation of 2n.
@@ -10465,21 +10355,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A183090.P8638334262942301037
-
-/-! ## A183090.P9957828530870476125
-
-`(xor(floor(n/4), n)+1)%A083166(2*(n+1))`
--/
-
-namespace A183090.P9957828530870476125
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Int.xor ⌊(n : ℚ) / 4⌋ (n : ℤ) + 1) (A083166 (2 * (n + 1)))
-
-end
-
-end A183090.P9957828530870476125
 
 /-!
 # A183091: a(n) is the product of the divisors p^k of n where p is prime and k >= 1.

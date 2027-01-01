@@ -59,7 +59,6 @@ import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C019
-import Seq.Opaque.C021
 
 /-!
 # A031000: Position of n-th 1 in A030998.
@@ -1317,27 +1316,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A031009.P10478961808642069667
-
-/-! ## A031009.P12707900679282076114
-
-`eq[1, A007376(A047314(n+1)%A099108(n+1))]`
--/
-
-namespace A031009.P12707900679282076114
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007376 (Int.tmod (A047314 (n + 1)) (A099108 (n + 1))).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n
-
-end
-
-end A031009.P12707900679282076114
 
 /-!
 # A031010: Position of n-th 2 in A031007.
@@ -3871,26 +3849,26 @@ end
 
 end A031035.P12774515457517263593
 
-/-! ## A031035.P4139023791948048159
+/-! ## A031035.P4108260268559963096
 
-`∑[Δ[A054634(n)]%9]`
+`∑[Δ[A054634(n)]]`
 -/
 
-namespace A031035.P4139023791948048159
+namespace A031035.P4108260268559963096
 noncomputable section
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A054634 n
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) 9
+  f2 (n + 1) - f2 n
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   ∑ j ∈ Finset.range (n + 1), f1 j
 
 end
 
-end A031035.P4139023791948048159
+end A031035.P4108260268559963096
 
 /-! ## A031035.P3505016949784804945
 
@@ -6673,26 +6651,26 @@ end
 
 end A031055.P18441844011826109431
 
-/-! ## A031055.P1577349867173318909
+/-! ## A031055.P8576918092340212884
 
-`7-∑[Δ[A054634(n)]%9]`
+`7-∑[Δ[A054634(n)]]`
 -/
 
-namespace A031055.P1577349867173318909
+namespace A031055.P8576918092340212884
 noncomputable section
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A054634 n
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) 9
+  f2 (n + 1) - f2 n
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   7 - ∑ j ∈ Finset.range (n + 1), f1 j
 
 end
 
-end A031055.P1577349867173318909
+end A031055.P8576918092340212884
 
 /-! ## A031055.P15286756180239358370
 
@@ -6708,36 +6686,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A031055.P15286756180239358370
-
-/-! ## A031055.P11431728666740550739
-
-`7-A054634(-xor(n, -1))%12`
--/
-
-namespace A031055.P11431728666740550739
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  7 - Int.tmod (A054634 (-Int.xor (n : ℤ) (-1)).toNat) 12
-
-end
-
-end A031055.P11431728666740550739
-
-/-! ## A031055.P12260816594044781305
-
-`7-A054634(ϕ-(1/ϕ-n))%8`
--/
-
-namespace A031055.P12260816594044781305
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  7 - Int.tmod (A054634 (SequenceMachineLib.roundAway (Real.goldenRatio - (1 / Real.goldenRatio - (n : ℝ)))).toNat) 8
-
-end
-
-end A031055.P12260816594044781305
 
 /-!
 # A031058: Position of n-th 0 in A031057.
@@ -10642,36 +10590,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A031087.P3467653470278449765
-
-/-! ## A031087.P1631161917979189297
-
-`A031298(A004728(n)%A158671(n+2))`
--/
-
-namespace A031087.P1631161917979189297
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A031298 (Int.tmod (A004728 n) (A158671 (n + 2))).toNat
-
-end
-
-end A031087.P1631161917979189297
-
-/-! ## A031087.P3475352263096252968
-
-`A031298(A004728(n)%A354376(n+1))`
--/
-
-namespace A031087.P3475352263096252968
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A031298 (Int.tmod (A004728 n) (A354376 (n + 1))).toNat
-
-end
-
-end A031087.P3475352263096252968
 
 /-!
 # A031088: Position of n-th 0 in A031087.

@@ -94,7 +94,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.common_recurrence
 
@@ -3231,32 +3230,6 @@ theorem P7164218109678521147.correct : P7164218109678521147.Spec := by
 
 end A396835
 
-/-! ## A396835.P14449569556838358782
-
-`ceil(((n+floor(n/2))%Δ[n²]²)²/9)`
--/
-
-namespace A396835.P14449569556838358782
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n ^ 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈(Int.tmod ((n : ℤ) + ⌊(n : ℚ) / 2⌋) (((f1 (n + 1) : ℤ) - (f1 n : ℤ)) ^ 2) ^ 2 : ℚ) / 9⌉
-
-end
-
-end A396835.P14449569556838358782
-
-namespace A396835
-
-/-- `ceil(((n+floor(n/2))%Δ[n²]²)²/9)` -/
-def P14449569556838358782.Spec : Prop :=
-  ∀ n, P14449569556838358782.a n = A396835 n
-
-end A396835
-
 /-! ## A396835.P10708141566362124218
 
 `ceil(A397108(n)/3)`
@@ -5593,21 +5566,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A396897.P8110350147311361183
-
-/-! ## A396897.P14022988223068181018
-
-`A002024(A001065(n+2)%A235818(3*n+2))`
--/
-
-namespace A396897.P14022988223068181018
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A002024 (Int.tmod (A001065 (n + 2)) (A235818 (3 * n + 2))).toNat
-
-end
-
-end A396897.P14022988223068181018
 
 /-! ## A396897.P18209162453019117800
 

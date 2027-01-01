@@ -1695,21 +1695,6 @@ end
 
 end A368118.P8498617332737645546
 
-/-! ## A368118.P6075206675677911402
-
-`A100682(A049084(n+1)%A138599(n+1))`
--/
-
-namespace A368118.P6075206675677911402
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A100682 (Int.tmod (A049084 (n + 1)) (A138599 (n + 1))).toNat
-
-end
-
-end A368118.P6075206675677911402
-
 /-!
 # A368119: Array read by ascending antidiagonals. A(n, k) = Product_{j=0..k-1} (n*j + 1).
 
@@ -1842,27 +1827,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A368129.P12758623731951030435
-
-/-!
-# A368130: A variant of A367894 with application of the distance minimization to the second of two symmetrized versions of the strip bijection between two square lattices as described in A368126.
-
-The programs for A368130, there is no canonical definition to state claims against.
--/
-
-/-! ## A368130.P11771915847808570851
-
-`A368129(A053212(n+1)%A215047(2*(n+1)))`
--/
-
-namespace A368130.P11771915847808570851
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A368129 (Int.tmod (A053212 (n + 1)) (A215047 (2 * (n + 1)))).toNat
-
-end
-
-end A368130.P11771915847808570851
 
 /-!
 # A368131: a(n) = floor(n * log(4/3) / log(3/2)).
@@ -2131,21 +2095,6 @@ end A368132.P3335408901670942767
 
 The programs for A368133, there is no canonical definition to state claims against.
 -/
-
-/-! ## A368133.P10496876499272517875
-
-`A362855(n+1)%(n+9)²`
--/
-
-namespace A368133.P10496876499272517875
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A362855 (n + 1)) ((n + 9) ^ 2 : ℤ)
-
-end
-
-end A368133.P10496876499272517875
 
 /-! ## A368133.P8308997006526871483
 

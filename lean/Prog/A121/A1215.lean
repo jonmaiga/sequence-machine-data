@@ -97,7 +97,6 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
-import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -288,36 +287,6 @@ end A121500.P16609849095865891168
 
 The programs for A121501, there is no canonical definition to state claims against.
 -/
-
-/-! ## A121501.P1450357396985805934
-
-`A121506(A121502(n+1)%A121477(n+3))`
--/
-
-namespace A121501.P1450357396985805934
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A121506 (Int.tmod (A121502 (n + 1)) (A121477 (n + 3))).toNat
-
-end
-
-end A121501.P1450357396985805934
-
-/-! ## A121501.P16478567747481128141
-
-`A121506(A121502(n+1))%A121507(3*(n+1))`
--/
-
-namespace A121501.P16478567747481128141
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A121506 (A121502 (n + 1)).toNat) (A121507 (3 * (n + 1)))
-
-end
-
-end A121501.P16478567747481128141
 
 /-! ## A121501.P512137451284887042
 
@@ -4466,29 +4435,6 @@ def P8009506259091937536.Spec : Prop :=
 
 end A121536
 
-/-! ## A121536.P4739025811744138613
-
-`ceil(root(n, 3)²)%(n+1)`
--/
-
-namespace A121536.P4739025811744138613
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌈((n : ℝ) ^ (1 / (3 : ℝ))) ^ 2⌉ (n + 1 : ℤ)
-
-end
-
-end A121536.P4739025811744138613
-
-namespace A121536
-
-/-- `ceil(root(n, 3)²)%(n+1)` -/
-def P4739025811744138613.Spec : Prop :=
-  ∀ n, P4739025811744138613.a n = A121536 (n + 1)
-
-end A121536
-
 /-! ## A121536.P15873700170663758209
 
 `∑[char[A077121(n)]]`
@@ -7877,21 +7823,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A121556.P3172611498972575446
-
-/-! ## A121556.P8063705996047952123
-
-`A258077(n+1)%A078769(n)²`
--/
-
-namespace A121556.P8063705996047952123
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A258077 (n + 1)) (A078769 n ^ 2)
-
-end
-
-end A121556.P8063705996047952123
 
 /-! ## A121556.P10236461013963939512
 
@@ -11508,21 +11439,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A121576.P8430111478816292212
-
-/-! ## A121576.P6880048074948777010
-
-`sqrt(A121575(n)*A121575(n%(n+1)))`
--/
-
-namespace A121576.P6880048074948777010
-noncomputable section
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  Real.sqrt (A121575 n * A121575 (n % (n + 1)) : ℝ)
-
-end
-
-end A121576.P6880048074948777010
 
 /-!
 # A121578: Values m of number pairs (m,n) which yield associated matching times on the clock with interchanged hour and minute hands for corresponding n in A121577.

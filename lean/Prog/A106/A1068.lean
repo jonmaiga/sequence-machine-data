@@ -2167,25 +2167,25 @@ end A106824.P6354705943183200228
 /-!
 # A106825: Trajectory of 1 under the morphism 1->1222, 2->2111.
 
-The programs for A106825, the canonical program `A106825.P13793316867207324139` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A106825 has offset 0).
+The programs for A106825, the canonical program `A106825.P10098927423892282633` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A106825 has offset 0).
 
 The definition of A106825 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A106825.P13793316867207324139
+/-! ## A106825.P10098927423892282633
 
-`gcd(2, n%2+a(floor(n/4))+and(4, n²)/4)` with `a(0)=1`
+`gcd(2, n+a(floor(n/4))+and(4, n²)/4)` with `a(0)=1`
 
 The canonical program, it is in `Seq.B000.C019`.
 -/
 
 namespace A106825
 
-/-- `gcd(2, n%2+a(floor(n/4))+and(4, n²)/4)` -/
-def P13793316867207324139.Spec : Prop :=
-  ∀ n, (P13793316867207324139.a n : ℤ) = A106825 n
+/-- `gcd(2, n+a(floor(n/4))+and(4, n²)/4)` -/
+def P10098927423892282633.Spec : Prop :=
+  ∀ n, (P10098927423892282633.a n : ℤ) = A106825 n
 
-theorem P13793316867207324139.correct : P13793316867207324139.Spec := by
+theorem P10098927423892282633.correct : P10098927423892282633.Spec := by
   intro n
   simp only [A106825]
 

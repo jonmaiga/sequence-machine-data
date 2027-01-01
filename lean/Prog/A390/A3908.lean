@@ -2079,24 +2079,6 @@ end
 
 end A390813.P573726474373206876
 
-/-! ## A390813.P11765874107131908046
-
-`∑[A058840(A137758(n+1)%A077474(3*n+1))]`
--/
-
-namespace A390813.P11765874107131908046
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A058840 (Int.tmod (A137758 (n + 1)) (A077474 (3 * n + 1))).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A390813.P11765874107131908046
-
 /-!
 # A390814: Number of cyclically symmetric plane partitions with n orbits of cubes up to the action of C3.
 
@@ -3431,72 +3413,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A390842.P3057198036392543211
-
-/-!
-# A390843: 5-valuation of Product_{1 <= k <= n} (prime(k) + 1) / (prime(k+1) - prime(k)).
-
-The programs for A390843, there is no canonical definition to state claims against.
--/
-
-/-! ## A390843.P17214044761134350406
-
-`A185715(A008578(n+1))%A338580(A006039(n+1))`
--/
-
-namespace A390843.P17214044761134350406
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A185715 (A008578 (n + 1)).toNat) (A338580 (A006039 (n + 1)).toNat)
-
-end
-
-end A390843.P17214044761134350406
-
-/-! ## A390843.P1292833734078599
-
-`A185715(A006093(n+1)%A285449(3*n+5))`
--/
-
-namespace A390843.P1292833734078599
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A185715 (Int.tmod (A006093 (n + 1)) (A285449 (3 * n + 5))).toNat
-
-end
-
-end A390843.P1292833734078599
-
-/-! ## A390843.P6379545715947003938
-
-`A185715(A006093(n+1))%A390840(A390842(3*n+2))`
--/
-
-namespace A390843.P6379545715947003938
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A185715 (A006093 (n + 1)).toNat) (A390840 (A390842 (3 * n + 2)).toNat)
-
-end
-
-end A390843.P6379545715947003938
-
-/-! ## A390843.P6064697142730122588
-
-`A185715(A008578(n+1))%A350606(n+1)`
--/
-
-namespace A390843.P6064697142730122588
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A185715 (A008578 (n + 1)).toNat) (A350606 (n + 1))
-
-end
-
-end A390843.P6064697142730122588
 
 /-!
 # A390845: Expansion of e.g.f. exp( x^3/6 + x^4/24 ).

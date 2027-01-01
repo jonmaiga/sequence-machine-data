@@ -18180,21 +18180,6 @@ end
 
 end A045345.P14808636767233744004
 
-/-! ## A045345.P7214422287956751231
-
-`A111452(A338924(n+1)%A262339(n+1))`
--/
-
-namespace A045345.P7214422287956751231
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A111452 (Int.tmod (A338924 (n + 1)) (A262339 (n + 1))).toNat
-
-end
-
-end A045345.P7214422287956751231
-
 /-!
 # A045346: Primes congruent to {0, 1, 2, 4, 5, 6} mod 7.
 
@@ -30984,7 +30969,7 @@ end A045367
 /-!
 # A045368: Primes congruent to {2, 5} mod 7.
 
-The programs for A045368, the canonical program `A045368.P6259529621090732144` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045368 has offset 1).
+The programs for A045368, the canonical program `A045368.P6259529621090732144` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045368 has offset 1).
 
 The definition of A045368 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 9999 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -31019,7 +31004,7 @@ end A045368
 
 `A045359(A326178(n+1))`
 
-The canonical program, it is in `Seq.B001.C002`.
+The canonical program, it is in `Seq.B001.C001`.
 -/
 
 namespace A045368
@@ -31573,7 +31558,7 @@ end A045368
 /-!
 # A045369: Primes congruent to {0, 1, 2, 4, 6} mod 7.
 
-The programs for A045369, the canonical program `A045369.P16466383194008019139` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045369 has offset 1).
+The programs for A045369, the canonical program `A045369.P16466383194008019139` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045369 has offset 1).
 
 The definition of A045369 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -31762,7 +31747,7 @@ end A045369
 
 `∪[A033207(n+1), A045384(n+1)]`
 
-The canonical program, it is in `Seq.B001.C002`.
+The canonical program, it is in `Seq.B001.C001`.
 -/
 
 namespace A045369
@@ -32165,7 +32150,7 @@ end A045369
 /-!
 # A045370: Primes congruent to {0, 2, 4, 6} mod 7.
 
-The programs for A045370, the canonical program `A045370.P6149092688672445342` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045370 has offset 1).
+The programs for A045370, the canonical program `A045370.P6149092688672445342` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045370 has offset 1).
 
 The definition of A045370 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -32354,7 +32339,7 @@ end A045370
 
 `∪[A045383(n+1), A045385(n+1)]`
 
-The canonical program, it is in `Seq.B001.C002`.
+The canonical program, it is in `Seq.B001.C001`.
 -/
 
 namespace A045370
@@ -34424,7 +34409,7 @@ end A045373
 /-!
 # A045374: Primes congruent to {0, 2, 4} mod 7.
 
-The programs for A045374, the canonical program `A045374.P17430742098072847723` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045374 has offset 1).
+The programs for A045374, the canonical program `A045374.P17430742098072847723` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045374 has offset 1).
 
 The definition of A045374 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -34433,7 +34418,7 @@ The definition of A045374 is `conjectured`: the Lean definition is a formula tha
 
 `∪[A045462(n+1), A045383(n+1)]`
 
-The canonical program, it is in `Seq.B001.C002`.
+The canonical program, it is in `Seq.B001.C001`.
 -/
 
 namespace A045374

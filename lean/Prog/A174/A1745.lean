@@ -92,6 +92,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -7044,21 +7045,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A174566.P5775715711504707732
-
-/-! ## A174566.P15723930164735331815
-
-`a(n-1)+A003214(n)%A250119(A167614(n+1))` with `a(0)=1`
--/
-
-namespace A174566.P15723930164735331815
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A003214 n) (A250119 (A167614 (n + 1)).toNat)
-
-end
-
-end A174566.P15723930164735331815
 
 /-!
 # A174567: Numbers n such that sum of squares of digits of n is a power of 2.

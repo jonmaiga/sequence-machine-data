@@ -106,7 +106,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C024
+import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
@@ -3733,21 +3733,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A275725.P3906962872714100557
-
-/-! ## A275725.P17448447726990088945
-
-`A275807(n)+A275807(n%(n+1))`
--/
-
-namespace A275725.P17448447726990088945
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A275807 n + A275807 (n % (n + 1))
-
-end
-
-end A275725.P17448447726990088945
 
 /-! ## A275725.P1254162932672080951
 

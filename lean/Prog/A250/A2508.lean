@@ -983,32 +983,6 @@ def P12937923089783381399.Spec : Prop :=
 
 end A250813
 
-/-! ## A250813.P14754174571222657840
-
-`(∑[n+3]+3)^(2%(n+3))`
--/
-
-namespace A250813.P14754174571222657840
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 3
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∑ j ∈ Finset.range (n + 1), f1 j + 3) ^ (2 % (n + 3))
-
-end
-
-end A250813.P14754174571222657840
-
-namespace A250813
-
-/-- `(∑[n+3]+3)^(2%(n+3))` -/
-def P14754174571222657840.Spec : Prop :=
-  ∀ n, (P14754174571222657840.a n : ℤ) = A250813 (n + 1)
-
-end A250813
-
 /-! ## A250813.P723384630111838575
 
 `(∑[n+3]+3)^gcd(2, 2*n)`

@@ -4058,21 +4058,6 @@ end A291554.P5058985399794408262
 The programs for A291556, there is no canonical definition to state claims against.
 -/
 
-/-! ## A291556.P13893234477135766335
-
-`A286552(A141660(n+1)%A091100(n+1))-A355614(n)`
--/
-
-namespace A291556.P13893234477135766335
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A286552 (Int.tmod (A141660 (n + 1)) (A091100 (n + 1))).toNat - A355614 n
-
-end
-
-end A291556.P13893234477135766335
-
 /-! ## A291556.P3143600213827420303
 
 `A242379(A010894(3*n+1)+n)`
@@ -4117,21 +4102,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A291556.P16838220164579608538
-
-/-! ## A291556.P8344008634442580746
-
-`A178992(A116925(n)%A174426(3*n+4))`
--/
-
-namespace A291556.P8344008634442580746
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A178992 (Int.tmod (A116925 n) (A174426 (3 * n + 4))).toNat
-
-end
-
-end A291556.P8344008634442580746
 
 /-!
 # A291557: a(n) = 23*2^n - 1.
@@ -5586,21 +5556,6 @@ end A291564
 
 The programs for A291565, there is no canonical definition to state claims against.
 -/
-
-/-! ## A291565.P9668096569070129513
-
-`A020492(A347498(n+1)%A331874(n+1))`
--/
-
-namespace A291565.P9668096569070129513
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A020492 (Int.tmod (A347498 (n + 1)) (A331874 (n + 1))).toNat
-
-end
-
-end A291565.P9668096569070129513
 
 /-! ## A291565.P13719446409576876866
 

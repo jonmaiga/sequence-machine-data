@@ -110,7 +110,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -12868,27 +12867,6 @@ def P10297561745757959283.Spec : Prop :=
   ∀ n, P10297561745757959283.a n = A065883 (n + 1)
 
 end A065883
-
-/-!
-# A065884: a(n) = A065824(A047845(n+1)).
-
-The programs for A065884, there is no canonical definition to state claims against.
--/
-
-/-! ## A065884.P7923682426531910988
-
-`A065824(A047845(n+2)%A121091(n+2))`
--/
-
-namespace A065884.P7923682426531910988
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A065824 (Int.tmod (A047845 (n + 2)) (A121091 (n + 2))).toNat
-
-end
-
-end A065884.P7923682426531910988
 
 /-!
 # A065885: a(n)-1, a(n) and a(n)+1 form three consecutive integers that can be factored into Fibonacci numbers.

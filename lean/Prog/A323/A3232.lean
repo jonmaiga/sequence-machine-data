@@ -32,6 +32,7 @@ import Seq.B000.C037
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
+import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C048
@@ -6303,27 +6304,6 @@ end
 end A323236.P5339037063654582575
 
 /-!
-# A323237: Lexicographically earliest sequence such that for all i, j, a(i) = a(j) => f(i) = f(j), where f(n) = A291756(n) for all n, except f(1) = -1 and for odd numbers n > 1, f(n) = 0.
-
-The programs for A323237, there is no canonical definition to state claims against.
--/
-
-/-! ## A323237.P17223051774660820977
-
-`A323368((n+1-floor(lcm(n+1, n-1)/(n+2)))%A114315(n+1))`
--/
-
-namespace A323237.P17223051774660820977
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A323368 (Int.tmod ((n + 1 : ℤ) - ⌊(Int.lcm (n + 1 : ℤ) ((n : ℤ) - 1) : ℚ) / (n + 2 : ℚ)⌋) (A114315 (n + 1))).toNat
-
-end
-
-end A323237.P17223051774660820977
-
-/-!
 # A323238: Lexicographically earliest sequence such that for all i, j, a(i) = a(j) => f(i) = f(j), where f(n) = A291750(n) for all n, except for odd numbers n > 1, f(n) = 0.
 
 The programs for A323238, there is no canonical definition to state claims against.
@@ -8512,29 +8492,6 @@ theorem P7477462434266285332.correct : P7477462434266285332.Spec := by
 
 end A323260
 
-/-! ## A323260.P12372991811815195519
-
-`A323261(n)+A323261(n%(n+1))`
--/
-
-namespace A323260.P12372991811815195519
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A323261 n + A323261 (n % (n + 1))
-
-end
-
-end A323260.P12372991811815195519
-
-namespace A323260
-
-/-- `A323261(n)+A323261(n%(n+1))` -/
-def P12372991811815195519.Spec : Prop :=
-  ∀ n, P12372991811815195519.a n = A323260 n
-
-end A323260
-
 /-! ## A323260.P507327380459118017
 
 `A323261(A023443(n+1))+A323261(n)`
@@ -9343,52 +9300,6 @@ def P3151801286481428848.Spec : Prop :=
 /-- Found by the tactic `offset_window_closers_references`. -/
 theorem P3151801286481428848.correct : P3151801286481428848.Spec := by
   sequence_tactic Tactics.offset_window_closers_references [A323265] [A323265.P3151801286481428848.a, A323265.P13893778921393904343.a] [A000027, A000027.P10331202704469894836.a, A323266, A323266.P15959783757333752463.a]
-
-end A323265
-
-/-! ## A323265.P5248214048886814487
-
-`A323266(n+1)+A323266(n+1)%A323269(n+1)`
--/
-
-namespace A323265.P5248214048886814487
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A323266 (n + 1) + Int.tmod (A323266 (n + 1)) (A323269 (n + 1))
-
-end
-
-end A323265.P5248214048886814487
-
-namespace A323265
-
-/-- `A323266(n+1)+A323266(n+1)%A323269(n+1)` -/
-def P5248214048886814487.Spec : Prop :=
-  ∀ n, P5248214048886814487.a n = A323265 (n + 1)
-
-end A323265
-
-/-! ## A323265.P18226362906439653490
-
-`A323266(n+1)+A323266(n+1)%A000732(n)`
--/
-
-namespace A323265.P18226362906439653490
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A323266 (n + 1) + Int.tmod (A323266 (n + 1)) (A000732 n)
-
-end
-
-end A323265.P18226362906439653490
-
-namespace A323265
-
-/-- `A323266(n+1)+A323266(n+1)%A000732(n)` -/
-def P18226362906439653490.Spec : Prop :=
-  ∀ n, P18226362906439653490.a n = A323265 (n + 1)
 
 end A323265
 
@@ -10867,29 +10778,6 @@ namespace A323280
 /-- `A355495(n)+a(A028310(n)-1)` -/
 def P2711936538848913965.Spec : Prop :=
   ∀ n, P2711936538848913965.a n = A323280 n
-
-end A323280
-
-/-! ## A323280.P17667182681398638482
-
-`A355495(n%A000040(n))+a(n-1)` with `a(0)=1`
--/
-
-namespace A323280.P17667182681398638482
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A355495 (Int.tmod (n : ℤ) (A000040 n)).toNat + a (n - 1)
-
-end
-
-end A323280.P17667182681398638482
-
-namespace A323280
-
-/-- `A355495(n%A000040(n))+a(n-1)` -/
-def P17667182681398638482.Spec : Prop :=
-  ∀ n, P17667182681398638482.a n = A323280 n
 
 end A323280
 

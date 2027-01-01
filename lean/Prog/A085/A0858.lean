@@ -10599,21 +10599,6 @@ end
 
 end A085897.P14939884523877292786
 
-/-! ## A085897.P16415120999970247170
-
-`A085896(n-1)--a(n-1)%A000351(n)` with `a(0)=1`
--/
-
-namespace A085897.P16415120999970247170
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A085896 (n - 1) - Int.tmod (-a (n - 1)) (A000351 n)
-
-end
-
-end A085897.P16415120999970247170
-
 /-!
 # A085898: Group the natural numbers such that the product of the n-th group is divisible by 2^n. (1), (2), (3,4), (5,6,7,8), (9,10,11,12,13,14), (15,16,17,18), ... Sequence contains highest power of 2 that divides the product of the terms of the n-th group. a(n) = k, where A085895(n)/(2^k) is the smallest possible integer. By definition a(n) > or = n.
 

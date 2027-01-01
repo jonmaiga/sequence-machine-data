@@ -7590,21 +7590,6 @@ end
 
 end A341776.P5961842115449935566
 
-/-! ## A341776.P16590394460553024275
-
-`A000720(A394244(n)%A183196(n+1)+1)`
--/
-
-namespace A341776.P16590394460553024275
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000720 (Int.tmod (A394244 n) (A183196 (n + 1)) + 1).toNat
-
-end
-
-end A341776.P16590394460553024275
-
 /-!
 # A341777: Number of partitions of n into 6 nonzero tetrahedral numbers.
 
@@ -8746,21 +8731,6 @@ end A341790.P9871870653776772957
 
 The programs for A341791, there is no canonical definition to state claims against.
 -/
-
-/-! ## A341791.P14817695462395586804
-
-`A151687(A341793(n)%A050891(n+1))`
--/
-
-namespace A341791.P14817695462395586804
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A151687 (Int.tmod (A341793 (n + 10)) (A050891 (n + 1))).toNat
-
-end
-
-end A341791.P14817695462395586804
 
 /-! ## A341791.P13011318584092473715
 

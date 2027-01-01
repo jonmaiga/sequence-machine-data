@@ -46,13 +46,13 @@ import Seq.B000.C049
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
-import Seq.B001.C004
+import Seq.B001.C003
 import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C008
 import Seq.B001.C010
 import Seq.B001.C012
-import Seq.B001.C015
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C002
 import Seq.B002.C004
@@ -83,7 +83,7 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
-import Seq.Opaque.C014
+import Seq.Opaque.C013
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -3733,12 +3733,12 @@ end
 
 end A016210.P3665899767123877826
 
-/-! ## A016210.P17317411521104889937
+/-! ## A016210.P11669866712687310815
 
-`1-∑[char[A293659(∑[T(n-1,k)+2])]]%3` with `a(0)=4, a(1)=-2, a(2)=1`
+`1-∑[char[A293659(∑[T(n-1,k)+2])]]` with `a(0)=4, a(1)=-2, a(2)=1`
 -/
 
-namespace A016210.P17317411521104889937
+namespace A016210.P11669866712687310815
 noncomputable section
 
 def f3 : ℕ → ℤ := SequenceMachineLib.rec [4, -2, 1] fun n f3 =>
@@ -3752,11 +3752,11 @@ def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   if ∃ j, f2 j = (n : ℤ) then 1 else 0
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  1 - (((∑ j ∈ Finset.range (n + 1), f1 j) % 3 : ℕ) : ℤ)
+  1 - ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ)
 
 end
 
-end A016210.P17317411521104889937
+end A016210.P11669866712687310815
 
 /-! ## A016210.P305678967764383081
 
@@ -5786,21 +5786,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A016221.P6881634663435302592
-
-/-! ## A016221.P14030059041205404047
-
-`A015717(A265351(n)%A295990(3*(n+1)))`
--/
-
-namespace A016221.P14030059041205404047
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A015717 (Int.tmod (A265351 n) (A295990 (3 * (n + 1)))).toNat
-
-end
-
-end A016221.P14030059041205404047
 
 /-!
 # A016222: Expansion of 1/((1-x)(1-4x)(1-6x)).
@@ -12812,36 +12797,6 @@ end
 
 end A016253.P11864298581419957244
 
-/-! ## A016253.P5386807927373886098
-
-`A016331(n)%A182744(n+1)`
--/
-
-namespace A016253.P5386807927373886098
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A016331 n) (A182744 (n + 1))
-
-end
-
-end A016253.P5386807927373886098
-
-/-! ## A016253.P11233037759011072628
-
-`A016331(n)%A037300(n)`
--/
-
-namespace A016253.P11233037759011072628
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A016331 n) (A037300 n)
-
-end
-
-end A016253.P11233037759011072628
-
 /-! ## A016253.P254994072279066725
 
 `A016340(A256577(n))`
@@ -16245,12 +16200,12 @@ end
 
 end A016266.P14305325365717885185
 
-/-! ## A016266.P4136518848569588510
+/-! ## A016266.P612558246307422364
 
-`1-∑[char[A129227(3*A268232(n+1))]]%3`
+`1-∑[char[A129227(3*A268232(n+1))]]`
 -/
 
-namespace A016266.P4136518848569588510
+namespace A016266.P612558246307422364
 noncomputable section
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
@@ -16261,11 +16216,11 @@ def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   if ∃ j, f2 j = (n : ℤ) then 1 else 0
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  1 - (((∑ j ∈ Finset.range (n + 1), f1 j) % 3 : ℕ) : ℤ)
+  1 - ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ)
 
 end
 
-end A016266.P4136518848569588510
+end A016266.P612558246307422364
 
 /-! ## A016266.P6748713207565448112
 

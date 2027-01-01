@@ -117,7 +117,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.bitwise_constants
 import Tactics.Generated.bitwise_constants_references
@@ -16128,29 +16127,6 @@ namespace A080883
 /-- `∑[char[n²]]²-n` -/
 def P13977308134595163170.Spec : Prop :=
   ∀ n, P13977308134595163170.a n = A080883 n
-
-end A080883
-
-/-! ## A080883.P5844912724603303573
-
-`(ceil(sqrt(n+1))²-n)%(n+4)`
--/
-
-namespace A080883.P5844912724603303573
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (⌈Real.sqrt (n + 1 : ℝ)⌉ ^ 2 - (n : ℤ)) (n + 4 : ℤ)
-
-end
-
-end A080883.P5844912724603303573
-
-namespace A080883
-
-/-- `(ceil(sqrt(n+1))²-n)%(n+4)` -/
-def P5844912724603303573.Spec : Prop :=
-  ∀ n, P5844912724603303573.a n = A080883 n
 
 end A080883
 

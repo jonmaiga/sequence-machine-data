@@ -107,6 +107,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers_references
@@ -520,21 +521,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A314704.P12489755171672653394
-
-/-! ## A314704.P16065442248774848582
-
-`A314881(n)%A242811(n+1)-A004525(A057354(n))`
--/
-
-namespace A314704.P16065442248774848582
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A314881 n) (A242811 (n + 1)) - A004525 (A057354 n).toNat
-
-end
-
-end A314704.P16065442248774848582
 
 /-!
 # A314705: Coordination sequence Gal.5.197.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.

@@ -88,7 +88,6 @@ import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
@@ -370,21 +369,6 @@ end A221105.P6905426796614219713
 
 The programs for A221106, there is no canonical definition to state claims against.
 -/
-
-/-! ## A221106.P5797126626020438432
-
-`A221103(A007318(n)%A090253(n+1))`
--/
-
-namespace A221106.P5797126626020438432
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A221103 (Int.tmod (A007318 n) (A090253 (n + 1))).toNat
-
-end
-
-end A221106.P5797126626020438432
 
 /-! ## A221106.P7552677346833030919
 
@@ -2096,36 +2080,6 @@ end
 
 end A221139.P13092123245820446915
 
-/-! ## A221139.P3894404716041947155
-
-`A154255(A180985(n+1))%A133253(n+3)`
--/
-
-namespace A221139.P3894404716041947155
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A154255 (A180985 (n + 1)).toNat) (A133253 (n + 3))
-
-end
-
-end A221139.P3894404716041947155
-
-/-! ## A221139.P7713074656081860653
-
-`A188112(A220553(n+1))%A133253(n+3)`
--/
-
-namespace A221139.P7713074656081860653
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A188112 (A220553 (n + 1)).toNat) (A133253 (n + 3))
-
-end
-
-end A221139.P7713074656081860653
-
 /-!
 # A221140: Second-order spt function.
 
@@ -3731,32 +3685,6 @@ namespace A221151
 /-- `and(1, Δ[floor((n+1)/(ϕ+3))])` -/
 def P5793427275560994497.Spec : Prop :=
   ∀ n, P5793427275560994497.a n = A221151 n
-
-end A221151
-
-/-! ## A221151.P16466633197399097315
-
-`Δ[floor((n+1)/(ϕ+3))]%13`
--/
-
-namespace A221151.P16466633197399097315
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n + 1 : ℝ) / (Real.goldenRatio + 3)⌋
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f1 (n + 1) - f1 n) 13
-
-end
-
-end A221151.P16466633197399097315
-
-namespace A221151
-
-/-- `Δ[floor((n+1)/(ϕ+3))]%13` -/
-def P16466633197399097315.Spec : Prop :=
-  ∀ n, P16466633197399097315.a n = A221151 n
 
 end A221151
 

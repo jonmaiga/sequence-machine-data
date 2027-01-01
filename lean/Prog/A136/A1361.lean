@@ -93,7 +93,6 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
-import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -226,21 +225,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A136100.P3421672857766139926
-
-/-! ## A136100.P1203632195399638226
-
-`A117506(n)^(2%A000040(n+1))`
--/
-
-namespace A136100.P1203632195399638226
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A117506 n : ℚ) ^ (Int.tmod 2 (A000040 (n + 1)) : ℤ)
-
-end
-
-end A136100.P1203632195399638226
 
 /-! ## A136100.P3177576638452816208
 
@@ -8883,29 +8867,6 @@ namespace A136177
 /-- `∑{e}[n+1, A320656(A000005(gcd(#, n+1)))]` -/
 def P3928367490240489890.Spec : Prop :=
   ∀ n, P3928367490240489890.a n = A136177 (n + 1)
-
-end A136177
-
-/-! ## A136177.P8939853473380050944
-
-`A162642(A279690(n+1)%A225387(n+1))`
--/
-
-namespace A136177.P8939853473380050944
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A162642 (Int.tmod (A279690 (n + 1)) (A225387 (n + 1))).toNat
-
-end
-
-end A136177.P8939853473380050944
-
-namespace A136177
-
-/-- `A162642(A279690(n+1)%A225387(n+1))` -/
-def P8939853473380050944.Spec : Prop :=
-  ∀ n, P8939853473380050944.a n = A136177 (n + 1)
 
 end A136177
 

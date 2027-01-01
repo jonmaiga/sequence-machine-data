@@ -61,7 +61,6 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
-import Seq.Opaque.C014
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
@@ -1254,29 +1253,6 @@ theorem P1190184811517337393.correct : P1190184811517337393.Spec := by
 
 end A039411
 
-/-! ## A039411.P6329118297668833793
-
-`A007093(A039320(n+1)%A111943(n+1))`
--/
-
-namespace A039411.P6329118297668833793
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007093 (Int.tmod (A039320 (n + 1)) (A111943 (n + 1))).toNat
-
-end
-
-end A039411.P6329118297668833793
-
-namespace A039411
-
-/-- `A007093(A039320(n+1)%A111943(n+1))` -/
-def P6329118297668833793.Spec : Prop :=
-  ∀ n, P6329118297668833793.a n = A039411 (n + 1)
-
-end A039411
-
 /-!
 # A039412: Numbers whose base-10 representation has the same nonzero number of 2's and 5's.
 
@@ -1977,29 +1953,6 @@ def P6056489416432662154.Spec : Prop :=
 
 end A039420
 
-/-! ## A039420.P8143129522514347983
-
-`A007095(A039381(n+1)%A048255(n+1))`
--/
-
-namespace A039420.P8143129522514347983
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007095 (Int.tmod (A039381 (n + 1)) (A048255 (n + 1))).toNat
-
-end
-
-end A039420.P8143129522514347983
-
-namespace A039420
-
-/-- `A007095(A039381(n+1)%A048255(n+1))` -/
-def P8143129522514347983.Spec : Prop :=
-  ∀ n, P8143129522514347983.a n = A039420 (n + 1)
-
-end A039420
-
 /-!
 # A039421: Numbers whose base-10 representation has the same nonzero number of 3's and 8's.
 
@@ -2388,29 +2341,6 @@ namespace A039425
 /-- `∩[A011537(n+1), A039143(n+1)]` -/
 def P427446625716177377.Spec : Prop :=
   ∀ n, (P427446625716177377.a n : ℤ) = A039425 (n + 1)
-
-end A039425
-
-/-! ## A039425.P14919968524628888987
-
-`A007095(A039385(n+1)%A291420(n+1))`
--/
-
-namespace A039425.P14919968524628888987
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007095 (Int.tmod (A039385 (n + 1)) (A291420 (n + 1))).toNat
-
-end
-
-end A039425.P14919968524628888987
-
-namespace A039425
-
-/-- `A007095(A039385(n+1)%A291420(n+1))` -/
-def P14919968524628888987.Spec : Prop :=
-  ∀ n, P14919968524628888987.a n = A039425 (n + 1)
 
 end A039425
 
@@ -3114,29 +3044,6 @@ def P5412204643194983974.Spec : Prop :=
 
 end A039432
 
-/-! ## A039432.P18292224380146360056
-
-`A007094(A039356(n+1)%A244545(n+1))`
--/
-
-namespace A039432.P18292224380146360056
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007094 (Int.tmod (A039356 (n + 1)) (A244545 (n + 1))).toNat
-
-end
-
-end A039432.P18292224380146360056
-
-namespace A039432
-
-/-- `A007094(A039356(n+1)%A244545(n+1))` -/
-def P18292224380146360056.Spec : Prop :=
-  ∀ n, P18292224380146360056.a n = A039432 (n + 1)
-
-end A039432
-
 /-! ## A039432.P1893579542826170761
 
 `A043255(A062399(n+1))`
@@ -3237,29 +3144,6 @@ namespace A039433
 /-- `∩[A011538(n+1), A039151(n+1)]` -/
 def P5042673788281153584.Spec : Prop :=
   ∀ n, (P5042673788281153584.a n : ℤ) = A039433 (n + 1)
-
-end A039433
-
-/-! ## A039433.P4532914589774288842
-
-`A007095(A039391(n+1)%A087833(n))`
--/
-
-namespace A039433.P4532914589774288842
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007095 (Int.tmod (A039391 (n + 1)) (A087833 n)).toNat
-
-end
-
-end A039433.P4532914589774288842
-
-namespace A039433
-
-/-- `A007095(A039391(n+1)%A087833(n))` -/
-def P4532914589774288842.Spec : Prop :=
-  ∀ n, P4532914589774288842.a n = A039433 (n + 1)
 
 end A039433
 
@@ -4146,27 +4030,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A039449.P4588399068172877494
-
-/-!
-# A039450: Numbers whose base-11 representation has the same nonzero number of 1's and 4's.
-
-The programs for A039450, there is no canonical definition to state claims against.
--/
-
-/-! ## A039450.P3933365835761232104
-
-`A007095(A039404(n+1)%A128344(2*n+5))`
--/
-
-namespace A039450.P3933365835761232104
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007095 (Int.tmod (A039404 (n + 1)) (A128344 (2 * n + 5))).toNat
-
-end
-
-end A039450.P3933365835761232104
 
 /-!
 # A039451: Numbers whose base-11 representation has the same nonzero number of 1's and 5's.

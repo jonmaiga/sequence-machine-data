@@ -95,7 +95,6 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -5193,21 +5192,6 @@ end A383757.P13582602778121038946
 The programs for A383761, there is no canonical definition to state claims against.
 -/
 
-/-! ## A383761.P8907572139830733605
-
-`A338782(A361255(n+1)%A194405(3*(n+1)))`
--/
-
-namespace A383761.P8907572139830733605
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A338782 (Int.tmod (A361255 (n + 1)) (A194405 (3 * (n + 1)))).toNat
-
-end
-
-end A383761.P8907572139830733605
-
 /-! ## A383761.P2194367560407088633
 
 `filter[A322791(1+n), A370598(#)]`
@@ -7888,21 +7872,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A383788.P16775026106990998281
-
-/-! ## A383788.P13104713880577511908
-
-`A106747(A118757(2*n+3)%A114315(n+2))`
--/
-
-namespace A383788.P13104713880577511908
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A106747 (Int.tmod (A118757 (2 * n + 3)) (A114315 (n + 2))).toNat
-
-end
-
-end A383788.P13104713880577511908
 
 /-!
 # A383789: a(1) = 1; for n > 1, a(n) is the smallest positive integer not already in the sequence such that it shares at least one digit with a(n-1), and it has a different number of digits from a(n-1).

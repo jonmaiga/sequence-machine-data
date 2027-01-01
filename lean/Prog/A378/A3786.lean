@@ -3,7 +3,6 @@ import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
-import Seq.B000.C003
 import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
@@ -102,7 +101,6 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -447,21 +445,6 @@ end
 
 end A378605.P16775127173893799578
 
-/-! ## A378605.P6528950568591897967
-
-`A374479(n+1)%A016969(A027187(n))`
--/
-
-namespace A378605.P6528950568591897967
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A374479 (n + 1)) (A016969 (A027187 n).toNat)
-
-end
-
-end A378605.P6528950568591897967
-
 /-! ## A378605.P2021846161408468348
 
 `A374479(n+1)+A186685(A374505(3*(n+1)))`
@@ -491,21 +474,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A378605.P1817638466415740596
-
-/-! ## A378605.P15593646480085383850
-
-`A374479(n+1)%A002764(n)`
--/
-
-namespace A378605.P15593646480085383850
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A374479 (n + 1)) (A002764 n)
-
-end
-
-end A378605.P15593646480085383850
 
 /-!
 # A378606: Dirichlet convolution of A046692 and A003961, where A046692 is the Dirichlet inverse of sigma, and A003961 is fully multiplicative with a(prime(i)) = prime(i+1).
@@ -5731,21 +5699,6 @@ end
 
 end A378660.P8580780134325112612
 
-/-! ## A378660.P17027912115187148497
-
-`A080224(n+1)%A270929(n+1)+1`
--/
-
-namespace A378660.P17027912115187148497
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A080224 (n + 1)) (A270929 (n + 1)) + 1
-
-end
-
-end A378660.P17027912115187148497
-
 /-! ## A378660.P11743594308159888829
 
 `A260736(A356655(n+1))`
@@ -8441,27 +8394,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A378696.P4332470421425777745
-
-/-!
-# A378697: Table T(n,k), 0 < n and 0 <= k < n, where the n-th row contains the smallest n-digit primes that remain prime even if any k of their digits are deleted, or -1 if no such prime exists.
-
-The programs for A378697, there is no canonical definition to state claims against.
--/
-
-/-! ## A378697.P16868088514519160722
-
-`A090707(A211703(n+1)%A211677(n+4))`
--/
-
-namespace A378697.P16868088514519160722
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A090707 (Int.tmod (A211703 (n + 1)) (A211677 (n + 4))).toNat
-
-end
-
-end A378697.P16868088514519160722
 
 /-!
 # A378698: Number of compositions of n into parts whose sizes are Fibonacci or Lucas numbers.

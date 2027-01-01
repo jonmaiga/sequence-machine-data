@@ -3127,27 +3127,6 @@ end
 end A398347.P15472517916665711831
 
 /-!
-# A398350: Primes p that start a run of three consecutive primes in arithmetic progression (CPAP-3) such that the two primes immediately preceding p, or the two primes immediately following the run, form a twin prime pair.
-
-The programs for A398350, there is no canonical definition to state claims against.
--/
-
-/-! ## A398350.P17169973869122780094
-
-`A122535(A049054(n+1)%A027891(2*(n+2)))`
--/
-
-namespace A398350.P17169973869122780094
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A122535 (Int.tmod (A049054 (n + 1)) (A027891 (2 * (n + 2)))).toNat
-
-end
-
-end A398350.P17169973869122780094
-
-/-!
 # A398351: Number of connected 4-valent half-arc-transitive graphs with n vertices.
 
 The programs for A398351, there is no canonical definition to state claims against.
@@ -3475,29 +3454,6 @@ theorem P10988356879286163353.correct : P10988356879286163353.Spec := by
 
 end A398365
 
-/-! ## A398365.P12762627009876622687
-
-`A004652(A291149(2*(n+1))%A268448(2*n+3))`
--/
-
-namespace A398365.P12762627009876622687
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A004652 (Int.tmod (A291149 (2 * (n + 1))) (A268448 (2 * n + 3))).toNat
-
-end
-
-end A398365.P12762627009876622687
-
-namespace A398365
-
-/-- `A004652(A291149(2*(n+1))%A268448(2*n+3))` -/
-def P12762627009876622687.Spec : Prop :=
-  ∀ n, P12762627009876622687.a n = A398365 n
-
-end A398365
-
 /-! ## A398365.P12321625668465204209
 
 `∑[∑{e}[6*a(n-1), #]]` with `a(0)=2, a(1)=0, a(2)=0, a(3)=0, a(4)=-1, a(5)=1, a(6)=0, a(7)=1`
@@ -3608,21 +3564,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A398366.P4366569464772597818
-
-/-! ## A398366.P1863644660860158687
-
-`dr(A381573(n)%A337856(n+3))`
--/
-
-namespace A398366.P1863644660860158687
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.digitalRoot (Int.tmod (A381573 n) (A337856 (n + 3)))
-
-end
-
-end A398366.P1863644660860158687
 
 /-!
 # A398367: Values written by the walker in the trampled carousel process.

@@ -34,7 +34,6 @@ import Seq.B000.C034
 import Seq.B000.C036
 import Seq.B000.C038
 import Seq.B000.C039
-import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
@@ -5175,27 +5174,6 @@ end
 end A274157.P17406867657401002786
 
 /-!
-# A274158: Number of integers in n-th generation of tree T(2^(-1/3)) defined in Comments.
-
-The programs for A274158, there is no canonical definition to state claims against.
--/
-
-/-! ## A274158.P12118839203592157423
-
-`round(sqrt(A373509(n)%A024767(n+3)))`
--/
-
-namespace A274158.P12118839203592157423
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway (Real.sqrt (Int.tmod (A373509 n) (A024767 (n + 3)) : ℝ))
-
-end
-
-end A274158.P12118839203592157423
-
-/-!
 # A274159: Number of integers in n-th generation of tree T(3^(-1/3)) defined in Comments.
 
 The programs for A274159, there is no canonical definition to state claims against.
@@ -7514,21 +7492,6 @@ end
 
 end A274188.P8395069075182186056
 
-/-! ## A274188.P2860746343755987666
-
-`A382912(A267807(2*n+3)%A326389(3*n+1))`
--/
-
-namespace A274188.P2860746343755987666
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A382912 (Int.tmod (A267807 (2 * n + 3)) (A326389 (3 * n + 1))).toNat
-
-end
-
-end A274188.P2860746343755987666
-
 /-!
 # A274190: Triangular array read by rows: g(n,k) = 1 for n >= 0; g(n,k) = 0 if k > n; g(n,k) = g(n-1,k-1) + g(n-1,2k) for n > 0, k > 1.
 
@@ -7773,52 +7736,6 @@ def P9075239116021925207.Spec : Prop :=
 
 end A274193
 
-/-! ## A274193.P6644918186902094266
-
-`A003056(A152157(n)%A095101(n+1))`
--/
-
-namespace A274193.P6644918186902094266
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003056 (Int.tmod (A152157 n) (A095101 (n + 1))).toNat
-
-end
-
-end A274193.P6644918186902094266
-
-namespace A274193
-
-/-- `A003056(A152157(n)%A095101(n+1))` -/
-def P6644918186902094266.Spec : Prop :=
-  ∀ n, P6644918186902094266.a n = A274193 n
-
-end A274193
-
-/-! ## A274193.P15626448295372406386
-
-`row(A152157(n)%A015898(2*n+3))`
--/
-
-namespace A274193.P15626448295372406386
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.triRow (Int.tmod (A152157 n) (A015898 (2 * n + 3))).toNat
-
-end
-
-end A274193.P15626448295372406386
-
-namespace A274193
-
-/-- `row(A152157(n)%A015898(2*n+3))` -/
-def P15626448295372406386.Spec : Prop :=
-  ∀ n, (P15626448295372406386.a n : ℤ) = A274193 n
-
-end A274193
-
 /-! ## A274193.P17388082985339508122
 
 `A086858(A370771(n))`
@@ -7866,21 +7783,6 @@ end
 
 end A274194.P10835734076613047380
 
-/-! ## A274194.P4487017660707046944
-
-`A274143(n%n²)+a(n-1)` with `a(0)=1`
--/
-
-namespace A274194.P4487017660707046944
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A274143 (n % n ^ 2) + a (n - 1)
-
-end
-
-end A274194.P4487017660707046944
-
 /-! ## A274194.P2993160198559448985
 
 `A274143(n)+a(A023443(n))` with `a(0)=1`
@@ -7895,21 +7797,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A274194.P2993160198559448985
-
-/-! ## A274194.P13317734008413464058
-
-`A274143(n)+a(n-1)%A000069(a(n-1)+1)` with `a(0)=1`
--/
-
-namespace A274194.P13317734008413464058
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A274143 n + Int.tmod (a (n - 1)) (A000069 (a (n - 1) + 1).toNat)
-
-end
-
-end A274194.P13317734008413464058
 
 /-! ## A274194.P14761812361947270737
 
@@ -8068,60 +7955,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A274197.P4465275781212190754
-
-/-! ## A274197.P12212205154455843583
-
-`∑[A103373(A103355(2*n+3)%A103405(n+2))]`
--/
-
-namespace A274197.P12212205154455843583
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A103373 (Int.tmod (A103355 (2 * n + 3)) (A103405 (n + 2))).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A274197.P12212205154455843583
-
-/-! ## A274197.P15566823923209618440
-
-`∑[A103373(A103355(2*n+3))%A302497(3*n+2)]`
--/
-
-namespace A274197.P15566823923209618440
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A103373 (A103355 (2 * n + 3)).toNat) (A302497 (3 * n + 2))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A274197.P15566823923209618440
-
-/-! ## A274197.P6660719609013617839
-
-`∑[A274143(A103354(n+1)%A217135(2*n+1))]`
--/
-
-namespace A274197.P6660719609013617839
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A274143 (Int.tmod (A103354 (n + 1)) (A217135 (2 * n + 1))).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A274197.P6660719609013617839
 
 /-!
 # A274199: Limiting reverse row of the array A274190.

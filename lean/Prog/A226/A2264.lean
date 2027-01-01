@@ -2418,21 +2418,6 @@ end A226443.P11489006827963130162
 The programs for A226444, there is no canonical definition to state claims against.
 -/
 
-/-! ## A226444.P1009277830989049150
-
-`A004438(A219924(n)%A020534(n))`
--/
-
-namespace A226444.P1009277830989049150
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A004438 (Int.tmod (A219924 n) (A020534 n)).toNat
-
-end
-
-end A226444.P1009277830989049150
-
 /-! ## A226444.P17789756330852417790
 
 `A219924(n)+A025466(A219924(2*(n+2)))`
@@ -4377,21 +4362,6 @@ end
 
 end A226453.P3152469020856756912
 
-/-! ## A226453.P6463236192952998361
-
-`6*A083875(n+1)%A160508(n+1)`
--/
-
-namespace A226453.P6463236192952998361
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  6 * Int.tmod (A083875 (n + 1)) (A160508 (n + 1))
-
-end
-
-end A226453.P6463236192952998361
-
 /-! ## A226453.P9346913646826875245
 
 `filter[A166016(2*(n+1)), A079979(#)]`
@@ -5982,28 +5952,6 @@ end A226474.P17366106236848346130
 The programs for A226476, there is no canonical definition to state claims against.
 -/
 
-/-! ## A226476.P6031604481216144694
-
-`∪[A064510(n+1), A306373(n+1)]%A306373(n+1)`
--/
-
-namespace A226476.P6031604481216144694
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A064510 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A306373 (n + 1)
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n : ℤ) (A306373 (n + 1))
-
-end
-
-end A226476.P6031604481216144694
-
 /-! ## A226476.P6036645253130706059
 
 `A028310(∪[A064510(n+1), A306373(n+1)])`
@@ -6430,21 +6378,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A226480.P4798066731149798279
-
-/-! ## A226480.P4634051217805078611
-
-`A126028(A318991(n+1)%A182976(n+1))`
--/
-
-namespace A226480.P4634051217805078611
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A126028 (Int.tmod (A318991 (n + 1)) (A182976 (n + 1))).toNat
-
-end
-
-end A226480.P4634051217805078611
 
 /-! ## A226480.P6411099284301609108
 

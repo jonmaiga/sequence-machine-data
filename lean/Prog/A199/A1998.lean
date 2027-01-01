@@ -71,9 +71,9 @@ import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C014
 import Seq.Opaque.C016
-import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
+import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
@@ -1337,21 +1337,6 @@ end A199807.P9902717433693208323
 
 The programs for A199812, there is no canonical definition to state claims against.
 -/
-
-/-! ## A199812.P10476331767297726921
-
-`A087803(n+1)-n%23`
--/
-
-namespace A199812.P10476331767297726921
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A087803 (n + 1) - ((n % 23 : ℕ) : ℤ)
-
-end
-
-end A199812.P10476331767297726921
 
 /-! ## A199812.P16552503471249828960
 

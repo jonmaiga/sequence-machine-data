@@ -56,7 +56,6 @@ import Seq.B001.C010
 import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B001.C014
-import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -3847,21 +3846,6 @@ end A374033.P9514509648678010349
 The programs for A374034, there is no canonical definition to state claims against.
 -/
 
-/-! ## A374034.P13912403918160988221
-
-`A000720(A374032(n+1)%A266358(n+1))`
--/
-
-namespace A374034.P13912403918160988221
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000720 (Int.tmod (A374032 (n + 1)) (A266358 (n + 1))).toNat
-
-end
-
-end A374034.P13912403918160988221
-
 /-! ## A374034.P10358268655073916533
 
 `A037833(A374032(n+1)^6+1)`
@@ -7401,24 +7385,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A374049.P7511310048222774411
-
-/-! ## A374049.P466617097072687397
-
-`record[(n*A374048(n))%A129508(n+5)]`
--/
-
-namespace A374049.P466617097072687397
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ((n : ℤ) * A374048 n) (A129508 (n + 5))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A374049.P466617097072687397
 
 /-! ## A374049.P14740898848954930471
 

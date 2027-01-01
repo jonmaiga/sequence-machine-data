@@ -1198,24 +1198,6 @@ end A028715.P1571226277187504521
 The programs for A028716, there is no canonical definition to state claims against.
 -/
 
-/-! ## A028716.P1862898882090090327
-
-`A028592(A088440(n))%record[A198277(n)]`
--/
-
-namespace A028716.P1862898882090090327
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A198277 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A028592 (A088440 n).toNat) (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n))
-
-end
-
-end A028716.P1862898882090090327
-
 /-! ## A028716.P491461376933379032
 
 `A178333(A045947(n))+A028592(A088440(n))`
@@ -2255,25 +2237,6 @@ end A028741.P13715143509334759764
 
 The programs for A028742, there is no canonical definition to state claims against.
 -/
-
-/-! ## A028742.P16832515442323167382
-
-`comp[n-(n²+n)%29]%47`
--/
-
-namespace A028742.P16832515442323167382
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n : ℤ) - (((n ^ 2 + n) % 29 : ℕ) : ℤ)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n % 47
-
-end
-
-end A028742.P16832515442323167382
 
 /-! ## A028742.P15577856145541631154
 
@@ -3439,25 +3402,6 @@ end A028753.P16755757399983825146
 The programs for A028754, there is no canonical definition to state claims against.
 -/
 
-/-! ## A028754.P13348300024115646759
-
-`comp[n-(n²+n)%41]%41`
--/
-
-namespace A028754.P13348300024115646759
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n : ℤ) - (((n ^ 2 + n) % 41 : ℕ) : ℤ)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n % 41
-
-end
-
-end A028754.P13348300024115646759
-
 /-! ## A028754.P14420108602678327163
 
 `A063988(n+94)`
@@ -3806,25 +3750,6 @@ end A028757.P1062243774490150376
 
 The programs for A028758, there is no canonical definition to state claims against.
 -/
-
-/-! ## A028758.P2868056013819976345
-
-`comp[(n²-n)%(-90)+n]%45`
--/
-
-namespace A028758.P2868056013819976345
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ((n ^ 2 : ℤ) - (n : ℤ)) (-90) + (n : ℤ)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n % 45
-
-end
-
-end A028758.P2868056013819976345
 
 /-! ## A028758.P14045765969089986958
 

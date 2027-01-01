@@ -1818,36 +1818,6 @@ end A256011.P1178882131704585139
 The programs for A256012, there is no canonical definition to state claims against.
 -/
 
-/-! ## A256012.P16192814347046928466
-
-`A100196(A114374(n)%A322121(2*n+5))`
--/
-
-namespace A256012.P16192814347046928466
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A100196 (Int.tmod (A114374 n) (A322121 (2 * n + 5))).toNat
-
-end
-
-end A256012.P16192814347046928466
-
-/-! ## A256012.P12991980472761818684
-
-`row(A114374(n)%A216519(n+1))`
--/
-
-namespace A256012.P12991980472761818684
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.triRow (Int.tmod (A114374 n) (A216519 (n + 1))).toNat
-
-end
-
-end A256012.P12991980472761818684
-
 /-! ## A256012.P15269516420994976926
 
 `A212663(A196204(n+1))`
@@ -3303,20 +3273,20 @@ end A256034.P8533183781298405924
 The programs for A256035, there is no canonical definition to state claims against.
 -/
 
-/-! ## A256035.P6481294890026542241
+/-! ## A256035.P12951583580086567830
 
-`A113293((1-2^n)*(1-n)+1)+round(cos(n%6))`
+`A113293((1-2^n)*(1-n)+1)+round(cos(n))`
 -/
 
-namespace A256035.P6481294890026542241
+namespace A256035.P12951583580086567830
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A113293 ((1 - (2 ^ n : ℤ)) * (1 - (n : ℤ)) + 1).toNat + SequenceMachineLib.roundAway (Real.cos ((n % 6 : ℕ) : ℝ))
+  A113293 ((1 - (2 ^ n : ℤ)) * (1 - (n : ℤ)) + 1).toNat + SequenceMachineLib.roundAway (Real.cos (n : ℝ))
 
 end
 
-end A256035.P6481294890026542241
+end A256035.P12951583580086567830
 
 /-!
 # A256036: Triangle read by rows: number of idempotents of rank k in Brauer monoid B_n.
@@ -3461,21 +3431,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A256036.P11619468807107081645
-
-/-! ## A256036.P15663165196084024314
-
-`sqrt(A066325(n)²%A000032(n))*A256037(n)`
--/
-
-namespace A256036.P15663165196084024314
-noncomputable section
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  Real.sqrt (Int.tmod (A066325 n ^ 2) (A000032 n) : ℝ) * (A256037 n : ℝ)
-
-end
-
-end A256036.P15663165196084024314
 
 /-!
 # A256037: Triangle read by rows: number of R-class idempotents of rank k in Brauer monoid B_n.
@@ -5638,21 +5593,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A256075.P16466618472108027585
-
-/-! ## A256075.P3338534522658886460
-
-`A007095(A256089(n+1))%A256080(A243103(n+1))`
--/
-
-namespace A256075.P3338534522658886460
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A007095 (A256089 (n + 1)).toNat) (A256080 (A243103 (n + 1)).toNat)
-
-end
-
-end A256075.P3338534522658886460
 
 /-! ## A256075.P15794869565041250175
 

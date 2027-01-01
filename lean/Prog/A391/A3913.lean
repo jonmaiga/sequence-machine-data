@@ -24,7 +24,7 @@ import Seq.B000.C023
 import Seq.B000.C028
 import Seq.B000.C032
 import Seq.B000.C033
-import Seq.B000.C038
+import Seq.B000.C039
 import Seq.B000.C044
 import Seq.B000.C048
 import Seq.B000.C050
@@ -8231,21 +8231,6 @@ end A391375.P7276582380477351075
 
 The programs for A391376, there is no canonical definition to state claims against.
 -/
-
-/-! ## A391376.P13365029084028855394
-
-`A383394(A336547(n+1)%A242512(3*n+2))`
--/
-
-namespace A391376.P13365029084028855394
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A383394 (Int.tmod (A336547 (n + 1)) (A242512 (3 * n + 2))).toNat
-
-end
-
-end A391376.P13365029084028855394
 
 /-! ## A391376.P1816536365435025654
 

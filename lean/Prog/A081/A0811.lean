@@ -2090,32 +2090,6 @@ def P10397642820310707575.Spec : Prop :=
 
 end A081117
 
-/-! ## A081117.P296410419915786164
-
-`Δ[floor(n*root(2, 3))]%3`
--/
-
-namespace A081117.P296410419915786164
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℝ) * (2 : ℝ) ^ (1 / (3 : ℝ))⌋
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f1 (n + 1) - f1 n) 3
-
-end
-
-end A081117.P296410419915786164
-
-namespace A081117
-
-/-- `Δ[floor(n*root(2, 3))]%3` -/
-def P296410419915786164.Spec : Prop :=
-  ∀ n, P296410419915786164.a n = A081117 n
-
-end A081117
-
 /-! ## A081117.P3981791954558650029
 
 `runs[floor((1+n)/root(2, 3))]`
@@ -4044,29 +4018,6 @@ def P13403602179965893666.Spec : Prop :=
 /-- Found by the tactic `unfold_references`. -/
 theorem P13403602179965893666.correct : P13403602179965893666.Spec := by
   sequence_tactic Tactics.unfold_references [A081124] [A081124.P13403602179965893666.f1, A081124.P13403602179965893666.a, A081124.P15542896831796467875.f1, A081124.P15542896831796467875.a] [A081123, A081123.P8894457904069050108.a] {features := ["choose"]}
-
-end A081124
-
-/-! ## A081124.P15292083587017165447
-
-`a(n-1)+A084261(n)%A162748(n)` with `a(0)=1`
--/
-
-namespace A081124.P15292083587017165447
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A084261 n) (A162748 n)
-
-end
-
-end A081124.P15292083587017165447
-
-namespace A081124
-
-/-- `a(n-1)+A084261(n)%A162748(n)` -/
-def P15292083587017165447.Spec : Prop :=
-  ∀ n, P15292083587017165447.a n = A081124 n
 
 end A081124
 
@@ -8276,32 +8227,6 @@ namespace A081147
 /-- `dr(Δ[floor(sqrt(5)*n)])` -/
 def P17480684464373300861.Spec : Prop :=
   ∀ n, (P17480684464373300861.a n : ℤ) = A081147 n
-
-end A081147
-
-/-! ## A081147.P8736710574205983111
-
-`Δ[floor(n*sqrt(5))]%4`
--/
-
-namespace A081147.P8736710574205983111
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℝ) * Real.sqrt (5 : ℝ)⌋
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f1 (n + 1) - f1 n) 4
-
-end
-
-end A081147.P8736710574205983111
-
-namespace A081147
-
-/-- `Δ[floor(n*sqrt(5))]%4` -/
-def P8736710574205983111.Spec : Prop :=
-  ∀ n, P8736710574205983111.a n = A081147 n
 
 end A081147
 

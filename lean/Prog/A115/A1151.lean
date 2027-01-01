@@ -94,7 +94,6 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
-import Seq.Opaque.C012
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -3384,21 +3383,6 @@ end
 
 end A115120.P232895784509891174
 
-/-! ## A115120.P17845438287694731552
-
-`A052307(A106232(n+1))%A077413(n)-A045628(n)`
--/
-
-namespace A115120.P17845438287694731552
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A052307 (A106232 (n + 1)).toNat) (A077413 n) - A045628 n
-
-end
-
-end A115120.P17845438287694731552
-
 /-!
 # A115121: Number of imprimitive (periodic) bracelets (or necklaces) with n red or blue beads such that the beads switch colors when bracelet is turned over.
 
@@ -5538,6 +5522,38 @@ theorem P10984329347776227416.correct : P10984329347776227416.Spec := by
 
 end A115133
 
+/-! ## A115133.P5013525160709865174
+
+`∑[∑[Δ[A115132(n)]]]`
+-/
+
+namespace A115133.P5013525160709865174
+noncomputable section
+
+def f3 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A115132 n
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f3 (n + 1) - f3 n
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f2 j
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A115133.P5013525160709865174
+
+namespace A115133
+
+/-- `∑[∑[Δ[A115132(n)]]]` -/
+def P5013525160709865174.Spec : Prop :=
+  ∀ n, P5013525160709865174.a n = A115133 n
+
+end A115133
+
 /-! ## A115133.P12003934222568948156
 
 `∑[∑[A064059(1+n)]]`
@@ -5596,38 +5612,6 @@ namespace A115133
 /-- `∑[∑[record[A064059(abs(1-n))]]]` -/
 def P916306706301089600.Spec : Prop :=
   ∀ n, P916306706301089600.a n = A115133 n
-
-end A115133
-
-/-! ## A115133.P9018337130025827117
-
-`∑[∑[Δ[A115132(n)]%A124087(n)]]`
--/
-
-namespace A115133.P9018337130025827117
-noncomputable section
-
-def f3 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A115132 n
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f3 (n + 1) - f3 n) (A124087 (n + 15))
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A115133.P9018337130025827117
-
-namespace A115133
-
-/-- `∑[∑[Δ[A115132(n)]%A124087(n)]]` -/
-def P9018337130025827117.Spec : Prop :=
-  ∀ n, P9018337130025827117.a n = A115133 n
 
 end A115133
 

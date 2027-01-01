@@ -36,7 +36,6 @@ import Seq.B000.C047
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C005
-import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C013
@@ -75,7 +74,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C024
+import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -126,21 +125,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A224100.P3301638596515958772
-
-/-! ## A224100.P4944733293608159532
-
-`A224096(n)²/A290318(A000217(n))%A188378(n)`
--/
-
-namespace A224100.P4944733293608159532
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A224096 n ^ 2 : ℚ) / (Int.tmod (A290318 (A000217 n).toNat) (A188378 n) : ℚ)
-
-end
-
-end A224100.P4944733293608159532
 
 /-! ## A224100.P4537340288721402222
 
@@ -3140,7 +3124,7 @@ end A224148
 /-!
 # A224149: Number of 5 X n 0..1 arrays with rows and antidiagonals unimodal and columns nondecreasing.
 
-The programs for A224149, the canonical program `A224149.P5065101652544017350` is in `Seq.B000.C036`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A224149 has offset 1).
+The programs for A224149, the canonical program `A224149.P5065101652544017350` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A224149 has offset 1).
 
 The definition of A224149 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3149,7 +3133,7 @@ The definition of A224149 is `conjectured`: the Lean definition is a formula tha
 
 `ogf((6-30x+89x^2-189x^3+288x^4-309x^5+236x^6-127x^7+46x^8-10x^9+x^10)/(1-11x+55x^2-165x^3+330x^4-462x^5+462x^6-330x^7+165x^8-55x^9+11x^10-x^11))`
 
-The canonical program, it is in `Seq.B000.C036`.
+The canonical program, it is in `Seq.B000.C037`.
 -/
 
 namespace A224149
@@ -3292,7 +3276,7 @@ end A224152.P3895825398297854607
 /-!
 # A224153: Number of n X 3 0..1 arrays with diagonals and rows unimodal and antidiagonals nondecreasing.
 
-The programs for A224153, the canonical program `A224153.P9010907585131372151` is in `Seq.B000.C036`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A224153 has offset 1).
+The programs for A224153, the canonical program `A224153.P9010907585131372151` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A224153 has offset 1).
 
 The definition of A224153 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 191 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3301,7 +3285,7 @@ The definition of A224153 is `conjectured`: the Lean definition is a formula tha
 
 `ogf((7-9x^2-12x^3+10x^4-2x^8)/(1-4x+2x^2+x^3+4x^4-14x^5+2x^6+2x^9))`
 
-The canonical program, it is in `Seq.B000.C036`.
+The canonical program, it is in `Seq.B000.C037`.
 -/
 
 namespace A224153
@@ -3489,7 +3473,7 @@ end A224158.P5462768220894187793
 /-!
 # A224159: Number of 3 X n 0..1 arrays with diagonals and rows unimodal and antidiagonals nondecreasing.
 
-The programs for A224159, the canonical program `A224159.P2238269274714872330` is in `Seq.B000.C036`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A224159 has offset 1).
+The programs for A224159, the canonical program `A224159.P2238269274714872330` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A224159 has offset 1).
 
 The definition of A224159 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3498,7 +3482,7 @@ The definition of A224159 is `conjectured`: the Lean definition is a formula tha
 
 `ogf((8-20x+5x^2+40x^3-47x^4-5x^5+41x^6-27x^7+6x^8)/(1-7x+21x^2-35x^3+35x^4-21x^5+7x^6-x^7))`
 
-The canonical program, it is in `Seq.B000.C036`.
+The canonical program, it is in `Seq.B000.C037`.
 -/
 
 namespace A224159
@@ -3575,7 +3559,7 @@ end A224159
 /-!
 # A224160: Number of 4 X n 0..1 arrays with diagonals and rows unimodal and antidiagonals nondecreasing.
 
-The programs for A224160, the canonical program `A224160.P9269535767039705042` is in `Seq.B000.C036`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A224160 has offset 1).
+The programs for A224160, the canonical program `A224160.P9269535767039705042` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A224160 has offset 1).
 
 The definition of A224160 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3584,7 +3568,7 @@ The definition of A224160 is `conjectured`: the Lean definition is a formula tha
 
 `ogf((16-36x-115x^2+589x^3-950x^4+519x^5+442x^6-977x^7+817x^8-436x^9+178x^10-55x^11+9x^12)/(1-9x+36x^2-84x^3+126x^4-126x^5+84x^6-36x^7+9x^8-x^9))`
 
-The canonical program, it is in `Seq.B000.C036`.
+The canonical program, it is in `Seq.B000.C037`.
 -/
 
 namespace A224160

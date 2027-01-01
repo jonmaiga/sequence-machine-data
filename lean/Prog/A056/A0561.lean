@@ -16997,21 +16997,6 @@ end
 
 end A056176.P14136218414089476391
 
-/-! ## A056176.P3142606426402644710
-
-`floor((n+2)^sqrt(2)/2)%A127489(n+1)`
--/
-
-namespace A056176.P3142606426402644710
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊(n + 2 : ℝ) ^ (Real.sqrt (2 : ℝ)) / 2⌋ (A127489 (n + 1))
-
-end
-
-end A056176.P3142606426402644710
-
 /-! ## A056176.P8278666866639187245
 
 `A008620(A003056(∑[A161188(n+1)²]))`
@@ -17116,21 +17101,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A056177.P2812611914310126908
-
-/-! ## A056177.P5274967150345668466
-
-`A110656(A054519(3*n+1)%A139028(n+3))`
--/
-
-namespace A056177.P5274967150345668466
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A110656 (Int.tmod (A054519 (3 * n + 1)) (A139028 (n + 3))).toNat
-
-end
-
-end A056177.P5274967150345668466
 
 /-! ## A056177.P2255979104903829157
 
@@ -18425,21 +18395,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A056188.P3957304726778650899
-
-/-! ## A056188.P17979847573941210430
-
-`A060546(2*(n+1))-A056189(n+1)%A060546(2*(n+1))`
--/
-
-namespace A056188.P17979847573941210430
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A060546 (2 * (n + 1)) - Int.tmod (A056189 (n + 1)) (A060546 (2 * (n + 1)))
-
-end
-
-end A056188.P17979847573941210430
 
 /-!
 # A056189: a(n) = 2^n - A056188(n).

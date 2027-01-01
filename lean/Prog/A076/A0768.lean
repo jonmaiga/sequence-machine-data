@@ -417,21 +417,6 @@ end A076808.P7858512818124824708
 The programs for A076809, there is no canonical definition to state claims against.
 -/
 
-/-! ## A076809.P12820784076647098750
-
-`A272326(n+1)%A032749(n+1)`
--/
-
-namespace A076809.P12820784076647098750
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A272326 (n + 1)) (A032749 (n + 1))
-
-end
-
-end A076809.P12820784076647098750
-
 /-! ## A076809.P14375808632253636096
 
 `A272326(n+1)^C(A272325(n+1), n)`
@@ -3017,21 +3002,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A076830.P16625517653014531913
-
-/-! ## A076830.P15514229442684603891
-
-`A073939(n+1)*A073939((n+1)%A073939(n+1))`
--/
-
-namespace A076830.P15514229442684603891
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A073939 (n + 1) * A073939 (Int.tmod (n + 1 : ℤ) (A073939 (n + 1))).toNat
-
-end
-
-end A076830.P15514229442684603891
 
 /-! ## A076830.P17539317265036247349
 

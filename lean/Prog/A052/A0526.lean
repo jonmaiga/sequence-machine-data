@@ -82,7 +82,7 @@ import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
-import Seq.Opaque.C021
+import Seq.Opaque.C020
 import SequenceMachineLib.Triangle
 import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.floor_residues
@@ -9572,6 +9572,21 @@ end
 
 end A052656.P4914559018942558504
 
+/-! ## A052656.P12970891617144067349
+
+`(C(2, n)*(n-1)+1)*A002866(n)`
+-/
+
+namespace A052656.P12970891617144067349
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ((Nat.choose 2 n : ℤ) * ((n : ℤ) - 1) + 1) * A002866 n
+
+end
+
+end A052656.P12970891617144067349
+
 /-! ## A052656.P4500917141043564242
 
 `n*(A000165(abs(1-n))+2*char[2])`
@@ -9590,21 +9605,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A052656.P4500917141043564242
-
-/-! ## A052656.P3084769710781292808
-
-`(C(2, n)*(n-1)+1)%3*A002866(n)`
--/
-
-namespace A052656.P3084769710781292808
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ((Nat.choose 2 n : ℤ) * ((n : ℤ) - 1) + 1) 3 * A002866 n
-
-end
-
-end A052656.P3084769710781292808
 
 /-! ## A052656.P8257994563176771475
 

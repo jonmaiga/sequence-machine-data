@@ -5461,29 +5461,6 @@ def P11790025737079943851.Spec : Prop :=
 
 end A235361
 
-/-! ## A235361.P3927837240416061492
-
-`floor((4*atan(1)+n)²)%A046302(n+2)`
--/
-
-namespace A235361.P3927837240416061492
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊(4 * Real.arctan (1 : ℝ) + (n : ℝ)) ^ 2⌋ (A046302 (n + 2))
-
-end
-
-end A235361.P3927837240416061492
-
-namespace A235361
-
-/-- `floor((4*atan(1)+n)²)%A046302(n+2)` -/
-def P3927837240416061492.Spec : Prop :=
-  ∀ n, P3927837240416061492.a n = A235361 n
-
-end A235361
-
 /-! ## A235361.P5114696158747532393
 
 `A000027(floor((n+π)^2))`

@@ -101,6 +101,7 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
+import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -6773,77 +6774,23 @@ end
 
 end A285052.P18246743880453508376
 
-/-! ## A285052.P1375519945704163528
+/-! ## A285052.P15955612122883097611
 
-`∏{p}[n+1, ceil(atan(#))²]`
+`∏{p}[n+1, 4]`
 -/
 
-namespace A285052.P1375519945704163528
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∏ p ∈ Nat.primeFactors (f1 n), ⌈Real.arctan (p : ℝ)⌉ ^ 2
-
-end
-
-end A285052.P1375519945704163528
-
-/-! ## A285052.P12822968436584985637
-
-`∏{p}[n+1, 4%(#+3)]`
--/
-
-namespace A285052.P12822968436584985637
+namespace A285052.P15955612122883097611
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   n + 1
 
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∏ p ∈ Nat.primeFactors (f1 n), 4 % (p + 3)
+  ∏ p ∈ Nat.primeFactors (f1 n), 4
 
 end
 
-end A285052.P12822968436584985637
-
-/-! ## A285052.P9230144694597097321
-
-`∏{p}[n+1, gcd(4, 4*#)]`
--/
-
-namespace A285052.P9230144694597097321
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∏ p ∈ Nat.primeFactors (f1 n), Nat.gcd 4 (4 * p)
-
-end
-
-end A285052.P9230144694597097321
-
-/-! ## A285052.P2440282169473110735
-
-`∏{p}[n+1, val(#, 4)+4]`
--/
-
-namespace A285052.P2440282169473110735
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∏ p ∈ Nat.primeFactors (f1 n), (SequenceMachineLib.valuation p 4 + 4)
-
-end
-
-end A285052.P2440282169473110735
+end A285052.P15955612122883097611
 
 /-! ## A285052.P9522247255891173068
 
@@ -6916,24 +6863,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A285052.P11830308139356950972
-
-/-! ## A285052.P10344431032629790696
-
-`∏{p}[n+1, and(4, -#²)]`
--/
-
-namespace A285052.P10344431032629790696
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∏ p ∈ Nat.primeFactors (f1 n), Int.land 4 (-(p ^ 2 : ℤ))
-
-end
-
-end A285052.P10344431032629790696
 
 /-!
 # A285054: Numbers whose sum of digits are congruent (mod 10) to the string 1,2, ..., 9.

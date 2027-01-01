@@ -1666,27 +1666,6 @@ end
 end A364831.P16421572551607832352
 
 /-!
-# A364832: Rectangular array, read by descending antidiagonals, in which row n lists numbers m such that w(s,m) = n-1 (see comments for definition of w).
-
-The programs for A364832, there is no canonical definition to state claims against.
--/
-
-/-! ## A364832.P6402338179640880970
-
-`A374611(A360646(n+1)%A336219(n+3))`
--/
-
-namespace A364832.P6402338179640880970
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A374611 (Int.tmod (A360646 (n + 1)) (A336219 (n + 3))).toNat
-
-end
-
-end A364832.P6402338179640880970
-
-/-!
 # A364833: G.f. satisfies A(x) = 1 + x*A(x)^2/(1 - x^3*A(x)^3).
 
 The programs for A364833, there is no canonical definition to state claims against.
@@ -4717,36 +4696,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A364885.P7938925718072981640
-
-/-! ## A364885.P3818964199529817221
-
-`A006369(A039274(n+1)%A320355(n+1))`
--/
-
-namespace A364885.P3818964199529817221
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A006369 (Int.tmod (A039274 (n + 1)) (A320355 (n + 1))).toNat
-
-end
-
-end A364885.P3818964199529817221
-
-/-! ## A364885.P11690116951002479854
-
-`A156552(A280864(n+1)%A270339(3*n+4))`
--/
-
-namespace A364885.P11690116951002479854
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A156552 (Int.tmod (A280864 (n + 1)) (A270339 (3 * n + 4))).toNat
-
-end
-
-end A364885.P11690116951002479854
 
 /-!
 # A364887: Inverse permutation to A364884.

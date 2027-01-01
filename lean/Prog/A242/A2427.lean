@@ -95,7 +95,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
@@ -559,21 +558,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A242706.P8076937893237160688
-
-/-! ## A242706.P14022966217770696823
-
-`A075160(A243288(n+1)%A327431(3*n+2))`
--/
-
-namespace A242706.P14022966217770696823
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A075160 (Int.tmod (A243288 (n + 1)) (A327431 (3 * n + 2))).toNat
-
-end
-
-end A242706.P14022966217770696823
 
 /-!
 # A242708: Primes p such that p^2 + p + 41 is semiprime.
@@ -4465,21 +4449,6 @@ end
 
 end A242753.P3246598885085242659
 
-/-! ## A242753.P6854826958969982676
-
-`A098418(A067539(n+1)%A098420(3*n+1))`
--/
-
-namespace A242753.P6854826958969982676
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A098418 (Int.tmod (A067539 (n + 1)) (A098420 (3 * n + 1))).toNat
-
-end
-
-end A242753.P6854826958969982676
-
 /-! ## A242753.P14209490449750001198
 
 `A037819(A305102(n)+6)`
@@ -8114,24 +8083,6 @@ end A242774
 
 The programs for A242776, there is no canonical definition to state claims against.
 -/
-
-/-! ## A242776.P11395062606190658751
-
-`p?[A074306(3*n+1)%A074266(3*(n+1))]`
--/
-
-namespace A242776.P11395062606190658751
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A074306 (3 * n + 1)) (A074266 (3 * (n + 1)))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
-
-end
-
-end A242776.P11395062606190658751
 
 /-! ## A242776.P1325378703098086101
 

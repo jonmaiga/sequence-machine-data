@@ -12626,21 +12626,6 @@ end A089093.P725657628065106781
 The programs for A089094, there is no canonical definition to state claims against.
 -/
 
-/-! ## A089094.P6079344190133017395
-
-`round(A001875(n)%A038817(A000032(n+2)+1)/7)`
--/
-
-namespace A089094.P6079344190133017395
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway ((Int.tmod (A001875 n) (A038817 (A000032 (n + 2) + 1).toNat) : ℚ) / 7)
-
-end
-
-end A089094.P6079344190133017395
-
 /-! ## A089094.P18404071641509499681
 
 `A132270(A001875(n)+1)`

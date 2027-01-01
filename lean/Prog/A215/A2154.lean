@@ -2345,24 +2345,6 @@ end
 
 end A215421.P9020793452032436342
 
-/-! ## A215421.P7145713725894140765
-
-`p?[A069833(ϕ²-(ϕ-n))%A017642(n)]`
--/
-
-namespace A215421.P7145713725894140765
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A069833 (SequenceMachineLib.roundAway (Real.goldenRatio ^ 2 - (Real.goldenRatio - (n : ℝ)))).toNat) (A017642 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
-
-end
-
-end A215421.P7145713725894140765
-
 /-!
 # A215422: Length of binary representation of Fibonacci(2^n).
 
@@ -5797,21 +5779,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A215467.P6949453720871485195
-
-/-! ## A215467.P5706965991757683508
-
-`A054725(A062383(A330717(n)%A027691(n)))`
--/
-
-namespace A215467.P5706965991757683508
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A054725 (A062383 (Int.tmod (A330717 n) (A027691 n)).toNat).toNat
-
-end
-
-end A215467.P5706965991757683508
 
 /-! ## A215467.P17806619978446265791
 

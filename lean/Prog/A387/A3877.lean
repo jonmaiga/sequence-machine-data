@@ -50,8 +50,7 @@ import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C011
 import Seq.B001.C012
-import Seq.B001.C013
-import Seq.B001.C015
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -1185,7 +1184,7 @@ end A387713.P4859389480044782340
 /-!
 # A387714: E.g.f. A(x) satisfies A(x) = 1 + x*exp(x^2)*A(x)^2.
 
-The programs for A387714, the canonical program `A387714.P7551135850345193575` is in `Seq.B001.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A387714 has offset 0).
+The programs for A387714, the canonical program `A387714.P7551135850345193575` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A387714 has offset 0).
 
 The definition of A387714 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1194,7 +1193,7 @@ The definition of A387714 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `n!*∑{#}[floor(n/2), (n-2*#)^#*A000108(n-2*#)/#!]`
 
-The canonical program, it is in `Seq.B001.C015`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A387714
@@ -2213,29 +2212,6 @@ namespace A387727
 /-- `lcm(A103754(n+1), A180097(n+1))` -/
 def P12569003249017014702.Spec : Prop :=
   ∀ n, (P12569003249017014702.a n : ℤ) = A387727 (n + 1)
-
-end A387727
-
-/-! ## A387727.P8142535026377990262
-
-`A180097(n+1)%A002762(n)`
--/
-
-namespace A387727.P8142535026377990262
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A180097 (n + 1)) (A002762 n)
-
-end
-
-end A387727.P8142535026377990262
-
-namespace A387727
-
-/-- `A180097(n+1)%A002762(n)` -/
-def P8142535026377990262.Spec : Prop :=
-  ∀ n, P8142535026377990262.a n = A387727 (n + 1)
 
 end A387727
 
@@ -8203,21 +8179,6 @@ end
 
 end A387789.P14766577625684704026
 
-/-! ## A387789.P4993420772723210907
-
-`A330944(A333219(n+1)%A327447(3*n+2))`
--/
-
-namespace A387789.P4993420772723210907
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A330944 (Int.tmod (A333219 (n + 1)) (A327447 (3 * n + 2))).toNat
-
-end
-
-end A387789.P4993420772723210907
-
 /-! ## A387789.P1433120666774855354
 
 `A124765(A178470(n)+A032022(2*(n+1)))-A087116(n)`
@@ -8525,24 +8486,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A387796.P7884203095375613457
-
-/-! ## A387796.P9150176223330306205
-
-`A035457((∑[n+1]+1)%A128684(2*n+5))`
--/
-
-namespace A387796.P9150176223330306205
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A035457 (Int.tmod ((∑ j ∈ Finset.range (n + 1), f1 j + 1 : ℕ) : ℤ) (A128684 (2 * n + 5))).toNat
-
-end
-
-end A387796.P9150176223330306205
 
 /-!
 # A387798: Number of fundamentally different graceful labelings of the n-gear graph.

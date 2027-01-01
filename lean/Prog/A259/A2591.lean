@@ -83,7 +83,6 @@ import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B008.C001
 import Seq.B009.C000
-import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -1291,32 +1290,6 @@ def P3939273052492306183.Spec : Prop :=
 
 end A259108
 
-/-! ## A259108.P3618616462186248074
-
-`2*∑[(n*n%(n+1))²]`
--/
-
-namespace A259108.P3618616462186248074
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (n * (n % (n + 1))) ^ 2
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 * (∑ j ∈ Finset.range (n + 1), f1 j)
-
-end
-
-end A259108.P3618616462186248074
-
-namespace A259108
-
-/-- `2*∑[(n*n%(n+1))²]` -/
-def P3618616462186248074.Spec : Prop :=
-  ∀ n, (P3618616462186248074.a n : ℤ) = A259108 n
-
-end A259108
-
 /-! ## A259108.P13810827989738309031
 
 `floor(a(n-1)+2*n²²)` with `a(0)=0`
@@ -1701,32 +1674,6 @@ def P7968670253161865790.Spec : Prop :=
 /-- Found by the tactic `generating_function`. -/
 theorem P7968670253161865790.correct : P7968670253161865790.Spec := by
   sequence_tactic Tactics.generating_function [A259109] [A259109.P7968670253161865790.a, A259109.P5836144591003545219.a] [] {numerator := [0, 2, 114, 604, 604, 114, 2], denominator := [1, -8, 28, -56, 70, -56, 28, -8, 1], expansion := "canonical", seeds := 1, shifts := [1], features := []}
-
-end A259109
-
-/-! ## A259109.P4025568993988006099
-
-`2*∑[(n*(n%(n+1))²)²]`
--/
-
-namespace A259109.P4025568993988006099
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (n * (n % (n + 1)) ^ 2) ^ 2
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 * (∑ j ∈ Finset.range (n + 1), f1 j)
-
-end
-
-end A259109.P4025568993988006099
-
-namespace A259109
-
-/-- `2*∑[(n*(n%(n+1))²)²]` -/
-def P4025568993988006099.Spec : Prop :=
-  ∀ n, (P4025568993988006099.a n : ℤ) = A259109 n
 
 end A259109
 
@@ -7562,35 +7509,6 @@ namespace A259185
 /-- `record[(3-A278251(A000203(n+1)))*A000027(n+1)]` -/
 def P8636980779857344142.Spec : Prop :=
   ∀ n, P8636980779857344142.a n = A259185 (n + 1)
-
-end A259185
-
-/-! ## A259185.P13125557162969714101
-
-`eq[2, A278251(A000203(n+1))%A088175(n+1)]+1`
--/
-
-namespace A259185.P13125557162969714101
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A278251 (A000203 (n + 1)).toNat) (A088175 (n + 1))
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n + 1
-
-end
-
-end A259185.P13125557162969714101
-
-namespace A259185
-
-/-- `eq[2, A278251(A000203(n+1))%A088175(n+1)]+1` -/
-def P13125557162969714101.Spec : Prop :=
-  ∀ n, (P13125557162969714101.a n : ℤ) = A259185 (n + 1)
 
 end A259185
 

@@ -10796,51 +10796,6 @@ end
 
 end A122289.P2137361912611500514
 
-/-! ## A122289.P17938488704272525847
-
-`A122349(A122349(A089840(n)%A031443(n+1)))`
--/
-
-namespace A122289.P17938488704272525847
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A122349 (A122349 (Int.tmod (A089840 n) (A031443 (n + 1))).toNat).toNat
-
-end
-
-end A122289.P17938488704272525847
-
-/-! ## A122289.P27826883919299338
-
-`A122350(A122350(A089840(n))%A031443(n+1))`
--/
-
-namespace A122289.P27826883919299338
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A122350 (Int.tmod (A122350 (A089840 n).toNat) (A031443 (n + 1))).toNat
-
-end
-
-end A122289.P27826883919299338
-
-/-! ## A122289.P9689584475789061514
-
-`A127380(A127380(A089840(n))%A031443(n+1))`
--/
-
-namespace A122289.P9689584475789061514
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A127380 (Int.tmod (A127380 (A089840 n).toNat) (A031443 (n + 1))).toNat
-
-end
-
-end A122289.P9689584475789061514
-
 /-!
 # A122290: Signature permutations of KROF-transformations of Catalan automorphisms in table A122202.
 
@@ -11757,29 +11712,6 @@ def P6342595919914681262.Spec : Prop :=
 /-- Found by the tactic `common_recurrence`. -/
 theorem P6342595919914681262.correct : P6342595919914681262.Spec := by
   sequence_tactic Tactics.common_recurrence [A122299] [A122299.P6342595919914681262.a, A122299.P17467584302610295398.a] [A095125, A095125.P15906161963637185253.a, A095127, A095127.P12873937581092107135.a] {expansion := "canonical", numerator := [0, 1, -1], denominator := [1, -2, -3, 1], common := [1, -2, -3, 1], part := [1, -2, -3, 1], cofactor := [1], base := 3, partial_sum := 0, terms := [[[1, 1, -1], [1, -2, -3, 1], [1], 1, 1, []], [[1, 1, -1], [1, -2, -3, 1], [1], 2, 1, []], [[0, 0, 0], [1, -2, -3, 1], [1], 2, 1, [3, 1, 2, 3]]]}
-
-end A122299
-
-/-! ## A122299.P10208887306643016204
-
-`(A095127(n+1)%A094618(n))%A101169(n)`
--/
-
-namespace A122299.P10208887306643016204
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Int.tmod (A095127 (n + 1)) (A094618 n)) (A101169 n)
-
-end
-
-end A122299.P10208887306643016204
-
-namespace A122299
-
-/-- `(A095127(n+1)%A094618(n))%A101169(n)` -/
-def P10208887306643016204.Spec : Prop :=
-  ∀ n, P10208887306643016204.a n = A122299 (n + 1)
 
 end A122299
 

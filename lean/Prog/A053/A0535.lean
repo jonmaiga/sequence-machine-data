@@ -1340,21 +1340,6 @@ end
 
 end A053520.P265917056129728605
 
-/-! ## A053520.P5429529519817691710
-
-`(A103816(n+4)%A354402(n+3))%A053557(n+4)`
--/
-
-namespace A053520.P5429529519817691710
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Int.tmod (A103816 (n + 4)) (A354402 (n + 3))) (A053557 (n + 4))
-
-end
-
-end A053520.P5429529519817691710
-
 /-!
 # A053521: a(n) = floor(A*a(n-1) + B*a(n-2) + C)/p^r, where p^r is the highest power of p dividing floor(A*a(n-1) + B*a(n-2) + C), A=1.0001, B=1.0001, C=1, p=2.
 
@@ -6701,21 +6686,6 @@ end
 
 end A053561.P7232112711971691020
 
-/-! ## A053561.P15762570260567484537
-
-`floor(A073949(n+1)%A229926(3*(n+1))/(n+1))`
--/
-
-namespace A053561.P15762570260567484537
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(Int.tmod (A073949 (n + 1)) (A229926 (3 * (n + 1))) : ℚ) / (n + 1 : ℚ)⌋
-
-end
-
-end A053561.P15762570260567484537
-
 /-!
 # A053562: Number of ternary Lyndon words of length n with trace 1 and subtrace 0 over GF(3). Same as the number of ternary Lyndon words of length n with trace 2 and subtrace 0 over GF(3).
 
@@ -11266,21 +11236,6 @@ end
 
 end A053584.P5615802721850536940
 
-/-! ## A053584.P3078589404674831150
-
-`A077715(n+1)%(A220582(n+1)+7)`
--/
-
-namespace A053584.P3078589404674831150
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A077715 (n + 1)) (A220582 (n + 1) + 7)
-
-end
-
-end A053584.P3078589404674831150
-
 /-!
 # A053585: If n = p_1^e_1 * ... * p_k^e_k, p_1 < ... < p_k primes, then a(n) = p_k^e_k.
 
@@ -12471,21 +12426,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A053592.P16080798494644475383
-
-/-! ## A053592.P12688433878626647437
-
-`A117609(A002620(n))%A182467(n)-A004013(n²)`
--/
-
-namespace A053592.P12688433878626647437
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A117609 (A002620 n).toNat) (A182467 n) - A004013 (n ^ 2)
-
-end
-
-end A053592.P12688433878626647437
 
 /-!
 # A053594: Open 3-dimensional ball numbers (version 2): a(n) is the number of integer points (i,j,k) contained in an open ball of diameter n, centered at (1/2,0,0).

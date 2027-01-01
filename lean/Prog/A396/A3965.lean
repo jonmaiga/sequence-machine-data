@@ -756,36 +756,6 @@ end A396512.P7421424536071762818
 The programs for A396513, there is no canonical definition to state claims against.
 -/
 
-/-! ## A396513.P8312679118816253836
-
-`A065925(2*(n+1))%A059455(A073707(n))`
--/
-
-namespace A396513.P8312679118816253836
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A065925 (2 * (n + 1))) (A059455 (A073707 n).toNat)
-
-end
-
-end A396513.P8312679118816253836
-
-/-! ## A396513.P9434852715901770548
-
-`A065925(2*(n+1))%A059455(A011971(n))`
--/
-
-namespace A396513.P9434852715901770548
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A065925 (2 * (n + 1))) (A059455 (A011971 n).toNat)
-
-end
-
-end A396513.P9434852715901770548
-
 /-! ## A396513.P6939529727809708277
 
 `lcm(A064284(A400351(n)), A065925(2*(n+1)))`
@@ -2096,21 +2066,6 @@ end
 
 end A396542.P6053807126989499326
 
-/-! ## A396542.P3626165693248370382
-
-`A007947(A332785(n+1)%A385189(3*n+5))²`
--/
-
-namespace A396542.P3626165693248370382
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007947 (Int.tmod (A332785 (n + 1)) (A385189 (3 * n + 5))).toNat ^ 2
-
-end
-
-end A396542.P3626165693248370382
-
 /-!
 # A396543: The number of coreful divisors of n that are not exponential divisors of n.
 
@@ -3067,12 +3022,12 @@ def P14241099778334963441.Spec : Prop :=
 
 end A396548
 
-/-! ## A396548.P17896224846725919221
+/-! ## A396548.P5692365326231001598
 
-`sqrt(∏{e}[2*n-(n-1), #²])-∏{e}[n+1, 2^A001221(#%(n+1))]`
+`sqrt(∏{e}[2*n-(n-1), #²])-∏{e}[n+1, 2^A001221(#)]`
 -/
 
-namespace A396548.P17896224846725919221
+namespace A396548.P5692365326231001598
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
@@ -3082,17 +3037,17 @@ def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   n + 1
 
 def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  Real.sqrt ((∏ p ∈ Nat.primeFactors (f1 n).natAbs, Nat.factorization (f1 n).natAbs p ^ 2 : ℕ) : ℝ) - ((∏ p ∈ Nat.primeFactors (f2 n), (2 : ℚ) ^ (A001221 (Nat.factorization (f2 n) p % (n + 1)) : ℤ) : ℚ) : ℝ)
+  Real.sqrt ((∏ p ∈ Nat.primeFactors (f1 n).natAbs, Nat.factorization (f1 n).natAbs p ^ 2 : ℕ) : ℝ) - ((∏ p ∈ Nat.primeFactors (f2 n), (2 : ℚ) ^ (A001221 (Nat.factorization (f2 n) p) : ℤ) : ℚ) : ℝ)
 
 end
 
-end A396548.P17896224846725919221
+end A396548.P5692365326231001598
 
 namespace A396548
 
-/-- `sqrt(∏{e}[2*n-(n-1), #²])-∏{e}[n+1, 2^A001221(#%(n+1))]` -/
-def P17896224846725919221.Spec : Prop :=
-  ∀ n, P17896224846725919221.a n = (A396548 (n + 1) : ℝ)
+/-- `sqrt(∏{e}[2*n-(n-1), #²])-∏{e}[n+1, 2^A001221(#)]` -/
+def P5692365326231001598.Spec : Prop :=
+  ∀ n, P5692365326231001598.a n = (A396548 (n + 1) : ℝ)
 
 end A396548
 

@@ -474,21 +474,6 @@ end
 
 end A174903.P17824558908602242735
 
-/-! ## A174903.P4643512644359826390
-
-`A399440(n+1)%A000077(n)`
--/
-
-namespace A174903.P4643512644359826390
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A399440 (n + 1)) (A000077 n)
-
-end
-
-end A174903.P4643512644359826390
-
 /-! ## A174903.P11561285293205632616
 
 `and(A192718(n+1), A399440(n+1))`
@@ -1132,14 +1117,12 @@ theorem P10036638559640661707.correct : P10036638559640661707.Spec := by
 
 end A174910
 
-/-! ## A174910.P7769747727725684804
+/-! ## A174910.P11128093752879451469
 
-`∑[∑[floor(a(n-4))]]` with `a(0)=2, a(1)=1, a(2)=2, a(3)=2, a(4)=4`
-
-`floor` is left out, it is the identity on integers.
+`∑[∑[a(n-4)]]` with `a(0)=2, a(1)=1, a(2)=2, a(3)=2, a(4)=4`
 -/
 
-namespace A174910.P7769747727725684804
+namespace A174910.P11128093752879451469
 noncomputable section
 
 def f2 : ℕ → ℕ := SequenceMachineLib.rec [2, 1, 2, 2, 4] fun n f2 =>
@@ -1153,13 +1136,13 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A174910.P7769747727725684804
+end A174910.P11128093752879451469
 
 namespace A174910
 
-/-- `∑[∑[floor(a(n-4))]]` -/
-def P7769747727725684804.Spec : Prop :=
-  ∀ n, (P7769747727725684804.a n : ℤ) = A174910 (n + 1)
+/-- `∑[∑[a(n-4)]]` -/
+def P11128093752879451469.Spec : Prop :=
+  ∀ n, (P11128093752879451469.a n : ℤ) = A174910 (n + 1)
 
 end A174910
 
@@ -1189,64 +1172,6 @@ namespace A174910
 /-- `∑[record[10%dr(n+1)+n+2]]` -/
 def P13899768886928349591.Spec : Prop :=
   ∀ n, (P13899768886928349591.a n : ℤ) = A174910 (n + 1)
-
-end A174910
-
-/-! ## A174910.P4424304527954370024
-
-`∑[∑[gcd(4, a(n-4))]]` with `a(0)=2, a(1)=1, a(2)=2, a(3)=2, a(4)=4`
--/
-
-namespace A174910.P4424304527954370024
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.rec [2, 1, 2, 2, 4] fun n f2 =>
-  Nat.gcd 4 (f2 (n - 4))
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A174910.P4424304527954370024
-
-namespace A174910
-
-/-- `∑[∑[gcd(4, a(n-4))]]` -/
-def P4424304527954370024.Spec : Prop :=
-  ∀ n, (P4424304527954370024.a n : ℤ) = A174910 (n + 1)
-
-end A174910
-
-/-! ## A174910.P16429387690320995925
-
-`∑[∑[a(n-4)%5]]` with `a(0)=2, a(1)=1, a(2)=2, a(3)=2, a(4)=4`
--/
-
-namespace A174910.P16429387690320995925
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.rec [2, 1, 2, 2, 4] fun n f2 =>
-  f2 (n - 4) % 5
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A174910.P16429387690320995925
-
-namespace A174910
-
-/-- `∑[∑[a(n-4)%5]]` -/
-def P16429387690320995925.Spec : Prop :=
-  ∀ n, (P16429387690320995925.a n : ℤ) = A174910 (n + 1)
 
 end A174910
 
@@ -2162,21 +2087,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A174914.P9044722679426530380
-
-/-! ## A174914.P1368605376312674793
-
-`A006218(A173585(n)%A225876(n+1))`
--/
-
-namespace A174914.P1368605376312674793
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A006218 (Int.tmod (A173585 n) (A225876 (n + 1))).toNat
-
-end
-
-end A174914.P1368605376312674793
 
 /-!
 # A174915: Numbers p such that p, q=p+2 and p+2*q are all primes.
@@ -7781,12 +7691,12 @@ theorem P1264316870813768578.correct : P1264316870813768578.Spec := by
 
 end A174941
 
-/-! ## A174941.P11439559617156554674
+/-! ## A174941.P6875980901144371455
 
-`∏{p}[n+1, -1%#]*A174940(∏{p}[n+1, #])`
+`∏{p}[n+1, -1]*A174940(∏{p}[n+1, #])`
 -/
 
-namespace A174941.P11439559617156554674
+namespace A174941.P6875980901144371455
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
@@ -7796,17 +7706,17 @@ def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   n + 1
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (∏ p ∈ Nat.primeFactors (f1 n), Int.tmod (-1) (p : ℤ)) * A174940 (∏ p ∈ Nat.primeFactors (f2 n), p)
+  (∏ p ∈ Nat.primeFactors (f1 n), (-1)) * A174940 (∏ p ∈ Nat.primeFactors (f2 n), p)
 
 end
 
-end A174941.P11439559617156554674
+end A174941.P6875980901144371455
 
 namespace A174941
 
-/-- `∏{p}[n+1, -1%#]*A174940(∏{p}[n+1, #])` -/
-def P11439559617156554674.Spec : Prop :=
-  ∀ n, P11439559617156554674.a n = A174941 (n + 1)
+/-- `∏{p}[n+1, -1]*A174940(∏{p}[n+1, #])` -/
+def P6875980901144371455.Spec : Prop :=
+  ∀ n, P6875980901144371455.a n = A174941 (n + 1)
 
 end A174941
 

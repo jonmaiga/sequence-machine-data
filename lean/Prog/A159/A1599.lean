@@ -103,7 +103,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.bitwise_constants
@@ -4384,32 +4383,6 @@ theorem P5319866673858261634.correct : P5319866673858261634.Spec := by
 
 end A159920
 
-/-! ## A159920.P9085746839061040122
-
-`∑[n%(n+1)+(n+2)²]`
--/
-
-namespace A159920.P9085746839061040122
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n % (n + 1) + (n + 2) ^ 2
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A159920.P9085746839061040122
-
-namespace A159920
-
-/-- `∑[n%(n+1)+(n+2)²]` -/
-def P9085746839061040122.Spec : Prop :=
-  ∀ n, (P9085746839061040122.a n : ℤ) = A159920 (n + 2)
-
-end A159920
-
 /-! ## A159920.P3708480065903299732
 
 `∑[gcd(n, n²²)+(n+2)²]`
@@ -6161,32 +6134,6 @@ namespace A159938
 /-- `∑[n*xor(1, 2*n+1)+2]` -/
 def P2542093896070381064.Spec : Prop :=
   ∀ n, (P2542093896070381064.a n : ℤ) = A159938 (n + 2)
-
-end A159938
-
-/-! ## A159938.P15861025558669210510
-
-`∑[2*n*n%(n+1)+2]`
--/
-
-namespace A159938.P15861025558669210510
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 * n * (n % (n + 1)) + 2
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A159938.P15861025558669210510
-
-namespace A159938
-
-/-- `∑[2*n*n%(n+1)+2]` -/
-def P15861025558669210510.Spec : Prop :=
-  ∀ n, (P15861025558669210510.a n : ℤ) = A159938 (n + 2)
 
 end A159938
 

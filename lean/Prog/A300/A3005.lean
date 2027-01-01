@@ -3963,6 +3963,21 @@ end
 
 end A300582.P12466109777495962557
 
+/-! ## A300582.P5356671908708762462
+
+`A242587(n)*A000079(n)`
+-/
+
+namespace A300582.P5356671908708762462
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A242587 n * A000079 n
+
+end
+
+end A300582.P5356671908708762462
+
 /-! ## A300582.P16682042685424963869
 
 `abs(A171449(n)*A242587(n))`
@@ -4022,21 +4037,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A300582.P6368137081308000614
-
-/-! ## A300582.P11767998857757520301
-
-`A242587(n)%(A001047(n)+A000051(n)²)*A000079(n)`
--/
-
-namespace A300582.P11767998857757520301
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A242587 n) (A001047 n + A000051 n ^ 2) * A000079 n
-
-end
-
-end A300582.P11767998857757520301
 
 /-!
 # A300583: Expansion of Product_{k>=1} 1 / (1 - 2*3^k*x^k).
@@ -4896,21 +4896,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A300598.P18436189665784636974
-
-/-! ## A300598.P13357459307511131445
-
-`A300625(A000096(n+1))%A286914(n+2)/(n+1)`
--/
-
-namespace A300598.P13357459307511131445
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Int.tmod (A300625 (A000096 (n + 1)).toNat) (A286914 (n + 2)) : ℚ) / (n + 1 : ℚ)
-
-end
-
-end A300598.P13357459307511131445
 
 /-! ## A300598.P6208416378281608620
 

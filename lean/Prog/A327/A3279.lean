@@ -3565,21 +3565,6 @@ end A327929
 The programs for A327931, there is no canonical definition to state claims against.
 -/
 
-/-! ## A327931.P5256783631338042309
-
-`A353560(n+1)%A008576(A244223(n+1))`
--/
-
-namespace A327931.P5256783631338042309
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A353560 (n + 1)) (A008576 (A244223 (n + 1)).toNat)
-
-end
-
-end A327931.P5256783631338042309
-
 /-! ## A327931.P17838163972587284617
 
 `A257000(A164319(n+1))*A353560(n+1)`
@@ -3654,21 +3639,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A327931.P7428673342537431733
-
-/-! ## A327931.P1624345663495741332
-
-`A353560(n+1)%A048519(A008576(n))`
--/
-
-namespace A327931.P1624345663495741332
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A353560 (n + 1)) (A048519 (A008576 n).toNat)
-
-end
-
-end A327931.P1624345663495741332
 
 /-! ## A327931.P17711035026092100207
 
@@ -5557,29 +5527,6 @@ def P16640046366364416794.Spec : Prop :=
 
 end A327937
 
-/-! ## A327937.P12308277293167708479
-
-`A377515(n+1)%A004733(n)`
--/
-
-namespace A327937.P12308277293167708479
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A377515 (n + 1)) (A004733 n)
-
-end
-
-end A327937.P12308277293167708479
-
-namespace A327937
-
-/-- `A377515(n+1)%A004733(n)` -/
-def P12308277293167708479.Spec : Prop :=
-  ∀ n, P12308277293167708479.a n = A327937 (n + 1)
-
-end A327937
-
 /-! ## A327937.P15703303821862175561
 
 `and(A003261(n+1), A377515(n+1))`
@@ -5876,29 +5823,6 @@ namespace A327937
 /-- `and(A107955(n), A377515(n+1))` -/
 def P6626467664620975816.Spec : Prop :=
   ∀ n, P6626467664620975816.a n = A327937 (n + 1)
-
-end A327937
-
-/-! ## A327937.P16151090227543405272
-
-`A377515(n+1)%A001550(n)`
--/
-
-namespace A327937.P16151090227543405272
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A377515 (n + 1)) (A001550 n)
-
-end
-
-end A327937.P16151090227543405272
-
-namespace A327937
-
-/-- `A377515(n+1)%A001550(n)` -/
-def P16151090227543405272.Spec : Prop :=
-  ∀ n, P16151090227543405272.a n = A327937 (n + 1)
 
 end A327937
 
@@ -6534,21 +6458,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A327947.P17918156687843933867
-
-/-! ## A327947.P11810810421396901232
-
-`A141767(A004050(n+1)%A344424(n+1))`
--/
-
-namespace A327947.P11810810421396901232
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A141767 (Int.tmod (A004050 (n + 1)) (A344424 (n + 1))).toNat
-
-end
-
-end A327947.P11810810421396901232
 
 /-! ## A327947.P16560246080757415012
 
@@ -7841,21 +7750,6 @@ end A327966.P3322932757137646695
 The programs for A327968, there is no canonical definition to state claims against.
 -/
 
-/-! ## A327968.P11094938465963487127
-
-`A351078(A327965(n))%A048379(A000045(n))`
--/
-
-namespace A327968.P11094938465963487127
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A351078 (A327965 n).toNat) (A048379 (A000045 n).toNat)
-
-end
-
-end A327968.P11094938465963487127
-
 /-! ## A327968.P8743771889868013208
 
 `A000035(A140844(n+1))*A351078(A327965(n))`
@@ -7981,39 +7875,6 @@ end A327969.P8516388631714506718
 The programs for A327970, there is no canonical definition to state claims against.
 -/
 
-/-! ## A327970.P10833515046035894367
-
-`A369448(n+1)%∑[A178568(2*n+5)]`
--/
-
-namespace A327970.P10833515046035894367
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A178568 (2 * n + 5)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A369448 (n + 1)) (∑ j ∈ Finset.range (n + 1), f1 j)
-
-end
-
-end A327970.P10833515046035894367
-
-/-! ## A327970.P16820243135741058881
-
-`A369448(n+1)%A087490(A347443(n))`
--/
-
-namespace A327970.P16820243135741058881
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A369448 (n + 1)) (A087490 (A347443 n).toNat)
-
-end
-
-end A327970.P16820243135741058881
-
 /-! ## A327970.P10522039214999579439
 
 `A369449(A002385(n+1))+A369448(n+1)`
@@ -8043,21 +7904,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A327970.P18440856261411203551
-
-/-! ## A327970.P16325976713737781500
-
-`A369448(n+1)%A002764(n)`
--/
-
-namespace A327970.P16325976713737781500
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A369448 (n + 1)) (A002764 n)
-
-end
-
-end A327970.P16325976713737781500
 
 /-!
 # A327971: Bitwise XOR of trajectories of rule 30 and its mirror image, rule 86, when both are started from a lone 1 cell: a(n) = A110240(n) XOR A265281(n).

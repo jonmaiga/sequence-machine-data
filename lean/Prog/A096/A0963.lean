@@ -217,21 +217,6 @@ end
 
 end A096301.P250167618403619755
 
-/-! ## A096301.P6822769982350549819
-
-`A007954(A066588(n+1)%A232776(n+1))`
--/
-
-namespace A096301.P6822769982350549819
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007954 (Int.tmod (A066588 (n + 1)) (A232776 (n + 1))).toNat
-
-end
-
-end A096301.P6822769982350549819
-
 /-!
 # A096302: Number of combinations of two natural numbers that together have n digits.
 
@@ -6426,42 +6411,6 @@ end
 
 end A096362.P9303520249751679880
 
-/-! ## A096362.P2683125444588683439
-
-`p?[A058036(n)]%A058052(n+2)`
--/
-
-namespace A096362.P2683125444588683439
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A058036 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)) (A058052 (n + 2))
-
-end
-
-end A096362.P2683125444588683439
-
-/-! ## A096362.P6764930627622948920
-
-`p?[A058036(n)%A000203(A022112(n))]`
--/
-
-namespace A096362.P6764930627622948920
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A058036 n) (A000203 (A022112 n).toNat)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
-
-end
-
-end A096362.P6764930627622948920
-
 /-!
 # A096363: Length of repeating cycle of the final n digits in the Fibonacci sequence.
 
@@ -10624,27 +10573,6 @@ def P14462218165806246704.Spec : Prop :=
   ∀ n, P14462218165806246704.a n = (A096383 (n + 4) : ℚ)
 
 end A096383
-
-/-!
-# A096385: a(n) = smallest prime p with p^n mod n = 1.
-
-The programs for A096385, there is no canonical definition to state claims against.
--/
-
-/-! ## A096385.P1526684779485440312
-
-`A050921(A163457(2*(n+2))%A096267(2*(n+1)))`
--/
-
-namespace A096385.P1526684779485440312
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A050921 (Int.tmod (A163457 (2 * (n + 2))) (A096267 (2 * (n + 1)))).toNat
-
-end
-
-end A096385.P1526684779485440312
 
 /-!
 # A096386: Number of numbers <= n which are divisible by 2 or 3.

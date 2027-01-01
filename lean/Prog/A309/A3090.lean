@@ -1835,21 +1835,6 @@ end
 
 end A309019.P12291247023029931693
 
-/-! ## A309019.P10166620799617912276
-
-`A243113(A305989(n)%A036432(n))`
--/
-
-namespace A309019.P10166620799617912276
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A243113 (Int.tmod (A305989 n) (A036432 n)).toNat
-
-end
-
-end A309019.P10166620799617912276
-
 /-! ## A309019.P2806822302442570801
 
 `∑{e}[A000244(n), A194422(A020651(#))]`
@@ -3527,21 +3512,6 @@ end A309048
 
 The programs for A309049, there is no canonical definition to state claims against.
 -/
-
-/-! ## A309049.P16427460085233638312
-
-`round(sqrt(A301422(n+1)%(A337441(n)+1)+1))`
--/
-
-namespace A309049.P16427460085233638312
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway (Real.sqrt (Int.tmod (A301422 (n + 1)) (A337441 n + 1) + 1 : ℝ))
-
-end
-
-end A309049.P16427460085233638312
 
 /-! ## A309049.P5090616147703243217
 

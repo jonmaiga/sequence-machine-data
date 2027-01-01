@@ -35,7 +35,6 @@ import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
-import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C050
@@ -49,6 +48,7 @@ import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
+import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C001
@@ -981,6 +981,21 @@ end
 
 end A274820.P12763683468495893384
 
+/-! ## A274820.P17060594582387382850
+
+`A023443(A274821(n))`
+-/
+
+namespace A274820.P17060594582387382850
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A023443 (A274821 n).toNat
+
+end
+
+end A274820.P17060594582387382850
+
 /-! ## A274820.P1195392008770565523
 
 `A023445(A274821(n)+2)`
@@ -1025,21 +1040,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A274820.P17312152817585040267
-
-/-! ## A274820.P1377377312538867997
-
-`A023443(A274821(n)%(n+2))`
--/
-
-namespace A274820.P1377377312538867997
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A023443 (Int.tmod (A274821 n) (n + 2 : ℤ)).toNat
-
-end
-
-end A274820.P1377377312538867997
 
 /-! ## A274820.P6950669005836231627
 
@@ -3047,21 +3047,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A274841.P6355032841117225996
-
-/-! ## A274841.P12240498417487772068
-
-`A067043(A291146(n)%A340757(2*n+3))`
--/
-
-namespace A274841.P12240498417487772068
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A067043 (Int.tmod (A291146 n) (A340757 (2 * n + 3))).toNat
-
-end
-
-end A274841.P12240498417487772068
 
 /-!
 # A274842: Number of set partitions of [n] such that the difference between each element and its block index is a multiple of nine.

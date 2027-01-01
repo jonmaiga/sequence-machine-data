@@ -3244,27 +3244,6 @@ end
 end A088327.P14237832061937776384
 
 /-!
-# A088328: Table read by rows where row n contains lower twin primes of the form k*A002110(n)-1 in the range 0 < k < A006094(n+1).
-
-The programs for A088328, there is no canonical definition to state claims against.
--/
-
-/-! ## A088328.P5750254131312782998
-
-`A001359(A274640(n)%A007810(n+1))`
--/
-
-namespace A088328.P5750254131312782998
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001359 (Int.tmod (A274640 n) (A007810 (n + 1))).toNat
-
-end
-
-end A088328.P5750254131312782998
-
-/-!
 # A088331: Numbers k such that all numbers between the largest prime preceding k! and the smallest prime following k! + k are composite.
 
 The programs for A088331, there is no canonical definition to state claims against.

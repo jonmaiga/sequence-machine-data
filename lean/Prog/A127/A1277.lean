@@ -1535,21 +1535,6 @@ end
 
 end A127708.P11804576617560744271
 
-/-! ## A127708.P4070685545678718872
-
-`A037291(n%(n+1)+1)%A127707(n+1)`
--/
-
-namespace A127708.P4070685545678718872
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A037291 (n % (n + 1) + 1)) (A127707 (n + 1))
-
-end
-
-end A127708.P4070685545678718872
-
 /-! ## A127708.P4870772612121885499
 
 `A112624(n+1)-A071521(A112624(n+1))`
@@ -3852,35 +3837,6 @@ def P9683318305757121311.Spec : Prop :=
 
 end A127722
 
-/-! ## A127722.P882609819656999202
-
-`floor(sqrt(∑[(2*n+1)²]))%∑[n+2]`
--/
-
-namespace A127722.P882609819656999202
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (2 * n + 1) ^ 2
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 2
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.sqrt (∑ j ∈ Finset.range (n + 1), f1 j) % (∑ j ∈ Finset.range (n + 1), f2 j)
-
-end
-
-end A127722.P882609819656999202
-
-namespace A127722
-
-/-- `floor(sqrt(∑[(2*n+1)²]))%∑[n+2]` -/
-def P882609819656999202.Spec : Prop :=
-  ∀ n, (P882609819656999202.a n : ℤ) = A127722 (n + 1)
-
-end A127722
-
 /-! ## A127722.P13576088759359056713
 
 `ceil(sqrt(C(2*n+3, 2*n)+1))-1`
@@ -5891,32 +5847,6 @@ namespace A127736
 /-- `floor(C(∑[n+3+n], 2)/(n+3))` -/
 def P7128180557630540677.Spec : Prop :=
   ∀ n, P7128180557630540677.a n = A127736 (n + 1)
-
-end A127736
-
-/-! ## A127736.P800945843130359017
-
-`n*∑[n%(n+1)+2]+n+1`
--/
-
-namespace A127736.P800945843130359017
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n % (n + 1) + 2
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n * (∑ j ∈ Finset.range (n + 1), f1 j) + (n + 1)
-
-end
-
-end A127736.P800945843130359017
-
-namespace A127736
-
-/-- `n*∑[n%(n+1)+2]+n+1` -/
-def P800945843130359017.Spec : Prop :=
-  ∀ n, (P800945843130359017.a n : ℤ) = A127736 (n + 1)
 
 end A127736
 

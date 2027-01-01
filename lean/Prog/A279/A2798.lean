@@ -273,27 +273,6 @@ end
 end A279806.P16814713706467871412
 
 /-!
-# A279807: Decimal representation of the x-axis, from the origin to the right edge, of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 201", based on the 5-celled von Neumann neighborhood.
-
-The programs for A279807, there is no canonical definition to state claims against.
--/
-
-/-! ## A279807.P3146323834752113680
-
-`A277826(A279943(n)%A177912(3*n+2))`
--/
-
-namespace A279807.P3146323834752113680
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A277826 (Int.tmod (A279943 n) (A177912 (3 * n + 2))).toNat
-
-end
-
-end A279807.P3146323834752113680
-
-/-!
 # A279808: Binary representation of the x-axis, from the left edge to the origin, of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 203", based on the 5-celled von Neumann neighborhood.
 
 The programs for A279808, there is no canonical definition to state claims against.
@@ -3317,24 +3296,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A279857.P5516057272567535989
-
-/-! ## A279857.P7669403375557069819
-
-`p?[A003995(n+1)%A094379(n)]`
--/
-
-namespace A279857.P7669403375557069819
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A003995 (n + 1)) (A094379 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
-
-end
-
-end A279857.P7669403375557069819
 
 /-!
 # A279858: Next term is uniquely the sum of 4 earlier terms.
@@ -6440,12 +6401,12 @@ def P15168887197681408912.Spec : Prop :=
 
 end A279891
 
-/-! ## A279891.P15812471212818341376
+/-! ## A279891.P874503148662613893
 
-`∑[abs(T(n-1,k))]` with `a(0)=0, a(1)=2`
+`∑[T(n-1,k)]` with `a(0)=0, a(1)=2`
 -/
 
-namespace A279891.P15812471212818341376
+namespace A279891.P874503148662613893
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 2] fun n f1 =>
@@ -6456,123 +6417,13 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A279891.P15812471212818341376
+end A279891.P874503148662613893
 
 namespace A279891
 
-/-- `∑[abs(T(n-1,k))]` -/
-def P15812471212818341376.Spec : Prop :=
-  ∀ n, (P15812471212818341376.a n : ℤ) = A279891 n
-
-end A279891
-
-/-! ## A279891.P3715612302079733890
-
-`∑[dr(T(n-1,k))]` with `a(0)=0, a(1)=2`
--/
-
-namespace A279891.P3715612302079733890
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 2] fun n f1 =>
-  SequenceMachineLib.digitalRoot ((SequenceMachineLib.triUp f1 n : ℕ) : ℤ)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A279891.P3715612302079733890
-
-namespace A279891
-
-/-- `∑[dr(T(n-1,k))]` -/
-def P3715612302079733890.Spec : Prop :=
-  ∀ n, (P3715612302079733890.a n : ℤ) = A279891 n
-
-end A279891
-
-/-! ## A279891.P10424161757845500447
-
-`∑[floor(T(n-1,k))]` with `a(0)=0, a(1)=2`
-
-`floor` is left out, it is the identity on integers.
--/
-
-namespace A279891.P10424161757845500447
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 2] fun n f1 =>
-  SequenceMachineLib.triUp f1 n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A279891.P10424161757845500447
-
-namespace A279891
-
-/-- `∑[floor(T(n-1,k))]` -/
-def P10424161757845500447.Spec : Prop :=
-  ∀ n, (P10424161757845500447.a n : ℤ) = A279891 n
-
-end A279891
-
-/-! ## A279891.P11041084879202072081
-
-`∑[ceil(T(n-1,k))]` with `a(0)=0, a(1)=2`
-
-`ceil` is left out, it is the identity on integers.
--/
-
-namespace A279891.P11041084879202072081
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 2] fun n f1 =>
-  SequenceMachineLib.triUp f1 n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A279891.P11041084879202072081
-
-namespace A279891
-
-/-- `∑[ceil(T(n-1,k))]` -/
-def P11041084879202072081.Spec : Prop :=
-  ∀ n, (P11041084879202072081.a n : ℤ) = A279891 n
-
-end A279891
-
-/-! ## A279891.P5240617673688393418
-
-`∑[round(T(n-1,k))]` with `a(0)=0, a(1)=2`
-
-`round` is left out, it is the identity on integers.
--/
-
-namespace A279891.P5240617673688393418
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 2] fun n f1 =>
-  SequenceMachineLib.triUp f1 n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A279891.P5240617673688393418
-
-namespace A279891
-
-/-- `∑[round(T(n-1,k))]` -/
-def P5240617673688393418.Spec : Prop :=
-  ∀ n, (P5240617673688393418.a n : ℤ) = A279891 n
+/-- `∑[T(n-1,k)]` -/
+def P874503148662613893.Spec : Prop :=
+  ∀ n, (P874503148662613893.a n : ℤ) = A279891 n
 
 end A279891
 
@@ -6600,32 +6451,6 @@ def P9981405799574169008.Spec : Prop :=
 /-- Found by the tactic `unfold_ring`. -/
 theorem P9981405799574169008.correct : P9981405799574169008.Spec := by
   sequence_tactic Tactics.unfold_ring [A279891] [A279891.P9981405799574169008.a, A279891.P11915647867805557395.a] []
-
-end A279891
-
-/-! ## A279891.P4656124997786155538
-
-`∑[T(n-1,k)%3]` with `a(0)=0, a(1)=2`
--/
-
-namespace A279891.P4656124997786155538
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 2] fun n f1 =>
-  SequenceMachineLib.triUp f1 n % 3
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A279891.P4656124997786155538
-
-namespace A279891
-
-/-- `∑[T(n-1,k)%3]` -/
-def P4656124997786155538.Spec : Prop :=
-  ∀ n, (P4656124997786155538.a n : ℤ) = A279891 n
 
 end A279891
 

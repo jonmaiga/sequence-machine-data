@@ -165,23 +165,23 @@ end
 
 end A239000.P8296593139729251048
 
-/-! ## A239000.P9100826092532451073
+/-! ## A239000.P4508985921504268021
 
-`A200650(n+1)+∑{e}[A193649(n), (3%#)%3]`
+`A200650(n+1)+∑{e}[A193649(n), 3%#]`
 -/
 
-namespace A239000.P9100826092532451073
+namespace A239000.P4508985921504268021
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A193649 n
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A200650 (n + 1) + ((∑ p ∈ Nat.primeFactors (f1 n).natAbs, 3 % Nat.factorization (f1 n).natAbs p % 3 : ℕ) : ℤ)
+  A200650 (n + 1) + ((∑ p ∈ Nat.primeFactors (f1 n).natAbs, 3 % Nat.factorization (f1 n).natAbs p : ℕ) : ℤ)
 
 end
 
-end A239000.P9100826092532451073
+end A239000.P4508985921504268021
 
 /-! ## A239000.P7205960052037969000
 
@@ -870,21 +870,6 @@ end
 
 end A239009.P6124118371108380249
 
-/-! ## A239009.P4826119872066782560
-
-`A051204(A076212(n+1)%(A048674(n+4)+1))`
--/
-
-namespace A239009.P4826119872066782560
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A051204 (Int.tmod (A076212 (n + 1)) (A048674 (n + 4) + 1)).toNat
-
-end
-
-end A239009.P4826119872066782560
-
 /-!
 # A239010: Exponents m such that the decimal expansion of 5^m exhibits its first zero from the right later than any previous exponent.
 
@@ -1369,21 +1354,6 @@ end A239016.P13394640721249625208
 
 The programs for A239017, there is no canonical definition to state claims against.
 -/
-
-/-! ## A239017.P12765976685258640883
-
-`A007932(A101886(n+1)%A324947(n+4))`
--/
-
-namespace A239017.P12765976685258640883
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007932 (Int.tmod (A101886 (n + 1)) (A324947 (n + 4))).toNat
-
-end
-
-end A239017.P12765976685258640883
 
 /-! ## A239017.P16271023135588686876
 
@@ -7290,21 +7260,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A239066.P13401888097292002636
-
-/-! ## A239066.P4988244517473469749
-
-`A239067(n+1)%A324792(n)`
--/
-
-namespace A239066.P4988244517473469749
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A239067 (n + 1)) (A324792 n)
-
-end
-
-end A239066.P4988244517473469749
 
 /-!
 # A239071: Numbers k such that k+x+y is a triangular number (A000217), where x and y are the two triangular numbers nearest to k.

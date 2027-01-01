@@ -1879,21 +1879,6 @@ end
 
 end A265826.P5152341168929924637
 
-/-! ## A265826.P8881621056557728580
-
-`round(a(n-1)+ϕ*a(n-2))%A125805(n)` with `a(0)=1, a(1)=1, a(2)=2`
--/
-
-namespace A265826.P8881621056557728580
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1, 2] fun n a =>
-  Int.tmod (SequenceMachineLib.roundAway ((a (n - 1) : ℝ) + Real.goldenRatio * (a (n - 2) : ℝ))) (A125805 n)
-
-end
-
-end A265826.P8881621056557728580
-
 /-!
 # A265829: Expansion of Product_{k>=1} 1/(1 - (4*k-2)*x^(4*k-2)).
 

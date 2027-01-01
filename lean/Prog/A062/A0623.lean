@@ -14752,21 +14752,6 @@ end A062351.P2554431836664518787
 The programs for A062352, there is no canonical definition to state claims against.
 -/
 
-/-! ## A062352.P9766366630119909951
-
-`A084837(A033620(n+1)%A217934(2*n+5))`
--/
-
-namespace A062352.P9766366630119909951
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A084837 (Int.tmod (A033620 (n + 1)) (A217934 (2 * n + 5))).toNat
-
-end
-
-end A062352.P9766366630119909951
-
 /-! ## A062352.P5103138347944970586
 
 `A004086(A084837(n+1))`
@@ -16412,26 +16397,26 @@ def P5966883320426893807.Spec : Prop :=
 
 end A062356
 
-/-! ## A062356.P6314326358706476942
+/-! ## A062356.P1851655836267034227
 
-`floor((n+1)/A002260(C(A039649(n+1), 2))%(n+2))`
+`floor((n+1)/A002260(C(A039649(n+1), 2)))`
 -/
 
-namespace A062356.P6314326358706476942
+namespace A062356.P1851655836267034227
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n + 1 : ℚ) / (Int.tmod (A002260 (Nat.choose (A039649 (n + 1)).toNat 2)) (n + 2 : ℤ) : ℚ)⌋
+  ⌊(n + 1 : ℚ) / (A002260 (Nat.choose (A039649 (n + 1)).toNat 2) : ℚ)⌋
 
 end
 
-end A062356.P6314326358706476942
+end A062356.P1851655836267034227
 
 namespace A062356
 
-/-- `floor((n+1)/A002260(C(A039649(n+1), 2))%(n+2))` -/
-def P6314326358706476942.Spec : Prop :=
-  ∀ n, P6314326358706476942.a n = A062356 (n + 1)
+/-- `floor((n+1)/A002260(C(A039649(n+1), 2)))` -/
+def P1851655836267034227.Spec : Prop :=
+  ∀ n, P1851655836267034227.a n = A062356 (n + 1)
 
 end A062356
 

@@ -1814,26 +1814,26 @@ theorem P1343513127530858253.correct : P1343513127530858253.Spec := by
 
 end A139125
 
-/-! ## A139125.P16714607143178461107
+/-! ## A139125.P1215661470915669032
 
-`a(n-1)+A137345(n+1)%A004273(n)` with `a(0)=0, a(1)=1, a(2)=3`
+`a(n-1)+A137345(n+1)` with `a(0)=0, a(1)=1, a(2)=3`
 -/
 
-namespace A139125.P16714607143178461107
+namespace A139125.P1215661470915669032
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.rec [0, 1, 3] fun n a =>
-  a (n - 1) + Int.tmod (A137345 (n + 1)) (A004273 n)
+  a (n - 1) + A137345 (n + 1)
 
 end
 
-end A139125.P16714607143178461107
+end A139125.P1215661470915669032
 
 namespace A139125
 
-/-- `a(n-1)+A137345(n+1)%A004273(n)` -/
-def P16714607143178461107.Spec : Prop :=
-  ∀ n, P16714607143178461107.a n = A139125 n
+/-- `a(n-1)+A137345(n+1)` -/
+def P1215661470915669032.Spec : Prop :=
+  ∀ n, P1215661470915669032.a n = A139125 n
 
 end A139125
 
@@ -7977,21 +7977,6 @@ end
 
 end A139169.P12848791384749100644
 
-/-! ## A139169.P11370943482064600721
-
-`A056239(A139171(n+1)%(n+3))`
--/
-
-namespace A139169.P11370943482064600721
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A056239 (Int.tmod (A139171 (n + 1)) (n + 3 : ℤ)).toNat
-
-end
-
-end A139169.P11370943482064600721
-
 /-! ## A139169.P9011843722545350232
 
 `A003963(2*A139171(n+1))`
@@ -9979,32 +9964,6 @@ namespace A139179
 /-- `(n*fp[n²²])%(n+1)` -/
 def P7434413155644991025.Spec : Prop :=
   ∀ n, (P7434413155644991025.a n : ℤ) = A139179 n
-
-end A139179
-
-/-! ## A139179.P5024075501646163437
-
-`(n+1-fp[n²²])%(n+1)`
--/
-
-namespace A139179.P5024075501646163437
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (n ^ 2) ^ 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ((n + 1 : ℤ) - (SequenceMachineLib.nth (fun j => n < f1 j) 0 : ℤ)) (n + 1 : ℤ)
-
-end
-
-end A139179.P5024075501646163437
-
-namespace A139179
-
-/-- `(n+1-fp[n²²])%(n+1)` -/
-def P5024075501646163437.Spec : Prop :=
-  ∀ n, P5024075501646163437.a n = A139179 n
 
 end A139179
 

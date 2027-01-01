@@ -3507,32 +3507,6 @@ def P5219125307903279580.Spec : Prop :=
 
 end A181120
 
-/-! ## A181120.P11660592971805193033
-
-`∑[round(n²/12)%(2*n+1)²]`
--/
-
-namespace A181120.P11660592971805193033
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway ((n ^ 2 : ℚ) / 12)) ((2 * n + 1) ^ 2 : ℤ)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A181120.P11660592971805193033
-
-namespace A181120
-
-/-- `∑[round(n²/12)%(2*n+1)²]` -/
-def P11660592971805193033.Spec : Prop :=
-  ∀ n, P11660592971805193033.a n = A181120 n
-
-end A181120
-
 /-! ## A181120.P18149045975253903267
 
 `∑[ceil(a(n-2)+(n-2)/3)]` with `a(0)=0, a(1)=0`
@@ -4086,36 +4060,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A181124.P15806403550617238840
-
-/-! ## A181124.P1462109203040984965
-
-`A152045(A080036(n)%A147858(2*(n+2)))`
--/
-
-namespace A181124.P1462109203040984965
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A152045 (Int.tmod (A080036 n) (A147858 (2 * (n + 2)))).toNat
-
-end
-
-end A181124.P1462109203040984965
-
-/-! ## A181124.P17828748377171909186
-
-`A152045(A080036(n))%A000040(A089574(n+1))`
--/
-
-namespace A181124.P17828748377171909186
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A152045 (A080036 n).toNat) (A000040 (A089574 (n + 1)).toNat)
-
-end
-
-end A181124.P17828748377171909186
 
 /-!
 # A181125: Difference of two positive 6th powers.
@@ -12802,21 +12746,6 @@ end A181195.P3687513583616025459
 
 The programs for A181196, there is no canonical definition to state claims against.
 -/
-
-/-! ## A181196.P16733010824047317424
-
-`A227578(n+1)%A036340(n)`
--/
-
-namespace A181196.P16733010824047317424
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A227578 (n + 1)) (A036340 n)
-
-end
-
-end A181196.P16733010824047317424
 
 /-! ## A181196.P1207696762511088262
 

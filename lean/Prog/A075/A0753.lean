@@ -99,13 +99,12 @@ import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
-import Seq.Opaque.C018
+import Seq.Opaque.C017
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
@@ -2727,26 +2726,26 @@ def P18389973731678365503.Spec : Prop :=
 
 end A075312
 
-/-! ## A075312.P10064953799924806687
+/-! ## A075312.P13129507869654356427
 
-`abs(floor(ϕ²*(n+1)%(n+2))*ceil(ϕ*(n+1)-and(1, 2*n+1)))`
+`abs(floor(ϕ²*(n+1))*ceil(ϕ*(n+1)-and(1, 2*n+1)))`
 -/
 
-namespace A075312.P10064953799924806687
+namespace A075312.P13129507869654356427
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |⌊Real.goldenRatio ^ 2 * (((n + 1) % (n + 2) : ℕ) : ℝ)⌋ * ⌈Real.goldenRatio * (n + 1 : ℝ) - (Nat.land 1 (2 * n + 1) : ℝ)⌉|
+  |⌊Real.goldenRatio ^ 2 * (n + 1 : ℝ)⌋ * ⌈Real.goldenRatio * (n + 1 : ℝ) - (Nat.land 1 (2 * n + 1) : ℝ)⌉|
 
 end
 
-end A075312.P10064953799924806687
+end A075312.P13129507869654356427
 
 namespace A075312
 
-/-- `abs(floor(ϕ²*(n+1)%(n+2))*ceil(ϕ*(n+1)-and(1, 2*n+1)))` -/
-def P10064953799924806687.Spec : Prop :=
-  ∀ n, P10064953799924806687.a n = A075312 (n + 1)
+/-- `abs(floor(ϕ²*(n+1))*ceil(ϕ*(n+1)-and(1, 2*n+1)))` -/
+def P13129507869654356427.Spec : Prop :=
+  ∀ n, P13129507869654356427.a n = A075312 (n + 1)
 
 end A075312
 
@@ -8978,10 +8977,29 @@ end A075348.P7655153343907347373
 /-!
 # A075349: a(1) = 1; first differences follow the pattern 1,2,2,3,3,3,4,4,4,4,5,5,5,5,5,..., i.e., the next n differences are n.
 
-The programs for A075349, the canonical program `A075349.P18258472032741839395` is in `Seq.B000.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A075349 has offset 1).
+The programs for A075349, the canonical program `A075349.P13532689279492605963` is in `Seq.B000.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A075349 has offset 1).
 
 The definition of A075349 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
+
+/-! ## A075349.P13532689279492605963
+
+`∑[∑[T(n-1,k)]]` with `a(0)=1, a(1)=0, a(2)=1`
+
+The canonical program, it is in `Seq.B000.C014`.
+-/
+
+namespace A075349
+
+/-- `∑[∑[T(n-1,k)]]` -/
+def P13532689279492605963.Spec : Prop :=
+  ∀ n, (P13532689279492605963.a n : ℤ) = A075349 (n + 1)
+
+theorem P13532689279492605963.correct : P13532689279492605963.Spec := by
+  intro n
+  simp only [A075349, Nat.add_sub_cancel]
+
+end A075349
 
 /-! ## A075349.P8167850121352506785
 
@@ -9016,54 +9034,6 @@ namespace A075349
 /-- `∑[fp[∑[char[1]+n]]]` -/
 def P8167850121352506785.Spec : Prop :=
   ∀ n, (P8167850121352506785.a n : ℤ) = A075349 (n + 1)
-
-end A075349
-
-/-! ## A075349.P18258472032741839395
-
-`∑[∑[abs(T(n-1,k))]]` with `a(0)=1, a(1)=0, a(2)=1`
-
-The canonical program, it is in `Seq.B000.C014`.
--/
-
-namespace A075349
-
-/-- `∑[∑[abs(T(n-1,k))]]` -/
-def P18258472032741839395.Spec : Prop :=
-  ∀ n, (P18258472032741839395.a n : ℤ) = A075349 (n + 1)
-
-theorem P18258472032741839395.correct : P18258472032741839395.Spec := by
-  intro n
-  simp only [A075349, Nat.add_sub_cancel]
-
-end A075349
-
-/-! ## A075349.P14050704233947702708
-
-`∑[∑[T(n-1,k)²]]` with `a(0)=1, a(1)=0, a(2)=1`
--/
-
-namespace A075349.P14050704233947702708
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.rec [1, 0, 1] fun n f2 =>
-  SequenceMachineLib.triUp f2 n ^ 2
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A075349.P14050704233947702708
-
-namespace A075349
-
-/-- `∑[∑[T(n-1,k)²]]` -/
-def P14050704233947702708.Spec : Prop :=
-  ∀ n, (P14050704233947702708.a n : ℤ) = A075349 (n + 1)
 
 end A075349
 
@@ -9126,35 +9096,6 @@ def P15399587111210391674.Spec : Prop :=
 
 end A075349
 
-/-! ## A075349.P13221556235141085150
-
-`∑[∑[T(n-1,k)%2]]` with `a(0)=1, a(1)=0, a(2)=1`
--/
-
-namespace A075349.P13221556235141085150
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.rec [1, 0, 1] fun n f2 =>
-  SequenceMachineLib.triUp f2 n % 2
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A075349.P13221556235141085150
-
-namespace A075349
-
-/-- `∑[∑[T(n-1,k)%2]]` -/
-def P13221556235141085150.Spec : Prop :=
-  ∀ n, (P13221556235141085150.a n : ℤ) = A075349 (n + 1)
-
-end A075349
-
 /-! ## A075349.P1849138333422038831
 
 `∑[1+row(row(C(n, 2)))]`
@@ -9207,35 +9148,6 @@ namespace A075349
 /-- `∑[∑[sqrt(T(n-2,k))]]` -/
 def P11662849543879996187.Spec : Prop :=
   ∀ n, P11662849543879996187.a n = (A075349 (n + 1) : ℝ)
-
-end A075349
-
-/-! ## A075349.P8544672055173668091
-
-`∑[∑[ceil(T(n-1,k)/2)]]` with `a(0)=1, a(1)=0, a(2)=1`
--/
-
-namespace A075349.P8544672055173668091
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.rec [1, 0, 1] fun n f2 =>
-  ⌈((SequenceMachineLib.triUp f2 n : ℤ) : ℚ) / 2⌉
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A075349.P8544672055173668091
-
-namespace A075349
-
-/-- `∑[∑[ceil(T(n-1,k)/2)]]` -/
-def P8544672055173668091.Spec : Prop :=
-  ∀ n, P8544672055173668091.a n = A075349 (n + 1)
 
 end A075349
 

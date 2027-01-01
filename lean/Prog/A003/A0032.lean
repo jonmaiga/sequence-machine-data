@@ -3153,35 +3153,6 @@ def P881261175939264495.Spec : Prop :=
 
 end A003231
 
-/-! ## A003231.P18309800171459556692
-
-`∑[3+Δ[floor(n/ϕ)]%2]`
--/
-
-namespace A003231.P18309800171459556692
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℝ) / Real.goldenRatio⌋
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  3 + Int.tmod (f2 (n + 1) - f2 n) 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A003231.P18309800171459556692
-
-namespace A003231
-
-/-- `∑[3+Δ[floor(n/ϕ)]%2]` -/
-def P18309800171459556692.Spec : Prop :=
-  ∀ n, P18309800171459556692.a n = A003231 (n + 1)
-
-end A003231
-
 /-! ## A003231.P2196001221931615104
 
 `∑[val(Δ[floor(ϕ*n)], 2)+3]`

@@ -1634,24 +1634,6 @@ end
 
 end A104407.P3636102862826321976
 
-/-! ## A104407.P9825550212940651788
-
-`∑[(A104404(n+1)%A000001(n+1))%A000688(n+1)]`
--/
-
-namespace A104407.P9825550212940651788
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Int.tmod (A104404 (n + 1)) (A000001 (n + 1))) (A000688 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A104407.P9825550212940651788
-
 /-! ## A104407.P6231889382645943776
 
 `∑[A104404(n+1)-A238877(Δ[n²])]`
@@ -5932,6 +5914,27 @@ end
 
 end A104464.P15666586165975137227
 
+/-! ## A104464.P155869822840634595
+
+`∑[Δ[A072758(n)]]`
+-/
+
+namespace A104464.P155869822840634595
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A072758 n
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f2 (n + 1) - f2 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A104464.P155869822840634595
+
 /-! ## A104464.P11174449677155886472
 
 `fo[A072759(n)-1]`
@@ -5949,27 +5952,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A104464.P11174449677155886472
-
-/-! ## A104464.P18271628839450611291
-
-`∑[Δ[A072758(n)]%30]`
--/
-
-namespace A104464.P18271628839450611291
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A072758 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) 30
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A104464.P18271628839450611291
 
 /-!
 # A104466: a(n) is the least k with n distinct prime factors such that the sum of its prime factors (counting multiplicity) divides k, or 0 if no such k exists. First member of A036844 with n distinct prime factors.
@@ -8562,24 +8544,6 @@ end
 
 end A104484.P1926245670534665864
 
-/-! ## A104484.P8086274428713007232
-
-`∑{e}[A105267(n)%A000040(n+1)², #]`
--/
-
-namespace A104484.P8086274428713007232
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A105267 n) (A000040 (n + 1) ^ 2)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ p ∈ Nat.primeFactors (f1 n).natAbs, Nat.factorization (f1 n).natAbs p
-
-end
-
-end A104484.P8086274428713007232
-
 /-! ## A104484.P6347581228989563961
 
 `∑{d}[A105267(n), A001221(A014963(#))]`
@@ -9264,6 +9228,21 @@ end
 
 end A104488.P14395639769304007190
 
+/-! ## A104488.P13753672239576980466
+
+`A104404(n+1)%A000688(n+1)`
+-/
+
+namespace A104488.P13753672239576980466
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A104404 (n + 1)) (A000688 (n + 1))
+
+end
+
+end A104488.P13753672239576980466
+
 /-! ## A104488.P1211011979051468326
 
 `A104404(n+1)-∑{d}[n+1, A188585(#)]`
@@ -9350,21 +9329,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A104488.P92976697645476563
-
-/-! ## A104488.P13679156995452604461
-
-`(A104404(n+1)%A000001(n+1))%A000688(n+1)`
--/
-
-namespace A104488.P13679156995452604461
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Int.tmod (A104404 (n + 1)) (A000001 (n + 1))) (A000688 (n + 1))
-
-end
-
-end A104488.P13679156995452604461
 
 /-! ## A104488.P16262202492072951257
 

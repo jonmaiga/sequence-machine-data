@@ -7,7 +7,6 @@ import Seq.B000.C003
 import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
-import Seq.B000.C007
 import Seq.B000.C008
 import Seq.B000.C010
 import Seq.B000.C011
@@ -5272,21 +5271,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A344446.P14480566429989125990
-
-/-! ## A344446.P17301309769356548626
-
-`A282290(A029177(n)%A282277(n+1))`
--/
-
-namespace A344446.P17301309769356548626
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A282290 (Int.tmod (A029177 n) (A282277 (n + 1))).toNat
-
-end
-
-end A344446.P17301309769356548626
 
 /-!
 # A344447: Number T(n,k) of partitions of n into k semiprimes; triangle T(n,k), n>=0, read by rows.

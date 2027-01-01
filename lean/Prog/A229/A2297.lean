@@ -42,6 +42,7 @@ import Seq.B000.C044
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
+import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C006
@@ -1651,21 +1652,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A229724.P17010975292564787739
-
-/-! ## A229724.P8817426519237024623
-
-`A000194(A029666(n)%A246492(n+1))`
--/
-
-namespace A229724.P8817426519237024623
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000194 (Int.tmod (A029666 n) (A246492 (n + 1))).toNat
-
-end
-
-end A229724.P8817426519237024623
 
 /-! ## A229724.P13774908403435386519
 
@@ -5223,29 +5209,6 @@ namespace A229763
 /-- `and(n-1, -(n+1+n))+1` -/
 def P12827425027681042359.Spec : Prop :=
   ∀ n, P12827425027681042359.a n = A229763 n
-
-end A229763
-
-/-! ## A229763.P10439634125809751256
-
-`and(n, -(2*n+1))%(n+1)`
--/
-
-namespace A229763.P10439634125809751256
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Int.land (n : ℤ) (-(2 * n + 1 : ℤ))) (n + 1 : ℤ)
-
-end
-
-end A229763.P10439634125809751256
-
-namespace A229763
-
-/-- `and(n, -(2*n+1))%(n+1)` -/
-def P10439634125809751256.Spec : Prop :=
-  ∀ n, P10439634125809751256.a n = A229763 n
 
 end A229763
 

@@ -6094,21 +6094,6 @@ end
 
 end A068644.P16462523589964653907
 
-/-! ## A068644.P2868364902951902615
-
-`row(A068643(n+1)%A068643(2*n+3))`
--/
-
-namespace A068644.P2868364902951902615
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.triRow (Int.tmod (A068643 (n + 1)) (A068643 (2 * n + 3))).toNat
-
-end
-
-end A068644.P2868364902951902615
-
 /-!
 # A068652: Numbers such that every cyclic permutation is a prime.
 

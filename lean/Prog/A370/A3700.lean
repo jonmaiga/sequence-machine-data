@@ -3313,21 +3313,6 @@ end
 
 end A370062.P13211381915825860598
 
-/-! ## A370062.P4990725518648902929
-
-`A080098(A144048(n)%A269303(2*(n+2)))`
--/
-
-namespace A370062.P4990725518648902929
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A080098 (Int.tmod (A144048 n) (A269303 (2 * (n + 2)))).toNat
-
-end
-
-end A370062.P4990725518648902929
-
 /-!
 # A370063: Triangle read by rows: T(n,k) is the number of unlabeled loopless multigraphs without endpoints with n edges covering k vertices, 0 <= k <= n.
 
@@ -4798,29 +4783,6 @@ namespace A370078
 /-- `∑{e}[n+1, A007814(A100994(#))]` -/
 def P7098894279137476643.Spec : Prop :=
   ∀ n, P7098894279137476643.a n = A370078 (n + 1)
-
-end A370078
-
-/-! ## A370078.P13393558715422744572
-
-`A056239(A370077(n+1)%A000040(n+1))`
--/
-
-namespace A370078.P13393558715422744572
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A056239 (Int.tmod (A370077 (n + 1)) (A000040 (n + 1))).toNat
-
-end
-
-end A370078.P13393558715422744572
-
-namespace A370078
-
-/-- `A056239(A370077(n+1)%A000040(n+1))` -/
-def P13393558715422744572.Spec : Prop :=
-  ∀ n, P13393558715422744572.a n = A370078 (n + 1)
 
 end A370078
 

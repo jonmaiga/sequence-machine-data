@@ -104,7 +104,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -258,36 +257,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A126103.P298887431358361984
-
-/-! ## A126103.P8539727812072738442
-
-`A088451(A185291(n+1)%A340515(n+2))`
--/
-
-namespace A126103.P8539727812072738442
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A088451 (Int.tmod (A185291 (n + 1)) (A340515 (n + 2))).toNat
-
-end
-
-end A126103.P8539727812072738442
-
-/-! ## A126103.P345957040700655496
-
-`A217895(A062367(n+1)%A293124(n+1))`
--/
-
-namespace A126103.P345957040700655496
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A217895 (Int.tmod (A062367 (n + 1)) (A293124 (n + 1))).toNat
-
-end
-
-end A126103.P345957040700655496
 
 /-!
 # A126105: Prime(n)^2*prime(n+1)...*prime(a(n)) is the least product of consecutive primes which is abundant. Note that only the first term is squared.
@@ -6023,24 +5992,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A126144.P10722212386212393118
-
-/-! ## A126144.P14048823315192171180
-
-`p?[A109790(A028310(n))%A031125(n)]`
--/
-
-namespace A126144.P14048823315192171180
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A109790 (A028310 n).toNat) (A031125 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
-
-end
-
-end A126144.P14048823315192171180
 
 /-! ## A126144.P3918764981902241017
 

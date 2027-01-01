@@ -7,6 +7,34 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A047602.P323530499361867202
+
+`a(n-1)+a(n-6)-a(n-7)` with `a(0)=0, a(1)=1, a(2)=2, a(3)=3, a(4)=4, a(5)=5, a(6)=8`
+-/
+
+namespace A047602.P323530499361867202
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [0, 1, 2, 3, 4, 5, 8] fun n a =>
+  a (n - 1) + a (n - 6) - a (n - 7)
+
+end
+
+end A047602.P323530499361867202
+
+noncomputable section
+
+/-- A047602: Numbers that are congruent to {0, 1, 2, 3, 4, 5} mod 8.
+
+Offset 1, canonical program `A047602.P323530499361867202`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A047602.anchor (n : ℕ) (hn : 1 ≤ n) : A047602 n = (Nat.nth (fun k => k % 8 ∈ ({0, 1, 2, 3, 4, 5} : Finset ℕ)) (n - 1) : ℤ)` in `Proof.A047.A047602`. -/
+def A047602 (n : ℕ) : ℤ :=
+  A047602.P323530499361867202.a (n - 1)
+
+end
+
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A047602.anchor (n : ℕ) (hn : 1 ≤ n) : A047602 n = (Nat.nth (fun k => k % 8 ∈ ({0, 1, 2, 3, 4, 5} : Finset ℕ)) (n - 1) : ℤ)` in `Proof.A047.A047602`. -/
+def A047602.provenance : SequenceMachineLib.Provenance := .verified
+
 /-! ## A047603.P13988479243497432400
 
 `n+1+3*floor(n/5)`
@@ -28893,32 +28921,4 @@ end
 
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A053312.provenance : SequenceMachineLib.Provenance := .assumedProven
-
-/-! ## A053344.P8859789379505194863
-
-`floor((n+1)/25)+floor((n+1)%25/10)+floor(((n+1)%25)%10/5)+(((n+1)%25)%10)%5`
--/
-
-namespace A053344.P8859789379505194863
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n + 1 : ℚ) / 25⌋ + ⌊(((n + 1) % 25 : ℕ) : ℚ) / 10⌋ + ⌊(((n + 1) % 25 % 10 : ℕ) : ℚ) / 5⌋ + (((n + 1) % 25 % 10 % 5 : ℕ) : ℤ)
-
-end
-
-end A053344.P8859789379505194863
-
-noncomputable section
-
-/-- A053344: Minimal number of coins needed to pay n cents using coins of denominations 1, 5, 10, 25 cents.
-
-Offset 1, canonical program `A053344.P8859789379505194863`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A053344 (n : ℕ) : ℤ :=
-  A053344.P8859789379505194863.a (n - 1)
-
-end
-
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A053344.provenance : SequenceMachineLib.Provenance := .assumedProven
 

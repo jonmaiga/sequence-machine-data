@@ -8574,21 +8574,6 @@ end
 
 end A285554.P6264305816564683452
 
-/-! ## A285554.P12330044378406215693
-
-`A285555(n)-A286509(A000096(n+1)+n+1)%A000051(n)`
--/
-
-namespace A285554.P12330044378406215693
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A285555 n - Int.tmod (A286509 (A000096 (n + 1) + (n + 1 : ℤ)).toNat) (A000051 n)
-
-end
-
-end A285554.P12330044378406215693
-
 /-!
 # A285555: Expansion of q^(-2/5) * (r(q^2) + r(q)^2) / 2 in powers of q where r() is the Rogers-Ramanujan continued fraction.
 

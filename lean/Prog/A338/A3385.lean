@@ -93,7 +93,6 @@ import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
-import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
@@ -217,24 +216,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A338504.P3226928783060394946
-
-/-! ## A338504.P8457528031178408757
-
-`A230980((n*and(1, ∑{e}[n+1, #]!))%A244545(n+1))`
--/
-
-namespace A338504.P8457528031178408757
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A230980 (Int.tmod (n * Nat.land 1 (Nat.factorial (∑ p ∈ Nat.primeFactors (f1 n), Nat.factorization (f1 n) p)) : ℤ) (A244545 (n + 1))).toNat
-
-end
-
-end A338504.P8457528031178408757
 
 /-! ## A338504.P396600271362939225
 
@@ -7197,21 +7178,6 @@ end A338572.P11400569588420422069
 The programs for A338573, there is no canonical definition to state claims against.
 -/
 
-/-! ## A338573.P4971733832380693126
-
-`A113881(n+1)%14`
--/
-
-namespace A338573.P4971733832380693126
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A113881 (n + 1)) 14
-
-end
-
-end A338573.P4971733832380693126
-
 /-! ## A338573.P2535617993841116545
 
 `A113881((n+1)^ceil(n/98))`
@@ -8238,36 +8204,6 @@ end
 
 end A338581.P5072705754908203622
 
-/-! ## A338581.P10685413178863278046
-
-`A338582(n+1)%A097400(n)`
--/
-
-namespace A338581.P10685413178863278046
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A338582 (n + 1)) (A097400 n)
-
-end
-
-end A338581.P10685413178863278046
-
-/-! ## A338581.P10348862277759761889
-
-`A338582(n+1)%A063058(n)`
--/
-
-namespace A338581.P10348862277759761889
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A338582 (n + 1)) (A063058 n)
-
-end
-
-end A338581.P10348862277759761889
-
 /-!
 # A338582: Numerators x of resistance values R=x/y that can be obtained by a network of at most 12 one-ohm resistors such that a network of more than 12 one-ohm resistors is needed to obtain the resistance y/x. Denominators are in A338592.
 
@@ -8408,21 +8344,6 @@ end A338585.P82703117864479929
 
 The programs for A338587, there is no canonical definition to state claims against.
 -/
-
-/-! ## A338587.P14557313783815413428
-
-`A338580(n+1)%20`
--/
-
-namespace A338587.P14557313783815413428
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A338580 (n + 1)) 20
-
-end
-
-end A338587.P14557313783815413428
 
 /-! ## A338587.P10158190469866996773
 
@@ -8959,48 +8880,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A338590.P13440670124403864889
-
-/-!
-# A338591: Denominators y of resistance values R=x/y that can be obtained by a network of at most 11 one-ohm resistors such that a network of more than 11 one-ohm resistors is needed to obtain the resistance y/x. Numerators are in A338581.
-
-The programs for A338591, there is no canonical definition to state claims against.
--/
-
-/-! ## A338591.P12242929751620344528
-
-`A338592(n+1)-A338581(n+1)%A338607(n+1)`
--/
-
-namespace A338591.P12242929751620344528
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A338592 (n + 1) - Int.tmod (A338581 (n + 1)) (A338607 (n + 1))
-
-end
-
-end A338591.P12242929751620344528
-
-/-!
-# A338592: Denominators y of resistance values R=x/y that can be obtained by a network of at most 12 one-ohm resistors such that a network of more than 12 one-ohm resistors is needed to obtain the resistance y/x. Numerators are in A338582.
-
-The programs for A338592, there is no canonical definition to state claims against.
--/
-
-/-! ## A338592.P1794193089889417885
-
-`A338581(n+1)+A338591(n+1)%A338607(n+1)`
--/
-
-namespace A338592.P1794193089889417885
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A338581 (n + 1) + Int.tmod (A338591 (n + 1)) (A338607 (n + 1))
-
-end
-
-end A338592.P1794193089889417885
 
 /-!
 # A338593: Number of unlabeled connected nonplanar graphs with n edges with degree >= 3 at each node.

@@ -5003,21 +5003,6 @@ end
 
 end A146156.P613748194934940414
 
-/-! ## A146156.P13666783233675903028
-
-`A057475(A095022(n+1)%A242790(n+1)+1)`
--/
-
-namespace A146156.P13666783233675903028
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A057475 (Int.tmod (A095022 (n + 1)) (A242790 (n + 1)) + 1).toNat
-
-end
-
-end A146156.P13666783233675903028
-
 /-!
 # A146159: Number of n X n binary arrays symmetric under 180 degree rotation with all ones connected only either as two by three or three by two blocks.
 

@@ -90,6 +90,7 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
+import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -964,32 +965,6 @@ namespace A177205
 /-- `∑[round(A038608(n)²/17)]` -/
 def P4878184042417465450.Spec : Prop :=
   ∀ n, P4878184042417465450.a n = A177205 n
-
-end A177205
-
-/-! ## A177205.P16865850678943195734
-
-`∑[round(n²/17)%A002146(n)]`
--/
-
-namespace A177205.P16865850678943195734
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway ((n ^ 2 : ℚ) / 17)) (A002146 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A177205.P16865850678943195734
-
-namespace A177205
-
-/-- `∑[round(n²/17)%A002146(n)]` -/
-def P16865850678943195734.Spec : Prop :=
-  ∀ n, P16865850678943195734.a n = A177205 n
 
 end A177205
 
@@ -5744,29 +5719,8 @@ end A177239
 /-!
 # A177240: Number of K-toothpicks after n stages of 3-D K-toothpick structure defined in Comments.
 
-The programs for A177240, the canonical program `A177240.P6870459608000092388` is in `Seq.B002.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A177240 has offset 0).
-
-The definition of A177240 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 5691 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The programs for A177240, there is no canonical definition to state claims against.
 -/
-
-/-! ## A177240.P6870459608000092388
-
-`A116520(n)%(4*n+5)²`
-
-The canonical program, it is in `Seq.B002.C004`.
--/
-
-namespace A177240
-
-/-- `A116520(n)%(4*n+5)²` -/
-def P6870459608000092388.Spec : Prop :=
-  ∀ n, P6870459608000092388.a n = A177240 n
-
-theorem P6870459608000092388.correct : P6870459608000092388.Spec := by
-  intro n
-  simp only [A177240]
-
-end A177240
 
 /-! ## A177240.P678578246987792971
 
@@ -5787,14 +5741,6 @@ end
 
 end A177240.P678578246987792971
 
-namespace A177240
-
-/-- `A116520(n)+char[A351458(2*n+5)]` -/
-def P678578246987792971.Spec : Prop :=
-  ∀ n, P678578246987792971.a n = A177240 n
-
-end A177240
-
 /-! ## A177240.P11130459139506546002
 
 `A116520(n)*A178334(A178334(2*n+3))`
@@ -5809,14 +5755,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A177240.P11130459139506546002
-
-namespace A177240
-
-/-- `A116520(n)*A178334(A178334(2*n+3))` -/
-def P11130459139506546002.Spec : Prop :=
-  ∀ n, P11130459139506546002.a n = A177240 n
-
-end A177240
 
 /-! ## A177240.P9980827086144143072
 
@@ -5835,14 +5773,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A177240.P9980827086144143072
-
-namespace A177240
-
-/-- `(∑[(1-A261366(n)+n)²]-1)*A178334(A178334(2*n+3))` -/
-def P9980827086144143072.Spec : Prop :=
-  ∀ n, P9980827086144143072.a n = A177240 n
-
-end A177240
 
 /-!
 # A177241: First differences of A177240.
@@ -6717,21 +6647,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A177250.P14239927451641840260
-
-/-! ## A177250.P12689401821634954777
-
-`A046966(A182903(n)%A367902(n+1))`
--/
-
-namespace A177250.P12689401821634954777
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A046966 (Int.tmod (A182903 n) (A367902 (n + 1))).toNat
-
-end
-
-end A177250.P12689401821634954777
 
 /-!
 # A177251: Number of permutations of [n] having no adjacent 3-cycles, i.e., no cycles of the form (i, i+1, i+2).

@@ -74,7 +74,6 @@ import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C019
-import Seq.Opaque.C020
 import Seq.Opaque.C021
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
@@ -29883,6 +29882,29 @@ def P10057381491078431412.Spec : Prop :=
 
 end A138483
 
+/-! ## A138483.P4291897320765004030
+
+`sqrt(A110712(n+1)²)`
+-/
+
+namespace A138483.P4291897320765004030
+noncomputable section
+
+def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
+  Real.sqrt (A110712 (n + 1) ^ 2 : ℝ)
+
+end
+
+end A138483.P4291897320765004030
+
+namespace A138483
+
+/-- `sqrt(A110712(n+1)²)` -/
+def P4291897320765004030.Spec : Prop :=
+  ∀ n, P4291897320765004030.a n = (A138483 (n + 1) : ℝ)
+
+end A138483
+
 /-! ## A138483.P4399350352461924202
 
 `gcd(A000038(n), A110712(n+1))`
@@ -30021,29 +30043,6 @@ namespace A138483
 /-- `A129303(2*(n+1))/A138558(2*(n+1))*A113185(n+1)` -/
 def P3356118827453992294.Spec : Prop :=
   ∀ n, P3356118827453992294.a n = (A138483 (n + 1) : ℚ)
-
-end A138483
-
-/-! ## A138483.P5176284143365564333
-
-`sqrt(A110712(n+1)²%A339736(n+2)²)`
--/
-
-namespace A138483.P5176284143365564333
-noncomputable section
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  Real.sqrt (Int.tmod (A110712 (n + 1) ^ 2) (A339736 (n + 2) ^ 2) : ℝ)
-
-end
-
-end A138483.P5176284143365564333
-
-namespace A138483
-
-/-- `sqrt(A110712(n+1)²%A339736(n+2)²)` -/
-def P5176284143365564333.Spec : Prop :=
-  ∀ n, P5176284143365564333.a n = (A138483 (n + 1) : ℝ)
 
 end A138483
 

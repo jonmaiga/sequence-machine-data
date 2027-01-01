@@ -78,6 +78,7 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
+import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -1025,27 +1026,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A217124.P6663377755657967151
-
-/-!
-# A217125: Numbers n such that n = k/d(k) has exactly 4 solutions, where d(k) = number of divisors of k.
-
-The programs for A217125, there is no canonical definition to state claims against.
--/
-
-/-! ## A217125.P8021442668470673255
-
-`A051346(A005940(n+1)%A074254(n+1))`
--/
-
-namespace A217125.P8021442668470673255
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A051346 (Int.tmod (A005940 (n + 1)) (A074254 (n + 1))).toNat
-
-end
-
-end A217125.P8021442668470673255
 
 /-!
 # A217128: Numbers n such that (2n)^4 + 1 is not prime.

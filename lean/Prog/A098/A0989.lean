@@ -10512,21 +10512,6 @@ end
 
 end A098984.P369480936621439071
 
-/-! ## A098984.P2182964309127159900
-
-`A098986(n)+A098986(n)%A000124(n)`
--/
-
-namespace A098984.P2182964309127159900
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A098986 n + Int.tmod (A098986 n) (A000124 n)
-
-end
-
-end A098984.P2182964309127159900
-
 /-!
 # A098985: Denominators in series expansion of log( Sum_{m=-oo,oo} q^(m^2) ).
 

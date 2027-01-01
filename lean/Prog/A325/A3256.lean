@@ -506,27 +506,6 @@ end
 end A325601.P10201657581178829034
 
 /-!
-# A325602: Lower left-hand x-coordinate for 2 X 2 invisible forest with 0 < x < y.
-
-The programs for A325602, there is no canonical definition to state claims against.
--/
-
-/-! ## A325602.P15654410424905413437
-
-`A157427(A145342(n+1)%A123044(n+1))`
--/
-
-namespace A325602.P15654410424905413437
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A157427 (Int.tmod (A145342 (n + 1)) (A123044 (n + 1 + 21))).toNat
-
-end
-
-end A325602.P15654410424905413437
-
-/-!
 # A325609: Unsorted q-signature of n!. Irregular triangle read by rows where T(n,k) is the multiplicity of q(k) in the factorization of n! into factors q(i) = prime(i)/i.
 
 The programs for A325609, there is no canonical definition to state claims against.
@@ -3054,24 +3033,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A325640.P5370381731421185093
-
-/-! ## A325640.P1991168472871165492
-
-`A009194(A009194((n+1)²)+n%∑[A104573(n)])`
--/
-
-namespace A325640.P1991168472871165492
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A104573 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A009194 (A009194 ((n + 1) ^ 2) + Int.tmod (n : ℤ) (∑ j ∈ Finset.range (n + 1), f1 j)).toNat
-
-end
-
-end A325640.P1991168472871165492
 
 /-!
 # A325641: a(1) = 1; for n > 1, a(n) = n/d for the least divisor d > 1 of n such that A048720(d,k) = n for some k.

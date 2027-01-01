@@ -113,21 +113,6 @@ set_option linter.unreachableTactic false
 The programs for A377300, there is no canonical definition to state claims against.
 -/
 
-/-! ## A377300.P9936327826352871314
-
-`A000203(A023126(n+1)%A210895(n+1))`
--/
-
-namespace A377300.P9936327826352871314
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000203 (Int.tmod (A023126 (n + 1)) (A210895 (n + 1))).toNat
-
-end
-
-end A377300.P9936327826352871314
-
 /-! ## A377300.P3237969296706914427
 
 `C(A032552(∑{d}[n+1, #]), (n+1)%2)`
@@ -4192,6 +4177,21 @@ end
 
 end A377369.P10948766647853211851
 
+/-! ## A377369.P9280525659574244473
+
+`A070939(A230625(n+1))*(A029594(n)+1)%2`
+-/
+
+namespace A377369.P9280525659574244473
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A070939 (A230625 (n + 1)).toNat * Int.tmod (A029594 n + 1) 2
+
+end
+
+end A377369.P9280525659574244473
+
 /-! ## A377369.P16988359425905086698
 
 `A070939(A230625(n+1))-val(A140635(n+1)+1, 2)`
@@ -4251,21 +4251,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A377369.P3283027694398009029
-
-/-! ## A377369.P1363928474161243000
-
-`A070939(A230625(n+1))*(A029594(n)%A001359(n+1)+1)%2`
--/
-
-namespace A377369.P1363928474161243000
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A070939 (A230625 (n + 1)).toNat * Int.tmod (Int.tmod (A029594 n) (A001359 (n + 1)) + 1) 2
-
-end
-
-end A377369.P1363928474161243000
 
 /-! ## A377369.P6293806894277577495
 

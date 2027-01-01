@@ -93,6 +93,7 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
+import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C012
@@ -1245,27 +1246,6 @@ end
 end A245516.P16163353329207343597
 
 /-!
-# A245517: Irregular triangle read by rows: T(n,L) = number of alpha-labeled graphs with n edges and boundary value L that do not use one number from (1,2,...,n-1) as a label (n >= 4, 1 <= L <= n - 2).
-
-The programs for A245517, there is no canonical definition to state claims against.
--/
-
-/-! ## A245517.P5421925063311436467
-
-`A063200(A172004(n+1)%A348352(n+1))`
--/
-
-namespace A245517.P5421925063311436467
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A063200 (Int.tmod (A172004 (n + 1)) (A348352 (n + 1))).toNat
-
-end
-
-end A245517.P5421925063311436467
-
-/-!
 # A245519: Number of alpha-labeled graphs with n edges and at most n vertices.
 
 The programs for A245519, there is no canonical definition to state claims against.
@@ -2182,21 +2162,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A245530.P230211267468405161
-
-/-! ## A245530.P894909481508681158
-
-`A066401(n+1)*A066401((n+1)%A000037(n+1))`
--/
-
-namespace A245530.P894909481508681158
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A066401 (n + 1) * A066401 (Int.tmod (n + 1 : ℤ) (A000037 (n + 1))).toNat
-
-end
-
-end A245530.P894909481508681158
 
 /-! ## A245530.P16424694063455210289
 
@@ -3898,24 +3863,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A245542.P9738643528714963703
-
-/-! ## A245542.P6542563723744060604
-
-`∑[A245180(A016813(n))%A000579(n+9)]`
--/
-
-namespace A245542.P6542563723744060604
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A245180 (A016813 n).toNat) (A000579 (n + 9))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A245542.P6542563723744060604
 
 /-! ## A245542.P3463211992389408455
 

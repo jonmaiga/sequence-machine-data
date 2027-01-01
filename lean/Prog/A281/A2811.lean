@@ -28,9 +28,7 @@ import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C033
 import Seq.B000.C035
-import Seq.B000.C036
 import Seq.B000.C038
-import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C043
@@ -99,7 +97,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged_references
 import Tactics.common_recurrence
 import Tactics.generating_function
@@ -1732,21 +1729,6 @@ end
 
 end A281119.P18280982923297129096
 
-/-! ## A281119.P16101299257181773119
-
-`A247064(A292505(n+2)%A100933(n+1))`
--/
-
-namespace A281119.P16101299257181773119
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A247064 (Int.tmod (A292505 (n + 2)) (A100933 (n + 1))).toNat
-
-end
-
-end A281119.P16101299257181773119
-
 /-!
 # A281121: a(n) = gcd(A281120(n), A281120(2n)).
 
@@ -2537,21 +2519,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A281130.P7150287055720419964
-
-/-! ## A281130.P1012621530890584614
-
-`A220051(A291598(n+1)%(n+1))`
--/
-
-namespace A281130.P1012621530890584614
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A220051 (Int.tmod (A291598 (n + 1)) (n + 1 : ℤ)).toNat
-
-end
-
-end A281130.P1012621530890584614
 
 /-!
 # A281132: Number of n X n 0..2 arrays with no element equal to more than one of its king-move neighbors, with the exception of exactly one element, and with new values introduced in order 0 sequentially upwards.

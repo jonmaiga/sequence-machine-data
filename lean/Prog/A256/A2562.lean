@@ -111,7 +111,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -2172,51 +2171,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A256229.P14846167115842788803
-
-/-! ## A256229.P3280398058073953965
-
-`A075877(n+1)%A006497(n)`
--/
-
-namespace A256229.P3280398058073953965
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A075877 (n + 1)) (A006497 n)
-
-end
-
-end A256229.P3280398058073953965
-
-/-! ## A256229.P3821757924831130472
-
-`A075877(n+1)%A002317(n)`
--/
-
-namespace A256229.P3821757924831130472
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A075877 (n + 1)) (A002317 n)
-
-end
-
-end A256229.P3821757924831130472
-
-/-! ## A256229.P14826174960952803538
-
-`A075877(n+1)%A000980(n)`
--/
-
-namespace A256229.P14826174960952803538
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A075877 (n + 1)) (A000980 n)
-
-end
-
-end A256229.P14826174960952803538
 
 /-! ## A256229.P9438736613182143427
 
@@ -16228,21 +16182,6 @@ end
 
 end A256295.P1111499482416323326
 
-/-! ## A256295.P9037798180901668239
-
-`A081596(A256305(n)%A029932(n+1))`
--/
-
-namespace A256295.P9037798180901668239
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A081596 (Int.tmod (A256305 n) (A029932 (n + 1))).toNat
-
-end
-
-end A256295.P9037798180901668239
-
 /-!
 # A256296: Apply the transformation 0 -> 1 -> 2 -> 3 -> 4 -> 5 -> 0 to the digits of n written in base 6, then convert back to base 10.
 
@@ -16326,19 +16265,4 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A256299.P3897287489504929353
-
-/-! ## A256299.P6794207637390563106
-
-`A081600(A256289(n)%A051965(n+1))`
--/
-
-namespace A256299.P6794207637390563106
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A081600 (Int.tmod (A256289 n) (A051965 (n + 1))).toNat
-
-end
-
-end A256299.P6794207637390563106
 

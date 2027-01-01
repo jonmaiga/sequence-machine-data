@@ -113,6 +113,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
@@ -4881,21 +4882,6 @@ end A066325
 The programs for A066327, there is no canonical definition to state claims against.
 -/
 
-/-! ## A066327.P15398389873104662841
-
-`A007088(A066337(n)%A168370(n))`
--/
-
-namespace A066327.P15398389873104662841
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007088 (Int.tmod (A066337 n) (A168370 n)).toNat
-
-end
-
-end A066327.P15398389873104662841
-
 /-! ## A066327.P1095359890592931657
 
 `A103181(eq[A054055(2*n+1), A106747(n)])`
@@ -5465,21 +5451,6 @@ end A066328
 The programs for A066329, there is no canonical definition to state claims against.
 -/
 
-/-! ## A066329.P751178617391848495
-
-`A007088(A120631(n)%A168370(n))`
--/
-
-namespace A066329.P751178617391848495
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007088 (Int.tmod (A120631 n) (A168370 n)).toNat
-
-end
-
-end A066329.P751178617391848495
-
 /-! ## A066329.P3222431652715220387
 
 `A007088(eq[comp[n^4], A155918(n+2)])`
@@ -5525,21 +5496,6 @@ end A066329.P2796278193166461827
 
 The programs for A066330, there is no canonical definition to state claims against.
 -/
-
-/-! ## A066330.P4674170918825395683
-
-`A007088(A066338(n)%A053346(n+1))`
--/
-
-namespace A066330.P4674170918825395683
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007088 (Int.tmod (A066338 n) (A053346 (n + 1))).toNat
-
-end
-
-end A066330.P4674170918825395683
 
 /-! ## A066330.P17091627234521195431
 

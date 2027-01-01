@@ -87,7 +87,6 @@ import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
-import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
@@ -1951,29 +1950,6 @@ namespace A092754
 /-- `lt[2*and(n, 2*(n+1)), n]` -/
 def P2038523197799547672.Spec : Prop :=
   ∀ n, (P2038523197799547672.a n : ℤ) = A092754 (n + 1)
-
-end A092754
-
-/-! ## A092754.P12140980657012308036
-
-`2^(floor(log2(n+1))%25)+n`
--/
-
-namespace A092754.P12140980657012308036
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 ^ (Nat.log 2 (n + 1) % 25) + n
-
-end
-
-end A092754.P12140980657012308036
-
-namespace A092754
-
-/-- `2^(floor(log2(n+1))%25)+n` -/
-def P12140980657012308036.Spec : Prop :=
-  ∀ n, (P12140980657012308036.a n : ℤ) = A092754 (n + 1)
 
 end A092754
 

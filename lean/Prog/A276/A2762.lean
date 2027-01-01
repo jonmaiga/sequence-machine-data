@@ -4049,24 +4049,6 @@ end
 
 end A276235.P9877541935401025622
 
-/-! ## A276235.P1213520331808169943
-
-`∑[A132985(n)%A323857(2*(n+2))]`
--/
-
-namespace A276235.P1213520331808169943
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A132985 n) (A323857 (2 * (n + 2)))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A276235.P1213520331808169943
-
 /-!
 # A276236: Number of triangular partitions of n of order 7.
 
@@ -9270,12 +9252,12 @@ def P11061869789732662831.Spec : Prop :=
 
 end A276278
 
-/-! ## A276278.P341876469374175396
+/-! ## A276278.P4004330307314236346
 
-`∑[char[A016777(A004277(n)-1)]]%(n+1)+n+3`
+`∑[char[A016777(A004277(n)-1)]]+n+3`
 -/
 
-namespace A276278.P341876469374175396
+namespace A276278.P4004330307314236346
 noncomputable section
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
@@ -9286,17 +9268,17 @@ def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   if ∃ j, f2 j = (n : ℤ) then 1 else 0
 
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∑ j ∈ Finset.range (n + 1), f1 j) % (n + 1) + n + 3
+  ∑ j ∈ Finset.range (n + 1), f1 j + n + 3
 
 end
 
-end A276278.P341876469374175396
+end A276278.P4004330307314236346
 
 namespace A276278
 
-/-- `∑[char[A016777(A004277(n)-1)]]%(n+1)+n+3` -/
-def P341876469374175396.Spec : Prop :=
-  ∀ n, (P341876469374175396.a n : ℤ) = A276278 (n + 1)
+/-- `∑[char[A016777(A004277(n)-1)]]+n+3` -/
+def P4004330307314236346.Spec : Prop :=
+  ∀ n, (P4004330307314236346.a n : ℤ) = A276278 (n + 1)
 
 end A276278
 

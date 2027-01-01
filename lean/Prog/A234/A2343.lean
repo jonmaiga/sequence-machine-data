@@ -136,24 +136,6 @@ end
 
 end A234300.P1817793638497535524
 
-/-! ## A234300.P6024280437618598185
-
-`∑[A235141(A000038(n)+n)%A000040(n+1)]`
--/
-
-namespace A234300.P6024280437618598185
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A235141 (A000038 n + (n : ℤ)).toNat) (A000040 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A234300.P6024280437618598185
-
 /-! ## A234300.P11397172317962443284
 
 `∑[A235141(n+1)]-A235141(n+1)`

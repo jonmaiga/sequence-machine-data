@@ -346,21 +346,6 @@ end
 
 end A388712.P4651460012973156145
 
-/-! ## A388712.P13525064024247867790
-
-`A319453(n)%A001986(n+1)-A388711(n)`
--/
-
-namespace A388712.P13525064024247867790
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A319453 n) (A001986 (n + 1)) - A388711 n
-
-end
-
-end A388712.P13525064024247867790
-
 /-!
 # A388713: Triangle read by rows where T(n,k) is the number of superdiagonal multisets summing to n (reversed partitions of n) with maximum k.
 
@@ -845,21 +830,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A388722.P2469817310147873214
-
-/-! ## A388722.P1168263955688217993
-
-`A000120(A276572(n)%A054859(n))`
--/
-
-namespace A388722.P1168263955688217993
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000120 (Int.tmod (A276572 n) (A054859 n)).toNat
-
-end
-
-end A388722.P1168263955688217993
 
 /-! ## A388722.P7495061344027100591
 

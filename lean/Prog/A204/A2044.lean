@@ -2146,26 +2146,26 @@ def P15166807744254601149.Spec : Prop :=
 
 end A204425
 
-/-! ## A204425.P9710031928165048622
+/-! ## A204425.P16777688274940390352
 
-`abs((1+(2*col(n)+row(n)-col(n))%3)%3)`
+`abs((1+2*col(n)+row(n)-col(n))%3)`
 -/
 
-namespace A204425.P9710031928165048622
+namespace A204425.P16777688274940390352
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |Int.tmod (1 + Int.tmod ((2 * SequenceMachineLib.triCol n : ℤ) + ((SequenceMachineLib.triRow n : ℤ) - (SequenceMachineLib.triCol n : ℤ))) 3) 3|
+  |Int.tmod (1 + ((2 * SequenceMachineLib.triCol n : ℤ) + ((SequenceMachineLib.triRow n : ℤ) - (SequenceMachineLib.triCol n : ℤ)))) 3|
 
 end
 
-end A204425.P9710031928165048622
+end A204425.P16777688274940390352
 
 namespace A204425
 
-/-- `abs((1+(2*col(n)+row(n)-col(n))%3)%3)` -/
-def P9710031928165048622.Spec : Prop :=
-  ∀ n, P9710031928165048622.a n = A204425 (n + 1)
+/-- `abs((1+2*col(n)+row(n)-col(n))%3)` -/
+def P16777688274940390352.Spec : Prop :=
+  ∀ n, P16777688274940390352.a n = A204425 (n + 1)
 
 end A204425
 
@@ -8167,6 +8167,32 @@ def P6427610584133051002.Spec : Prop :=
 
 end A204445
 
+/-! ## A204445.P14664626100395214439
+
+`val(∏[((-1)^n)^2^col(n)]+2, 3)`
+-/
+
+namespace A204445.P14664626100395214439
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ((-1) ^ n) ^ 2 ^ SequenceMachineLib.triCol n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.valuation (∏ j ∈ Finset.range (n + 1), f1 j + 2).toNat 3
+
+end
+
+end A204445.P14664626100395214439
+
+namespace A204445
+
+/-- `val(∏[((-1)^n)^2^col(n)]+2, 3)` -/
+def P14664626100395214439.Spec : Prop :=
+  ∀ n, (P14664626100395214439.a n : ℤ) = A204445 (n + 1)
+
+end A204445
+
 /-! ## A204445.P10845419383818743645
 
 `((C(row(n)+1, 2)*row(n)+1)%2)²`
@@ -8187,32 +8213,6 @@ namespace A204445
 /-- `((C(row(n)+1, 2)*row(n)+1)%2)²` -/
 def P10845419383818743645.Spec : Prop :=
   ∀ n, (P10845419383818743645.a n : ℤ) = A204445 (n + 1)
-
-end A204445
-
-/-! ## A204445.P6933593520956895199
-
-`val(∏[((-1)^n)^((2^col(n))%2)]+2, 3)`
--/
-
-namespace A204445.P6933593520956895199
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((-1) ^ n) ^ (2 ^ SequenceMachineLib.triCol n % 2)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.valuation (∏ j ∈ Finset.range (n + 1), f1 j + 2).toNat 3
-
-end
-
-end A204445.P6933593520956895199
-
-namespace A204445
-
-/-- `val(∏[((-1)^n)^((2^col(n))%2)]+2, 3)` -/
-def P6933593520956895199.Spec : Prop :=
-  ∀ n, (P6933593520956895199.a n : ℤ) = A204445 (n + 1)
 
 end A204445
 

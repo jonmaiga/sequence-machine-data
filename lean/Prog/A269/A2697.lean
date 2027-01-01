@@ -36,7 +36,9 @@ import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
+import Seq.B000.C042
 import Seq.B000.C043
+import Seq.B000.C044
 import Seq.B000.C046
 import Seq.B000.C052
 import Seq.B000.C053
@@ -2032,29 +2034,6 @@ def P5660508184682308539.Spec : Prop :=
 
 end A269709
 
-/-! ## A269709.P13847577698185461708
-
-`a(n-1)+A169703(n)%A000144(n)` with `a(0)=1`
--/
-
-namespace A269709.P13847577698185461708
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A169703 n) (A000144 n)
-
-end
-
-end A269709.P13847577698185461708
-
-namespace A269709
-
-/-- `a(n-1)+A169703(n)%A000144(n)` -/
-def P13847577698185461708.Spec : Prop :=
-  ∀ n, P13847577698185461708.a n = A269709 n
-
-end A269709
-
 /-! ## A269709.P15643884765331662303
 
 `∑[A147562(n+1)-A147562(A004526(n))]`
@@ -2227,21 +2206,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A269713.P287272308532108127
-
-/-! ## A269713.P11259883642145681167
-
-`a(n-1)+A269711(n)%A001844(n)` with `a(0)=1`
--/
-
-namespace A269713.P11259883642145681167
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A269711 n) (A001844 n)
-
-end
-
-end A269713.P11259883642145681167
 
 /-! ## A269713.P9089264076823708736
 
@@ -4849,21 +4813,6 @@ end
 
 end A269741.P2855959237630984769
 
-/-! ## A269741.P16308236041511643732
-
-`A194154(A052382(n+1)%A134845(n+1))`
--/
-
-namespace A269741.P16308236041511643732
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A194154 (Int.tmod (A052382 (n + 1)) (A134845 (n + 1))).toNat
-
-end
-
-end A269741.P16308236041511643732
-
 /-! ## A269741.P5081065731182106448
 
 `lt[A131984(2*n+5), A341515(A000096(n+4))]`
@@ -5596,21 +5545,6 @@ end
 
 end A269755.P15951672157599632917
 
-/-! ## A269755.P4688543897365763907
-
-`a(n-1)+A269753(n)%A017426(n)²` with `a(0)=1`
--/
-
-namespace A269755.P4688543897365763907
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A269753 n) (A017426 n ^ 2)
-
-end
-
-end A269755.P4688543897365763907
-
 /-! ## A269755.P11843950161862065817
 
 `A269753(n)+a(A028242(A004273(n)))` with `a(0)=1`
@@ -5664,24 +5598,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A269756.P9653806046913916235
-
-/-! ## A269756.P6695393037887726940
-
-`Δ[A269755(n)]-A270133(n)%A269231(n)`
--/
-
-namespace A269756.P6695393037887726940
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A269755 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n - Int.tmod (A270133 n) (A269231 n)
-
-end
-
-end A269756.P6695393037887726940
 
 /-!
 # A269758: Prime powers with squarefree neighbors.

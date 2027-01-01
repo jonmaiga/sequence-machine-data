@@ -82,6 +82,7 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
+import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
@@ -930,49 +931,26 @@ def P1824675993580177194.Spec : Prop :=
 
 end A077106
 
-/-! ## A077106.P13772713870600052856
+/-! ## A077106.P13314491795174283484
 
-`(floor(n^(2/3))^3)%(n+2)²`
+`(floor(root(n²+1, 3))%(n+1))²*floor(root(n²+1, 3))`
 -/
 
-namespace A077106.P13772713870600052856
+namespace A077106.P13314491795174283484
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (⌊(n : ℝ) ^ ((2 : ℚ) / 3 : ℝ)⌋ ^ 3) ((n + 2) ^ 2 : ℤ)
+  Int.tmod ⌊(n ^ 2 + 1 : ℝ) ^ (1 / (3 : ℝ))⌋ (n + 1 : ℤ) ^ 2 * ⌊(n ^ 2 + 1 : ℝ) ^ (1 / (3 : ℝ))⌋
 
 end
 
-end A077106.P13772713870600052856
+end A077106.P13314491795174283484
 
 namespace A077106
 
-/-- `(floor(n^(2/3))^3)%(n+2)²` -/
-def P13772713870600052856.Spec : Prop :=
-  ∀ n, P13772713870600052856.a n = A077106 n
-
-end A077106
-
-/-! ## A077106.P6145668219920095529
-
-`(floor(root(n²+1, 3))%(n+1))²*floor(root(n²+1, 3))%(n+1)`
--/
-
-namespace A077106.P6145668219920095529
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊(n ^ 2 + 1 : ℝ) ^ (1 / (3 : ℝ))⌋ (n + 1 : ℤ) ^ 2 * Int.tmod ⌊(n ^ 2 + 1 : ℝ) ^ (1 / (3 : ℝ))⌋ (n + 1 : ℤ)
-
-end
-
-end A077106.P6145668219920095529
-
-namespace A077106
-
-/-- `(floor(root(n²+1, 3))%(n+1))²*floor(root(n²+1, 3))%(n+1)` -/
-def P6145668219920095529.Spec : Prop :=
-  ∀ n, P6145668219920095529.a n = A077106 n
+/-- `(floor(root(n²+1, 3))%(n+1))²*floor(root(n²+1, 3))` -/
+def P13314491795174283484.Spec : Prop :=
+  ∀ n, P13314491795174283484.a n = A077106 n
 
 end A077106
 
@@ -1984,32 +1962,6 @@ def P6930329942597704430.Spec : Prop :=
 
 end A077113
 
-/-! ## A077113.P18308985126309146753
-
-`fp[n*sqrt(n)]%(n+2)`
--/
-
-namespace A077113.P18308985126309146753
-noncomputable section
-
-def f1 : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  (n : ℝ) * Real.sqrt (n : ℝ)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => (n : ℝ) < f1 j) 0 % (n + 2)
-
-end
-
-end A077113.P18308985126309146753
-
-namespace A077113
-
-/-- `fp[n*sqrt(n)]%(n+2)` -/
-def P18308985126309146753.Spec : Prop :=
-  ∀ n, (P18308985126309146753.a n : ℤ) = A077113 n
-
-end A077113
-
 /-! ## A077113.P15031114621683601014
 
 `abs(xor(floor(n^(2/3)), -1))`
@@ -2890,32 +2842,6 @@ def P7975698637680570948.Spec : Prop :=
 
 end A077116
 
-/-! ## A077116.P16282879677016808046
-
-`abs(floor(n^(3/2))²%((n+1)*Δ[n^3])-n^3)`
--/
-
-namespace A077116.P16282879677016808046
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n ^ 3
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |Int.tmod (⌊(n : ℝ) ^ ((3 : ℚ) / 2 : ℝ)⌋ ^ 2) ((n + 1 : ℤ) * ((f1 (n + 1) : ℤ) - (f1 n : ℤ))) - (n ^ 3 : ℤ)|
-
-end
-
-end A077116.P16282879677016808046
-
-namespace A077116
-
-/-- `abs(floor(n^(3/2))²%((n+1)*Δ[n^3])-n^3)` -/
-def P16282879677016808046.Spec : Prop :=
-  ∀ n, P16282879677016808046.a n = A077116 n
-
-end A077116
-
 /-! ## A077116.P2124784178376559429
 
 `abs(floor(n*sqrt(n))²-A000578(n))`
@@ -3057,52 +2983,6 @@ namespace A077118
 /-- `and(-3, round(n^(3/2))²)` -/
 def P7488012107075624634.Spec : Prop :=
   ∀ n, P7488012107075624634.a n = A077118 n
-
-end A077118
-
-/-! ## A077118.P2258219137444785565
-
-`round(n*sqrt(n))^(2%(n+3))`
--/
-
-namespace A077118.P2258219137444785565
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway ((n : ℝ) * Real.sqrt (n : ℝ)) ^ (2 % (n + 3))
-
-end
-
-end A077118.P2258219137444785565
-
-namespace A077118
-
-/-- `round(n*sqrt(n))^(2%(n+3))` -/
-def P2258219137444785565.Spec : Prop :=
-  ∀ n, P2258219137444785565.a n = A077118 n
-
-end A077118
-
-/-! ## A077118.P15796347131908475526
-
-`round(n*sqrt(n))²%(36*(n+1)²)²`
--/
-
-namespace A077118.P15796347131908475526
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway ((n : ℝ) * Real.sqrt (n : ℝ)) ^ 2) ((36 * (n + 1) ^ 2) ^ 2 : ℤ)
-
-end
-
-end A077118.P15796347131908475526
-
-namespace A077118
-
-/-- `round(n*sqrt(n))²%(36*(n+1)²)²` -/
-def P15796347131908475526.Spec : Prop :=
-  ∀ n, P15796347131908475526.a n = A077118 n
 
 end A077118
 
@@ -7071,20 +6951,20 @@ end
 
 end A077148.P1171134372884356497
 
-/-! ## A077148.P10359508921854665695
+/-! ## A077148.P6490729105748383009
 
-`A126571(A000217(n+1))%(n+2)²+2+n`
+`A126571(A000217(n+1))+2+n`
 -/
 
-namespace A077148.P10359508921854665695
+namespace A077148.P6490729105748383009
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A126571 (A000217 (n + 1)).toNat) ((n + 2) ^ 2 : ℤ) + (2 + n : ℤ)
+  A126571 (A000217 (n + 1)).toNat + (2 + n : ℤ)
 
 end
 
-end A077148.P10359508921854665695
+end A077148.P6490729105748383009
 
 /-! ## A077148.P8415495548215932600
 
@@ -7176,20 +7056,20 @@ end
 
 end A077149.P1392218229840080883
 
-/-! ## A077149.P13278372393853955480
+/-! ## A077149.P2609796633540636463
 
-`A077661(C(n+2, 2))%A017512(n)-A001478(n+2)`
+`A077661(C(n+2, 2))-A001478(n+2)`
 -/
 
-namespace A077149.P13278372393853955480
+namespace A077149.P2609796633540636463
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A077661 (Nat.choose (n + 2) 2)) (A017512 n) - A001478 (n + 2)
+  A077661 (Nat.choose (n + 2) 2) - A001478 (n + 2)
 
 end
 
-end A077149.P13278372393853955480
+end A077149.P2609796633540636463
 
 /-! ## A077149.P16347582933787475051
 

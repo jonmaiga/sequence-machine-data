@@ -24,6 +24,7 @@ import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C031
+import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C038
 import Seq.B000.C040
@@ -3147,21 +3148,6 @@ end A363235.P16598576356520227730
 
 The programs for A363236, there is no canonical definition to state claims against.
 -/
-
-/-! ## A363236.P2194463122176888421
-
-`A376542(A033547(n)%A234800(n))`
--/
-
-namespace A363236.P2194463122176888421
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A376542 (Int.tmod (A033547 n) (A234800 n)).toNat
-
-end
-
-end A363236.P2194463122176888421
 
 /-! ## A363236.P13993631453186737659
 

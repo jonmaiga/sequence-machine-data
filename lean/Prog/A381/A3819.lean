@@ -225,47 +225,26 @@ end
 
 end A381901.P16282447061470643728
 
-/-! ## A381901.P201003357075493464
+/-! ## A381901.P15928350839259677506
 
-`∑[abs(Δ[A090905(n+1)])]`
+`∑[Δ[A090905(n+1)]]`
 -/
 
-namespace A381901.P201003357075493464
+namespace A381901.P15928350839259677506
 noncomputable section
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A090905 (n + 1)
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |f2 (n + 1) - f2 n|
+  f2 (n + 1) - f2 n
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   ∑ j ∈ Finset.range (n + 1), f1 j
 
 end
 
-end A381901.P201003357075493464
-
-/-! ## A381901.P559028316916179699
-
-`∑[Δ[A090905(n+1)]%A214999(n)]`
--/
-
-namespace A381901.P559028316916179699
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A090905 (n + 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) (A214999 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A381901.P559028316916179699
+end A381901.P15928350839259677506
 
 /-! ## A381901.P5781680198914514972
 
@@ -1714,21 +1693,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A381933.P8832781904515744115
-
-/-! ## A381933.P16057799623755641851
-
-`A243283(A395769(n+1)%A062860(2*(n+1)))`
--/
-
-namespace A381933.P16057799623755641851
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A243283 (Int.tmod (A395769 (n + 1)) (A062860 (2 * (n + 1)))).toNat
-
-end
-
-end A381933.P16057799623755641851
 
 /-!
 # A381935: For any n > 0, a(n) is the least nontrivial multiple of n whose binary expansion has the same number of nonleading zeros as that of n; a(0) = 0.
@@ -5036,52 +5000,6 @@ namespace A381966
 /-- `a(A007954(n)%n)+n` -/
 def P96178083352217727.Spec : Prop :=
   ∀ n, (P96178083352217727.a n : ℤ) = A381966 n
-
-end A381966
-
-/-! ## A381966.P3984375210744397469
-
-`A257850(n)+n%A109098(n+1)`
--/
-
-namespace A381966.P3984375210744397469
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A257850 n + Int.tmod (n : ℤ) (A109098 (n + 1))
-
-end
-
-end A381966.P3984375210744397469
-
-namespace A381966
-
-/-- `A257850(n)+n%A109098(n+1)` -/
-def P3984375210744397469.Spec : Prop :=
-  ∀ n, P3984375210744397469.a n = A381966 n
-
-end A381966
-
-/-! ## A381966.P16923513017290281938
-
-`A257297(n)%A396459(n+1)+n`
--/
-
-namespace A381966.P16923513017290281938
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A257297 n) (A396459 (n + 1)) + (n : ℤ)
-
-end
-
-end A381966.P16923513017290281938
-
-namespace A381966
-
-/-- `A257297(n)%A396459(n+1)+n` -/
-def P16923513017290281938.Spec : Prop :=
-  ∀ n, P16923513017290281938.a n = A381966 n
 
 end A381966
 

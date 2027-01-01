@@ -3089,21 +3089,6 @@ end
 
 end A139414.P14882516103479102942
 
-/-! ## A139414.P13287817171998261380
-
-`A155925(n)%A059666(n+1)`
--/
-
-namespace A139414.P13287817171998261380
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A155925 n) (A059666 (n + 1))
-
-end
-
-end A139414.P13287817171998261380
-
 /-!
 # A139415: Number of preferential arrangements (or hierarchical orderings) on the disconnected graphs on n unlabeled nodes.
 
@@ -6824,6 +6809,33 @@ theorem P4670324923083747934.correct : P4670324923083747934.Spec := by
 
 end A139482
 
+/-! ## A139482.P5554700352302680925
+
+`3*n-(3-a(n-1))` with `a(0)=1, a(1)=2`
+-/
+
+namespace A139482.P5554700352302680925
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2] fun n a =>
+  (3 * n : ℤ) - (3 - a (n - 1))
+
+end
+
+end A139482.P5554700352302680925
+
+namespace A139482
+
+/-- `3*n-(3-a(n-1))` -/
+def P5554700352302680925.Spec : Prop :=
+  ∀ n, P5554700352302680925.a n = A139482 (n + 1)
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P5554700352302680925.correct : P5554700352302680925.Spec := by
+  sequence_tactic Tactics.keepers_merged [A139482] [A139482.P5554700352302680925.a, A139482.P13951058526952933709.a] []
+
+end A139482
+
 /-! ## A139482.P11563385531530964592
 
 `∑[C(4, n+3)+3*(n-1)]`
@@ -6877,85 +6889,6 @@ theorem P15083771663917435495.correct : P15083771663917435495.Spec := by
 
 end A139482
 
-/-! ## A139482.P11083826526929925512
-
-`abs(3-a(n-1)-3*n)` with `a(0)=1, a(1)=2`
--/
-
-namespace A139482.P11083826526929925512
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2] fun n a =>
-  |3 - a (n - 1) - (3 * n : ℤ)|
-
-end
-
-end A139482.P11083826526929925512
-
-namespace A139482
-
-/-- `abs(3-a(n-1)-3*n)` -/
-def P11083826526929925512.Spec : Prop :=
-  ∀ n, P11083826526929925512.a n = A139482 (n + 1)
-
-end A139482
-
-/-! ## A139482.P17033348510528640084
-
-`floor(a(n-1)-3*(1-n))` with `a(0)=1, a(1)=2`
-
-`floor` is left out, it is the identity on integers.
--/
-
-namespace A139482.P17033348510528640084
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2] fun n a =>
-  a (n - 1) - 3 * (1 - (n : ℤ))
-
-end
-
-end A139482.P17033348510528640084
-
-namespace A139482
-
-/-- `floor(a(n-1)-3*(1-n))` -/
-def P17033348510528640084.Spec : Prop :=
-  ∀ n, P17033348510528640084.a n = A139482 (n + 1)
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P17033348510528640084.correct : P17033348510528640084.Spec := by
-  sequence_tactic Tactics.keepers_merged [A139482] [A139482.P17033348510528640084.a, A139482.P13951058526952933709.a] []
-
-end A139482
-
-/-! ## A139482.P14777275572020894273
-
-`3*(n-(3-a(n-1))/3)` with `a(0)=1, a(1)=2`
--/
-
-namespace A139482.P14777275572020894273
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.rec [1, 2] fun n a =>
-  3 * ((n : ℚ) - (3 - a (n - 1)) / 3)
-
-end
-
-end A139482.P14777275572020894273
-
-namespace A139482
-
-/-- `3*(n-(3-a(n-1))/3)` -/
-def P14777275572020894273.Spec : Prop :=
-  ∀ n, P14777275572020894273.a n = (A139482 (n + 1) : ℚ)
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P14777275572020894273.correct : P14777275572020894273.Spec := by
-  sequence_tactic Tactics.keepers_merged [A139482] [A139482.P14777275572020894273.a, A139482.P13951058526952933709.a] []
-
-end A139482
-
 /-! ## A139482.P7537546077148230349
 
 `Δ[round(sqrt(n²+1))+3*C(n, 3)+n]`
@@ -7005,29 +6938,6 @@ namespace A139482
 /-- `abs((n²+1)*ceil(atan(n+1))-(∑[n]+n))` -/
 def P15098233504012277002.Spec : Prop :=
   ∀ n, P15098233504012277002.a n = A139482 (n + 1)
-
-end A139482
-
-/-! ## A139482.P10665212232814498582
-
-`3*n-(3-a(n-1))%a(n-1)` with `a(0)=1, a(1)=2`
--/
-
-namespace A139482.P10665212232814498582
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2] fun n a =>
-  (3 * n : ℤ) - Int.tmod (3 - a (n - 1)) (a (n - 1))
-
-end
-
-end A139482.P10665212232814498582
-
-namespace A139482
-
-/-- `3*n-(3-a(n-1))%a(n-1)` -/
-def P10665212232814498582.Spec : Prop :=
-  ∀ n, P10665212232814498582.a n = A139482 (n + 1)
 
 end A139482
 

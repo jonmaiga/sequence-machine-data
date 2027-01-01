@@ -1560,21 +1560,6 @@ end
 
 end A322526.P446979472172974401
 
-/-! ## A322526.P2803076221292914488
-
-`a(n-1)+A322530(n)%A000031(n)` with `a(0)=1`
--/
-
-namespace A322526.P2803076221292914488
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A322530 n) (A000031 n)
-
-end
-
-end A322526.P2803076221292914488
-
 /-!
 # A322527: Number of integer partitions of n whose product of parts is a power of a squarefree number (A072774).
 
@@ -4666,27 +4651,6 @@ end
 
 end A322554.P8143520591349844038
 
-/-! ## A322554.P10786878266898852079
-
-`lt[A330098(n+1), 2]%A000010((n+1)²)+1`
--/
-
-namespace A322554.P10786878266898852079
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A330098 (n + 1)
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.nth (fun j => f1 j < (f2 j : ℤ)) n : ℤ) (A000010 ((n + 1) ^ 2)) + 1
-
-end
-
-end A322554.P10786878266898852079
-
 /-!
 # A322555: Number of labeled simple graphs on n vertices where all non-isolated vertices have the same degree.
 
@@ -5609,21 +5573,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A322568.P12763920930198235215
-
-/-! ## A322568.P5449981588928237671
-
-`A350381(n+1)%A292559(3*(n+1))`
--/
-
-namespace A322568.P5449981588928237671
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A350381 (n + 1)) (A292559 (3 * (n + 1)))
-
-end
-
-end A322568.P5449981588928237671
 
 /-! ## A322568.P17212884460786665783
 

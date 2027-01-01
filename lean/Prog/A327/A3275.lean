@@ -752,21 +752,6 @@ end A327508.P13259059384114812007
 The programs for A327509, there is no canonical definition to state claims against.
 -/
 
-/-! ## A327509.P12366390055417037583
-
-`A106800(A132296(n+1)%A132300(n+5))`
--/
-
-namespace A327509.P12366390055417037583
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A106800 (Int.tmod (A132296 (n + 1)) (A132300 (n + 5))).toNat
-
-end
-
-end A327509.P12366390055417037583
-
 /-! ## A327509.P8955029598884792718
 
 `A151511(∑[A264974(n)])`
@@ -2570,21 +2555,6 @@ end
 
 end A327520.P13069447029816767725
 
-/-! ## A327520.P16004081190939431357
-
-`A326334(A056867(n+2)%A275815(n+4))`
--/
-
-namespace A327520.P16004081190939431357
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A326334 (Int.tmod (A056867 (n + 2)) (A275815 (n + 4))).toNat
-
-end
-
-end A327520.P16004081190939431357
-
 /-!
 # A327521: Number of factorizations of the n-th squarefree number A005117(n) into squarefree numbers > 1.
 
@@ -2972,21 +2942,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A327524.P15235280610589236172
-
-/-! ## A327524.P7245090200951101937
-
-`A001055(A072774(n+1)%A106429(n+1))`
--/
-
-namespace A327524.P7245090200951101937
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001055 (Int.tmod (A072774 (n + 1)) (A106429 (n + 1))).toNat
-
-end
-
-end A327524.P7245090200951101937
 
 /-!
 # A327525: Number of factorizations of A302569(n), the n-th number that is 1, prime, or whose prime indices are pairwise coprime.
@@ -5122,21 +5077,6 @@ end A327538.P12658034325859273332
 
 The programs for A327539, there is no canonical definition to state claims against.
 -/
-
-/-! ## A327539.P3181704811396587975
-
-`A107128(A106617(n))%A123176(n+1)`
--/
-
-namespace A327539.P3181704811396587975
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A107128 (A106617 n).toNat) (A123176 (n + 1))
-
-end
-
-end A327539.P3181704811396587975
 
 /-! ## A327539.P11889721116986313272
 

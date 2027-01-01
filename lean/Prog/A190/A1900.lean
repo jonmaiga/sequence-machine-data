@@ -590,29 +590,6 @@ def P15573916476988188388.Spec : Prop :=
 
 end A190003
 
-/-! ## A190003.P730324259176337631
-
-`A004277(ceil((n+1)/(3-ϕ)+n)%A215032(n+1))`
--/
-
-namespace A190003.P730324259176337631
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A004277 (Int.tmod ⌈(n + 1 : ℝ) / (3 - Real.goldenRatio) + (n : ℝ)⌉ (A215032 (n + 1))).toNat
-
-end
-
-end A190003.P730324259176337631
-
-namespace A190003
-
-/-- `A004277(ceil((n+1)/(3-ϕ)+n)%A215032(n+1))` -/
-def P730324259176337631.Spec : Prop :=
-  ∀ n, P730324259176337631.a n = A190003 (n + 1)
-
-end A190003
-
 /-! ## A190003.P2475077725200522997
 
 `lcm(2*ceil((n+1)/(3-ϕ)+n), A319117(n))`
@@ -6223,35 +6200,6 @@ namespace A190060
 /-- `A314220(n+1)-A040000(A185284(2*n+1))` -/
 def P10102327737499642153.Spec : Prop :=
   ∀ n, P10102327737499642153.a n = A190060 (n + 1)
-
-end A190060
-
-/-! ## A190060.P11455905832938614785
-
-`∑[Δ[A314220(n)]%A241008(3*n+5)]`
--/
-
-namespace A190060.P11455905832938614785
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A314220 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) (A241008 (3 * n + 5))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A190060.P11455905832938614785
-
-namespace A190060
-
-/-- `∑[Δ[A314220(n)]%A241008(3*n+5)]` -/
-def P11455905832938614785.Spec : Prop :=
-  ∀ n, P11455905832938614785.a n = A190060 (n + 1)
 
 end A190060
 

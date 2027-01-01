@@ -4372,21 +4372,6 @@ end
 
 end A328834.P16479673883347224113
 
-/-! ## A328834.P14752989009814744483
-
-`A276076(A153880(n)%A178071(2*(n+2)))`
--/
-
-namespace A328834.P14752989009814744483
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A276076 (Int.tmod (A153880 n) (A178071 (2 * (n + 2)))).toNat
-
-end
-
-end A328834.P14752989009814744483
-
 /-!
 # A328835: Prime shadow of primorial base exp-function: a(n) = A181819(A276086(n)).
 
@@ -6567,21 +6552,6 @@ end
 
 end A328845.P2247975861125155160
 
-/-! ## A328845.P9574390473620765578
-
-`A374125(n)%A195465(3*(n+1))`
--/
-
-namespace A328845.P9574390473620765578
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A374125 n) (A195465 (3 * (n + 1)))
-
-end
-
-end A328845.P9574390473620765578
-
 /-!
 # A328847: Number of terms in Zeckendorf expansion needed to write the first Fibonacci based variant of arithmetic derivative of n.
 
@@ -7990,36 +7960,6 @@ end
 
 end A328856.P7345032406483293937
 
-/-! ## A328856.P14374305255270986395
-
-`A065033(A349326(n+1)%A302494(n+3))`
--/
-
-namespace A328856.P14374305255270986395
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A065033 (Int.tmod (A349326 (n + 1)) (A302494 (n + 3))).toNat
-
-end
-
-end A328856.P14374305255270986395
-
-/-! ## A328856.P8007751903436613523
-
-`A046951(A327499((n+1)²)%A122040(n+1)*A348037(n+1))`
--/
-
-namespace A328856.P8007751903436613523
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A046951 (Int.tmod (A327499 ((n + 1) ^ 2)) (A122040 (n + 1)) * A348037 (n + 1)).toNat
-
-end
-
-end A328856.P8007751903436613523
-
 /-!
 # A328857: Numbers with a record number of divisors that have the same value of the Euler totient function (A000010).
 
@@ -8670,21 +8610,6 @@ end A328867.P16759510769656086821
 
 The programs for A328868, there is no canonical definition to state claims against.
 -/
-
-/-! ## A328868.P18246294394882303357
-
-`A318716(n+2)%A132660(n+2)`
--/
-
-namespace A328868.P18246294394882303357
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A318716 (n + 2)) (A132660 (n + 2))
-
-end
-
-end A328868.P18246294394882303357
 
 /-! ## A328868.P14068603165820166943
 
@@ -10182,21 +10107,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A328880.P10667467780803035189
-
-/-! ## A328880.P12419509255825038839
-
-`A184160(A348066(n+1))%A000040(A046630(n))`
--/
-
-namespace A328880.P12419509255825038839
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A184160 (A348066 (n + 1)).toNat) (A000040 (A046630 n).toNat)
-
-end
-
-end A328880.P12419509255825038839
 
 /-!
 # A328881: a(n+3) = 2^n - a(n), a(0)=a(2)=1, a(1)=0 for n >= 0.

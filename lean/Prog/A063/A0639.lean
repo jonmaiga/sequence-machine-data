@@ -109,12 +109,10 @@ import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
-import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.bitwise_constants_window
@@ -10383,29 +10381,6 @@ theorem P17027010439957317745.correct : P17027010439957317745.Spec := by
 
 end A063942
 
-/-! ## A063942.P9552305000723638030
-
-`(n-2-a(n-1)-a(n-2))%n` with `a(0)=1, a(1)=0`
--/
-
-namespace A063942.P9552305000723638030
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 0] fun n a =>
-  Int.tmod ((n : ℤ) - 2 - a (n - 1) - a (n - 2)) (n : ℤ)
-
-end
-
-end A063942.P9552305000723638030
-
-namespace A063942
-
-/-- `(n-2-a(n-1)-a(n-2))%n` -/
-def P9552305000723638030.Spec : Prop :=
-  ∀ n, P9552305000723638030.a n = A063942 n
-
-end A063942
-
 /-! ## A063942.P15762635063601461583
 
 `∑[or(1, A099837(n))]`
@@ -11162,7 +11137,7 @@ end A063945
 /-!
 # A063946: Write n in binary and complement second bit (from the left), with a(0)=0 and a(1)=1.
 
-The programs for A063946, the canonical program `A063946.P16527692200540905240` is in `Seq.B001.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A063946 has offset 0).
+The programs for A063946, the canonical program `A063946.P16527692200540905240` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A063946 has offset 0).
 
 The definition of A063946 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -11201,7 +11176,7 @@ end A063946
 
 `2*a(floor(n/2))+A000035(n)` with `a(0)=0, a(1)=1, a(2)=3, a(3)=2`
 
-The canonical program, it is in `Seq.B001.C003`.
+The canonical program, it is in `Seq.B001.C002`.
 -/
 
 namespace A063946
@@ -13441,33 +13416,6 @@ def P16483387733626849666.Spec : Prop :=
 
 end A063957
 
-/-! ## A063957.P9601568445478188652
-
-`comp[round(n*sqrt(2))]%(n+3)²`
--/
-
-namespace A063957.P9601568445478188652
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway ((n : ℝ) * Real.sqrt (2 : ℝ))
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n % (n + 3) ^ 2
-
-end
-
-end A063957.P9601568445478188652
-
-namespace A063957
-
-/-- `comp[round(n*sqrt(2))]%(n+3)²` -/
-def P9601568445478188652.Spec : Prop :=
-  ∀ n, (P9601568445478188652.a n : ℤ) = A063957 (n + 1)
-
-end A063957
-
 /-! ## A063957.P8240547777320633574
 
 `2*n+row(∑[2*n])+2`
@@ -13770,7 +13718,7 @@ end A063957
 /-!
 # A063958: Sum of the non-unitary prime divisors of n: sum of those prime divisors for which the exponent in the prime factorization exceeds 1.
 
-The programs for A063958, the canonical program `A063958.P11394189410281115173` is in `Seq.B001.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A063958 has offset 1).
+The programs for A063958, the canonical program `A063958.P11394189410281115173` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A063958 has offset 1).
 
 The definition of A063958 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -13806,7 +13754,7 @@ end A063958
 
 `A008472(A007947((n+1)/A007947(n+1)))`
 
-The canonical program, it is in `Seq.B001.C003`.
+The canonical program, it is in `Seq.B001.C002`.
 -/
 
 namespace A063958
@@ -14438,7 +14386,7 @@ end A063959
 /-!
 # A063960: Sum of non-unitary prime divisors of n!: sum of those prime divisors for which the exponent in the prime factorization exceeds 1.
 
-The programs for A063960, the canonical program `A063960.P17135212570249055077` is in `Seq.B001.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A063960 has offset 1).
+The programs for A063960, the canonical program `A063960.P17135212570249055077` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A063960 has offset 1).
 
 The definition of A063960 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -14447,7 +14395,7 @@ The definition of A063960 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{#}[floor((n+1)/2)-1, (#+1)*A010051(#+1)]`
 
-The canonical program, it is in `Seq.B001.C003`.
+The canonical program, it is in `Seq.B001.C002`.
 -/
 
 namespace A063960
@@ -15881,21 +15829,6 @@ end
 
 end A063973.P11159423319697979076
 
-/-! ## A063973.P12041887641404692117
-
-`(n*A035444(a(A001221(n))))%A141214(n)` with `a(0)=1`
--/
-
-namespace A063973.P12041887641404692117
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  Int.tmod ((n : ℤ) * A035444 (a (A001221 n).toNat).toNat) (A141214 n)
-
-end
-
-end A063973.P12041887641404692117
-
 /-! ## A063973.P10505643197898642601
 
 `(A000007(n)+n)*A008437(n)^A063698(n)`
@@ -16324,21 +16257,6 @@ end
 
 end A063978.P12180333417982870930
 
-/-! ## A063978.P12193411733509123312
-
-`a(n-1)+A219282(n)%A219282(n+2)` with `a(0)=1`
--/
-
-namespace A063978.P12193411733509123312
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A219282 n) (A219282 (n + 2))
-
-end
-
-end A063978.P12193411733509123312
-
 /-! ## A063978.P9450669483318283273
 
 `∑[∑[A238874(n)]-A238874(n)%A238859(n)]`
@@ -16446,21 +16364,6 @@ end A063980.P10303254728591103502
 
 The programs for A063982, there is no canonical definition to state claims against.
 -/
-
-/-! ## A063982.P5868690340194546711
-
-`A000079(A086251(n+1)%A214711(n+1))`
--/
-
-namespace A063982.P5868690340194546711
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000079 (Int.tmod (A086251 (n + 1)) (A214711 (n + 1))).toNat
-
-end
-
-end A063982.P5868690340194546711
 
 /-! ## A063982.P1401203206162046966
 
@@ -19277,21 +19180,6 @@ end A063994
 
 The programs for A063995, there is no canonical definition to state claims against.
 -/
-
-/-! ## A063995.P5488897323264771775
-
-`A067694(A321316(n+1)%A136682(n+1))`
--/
-
-namespace A063995.P5488897323264771775
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A067694 (Int.tmod (A321316 (n + 1)) (A136682 (n + 1))).toNat
-
-end
-
-end A063995.P5488897323264771775
 
 /-! ## A063995.P284047414314434147
 

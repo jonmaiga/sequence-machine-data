@@ -29,7 +29,6 @@ import Seq.B000.C044
 import Seq.B000.C046
 import Seq.B000.C048
 import Seq.B000.C050
-import Seq.B000.C052
 import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
@@ -74,7 +73,6 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
-import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -2227,21 +2225,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A351126.P14585173599106365138
-
-/-! ## A351126.P7642670400409639461
-
-`A031131(A060395(n)%A136175(3*n+5))`
--/
-
-namespace A351126.P7642670400409639461
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A031131 (Int.tmod (A060395 n) (A136175 (3 * n + 5))).toNat
-
-end
-
-end A351126.P7642670400409639461
 
 /-! ## A351126.P15054975837337222809
 
@@ -5027,21 +5010,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A351175.P8693764030352468828
-
-/-! ## A351175.P9110199581207555162
-
-`A351172(A087758(n+1)%A195598(3*n+5))`
--/
-
-namespace A351175.P9110199581207555162
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A351172 (Int.tmod (A087758 (n + 1)) (A195598 (3 * n + 5))).toNat
-
-end
-
-end A351175.P9110199581207555162
 
 /-!
 # A351178: Integral area of primitive integer-sided triangles whose sides a < b < c are in arithmetic progression.

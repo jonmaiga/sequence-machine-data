@@ -32,6 +32,7 @@ import Seq.B000.C038
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
+import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
@@ -49,7 +50,7 @@ import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C010
 import Seq.B001.C011
-import Seq.B001.C013
+import Seq.B001.C012
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -4906,21 +4907,6 @@ end
 
 end A124065.P18248197893045026763
 
-/-! ## A124065.P9947699992029685421
-
-`A008585(A137920(n+1)%A046309(n+1))`
--/
-
-namespace A124065.P9947699992029685421
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008585 (Int.tmod (A137920 (n + 1)) (A046309 (n + 1))).toNat
-
-end
-
-end A124065.P9947699992029685421
-
 /-! ## A124065.P3542060924231163097
 
 `A008585(A137920(n+1)+n)-A008585(n)`
@@ -5145,29 +5131,6 @@ namespace A124071
 /-- `A062756(A147650(3*n+1)+7)+1` -/
 def P5638855324312386968.Spec : Prop :=
   ∀ n, P5638855324312386968.a n = A124071 (n + 1)
-
-end A124071
-
-/-! ## A124071.P16289955661942446996
-
-`A088748(A220182(n+1)%A095416(n))`
--/
-
-namespace A124071.P16289955661942446996
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A088748 (Int.tmod (A220182 (n + 1)) (A095416 n)).toNat
-
-end
-
-end A124071.P16289955661942446996
-
-namespace A124071
-
-/-- `A088748(A220182(n+1)%A095416(n))` -/
-def P16289955661942446996.Spec : Prop :=
-  ∀ n, P16289955661942446996.a n = A124071 (n + 1)
 
 end A124071
 
@@ -6668,6 +6631,35 @@ theorem P3811081529198837784.correct : P3811081529198837784.Spec := by
 
 end A124087
 
+/-! ## A124087.P11149973726019711341
+
+`∑[Δ[A115133(n)]]`
+-/
+
+namespace A124087.P11149973726019711341
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A115133 n
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f2 (n + 1) - f2 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A124087.P11149973726019711341
+
+namespace A124087
+
+/-- `∑[Δ[A115133(n)]]` -/
+def P11149973726019711341.Spec : Prop :=
+  ∀ n, P11149973726019711341.a n = A124087 (n + 15)
+
+end A124087
+
 /-! ## A124087.P9292353499723427934
 
 `∑[A064061(1+n)]`
@@ -6691,35 +6683,6 @@ namespace A124087
 /-- `∑[A064061(1+n)]` -/
 def P9292353499723427934.Spec : Prop :=
   ∀ n, P9292353499723427934.a n = A124087 (n + 15)
-
-end A124087
-
-/-! ## A124087.P13552816588752763621
-
-`∑[abs(Δ[A115133(n)])]`
--/
-
-namespace A124087.P13552816588752763621
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A115133 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |f2 (n + 1) - f2 n|
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A124087.P13552816588752763621
-
-namespace A124087
-
-/-- `∑[abs(Δ[A115133(n)])]` -/
-def P13552816588752763621.Spec : Prop :=
-  ∀ n, P13552816588752763621.a n = A124087 (n + 15)
 
 end A124087
 
@@ -6802,35 +6765,6 @@ def P16049676069676960872.Spec : Prop :=
 /-- Found by the tactic `unfold_grind_references`. -/
 theorem P16049676069676960872.correct : P16049676069676960872.Spec := by
   sequence_tactic Tactics.unfold_grind_references [A124087] [A124087.P16049676069676960872.a, A124087.P3811081529198837784.a] [A020719, A020719.P8384566430789263348.a, A020723, A020723.P8213579202739937003.a, A166810, A166810.P9111942378694377844.a, A166813, A166813.P1159037647007195774.a, A000579, A000579.P13663713855180125612.a, A000581, A000581.P12083568850536544774.a]
-
-end A124087
-
-/-! ## A124087.P4831994083795205218
-
-`∑[Δ[A115133(n)]%A216900(n+2)]`
--/
-
-namespace A124087.P4831994083795205218
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A115133 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) (A216900 (n + 2))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A124087.P4831994083795205218
-
-namespace A124087
-
-/-- `∑[Δ[A115133(n)]%A216900(n+2)]` -/
-def P4831994083795205218.Spec : Prop :=
-  ∀ n, P4831994083795205218.a n = A124087 (n + 15)
 
 end A124087
 

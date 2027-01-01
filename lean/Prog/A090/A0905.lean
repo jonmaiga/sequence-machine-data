@@ -2870,32 +2870,6 @@ def P3037050021803818753.Spec : Prop :=
 
 end A090562
 
-/-! ## A090562.P12094681796897689759
-
-`record[A125239(A028310(n))%A016898(n)]`
--/
-
-namespace A090562.P12094681796897689759
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A125239 (A028310 n).toNat) (A016898 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A090562.P12094681796897689759
-
-namespace A090562
-
-/-- `record[A125239(A028310(n))%A016898(n)]` -/
-def P12094681796897689759.Spec : Prop :=
-  ∀ n, P12094681796897689759.a n = A090562 (n + 1)
-
-end A090562
-
 /-! ## A090562.P8350007137688692034
 
 `∩[A030430(n+1), A032527(n)]`

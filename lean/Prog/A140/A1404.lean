@@ -106,7 +106,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -8390,21 +8389,6 @@ end
 
 end A140436.P1369104416695569902
 
-/-! ## A140436.P17466061962088018636
-
-`A000700(A194424(n+5)%A078846(n))`
--/
-
-namespace A140436.P17466061962088018636
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000700 (Int.tmod (A194424 (n + 5)) (A078846 n)).toNat
-
-end
-
-end A140436.P17466061962088018636
-
 /-! ## A140436.P7415938346440957054
 
 `A289944(lt[A055830(n), A319907(n+1)])`
@@ -12061,21 +12045,6 @@ end
 
 end A140470.P1326484139697318310
 
-/-! ## A140470.P5925477528093505578
-
-`A317312(A002202(n+1)%A001259(n+5))`
--/
-
-namespace A140470.P5925477528093505578
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A317312 (Int.tmod (A002202 (n + 1)) (A001259 (n + 5))).toNat
-
-end
-
-end A140470.P5925477528093505578
-
 /-!
 # A140471: Floored n-th power of Viswanath's constant.
 
@@ -13616,66 +13585,6 @@ end
 
 end A140480.P9327784333805998084
 
-/-! ## A140480.P11091305140970047446
-
-`A327055(n+1)%A098808(n)`
--/
-
-namespace A140480.P11091305140970047446
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A327055 (n + 1)) (A098808 n)
-
-end
-
-end A140480.P11091305140970047446
-
-/-! ## A140480.P11728675249267550388
-
-`A327055(n+1)%A059162(n)`
--/
-
-namespace A140480.P11728675249267550388
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A327055 (n + 1)) (A059162 n)
-
-end
-
-end A140480.P11728675249267550388
-
-/-! ## A140480.P13255757136236568925
-
-`A327055(n+1)%A005567(n)`
--/
-
-namespace A140480.P13255757136236568925
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A327055 (n + 1)) (A005567 n)
-
-end
-
-end A140480.P13255757136236568925
-
-/-! ## A140480.P4479499005540005488
-
-`A327055(n+1)%A001816(n)`
--/
-
-namespace A140480.P4479499005540005488
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A327055 (n + 1)) (A001816 n)
-
-end
-
-end A140480.P4479499005540005488
-
 /-! ## A140480.P14500589672968689355
 
 `record[A327055(A286622(n))]`
@@ -13732,21 +13641,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A140480.P14875565124828728213
-
-/-! ## A140480.P14485134008770088171
-
-`A327055(n+1)%A000917(n)`
--/
-
-namespace A140480.P14485134008770088171
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A327055 (n + 1)) (A000917 n)
-
-end
-
-end A140480.P14485134008770088171
 
 /-!
 # A140481: a(1) = 1; for n >= 1, a(n+1) is obtained by adding to a(n) the a(n)-th smallest number not dividing a(n).

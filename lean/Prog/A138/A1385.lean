@@ -99,8 +99,8 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -1556,29 +1556,6 @@ namespace A138507
 /-- `A109091(n+1)/A008683(2-(-1)^n)` -/
 def P18097723281742152448.Spec : Prop :=
   ∀ n, P18097723281742152448.a n = (A138507 (n + 1) : ℚ)
-
-end A138507
-
-/-! ## A138507.P15113430878446360590
-
-`A109091(n+1)/((-1)^n)%A000040(n+1)`
--/
-
-namespace A138507.P15113430878446360590
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A109091 (n + 1) : ℚ) / (Int.tmod ((-1) ^ n) (A000040 (n + 1)) : ℚ)
-
-end
-
-end A138507.P15113430878446360590
-
-namespace A138507
-
-/-- `A109091(n+1)/((-1)^n)%A000040(n+1)` -/
-def P15113430878446360590.Spec : Prop :=
-  ∀ n, P15113430878446360590.a n = (A138507 (n + 1) : ℚ)
 
 end A138507
 
@@ -4529,27 +4506,6 @@ end
 
 end A138529.P10544476555474156737
 
-/-! ## A138529.P15962892763403297479
-
-`∑[A138528(Δ[n²]-n)%A272255(n)]`
--/
-
-namespace A138529.P15962892763403297479
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n ^ 2
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A138528 ((f2 (n + 1) : ℤ) - (f2 n : ℤ) - (n : ℤ)).toNat) (A272255 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A138529.P15962892763403297479
-
 /-! ## A138529.P17942204003046733691
 
 `Δ[eq[1, A138528(n+2)]]`
@@ -6216,24 +6172,6 @@ end
 
 end A138554.P15366834998442755011
 
-/-! ## A138554.P2970095779485717367
-
-`∑{digits}[A259372(n), #]%A014418(A270181(n))`
--/
-
-namespace A138554.P2970095779485717367
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A259372 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ((((SequenceMachineLib.digits10 (f1 n).natAbs).map fun (x : ℕ) => x).sum : ℕ) : ℤ) (A014418 (A270181 n).toNat)
-
-end
-
-end A138554.P2970095779485717367
-
 /-! ## A138554.P3498752216203889092
 
 `A000038(∑[A000040(n+1)]+1)-A064877(n)+n`
@@ -6251,21 +6189,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A138554.P3498752216203889092
-
-/-! ## A138554.P3641943936220721376
-
-`A063772(n)%A001665(n)`
--/
-
-namespace A138554.P3641943936220721376
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A063772 n) (A001665 n)
-
-end
-
-end A138554.P3641943936220721376
 
 /-!
 # A138557: Expansion of eta(q)^2 * eta(q^4)^2 * eta(q^10)^7 / (eta(q^2)^3 * eta(q^5)^2 * eta(q^20)^2) in powers of q.

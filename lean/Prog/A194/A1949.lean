@@ -89,7 +89,6 @@ import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C019
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
@@ -2682,21 +2681,6 @@ end
 
 end A194914.P8010848032591952029
 
-/-! ## A194914.P7704003566864727687
-
-`A195076(n+1)%A002189(n)`
--/
-
-namespace A194914.P7704003566864727687
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A195076 (n + 1)) (A002189 n)
-
-end
-
-end A194914.P7704003566864727687
-
 /-!
 # A194915: Interspersion fractally induced by A194990, a rectangular array, by antidiagonals.
 
@@ -2765,21 +2749,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A194915.P4669843741997724501
-
-/-! ## A194915.P3254363685859418814
-
-`A195077(n+1)%A002189(n)`
--/
-
-namespace A194915.P3254363685859418814
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A195077 (n + 1)) (A002189 n)
-
-end
-
-end A194915.P3254363685859418814
 
 /-! ## A194915.P3868116989331725060
 
@@ -3549,36 +3518,6 @@ namespace A194920
 /-- `fp[fp[n+1-(n+1)/sqrt(2)]]` -/
 def P12549848928087297707.Spec : Prop :=
   ∀ n, (P12549848928087297707.a n : ℤ) = A194920 (n + 1)
-
-end A194920
-
-/-! ## A194920.P174230514161314992
-
-`(floor((n+1)/(2+sqrt(2)))+1)%comp[∑[n]]`
--/
-
-namespace A194920.P174230514161314992
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (⌊(n + 1 : ℝ) / (2 + Real.sqrt (2 : ℝ))⌋ + 1) (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n : ℤ)
-
-end
-
-end A194920.P174230514161314992
-
-namespace A194920
-
-/-- `(floor((n+1)/(2+sqrt(2)))+1)%comp[∑[n]]` -/
-def P174230514161314992.Spec : Prop :=
-  ∀ n, P174230514161314992.a n = A194920 (n + 1)
 
 end A194920
 
@@ -5692,21 +5631,6 @@ end A194952
 The programs for A194954, there is no canonical definition to state claims against.
 -/
 
-/-! ## A194954.P17545861574744127398
-
-`A000040(A187226(n+1)%A195684(n+2))`
--/
-
-namespace A194954.P17545861574744127398
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000040 (Int.tmod (A187226 (n + 1)) (A195684 (n + 2))).toNat
-
-end
-
-end A194954.P17545861574744127398
-
 /-! ## A194954.P18074802842382390458
 
 `record[A000040(A283367(n+1)+A010060(2*n+3))]`
@@ -7434,29 +7358,6 @@ namespace A194964
 /-- `ceil(record[abs(1-n)/sqrt(5)])` -/
 def P2407370164554036224.Spec : Prop :=
   ∀ n, P2407370164554036224.a n = A194964 (n + 1)
-
-end A194964
-
-/-! ## A194964.P18234041502617027055
-
-`ceil((n+1)/sqrt(5))%(n+2)`
--/
-
-namespace A194964.P18234041502617027055
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌈(n + 1 : ℝ) / Real.sqrt (5 : ℝ)⌉ (n + 2 : ℤ)
-
-end
-
-end A194964.P18234041502617027055
-
-namespace A194964
-
-/-- `ceil((n+1)/sqrt(5))%(n+2)` -/
-def P18234041502617027055.Spec : Prop :=
-  ∀ n, P18234041502617027055.a n = A194964 (n + 1)
 
 end A194964
 
@@ -9253,35 +9154,6 @@ def P12642670671229052340.Spec : Prop :=
 
 end A194979
 
-/-! ## A194979.P6222093688123854114
-
-`∑[Δ[ceil(n/sqrt(3))]%28]`
--/
-
-namespace A194979.P6222093688123854114
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈(n : ℝ) / Real.sqrt (3 : ℝ)⌉
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) 28
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A194979.P6222093688123854114
-
-namespace A194979
-
-/-- `∑[Δ[ceil(n/sqrt(3))]%28]` -/
-def P6222093688123854114.Spec : Prop :=
-  ∀ n, P6222093688123854114.a n = A194979 (n + 1)
-
-end A194979
-
 /-! ## A194979.P1385327447957465629
 
 `ceil((row(∑[n])+1)/sqrt(3))`
@@ -9386,29 +9258,6 @@ namespace A194979
 /-- `ceil(sqrt(∑[or(2, n)+n]/3))` -/
 def P11914076098087090268.Spec : Prop :=
   ∀ n, P11914076098087090268.a n = A194979 (n + 1)
-
-end A194979
-
-/-! ## A194979.P15603727694347795218
-
-`ceil((n+1)/sqrt(3))%(n+2)`
--/
-
-namespace A194979.P15603727694347795218
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌈(n + 1 : ℝ) / Real.sqrt (3 : ℝ)⌉ (n + 2 : ℤ)
-
-end
-
-end A194979.P15603727694347795218
-
-namespace A194979
-
-/-- `ceil((n+1)/sqrt(3))%(n+2)` -/
-def P15603727694347795218.Spec : Prop :=
-  ∀ n, P15603727694347795218.a n = A194979 (n + 1)
 
 end A194979
 
@@ -11515,29 +11364,6 @@ namespace A194990
 /-- `round((sqrt(∑[or(1, n)])+1)/2)` -/
 def P4188597616687604905.Spec : Prop :=
   ∀ n, P4188597616687604905.a n = A194990 (n + 1)
-
-end A194990
-
-/-! ## A194990.P1036569947723321077
-
-`ceil((1+n%(n+1))/sqrt(8))`
--/
-
-namespace A194990.P1036569947723321077
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈((1 + n % (n + 1) : ℕ) : ℝ) / Real.sqrt (8 : ℝ)⌉
-
-end
-
-end A194990.P1036569947723321077
-
-namespace A194990
-
-/-- `ceil((1+n%(n+1))/sqrt(8))` -/
-def P1036569947723321077.Spec : Prop :=
-  ∀ n, P1036569947723321077.a n = A194990 (n + 1)
 
 end A194990
 

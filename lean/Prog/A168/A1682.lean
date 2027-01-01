@@ -7981,14 +7981,12 @@ theorem P11225398715979966645.correct : P11225398715979966645.Spec := by
 
 end A168224
 
-/-! ## A168224.P7246526730733749201
+/-! ## A168224.P14426667839326422420
 
-`∑[floor(a(n-3))]` with `a(0)=0, a(1)=5, a(2)=2, a(3)=4, a(4)=6`
-
-`floor` is left out, it is the identity on integers.
+`∑[a(n-3)]` with `a(0)=0, a(1)=5, a(2)=2, a(3)=4, a(4)=6`
 -/
 
-namespace A168224.P7246526730733749201
+namespace A168224.P14426667839326422420
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 5, 2, 4, 6] fun n f1 =>
@@ -7999,17 +7997,17 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A168224.P7246526730733749201
+end A168224.P14426667839326422420
 
 namespace A168224
 
-/-- `∑[floor(a(n-3))]` -/
-def P7246526730733749201.Spec : Prop :=
-  ∀ n, (P7246526730733749201.a n : ℤ) = A168224 (n + 1)
+/-- `∑[a(n-3)]` -/
+def P14426667839326422420.Spec : Prop :=
+  ∀ n, (P14426667839326422420.a n : ℤ) = A168224 (n + 1)
 
 /-- Found by the tactic `keepers_merged`. -/
-theorem P7246526730733749201.correct : P7246526730733749201.Spec := by
-  sequence_tactic Tactics.keepers_merged [A168224] [A168224.P7246526730733749201.f1, A168224.P7246526730733749201.a, A168224.P11225398715979966645.a] []
+theorem P14426667839326422420.correct : P14426667839326422420.Spec := by
+  sequence_tactic Tactics.keepers_merged [A168224] [A168224.P14426667839326422420.f1, A168224.P14426667839326422420.a, A168224.P11225398715979966645.a] []
 
 end A168224
 
@@ -8088,36 +8086,6 @@ namespace A168224
 /-- `record[and(n, n-1)-dr(n^3)]` -/
 def P10294548530630951923.Spec : Prop :=
   ∀ n, P10294548530630951923.a n = A168224 (n + 1)
-
-end A168224
-
-/-! ## A168224.P16576142991572539978
-
-`∑[a(n-3)%7]` with `a(0)=0, a(1)=5, a(2)=2, a(3)=4, a(4)=6`
--/
-
-namespace A168224.P16576142991572539978
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 5, 2, 4, 6] fun n f1 =>
-  f1 (n - 3) % 7
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A168224.P16576142991572539978
-
-namespace A168224
-
-/-- `∑[a(n-3)%7]` -/
-def P16576142991572539978.Spec : Prop :=
-  ∀ n, (P16576142991572539978.a n : ℤ) = A168224 (n + 1)
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P16576142991572539978.correct : P16576142991572539978.Spec := by
-  sequence_tactic Tactics.keepers_merged [A168224] [A168224.P16576142991572539978.f1, A168224.P16576142991572539978.a, A168224.P11225398715979966645.a] []
 
 end A168224
 

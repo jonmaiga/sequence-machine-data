@@ -13485,21 +13485,6 @@ end
 
 end A053260.P1228992440619073896
 
-/-! ## A053260.P6798185238704643758
-
-`A194083(n)-A008619(A025876(2*n)%A239010(n+2))`
--/
-
-namespace A053260.P6798185238704643758
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A194083 n - A008619 (Int.tmod (A025876 (2 * n)) (A239010 (n + 2))).toNat
-
-end
-
-end A053260.P6798185238704643758
-
 /-! ## A053260.P938575402109959851
 
 `A008676(lt[A003114(n), A195161(n)])`
@@ -13556,21 +13541,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A053261.P225992106241991138
-
-/-! ## A053261.P3163844802399697314
-
-`A008619(A025876(2*n)%A239010(n+2))`
--/
-
-namespace A053261.P3163844802399697314
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008619 (Int.tmod (A025876 (2 * n)) (A239010 (n + 2))).toNat
-
-end
-
-end A053261.P3163844802399697314
 
 /-!
 # A053262: Coefficients of the 5th-order mock theta function chi_0(q).

@@ -411,24 +411,6 @@ end A150008.P17198429678022591231
 The programs for A150010, there is no canonical definition to state claims against.
 -/
 
-/-! ## A150010.P4284274429758778047
-
-`A150011(n)%p?[2^n-1]`
--/
-
-namespace A150010.P4284274429758778047
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (2 ^ n : ℤ) - 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A150011 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
-
-end
-
-end A150010.P4284274429758778047
-
 /-! ## A150010.P10502727942560677190
 
 `A150011(A073788(n))`
@@ -567,24 +549,6 @@ end A150015.P18339409044176452606
 The programs for A150016, there is no canonical definition to state claims against.
 -/
 
-/-! ## A150016.P4846416513971990464
-
-`A150017(n)%p?[2^n-1]`
--/
-
-namespace A150016.P4846416513971990464
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (2 ^ n : ℤ) - 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A150017 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
-
-end
-
-end A150016.P4846416513971990464
-
 /-! ## A150016.P9927457439439018455
 
 `A150017(A073788(n))`
@@ -605,24 +569,6 @@ end A150016.P9927457439439018455
 
 The programs for A150018, there is no canonical definition to state claims against.
 -/
-
-/-! ## A150018.P8643106353254921810
-
-`A150019(n)%p?[2^n-1]`
--/
-
-namespace A150018.P8643106353254921810
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (2 ^ n : ℤ) - 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A150019 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
-
-end
-
-end A150018.P8643106353254921810
 
 /-! ## A150018.P6618753713428027633
 
@@ -1235,24 +1181,6 @@ end A150038.P14523712018242135274
 
 The programs for A150039, there is no canonical definition to state claims against.
 -/
-
-/-! ## A150039.P13480222774520130824
-
-`A150040(n)%p?[4*(3^n-2^n)+3]`
--/
-
-namespace A150039.P13480222774520130824
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  4 * ((3 ^ n : ℤ) - (2 ^ n : ℤ)) + 3
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A150040 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
-
-end
-
-end A150039.P13480222774520130824
 
 /-! ## A150039.P1108152322406315519
 

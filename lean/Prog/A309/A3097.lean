@@ -3868,21 +3868,6 @@ end
 
 end A309736.P8652796413156279966
 
-/-! ## A309736.P12747534973846974055
-
-`A288256(A090996(2*(n+1))%A181928(n+1))`
--/
-
-namespace A309736.P12747534973846974055
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A288256 ((Int.tmod (A090996 (2 * (n + 1))) (A181928 (n + 1))).toNat + 10)
-
-end
-
-end A309736.P12747534973846974055
-
 /-! ## A309736.P5879745770236972418
 
 `A277446(A164022(n+1))`
@@ -6514,36 +6499,6 @@ end
 
 end A309762.P7535560884459228280
 
-/-! ## A309762.P12682813692616348107
-
-`A344192(n+1)%A116643(n+1)`
--/
-
-namespace A309762.P12682813692616348107
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A344192 (n + 1)) (A116643 (n + 1))
-
-end
-
-end A309762.P12682813692616348107
-
-/-! ## A309762.P6984860988677551117
-
-`A344192(n+1)%A010329(n+1)`
--/
-
-namespace A309762.P6984860988677551117
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A344192 (n + 1)) (A010329 (n + 1))
-
-end
-
-end A309762.P6984860988677551117
-
 /-! ## A309762.P3536771422581522010
 
 `lcm(A123271(n+2), A344192(n+1))`
@@ -6558,21 +6513,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A309762.P3536771422581522010
-
-/-! ## A309762.P6359224674399338460
-
-`A344192(n+1)%A054738(n)`
--/
-
-namespace A309762.P6359224674399338460
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A344192 (n + 1)) (A054738 n)
-
-end
-
-end A309762.P6359224674399338460
 
 /-!
 # A309763: Numbers that are the sum of 4 nonzero 4th powers in more than one way.
@@ -6601,21 +6541,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A309763.P13907759285144197379
-
-/-! ## A309763.P11931530642584846662
-
-`A344193(n+1)%A034820(n)`
--/
-
-namespace A309763.P11931530642584846662
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A344193 (n + 1)) (A034820 n)
-
-end
-
-end A309763.P11931530642584846662
 
 /-! ## A309763.P9384031351846271849
 

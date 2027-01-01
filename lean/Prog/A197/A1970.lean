@@ -6,7 +6,6 @@ import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C010
 import Seq.B000.C011
-import Seq.B000.C012
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C023
@@ -2937,21 +2936,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A197098.P3968008858382814407
-
-/-! ## A197098.P14638793634561560114
-
-`A060431(A196590(n+1)%A206367(n+1))`
--/
-
-namespace A197098.P14638793634561560114
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A060431 (Int.tmod (A196590 (n + 1)) (A206367 (n + 1))).toNat
-
-end
-
-end A197098.P14638793634561560114
 
 /-!
 # A197099: Define the array k(n,x) = number of m such that tau(gcd(n,m)) is x where m runs from 1 to n. Also define h(n,x) = Sum_{d|n : tau(d) = x} d. The sequence contains numbers n such that k(n,x)*x = h(n,x) has at least one solution x.

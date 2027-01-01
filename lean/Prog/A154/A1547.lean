@@ -1439,35 +1439,20 @@ end
 
 end A154720.P15557651291133084033
 
-/-! ## A154720.P2048918391801228567
+/-! ## A154720.P16211772474305789952
 
-`max(A154721(n+1), A154724(n+1))`
+`or(A154721(n+1), A154724(n+1))`
 -/
 
-namespace A154720.P2048918391801228567
+namespace A154720.P16211772474305789952
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  max (A154721 (n + 1)) (A154724 (n + 1))
+  Int.lor (A154721 (n + 1)) (A154724 (n + 1))
 
 end
 
-end A154720.P2048918391801228567
-
-/-! ## A154720.P15668716588350421486
-
-`or(A154721(A000027(n+1)), A154724(n+1))`
--/
-
-namespace A154720.P15668716588350421486
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (A154721 (A000027 (n + 1)).toNat) (A154724 (n + 1))
-
-end
-
-end A154720.P15668716588350421486
+end A154720.P16211772474305789952
 
 /-! ## A154720.P2063470359482554730
 
@@ -1483,21 +1468,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A154720.P2063470359482554730
-
-/-! ## A154720.P441714540517224935
-
-`or(A154721(n+1)%A000040(n+1), A154724(n+1))`
--/
-
-namespace A154720.P441714540517224935
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (Int.tmod (A154721 (n + 1)) (A000040 (n + 1))) (A154724 (n + 1))
-
-end
-
-end A154720.P441714540517224935
 
 /-! ## A154720.P3803616275514829227
 

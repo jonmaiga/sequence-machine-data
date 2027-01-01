@@ -4065,21 +4065,6 @@ end A214248.P6964650214826555898
 The programs for A214249, there is no canonical definition to state claims against.
 -/
 
-/-! ## A214249.P7776624315603424467
-
-`A214268(n%A064230(n))`
--/
-
-namespace A214249.P7776624315603424467
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A214268 (Int.tmod (n : ℤ) (A064230 n)).toNat
-
-end
-
-end A214249.P7776624315603424467
-
 /-! ## A214249.P15230847995391216862
 
 `gcd(A036493(n), A214268(n))`
@@ -4301,21 +4286,6 @@ end A214256.P9207044821223850851
 
 The programs for A214257, there is no canonical definition to state claims against.
 -/
-
-/-! ## A214257.P13848000943099128026
-
-`A222246(A214248(n))%A139811(n+1)`
--/
-
-namespace A214257.P13848000943099128026
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A222246 (A214248 n).toNat) (A139811 (n + 1))
-
-end
-
-end A214257.P13848000943099128026
 
 /-! ## A214257.P8239273256127533717
 

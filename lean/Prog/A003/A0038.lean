@@ -4549,36 +4549,6 @@ end
 
 end A003876.P8106225098701582497
 
-/-! ## A003876.P2959618686349190034
-
-`A003867(A008619(n)%A003913(2*n+3))`
--/
-
-namespace A003876.P2959618686349190034
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003867 (Int.tmod (A008619 n) (A003913 (2 * n + 3))).toNat
-
-end
-
-end A003876.P2959618686349190034
-
-/-! ## A003876.P3626756926652244939
-
-`A003867(A008619(n))%A093790(A060240(n+30))`
--/
-
-namespace A003876.P3626756926652244939
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A003867 (A008619 n).toNat) (A093790 (A060240 (n + 30)).toNat)
-
-end
-
-end A003876.P3626756926652244939
-
 /-!
 # A003877: Degrees of irreducible representations of symmetric group S_13.
 

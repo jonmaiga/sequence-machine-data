@@ -5209,21 +5209,6 @@ end
 
 end A256156.P5059867884393826685
 
-/-! ## A256156.P16153577087379816755
-
-`A001399(A059317(n)%A003828(n+1))`
--/
-
-namespace A256156.P16153577087379816755
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001399 (Int.tmod (A059317 n) (A003828 (n + 1))).toNat
-
-end
-
-end A256156.P16153577087379816755
-
 /-!
 # A256157: Number of 2-polymatroids on n unlabeled points.
 

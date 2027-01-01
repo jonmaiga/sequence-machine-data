@@ -86,11 +86,9 @@ import Seq.Opaque.C009
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C015
-import Seq.Opaque.C016
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.bitwise_constants
@@ -12374,29 +12372,6 @@ def P1467263107230055365.Spec : Prop :=
 
 end A074549
 
-/-! ## A074549.P1553972114209632479
-
-`-((A059409(n)-A074558(n))%A225137(n+1))`
--/
-
-namespace A074549.P1553972114209632479
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  -Int.tmod (A059409 n - A074558 n) (A225137 (n + 1))
-
-end
-
-end A074549.P1553972114209632479
-
-namespace A074549
-
-/-- `-((A059409(n)-A074558(n))%A225137(n+1))` -/
-def P1553972114209632479.Spec : Prop :=
-  ∀ n, P1553972114209632479.a n = A074549 n
-
-end A074549
-
 /-!
 # A074550: a(n) = 3^n + 4^n + 8^n.
 
@@ -15620,29 +15595,6 @@ namespace A074571
 /-- `-or(A001551(n)-A001554(n), A000007(n))` -/
 def P5863128598601655025.Spec : Prop :=
   ∀ n, P5863128598601655025.a n = A074571 n
-
-end A074571
-
-/-! ## A074571.P13956900692710855167
-
-`-((A001551(n)-A001554(n))%A280215(n+1))`
--/
-
-namespace A074571.P13956900692710855167
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  -Int.tmod (A001551 n - A001554 n) (A280215 (n + 1))
-
-end
-
-end A074571.P13956900692710855167
-
-namespace A074571
-
-/-- `-((A001551(n)-A001554(n))%A280215(n+1))` -/
-def P13956900692710855167.Spec : Prop :=
-  ∀ n, P13956900692710855167.a n = A074571 n
 
 end A074571
 

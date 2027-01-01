@@ -6427,21 +6427,6 @@ end
 
 end A114138.P4687832224922510358
 
-/-! ## A114138.P12679754142283019311
-
-`A114140(n)%A002907(n)`
--/
-
-namespace A114138.P12679754142283019311
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A114140 n) (A002907 n)
-
-end
-
-end A114138.P12679754142283019311
-
 /-! ## A114138.P7444711099060898421
 
 `and(A114140(n), A383046(n+3))`
@@ -6528,21 +6513,6 @@ end A114140
 
 The programs for A114144, there is no canonical definition to state claims against.
 -/
-
-/-! ## A114144.P9274379841045944347
-
-`floor(a(n-1)+log2(2*n))%A265137(3*n+1)` with `a(0)=3, a(1)=1`
--/
-
-namespace A114144.P9274379841045944347
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [3, 1] fun n a =>
-  Int.tmod ⌊(a (n - 1) : ℝ) + Real.logb 2 (2 * n : ℝ)⌋ (A265137 (3 * n + 1))
-
-end
-
-end A114144.P9274379841045944347
 
 /-! ## A114144.P1406207144170317822
 

@@ -290,21 +290,6 @@ end A096104.P5960337350119962210
 The programs for A096106, there is no canonical definition to state claims against.
 -/
 
-/-! ## A096106.P8554257267427601189
-
-`A354081(n+1)%A352316(n+1)`
--/
-
-namespace A096106.P8554257267427601189
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A354081 (n + 1)) (A352316 (n + 1))
-
-end
-
-end A096106.P8554257267427601189
-
 /-! ## A096106.P1272437314026606760
 
 `and(A117060(n+2), A354081(n+1))`
@@ -3364,39 +3349,6 @@ end A096141.P453934977765252657
 
 The programs for A096142, there is no canonical definition to state claims against.
 -/
-
-/-! ## A096142.P17118362267185445168
-
-`floor(∑{d}[A238737(n)%A322413(n), #]/2)`
--/
-
-namespace A096142.P17118362267185445168
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A238737 n) (A322413 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊((∑ d ∈ Nat.divisors (f1 n).natAbs, d : ℕ) : ℚ) / 2⌋
-
-end
-
-end A096142.P17118362267185445168
-
-/-! ## A096142.P15684022413091425730
-
-`A049472(A238737(n)%A322413(n))`
--/
-
-namespace A096142.P15684022413091425730
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A049472 (Int.tmod (A238737 n) (A322413 n)).toNat
-
-end
-
-end A096142.P15684022413091425730
 
 /-! ## A096142.P2658314021341167004
 
@@ -9204,36 +9156,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A096173.P7020813678693591356
-
-/-! ## A096173.P8958912719392659805
-
-`A237037(n+1)+A237037((n+1)%A000040(n+1))`
--/
-
-namespace A096173.P8958912719392659805
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A237037 (n + 1) + A237037 (Int.tmod (n + 1 : ℤ) (A000040 (n + 1))).toNat
-
-end
-
-end A096173.P8958912719392659805
-
-/-! ## A096173.P8676195183363826828
-
-`A237037(n+1)+A237037(n+1)%A237038(n+1)`
--/
-
-namespace A096173.P8676195183363826828
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A237037 (n + 1) + Int.tmod (A237037 (n + 1)) (A237038 (n + 1))
-
-end
-
-end A096173.P8676195183363826828
 
 /-! ## A096173.P4230678111049542129
 

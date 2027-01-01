@@ -8602,21 +8602,6 @@ end
 
 end A213738.P4062119808598610198
 
-/-! ## A213738.P3022729649005776700
-
-`A070848(A252754(n+2)%A139450(2*(n+1)))`
--/
-
-namespace A213738.P3022729649005776700
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A070848 (Int.tmod (A252754 (n + 2)) (A139450 (2 * (n + 1)))).toNat
-
-end
-
-end A213738.P3022729649005776700
-
 /-!
 # A213739: Numbers n such that n and n^2 are sums of two successive primes.
 

@@ -36,7 +36,7 @@ import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C050
 import Seq.B000.C051
-import Seq.B000.C052
+import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -546,21 +546,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A375504.P617860321529738118
-
-/-! ## A375504.P13158657048684391928
-
-`A225620(A039599(n)%A129477(2*n+1))`
--/
-
-namespace A375504.P13158657048684391928
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A225620 (Int.tmod (A039599 n) (A129477 (2 * n + 1))).toNat
-
-end
-
-end A375504.P13158657048684391928
 
 /-!
 # A375505: Number of crystallized linear chord diagrams on n chords.
@@ -2492,21 +2477,6 @@ end A375545.P10089341207637177509
 
 The programs for A375546, there is no canonical definition to state claims against.
 -/
-
-/-! ## A375546.P14844163490932586710
-
-`A032766(A394386(n)%A394411(2*(n+1)))`
--/
-
-namespace A375546.P14844163490932586710
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A032766 (Int.tmod (A394386 n) (A394411 (2 * (n + 1)))).toNat
-
-end
-
-end A375546.P14844163490932586710
 
 /-! ## A375546.P11762491832950375537
 

@@ -8744,29 +8744,6 @@ def P3940597239284239766.Spec : Prop :=
 
 end A002160
 
-/-! ## A002160.P10999566048570221923
-
-`round(π^n)%A303529(n+1)`
--/
-
-namespace A002160.P10999566048570221923
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway (Real.pi ^ n)) (A303529 (n + 1))
-
-end
-
-end A002160.P10999566048570221923
-
-namespace A002160
-
-/-- `round(π^n)%A303529(n+1)` -/
-def P10999566048570221923.Spec : Prop :=
-  ∀ n, P10999566048570221923.a n = A002160 n
-
-end A002160
-
 /-!
 # A002162: Decimal expansion of the natural logarithm of 2.
 

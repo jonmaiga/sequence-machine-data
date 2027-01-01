@@ -11203,21 +11203,6 @@ end A057789
 The programs for A057790, there is no canonical definition to state claims against.
 -/
 
-/-! ## A057790.P4537405150621905748
-
-`A030530(A227690(n)%A335735(n+1))`
--/
-
-namespace A057790.P4537405150621905748
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A030530 (Int.tmod (A227690 n) (A335735 (n + 1))).toNat
-
-end
-
-end A057790.P4537405150621905748
-
 /-! ## A057790.P15368229405207711105
 
 `A045796(A008327(n))`

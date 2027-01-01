@@ -20670,6 +20670,34 @@ end
 /-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A018132.anchor (n : ℕ) : A018132 n = ⌊((7 : ℝ) ^ ((1 : ℝ) / 5)) ^ n⌋` in `Proof.A018.A018132`. -/
 def A018132.provenance : SequenceMachineLib.Provenance := .verified
 
+/-! ## A018133.P15097136674713158137
+
+`round(sqrt(7^(2*n/5)))`
+-/
+
+namespace A018133.P15097136674713158137
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.roundAway (Real.sqrt ((7 : ℝ) ^ ((2 * n : ℚ) / 5 : ℝ)))
+
+end
+
+end A018133.P15097136674713158137
+
+noncomputable section
+
+/-- A018133: Powers of fifth root of 7 rounded to nearest integer.
+
+Offset 0, canonical program `A018133.P15097136674713158137`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 296 terms. -/
+def A018133 (n : ℕ) : ℤ :=
+  A018133.P15097136674713158137.a n
+
+end
+
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 296 terms. -/
+def A018133.provenance : SequenceMachineLib.Provenance := .conjectured
+
 /-! ## A018135.P5969121266142873838
 
 `floor(8^(n/5))`
@@ -29248,35 +29276,4 @@ end
 
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A020957.provenance : SequenceMachineLib.Provenance := .assumedProven
-
-/-! ## A020962.P14053905570023298632
-
-`∑[a(n-2)+2*(a(n-1)+n%2)]` with `a(0)=1, a(1)=2`
--/
-
-namespace A020962.P14053905570023298632
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [1, 2] fun n f1 =>
-  f1 (n - 2) + 2 * (f1 (n - 1) + n % 2)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A020962.P14053905570023298632
-
-noncomputable section
-
-/-- A020962: a(n) = Sum_{k >= 1} floor((1+sqrt(2))^(n-k)).
-
-Offset 1, canonical program `A020962.P14053905570023298632`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 261 terms. -/
-def A020962 (n : ℕ) : ℤ :=
-  (A020962.P14053905570023298632.a (n - 1) : ℤ)
-
-end
-
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 261 terms. -/
-def A020962.provenance : SequenceMachineLib.Provenance := .conjectured
 

@@ -37,6 +37,7 @@ import Seq.B000.C046
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
+import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
@@ -92,7 +93,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -6210,21 +6210,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A276479.P12488514627312165406
-
-/-! ## A276479.P9883073447201911132
-
-`A112310(A337541(n+1)%A329710(n+5))`
--/
-
-namespace A276479.P9883073447201911132
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A112310 (Int.tmod (A337541 (n + 1)) (A329710 (n + 5))).toNat
-
-end
-
-end A276479.P9883073447201911132
 
 /-! ## A276479.P11313226216714845337
 

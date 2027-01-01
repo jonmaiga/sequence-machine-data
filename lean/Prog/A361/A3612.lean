@@ -40,7 +40,7 @@ import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C048
 import Seq.B000.C049
-import Seq.B000.C050
+import Seq.B000.C051
 import Seq.B000.C052
 import Seq.B001.C000
 import Seq.B001.C001
@@ -3511,21 +3511,6 @@ end
 
 end A361251.P17950796584628790749
 
-/-! ## A361251.P10523274795988078163
-
-`A057027(A257340(n+1)%A100342(2*(n+2)))`
--/
-
-namespace A361251.P10523274795988078163
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A057027 (Int.tmod (A257340 (n + 1)) (A100342 (2 * (n + 2)))).toNat
-
-end
-
-end A361251.P10523274795988078163
-
 /-!
 # A361252: Primes in A239237.
 
@@ -3719,21 +3704,6 @@ end
 
 end A361255.P9120827268551893934
 
-/-! ## A361255.P283272414684393087
-
-`A383760(n+1)%A004733(n)`
--/
-
-namespace A361255.P283272414684393087
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A383760 (n + 1)) (A004733 n)
-
-end
-
-end A361255.P283272414684393087
-
 /-! ## A361255.P13217763326414375741
 
 `and(A003261(n+1), A383760(n+1))`
@@ -3914,21 +3884,6 @@ end
 
 end A361255.P4795238781704983374
 
-/-! ## A361255.P9670998916001546527
-
-`A383760(n+1)%A001550(n)`
--/
-
-namespace A361255.P9670998916001546527
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A383760 (n + 1)) (A001550 n)
-
-end
-
-end A361255.P9670998916001546527
-
 /-! ## A361255.P17348767316297636830
 
 `and(A018886(n+1), A383760(n+1))`
@@ -3973,21 +3928,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A361255.P11032404602871383746
-
-/-! ## A361255.P3377700973632649115
-
-`A383760(n+1)%A000980(n)`
--/
-
-namespace A361255.P3377700973632649115
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A383760 (n + 1)) (A000980 n)
-
-end
-
-end A361255.P3377700973632649115
 
 /-! ## A361255.P353777731930190093
 

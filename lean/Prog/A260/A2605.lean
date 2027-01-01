@@ -60,7 +60,6 @@ import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B007.C000
 import Seq.B008.C000
-import Seq.B009.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
@@ -83,7 +82,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
@@ -1999,35 +1997,6 @@ def P15349150232916255048.Spec : Prop :=
 
 end A260523
 
-/-! ## A260523.P7426269109918099634
-
-`eq[2, A226378(A061762(n))%A000124(n+4)]`
--/
-
-namespace A260523.P7426269109918099634
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A226378 (A061762 n).toNat) (A000124 (n + 4))
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n
-
-end
-
-end A260523.P7426269109918099634
-
-namespace A260523
-
-/-- `eq[2, A226378(A061762(n))%A000124(n+4)]` -/
-def P7426269109918099634.Spec : Prop :=
-  ∀ n, (P7426269109918099634.a n : ℤ) = A260523 (n + 1)
-
-end A260523
-
 /-!
 # A260526: Concatenate the positions of digits 0, 1,..., 9 in the decimal representation of n, using 1 for the rightmost digit etc., skip it if a digit does not occur.
 
@@ -3692,27 +3661,6 @@ end
 end A260555.P2208426008556592864
 
 /-!
-# A260556: Primes p such that p = q^2 + 8*r^2 where q and r are also primes.
-
-The programs for A260556, there is no canonical definition to state claims against.
--/
-
-/-! ## A260556.P4017717283314529189
-
-`A070179(A072190(n+1)%A181556(n))`
--/
-
-namespace A260556.P4017717283314529189
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A070179 (Int.tmod (A072190 (n + 1)) (A181556 n)).toNat
-
-end
-
-end A260556.P4017717283314529189
-
-/-!
 # A260557: Primes p such that p = q^2 + 10*r^2 where q and r are also primes.
 
 The programs for A260557, there is no canonical definition to state claims against.
@@ -4483,27 +4431,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A260586.P1189845607534910099
-
-/-!
-# A260587: Number of distinct prime factors of A173426(n) = concatenation of (1, 2, ..., n, n-1, ..., 1).
-
-The programs for A260587, there is no canonical definition to state claims against.
--/
-
-/-! ## A260587.P1245233103893908332
-
-`A109129(A110759(n+1)%A107633(n+1))`
--/
-
-namespace A260587.P1245233103893908332
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A109129 (Int.tmod (A110759 (n + 1)) (A107633 (n + 1))).toNat
-
-end
-
-end A260587.P1245233103893908332
 
 /-!
 # A260589: Irregular table read by rows: n-th row lists the prime factors of A173426(n), with repetition.

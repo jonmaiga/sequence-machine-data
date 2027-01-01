@@ -6742,24 +6742,3 @@ end
 
 end A372298.P14843095784160236689
 
-/-!
-# A372299: Primitive infinitary abundant numbers (definition 2): infinitary abundant numbers (A129656) having no proper infinitary divisors that are infinitary abundant numbers.
-
-The programs for A372299, there is no canonical definition to state claims against.
--/
-
-/-! ## A372299.P8182726881460353966
-
-`A129656(A044827(n+1)%A096818(n+5))`
--/
-
-namespace A372299.P8182726881460353966
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A129656 (Int.tmod (A044827 (n + 1)) (A096818 (n + 5))).toNat
-
-end
-
-end A372299.P8182726881460353966
-

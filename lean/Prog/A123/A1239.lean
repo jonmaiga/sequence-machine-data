@@ -76,7 +76,6 @@ import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B006.C001
-import Seq.B008.C000
 import Seq.B009.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
@@ -96,7 +95,6 @@ import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
-import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
@@ -3425,29 +3423,6 @@ namespace A123926
 /-- `gcd(A002023(n), A179931(n+1))` -/
 def P5916932149846353830.Spec : Prop :=
   ∀ n, (P5916932149846353830.a n : ℤ) = A123926 (n + 1)
-
-end A123926
-
-/-! ## A123926.P4226240223199608336
-
-`A322362(A179931(n+1)%A097143(n+1))`
--/
-
-namespace A123926.P4226240223199608336
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A322362 (Int.tmod (A179931 (n + 1)) (A097143 (n + 1))).toNat
-
-end
-
-end A123926.P4226240223199608336
-
-namespace A123926
-
-/-- `A322362(A179931(n+1)%A097143(n+1))` -/
-def P4226240223199608336.Spec : Prop :=
-  ∀ n, P4226240223199608336.a n = A123926 (n + 1)
 
 end A123926
 

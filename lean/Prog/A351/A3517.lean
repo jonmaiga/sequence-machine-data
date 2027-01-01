@@ -6179,21 +6179,6 @@ end A351787.P630725084741277181
 The programs for A351791, there is no canonical definition to state claims against.
 -/
 
-/-! ## A351791.P8248249058132522622
-
-`A384216(n)%A056115(A017988(n))`
--/
-
-namespace A351791.P8248249058132522622
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A384216 n) (A056115 (A017988 n).toNat)
-
-end
-
-end A351791.P8248249058132522622
-
 /-! ## A351791.P15948851133932093807
 
 `A384216(n)+A078926(A011782(n+1))`

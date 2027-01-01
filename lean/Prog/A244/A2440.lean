@@ -821,24 +821,6 @@ end
 
 end A244010.P17228179333294143706
 
-/-! ## A244010.P5105500853959806356
-
-`∑[A243700(-xor(n, -1))%A017500(n)]`
--/
-
-namespace A244010.P5105500853959806356
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A243700 (-Int.xor (n : ℤ) (-1)).toNat) (A017500 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A244010.P5105500853959806356
-
 /-!
 # A244011: The quotient when A243700(n) is calculated.
 
@@ -1381,36 +1363,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A244019.P10794801908251707
-
-/-! ## A244019.P11960568203921974447
-
-`A139668(n+1)%A031590(n+1)`
--/
-
-namespace A244019.P11960568203921974447
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A139668 (n + 1)) (A031590 (n + 1))
-
-end
-
-end A244019.P11960568203921974447
-
-/-! ## A244019.P17553980460510329080
-
-`A139668(n+1)%A054738(n)`
--/
-
-namespace A244019.P17553980460510329080
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A139668 (n + 1)) (A054738 n)
-
-end
-
-end A244019.P17553980460510329080
 
 /-!
 # A244021: Analog of A244020, but starting with 5 points instead of 4.
@@ -3649,21 +3601,6 @@ end A244043.P14911688253412157781
 
 The programs for A244047, there is no canonical definition to state claims against.
 -/
-
-/-! ## A244047.P12198539316594000256
-
-`A032917(A032894(n+1)%A114221(n+1))`
--/
-
-namespace A244047.P12198539316594000256
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A032917 (Int.tmod (A032894 (n + 1)) (A114221 (n + 1))).toNat
-
-end
-
-end A244047.P12198539316594000256
 
 /-! ## A244047.P17641731325888804332
 

@@ -2007,24 +2007,6 @@ end
 
 end A117819.P10741777681191282370
 
-/-! ## A117819.P17537726487569386647
-
-`p?[A331097(n)%A342354(n)]%10`
--/
-
-namespace A117819.P17537726487569386647
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A331097 n) (A342354 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)) 10
-
-end
-
-end A117819.P17537726487569386647
-
 /-!
 # A117820: Numbers k such that UnitaryPhi(2*UnitaryPhi(k)) = k.
 

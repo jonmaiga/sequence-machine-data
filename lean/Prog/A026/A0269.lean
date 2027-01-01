@@ -71,6 +71,7 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
+import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
@@ -7975,24 +7976,6 @@ end A026965
 
 The programs for A026966, there is no canonical definition to state claims against.
 -/
-
-/-! ## A026966.P5272525767453266345
-
-`A026976(n)%p?[2^n-1]`
--/
-
-namespace A026966.P5272525767453266345
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (2 ^ n : ℤ) - 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A026976 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
-
-end
-
-end A026966.P5272525767453266345
 
 /-! ## A026966.P4887171973169603622
 

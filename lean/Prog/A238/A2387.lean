@@ -84,7 +84,6 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -8012,21 +8011,6 @@ end
 
 end A238791.P10764661367443546042
 
-/-! ## A238791.P11184389398297807287
-
-`A000041(A169819(n+1)%A231792(n+1))`
--/
-
-namespace A238791.P11184389398297807287
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000041 (Int.tmod (A169819 (n + 1)) (A231792 (n + 1))).toNat
-
-end
-
-end A238791.P11184389398297807287
-
 /-! ## A238791.P8228738993368198345
 
 `A322900(A084192(∑[n]))`
@@ -8050,21 +8034,6 @@ end A238791.P8228738993368198345
 
 The programs for A238794, there is no canonical definition to state claims against.
 -/
-
-/-! ## A238794.P10046977575207965154
-
-`A003056(A370505(n)%A305260(3*n+4))`
--/
-
-namespace A238794.P10046977575207965154
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003056 (Int.tmod (A370505 n) (A305260 (3 * n + 4))).toNat
-
-end
-
-end A238794.P10046977575207965154
 
 /-! ## A238794.P5852351640518720216
 

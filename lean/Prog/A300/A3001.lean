@@ -39,7 +39,6 @@ import Seq.B002.C001
 import Seq.B002.C006
 import Seq.B002.C007
 import Seq.B003.C000
-import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C004
@@ -1089,27 +1088,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A300122.P16262003207975102891
-
-/-!
-# A300123: Number of ways to tile the diagram of the integer partition with Heinz number n using connected skew partitions.
-
-The programs for A300123, there is no canonical definition to state claims against.
--/
-
-/-! ## A300123.P14088289771053436801
-
-`A062570(A300121(n+1))%A223223(n+2)`
--/
-
-namespace A300123.P14088289771053436801
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A062570 (A300121 (n + 1)).toNat) (A223223 (n + 2))
-
-end
-
-end A300123.P14088289771053436801
 
 /-!
 # A300124: Number of ways to tile the diagram of an integer partition of n using connected skew partitions.

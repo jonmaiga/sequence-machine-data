@@ -1030,35 +1030,6 @@ def P15750561649519803961.Spec : Prop :=
 
 end A217917
 
-/-! ## A217917.P13693574522993025053
-
-`∑[A001223(∑[n+1]+n)%A007937(n+1)]`
--/
-
-namespace A217917.P13693574522993025053
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A001223 (∑ j ∈ Finset.range (n + 1), f2 j + n)) (A007937 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A217917.P13693574522993025053
-
-namespace A217917
-
-/-- `∑[A001223(∑[n+1]+n)%A007937(n+1)]` -/
-def P13693574522993025053.Spec : Prop :=
-  ∀ n, P13693574522993025053.a n = A217917 (n + 1)
-
-end A217917
-
 /-! ## A217917.P13346329218100328590
 
 `A028310(a(n-1))+A001223(A034856(n+1))` with `a(0)=1`

@@ -5449,21 +5449,6 @@ end
 
 end A296250.P3577575344917053298
 
-/-! ## A296250.P3180469061615669220
-
-`A118658(n+2)+(A296248(n)-A000045(n+1))%A075954(n)`
--/
-
-namespace A296250.P3180469061615669220
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A118658 (n + 2) + Int.tmod (A296248 n - A000045 (n + 1)) (A075954 n)
-
-end
-
-end A296250.P3180469061615669220
-
 /-!
 # A296251: Solution of the complementary equation a(n) = a(n-1) + a(n-2) + b(n-1)^2, where a(0) = 1, a(1) = 2, b(0) = 3, b(1) = 4, and (a(n)) and (b(n)) are increasing complementary sequences.
 

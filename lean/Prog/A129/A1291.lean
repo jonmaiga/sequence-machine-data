@@ -7295,27 +7295,6 @@ end
 end A129156.P8721053353299564598
 
 /-!
-# A129157: Triangle read by rows: T(n,k) is the number of skew Dyck paths of semilength n and having k primitive non-Dyck factors (n>=0; 0<=k<=floor((n+1)/3)).
-
-The programs for A129157, there is no canonical definition to state claims against.
--/
-
-/-! ## A129157.P17578148003898114769
-
-`A137940(A345958(n+1)%A124202(n+1))`
--/
-
-namespace A129157.P17578148003898114769
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A137940 (Int.tmod (A345958 (n + 1)) (A124202 (n + 1))).toNat
-
-end
-
-end A129157.P17578148003898114769
-
-/-!
 # A129158: Number of primitive non-Dyck factors in all skew Dyck paths of semilength n.
 
 The programs for A129158, there is no canonical definition to state claims against.
@@ -9908,28 +9887,6 @@ end A129184
 The programs for A129185, there is no canonical definition to state claims against.
 -/
 
-/-! ## A129185.P5628738584981776639
-
-`char[∑[n%15]-2]`
--/
-
-namespace A129185.P5628738584981776639
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n % 15
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((∑ j ∈ Finset.range (n + 1), f2 j : ℕ) : ℤ) - 2
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  if ∃ j, f1 j = (n : ℤ) then 1 else 0
-
-end
-
-end A129185.P5628738584981776639
-
 /-! ## A129185.P453596088832733968
 
 `char[∑[and(15, n)]-2]`
@@ -9973,24 +9930,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A129185.P12537045651564360586
-
-/-! ## A129185.P16034154510091822109
-
-`Δ[row(n+1)%21]`
--/
-
-namespace A129185.P16034154510091822109
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.triRow (n + 1) % 21
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (f1 (n + 1) : ℤ) - (f1 n : ℤ)
-
-end
-
-end A129185.P16034154510091822109
 
 /-! ## A129185.P18132514634172780371
 
@@ -10054,24 +9993,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A129185.P7658324383133411098
-
-/-! ## A129185.P7561158827975853157
-
-`Δ[round(sqrt(2*(n+2)))%15]`
--/
-
-namespace A129185.P7561158827975853157
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway (Real.sqrt (2 * (n + 2) : ℝ))) 15
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A129185.P7561158827975853157
 
 /-! ## A129185.P12793235148325165293
 

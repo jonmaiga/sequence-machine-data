@@ -1800,21 +1800,6 @@ end
 
 end A266123.P7568616193781327306
 
-/-! ## A266123.P6826502588706078686
-
-`A289831(floor(n/2)%A227590(n+1))`
--/
-
-namespace A266123.P6826502588706078686
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A289831 (Int.tmod ⌊(n : ℚ) / 2⌋ (A227590 (n + 1))).toNat
-
-end
-
-end A266123.P6826502588706078686
-
 /-!
 # A266124: Expansion of Product_{k>=1} (1 + (x+x^2)^k) / (1 - (x+x^2)^k).
 
@@ -3006,12 +2991,12 @@ def P13519951700128960330.Spec : Prop :=
 
 end A266155
 
-/-! ## A266155.P8540084552418958024
+/-! ## A266155.P122177904951162808
 
-`((comp[2*(abs(1-∑[n])+1)]+1)%2+n)%2`
+`(comp[2*(abs(1-∑[n])+1)]+1+n)%2`
 -/
 
-namespace A266155.P8540084552418958024
+namespace A266155.P122177904951162808
 noncomputable section
 
 def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
@@ -3022,17 +3007,17 @@ def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 
 open Classical in
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ((SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n + 1) % 2 + n) % 2
+  (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n + 1 + n) % 2
 
 end
 
-end A266155.P8540084552418958024
+end A266155.P122177904951162808
 
 namespace A266155
 
-/-- `((comp[2*(abs(1-∑[n])+1)]+1)%2+n)%2` -/
-def P8540084552418958024.Spec : Prop :=
-  ∀ n, (P8540084552418958024.a n : ℤ) = A266155 n
+/-- `(comp[2*(abs(1-∑[n])+1)]+1+n)%2` -/
+def P122177904951162808.Spec : Prop :=
+  ∀ n, (P122177904951162808.a n : ℤ) = A266155 n
 
 end A266155
 
@@ -6800,21 +6785,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A266195.P9741591924566732114
-
-/-! ## A266195.P3698799145581815038
-
-`A266194(n)%(3^n)/a(A023443(n))` with `a(0)=1`
--/
-
-namespace A266195.P3698799145581815038
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.rec [1] fun n a =>
-  (Int.tmod (A266194 n) (3 ^ n : ℤ) : ℚ) / a (A023443 n).toNat
-
-end
-
-end A266195.P3698799145581815038
 
 /-!
 # A266196: Inverse permutation to A266195.

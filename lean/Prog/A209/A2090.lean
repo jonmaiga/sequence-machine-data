@@ -35,6 +35,7 @@ import Seq.B000.C044
 import Seq.B000.C046
 import Seq.B000.C048
 import Seq.B000.C050
+import Seq.B000.C051
 import Seq.B000.C052
 import Seq.B001.C000
 import Seq.B001.C003
@@ -2368,21 +2369,6 @@ end A209053.P7916526039659101807
 The programs for A209054, there is no canonical definition to state claims against.
 -/
 
-/-! ## A209054.P517587261933898566
-
-`A209218(n+1)%A152957(n+1)`
--/
-
-namespace A209054.P517587261933898566
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A209218 (n + 1)) (A152957 (n + 1))
-
-end
-
-end A209054.P517587261933898566
-
 /-! ## A209054.P2953426154152337537
 
 `A292274(2^floor(n/2))+A209218(n+1)`
@@ -2989,29 +2975,6 @@ def P16731348008784339140.Spec : Prop :=
 
 end A209061
 
-/-! ## A209061.P9370616618081368755
-
-`A390438(n+1)%A004733(n)`
--/
-
-namespace A209061.P9370616618081368755
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A390438 (n + 1)) (A004733 n)
-
-end
-
-end A209061.P9370616618081368755
-
-namespace A209061
-
-/-- `A390438(n+1)%A004733(n)` -/
-def P9370616618081368755.Spec : Prop :=
-  ∀ n, P9370616618081368755.a n = A209061 (n + 1)
-
-end A209061
-
 /-! ## A209061.P18194086887004273371
 
 `and(A003261(n+1), A390438(n+1))`
@@ -3518,21 +3481,6 @@ end A209063.P6759605339722008786
 
 The programs for A209064, there is no canonical definition to state claims against.
 -/
-
-/-! ## A209064.P10198274419764183603
-
-`A135772(A316521(n+1)%A135791(n+1))`
--/
-
-namespace A209064.P10198274419764183603
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A135772 (Int.tmod (A316521 (n + 1)) (A135791 (n + 1))).toNat
-
-end
-
-end A209064.P10198274419764183603
 
 /-! ## A209064.P15090421891312415108
 

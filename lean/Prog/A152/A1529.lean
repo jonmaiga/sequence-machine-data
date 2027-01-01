@@ -70,7 +70,6 @@ import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
-import Seq.B003.C003
 import Seq.B003.C004
 import Seq.B003.C005
 import Seq.B003.C006
@@ -1639,21 +1638,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A152910.P17878982236421109368
-
-/-! ## A152910.P5299199411636652598
-
-`A081872(n+1)-A081859(n+1)%A081876(n+1)`
--/
-
-namespace A152910.P5299199411636652598
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A081872 (n + 1) - Int.tmod (A081859 (n + 1)) (A081876 (n + 1))
-
-end
-
-end A152910.P5299199411636652598
 
 /-! ## A152910.P5221682504484605795
 
@@ -9130,29 +9114,6 @@ def P6725610188759331510.Spec : Prop :=
 /-- Found by the tactic `unfold_references`. -/
 theorem P6725610188759331510.correct : P6725610188759331510.Spec := by
   sequence_tactic Tactics.unfold_references [A152966] [A152966.P6725610188759331510.a, A152966.P10266938102124728314.a] [A010785, A010785.P4793903555269489861.a, A027828, A027828.P5804677404923337023.a] {features := []}
-
-end A152966
-
-/-! ## A152966.P16092420969446717041
-
-`A010785(n)+A010785(n%A180157(n+1))`
--/
-
-namespace A152966.P16092420969446717041
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A010785 n + A010785 (Int.tmod (n : ℤ) (A180157 (n + 1))).toNat
-
-end
-
-end A152966.P16092420969446717041
-
-namespace A152966
-
-/-- `A010785(n)+A010785(n%A180157(n+1))` -/
-def P16092420969446717041.Spec : Prop :=
-  ∀ n, P16092420969446717041.a n = A152966 n
 
 end A152966
 

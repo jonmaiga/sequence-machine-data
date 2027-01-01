@@ -94,6 +94,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
@@ -3142,21 +3143,6 @@ end A047724.P14967093770550216758
 
 The programs for A047725, there is no canonical definition to state claims against.
 -/
-
-/-! ## A047725.P17957167164124961176
-
-`(A047724(n+1)+1)%A075929(n)`
--/
-
-namespace A047725.P17957167164124961176
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A047724 (n + 1) + 1) (A075929 n)
-
-end
-
-end A047725.P17957167164124961176
 
 /-! ## A047725.P11777132721777579408
 

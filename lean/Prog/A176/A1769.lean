@@ -96,6 +96,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.bitwise_constants_references
@@ -4062,20 +4063,20 @@ end
 
 end A176962.P12674603804076390812
 
-/-! ## A176962.P15639397151865224517
+/-! ## A176962.P7722459864151718687
 
-`A256938(n-A057427(n))+a(n-(2*n-n))%4` with `a(0)=1`
+`A256938(n-A057427(n))+a(n-(2*n-n))` with `a(0)=1`
 -/
 
-namespace A176962.P15639397151865224517
+namespace A176962.P7722459864151718687
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A256938 ((n : ℤ) - A057427 n).toNat + Int.tmod (a ((n : ℤ) - ((2 * n : ℤ) - (n : ℤ))).toNat) 4
+  A256938 ((n : ℤ) - A057427 n).toNat + a ((n : ℤ) - ((2 * n : ℤ) - (n : ℤ))).toNat
 
 end
 
-end A176962.P15639397151865224517
+end A176962.P7722459864151718687
 
 /-! ## A176962.P12276195409910796820
 
@@ -7056,21 +7057,6 @@ end
 
 end A176986.P11844323505601744955
 
-/-! ## A176986.P13535277920676155770
-
-`A066328(A099349(n+1)%A033846(n+1))`
--/
-
-namespace A176986.P13535277920676155770
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A066328 (Int.tmod (A099349 (n + 1)) (A033846 (n + 1))).toNat
-
-end
-
-end A176986.P13535277920676155770
-
 /-! ## A176986.P790062359888918842
 
 `A316431(2*A099349(n+1))`
@@ -8049,21 +8035,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A176995.P17004029145603701121
-
-/-! ## A176995.P5078723195673020591
-
-`A225793(n+1)%A002189(n)`
--/
-
-namespace A176995.P5078723195673020591
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A225793 (n + 1)) (A002189 n)
-
-end
-
-end A176995.P5078723195673020591
 
 /-!
 # A176997: Integers k such that 2^(k-1) == 1 (mod k).

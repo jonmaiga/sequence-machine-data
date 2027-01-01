@@ -2915,21 +2915,6 @@ end
 
 end A062669.P7909280557633092477
 
-/-! ## A062669.P7505470905899252203
-
-`A284290(n+1)%A089686(n)`
--/
-
-namespace A062669.P7505470905899252203
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A284290 (n + 1)) (A089686 n)
-
-end
-
-end A062669.P7505470905899252203
-
 /-!
 # A062671: Every divisor (except 1) contains the digit 5.
 
@@ -3685,29 +3670,6 @@ def P7148185450828320365.Spec : Prop :=
 
 end A062673
 
-/-! ## A062673.P5801400003530995775
-
-`A284291(n+1)%A077408(n)`
--/
-
-namespace A062673.P5801400003530995775
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A284291 (n + 1)) (A077408 n)
-
-end
-
-end A062673.P5801400003530995775
-
-namespace A062673
-
-/-- `A284291(n+1)%A077408(n)` -/
-def P5801400003530995775.Spec : Prop :=
-  ∀ n, P5801400003530995775.a n = A062673 (n + 1)
-
-end A062673
-
 /-! ## A062673.P6074620485178206992
 
 `A037284(A284291(n+1))`
@@ -3958,21 +3920,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A062675.P7118120531731467424
-
-/-! ## A062675.P3671497718011624240
-
-`A257668(n+1)%A034820(n)`
--/
-
-namespace A062675.P3671497718011624240
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A257668 (n + 1)) (A034820 n)
-
-end
-
-end A062675.P3671497718011624240
 
 /-! ## A062675.P5411582889227147150
 
@@ -4248,36 +4195,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A062677.P16778427442947947112
-
-/-! ## A062677.P10955057329662450377
-
-`A284292(n+1)%A097400(n)`
--/
-
-namespace A062677.P10955057329662450377
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A284292 (n + 1)) (A097400 n)
-
-end
-
-end A062677.P10955057329662450377
-
-/-! ## A062677.P4161919761737326785
-
-`A284292(n+1)%A063058(n)`
--/
-
-namespace A062677.P4161919761737326785
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A284292 (n + 1)) (A063058 n)
-
-end
-
-end A062677.P4161919761737326785
 
 /-! ## A062677.P7280319152272116088
 

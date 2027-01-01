@@ -60,6 +60,7 @@ import Seq.B003.C004
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
+import Seq.B004.C003
 import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
@@ -6367,68 +6368,26 @@ end
 
 end A160947.P11883810441728558356
 
-/-! ## A160947.P3683908308790521476
+/-! ## A160947.P513677482925040400
 
-`∑[abs(Δ[A253205(n+1)])]`
+`∑[Δ[A253205(n+1)]]`
 -/
 
-namespace A160947.P3683908308790521476
+namespace A160947.P513677482925040400
 noncomputable section
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A253205 (n + 1)
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |f2 (n + 1) - f2 n|
+  f2 (n + 1) - f2 n
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   ∑ j ∈ Finset.range (n + 1), f1 j
 
 end
 
-end A160947.P3683908308790521476
-
-/-! ## A160947.P12957400170229592213
-
-`∑[A000027(Δ[A253205(1+n)])]`
--/
-
-namespace A160947.P12957400170229592213
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A253205 (1 + n)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000027 (f2 (n + 1) - f2 n).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A160947.P12957400170229592213
-
-/-! ## A160947.P10234816104494740284
-
-`∑[Δ[A253205(n+1)]%A198592(n+1)]`
--/
-
-namespace A160947.P10234816104494740284
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A253205 (n + 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) (A198592 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A160947.P10234816104494740284
+end A160947.P513677482925040400
 
 /-! ## A160947.P8413208387802752424
 
@@ -9185,27 +9144,6 @@ end
 end A160974.P1656036974077064050
 
 /-!
-# A160976: Number of partitions of n where every part appears at least 6 times.
-
-The programs for A160976, there is no canonical definition to state claims against.
--/
-
-/-! ## A160976.P9276151724944043862
-
-`A261393(A033103(n+5)%A088726(3*n+2))`
--/
-
-namespace A160976.P9276151724944043862
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A261393 (Int.tmod (A033103 (n + 5)) (A088726 (3 * n + 2))).toNat
-
-end
-
-end A160976.P9276151724944043862
-
-/-!
 # A160978: Number of partitions of n where every part appears at least 8 times.
 
 The programs for A160978, there is no canonical definition to state claims against.
@@ -9546,87 +9484,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A160981.P15609961522427671714
-
-/-!
-# A160982: Number of partitions of n where every part appears at least 12 times.
-
-The programs for A160982, there is no canonical definition to state claims against.
--/
-
-/-! ## A160982.P15844307009315490732
-
-`A161036(n+1)%A003064(n)`
--/
-
-namespace A160982.P15844307009315490732
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A161036 (n + 1)) (A003064 n)
-
-end
-
-end A160982.P15844307009315490732
-
-/-! ## A160982.P4125780146035072536
-
-`A161087(n+1)%A003064(n)`
--/
-
-namespace A160982.P4125780146035072536
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A161087 (n + 1)) (A003064 n)
-
-end
-
-end A160982.P4125780146035072536
-
-/-! ## A160982.P4210898358216764605
-
-`A161251(n+1)%A003064(n)`
--/
-
-namespace A160982.P4210898358216764605
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A161251 (n + 1)) (A003064 n)
-
-end
-
-end A160982.P4210898358216764605
-
-/-! ## A160982.P6301239202948630297
-
-`A161303(n+1)%A003064(n)`
--/
-
-namespace A160982.P6301239202948630297
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A161303 (n + 1)) (A003064 n)
-
-end
-
-end A160982.P6301239202948630297
-
-/-! ## A160982.P2956259287633946141
-
-`A161317(n+1)%A003064(n)`
--/
-
-namespace A160982.P2956259287633946141
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A161317 (n + 1)) (A003064 n)
-
-end
-
-end A160982.P2956259287633946141
 
 /-!
 # A160983: Number of partitions of n where every part appears at least 13 times.
@@ -10077,21 +9934,6 @@ end A160987.P8225201972911139722
 
 The programs for A160988, there is no canonical definition to state claims against.
 -/
-
-/-! ## A160988.P6222784882919134133
-
-`A160989(A132999(n+1)%A129865(n+3))`
--/
-
-namespace A160988.P6222784882919134133
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A160989 (Int.tmod (A132999 (n + 1)) (A129865 (n + 3))).toNat
-
-end
-
-end A160988.P6222784882919134133
 
 /-! ## A160988.P6233529970113831905
 

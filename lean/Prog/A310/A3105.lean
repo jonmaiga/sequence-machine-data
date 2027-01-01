@@ -10862,39 +10862,6 @@ end A310546
 The programs for A310547, there is no canonical definition to state claims against.
 -/
 
-/-! ## A310547.P4963350850937924020
-
-`A310548(n)%p?[68*n²+1]`
--/
-
-namespace A310547.P4963350850937924020
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  68 * n ^ 2 + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A310548 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).Prime) n) : ℤ)
-
-end
-
-end A310547.P4963350850937924020
-
-/-! ## A310547.P14313508196448930130
-
-`A310548(n)%A181898(n)`
--/
-
-namespace A310547.P14313508196448930130
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A310548 n) (A181898 n)
-
-end
-
-end A310547.P14313508196448930130
-
 /-! ## A310547.P14956212640104038040
 
 `A310548(log2(record[A333484(n)]))`
@@ -13131,24 +13098,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A310596.P4316074362071308049
-
-/-! ## A310596.P3014236848699679143
-
-`record[A338743(2*(n+1))%A128337(n+1)]`
--/
-
-namespace A310596.P3014236848699679143
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A338743 (2 * (n + 1))) (A128337 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A310596.P3014236848699679143
 
 /-! ## A310596.P18212880440016970514
 

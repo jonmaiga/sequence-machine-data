@@ -89,7 +89,6 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -780,21 +779,6 @@ end
 
 end A296118.P14352323021729568623
 
-/-! ## A296118.P18380650080308655965
-
-`A130386(A349059(n+1)%A205596(n))`
--/
-
-namespace A296118.P18380650080308655965
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A130386 (Int.tmod (A349059 (n + 1)) (A205596 n)).toNat
-
-end
-
-end A296118.P18380650080308655965
-
 /-! ## A296118.P11099794207628056285
 
 `xor(A002033(n), A025466(A220204(n+1)))`
@@ -845,21 +829,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A296119.P931506946366506179
-
-/-! ## A296119.P2877419281094425286
-
-`A242031(A383311(n+1)%A333024(n+1))`
--/
-
-namespace A296119.P2877419281094425286
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A242031 (Int.tmod (A383311 (n + 1)) (A333024 (n + 1))).toNat
-
-end
-
-end A296119.P2877419281094425286
 
 /-! ## A296119.P5320910699829769971
 
@@ -1493,21 +1462,6 @@ end
 
 end A296129.P14698620323552374019
 
-/-! ## A296129.P12905717767225859810
-
-`A028242(A131689(n+2)%A182265(n+1))`
--/
-
-namespace A296129.P12905717767225859810
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A028242 (Int.tmod (A131689 (n + 2)) (A182265 (n + 1))).toNat
-
-end
-
-end A296129.P12905717767225859810
-
 /-!
 # A296130: Replace each digit of n with its complement to 9; this will reproduce all digits of n in a different order.
 
@@ -1712,21 +1666,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A296131.P13637843915696042978
-
-/-! ## A296131.P11544927492212551976
-
-`A140201(A001055(n+1)%A029470(3*(n+1)))`
--/
-
-namespace A296131.P11544927492212551976
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A140201 (Int.tmod (A001055 (n + 1)) (A029470 (3 * (n + 1)))).toNat
-
-end
-
-end A296131.P11544927492212551976
 
 /-!
 # A296132: Number of twice-factorizations of n where the first factorization is constant and the latter factorizations are strict, i.e., type (P,R,Q).

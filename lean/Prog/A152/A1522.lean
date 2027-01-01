@@ -87,15 +87,14 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
-import Seq.Opaque.C012
 import Seq.Opaque.C013
+import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
 import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged_references
@@ -3177,21 +3176,6 @@ end
 
 end A152229.P6801962626689562862
 
-/-! ## A152229.P4048522062892828114
-
-`A199426(A152252(n)%(2^(n+2)))`
--/
-
-namespace A152229.P4048522062892828114
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A199426 (Int.tmod (A152252 n) (2 ^ (n + 2) : ℤ)).toNat
-
-end
-
-end A152229.P4048522062892828114
-
 /-!
 # A152230: Triangle read by rows, binomial transform of A122196.
 
@@ -5672,21 +5656,6 @@ end
 
 end A152252.P11879054420729996813
 
-/-! ## A152252.P11656997584538398820
-
-`A098488(A152229(n)%A002982(2*n+3))`
--/
-
-namespace A152252.P11656997584538398820
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A098488 (Int.tmod (A152229 n) (A002982 (2 * n + 3))).toNat
-
-end
-
-end A152252.P11656997584538398820
-
 /-!
 # A152254: Twice A084773.
 
@@ -5987,16 +5956,16 @@ def P4873872280150234038.Spec : Prop :=
 
 end A152257
 
-/-! ## A152257.P17989032825611350589
+/-! ## A152257.P1121056319843461325
 
-`round(∑[3^((n-1)%(n+2))])*∑{#}[n-1, (3^(n-1-#))²]`
+`round(∑[3^(n-1)])*∑{#}[n-1, (3^(n-1-#))²]`
 -/
 
-namespace A152257.P17989032825611350589
+namespace A152257.P1121056319843461325
 noncomputable section
 
 def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (3 : ℚ) ^ (Int.tmod ((n : ℤ) - 1) (n + 2 : ℤ) : ℤ)
+  (3 : ℚ) ^ ((n : ℤ) - 1 : ℤ)
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   (n : ℤ) - 1
@@ -6006,13 +5975,13 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A152257.P17989032825611350589
+end A152257.P1121056319843461325
 
 namespace A152257
 
-/-- `round(∑[3^((n-1)%(n+2))])*∑{#}[n-1, (3^(n-1-#))²]` -/
-def P17989032825611350589.Spec : Prop :=
-  ∀ n, P17989032825611350589.a n = (A152257 n : ℚ)
+/-- `round(∑[3^(n-1)])*∑{#}[n-1, (3^(n-1-#))²]` -/
+def P1121056319843461325.Spec : Prop :=
+  ∀ n, P1121056319843461325.a n = (A152257 n : ℚ)
 
 end A152257
 
@@ -6036,32 +6005,6 @@ namespace A152257
 /-- `floor(3^n/2)*A002452(n)` -/
 def P12404726671153738354.Spec : Prop :=
   ∀ n, P12404726671153738354.a n = A152257 n
-
-end A152257
-
-/-! ## A152257.P2796125252818840402
-
-`abs(A076040(n))*∑{#}[n-1, (3^(n-1-#))²]`
--/
-
-namespace A152257.P2796125252818840402
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n : ℤ) - 1
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (|A076040 n| : ℚ) * (∑ k ∈ Finset.range (f1 n + 1).toNat, ((3 : ℚ) ^ ((n : ℤ) - 1 - (k : ℤ) : ℤ)) ^ 2)
-
-end
-
-end A152257.P2796125252818840402
-
-namespace A152257
-
-/-- `abs(A076040(n))*∑{#}[n-1, (3^(n-1-#))²]` -/
-def P2796125252818840402.Spec : Prop :=
-  ∀ n, P2796125252818840402.a n = (A152257 n : ℚ)
 
 end A152257
 
@@ -7851,24 +7794,6 @@ end
 
 end A152273.P13585031478821324441
 
-/-! ## A152273.P10756759210182448913
-
-`Δ[A231590(A028310(n))%A001019(n)]`
--/
-
-namespace A152273.P10756759210182448913
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A231590 (A028310 n).toNat) (A001019 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A152273.P10756759210182448913
-
 /-!
 # A152274: Number of 2's among the digits of all n-digit primes.
 
@@ -8120,24 +8045,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A152280.P4074783173419275696
-
-/-! ## A152280.P7966465521906673541
-
-`Δ[A231597(A028310(n))%A001019(n)]`
--/
-
-namespace A152280.P7966465521906673541
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A231597 (A028310 n).toNat) (A001019 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A152280.P7966465521906673541
 
 /-!
 # A152281: Number of 9's among the digits of all n-digit primes.

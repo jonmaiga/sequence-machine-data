@@ -103,7 +103,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -120,21 +119,6 @@ set_option linter.unreachableTactic false
 
 The programs for A105900, there is no canonical definition to state claims against.
 -/
-
-/-! ## A105900.P12709146859997074449
-
-`A003625(A073491(n+1)%A345970(3*n+8))`
--/
-
-namespace A105900.P12709146859997074449
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003625 (Int.tmod (A073491 (n + 1)) (A345970 (3 * n + 8))).toNat
-
-end
-
-end A105900.P12709146859997074449
 
 /-! ## A105900.P12212544110419739123
 
@@ -2826,21 +2810,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A105936.P16431308654208227301
-
-/-! ## A105936.P3901225348275212528
-
-`A078443(n+1)+A078443(n+1)%A017054(n)`
--/
-
-namespace A105936.P3901225348275212528
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A078443 (n + 1) + Int.tmod (A078443 (n + 1)) (A017054 n)
-
-end
-
-end A105936.P3901225348275212528
 
 /-! ## A105936.P9921503932993046072
 
@@ -8038,39 +8007,20 @@ end
 
 end A105970.P15631083926875856734
 
-/-! ## A105970.P12165959730941020179
+/-! ## A105970.P9221104408485843057
 
-`A049317(n+1)+or(char[1], A223730(A157142(n)²))`
+`A049317(n+1)+A223730(A157142(n)²)`
 -/
 
-namespace A105970.P12165959730941020179
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A049317 (n + 1) + Int.lor ((if ∃ j, f1 j = n then 1 else 0 : ℕ) : ℤ) (A223730 (A157142 n ^ 2).toNat)
-
-end
-
-end A105970.P12165959730941020179
-
-/-! ## A105970.P14254061019715446113
-
-`A049317(n+1)+A223730(A157142(n)²)%(A053698(n+3)+1)`
--/
-
-namespace A105970.P14254061019715446113
+namespace A105970.P9221104408485843057
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A049317 (n + 1) + Int.tmod (A223730 (A157142 n ^ 2).toNat) (A053698 (n + 3) + 1)
+  A049317 (n + 1) + A223730 (A157142 n ^ 2).toNat
 
 end
 
-end A105970.P14254061019715446113
+end A105970.P9221104408485843057
 
 /-!
 # A105971: Number of distinct prime divisors of 66...667 (with n 6's).

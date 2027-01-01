@@ -515,20 +515,20 @@ end A204816
 The programs for A204817, there is no canonical definition to state claims against.
 -/
 
-/-! ## A204817.P15716140613518953895
+/-! ## A204817.P7176258682566985321
 
-`A302231(A335297(n+2))+((n%7)^n)%7`
+`A302231(A335297(n+2))+(n^n)%7`
 -/
 
-namespace A204817.P15716140613518953895
+namespace A204817.P7176258682566985321
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A302231 (A335297 (n + 2)).toNat + (((n % 7) ^ n % 7 : ℕ) : ℤ)
+  A302231 (A335297 (n + 2)).toNat + ((n ^ n % 7 : ℕ) : ℤ)
 
 end
 
-end A204817.P15716140613518953895
+end A204817.P7176258682566985321
 
 /-! ## A204817.P9255288243433299619
 
@@ -8879,29 +8879,6 @@ namespace A204898
 /-- `A317439(A205558(n+1)+1)-1` -/
 def P12085684556529162849.Spec : Prop :=
   ∀ n, P12085684556529162849.a n = A204898 (n + 1)
-
-end A204898
-
-/-! ## A204898.P6239679876856660546
-
-`A005843(A205558(n+1)%(n+2))`
--/
-
-namespace A204898.P6239679876856660546
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005843 (Int.tmod (A205558 (n + 1)) (n + 2 : ℤ)).toNat
-
-end
-
-end A204898.P6239679876856660546
-
-namespace A204898
-
-/-- `A005843(A205558(n+1)%(n+2))` -/
-def P6239679876856660546.Spec : Prop :=
-  ∀ n, P6239679876856660546.a n = A204898 (n + 1)
 
 end A204898
 

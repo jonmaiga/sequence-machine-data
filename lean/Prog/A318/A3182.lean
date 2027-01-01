@@ -992,21 +992,6 @@ end
 
 end A318225.P3173173548437930377
 
-/-! ## A318225.P14853517743118916207
-
-`A360257(n+1)%A002907(n)`
--/
-
-namespace A318225.P14853517743118916207
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A360257 (n + 1)) (A002907 n)
-
-end
-
-end A318225.P14853517743118916207
-
 /-! ## A318225.P11399186564197688344
 
 `gcd(A096001(n), A360257(n+1))`
@@ -2178,6 +2163,32 @@ theorem P1701484646777562474.correct : P1701484646777562474.Spec := by
 
 end A318249
 
+/-! ## A318249.P18417646242807622562
+
+`∑{d}[n+1, n!]`
+-/
+
+namespace A318249.P18417646242807622562
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ d ∈ Nat.divisors (f1 n), Nat.factorial n
+
+end
+
+end A318249.P18417646242807622562
+
+namespace A318249
+
+/-- `∑{d}[n+1, n!]` -/
+def P18417646242807622562.Spec : Prop :=
+  ∀ n, (P18417646242807622562.a n : ℤ) = A318249 (n + 1)
+
+end A318249
+
 /-! ## A318249.P17634990406905352081
 
 `∏{e}[1+n, #+1]*n!`
@@ -2201,162 +2212,6 @@ namespace A318249
 /-- `∏{e}[1+n, #+1]*n!` -/
 def P17634990406905352081.Spec : Prop :=
   ∀ n, (P17634990406905352081.a n : ℤ) = A318249 (n + 1)
-
-end A318249
-
-/-! ## A318249.P5215353257346753271
-
-`∑{d}[n+1, (n%(#+n))!]`
--/
-
-namespace A318249.P5215353257346753271
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f1 n), Nat.factorial (n % (d + n))
-
-end
-
-end A318249.P5215353257346753271
-
-namespace A318249
-
-/-- `∑{d}[n+1, (n%(#+n))!]` -/
-def P5215353257346753271.Spec : Prop :=
-  ∀ n, (P5215353257346753271.a n : ℤ) = A318249 (n + 1)
-
-end A318249
-
-/-! ## A318249.P12126496284940812460
-
-`∑{d}[n+1, gcd(n, n*#)!]`
--/
-
-namespace A318249.P12126496284940812460
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f1 n), Nat.factorial (Nat.gcd n (n * d))
-
-end
-
-end A318249.P12126496284940812460
-
-namespace A318249
-
-/-- `∑{d}[n+1, gcd(n, n*#)!]` -/
-def P12126496284940812460.Spec : Prop :=
-  ∀ n, (P12126496284940812460.a n : ℤ) = A318249 (n + 1)
-
-end A318249
-
-/-! ## A318249.P16493901503127447798
-
-`∑{d}[n+1, (lcm(n, #)/#)!]`
--/
-
-namespace A318249.P16493901503127447798
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f1 n), Nat.factorial (SequenceMachineLib.roundAway ((Nat.lcm n d : ℚ) / (d : ℚ))).toNat
-
-end
-
-end A318249.P16493901503127447798
-
-namespace A318249
-
-/-- `∑{d}[n+1, (lcm(n, #)/#)!]` -/
-def P16493901503127447798.Spec : Prop :=
-  ∀ n, (P16493901503127447798.a n : ℤ) = A318249 (n + 1)
-
-end A318249
-
-/-! ## A318249.P11610800742604660156
-
-`∑{d}[n+1, n!+val(#, n+2)]`
--/
-
-namespace A318249.P11610800742604660156
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f1 n), (Nat.factorial n + SequenceMachineLib.valuation d (n + 2))
-
-end
-
-end A318249.P11610800742604660156
-
-namespace A318249
-
-/-- `∑{d}[n+1, n!+val(#, n+2)]` -/
-def P11610800742604660156.Spec : Prop :=
-  ∀ n, (P11610800742604660156.a n : ℤ) = A318249 (n + 1)
-
-end A318249
-
-/-! ## A318249.P2781104827027249576
-
-`∑{d}[n+1, (n/gcd(#, n+2))!]`
--/
-
-namespace A318249.P2781104827027249576
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f1 n), Nat.factorial (SequenceMachineLib.roundAway ((n : ℚ) / (Nat.gcd d (n + 2) : ℚ))).toNat
-
-end
-
-end A318249.P2781104827027249576
-
-namespace A318249
-
-/-- `∑{d}[n+1, (n/gcd(#, n+2))!]` -/
-def P2781104827027249576.Spec : Prop :=
-  ∀ n, (P2781104827027249576.a n : ℤ) = A318249 (n + 1)
-
-end A318249
-
-/-! ## A318249.P203140735329907352
-
-`∑{d}[n+1, (C(#, n+2)+n)!]`
--/
-
-namespace A318249.P203140735329907352
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f1 n), Nat.factorial (Nat.choose d (n + 2) + n)
-
-end
-
-end A318249.P203140735329907352
-
-namespace A318249
-
-/-- `∑{d}[n+1, (C(#, n+2)+n)!]` -/
-def P203140735329907352.Spec : Prop :=
-  ∀ n, (P203140735329907352.a n : ℤ) = A318249 (n + 1)
 
 end A318249
 
@@ -3160,21 +3015,6 @@ end A318261.P13320835752728049159
 
 The programs for A318262, there is no canonical definition to state claims against.
 -/
-
-/-! ## A318262.P10621475333623735880
-
-`A318145(round(atan(n+3)+n)%A275083(n+1))`
--/
-
-namespace A318262.P10621475333623735880
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A318145 (Int.tmod (SequenceMachineLib.roundAway (Real.arctan (n + 3 : ℝ) + (n : ℝ))) (A275083 (n + 1))).toNat
-
-end
-
-end A318262.P10621475333623735880
 
 /-! ## A318262.P13131069504221130787
 
@@ -4674,21 +4514,6 @@ end A318277.P3676945085354768673
 
 The programs for A318278, there is no canonical definition to state claims against.
 -/
-
-/-! ## A318278.P10818436671827212468
-
-`(A365681(n+1)%A179387(n+1))²`
--/
-
-namespace A318278.P10818436671827212468
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A365681 (n + 1)) (A179387 (n + 1)) ^ 2
-
-end
-
-end A318278.P10818436671827212468
 
 /-! ## A318278.P1231046147649531634
 

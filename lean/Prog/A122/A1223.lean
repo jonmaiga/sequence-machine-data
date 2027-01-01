@@ -65,9 +65,7 @@ import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
-import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -632,21 +630,6 @@ end
 
 end A122303.P3870063224264530313
 
-/-! ## A122303.P3556044576903914693
-
-`A130928(A130956(n)%A130903(n+1))`
--/
-
-namespace A122303.P3556044576903914693
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A130928 (Int.tmod (A130956 n) (A130903 (n + 1))).toNat
-
-end
-
-end A122303.P3556044576903914693
-
 /-!
 # A122304: Row 3 of A122284.
 
@@ -730,21 +713,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A122304.P11380701675426370746
-
-/-! ## A122304.P13887436370835242162
-
-`A130955(A130927(n)%A130903(n+1))`
--/
-
-namespace A122304.P13887436370835242162
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A130955 (Int.tmod (A130927 n) (A130903 (n + 1))).toNat
-
-end
-
-end A122304.P13887436370835242162
 
 /-!
 # A122305: Row 4 of A122283.
@@ -1475,36 +1443,6 @@ end
 
 end A122320.P17773023908619727159
 
-/-! ## A122320.P13313517003832965341
-
-`A130368(A069767(n)%A129128(2*n+5))`
--/
-
-namespace A122320.P13313517003832965341
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A130368 (Int.tmod (A069767 n) (A129128 (2 * n + 5))).toNat
-
-end
-
-end A122320.P13313517003832965341
-
-/-! ## A122320.P15270530288997194662
-
-`A130368(A069767(n)%A175196(n+1))`
--/
-
-namespace A122320.P15270530288997194662
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A130368 (Int.tmod (A069767 n) (A175196 (n + 1))).toNat
-
-end
-
-end A122320.P15270530288997194662
-
 /-!
 # A122321: Row 12 of A122283.
 
@@ -1669,21 +1607,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A122325.P14962112855653639516
-
-/-! ## A122325.P10881470229083725271
-
-`A122297(A085169(n)%A225635(n+1))`
--/
-
-namespace A122325.P10881470229083725271
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A122297 (Int.tmod (A085169 n) (A225635 (n + 1))).toNat
-
-end
-
-end A122325.P10881470229083725271
 
 /-!
 # A122326: Row 19 of A122284.
@@ -2003,21 +1926,6 @@ end
 
 end A122332.P9138805392272972827
 
-/-! ## A122332.P15067223351864463151
-
-`A123714(A122302(n)%A128344(n+1))`
--/
-
-namespace A122332.P15067223351864463151
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A123714 (Int.tmod (A122302 n) (A128344 (n + 1))).toNat
-
-end
-
-end A122332.P15067223351864463151
-
 /-!
 # A122333: Row 18 of A122283.
 
@@ -2165,21 +2073,6 @@ end
 
 end A122335.P3545986594400898972
 
-/-! ## A122335.P6792215296599942376
-
-`A130362(A122350(n)%A123722(n+1))`
--/
-
-namespace A122335.P6792215296599942376
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A130362 (Int.tmod (A122350 n) (A123722 (n + 1))).toNat
-
-end
-
-end A122335.P6792215296599942376
-
 /-!
 # A122336: Row 14 of A122284.
 
@@ -2326,21 +2219,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A122338.P1184934372280374443
-
-/-! ## A122338.P3727723491324963897
-
-`A130351(A122334(n)%A167168(n+1))`
--/
-
-namespace A122338.P3727723491324963897
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A130351 (Int.tmod (A122334 n) (A167168 (n + 1))).toNat
-
-end
-
-end A122338.P3727723491324963897
 
 /-!
 # A122339: Row 21 of A122283.
@@ -4402,21 +4280,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A122359.P11960995669773349096
-
-/-! ## A122359.P3802927151928440281
-
-`A130383(A057163(n)%A275251(n+1))`
--/
-
-namespace A122359.P3802927151928440281
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A130383 (Int.tmod (A057163 n) (A275251 (n + 1))).toNat
-
-end
-
-end A122359.P3802927151928440281
 
 /-!
 # A122360: Row 14 of A122202.

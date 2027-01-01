@@ -42,7 +42,6 @@ import Seq.B001.C007
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C013
-import Seq.B002.C000
 import Seq.B002.C002
 import Seq.B002.C004
 import Seq.B002.C005
@@ -56,7 +55,6 @@ import Seq.B004.C002
 import Seq.B004.C003
 import Seq.B004.C004
 import Seq.B005.C000
-import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B007.C000
 import Seq.B008.C000
@@ -85,7 +83,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.generating_function
@@ -473,32 +470,6 @@ def P8893840789085196238.Spec : Prop :=
 
 end A226602
 
-/-! ## A226602.P12030546411635328030
-
-`∏{e}[n^3, #]%A063908(n+1)`
--/
-
-namespace A226602.P12030546411635328030
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n ^ 3
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ((∏ p ∈ Nat.primeFactors (f1 n), Nat.factorization (f1 n) p : ℕ) : ℤ) (A063908 (n + 1))
-
-end
-
-end A226602.P12030546411635328030
-
-namespace A226602
-
-/-- `∏{e}[n^3, #]%A063908(n+1)` -/
-def P12030546411635328030.Spec : Prop :=
-  ∀ n, P12030546411635328030.a n = A226602 n
-
-end A226602
-
 /-!
 # A226606: Irregular array read by rows in which a(n) is the denominator of the rational number, in a 3x+1 cycle, with numerator A226605(n).
 
@@ -816,24 +787,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A226613.P10529732772369173674
-
-/-! ## A226613.P2868137679342680924
-
-`Δ[A226612(ϕ²-(ϕ-n))%A017041(n)]`
--/
-
-namespace A226613.P2868137679342680924
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A226612 (SequenceMachineLib.roundAway (Real.goldenRatio ^ 2 - (Real.goldenRatio - (n : ℝ)))).toNat) (A017041 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A226613.P2868137679342680924
 
 /-! ## A226613.P13442714321019342588
 
@@ -1291,21 +1244,6 @@ end A226624.P16953343953295659746
 The programs for A226626, there is no canonical definition to state claims against.
 -/
 
-/-! ## A226626.P2202346489904033609
-
-`A020915(A226625(n+1))%(A099260(n)+1)²`
--/
-
-namespace A226626.P2202346489904033609
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A020915 (A226625 (n + 1)).toNat) ((A099260 n + 1) ^ 2)
-
-end
-
-end A226626.P2202346489904033609
-
 /-! ## A226626.P11093510154765848462
 
 `A025439(A123731(n))+A020915(A226625(n+1))`
@@ -1320,21 +1258,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A226626.P11093510154765848462
-
-/-! ## A226626.P12226473969798336573
-
-`A020915(A226625(n+1))%A002246(A099260(n))`
--/
-
-namespace A226626.P12226473969798336573
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A020915 (A226625 (n + 1)).toNat) (A002246 (A099260 n).toNat)
-
-end
-
-end A226626.P12226473969798336573
 
 /-! ## A226626.P4325349652008672562
 
@@ -1776,21 +1699,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A226632.P7164210893790319660
-
-/-! ## A226632.P10802639753382956047
-
-`A226626(A226628(n+1)%A226650(n+2))`
--/
-
-namespace A226632.P10802639753382956047
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A226626 (Int.tmod (A226628 (n + 1)) (A226650 (n + 2))).toNat
-
-end
-
-end A226632.P10802639753382956047
 
 /-!
 # A226633: Smallest positive integer in the primitive cycle(s) under iteration by the 3x-k function, where k=A226630(n).

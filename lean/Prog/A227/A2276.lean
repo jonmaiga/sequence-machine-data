@@ -87,7 +87,6 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
-import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -2794,21 +2793,6 @@ end
 
 end A227641.P13168215095396728473
 
-/-! ## A227641.P17609610178053346071
-
-`A333943(A047666(n+1)%A341211(n)²)`
--/
-
-namespace A227641.P17609610178053346071
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A333943 (Int.tmod (A047666 (n + 1)) (A341211 n ^ 2)).toNat
-
-end
-
-end A227641.P17609610178053346071
-
 /-! ## A227641.P11359190144752879301
 
 `A087092(A014430(n))`
@@ -3086,21 +3070,6 @@ end A227646.P14847187325069187162
 
 The programs for A227647, there is no canonical definition to state claims against.
 -/
-
-/-! ## A227647.P15362499304732559762
-
-`A001597(A063992(n+1)%A269727(n+1))`
--/
-
-namespace A227647.P15362499304732559762
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001597 (Int.tmod (A063992 (n + 1)) (A269727 (n + 1))).toNat
-
-end
-
-end A227647.P15362499304732559762
 
 /-! ## A227647.P9110000404273226407
 
@@ -4648,36 +4617,6 @@ end A227678.P2566855940503175250
 The programs for A227679, there is no canonical definition to state claims against.
 -/
 
-/-! ## A227679.P10347281771166065139
-
-`floor(sqrt(A223762(n+1)%A223746(n+1)))`
--/
-
-namespace A227679.P10347281771166065139
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.sqrt (Int.tmod (A223762 (n + 1)) (A223746 (n + 1)))
-
-end
-
-end A227679.P10347281771166065139
-
-/-! ## A227679.P13522354083987550010
-
-`floor(sqrt(A223850(n+1)%A223746(n+1)))`
--/
-
-namespace A227679.P13522354083987550010
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.sqrt (Int.tmod (A223850 (n + 1)) (A223746 (n + 1)))
-
-end
-
-end A227679.P13522354083987550010
-
 /-! ## A227679.P5049442790860058983
 
 `A227103(∑[A287378(n)])+A004247(n)`
@@ -6043,24 +5982,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A227695.P979215052675162283
-
-/-! ## A227695.P10613614527477421400
-
-`A228072(record[a(n-3)+2])%A017450(n)` with `a(0)=0, a(1)=0, a(2)=-1`
--/
-
-namespace A227695.P10613614527477421400
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.rec [0, 0, -1] fun n f1 =>
-  f1 (n - 3) + 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A228072 (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)).toNat) (A017450 n)
-
-end
-
-end A227695.P10613614527477421400
 
 /-!
 # A227696: Expansion of f(x^3)^3 / f(x) in powers of x where f() is a Ramanujan theta function.

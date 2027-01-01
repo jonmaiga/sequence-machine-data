@@ -125,21 +125,6 @@ end A299000.P6903772022265567669
 The programs for A299001, there is no canonical definition to state claims against.
 -/
 
-/-! ## A299001.P2208755258556049955
-
-`A299746(n+1)%A002762(n)`
--/
-
-namespace A299001.P2208755258556049955
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A299746 (n + 1)) (A002762 n)
-
-end
-
-end A299001.P2208755258556049955
-
 /-! ## A299001.P17374500927545142233
 
 `and(A299746(n+1), A359082(n+1))`
@@ -3159,21 +3144,6 @@ end A299066.P7251901802268135813
 The programs for A299067, there is no canonical definition to state claims against.
 -/
 
-/-! ## A299067.P12547539549977693031
-
-`A299728(n+1)%((2^n)^20)`
--/
-
-namespace A299067.P12547539549977693031
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A299728 (n + 1)) ((2 ^ n) ^ 20 : ℤ)
-
-end
-
-end A299067.P12547539549977693031
-
 /-! ## A299067.P16492704696432375311
 
 `A299728(A000005(2^n))`
@@ -3761,21 +3731,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A299081.P16962329253364116042
-
-/-! ## A299081.P3156624366699667141
-
-`A299844(n+1)%A002762(n)`
--/
-
-namespace A299081.P3156624366699667141
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A299844 (n + 1)) (A002762 n)
-
-end
-
-end A299081.P3156624366699667141
 
 /-! ## A299081.P879999154400357745
 

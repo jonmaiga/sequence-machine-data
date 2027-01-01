@@ -112,7 +112,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -7356,21 +7355,6 @@ end
 
 end A354043.P3371762435526722986
 
-/-! ## A354043.P13845468700483805405
-
-`A118250(A132062(n)%A237639(n+1))`
--/
-
-namespace A354043.P13845468700483805405
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A118250 (Int.tmod (A132062 n) (A237639 (n + 1))).toNat
-
-end
-
-end A354043.P13845468700483805405
-
 /-! ## A354043.P5409724598978302208
 
 `A180401(A043317(n+1))`
@@ -8416,21 +8400,6 @@ end
 
 end A354049.P15985207156337844657
 
-/-! ## A354049.P11037667362476425281
-
-`A354113(n)%A164333(A000930(n))`
--/
-
-namespace A354049.P11037667362476425281
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A354113 n) (A164333 (A000930 n).toNat)
-
-end
-
-end A354049.P11037667362476425281
-
 /-! ## A354049.P7515292897805527301
 
 `A354113(n)+A000035(A388293(n+1))`
@@ -8659,21 +8628,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A354057.P16275741764913665462
-
-/-! ## A354057.P8417995209448134237
-
-`A082855(A327924(n+1)%A304756(n+5))`
--/
-
-namespace A354057.P8417995209448134237
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A082855 (Int.tmod (A327924 (n + 1)) (A304756 (n + 5))).toNat
-
-end
-
-end A354057.P8417995209448134237
 
 /-! ## A354057.P10438769367576626291
 
@@ -11111,21 +11065,6 @@ end
 
 end A354091.P11167077687818242180
 
-/-! ## A354091.P8352434160740002887
-
-`A003961(A072027(n+1)%A055692(n+5))`
--/
-
-namespace A354091.P8352434160740002887
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003961 (Int.tmod (A072027 (n + 1)) (A055692 (n + 5))).toNat
-
-end
-
-end A354091.P8352434160740002887
-
 /-!
 # A354092: Fully multiplicative prime shift where the primes of the form 3k+2 are replaced by the previous such prime (with 2 -> 1), and primes of the form 3k and 3k+1 stay as they are.
 
@@ -11146,21 +11085,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A354092.P8304280014986619770
-
-/-! ## A354092.P5805822156075640078
-
-`A061898(A064989(n+1)%A183073(n+1))`
--/
-
-namespace A354092.P5805822156075640078
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A061898 (Int.tmod (A064989 (n + 1)) (A183073 (n + 1))).toNat
-
-end
-
-end A354092.P5805822156075640078
 
 /-!
 # A354093: a(n) = sigma(A354091(n)), where A354091 is fully multiplicative prime shift which replaces the primes of the form 3k+2 by the next larger such prime, while other primes stay as they are, and sigma is the sum of divisors function.
@@ -11479,24 +11403,6 @@ def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
 end
 
 end A354095.P10833745720627792022
-
-/-! ## A354095.P2959486553167096276
-
-`A072027(A064989(∑{d}[n+1, #])%A000043(n+1))`
--/
-
-namespace A354095.P2959486553167096276
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A072027 (Int.tmod (A064989 (∑ d ∈ Nat.divisors (f1 n), d)) (A000043 (n + 1))).toNat
-
-end
-
-end A354095.P2959486553167096276
 
 /-!
 # A354096: a(n) = A354092(sigma(A354091(n))).

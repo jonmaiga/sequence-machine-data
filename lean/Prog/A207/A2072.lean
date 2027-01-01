@@ -43,7 +43,6 @@ import Seq.B008.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
-import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
@@ -54,7 +53,6 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C014
-import Seq.Opaque.C015
 import Seq.Opaque.C017
 import Seq.Opaque.C019
 import Seq.Opaque.C020
@@ -1873,51 +1871,6 @@ end A207253.P12154899579985954393
 The programs for A207254, there is no canonical definition to state claims against.
 -/
 
-/-! ## A207254.P9070325504312764154
-
-`A208287(A038722(n+1)%A050680(n+1))`
--/
-
-namespace A207254.P9070325504312764154
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A208287 (Int.tmod (A038722 (n + 1)) (A050680 (n + 1))).toNat
-
-end
-
-end A207254.P9070325504312764154
-
-/-! ## A207254.P1002477541868498884
-
-`A208287(A038722(n+1))%A068150(n+1)`
--/
-
-namespace A207254.P1002477541868498884
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A208287 (A038722 (n + 1)).toNat) (A068150 (n + 1))
-
-end
-
-end A207254.P1002477541868498884
-
-/-! ## A207254.P13038042770928797656
-
-`A208287(A038722(n+1))%A247135(A000032(n))`
--/
-
-namespace A207254.P13038042770928797656
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A208287 (A038722 (n + 1)).toNat) (A247135 (A000032 n).toNat)
-
-end
-
-end A207254.P13038042770928797656
-
 /-! ## A207254.P4402880867224904071
 
 `A014963(A158117(n))*A208287(A038722(n+1))`
@@ -2411,6 +2364,52 @@ def P2521780641224427009.Spec : Prop :=
 
 end A207260
 
+/-! ## A207260.P3147605408144742366
+
+`(A114327(n)+col(n)²)%2+col(n)²`
+-/
+
+namespace A207260.P3147605408144742366
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A114327 n + (SequenceMachineLib.triCol n ^ 2 : ℤ)) 2 + (SequenceMachineLib.triCol n ^ 2 : ℤ)
+
+end
+
+end A207260.P3147605408144742366
+
+namespace A207260
+
+/-- `(A114327(n)+col(n)²)%2+col(n)²` -/
+def P3147605408144742366.Spec : Prop :=
+  ∀ n, P3147605408144742366.a n = A207260 n
+
+end A207260
+
+/-! ## A207260.P13925088300607036616
+
+`(A163328(n)+col(n)²)%2+col(n)²`
+-/
+
+namespace A207260.P13925088300607036616
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A163328 n + (SequenceMachineLib.triCol n ^ 2 : ℤ)) 2 + (SequenceMachineLib.triCol n ^ 2 : ℤ)
+
+end
+
+end A207260.P13925088300607036616
+
+namespace A207260
+
+/-- `(A163328(n)+col(n)²)%2+col(n)²` -/
+def P13925088300607036616.Spec : Prop :=
+  ∀ n, P13925088300607036616.a n = A207260 n
+
+end A207260
+
 /-! ## A207260.P7533872472923226859
 
 `((A004736(n+1)-1)%2)²+col(n)²`
@@ -2431,52 +2430,6 @@ namespace A207260
 /-- `((A004736(n+1)-1)%2)²+col(n)²` -/
 def P7533872472923226859.Spec : Prop :=
   ∀ n, P7533872472923226859.a n = A207260 n
-
-end A207260
-
-/-! ## A207260.P4450368473541318276
-
-`(A114327(n)%2+col(n)²)%2+col(n)²`
--/
-
-namespace A207260.P4450368473541318276
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Int.tmod (A114327 n) 2 + (SequenceMachineLib.triCol n ^ 2 : ℤ)) 2 + (SequenceMachineLib.triCol n ^ 2 : ℤ)
-
-end
-
-end A207260.P4450368473541318276
-
-namespace A207260
-
-/-- `(A114327(n)%2+col(n)²)%2+col(n)²` -/
-def P4450368473541318276.Spec : Prop :=
-  ∀ n, P4450368473541318276.a n = A207260 n
-
-end A207260
-
-/-! ## A207260.P6209544306374378036
-
-`(A163328(n)%2+col(n)²)%2+col(n)²`
--/
-
-namespace A207260.P6209544306374378036
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Int.tmod (A163328 n) 2 + (SequenceMachineLib.triCol n ^ 2 : ℤ)) 2 + (SequenceMachineLib.triCol n ^ 2 : ℤ)
-
-end
-
-end A207260.P6209544306374378036
-
-namespace A207260
-
-/-- `(A163328(n)%2+col(n)²)%2+col(n)²` -/
-def P6209544306374378036.Spec : Prop :=
-  ∀ n, P6209544306374378036.a n = A207260 n
 
 end A207260
 
@@ -3169,21 +3122,6 @@ end A207268.P11714077268648445170
 
 The programs for A207269, there is no canonical definition to state claims against.
 -/
-
-/-! ## A207269.P17879626275699332551
-
-`A207488(n+1)%A075953(n)`
--/
-
-namespace A207269.P17879626275699332551
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A207488 (n + 1)) (A075953 n)
-
-end
-
-end A207269.P17879626275699332551
 
 /-! ## A207269.P13982721027819025979
 

@@ -3838,21 +3838,6 @@ end A055438
 The programs for A055440, there is no canonical definition to state claims against.
 -/
 
-/-! ## A055440.P15269890434857475190
-
-`A395154(n+1)%A395162(2*(n+1))`
--/
-
-namespace A055440.P15269890434857475190
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A395154 (n + 1)) (A395162 (2 * (n + 1)))
-
-end
-
-end A055440.P15269890434857475190
-
 /-! ## A055440.P2985359385360388020
 
 `A395154(n+1)^A131239(A008290(n))`
@@ -3867,21 +3852,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A055440.P2985359385360388020
-
-/-! ## A055440.P6403430490773109605
-
-`A395154(n+1)%A008443(A000032(n))`
--/
-
-namespace A055440.P6403430490773109605
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A395154 (n + 1)) (A008443 (A000032 n).toNat)
-
-end
-
-end A055440.P6403430490773109605
 
 /-! ## A055440.P11253488153446957886
 
@@ -4406,21 +4376,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A055449.P3832355332223183284
-
-/-! ## A055449.P7210348641955156983
-
-`A055442(A004437(n+1)%A024779(n+1))`
--/
-
-namespace A055449.P7210348641955156983
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A055442 (Int.tmod (A004437 (n + 1)) (A024779 (n + 1))).toNat
-
-end
-
-end A055449.P7210348641955156983
 
 /-!
 # A055451: Row sums of array in A055450.

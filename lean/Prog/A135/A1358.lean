@@ -86,7 +86,6 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
-import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -2791,21 +2790,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A135830.P7366780526768911886
-
-/-! ## A135830.P17378183144515287425
-
-`abs(A131331(A014132(n+1))%A000040(n+1))`
--/
-
-namespace A135830.P17378183144515287425
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |Int.tmod (A131331 (A014132 (n + 1)).toNat) (A000040 (n + 1))|
-
-end
-
-end A135830.P17378183144515287425
 
 /-!
 # A135831: Independence number of commuting graph of symmetric group S_n.

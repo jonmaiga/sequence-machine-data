@@ -12184,68 +12184,26 @@ end
 
 end A163598.P10183062594446457792
 
-/-! ## A163598.P9558211977872888787
+/-! ## A163598.P7476806276326489030
 
-`∑[-Δ[-A062690(n)]]`
+`Δ[∑[A062690(n)]]`
 -/
 
-namespace A163598.P9558211977872888787
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  -A062690 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  -(f2 (n + 1) - f2 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A163598.P9558211977872888787
-
-/-! ## A163598.P13677561540144859768
-
-`Δ[∑[A062690(n)]*A057427(n)]`
--/
-
-namespace A163598.P13677561540144859768
+namespace A163598.P7476806276326489030
 noncomputable section
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A062690 n
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (∑ j ∈ Finset.range (n + 1), f2 j) * A057427 n
+  ∑ j ∈ Finset.range (n + 1), f2 j
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   f1 (n + 1) - f1 n
 
 end
 
-end A163598.P13677561540144859768
-
-/-! ## A163598.P16581659149477059926
-
-`Δ[∑[A062690(n)]%A014769(n)]`
--/
-
-namespace A163598.P16581659149477059926
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A062690 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (∑ j ∈ Finset.range (n + 1), f2 j) (A014769 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A163598.P16581659149477059926
+end A163598.P7476806276326489030
 
 /-! ## A163598.P7492275020541433998
 
